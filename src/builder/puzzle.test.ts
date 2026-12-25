@@ -39,8 +39,8 @@ describe.each(Object.entries(everyMission))('the puzzle for %s', (id, mission) =
     expect(neatest).toHaveLength(1)
     expect(neatest[0].stack.slice().sort()).toEqual(answer.stack.slice().sort())
   })
-  it('has heavier rockets that get there too, for two stars and for one', () => {
-    expect(new Set(working.map((d) => neatness(d, answer)))).toEqual(new Set([1, 2, 3]))
+  it('has several heavier rockets that get there too, for two stars', () => {
+    expect(working.filter((d) => neatness(d, answer) === 2).length).toBeGreaterThan(1)
   })
   it('is rarely solved by tapping at random, and hardly ever neatly', () => {
     for (const player of [tapsAnything, tapsEverything]) expect(play(player, mission, need).arrived).toBeLessThan(0.05)
@@ -65,6 +65,13 @@ it('does not need the ion engine for Vesta, where it is earned, but does for the
   const { answer } = everyMission.ceres
   const without: Design = { ...answer, stack: answer.stack.filter((part) => part !== 'ionEngine') }
   expect(rangeOf(without)).toBeLessThan(NEEDS.ceres)
+})
+
+it.each(['moon', 'mars', 'ceres'])('gives two stars for the answer to %s with boosters it did not need, and one for more', (id) => {
+  const { tray, answer } = everyMission[id]
+  expect(neatness({ ...answer, left: true, right: true }, answer)).toBe(2)
+  const working = [...everyRocket(tray)].filter((d) => fly(d, NEEDS[id]).kind === 'ok')
+  expect(working.some((d) => neatness(d, answer) === 1)).toBe(true)
 })
 
 it('has none left of a piece that a saved rocket uses too many of', () => {

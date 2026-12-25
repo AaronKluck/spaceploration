@@ -5,8 +5,8 @@ import { totalMass, type Design } from './rules'
 export const MOST_STARS = 3
 const EMPTY: Design = { stack: [], left: false, right: false, fins: false }
 
-/** How much heavier than the neatest rocket still gets two stars. */
-const NEARLY = 3.2
+/** How much heavier than the neatest rocket still gets two stars: just enough for a pair of boosters it didn't need. */
+const NEARLY = 4.1
 
 /** How many stars this rocket is worth. Lighter is better, so every piece counts, and heavy ones count more. */
 export function neatness(d: Design, neatest: Design): number {

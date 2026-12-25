@@ -28,7 +28,8 @@ it('gives more stars to a lighter rocket, unless a crash put them out', () => {
   const neatest = rocket(['engine', 'fuel', 'oxygen', 'fuel', 'oxygen', 'cabin'])
   expect(neatness(neatest, neatest)).toBe(3)
   expect(neatness(rocket(pair, true), neatest)).toBe(2)
-  expect(neatness(rocket(neatest.stack, true), neatest)).toBe(1)
+  expect(neatness(rocket(neatest.stack, true), neatest)).toBe(2)
+  expect(neatness(rocket(['engine', 'fuel', 'oxygen', ...neatest.stack.slice(1)], true), neatest)).toBe(1)
 
   const build = buildFor('moon')
   expect(winStars(build, 2)).toBe(2)
