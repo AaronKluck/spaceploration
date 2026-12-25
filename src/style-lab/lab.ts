@@ -5,7 +5,6 @@ import {
   Color,
   DirectionalLight,
   Fog,
-  Group,
   HalfFloatType,
   HemisphereLight,
   NeutralToneMapping,
@@ -18,6 +17,7 @@ import {
   WebGLRenderer,
   WebGLRenderTarget,
 } from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
@@ -30,32 +30,46 @@ import { LOOKS, type Look } from './looks'
 import { launchNow, planetNow, spaceNow, studio } from './now'
 import { deepSpace, styledPlanet } from './space'
 
-type Place = 'pad' | 'space'
+type Place = 'pad' | 'space' | 'earth' | 'moon' | 'mars'
 const PLANETS: [WorldId, Vector3, number, number][] = [
   ['earth', new Vector3(-2.7, -0.35, 0), 1.95, 4.5],
   ['moon', new Vector3(0.75, 1.55, -0.5), 0.72, -Math.PI / 2],
   ['mars', new Vector3(3.1, -0.45, 0.2), 1.45, -0.55],
 ]
 
-const [startLook = 'now', startPlace = 'pad'] = location.hash.slice(1).split('/')
+const VIEWS: Record<Place, { at: Vector3; distance: number; nearest: number }> = {
+  pad: { at: new Vector3(0, 2.35, 0), distance: 10.6, nearest: 1.6 },
+  space: { at: new Vector3(0, 0.15, 0), distance: 13.4, nearest: 5 },
+  earth: { at: PLANETS[0][1], distance: 8.6, nearest: 2.9 },
+  moon: { at: PLANETS[1][1], distance: 3.2, nearest: 1.1 },
+  mars: { at: PLANETS[2][1], distance: 6.4, nearest: 2.2 },
+}
+
+const [startLook = 'b', startPlace = 'pad'] = location.hash.slice(1).split('/')
 const canvas = el('canvas')
 const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = PCFShadowMap
 const camera = new PerspectiveCamera(34, 1, 0.1, 1000)
+const controls = new OrbitControls(camera, canvas)
+controls.enableDamping = true
+controls.enablePan = false
+controls.autoRotateSpeed = 0.7
+// It turns slowly by itself until someone takes over.
+controls.addEventListener('start', () => (controls.autoRotate = false))
 
 const buttons = (items: [string, string][], pick: (id: string) => void) =>
   el('div', { class: 'row' }, ...items.map(([id, name]) => el('button', { 'data-id': id, onclick: () => pick(id) }, name)))
 const about = el('p')
 document.body.append(
   canvas,
+  about,
   el(
     'nav',
     {},
-    about,
     buttons([['now', 'Now'], ...LOOKS.map((l): [string, string] => [l.id, l.name])], (id) => open(id, place)),
-    buttons([['pad', 'Launch pad'], ['space', 'Planets']], (id) => open(lookId, id as Place)),
+    buttons([['pad', 'Rocket'], ['space', 'Planets'], ['earth', 'Earth'], ['moon', 'Moon'], ['mars', 'Mars']], (id) => open(lookId, id as Place)),
   ),
 )
 
@@ -63,20 +77,20 @@ let lookId = startLook
 let place = startPlace as Place
 let composer: EffectComposer | null = null
 let scene = new Scene()
-let balls: Group[] = []
 
 function open(nextLook: string, nextPlace: Place): void {
+  const moved = nextPlace !== place
   lookId = nextLook
   place = nextPlace
   history.replaceState(null, '', `#${lookId}/${place}`)
   const look = LOOKS.find((l) => l.id === lookId)
-  about.textContent = look?.about ?? 'The game as it looks today.'
+  about.textContent = `${look?.about ?? 'The game as it looks today.'} Drag to turn it, pinch or scroll to zoom.`
   for (const b of document.querySelectorAll<HTMLElement>('button')) b.classList.toggle('on', b.dataset.id === lookId || b.dataset.id === place)
   scene = new Scene()
-  balls = []
   if (look) buildLook(look)
   else buildNow()
-  if (place === 'space') addPlanets(look)
+  if (place !== 'pad') addPlanets(look)
+  if (moved) aim()
   resize()
 }
 
@@ -132,19 +146,19 @@ function addPlanets(look: Look | undefined): void {
     p.scale.setScalar(size)
     p.userData.ball.rotation.y = turn
     scene.add(p)
-    balls.push(p)
   }
 }
 
+/** Points the camera at the chosen thing. Switching looks keeps the angle, so they can be compared. */
 function aim(): void {
-  if (place === 'space') {
-    camera.position.set(0, 0.2, 13.4)
-    camera.lookAt(0, 0.15, 0)
-  } else {
-    const a = Math.sin(time.value * 0.15) * 0.12
-    camera.position.set(Math.sin(a) * 10.6, 3.1, Math.cos(a) * 10.6)
-    camera.lookAt(0, 2.35, 0)
-  }
+  const { at, distance, nearest } = VIEWS[place]
+  controls.target.copy(at)
+  controls.minDistance = nearest
+  controls.maxDistance = distance * 1.35
+  controls.maxPolarAngle = place === 'pad' ? 1.56 : Math.PI
+  controls.autoRotate = true
+  camera.position.copy(at).add(new Vector3(0, place === 'pad' ? 0.09 : 0.03, 1).setLength(distance))
+  controls.update()
 }
 
 function resize(): void {
@@ -152,22 +166,26 @@ function resize(): void {
   composer?.setPixelRatio(renderer.getPixelRatio())
   composer?.setSize(innerWidth, innerHeight)
   camera.aspect = innerWidth / innerHeight
+  // Tall phone screens need a wider view to fit the same things.
+  camera.fov = camera.aspect < 1 ? 58 : 34
+  // Keep the model clear of the buttons.
+  camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.06, innerWidth, innerHeight)
   camera.updateProjectionMatrix()
 }
 addEventListener('resize', resize)
 
 function draw(dt: number): void {
   time.value += dt
-  for (const b of balls) b.userData.ball.rotation.y += dt * 0.03
-  aim()
+  controls.update(dt)
   if (composer) composer.render(dt)
   else renderer.render(scene, camera)
 }
 
+aim()
 open(lookId, place)
 let last = performance.now()
 renderer.setAnimationLoop((now) => {
   draw(Math.min(0.05, (now - last) / 1000))
   last = now
 })
-Object.assign(window, { lab: { open, draw, renderer } })
+Object.assign(window, { lab: { open, draw, renderer, camera, controls } })

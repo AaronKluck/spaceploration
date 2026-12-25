@@ -56,7 +56,7 @@ export const LOOKS: Look[] = [
     trees: { leaf: '#2f8d3c', light: '#a8dc50', leaves: 5200 },
     sea: '#1486c9',
     hills: 1.25,
-    planet: { detail: 0.6, relief: 0.35, roughness: 0.75, clearcoat: 0, air: 1.15, clouds: 0.9 },
+    planet: { detail: 0.6, relief: 0.5, roughness: 0.75, clearcoat: 0, air: 1.15, clouds: 0.9 },
   },
   {
     id: 'c',
@@ -74,6 +74,6 @@ export const LOOKS: Look[] = [
     trees: { leaf: '#1f5a24', light: '#71a52f', leaves: 5200 },
     sea: '#0f6aa6',
     hills: 1.1,
-    planet: { detail: 1, relief: 0.2, roughness: 0.85, clearcoat: 0, air: 0.95, clouds: 1 },
+    planet: { detail: 1, relief: 0.42, roughness: 0.85, clearcoat: 0, air: 0.95, clouds: 1 },
   },
 ]

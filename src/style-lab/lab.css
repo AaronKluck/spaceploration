@@ -10,6 +10,8 @@ canvas {
   display: block;
   width: 100vw;
   height: 100vh;
+  touch-action: none;
+  cursor: grab;
 }
 
 nav {
@@ -20,10 +22,17 @@ nav {
   justify-items: center;
 }
 
-nav p {
+body > p {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  box-sizing: border-box;
   margin: 0;
   padding: 6px 16px;
-  max-width: 640px;
+  max-width: min(860px, 94vw);
+  font-size: 15px;
   text-align: center;
   border-radius: 14px;
   background: #fff8eaf0;
@@ -51,6 +60,22 @@ button.on {
   background: #ffc21f;
 }
 
-.bare nav {
+.bare nav,
+.bare p {
   display: none;
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 14px;
+  }
+
+  button {
+    padding: 8px 11px;
+    border-radius: 12px;
+  }
+
+  .row {
+    gap: 6px;
+  }
 }
