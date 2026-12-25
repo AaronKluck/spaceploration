@@ -1,6 +1,6 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { ALMOST_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
-import { FUEL_STOP } from '../content/place'
+import { ALMOST_LINES, BACK_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
+import { FUEL_STOP, MELT_PROBE } from '../content/place'
 import { isMoon, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
@@ -18,6 +18,7 @@ import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } 
 import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
 import { canVisit, finished, isPlace, missing, moonsOf, nextPlaces, startFor } from './goals'
+import { meltProbe } from './meltProbe'
 import { RealScale } from './realScale'
 import { sunShield } from './sunShield'
 import { flightPath, Trip } from './trip'
@@ -96,6 +97,7 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
+  if (save.earned.includes(MELT_PROBE)) find('europa').group.add(meltProbe())
   if (finished('venus')) find('venus').ball.add(cloudBalloon())
   if (finished('mercury')) find('mercury').group.add(sunShield())
 
@@ -192,7 +194,7 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
 
   function whereNext(): Line[] {
     if (view === 'moons') return [MAP_LINES.moons]
-    return next.length ? next.flatMap((id) => NEXT_LINES[id] ?? []) : [PART_INFO.slingshot.about]
+    return next.length ? next.flatMap((id) => (save.visited.includes(id) && BACK_LINES[id]) || NEXT_LINES[id] || []) : [PART_INFO.slingshot.about]
   }
 
   function sayWhereNext(): void {

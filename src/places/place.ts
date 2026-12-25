@@ -206,7 +206,7 @@ export function placeScreen(id: PlaceId): Screen {
     if (!hasGround(place)) {
       return [
         words && button(done ? words.again : words.first, { name: 'puzzle', id }, !done),
-        moonsOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id }),
+        moonsOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id }, done || !words),
       ]
     }
     return [
@@ -225,10 +225,11 @@ export function placeScreen(id: PlaceId): Screen {
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: place.moonOf }) }, icon('back')),
     el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
     card.root,
-    el('div', { class: done ? 'corner done' : 'corner' }, ...nextButtons()),
+    // Without ground, there are two buttons from the start.
+    el('div', { class: done || !hasGround(place) ? 'corner done' : 'corner' }, ...nextButtons()),
   )
   showSpots()
-  later(500, () => !card.isOpen && !started && say(done ? MAP_LINES.explore : placeLines(id).welcome))
+  later(500, () => !card.isOpen && !started && say(!done ? placeLines(id).welcome : hasGround(place) ? MAP_LINES.explore : MAP_LINES.exploreMoons))
 
   return {
     scene: globe.scene,

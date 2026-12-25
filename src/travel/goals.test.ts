@@ -6,7 +6,7 @@ import { FUEL_STOP, SLINGSHOT } from '../content/place'
 import { hasGround, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
-import { canVisit, missing, moonsOf, nextPlaces, startFor } from './goals'
+import { canVisit, finished, missing, moonsOf, nextPlaces, startFor } from './goals'
 
 const outward: RocketGoal[] = ['moon', 'mars', 'vesta', 'ceres']
 const inward: RocketGoal[] = ['moon', 'venus', 'mercury']
@@ -81,10 +81,27 @@ describe('the way through the solar system', () => {
     expect(startFor(places.jupiter)).toBe('ceres')
     expect(startFor(places.ceres)).toBe('earth')
   })
-  it('swings around Jupiter to places that need the slingshot, which he learns on Europa', () => {
-    finish('europa')
+  it('swings around Jupiter to places that need the slingshot, which he learns at Jupiter', () => {
+    finish('jupiter')
     expect(save.earned).toEqual([SLINGSHOT])
     expect(startFor({ requires: [SLINGSHOT] })).toBe('jupiter')
+  })
+  it('keeps the slingshot in a game saved when Europa gave it, and offers the new prize there', () => {
+    finish(...outward, ...inward)
+    save.visited.push('jupiter', 'europa')
+    save.landed.push('europa')
+    save.earned.push(SLINGSHOT)
+    expect(finished('jupiter')).toBe(true)
+    expect(nextPlaces()).toEqual(['europa'])
+    finish('europa')
+    expect(nextPlaces()).toEqual([])
+  })
+  it('still sends him to the slingshot if he goes to the moons first', () => {
+    finish(...outward, ...inward)
+    save.visited.push('jupiter')
+    expect(nextPlaces()).toEqual(['jupiter', 'europa'])
+    finish('europa')
+    expect(nextPlaces()).toEqual(['jupiter'])
   })
   it('hops from Jupiter to its moons, but only after he has been to Jupiter', () => {
     const moons = moonsOf('jupiter')

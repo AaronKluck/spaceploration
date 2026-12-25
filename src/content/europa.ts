@@ -1,4 +1,4 @@
-import { ICE, SLINGSHOT, type Place } from './place'
+import { ICE, MELT_PROBE, type Place } from './place'
 
 export const europa: Place = {
   id: 'europa',
@@ -108,14 +108,14 @@ export const europa: Place = {
     // No gas: in 2026, the scientists who saw signs of water shooting out of Europa said they are not so sure anymore.
     // https://phys.org/news/2026-05-reconsider-europa-vapor-plumes.html
     twists: ['tough', 'boom'],
-    reward: SLINGSHOT,
-    rewardName: 'Gravity slingshot',
+    reward: MELT_PROBE,
+    rewardName: 'Ice-melting robot',
     steps: [
       'Melt the ice, and look really closely. Could something tiny live in here? Nobody knows yet!',
-      'Turn the rest into fuel, and fly close to Jupiter.',
-      'Jupiter pulls you in, and throws you away super fast. That is a gravity slingshot!',
-      'Two real robots named Voyager did this. Jupiter threw them all the way to Saturn!',
+      'The ice is miles thick, and there could be an ocean under it!',
+      'Scientists have an idea: a hot robot that melts its way down, with tiny swimming robots inside.',
+      'It is only an idea so far. Maybe you will build it!',
     ],
-    source: 'https://science.nasa.gov/learn/basics-of-space-flight/primer/',
+    source: 'https://www.jpl.nasa.gov/news/swarm-of-tiny-swimming-robots-could-look-for-life-on-distant-worlds',
   },
 }

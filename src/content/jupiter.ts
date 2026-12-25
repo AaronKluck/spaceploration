@@ -1,4 +1,4 @@
-import { FUEL_STOP, type Sight } from './place'
+import { FUEL_STOP, SLINGSHOT, type Sight } from './place'
 
 /** The storms with a clue, and the holes in the clouds, are painted in src/world/worlds.ts. */
 const PEARLS = [100, 111, 122, 133, 144, 155, 166, 177]
@@ -89,4 +89,19 @@ export const jupiter: Sight = {
       source: 'https://science.nasa.gov/jupiter/',
     },
   ],
+  puzzle: {
+    kind: 'slingshot',
+    intro: 'Jupiter is so big that it pulls on everything that flies by. That is gravity! Can it bend a probe around the corner?',
+    moons: ['europa', 'io', 'ganymede'],
+    onward: { ball: '#e6c98f', ring: '#cdb387' },
+    reward: SLINGSHOT,
+    rewardName: 'Gravity slingshot',
+    // The speed comes from Jupiter's own trip around the Sun. Both Voyagers did it: see the source.
+    steps: [
+      'Fly past Jupiter, close but not too close. Its gravity pulls you in and bends your path.',
+      'Jupiter is racing around the Sun, so it throws you on, super fast. That is a gravity slingshot!',
+      'Two real robots named Voyager did this. Jupiter threw them all the way to Saturn!',
+    ],
+    source: 'https://science.nasa.gov/learn/basics-of-space-flight/primer/',
+  },
 }

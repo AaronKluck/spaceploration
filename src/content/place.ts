@@ -85,8 +85,17 @@ export interface DigRules extends Prize {
   twists?: DigTwist[]
 }
 
+/** Throw a probe past the planet, so that its gravity bends the path. For big planets made of gas. */
+export interface SlingshotRules extends Prize {
+  kind: 'slingshot'
+  /** The moons that get in the way. */
+  moons: WorldId[]
+  /** The next world, seen far away through the last gate: its color, and the color of its ring. */
+  onward: { ball: string; ring: string }
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules
+export type Puzzle = DigRules | SlingshotRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {
@@ -145,12 +154,13 @@ export interface Treasure {
 export const FUEL_STOP = 'fuelStop' as string as PartKind
 
 /**
- * Earned on Europa. It is not a rocket part either: trips to places that require it start with a swing around Jupiter,
+ * Earned at Jupiter. It is not a rocket part either: trips to places that require it start with a swing around Jupiter,
  * the way the Voyagers got to Saturn.
  */
 export const SLINGSHOT = 'slingshot' as string as PartKind
 
-/** Earned on Jupiter's other moons, just for fun. Nothing needs them yet. */
+/** Earned on Jupiter's moons, just for fun. Nothing needs them yet. */
+export const MELT_PROBE = 'meltProbe' as string as PartKind
 export const SULFUR_BRICKS = 'sulfurBricks' as string as PartKind
 export const ICE_RADAR = 'iceRadar' as string as PartKind
 export const MOON_BASE = 'moonBase' as string as PartKind

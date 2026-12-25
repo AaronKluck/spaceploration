@@ -786,7 +786,7 @@
     "pitch": 1
   },
   "map-europa-open": {
-    "text": "Jupiter has an icy moon named Europa. We can land there! Tap it!",
+    "text": "Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -942,19 +942,19 @@
     "pitch": 1
   },
   "dig-europa-2": {
-    "text": "Turn the rest into fuel, and fly close to Jupiter.",
+    "text": "The ice is miles thick, and there could be an ocean under it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-europa-3": {
-    "text": "Jupiter pulls you in, and throws you away super fast. That is a gravity slingshot!",
+    "text": "Scientists have an idea: a hot robot that melts its way down, with tiny swimming robots inside.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-europa-4": {
-    "text": "Two real robots named Voyager did this. Jupiter threw them all the way to Saturn!",
+    "text": "It is only an idea so far. Maybe you will build it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1669,6 +1669,120 @@
   },
   "map-almost-solar-wings": {
     "text": "You have the fuel stop! But the Sun looks tiny at Jupiter. Get giant solar wings on Mercury first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-jupiter-back": {
+    "text": "Jupiter has something new to try! Can you throw a probe with its gravity? Tap Jupiter!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "place-explore-moons": {
+    "text": "Look around as long as you like! When you are ready to go, tap “Visit a moon!”",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-far": {
+    "text": "Pull back anywhere, and let go! Get the probe through the yellow ring. The dots show how it starts.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-close": {
+    "text": "You did it! The next ring needs a bigger turn. What happens if you fly closer to the planet?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-soft": {
+    "text": "Great shot! Now the ring is way around the corner. What happens if you throw softly?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-onward": {
+    "text": "Wow! Last one! Slip past the moons, and fly on to the next planet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-tap": {
+    "text": "Hold on, and pull back like a slingshot. Then let go!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-planet": {
+    "text": "Sploosh! Right into the clouds! Stay a bit farther away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-moon": {
+    "text": "Bonk! That moon was in the way.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-too-much": {
+    "text": "Whoops, it turned too much! Try flying a bit farther from the planet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-too-little": {
+    "text": "Whee! It didn’t turn enough. Fly closer to the planet, or throw more softly.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-around": {
+    "text": "Round and round it goes! Now it is a tiny moon. Try a harder throw!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-dots": {
+    "text": "See the orange dots? That was your last throw. Now change it just a little!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-empty": {
+    "text": "Uh-oh, no more probes! Here is a bigger box, and bigger rings. Try again!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-again": {
+    "text": "The green dots show what worked before. Can you do it again?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "slingshot-jupiter": {
+    "text": "Jupiter is so big that it pulls on everything that flies by. That is gravity! Can it bend a probe around the corner?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "slingshot-jupiter-1": {
+    "text": "Fly past Jupiter, close but not too close. Its gravity pulls you in and bends your path.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "slingshot-jupiter-2": {
+    "text": "Jupiter is racing around the Sun, so it throws you on, super fast. That is a gravity slingshot!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "slingshot-jupiter-3": {
+    "text": "Two real robots named Voyager did this. Jupiter threw them all the way to Saturn!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
