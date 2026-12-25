@@ -1,6 +1,7 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { LOCKED_LINES, MAP_LINES, NEXT_LINES } from '../content/lines'
-import type { PlaceId } from '../content/places'
+import { LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
+import { FUEL_STOP } from '../content/place'
+import { places, type PlaceId } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
@@ -13,7 +14,8 @@ import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { Belt } from './belt'
 import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
-import { canVisit, isPlace, nextPlace } from './goals'
+import { fuelStop } from './fuelStop'
+import { canVisit, isPlace, nextPlace, startFor } from './goals'
 import { RealScale } from './realScale'
 import { flightPath, Trip } from './trip'
 
@@ -69,6 +71,7 @@ export function map(travelTo?: PlaceId): Screen {
     return { ...body, easy: body.easy.clone().multiply(spread), group, ball, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
+  if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
 
   let view: View = 'easy'
   let morph = 0
@@ -114,7 +117,7 @@ export function map(travelTo?: PlaceId): Screen {
   }
 
   function startTrip(to: PlaceId): void {
-    const a = find('earth')
+    const a = find(startFor(places[to]))
     const b = find(to)
     const path = flightPath(a.easy, a.easySize, b.easy, b.easySize)
     trip = new Trip(scene, save.design, path, puffs)
@@ -130,7 +133,7 @@ export function map(travelTo?: PlaceId): Screen {
   }
 
   if (travelTo) startTrip(travelTo)
-  else later(500, () => say(goal ? NEXT_LINES[goal] : MAP_LINES.done))
+  else later(500, () => say(goal ? NEXT_LINES[goal] : PART_INFO.fuelStop.about))
 
   // ---------- Every frame ----------
 

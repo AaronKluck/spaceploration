@@ -5,7 +5,7 @@ import type { PlaceId } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'ionEngine', { name: string; about: Line }> = {
+export const PART_INFO: Record<PartKind | 'ionEngine' | 'fuelStop', { name: string; about: Line }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
@@ -21,6 +21,10 @@ export const PART_INFO: Record<PartKind | 'ionEngine', { name: string; about: Li
   separator: {
     name: 'Splitter',
     about: line('part-separator', 'A splitter! It drops the empty part, so you get lighter. Put a new engine on top!'),
+  },
+  fuelStop: {
+    name: 'Fuel stop',
+    about: line('part-fuel-stop', 'Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?'),
   },
 }
 
@@ -66,7 +70,6 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
 }
 
 export const MAP_LINES = {
-  done: line('map-done', 'You explored every world we can reach! Where do you want to go again?'),
   mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
@@ -79,7 +82,7 @@ export const HUNT_LINES = {
   intro: line('hunt-intro', 'Photo mission! Turn the world until you see it in the frame. Then press Snap! Wrong pictures use up your film.'),
   hot: line('hunt-hot', 'Ooh, hot! So close! Move just a little.'),
   warm: line('hunt-warm', 'Warm! It is not far from here.'),
-  cold: line('hunt-cold', 'Brr, cold! Try a different side.'),
+  cold: line('hunt-cold', 'Ooh, chilly! Try a different side.'),
   lost: line('hunt-lost', 'Oops! No more film. We have too many pictures of plain old rocks! Here is a bigger roll. Try again!'),
   won: line('hunt-won', 'You did it! You took every picture. Look, a secret spot opened up. Tap it!'),
 } satisfies Record<string, Line>

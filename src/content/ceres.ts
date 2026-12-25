@@ -1,4 +1,4 @@
-import { ICE, type Place } from './place'
+import { FUEL_STOP, ICE, type Place } from './place'
 
 export const ceres: Place = {
   id: 'ceres',
@@ -95,12 +95,13 @@ export const ceres: Place = {
   dig: {
     intro: 'Ceres has salty ice under the ground. Find all of it!',
     treasure: { ...ICE, name: 'salty ice', color: '#e2f6f4' },
-    reward: 'iceFuel',
-    rewardName: 'Ice fuel tank',
+    reward: FUEL_STOP,
+    rewardName: 'Fuel stop',
     steps: [
-      'Melt the salty ice to make salty water.',
-      'Take out the salt. Now the water is clean!',
-      'Zap the water to make more ice fuel. Ceres has so much ice that rockets could fill up here one day!',
+      'Melt the salty ice, and take out the salt.',
+      'Zap the clean water to make ice fuel and oxygen. Fill up the big tanks!',
+      // A real plan, though only on paper: https://arxiv.org/abs/2609.40011
+      'Now Ceres has a fuel stop! Some scientists really want to make fuel here one day.',
     ],
     source: 'https://science.nasa.gov/mission/dawn/science/ceres/',
   },

@@ -149,12 +149,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "map-done": {
-    "text": "You explored every world we can reach! Where do you want to go again?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "map-mystery": {
     "text": "We can’t go there yet. More worlds are coming!",
     "voice": "af_heart",
@@ -534,19 +528,19 @@
     "pitch": 1
   },
   "dig-ceres-1": {
-    "text": "Melt the salty ice to make salty water.",
+    "text": "Melt the salty ice, and take out the salt.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-ceres-2": {
-    "text": "Take out the salt. Now the water is clean!",
+    "text": "Zap the clean water to make ice fuel and oxygen. Fill up the big tanks!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-ceres-3": {
-    "text": "Zap the water to make more ice fuel. Ceres has so much ice that rockets could fill up here one day!",
+    "text": "Now Ceres has a fuel stop! Some scientists really want to make fuel here one day.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -570,7 +564,7 @@
     "pitch": 1
   },
   "hunt-cold": {
-    "text": "Brr, cold! Try a different side.",
+    "text": "Ooh, chilly! Try a different side.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -643,6 +637,12 @@
   },
   "clue-ceres-ice": {
     "text": "Find the darkest crater of all. It is black inside, because the Sun never shines in there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "part-fuel-stop": {
+    "text": "Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

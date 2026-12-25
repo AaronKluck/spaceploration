@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { recipe } from '../builder/advice'
 import { fly, STARTING_PARTS, type Design, type PartKind } from '../builder/rules'
+import { FUEL_STOP } from '../content/place'
 import { places, type PlaceId } from '../content/places'
 import { freshProgress, save } from '../save/save'
-import { canVisit, nextPlace } from './goals'
+import { canVisit, nextPlace, startFor } from './goals'
 
 const order = Object.keys(places) as PlaceId[]
 
@@ -31,6 +32,15 @@ describe('the way through the solar system', () => {
   it('saves the ion engine as earned on Vesta', () => {
     finish('vesta')
     expect(save.earned).toEqual(['ionEngine'])
+  })
+  it('is not done with Ceres until he has built the fuel stop', () => {
+    finish('moon', 'mars', 'vesta')
+    save.landed.push('ceres')
+    expect(nextPlace()).toBe('ceres')
+  })
+  it('leaves from Ceres for places that need the fuel stop, and from Earth for the rest', () => {
+    expect(startFor({ requires: FUEL_STOP })).toBe('ceres')
+    expect(order.map((id) => startFor(places[id]))).toEqual(order.map(() => 'earth'))
   })
   it('gets farther each time', () => {
     const needs = order.map((id) => places[id].need)
