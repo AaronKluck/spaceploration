@@ -354,6 +354,105 @@ body.dragging * {
   opacity: 0.35;
 }
 
+/* How many of this piece are left. */
+.part {
+  position: relative;
+}
+
+.part .left {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  font-size: 17px;
+  line-height: 1;
+  color: #fff;
+  background: var(--text);
+  border-radius: 50%;
+}
+
+.part.full .left {
+  opacity: 0.45;
+}
+
+.stars {
+  display: flex;
+  justify-content: space-between;
+}
+
+.star .line-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  color: #c58a00;
+  fill: var(--go);
+  stroke-width: 1.8;
+  transition:
+    scale 0.4s,
+    fill 0.4s;
+}
+
+.star.out .line-icon {
+  color: #cdb98f;
+  fill: #e6dabd;
+  scale: 0.75;
+}
+
+.stack button .star {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: -6px;
+}
+
+.stack button .star .line-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.stars.won {
+  position: absolute;
+  inset: auto 0 14%;
+  justify-content: center;
+  gap: 18px;
+}
+
+.stars.won .star {
+  animation: arrive-star 0.5s backwards cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+
+.stars.won .star:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.stars.won .star:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.stars.won .line-icon {
+  width: min(120px, 24vw);
+  height: min(120px, 24vw);
+}
+
+@keyframes arrive-star {
+  from {
+    scale: 0;
+    rotate: -90deg;
+  }
+}
+
+.heavy-title,
+.heavy .range-title {
+  display: none;
+}
+
+.heavy .heavy-title {
+  display: block;
+  color: #c0210f;
+}
+
 .stack {
   display: grid;
   gap: 14px;
@@ -924,9 +1023,15 @@ body.dragging * {
   .range-box {
     left: 12px;
     width: 114px;
-    height: 210px;
+    height: 250px;
     padding: 10px 10px 16px;
+    gap: 9px;
     font-size: 14px;
+  }
+
+  .range-box .star .line-icon {
+    width: 29px;
+    height: 29px;
   }
 
   .range-track {

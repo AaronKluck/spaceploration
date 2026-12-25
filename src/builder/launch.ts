@@ -170,13 +170,13 @@ export class Launch {
     this.smoke(dt, this.rocket.position.y < 12 ? 1 : 0.4)
     if (this.boostersOn && this.time > BOOSTERS_DROP_AT) this.dropBoosters()
     if (this.time > this.nextStageAt) this.dropStage()
-    if (this.ionInSpace) this.cruise(dt)
+    if (this.ionInSpace || this.away) this.cruise(dt)
     if (this.time < this.flightEndsAt || this.ionComesNext) return
     if (this.outcome === 'ok') this.away = true
     else this.fallShort()
   }
 
-  /** Nothing up here shows how fast it goes, so it slows down to let the camera keep it in the middle. */
+  /** Nothing out in space shows how fast it goes, so it slows down to let the camera keep it in the middle. */
   private cruise(dt: number): void {
     this.speed = MathUtils.damp(this.speed, 4, 3, dt)
     this.wingsOpen = Math.min(1, this.wingsOpen + dt / WINGS_OPEN_IN)

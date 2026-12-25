@@ -90,7 +90,7 @@
     "pitch": 1
   },
   "out-heavy": {
-    "text": "Rrrrgh! Too heavy! Add boosters, or take something off.",
+    "text": "Rrrrgh! Too heavy! We need more push, or fewer pieces.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -108,13 +108,13 @@
     "pitch": 1
   },
   "short-moon": {
-    "text": "So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!",
+    "text": "So close! We ran out of fuel. Can you fit a bit more?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "short-mars": {
-    "text": "So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!",
+    "text": "So close! Those empty tanks are heavy. What could we drop on the way up?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -126,7 +126,7 @@
     "pitch": 1
   },
   "hangar-mars": {
-    "text": "Mars is far away! Take off the red tanks, and use your new ice fuel.",
+    "text": "Mars is far away, and we only have these pieces. How can we get there?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -379,6 +379,66 @@
   },
   "space-ion": {
     "text": "We’re in space! See the blue glow? It pushes softly, but it can keep going for years!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-moon": {
+    "text": "Every fuel tank needs its own oxygen tank. But with too many, we’re too heavy to fly!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-mars": {
+    "text": "Empty tanks are heavy! Split them off on the way, and light a new engine above.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-vesta": {
+    "text": "Ice fuel takes us the farthest. Burn Mars fuel first, and save the ice fuel for the top!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-ceres": {
+    "text": "The ion engine is weak, but it never gets tired. Let a big engine lift it to space first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hint-add": {
+    "text": "Try this piece next. See where it glows?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hint-remove": {
+    "text": "This piece is in the way. Tap it to take it off!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hint-ready": {
+    "text": "This rocket can make it! Press Launch!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-1": {
+    "text": "We made it! That is one star. Next time, try for more!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-2": {
+    "text": "We made it! Two stars! Great building!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-3": {
+    "text": "Wow, three stars! You worked it out all by yourself!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

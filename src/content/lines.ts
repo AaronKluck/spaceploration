@@ -33,9 +33,23 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
   tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
   ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
-  tooHeavy: line('out-heavy', 'Rrrrgh! Too heavy! Add boosters, or take something off.'),
+  tooHeavy: line('out-heavy', 'Rrrrgh! Too heavy! We need more push, or fewer pieces.'),
   lopsided: line('out-lopsided', 'Whoa! One side pushed harder. Put a booster on the other side too!'),
   wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),
+}
+
+/** "Help me" gives the place's idea first, and then one step at a time. */
+export const HINT_LINES = {
+  add: line('hint-add', 'Try this piece next. See where it glows?'),
+  remove: line('hint-remove', 'This piece is in the way. Tap it to take it off!'),
+  ready: line('hint-ready', 'This rocket can make it! Press Launch!'),
+} satisfies Record<string, Line>
+
+/** How many stars were still lit when he got there. */
+export const STAR_LINES: Record<number, Line> = {
+  1: line('stars-1', 'We made it! That is one star. Next time, try for more!'),
+  2: line('stars-2', 'We made it! Two stars! Great building!'),
+  3: line('stars-3', 'Wow, three stars! You worked it out all by yourself!'),
 }
 
 export const SPACE_LINES = {
@@ -43,13 +57,13 @@ export const SPACE_LINES = {
 } satisfies Record<string, Line>
 
 export const SHORT_LINES: Record<PlaceId, Line> = {
-  moon: line('short-moon', 'So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!'),
-  mars: line('short-mars', 'So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!'),
+  moon: line('short-moon', 'So close! We ran out of fuel. Can you fit a bit more?'),
+  mars: line('short-mars', 'So close! Those empty tanks are heavy. What could we drop on the way up?'),
 }
 
 export const HANGAR_LINES: Record<PlaceId, Line> = {
   moon: line('hangar-moon', 'Let’s build a rocket to the Moon! Drag the pieces over, or just tap them.'),
-  mars: line('hangar-mars', 'Mars is far away! Take off the red tanks, and use your new ice fuel.'),
+  mars: line('hangar-mars', 'Mars is far away, and we only have these pieces. How can we get there?'),
 }
 
 export const MAP_LINES = {

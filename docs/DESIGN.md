@@ -54,13 +54,27 @@ Parts snap onto a vertical stack, with side slots for boosters and fins. No free
 
 Underneath, range uses the real rocket equation with friendly numbers, so staging really helps and heavier rockets really struggle. He only sees a "how far can it go" bar with planets marked on it.
 
+**Each place is a building puzzle** with its own small tray of pieces, in `src/content/trays.ts`. There are always more pieces than he needs, so using everything never works. Each place teaches one idea:
+
+| Place | The idea |
+|---|---|
+| Moon | Every fuel tank needs an oxygen tank, and too many tanks is too heavy |
+| Mars | Drop the empty tanks and light a new engine |
+| Vesta | Save the best fuel for the top (as the real Saturn V did) |
+| Ceres | Let a normal engine lift the ion engine to space |
+
+- Three stars are lit for each place. A crash blows one out, and so does "Show me". The last one always stays lit.
+- "Help me" says the idea, for free. Then it turns into "Show me", which points out one step at a time and always leads to a rocket that works.
+- The distance meter shows what each piece does while he builds, so he can try things before he launches.
+- Each place keeps its own rocket, ready on the pad when he comes back.
+- `puzzle.test.ts` plays every tray with pretend players: tapping at random has to fail nearly always, and following the hints has to work every time.
+
 The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goes very far once in space. The answer is to put it on top of a chemical stage, above a splitter.
 
 - It is one piece with its own xenon gas inside, so it needs no tanks. The real one on NASA's [Dawn](https://science.nasa.gov/mission/dawn/technology/ion-propulsion/) carried its own xenon too, pushed about as hard as a sheet of paper weighs, and ran on sunlight. In space, the solar wings open.
 - On the pad it glows and nothing moves. A bird lands on the nose.
 - It only works after a normal engine has burned. Boosters alone burn out too low.
 - Without a splitter under it, it is only extra weight.
-- "Help me" shows how to use it if there is one on the rocket, or if nothing simpler can reach the place.
 
 Failed launches never destroy a design. He gets it back immediately.
 
