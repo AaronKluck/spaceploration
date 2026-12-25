@@ -158,7 +158,7 @@ export const MAP_LINES = {
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
   // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
   parker: line('map-parker', 'That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!'),
-  real: line('map-real', 'This is how far apart they really are! The planets are too tiny to see, so we drew circles. Slide the map to fly farther out!'),
+  real: line('map-real', 'This is how far apart they really are! The planets are too tiny to see, so each circle is a zoomed-in picture. Slide the map to fly farther out!'),
   // At the speed of Voyager 1: https://science.nasa.gov/mission/voyager/
   nextStar: line('map-next-star', 'Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.'),
   moons: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),

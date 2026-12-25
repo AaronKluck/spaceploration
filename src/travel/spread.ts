@@ -17,8 +17,6 @@ export interface Room {
   bottom: number
 }
 
-/** How wide a circle is, with a little space around it. */
-const CIRCLE = 30
 /** Between a circle and its name, and between two names. */
 const GAP = 8
 
@@ -29,12 +27,12 @@ const STEPS: Spot[] = grid(16, 24)
 
 /**
  * Where the middle of each name goes. The best spot is right under its circle, and otherwise the nearest free one.
- * `tags` holds the middle of each circle and the size of its name. Names also stay off everything in `taken`.
+ * `tags` holds the middle of each circle and the size of its name. Every circle is `circle` wide. Names also stay off everything in `taken`.
  */
-export function spread(tags: Box[], room: Room, taken: Box[] = []): Spot[] {
-  const full = [...taken, ...tags.map(({ x, y }) => ({ x, y, width: CIRCLE, height: CIRCLE }))]
+export function spread(tags: Box[], circle: number, room: Room, taken: Box[] = []): Spot[] {
+  const full = [...taken, ...tags.map(({ x, y }) => ({ x, y, width: circle + 4, height: circle + 4 }))]
   return tags.map(({ x, y, width, height }) => {
-    const best = { x, y: y + CIRCLE / 2 + GAP + height / 2 }
+    const best = { x, y: y + circle / 2 + GAP + height / 2 }
     const tries = STEPS.map((step) => keepInside({ x: best.x + step.x, y: best.y + step.y, width, height }, room))
     const name = tries.find((spot) => !full.some((box) => touches(spot, box))) ?? tries[0]
     full.push({ ...name, width: width + GAP, height: height + GAP })

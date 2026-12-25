@@ -1,10 +1,11 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { el, icon } from '../core/dom'
 import { AU, REAL_WORLDS, SUN_X, type RealWorld } from './bodies'
+import { closeUps } from './closeUps'
 import { spread, type Box, type Spot } from './spread'
 
 /** Space on the left of the Sun when the map opens, and how far past the last world it goes. */
-const LEFT_OF_SUN = 4.5
+const LEFT_OF_SUN = 5
 const PAST_THE_END = AU
 /** Buttons are above and below this part of the screen, in pixels. */
 const TOP = 96
@@ -39,6 +40,7 @@ export class RealMap {
   private width = 1
   private readonly end = Math.max(...REAL_WORLDS.map(({ at }) => at.x)) + PAST_THE_END
   private readonly lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  private readonly pictures = closeUps(REAL_WORLDS.map(({ id }) => id))
   private readonly labels = REAL_WORLDS.map((world) => this.label(world))
   private readonly back = arrow('back', 'Closer to the Sun', () => this.jump(-1))
   private readonly on = arrow('on', 'Farther out', () => this.jump(1))
@@ -99,10 +101,12 @@ export class RealMap {
 
   /** Puts every name near its circle. Up close to Earth, only Earth and the Moon count. */
   place(camera: PerspectiveCamera, closeToEarth: boolean, dt: number): void {
+    this.ui.classList.toggle('near-earth', closeToEarth)
     const shown = this.labels.filter((label) => this.show(label, camera, closeToEarth))
     const tags = shown.map(({ circle, name }) => ({ x: circle.offsetLeft, y: circle.offsetTop, width: name.offsetWidth, height: name.offsetHeight }))
     const arrows = [this.back, this.on].filter((button) => button.offsetWidth).map(boxOf)
-    const names = spread(tags, { width: innerWidth, top: TOP, bottom: innerHeight - (innerWidth > 600 ? BOTTOM : BOTTOM_NARROW) }, arrows)
+    const circle = shown[0]?.circle.offsetWidth ?? 0
+    const names = spread(tags, circle, { width: innerWidth, top: TOP, bottom: innerHeight - (innerWidth > 600 ? BOTTOM : BOTTOM_NARROW) }, arrows)
     shown.forEach((label, i) => connect(label, tags[i], names[i], dt))
   }
 
@@ -124,7 +128,11 @@ export class RealMap {
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line')
     this.lines.append(line)
     const name = el('div', { class: 'real-name' }, el('b', {}, world.name), world.time && el('span', {}, world.time))
-    return { world, circle: el('i', { class: 'real-circle' }), name, line, offset: null }
+    const picture = el('img')
+    picture.src = this.pictures.get(world.id)!
+    picture.alt = ''
+    const circle = el('i', { class: 'real-circle' }, picture)
+    return { world, circle, name, line, offset: null }
   }
 }
 
@@ -137,7 +145,9 @@ function connect(label: Label, circle: Spot, name: Spot, dt: number): void {
   const y = circle.y + offset.y
   label.name.style.left = `${x}px`
   label.name.style.top = `${y}px`
-  const ends = { x1: circle.x, y1: circle.y, x2: x, y2: y }
+  // The line starts at the circle's edge, so that it does not cross what is inside.
+  const edge = label.circle.offsetWidth / 2 / Math.hypot(offset.x, offset.y)
+  const ends = { x1: circle.x + offset.x * edge, y1: circle.y + offset.y * edge, x2: x, y2: y }
   for (const [key, value] of Object.entries(ends)) label.line.setAttribute(key, `${value}`)
 }
 
