@@ -1,5 +1,5 @@
 import { PART_INFO } from '../content/lines'
-import { places, type PlaceId } from '../content/places'
+import { places, type Place, type PlaceId } from '../content/places'
 import { el, icon } from '../core/dom'
 import { followPress } from '../core/engine'
 import { go } from '../core/router'
@@ -10,6 +10,8 @@ import { thumbnail } from './thumbnails'
 
 /** The top of the distance meter is a bit past the farthest place. */
 const RANGE_BAR_TOP = 1.2 * Math.max(...Object.values(places).map((place) => place.need))
+/** How far apart two names on the meter must be, as a part of its height. */
+const NAME_GAP = 0.14
 
 interface Actions {
   add(kind: PartKind): void
@@ -125,8 +127,9 @@ function partButton(kind: PartKind, actions: Actions): HTMLButtonElement {
 }
 
 function rangeMeter(target: PlaceId, fill: HTMLElement): HTMLElement {
+  const named = placesToName(target)
   const marks = Object.values(places).map((place) => {
-    const mark = el('div', { class: `range-mark ${place.id === target ? 'goal' : ''}` }, place.name)
+    const mark = el('div', { class: `range-mark ${place.id === target ? 'goal' : ''}` }, named.includes(place) && place.name)
     mark.style.bottom = `${(place.need / RANGE_BAR_TOP) * 100}%`
     return mark
   })
@@ -136,4 +139,13 @@ function rangeMeter(target: PlaceId, fill: HTMLElement): HTMLElement {
     el('div', { class: 'range-track' }, fill),
     ...marks,
   )
+}
+
+/** Some places are nearly as far as each other. The goal always gets its name, and others only if there is room. */
+function placesToName(target: PlaceId): Place[] {
+  const named = [places[target]]
+  for (const place of Object.values(places)) {
+    if (named.every((other) => Math.abs(other.need - place.need) > NAME_GAP * RANGE_BAR_TOP)) named.push(place)
+  }
+  return named
 }

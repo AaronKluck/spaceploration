@@ -407,6 +407,8 @@ body.dragging * {
   position: absolute;
   left: 30px;
   padding-left: 22px;
+  /* The same height with or without a name, so the line stays in the middle. */
+  min-height: 1.4em;
   white-space: nowrap;
   transform: translateY(50%);
 }
