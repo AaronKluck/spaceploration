@@ -73,6 +73,7 @@ export const mars: Place = {
   dig: {
     intro: 'Mars has ice under the ground too! Find all the ice.',
     treasure: ICE,
+    twists: ['tough'],
     reward: 'marsFuel',
     rewardName: 'Mars fuel tank',
     steps: [

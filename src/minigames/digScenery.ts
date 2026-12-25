@@ -1,22 +1,13 @@
-import { BoxGeometry, BufferGeometry, Group, type Mesh } from 'three'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { BoxGeometry, Group, type Mesh } from 'three'
 import type { PlaceId, World } from '../content/places'
 import { once } from '../core/once'
 import { grainByPlace, paint, solid } from '../world/paint'
-import { bumps, roughen, stones, terrain } from '../world/terrain'
+import { bumps, stones, terrain } from '../world/terrain'
 import { COLS, ROWS } from './digBoard'
 
 /** Height of the ground beside the puzzle. */
 export const TOP = 1.4
 const WIDE = 40
-const SHAPES = 5
-
-/** A chunk of rock that fills one square. There are a few shapes, so neighbors look different. */
-export const blockShape = (which: number): BufferGeometry =>
-  once(`dig-block-${which % SHAPES}`, () => {
-    const shape = roughen(new RoundedBoxGeometry(0.94, 0.94, 0.94, 9, 0.14), 0.075, 2.2, which * 9)
-    return grainByPlace(shape, 1.5, which * 0.37)
-  })
 
 /** Solid ground around the puzzle, with a dark cave behind it. */
 export const surroundings = (id: PlaceId, world: World): Group =>
