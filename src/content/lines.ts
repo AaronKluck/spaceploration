@@ -92,6 +92,7 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
 
 export const MAP_LINES = {
   explore: line('place-explore', 'Look around as long as you like! When you are ready to go, tap “Where next?”'),
+  visited: line('map-visited', 'You have been here before! Do you want to visit, or build a rocket?'),
   mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
