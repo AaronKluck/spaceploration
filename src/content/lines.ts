@@ -63,4 +63,10 @@ export const LAND_LINES = {
 export const DIG_LINES = {
   buried: line('dig-buried', 'You have to dig down to that one first!'),
   hint: line('dig-hint', 'Look for the sparkle!'),
+  tough: line('dig-tough', 'Tough rock! Hit it again!'),
+  boomBoxes: line('dig-boom-boxes', 'See the red boom boxes? Dig to one and tap it!'),
+  kaboom: line('dig-kaboom', 'Kaboom! That broke everything around it!'),
+  gas: line('dig-gas', 'Careful! Some blocks are puffing gas. Dig around those!'),
+  whoosh: line('dig-whoosh', 'Whoosh! The gas blew dirt back in. Dig around the puffy blocks!'),
+  gasGone: line('dig-gas-gone', 'Whoosh! That was the last of the gas. Now you can dig anywhere!'),
 } satisfies Record<string, Line>

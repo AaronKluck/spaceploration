@@ -358,5 +358,41 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "dig-tough": {
+    "text": "Tough rock! Hit it again!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-boom-boxes": {
+    "text": "See the red boom boxes? Dig to one and tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-kaboom": {
+    "text": "Kaboom! That broke everything around it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-gas": {
+    "text": "Careful! Some blocks are puffing gas. Dig around those!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-whoosh": {
+    "text": "Whoosh! The gas blew dirt back in. Dig around the puffy blocks!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-gas-gone": {
+    "text": "Whoosh! That was the last of the gas. Now you can dig anywhere!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

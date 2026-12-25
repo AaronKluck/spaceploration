@@ -44,6 +44,8 @@ export interface Place {
   dig: {
     intro: string
     treasure: Treasure
+    /** What makes digging here special. Leave it out for a plain dig. */
+    twists?: DigTwist[]
     reward: FuelKind
     rewardName: string
     /** How the treasure becomes the reward. */
@@ -51,6 +53,14 @@ export interface Place {
     source: string
   }
 }
+
+/**
+ * - `tough`: one layer of hard rock that takes two taps.
+ * - `boom`: buried boom boxes that blow up everything around them.
+ * - `gas`: blocks that blow dirt back into the holes. Dig around them. Only for places where gas
+ *   really shoots out of the ground, or where scientists think it could.
+ */
+export type DigTwist = 'tough' | 'boom' | 'gas'
 
 /** What a place is like to stand on. */
 export interface World {
