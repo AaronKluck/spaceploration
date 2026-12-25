@@ -1,4 +1,4 @@
-import { Vector3, type Material, type Object3D, type Scene } from 'three'
+import { MathUtils, Vector3, type Material, type Object3D, type Scene } from 'three'
 import { calm } from '../core/engine'
 import { quality } from '../core/quality'
 import { Debris, Puffs } from '../world/effects'
@@ -25,6 +25,10 @@ export class DigEffects {
   private jetLeft = 0
   private shakeLeft = 0
   private toss = { speed: 0, age: 0 }
+  /** The astronaut flops over when the drill runs out. */
+  fainted = false
+  /** 0 is standing, 1 is flat on the ground. */
+  private lying = 0
 
   constructor(
     private readonly scene: Scene,
@@ -51,6 +55,12 @@ export class DigEffects {
 
   glitter(at: Vector3, color: string): void {
     this.puffs.burst(at, 12, 2.4, 0.2, [color, '#ffffff'], 0.9)
+  }
+
+  /** The drill gives up. */
+  fizzle(): void {
+    this.puffs.burst(this.home, 14, 2, 0.5, ['#5a5560', '#8a8590'], 1.2)
+    this.fainted = true
   }
 
   /** A few sparkles, for a hint. */
@@ -88,9 +98,10 @@ export class DigEffects {
     const part = (age * GRAVITY) / (2 * speed)
     const flying = part < 1
     const tumble = flying && speed > 5
-    this.buddy.position.y = this.home.y + (flying ? speed * age * (1 - part) : cheer)
+    this.buddy.position.y = this.home.y + (flying ? speed * age * (1 - part) : cheer + 0.3 * this.lying)
     this.buddy.position.x = this.home.x + (tumble ? Math.sin(part * Math.PI) * 1.2 : 0)
-    this.buddy.rotation.z = tumble ? -part * Math.PI * 2 : 0
+    this.lying = MathUtils.damp(this.lying, this.fainted ? 1 : 0, 7, dt)
+    this.buddy.rotation.z = tumble ? -part * Math.PI * 2 : -1.5 * this.lying
   }
 
   /** How far to move the camera this frame, to shake it. */

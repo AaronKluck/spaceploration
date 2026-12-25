@@ -1,4 +1,20 @@
-import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, Group, Shape, SphereGeometry, TorusGeometry, Vector2, Vector3, type BufferGeometry, type Mesh } from 'three'
+import {
+  BoxGeometry,
+  CircleGeometry,
+  Color,
+  CylinderGeometry,
+  ExtrudeGeometry,
+  Float32BufferAttribute,
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  Shape,
+  SphereGeometry,
+  TorusGeometry,
+  Vector2,
+  Vector3,
+  type BufferGeometry,
+} from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { once } from '../core/once'
@@ -6,12 +22,22 @@ import { COLORS, grainByPlace, mix, paint, solid } from '../world/paint'
 import { roughen } from '../world/terrain'
 import type { Cell } from './digBoard'
 
-/** What each kind of block looks like. The first piece of every block is its rock, which shows the clue. */
+/** What each kind of block looks like. The first piece of every block is its rock. */
 
 const SHAPES = 5
 /** Just in front of the rough face of a block. */
 const FACE = 0.53
 const DARK = '#14101c'
+/** Tough rock is mixed with this, so it is much darker than the soil around it. */
+const TOUGH = '#1d1c28'
+/** Where the lights go on a panel, like the dots on dice. */
+const DOTS: [number, number][][] = [
+  [],
+  [[0, 0]],
+  [[-0.12, 0], [0.12, 0]],
+  [[0, 0.11], [-0.12, -0.1], [0.12, -0.1]],
+  [[-0.12, 0.12], [0.12, 0.12], [-0.12, -0.12], [0.12, -0.12]],
+]
 /** Jagged lines out from the middle, thinner toward the edge: from x, y to x, y, and how thick. */
 const CRACKS: [number, number, number, number, number][] = [
   [0, 0, 0.14, 0.17, 0.065],
@@ -32,16 +58,13 @@ export function makeBlock(cell: Cell, soil: string): Group {
   g.userData.cell = cell
   const which = cell.row * 3 + cell.col
   if (cell.kind === 'boom') g.add(...boomBox())
-  else if (cell.kind === 'tough') g.add(solid(toughShape(which), paint(rockColor(cell, soil), 'rock')))
+  else if (cell.kind === 'tough') g.add(solid(toughShape(which), paint(mix(soil, TOUGH, 0.7), 'rock')))
   else g.add(solid(blockShape(which), paint(soil, 'rock')))
   if (cell.kind === 'gas') g.add(...gasHoles(soil))
   // Small parts sit on the block, so their shadows would not show. Skipping them saves work.
   for (const part of g.children.slice(1)) part.castShadow = false
   return g
 }
-
-/** Tough rock is much darker than the soil around it. */
-export const rockColor = (cell: Cell, soil: string): string => (cell.kind === 'tough' ? mix(soil, '#1d1c28', 0.7) : soil)
 
 /** A chunk of rock that fills one square. There are a few shapes, so neighbors look different. */
 const blockShape = (which: number): BufferGeometry =>
@@ -58,6 +81,25 @@ const toughShape = (which: number): BufferGeometry =>
     faceted.computeVertexNormals()
     return grainByPlace(faceted, 0.8, which * 0.37)
   })
+
+/** A little screen with one light for each treasure that touches the block. */
+export const lightPanel = (count: number, color: string): Mesh =>
+  new Mesh(once(`dig-panel-${count}-${color}`, () => panelShape(count, color)), once('dig-panel', () => new MeshBasicMaterial({ vertexColors: true, toneMapped: false })))
+
+function panelShape(count: number, color: string): BufferGeometry {
+  return mergeGeometries([
+    tinted(new RoundedBoxGeometry(0.56, 0.56, 0.05, 4, 0.024), count ? '#8d95a8' : '#5a5f6e'),
+    tinted(new RoundedBoxGeometry(0.5, 0.5, 0.05, 4, 0.024).translate(0, 0, 0.006), DARK),
+    ...DOTS[count].map(([x, y]) => tinted(new CircleGeometry(0.095, 24).translate(x, y, 0.035).toNonIndexed(), color)),
+  ])
+}
+
+/** Gives a whole shape one color, so many colors can be drawn at once. */
+function tinted(shape: BufferGeometry, color: string): BufferGeometry {
+  const c = new Color(color)
+  const colors = Array.from({ length: shape.getAttribute('position').count }, () => [c.r, c.g, c.b]).flat()
+  return shape.setAttribute('color', new Float32BufferAttribute(colors, 3))
+}
 
 /** Shows that tough rock was hit once. The pale edge makes it stand out on dark rock. */
 export function crack(): Group {

@@ -72,13 +72,13 @@ Five reusable types, dressed differently per place. We do not build one-off game
 
 **Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses.
 
-Digging has three, picked with `dig.twists` in the place file:
+In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. On top of that, digging has three twists, picked with `dig.twists` in the place file:
 
 | Twist | What happens | Good for |
 |---|---|---|
 | `tough` | One layer of hard rock takes two taps | Mars, and anywhere rocky or frozen hard |
-| `boom` | Boom boxes blow up everything around them, and set each other off | Asteroids |
-| `gas` | Puffing blocks blow dirt back into the holes. Dig around them. After two, the gas runs out | Only where gas really shoots out, or scientists think it could |
+| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids |
+| `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could |
 
 | Type | Examples |
 |---|---|

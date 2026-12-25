@@ -1,85 +1,110 @@
 import { describe, expect, it } from 'vitest'
 import type { DigTwist } from '../content/place'
 import { places } from '../content/places'
-import { blast, calmGas, gasLeft, hit, nearTreasure, TREASURES, newBoard, nextTreasure, reachable, whoosh, type Board, type Cell } from './digBoard'
+import { around, blast, buried, emptyBoard, GAS_DRAIN, hit, lights, reachable, touching, whoosh, type Board, type Cell } from './digBoard'
+import { deal, type Deal } from './digDeal'
+import { planDig, strike, workOut } from './digThinking'
 
 const MIXES: DigTwist[][] = [[], ['tough'], ['boom'], ['gas'], ['tough', 'boom'], ['tough', 'gas'], ['boom', 'gas'], ['tough', 'boom', 'gas']]
-const count = (board: Board, kind: Cell['kind']) => board.flat().filter((c) => c.kind === kind).length
-const beside = (a: Cell, b: Cell) => a !== b && Math.abs(a.row - b.row) <= 1 && Math.abs(a.col - b.col) <= 1
+const GAMES = 150
 const pick = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)]
+const count = (board: Board, kind: Cell['kind']) => board.flat().filter((c) => c.kind === kind).length
+const choices = (board: Board) => board.flat().filter((c) => reachable(board, c))
 
-/** Plays like the real game until all the treasure is found. Returns how many taps it took. */
-function play(board: Board, choose: (choices: Cell[]) => Cell): number {
-  let whooshes = 0
-  for (let taps = 0; taps < 200; taps++) {
-    if (!nextTreasure(board)) return taps
-    const cell = choose(board.flat().filter((c) => reachable(board, c)))
-    if (cell.kind === 'boom') {
-      const boxes = [cell]
-      while (boxes.length) boxes.push(...blast(board, boxes.pop()!).boxes)
-    } else if (hit(cell) && cell.kind === 'gas') {
-      whoosh(board, cell)
-      calmGas(board, ++whooshes)
-    }
-  }
-  return Infinity
+type Player = (board: Board, treasures: number) => Cell
+
+/** Uses only what is on the screen: works out where the treasure is, then plans the shortest dig. */
+const thinker: Player = (board, treasures) => planDig(board, [...workOut(board, treasures)].filter((c) => !c.open))[0]
+/** Taps anything. */
+const guesser: Player = (board) => pick(choices(board))
+/** Taps anything that touches a lit panel, without working out which one it is. */
+const halfThinker: Player = (board) => {
+  const near = choices(board).filter((c) => !c.scanned && touching(board, c).some((n) => n.scanned && lights(board, n) > 0))
+  return pick(near.length ? near : choices(board))
 }
 
-describe('dig board', () => {
-  it('always hides the right amount of treasure, below the surface and spread out', () => {
-    for (let i = 0; i < 500; i++) {
-      const board = newBoard(pick(MIXES))
-      expect(board.flat().filter((c) => c.treasure)).toHaveLength(TREASURES)
-      expect(board[0].some((c) => c.treasure)).toBe(false)
-      for (const row of board) row.forEach((c, x) => expect(c.treasure && row[x + 1]?.treasure).toBeFalsy())
+/** Plays one round like the real game. True if all the treasure was found before the battery ran out. */
+function wins({ board, treasures, battery }: Deal, next: Player): boolean {
+  while (battery > 0 && buried(board).length) {
+    const cell = next(board, treasures)
+    battery--
+    if (!strike(board, cell) || cell.kind !== 'gas') continue
+    battery -= GAS_DRAIN
+    whoosh(board, cell)
+  }
+  return !buried(board).length
+}
+
+const winRate = (twists: DigTwist[], player: Player, misses = 0): number =>
+  Array.from({ length: GAMES }, () => wins(deal(twists, misses), player)).filter(Boolean).length / GAMES
+
+describe.each(MIXES.map((twists) => [twists.join(' + ') || 'plain', twists] as const))('a %s dig', (_, twists) => {
+  it('can always be won by following the lights', () => expect(winRate(twists, thinker)).toBe(1))
+  it('is usually lost by tapping at random', () => expect(winRate(twists, guesser)).toBeLessThan(0.05))
+  it('is usually lost by tapping near lights without thinking', () => expect(winRate(twists, halfThinker)).toBeLessThan(0.25))
+
+  it('is dealt fairly', () => {
+    for (let i = 0; i < GAMES; i++) {
+      const { board, treasures } = deal(twists)
+      expect(buried(board)).toHaveLength(treasures)
+      expect(workOut(board, treasures)).toEqual(new Set(buried(board)))
+      expect(board[0].some((c) => c.treasure || c.kind !== 'plain')).toBe(false)
+      expect(buried(board).some((c) => c.scanned || c.kind === 'boom' || c.kind === 'gas')).toBe(false)
+      for (const c of board.flat().filter((c) => c.kind === 'gas')) expect(around(board, c).some((n) => n.kind === 'gas')).toBe(false)
     }
+  })
+})
+
+describe('dig rules', () => {
+  it('Moon is plain, and Mars only has tough rock', () => {
+    expect(places.moon.dig.twists).toBeUndefined()
+    expect(places.mars.dig.twists).toEqual(['tough'])
+    expect(count(deal().board, 'plain')).toBe(deal().board.flat().length)
+  })
+
+  it('gives more battery after every miss, until even guessing works', () => {
+    expect(winRate([], guesser, 15)).toBeGreaterThan(0.9)
   })
 
   it('can only be dug from the surface down', () => {
-    const board = newBoard()
+    const board = emptyBoard()
     expect(board[0].every((c) => reachable(board, c))).toBe(true)
     expect(reachable(board, board[1][3])).toBe(false)
-    board[0][3].open = true
+    hit(board[0][3])
     expect(reachable(board, board[1][3])).toBe(true)
     expect(reachable(board, board[0][3])).toBe(false)
   })
 
-  it('shows frost beside treasure, and points at treasure that is left', () => {
-    const board = newBoard()
-    const treasure = nextTreasure(board)!
-    expect(nearTreasure(board, board[treasure.row - 1][treasure.col])).toBe(true)
-    for (const c of board.flat()) c.open = true
-    expect(nextTreasure(board)).toBeUndefined()
-  })
-})
-
-describe('dig twists', () => {
-  it('are not there unless a place asks for them', () => {
-    expect(count(newBoard(), 'plain')).toBe(newBoard().flat().length)
-    expect(places.moon.dig.twists).toBeUndefined()
-    expect(places.mars.dig.twists).toEqual(['tough'])
+  it('counts treasure on the four sides, found or not, and shows the count in every hole', () => {
+    const board = emptyBoard()
+    for (const c of [board[1][2], board[2][3], board[2][1]]) c.treasure = true
+    expect(lights(board, board[1][3])).toBe(2)
+    expect(lights(board, board[2][2])).toBe(3)
+    hit(board[1][2])
+    expect(lights(board, board[1][3])).toBe(2)
+    hit(board[1][3])
+    expect([board[1][2].scanned, board[1][3].scanned]).toEqual([false, true])
   })
 
-  it('never sit on the surface, and boom boxes and gas never hide treasure', () => {
-    for (let i = 0; i < 500; i++) {
-      const board = newBoard(['tough', 'boom', 'gas'])
-      expect(board[0].every((c) => c.kind === 'plain')).toBe(true)
-      expect(count(board, 'boom')).toBe(3)
-      expect(count(board, 'gas')).toBeGreaterThan(0)
-      expect(board.flat().some((c) => c.treasure && (c.kind === 'boom' || c.kind === 'gas'))).toBe(false)
-    }
+  it('does not claim to know more than the lights say', () => {
+    const board = emptyBoard()
+    board[2][3].treasure = true
+    board[1][3].scanned = true
+    expect(workOut(board, 1).size).toBe(0)
+    for (const c of [board[0][3], board[1][2], board[1][4]]) c.scanned = true
+    expect(workOut(board, 1)).toEqual(new Set([board[2][3]]))
   })
 
   it('tough rock cracks, then breaks', () => {
-    const cell = newBoard(['tough'])[2][0]
+    const cell = Object.assign(emptyBoard()[2][0], { kind: 'tough' })
     expect([hit(cell), cell.cracked, cell.open]).toEqual([false, true, false])
     expect(hit(cell)).toBe(true)
   })
 
   it('a boom box breaks everything around it, even tough rock and gas, but leaves other boxes to go off next', () => {
-    const board = newBoard()
-    const box = Object.assign(board[1][3], { kind: 'boom', treasure: false })
-    const next = Object.assign(board[1][4], { kind: 'boom', treasure: false })
+    const board = emptyBoard()
+    const box = Object.assign(board[1][3], { kind: 'boom' })
+    const next = Object.assign(board[1][4], { kind: 'boom' })
     board[2][3].kind = 'tough'
     board[2][2].kind = 'gas'
     const { broken, boxes } = blast(board, box)
@@ -89,37 +114,13 @@ describe('dig twists', () => {
     expect(next.open).toBe(false)
   })
 
-  it('gas fills up to three holes, never on top of found treasure, and runs out after two whooshes', () => {
-    const board = newBoard()
-    for (const c of board.flat()) Object.assign(c, { open: true, treasure: false })
+  it('gas fills up to three holes, but never covers found treasure', () => {
+    const board = emptyBoard()
     board[0][2].treasure = true
+    for (const c of board.flat()) c.open = true
     const filled = whoosh(board, board[1][3])
     expect(filled).toHaveLength(3)
     expect(filled).not.toContain(board[0][2])
-    expect(filled.every((c) => !c.open && beside(c, board[1][3]))).toBe(true)
-
-    const other = newBoard(['gas'])
-    expect(calmGas(other, 1)).toEqual([])
-    calmGas(other, 2)
-    expect(count(other, 'gas')).toBe(0)
-    expect(gasLeft(other)).toBe(false)
-  })
-})
-
-describe('every board can be finished', () => {
-  /** The worst way to play: into every gas block he can reach. */
-  const gasFirst = (choices: Cell[]) => choices.find((c) => c.kind === 'gas') ?? pick(choices)
-
-  it.each(MIXES.map((twists) => [twists.join(' + ') || 'plain', twists] as const))('%s', (_, twists) => {
-    for (let i = 0; i < 300; i++) {
-      expect(play(newBoard(twists), pick)).toBeLessThan(100)
-      expect(play(newBoard(twists), gasFirst)).toBeLessThan(100)
-    }
-  })
-
-  it('without ever touching a gas block', () => {
-    for (let i = 0; i < 500; i++) {
-      expect(play(newBoard(['tough', 'gas']), (choices) => pick(choices.filter((c) => c.kind !== 'gas')))).toBeLessThan(100)
-    }
+    expect(filled.every((c) => !c.open && around(board, board[1][3]).includes(c))).toBe(true)
   })
 })

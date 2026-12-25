@@ -69,7 +69,7 @@ export const moon: Place = {
     landed: 'Perfect landing! Tap the astronaut to jump. On the Moon, you can jump super high!',
   },
   dig: {
-    intro: 'There is real ice hiding on the Moon! Tap the blocks to dig. Frosty blue blocks mean ice is close.',
+    intro: 'There is real ice hiding on the Moon! Dig it up before your drill runs out of battery!',
     treasure: ICE,
     reward: 'iceFuel',
     rewardName: 'Ice fuel tank',

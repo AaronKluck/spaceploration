@@ -63,10 +63,11 @@ export const LAND_LINES = {
 export const DIG_LINES = {
   buried: line('dig-buried', 'You have to dig down to that one first!'),
   hint: line('dig-hint', 'Look for the sparkle!'),
-  tough: line('dig-tough', 'Tough rock! Hit it again!'),
-  boomBoxes: line('dig-boom-boxes', 'See the red boom boxes? Dig to one and tap it!'),
+  lights: line('dig-lights', 'See the lights? One light means one treasure is touching that block. Two lights mean two! Dark means none.'),
+  tough: line('dig-tough', 'Tough rock! That takes two hits.'),
+  boomBoxes: line('dig-boom-boxes', 'See the red boom boxes? One tap breaks lots of blocks. That saves battery!'),
   kaboom: line('dig-kaboom', 'Kaboom! That broke everything around it!'),
-  gas: line('dig-gas', 'Careful! Some blocks are puffing gas. Dig around those!'),
-  whoosh: line('dig-whoosh', 'Whoosh! The gas blew dirt back in. Dig around the puffy blocks!'),
-  gasGone: line('dig-gas-gone', 'Whoosh! That was the last of the gas. Now you can dig anywhere!'),
+  gas: line('dig-gas', 'Careful! Blocks that puff gas drain your battery. Dig around those!'),
+  whoosh: line('dig-whoosh', 'Whoosh! The gas drained your battery and blew dirt back in!'),
+  empty: line('dig-empty', 'Bzzzt! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!'),
 } satisfies Record<string, Line>

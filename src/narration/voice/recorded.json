@@ -264,7 +264,7 @@
     "pitch": 1
   },
   "dig-moon": {
-    "text": "There is real ice hiding on the Moon! Tap the blocks to dig. Frosty blue blocks mean ice is close.",
+    "text": "There is real ice hiding on the Moon! Dig it up before your drill runs out of battery!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -360,13 +360,13 @@
     "pitch": 1
   },
   "dig-tough": {
-    "text": "Tough rock! Hit it again!",
+    "text": "Tough rock! That takes two hits.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-boom-boxes": {
-    "text": "See the red boom boxes? Dig to one and tap it!",
+    "text": "See the red boom boxes? One tap breaks lots of blocks. That saves battery!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -378,19 +378,25 @@
     "pitch": 1
   },
   "dig-gas": {
-    "text": "Careful! Some blocks are puffing gas. Dig around those!",
+    "text": "Careful! Blocks that puff gas drain your battery. Dig around those!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-whoosh": {
-    "text": "Whoosh! The gas blew dirt back in. Dig around the puffy blocks!",
+    "text": "Whoosh! The gas drained your battery and blew dirt back in!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
-  "dig-gas-gone": {
-    "text": "Whoosh! That was the last of the gas. Now you can dig anywhere!",
+  "dig-lights": {
+    "text": "See the lights? One light means one treasure is touching that block. Two lights mean two! Dark means none.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-empty": {
+    "text": "Bzzzt! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
