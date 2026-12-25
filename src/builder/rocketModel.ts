@@ -80,10 +80,10 @@ function finShapes(): BufferGeometry {
   return mergeGeometries(all)
 }
 
-type Badge = keyof typeof TANK_COLORS
+export type Badge = keyof typeof TANK_COLORS
 
 /** A round picture on the front of each tank, so parts differ by more than color. */
-function badgeMaterial(kind: Badge): MeshPhysicalMaterial {
+export function badgeMaterial(kind: Badge): MeshPhysicalMaterial {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 256
   const c = canvas.getContext('2d')!
