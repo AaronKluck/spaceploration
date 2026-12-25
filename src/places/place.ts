@@ -54,18 +54,18 @@ export function placeScreen(id: PlaceId): Screen {
     progress.textContent = found === place.facts.length ? 'You found them all!' : `${found} of ${place.facts.length} found`
   }
 
-  /** A spot he can see and tap. */
+  /** A spot he can see and tap. Tapping it again says it again. */
   function visit(fact: Fact): void {
     play(isFound(fact) ? 'tap' : 'sparkle')
     if (!hunting) remember(save.found, fact.id)
     showSpots()
-    tell(fact, el('button', { class: 'go', onclick: () => speak(factLine(fact)) }, 'Say it again'))
+    tell(fact)
   }
 
-  function tell(fact: Fact, button: HTMLElement): void {
+  function tell(fact: Fact): void {
     globe.turnTo(onSurface(id, fact.lat, fact.lon))
     globe.aside = true
-    card.openFact(fact, button)
+    card.openFact(fact, started && hunting && closeButton(hunt.won ? 'All done!' : 'Next clue'))
     camera.show('card')
     spots.get(fact)?.classList.add('open')
     quiet()
@@ -132,7 +132,7 @@ export function placeScreen(id: PlaceId): Screen {
     clearMisses()
     if (hunt.won) keep()
     showSpots()
-    tell(fact, closeButton(hunt.won ? 'All done!' : 'Next clue'))
+    tell(fact)
   }
 
   function lose(): void {

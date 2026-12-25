@@ -14,13 +14,13 @@ export class Card {
     return !this.root.hidden
   }
 
-  open(title: string, ...inside: Node[]): void {
+  open(title: string, ...inside: (Node | false)[]): void {
     const close = el('button', { class: 'close', label: 'Close', onclick: () => this.close() }, icon('close'))
-    this.root.replaceChildren(el('header', {}, el('h2', {}, title), close), ...inside)
+    this.root.replaceChildren(el('header', {}, el('h2', {}, title), close), ...inside.filter((n) => !!n))
     this.root.hidden = false
   }
 
-  openFact({ title, level, text }: Fact, button: HTMLElement): void {
+  openFact({ title, level, text }: Fact, button: HTMLElement | false): void {
     const { icon: mark, label } = TRUTH[level]
     this.open(title, el('p', { class: 'badge', 'data-level': level }, el('span', { class: 'icon' }, mark), label), el('p', {}, text), button)
   }
