@@ -127,10 +127,27 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |
 | Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
 | Rover route (being built) | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
-| Mirrors (being built) | Mercury, instead of digging | Some craters there never see the Sun |
+| Mirrors | Mercury, instead of digging | Some craters there never see the Sun, and there is ice in them |
 | Balloon ride (being built) | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot (being built) | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
+
+**Mirrors** (`src/minigames/mirrors.ts`): a Sun catcher on the crater wall sends a beam onto the dark floor. He puts down a few mirrors so that one flash touches all the ice.
+
+- One tap puts a mirror on a square, the next one turns it, and the next takes it away. Rocks stop the light. Ice lets it through.
+- A thin light always shows the way up to the second mirror. After that he has to work it out himself. Then he presses Shine! and the real light runs along the mirrors.
+- There are three flashes for each crater, so the ice stays cold. After a flash the thin light remembers the whole way, until he moves a mirror.
+- Mercury has three craters, with one, two and three mirrors (`craters` in the place file). Every mirror is needed.
+- Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater, and the thin light shows one more bounce for every miss. Once it shows everything, a yellow ring marks a square for a mirror.
+- The mirrors are our own idea. Never say or suggest that a real robot did this.
+- Only for worlds with real ice in craters that are always dark.
+
+| Pretend player (20,000 games) | Whole puzzle, no crater lost |
+|---|---|
+| Thinks all the way | 100% |
+| Plans one mirror at a time | 44% |
+| Puts mirrors in the light without looking ahead | 0.1% |
+| Taps at random | 0% |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 

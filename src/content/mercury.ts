@@ -1,4 +1,4 @@
-import { ICE, type Place } from './place'
+import type { Place } from './place'
 
 export const mercury: Place = {
   id: 'mercury',
@@ -106,15 +106,18 @@ export const mercury: Place = {
     landed: 'You landed on Mercury! Tap the astronaut to jump. You can jump much higher than on Earth!',
   },
   puzzle: {
-    kind: 'dig',
-    intro: 'There is real ice on Mercury, hiding under dark dirt. Dig it all up!',
-    treasure: ICE,
-    twists: ['tough'],
+    kind: 'mirrors',
+    // Most of the ice is under something dark, but in the coldest places it is out in the open:
+    // https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/
+    // The mirrors are our own idea. Nobody has done this, so never say that a real robot did.
+    intro: 'The Sun never shines into this crater, and there is ice inside! What if we bounce some sunlight in, with mirrors?',
+    craters: [1, 2, 3],
     reward: 'solarWings',
     rewardName: 'Giant solar wings',
     steps: [
-      'The Sun never touched this ice. It stayed frozen because it was in the shade!',
-      'But up here, the Sun is super bright! Solar wings catch the light and turn it into electricity.',
+      'You lit up the ice! It stays frozen because this crater is always in the shade.',
+      // https://science.nasa.gov/mercury/facts/
+      'But up in the sunshine, the light can be seven times brighter than on Earth! Solar wings catch light too, and turn it into electricity.',
       // https://science.nasa.gov/mission/juno/
       'Far away from the Sun it gets dim, so you need giant wings! A real robot named Juno took wings like these all the way to Jupiter!',
     ],

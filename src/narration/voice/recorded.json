@@ -1463,30 +1463,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "dig-mercury": {
-    "text": "There is real ice on Mercury, hiding under dark dirt. Dig it all up!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mercury-1": {
-    "text": "The Sun never touched this ice. It stayed frozen because it was in the shade!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mercury-2": {
-    "text": "But up here, the Sun is super bright! Solar wings catch the light and turn it into electricity.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mercury-3": {
-    "text": "Far away from the Sun it gets dim, so you need giant wings! A real robot named Juno took wings like these all the way to Jupiter!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "idea-mercury": {
     "text": "The Sun shield goes on top! Then split off the bottom, and save the ice fuel for a brake at the end.",
     "voice": "af_heart",
@@ -1669,6 +1645,90 @@
   },
   "map-almost-solar-wings": {
     "text": "You have the fuel stop! But the Sun looks tiny at Jupiter. Get giant solar wings on Mercury first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-place": {
+    "text": "See the thin light? Tap a square on it to put down a mirror. Tap again to turn it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-shine": {
+    "text": "The light has to touch all the ice. When you are ready, press Shine!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-flashes": {
+    "text": "You only get three flashes, so the ice stays cold. Think first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-almost": {
+    "text": "So close! Some ice is still in the dark. Where should the light go?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-missed": {
+    "text": "Bonk! That missed the ice! Look where the light went.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-none": {
+    "text": "No more mirrors! Tap one until it goes away. Then put it somewhere else.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-next": {
+    "text": "Wow, look at it sparkle! Now try a trickier crater!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-lost": {
+    "text": "Uh-oh! That was too much light, and the ice is getting warm! Look, this way works. Now try a new crater!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-more": {
+    "text": "Now the thin light shows you more of the way!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-ring": {
+    "text": "See the yellow ring? A mirror goes there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirrors-mercury": {
+    "text": "The Sun never shines into this crater, and there is ice inside! What if we bounce some sunlight in, with mirrors?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirrors-mercury-1": {
+    "text": "You lit up the ice! It stays frozen because this crater is always in the shade.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirrors-mercury-2": {
+    "text": "But up in the sunshine, the light can be seven times brighter than on Earth! Solar wings catch light too, and turn it into electricity.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirrors-mercury-3": {
+    "text": "Far away from the Sun it gets dim, so you need giant wings! A real robot named Juno took wings like these all the way to Jupiter!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

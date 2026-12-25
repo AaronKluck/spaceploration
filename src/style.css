@@ -1163,6 +1163,175 @@ body.dragging * {
   background: var(--found);
 }
 
+/* ---------- Mirrors ---------- */
+
+.mirror-tools {
+  position: absolute;
+  top: 50%;
+  right: var(--edge);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  transform: translateY(-50%);
+}
+
+.crater-count,
+.mirror-count,
+.flash-count {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px 12px;
+}
+
+.crater-count {
+  gap: 10px;
+}
+
+.crater-count i {
+  width: 26px;
+  height: 26px;
+  background: #d8cfb9;
+  border: 5px solid #b3a78c;
+  border-radius: 50%;
+}
+
+.crater-count i.now {
+  border-color: var(--text);
+}
+
+.crater-count i.got {
+  background: #4fd0ff;
+  border-color: #1a8fb0;
+}
+
+.mirror-count svg,
+.flash-count svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: #f59a00;
+  stroke-linecap: round;
+  stroke-width: 2.6;
+}
+
+.flash-count circle {
+  fill: #ffc21f;
+}
+
+.mirror-count .glass {
+  stroke: #dff3ff;
+}
+
+.mirror-tools svg.used {
+  opacity: 0.22;
+  filter: grayscale(1);
+}
+
+.mirror-tools button:disabled {
+  opacity: 0.55;
+}
+
+/* A tall screen: everything goes in one block below the crater. */
+@media (max-aspect-ratio: 1/1) {
+  .mirror-tools {
+    top: auto;
+    right: 0;
+    bottom: 24px;
+    left: 0;
+    grid-template-columns: auto auto;
+    gap: 14px 12px;
+    justify-content: center;
+    align-items: center;
+    transform: none;
+  }
+}
+
+/* The story of the prize lights up in the panel while it is read out, so the bubble would only cover it. */
+@media (min-height: 481px) {
+  body:has(.mirrors .reward) #bubble {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  .mirrors .reward {
+    gap: 10px;
+    top: auto;
+    bottom: 16px;
+    max-height: calc(100vh - 110px);
+    padding: 20px 20px 24px;
+    font-size: 18px;
+    transform: translateX(-50%);
+    animation: none;
+  }
+
+  .mirrors .reward img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* A phone held sideways: the speech bubble goes beside the crater and the prize, so it never covers them. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .mirror-tools {
+    top: auto;
+    bottom: 14px;
+    gap: 9px;
+    transform: none;
+  }
+
+  .mirror-count svg,
+  .flash-count svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  body:has(.mirrors) #bubble {
+    top: 92px;
+    left: var(--edge);
+    width: 190px;
+    padding: 10px 14px 12px;
+    font-size: 16px;
+    line-height: 1.3;
+    transform: none;
+  }
+
+  .mirrors .reward {
+    right: calc(var(--edge) + 70px);
+    left: calc(var(--edge) + 204px);
+    grid-template-columns: auto 1fr;
+    gap: 8px 20px;
+    align-items: center;
+    width: auto;
+    max-height: calc(100vh - 20px);
+    padding: 14px 22px 18px;
+    font-size: 16px;
+    transform: translateY(-50%);
+    animation: none;
+  }
+
+  .mirrors .reward h2 {
+    grid-column: 1 / -1;
+  }
+
+  .mirrors .reward img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .mirrors .reward ol {
+    grid-area: 2 / 2 / 4 / 3;
+  }
+
+  .mirrors .reward .big {
+    max-width: 150px;
+    padding: 6px 12px 10px;
+    font-size: 19px;
+  }
+}
+
+/* ---------- The prize at the end of every puzzle ---------- */
+
 .reward {
   position: absolute;
   top: 50%;

@@ -85,8 +85,15 @@ export interface DigRules extends Prize {
   twists?: DigTwist[]
 }
 
+/** Bouncing sunlight to ice in a crater that is always dark. Only for worlds that really have such ice. */
+export interface MirrorRules extends Prize {
+  kind: 'mirrors'
+  /** One crater after another, each with this many mirrors. More mirrors also mean more ice and more rocks. */
+  craters: number[]
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules
+export type Puzzle = DigRules | MirrorRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {
