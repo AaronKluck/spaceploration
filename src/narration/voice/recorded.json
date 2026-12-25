@@ -1710,7 +1710,7 @@
     "pitch": 1
   },
   "sling-far": {
-    "text": "Pull back anywhere, and let go! Get the probe through the yellow ring. The dots show how it starts.",
+    "text": "Pull back anywhere, and let go! The farther you pull, the harder it throws. Get the probe through the yellow ring!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1722,7 +1722,7 @@
     "pitch": 1
   },
   "sling-soft": {
-    "text": "Great shot! Now the ring is way around the corner. What happens if you throw softly?",
+    "text": "Great shot! Now the ring is way around the corner. What happens if you only pull a little?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1734,7 +1734,7 @@
     "pitch": 1
   },
   "sling-tap": {
-    "text": "Hold on, and pull back like a slingshot. Then let go!",
+    "text": "Hold on, and pull back like a slingshot. The farther you pull, the harder it throws!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1758,13 +1758,13 @@
     "pitch": 1
   },
   "sling-too-little": {
-    "text": "Whee! It didn’t turn enough. Fly closer to the planet, or throw more softly.",
+    "text": "Whee! It didn’t turn enough. Fly closer to the planet, or pull less.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "sling-around": {
-    "text": "Round and round it goes! Now it is a tiny moon. Try a harder throw!",
+    "text": "Round and round it goes! Now it is a tiny moon. Try a bigger pull!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

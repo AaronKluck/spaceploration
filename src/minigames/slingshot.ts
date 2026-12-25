@@ -57,11 +57,21 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
     const long = Math.hypot(dx, dy)
     if (long < DRAG.least) {
       pulling.shot = undefined
-      return stage.rest()
+      return rest()
     }
     const power = MathUtils.clamp((long - DRAG.least) / (DRAG.most - DRAG.least), 0, 1)
     pulling.shot = { angle: Math.atan2(dy, dx), power }
-    stage.aim(pulling.shot, round.preview(pulling.shot))
+    aim(pulling.shot)
+  }
+
+  function aim(shot: Shot): void {
+    stage.aim(shot, round.preview(shot))
+    panel.showPull(shot)
+  }
+
+  function rest(): void {
+    stage.rest()
+    panel.showPull()
   }
 
   function letGo(): void {
@@ -69,7 +79,7 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
     pulling = undefined
     if (state !== 'aiming') return
     if (shot) shoot(shot)
-    else stage.rest()
+    else rest()
   }
 
   function shoot(shot: Shot): void {
@@ -130,13 +140,19 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
   function nextProbe(): void {
     state = 'aiming'
     stage.setLevel(round.level, round.at, round.lesson.id === 'onward')
+    panel.showPull()
+    showLast()
+  }
+
+  function showLast(): void {
     stage.remember(round.last)
+    panel.rememberPull(round.last)
   }
 
   function win(): void {
     state = 'won'
     later(1900, () => {
-      panel.hideTools()
+      panel.showTools(false)
       givePrize(panel.ui, place, rules, 'You did it again!')
     })
   }
@@ -144,7 +160,7 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
   function lose(): void {
     state = 'lost'
     play('whoops')
-    stage.remember(round.last)
+    showLast()
     say(SLING_LINES.empty)
     later(PAUSE, () => panel.offerRetry(startOver))
   }
@@ -173,8 +189,7 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
     const { x, y } = round.level.from
     const power = calm.matches ? 0.5 : 0.35 - 0.35 * Math.cos(idle * 2)
     // Straight at the planet, which is not the answer.
-    const shot = { angle: Math.atan2(-y, -x), power }
-    stage.aim(shot, round.preview(shot))
+    aim({ angle: Math.atan2(-y, -x), power })
   }
 
   function begin(): void {

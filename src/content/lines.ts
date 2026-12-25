@@ -203,16 +203,16 @@ export const DIG_LINES = {
 
 /** The slingshot puzzle. It works at any big planet, so these never say its name. */
 export const SLING_LINES = {
-  far: line('sling-far', 'Pull back anywhere, and let go! Get the probe through the yellow ring. The dots show how it starts.'),
+  far: line('sling-far', 'Pull back anywhere, and let go! The farther you pull, the harder it throws. Get the probe through the yellow ring!'),
   close: line('sling-close', 'You did it! The next ring needs a bigger turn. What happens if you fly closer to the planet?'),
-  soft: line('sling-soft', 'Great shot! Now the ring is way around the corner. What happens if you throw softly?'),
+  soft: line('sling-soft', 'Great shot! Now the ring is way around the corner. What happens if you only pull a little?'),
   onward: line('sling-onward', 'Wow! Last one! Slip past the moons, and fly on to the next planet!'),
-  tap: line('sling-tap', 'Hold on, and pull back like a slingshot. Then let go!'),
+  tap: line('sling-tap', 'Hold on, and pull back like a slingshot. The farther you pull, the harder it throws!'),
   planet: line('sling-planet', 'Sploosh! Right into the clouds! Stay a bit farther away.'),
   moon: line('sling-moon', 'Bonk! That moon was in the way.'),
   tooMuch: line('sling-too-much', 'Whoops, it turned too much! Try flying a bit farther from the planet.'),
-  tooLittle: line('sling-too-little', 'Whee! It didn’t turn enough. Fly closer to the planet, or throw more softly.'),
-  around: line('sling-around', 'Round and round it goes! Now it is a tiny moon. Try a harder throw!'),
+  tooLittle: line('sling-too-little', 'Whee! It didn’t turn enough. Fly closer to the planet, or pull less.'),
+  around: line('sling-around', 'Round and round it goes! Now it is a tiny moon. Try a bigger pull!'),
   dots: line('sling-dots', 'See the orange dots? That was your last throw. Now change it just a little!'),
   empty: line('sling-empty', 'Uh-oh, no more probes! Here is a bigger box, and bigger rings. Try again!'),
   again: line('sling-again', 'The green dots show what worked before. Can you do it again?'),

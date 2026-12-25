@@ -143,6 +143,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 
 - He starts with 5 probes, and every ring gives him 3 more. When they run out, he goes back to the first ring with one more probe.
 - White dots show only the start of the path. Orange dots show his whole last throw, and an orange circle shows how far he had pulled. A lost round keeps them, so he can copy what worked (green).
+- A meter on the side fills up as he pulls, because a farther pull throws harder. A mark on it shows his last pull, orange or green like the dots.
 - After every miss at a ring, the ring grows and the white dots reach a bit farther.
 - A throw straight at a ring always misses. Each miss says why: it turned too much, or not enough.
 - The picture moves along with the planet, so a pass only bends the path. The extra speed of a real slingshot comes from the planet's trip around the Sun, and the prize story says so.

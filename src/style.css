@@ -1244,6 +1244,61 @@ body.dragging * {
   max-width: 206px;
 }
 
+/* Beside the launcher. He can also start to pull right on top of it. */
+.pull-meter {
+  position: absolute;
+  top: 50%;
+  left: var(--edge);
+  padding: 12px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.pull-meter > div {
+  position: relative;
+  width: 26px;
+  height: 220px;
+  background: #d8cfb9;
+  border-radius: 13px;
+}
+
+.pull-meter .now {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(to top, #ffd23e, #ff7a1a 110px, #e8402f 220px) bottom / 100% 220px;
+  border-radius: 13px;
+}
+
+/* A line across the meter, with an arrow that points at it. The light edge keeps it apart from the fill. */
+.pull-meter .last {
+  --mark: #f08a1c;
+
+  position: absolute;
+  left: -4px;
+  width: 34px;
+  height: 7px;
+  background: var(--mark);
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--panel);
+  transform: translateY(50%);
+}
+
+.pull-meter .last::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  border: 13px solid transparent;
+  border-right: 20px solid var(--mark);
+  border-left: 0;
+  transform: translateY(-50%);
+}
+
+.pull-meter .last.hit {
+  --mark: #2f9e4f;
+}
+
 /* A dish with a robot behind it. */
 .probes i {
   width: 28px;
@@ -1398,6 +1453,11 @@ body.dragging * {
     transform-origin: bottom right;
   }
 
+  .pull-meter {
+    transform: translateY(-50%) scale(0.8);
+    transform-origin: left;
+  }
+
   .radar {
     top: 96px;
     right: var(--edge);
@@ -1416,6 +1476,14 @@ body.dragging * {
     justify-content: center;
     transform: scale(0.85);
     transform-origin: bottom;
+  }
+
+  .pull-meter {
+    top: auto;
+    bottom: 110px;
+    left: 10px;
+    transform: scale(0.8);
+    transform-origin: bottom left;
   }
 
   .rings i {
