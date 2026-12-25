@@ -772,5 +772,131 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "part-sun-shield": {
+    "text": "That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-mercury": {
+    "text": "So close! Mercury is hard to reach. Use two ice fuels, two oxygens, and a booster on each side!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-mercury": {
+    "text": "Mercury is tricky! The Sun pulls you in too fast, so you need lots of ice fuel to slow down.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-mercury-open": {
+    "text": "Want to see the closest planet to the Sun? Tap Mercury!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-mercury-locked": {
+    "text": "Mercury is very hard to reach. Find better fuel on the Moon first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-mercury": {
+    "text": "Mercury is the closest planet to the Sun! Days are hotter than an oven, and nights are freezing!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-caloris": {
+    "text": "Crash! Something huge hit Mercury here. Then lava filled up the hole. It is about as big as Alaska!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-cliffs": {
+    "text": "Mercury is shrinking! Its inside cooled down and got smaller, so the ground cracked. That pushed up this giant cliff.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-mouse": {
+    "text": "It is a mouse! Space rocks made these three craters by accident. The big one is really named Disney!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-ice": {
+    "text": "There is ice in here! Mercury is so close to the Sun, but the Sun never shines into these deep craters.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-day": {
+    "text": "One day here is longer than a year! From one morning to the next, Mercury goes around the Sun two times.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mercury-caloris": {
+    "text": "Find the biggest crater of all! It is filled with smooth, orange ground.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mercury-cliffs": {
+    "text": "Find a long, wiggly cliff. It looks like a giant step in the ground!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mercury-mouse": {
+    "text": "Find a mouse hiding on Mercury! Look for a round head, with two round ears.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mercury-ice": {
+    "text": "Find craters that are black inside. Can you see something shiny hiding in the dark?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-mercury": {
+    "text": "We are landing near the deep, dark craters. That is where the ice is hiding! Hold the button to slow down!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-mercury": {
+    "text": "You landed on Mercury! Tap the astronaut to jump. You can jump much higher than on Earth!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mercury": {
+    "text": "There is real ice on Mercury, hiding under dark dirt. Dig it all up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mercury-1": {
+    "text": "The Sun never touched this ice. It stayed frozen because it was in the shade!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mercury-2": {
+    "text": "Shade can keep a robot cool too! Now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mercury-3": {
+    "text": "A real robot named Messenger had a shield like this, and it helped us find the ice. Tap the Sun on the map to hear about another robot!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

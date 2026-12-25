@@ -50,6 +50,28 @@ describe('the way through the solar system', () => {
   })
 })
 
+describe('Mercury is a side trip', () => {
+  const { need } = places.mercury
+  const boosted = (fuel: 'fuel' | 'iceFuel'): Design => ({ stack: ['engine', fuel, 'oxygen', fuel, 'oxygen', 'cabin'], left: true, right: true, fins: true })
+  it('opens with ice fuel from the Moon', () => {
+    expect(canVisit('mercury')).toBe(false)
+    finish('moon')
+    expect(canVisit('mercury')).toBe(true)
+  })
+  it('is never the next place, and finishing it changes nothing else', () => {
+    finish('moon', 'mercury')
+    expect(nextPlace()).toBe('mars')
+    finish('mars', 'vesta', 'ceres')
+    expect(nextPlace()).toBeUndefined()
+  })
+  it('can be reached with ice fuel and boosters, but not without either', () => {
+    expect(fly(recipe([...STARTING_PARTS, 'iceFuel'], need), need).kind).toBe('ok')
+    expect(fly(boosted('iceFuel'), need).kind).toBe('ok')
+    expect(fly(boosted('fuel'), need).kind).toBe('short')
+    expect(fly({ ...boosted('iceFuel'), left: false, right: false }, need).kind).toBe('short')
+  })
+})
+
 describe('Vesta and Ceres can be reached after Mars', () => {
   const unlocked: PartKind[] = [...STARTING_PARTS, 'iceFuel', 'marsFuel']
   const boosted = (stack: Design['stack']): Design => ({ stack, left: true, right: true, fins: true })

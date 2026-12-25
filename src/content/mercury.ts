@@ -1,0 +1,121 @@
+import { ICE, SUN_SHIELD, type Place } from './place'
+
+export const mercury: Place = {
+  id: 'mercury',
+  name: 'Mercury',
+  need: 4.55,
+  face: -20,
+  requires: 'iceFuel',
+  sideTrip: true,
+  // https://science.nasa.gov/mercury/facts/
+  welcome: 'Mercury is the closest planet to the Sun! Days are hotter than an oven, and nights are freezing!',
+  facts: [
+    {
+      id: 'mercury-caloris',
+      title: 'Caloris basin',
+      lat: 21,
+      lon: 162.7,
+      level: 'known',
+      text: 'Crash! Something huge hit Mercury here. Then lava filled up the hole. It is about as big as Alaska!',
+      source: 'https://science.nasa.gov/photojournal/the-mighty-caloris/',
+      clue: {
+        text: 'Find the biggest crater of all! It is filled with smooth, orange ground.',
+        sketch: 'M6 50a44 44 0 1 0 88 0a44 44 0 1 0 -88 0M50 42V24M57 46L72 36M57 54L72 64M50 58V76M43 54L28 64M43 46L28 36',
+        where: [{ lat: 31.5, lon: 162.7, size: 18 }],
+      },
+    },
+    {
+      id: 'mercury-cliffs',
+      title: 'Giant cliffs',
+      lat: -36.5,
+      lon: -76.5,
+      level: 'known',
+      text: 'Mercury is shrinking! Its inside cooled down and got smaller, so the ground cracked. That pushed up this giant cliff.',
+      source: 'https://www.nasa.gov/missions/the-incredible-shrinking-mercury-is-active-after-all/',
+      clue: {
+        text: 'Find a long, wiggly cliff. It looks like a giant step in the ground!',
+        sketch: 'M4 34q14 -12 28 0t28 0t36 -4M4 60q14 -12 28 0t28 0t36 -4M4 34V60M32 34V60M60 34V60M96 30V56M18 28V54M46 40V66M78 36V62',
+        where: [
+          { lat: -28, lon: -71, size: 16 },
+          { lat: -46, lon: -80, size: 16 },
+          { lat: -54, lon: -34, size: 17 },
+          { lat: 9, lon: 97, size: 16 },
+          { lat: -7, lon: 103, size: 16 },
+        ],
+      },
+    },
+    {
+      id: 'mercury-mouse',
+      title: 'Space mouse',
+      // Beside the head, so it does not cover the mouse.
+      lat: -50,
+      lon: 100,
+      level: 'known',
+      text: 'It is a mouse! Space rocks made these three craters by accident. The big one is really named Disney!',
+      source: 'https://science.nasa.gov/photojournal/m-e-r-c-see-you-real-soon-u-r-y-why-because-we-like-you/',
+      clue: {
+        text: 'Find a mouse hiding on Mercury! Look for a round head, with two round ears.',
+        sketch: 'M23 62a27 27 0 1 0 54 0a27 27 0 1 0 -54 0M8 24a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M60 24a16 16 0 1 0 32 0a16 16 0 1 0 -32 0',
+        where: [{ lat: -65, lon: 100, size: 17 }],
+      },
+    },
+    {
+      id: 'mercury-ice',
+      title: 'Secret ice',
+      lat: 76,
+      lon: 40,
+      level: 'known',
+      text: 'There is ice in here! Mercury is so close to the Sun, but the Sun never shines into these deep craters.',
+      source: 'https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/',
+      clue: {
+        text: 'Find craters that are black inside. Can you see something shiny hiding in the dark?',
+        sketch:
+          'M10 50a40 40 0 1 0 80 0a40 40 0 1 0 -80 0M22 32H78M16 42H84M14 52H42M16 62H40M24 72H46M54 66L62 52L74 58L78 70L64 76z',
+        // Mercury has them at both ends.
+        where: [
+          { lat: 87, lon: 60, size: 17 },
+          { lat: -86, lon: -134, size: 16 },
+        ],
+      },
+    },
+    {
+      id: 'mercury-day',
+      title: 'The longest day',
+      // In sight of the last thing he finds.
+      lat: 48,
+      lon: 82,
+      level: 'known',
+      text: 'One day here is longer than a year! From one morning to the next, Mercury goes around the Sun two times.',
+      source: 'https://science.nasa.gov/mercury/facts/',
+    },
+  ],
+  world: {
+    // The same pull as on Mars: https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html
+    weight: 0.38,
+    air: false,
+    ground: '#a89a8d',
+    rock: '#6b605b',
+    // Something very dark covers most of the ice.
+    layers: ['#a5968a', '#84776f', '#5d5455', '#4b454b'],
+    cave: '#15111f',
+    sky: 'space',
+  },
+  land: {
+    gravity: 2,
+    intro: 'We are landing near the deep, dark craters. That is where the ice is hiding! Hold the button to slow down!',
+    landed: 'You landed on Mercury! Tap the astronaut to jump. You can jump much higher than on Earth!',
+  },
+  dig: {
+    intro: 'There is real ice on Mercury, hiding under dark dirt. Dig it all up!',
+    treasure: ICE,
+    twists: ['tough'],
+    reward: SUN_SHIELD,
+    rewardName: 'Sun shield',
+    steps: [
+      'The Sun never touched this ice. It stayed frozen because it was in the shade!',
+      'Shade can keep a robot cool too! Now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.',
+      'A real robot named Messenger had a shield like this, and it helped us find the ice. Tap the Sun on the map to hear about another robot!',
+    ],
+    source: 'https://www.nasa.gov/news-release/nasa-spacecraft-achieves-unprecedented-success-studying-mercury/',
+  },
+}

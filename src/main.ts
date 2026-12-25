@@ -35,6 +35,7 @@ prepareInSpareTime([
   () => preparePlanet('mars'),
   () => preparePlanet('vesta'),
   () => preparePlanet('ceres'),
+  () => preparePlanet('mercury'),
   launchSite,
   () => thumbnail('engine'),
   () => sceneIn('day', 1),

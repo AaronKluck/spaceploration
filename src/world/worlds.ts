@@ -19,6 +19,7 @@ export interface World {
 }
 
 export type WorldId = 'sun' | 'earth' | 'moon' | 'mars' | 'vesta' | 'ceres'
+  | 'mercury'
 
 const perlin = new ImprovedNoise()
 
@@ -344,10 +345,93 @@ const ceres: World = {
   },
 }
 
+// ---------- Mercury ----------
+
+/** The biggest crater, almost a third as wide as the planet. Lava filled it with smooth, orange ground. */
+const CALORIS = spot(31.5, 162.7, 18)
+/** Cracks spread out from its middle, like the legs of a spider. */
+const SPIDER = spot(30.5, 163, 9)
+/** Three craters that look like a mouse: the head, named Disney, and two ears. */
+const MOUSE = [spot(-61, 100, 8.4), spot(-70.5, 81, 5.2), spot(-70.5, 119, 5.2)]
+/** Near both poles, the Sun never reaches the bottom of these. */
+const COLD_CRATERS = [spot(83, 63, 4.6), spot(84.5, -75, 3.6), spot(82, -175, 3.4), spot(-85, -134, 5)]
+/** Young craters, with bright lines that reach far across the planet. `reach` is in crater widths. */
+const SPLASHES = [
+  { crater: spot(58, 16, 3.4), reach: 17 },
+  { crater: spot(-34, 12.5, 2.8), reach: 11 },
+  { crater: spot(-11, -31, 2), reach: 6 },
+]
+/** Long cliffs, made when the planet shrank. The ground on one side was pushed up over the other. */
+const CLIFFS = [cliff(-20, -68, -53, -86), cliff(-44, -50, -62, -14), cliff(18, 94, -16, 107)]
+
+interface Cliff {
+  from: Vector3
+  /** Along the cliff, and across it toward the high side. */
+  along: Vector3
+  across: Vector3
+  /** In degrees. */
+  length: number
+}
+
+function cliff(lat: number, lon: number, endLat: number, endLon: number): Cliff {
+  const [from, to] = [latLon(lat, lon), latLon(endLat, endLon)]
+  const across = new Vector3().crossVectors(from, to).normalize()
+  return { from, across, along: new Vector3().crossVectors(across, from), length: MathUtils.radToDeg(from.angleTo(to)) }
+}
+
+/** Degrees from the edge of the nearest cliff: above zero on its high side, below zero on its low side. */
+function besideCliff(d: Vector3, wobble: number): number {
+  for (const { from, along, across, length } of CLIFFS) {
+    const t = MathUtils.radToDeg(Math.atan2(d.dot(along), d.dot(from))) / length
+    if (t < 0 || t > 1) continue
+    const off = MathUtils.radToDeg(Math.asin(d.dot(across))) + Math.sin(t * 13) * 1.1 + wobble * 2
+    // It gets lower toward both ends.
+    if (Math.abs(off) < 9 * Math.sqrt(Math.sin(Math.PI * t))) return off
+  }
+  return Infinity
+}
+
+/** On one of the bright lines around a young crater. Some are longer than others, and all get thinner toward the end. */
+const inSplash = (d: Vector3): boolean =>
+  SPLASHES.some(({ crater, reach }) => {
+    const r = within(d, crater)
+    const left = 1 - r / (stripes(d, crater, 4, 0) ? reach : reach * 0.55)
+    return left > 0 && stripes(d, crater, 11, Math.cos(Math.min(1.5, (7 * left) / r)))
+  })
+
+/** Also drawn on top of the lava and the bright lines. */
+const YOUNG_CRATERS = [...MOUSE, ...COLD_CRATERS, ...SPLASHES.map((s) => s.crater), spot(26, 168, 2), spot(42, 158, 1.6), spot(22, 156, 1.4)]
+/** Far enough from everything he has to find. */
+const isPlain = (at: Vector3): boolean =>
+  YOUNG_CRATERS.every((s) => at.angleTo(s.at) > 0.24) && at.angleTo(MOUSE[0].at) > 0.5 && within(at, CALORIS) > 1.35 && besideCliff(at, 0) === Infinity
+const MERCURY_CRATERS = [...YOUNG_CRATERS, ...scatterCraters(190, 1.6, 6, 5.3).filter((c) => isPlain(c.at))]
+
+const mercury: World = {
+  tilt: 0,
+  surface(d) {
+    const wobble = fbm(d, 4, 2, 17.9)
+    // Black inside, with a little ice shining in the dark.
+    if (COLD_CRATERS.some((s) => within(d, s) < 0.76)) return { color: fbm(d, 17, 1, 2.3) > 0.17 ? '#bfeaff' : '#0b0a0c', height: -0.05 }
+    const splash = inSplash(d)
+    const caloris = within(d, CALORIS) + wobble * 0.08
+    const crater = craterAt(d, splash || caloris < 1 ? YOUNG_CRATERS : MERCURY_CRATERS)
+    if (crater < 0.72) return { color: '#5c5350', height: -0.03 }
+    if (crater < 1) return { color: '#ded3c6', height: 0.04 }
+    if (splash) return { color: '#fbf8f0', height: 0.012 }
+    if (within(d, SPIDER) < 1 && stripes(d, SPIDER, 9, 0.5)) return { color: '#9c6a42', height: -0.03 }
+    if (caloris < 0.95) return { color: wobble > 0.05 ? '#dcab7a' : '#cf9a68', height: -0.02 }
+    if (caloris < 1.08) return { color: '#c9b8a6', height: 0.045 }
+    const step = besideCliff(d, wobble)
+    if (Math.abs(step) < 0.9) return { color: '#2f2826', height: 0.02 }
+    if (step > 0 && step < 9) return { color: step < 2.4 ? '#eadfd1' : '#beafa0', height: 0.1 * (1 - step / 9) + 0.01 }
+    return { color: wobble > 0.1 ? '#b3a496' : wobble < -0.14 ? '#7d7c84' : '#9b8e84', height: 0.01 }
+  },
+}
+
 /** How far mountains, craters and dents really push the ball in and out. The shading makes them look taller. */
 export const RELIEF = 0.25
 
-export const worlds: Record<WorldId, World> = { sun, earth, moon, mars, vesta, ceres }
+export const worlds: Record<WorldId, World> = { sun, earth, moon, mars, vesta, ceres, mercury }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */
 export function onSurface(id: WorldId, lat: number, lon: number): Vector3 {

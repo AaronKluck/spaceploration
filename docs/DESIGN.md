@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres), in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, and Mercury as a side trip), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -33,7 +33,7 @@ A session should feel complete in 10 to 15 minutes.
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there.
 
-Mercury and Venus are optional side trips that open with stage 2.
+Mercury and Venus are optional side trips that open with stage 2. Mercury earns a Sun shield, which stands beside Mercury on the map and unlocks a story about the Sun.
 
 ## Rocket builder
 
