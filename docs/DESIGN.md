@@ -121,7 +121,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses.
 
-In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. On top of that, digging has three twists, picked with `puzzle.twists` in the place file:
+In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. **Digging has no stars, because it is on so many worlds.** Like landing, it gets harder with every jump from Earth: more treasure, and more of it only shows up by combining the lights of two or more blocks (`LEVELS` in `src/minigames/digDeal.ts`). The spare battery stays the same. On top of that, digging has three twists, picked with `puzzle.twists` in the place file:
 
 | Twist | What happens | Good for |
 |---|---|---|

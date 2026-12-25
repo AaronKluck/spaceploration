@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { DigTwist, Place } from '../content/place'
-import { places } from '../content/places'
+import type { DigTwist, Place, Sight } from '../content/place'
+import { jumpsFromEarth, places } from '../content/places'
 import { around, blast, buried, emptyBoard, GAS_DRAIN, hit, lights, reachable, touching, whoosh, type Board, type Cell } from './digBoard'
 import { deal, type Deal } from './digDeal'
-import { planDig, strike, workOut } from './digThinking'
+import { plainToSee, planDig, strike, workOut } from './digThinking'
 
 const MIXES: DigTwist[][] = [[], ['tough'], ['boom'], ['gas'], ['tough', 'boom'], ['tough', 'gas'], ['boom', 'gas'], ['tough', 'boom', 'gas']]
 const GAMES = 150
@@ -35,17 +35,25 @@ function wins({ board, treasures, battery }: Deal, next: Player): boolean {
   return !buried(board).length
 }
 
-const winRate = (twists: DigTwist[], player: Player, misses = 0): number =>
-  Array.from({ length: GAMES }, () => wins(deal(twists, misses), player)).filter(Boolean).length / GAMES
+/** Reads one light at a time, and never combines two of them. */
+const oneLight: Player = (board, treasures) => {
+  const found = [...plainToSee(board)].filter((c) => !c.open)
+  return (found.length ? planDig(board, found)[0] : undefined) ?? halfThinker(board, treasures)
+}
 
-describe.each(MIXES.map((twists) => [twists.join(' + ') || 'plain', twists] as const))('a %s dig', (_, twists) => {
-  it('can always be won by following the lights', () => expect(winRate(twists, thinker)).toBe(1))
-  it('is usually lost by tapping at random', () => expect(winRate(twists, guesser)).toBeLessThan(0.05))
-  it('is usually lost by tapping near lights without thinking', () => expect(winRate(twists, halfThinker)).toBeLessThan(0.25))
+const winRate = (twists: DigTwist[], player: Player, jumps = 1, misses = 0): number =>
+  Array.from({ length: GAMES }, () => wins(deal(twists, jumps, misses), player)).filter(Boolean).length / GAMES
+
+const DIGS = MIXES.flatMap((twists) => [1, 5].map((jumps) => [twists.join(' + ') || 'plain', jumps, twists] as const))
+
+describe.each(DIGS)('a %s dig, %i jumps from Earth', (_, jumps, twists) => {
+  it('can always be won by following the lights', () => expect(winRate(twists, thinker, jumps)).toBe(1))
+  it('is usually lost by tapping at random', () => expect(winRate(twists, guesser, jumps)).toBeLessThan(0.05))
+  it('is usually lost by tapping near lights without thinking', () => expect(winRate(twists, halfThinker, jumps)).toBeLessThan(0.25))
 
   it('is dealt fairly', () => {
     for (let i = 0; i < GAMES; i++) {
-      const { board, treasures } = deal(twists)
+      const { board, treasures } = deal(twists, jumps)
       expect(buried(board)).toHaveLength(treasures)
       expect(workOut(board, treasures)).toEqual(new Set(buried(board)))
       expect(board[0].some((c) => c.treasure || c.kind !== 'plain')).toBe(false)
@@ -63,8 +71,19 @@ describe('dig rules', () => {
     expect(count(deal().board, 'plain')).toBe(deal().board.flat().length)
   })
 
+  it('gets harder on worlds farther from Earth, for someone who does not combine the lights', () => {
+    const digs = Object.values(places).flatMap(({ id, puzzle }: Sight) => (puzzle?.kind === 'dig' ? [{ jumps: jumpsFromEarth(id), twists: puzzle.twists ?? [] }] : []))
+    const rateAt = (jumps: number) => {
+      const rates = digs.filter((dig) => dig.jumps === jumps).map(({ twists }) => (winRate(twists, oneLight, jumps) + winRate(twists, oneLight, jumps)) / 2)
+      return rates.reduce((a, b) => a + b) / rates.length
+    }
+    const [moon, ceres, jupiterMoons] = [1, 4, 6].map(rateAt)
+    expect(moon).toBeGreaterThan(ceres + 0.05)
+    expect(ceres).toBeGreaterThan(jupiterMoons)
+  })
+
   it('gives more battery after every miss, until even guessing works', () => {
-    expect(winRate([], guesser, 15)).toBeGreaterThan(0.9)
+    expect(winRate([], guesser, 1, 15)).toBeGreaterThan(0.9)
   })
 
   it('can only be dug from the surface down', () => {
