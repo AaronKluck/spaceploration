@@ -45,10 +45,11 @@ const VIEWS: Record<Place, { at: Vector3; distance: number; nearest: number }> =
   mars: { at: PLANETS[2][1], distance: 6.4, nearest: 2.2 },
 }
 
-const [startLook = 'b', startPlace = 'pad'] = location.hash.slice(1).split('/')
+const [startLook = 'b', startPlace = 'pad'] = location.hash.slice(1).split('-')
+const phone = Math.min(innerWidth, innerHeight) < 700
 const canvas = el('canvas')
 const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2))
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = PCFShadowMap
 const camera = new PerspectiveCamera(34, 1, 0.1, 1000)
@@ -82,7 +83,7 @@ function open(nextLook: string, nextPlace: Place): void {
   const moved = nextPlace !== place
   lookId = nextLook
   place = nextPlace
-  history.replaceState(null, '', `#${lookId}/${place}`)
+  history.replaceState(null, '', `#${lookId}-${place}`)
   const look = LOOKS.find((l) => l.id === lookId)
   about.textContent = `${look?.about ?? 'The game as it looks today.'} Drag to turn it, pinch or scroll to zoom.`
   for (const b of document.querySelectorAll<HTMLElement>('button')) b.classList.toggle('on', b.dataset.id === lookId || b.dataset.id === place)
@@ -122,7 +123,7 @@ function buildLook(look: Look): void {
     sun.color.lerp(new Color('#ffffff'), 0.6)
   }
   sun.castShadow = true
-  sun.shadow.mapSize.set(4096, 4096)
+  sun.shadow.mapSize.setScalar(phone ? 2048 : 4096)
   Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 90 })
   sun.shadow.bias = -0.0004
   sun.shadow.normalBias = 0.02
