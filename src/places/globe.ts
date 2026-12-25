@@ -3,10 +3,13 @@ import type { PlaceId } from '../content/places'
 import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
+import type { Veil } from '../world/veil'
 import { latLon } from '../world/worlds'
 import { Turn } from './turn'
 
 const SIZE = 2.2
+/** How long radar takes to look all the way across. */
+const RADAR_SECONDS = 1.4
 
 /** A world he can turn with his finger, with buttons and marks stuck to its surface. */
 export class Globe {
@@ -16,8 +19,12 @@ export class Globe {
   still = false
   /** Makes room for the card beside the globe. */
   aside = false
+  /** Looks through clouds that hide the ground. */
+  radar = false
 
   private readonly ball: Mesh
+  private readonly veil?: Veil
+  private cleared = 0
   private readonly turning = new Group()
   private readonly pins: { node: HTMLElement; at: Vector3 }[] = []
   private readonly turn: Turn
@@ -26,7 +33,9 @@ export class Globe {
   constructor(id: PlaceId, face: number) {
     this.scene = sceneIn('space', 90).scene
     light(this.scene, 6)
-    this.ball = planet(id).ball
+    const { ball, veil } = planet(id)
+    this.ball = ball
+    this.veil = veil
     this.turning.add(this.ball)
     this.turning.scale.setScalar(SIZE)
     this.scene.add(this.turning)
@@ -36,6 +45,15 @@ export class Globe {
   /** The direction from the world's center to the spot in the middle of the picture. */
   get middle(): Vector3 {
     return this.turn.middle
+  }
+
+  get hasClouds(): boolean {
+    return !!this.veil
+  }
+
+  /** Clouds are in the way right now. */
+  get isHidden(): boolean {
+    return this.hasClouds && !this.radar
   }
 
   /** How big the globe looks, in pixels from its middle to its edge. */
@@ -80,10 +98,16 @@ export class Globe {
   update(dt: number): void {
     this.turn.update(dt, !this.still && !this.aside)
     this.turning.quaternion.copy(this.turn.now)
+    this.scan(dt)
     this.placeCamera(dt)
     this.scene.updateMatrixWorld()
     this.camera.updateMatrixWorld()
     for (const { node, at } of this.pins) this.placePin(node, at)
+  }
+
+  private scan(dt: number): void {
+    this.cleared = MathUtils.clamp(this.cleared + (this.radar ? dt : -dt) / RADAR_SECONDS, 0, 1)
+    this.veil?.clear(this.cleared)
   }
 
   private placeCamera(dt: number): void {

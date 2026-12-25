@@ -35,6 +35,16 @@ describe('tapping a part', () => {
     expect(addPart(d, 'engine')!.stack).toEqual(['engine', 'ionEngine', 'fuel', 'cabin'])
     expect(addPart(rocket(['separator', 'ionEngine', 'cabin']), 'engine')!.stack).toEqual(['engine', 'separator', 'ionEngine', 'cabin'])
   })
+  it('has one place each for a Sun shield and solar wings', () => {
+    const d = addPart(addPart(rocket(['engine', 'cabin']), 'sunShield')!, 'solarWings')!
+    expect([d.shield, d.wings]).toEqual([true, true])
+    expect([addPart(d, 'sunShield'), addPart(d, 'solarWings')]).toEqual([null, null])
+    expect(removePart(d, { at: 'shield' }).shield).toBe(false)
+  })
+  it('has room for boosters or solar wings, but not both', () => {
+    expect(addPart(rocket([], { left: true }), 'solarWings')).toBeNull()
+    expect(addPart(rocket([], { wings: true }), 'booster')).toBeNull()
+  })
   it('removes parts', () => {
     expect(removePart(rocket(['engine', 'fuel', 'cabin']), { at: 'stack', index: 1 }).stack).toEqual(['engine', 'cabin'])
     expect(removePart(rocket([], { left: true }), { at: 'left' }).left).toBe(false)

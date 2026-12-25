@@ -16,6 +16,8 @@ import { HuntUi, missMark } from './huntUi'
 
 /** Unfinished photo missions, so leaving a world and coming back does not refill the film. */
 const unfinished = new Map<PlaceId, Hunt>()
+/** He only needs to hear once what radar does. */
+let toldRadar = false
 
 /** Close to a world: spin it, find its secrets, then land, or go on to its moons if there is no ground. */
 export function placeScreen(id: PlaceId): Screen {
@@ -65,6 +67,7 @@ export function placeScreen(id: PlaceId): Screen {
 
   function tell(fact: Fact): void {
     globe.turnTo(onSurface(id, fact.lat, fact.lon))
+    if (fact.clue) setRadar(true)
     globe.aside = true
     card.openFact(fact, started && hunting && closeButton(hunt.won ? 'All done!' : 'Next clue'))
     camera.show('card')
@@ -80,6 +83,24 @@ export function placeScreen(id: PlaceId): Screen {
     if (hunting) resume()
   })
   const closeButton = (words: string) => el('button', { class: 'go', onclick: () => card.close() }, words)
+
+  // ---------- Radar, for worlds hidden by clouds ----------
+
+  const radarButton = el('button', { class: 'radar', onclick: pressRadar }, icon('radar'), 'Radar')
+  setRadar(false)
+
+  function setRadar(on: boolean): void {
+    globe.radar = on
+    radarButton.setAttribute('aria-pressed', String(on))
+    if (on) radarButton.classList.remove('hint')
+  }
+
+  function pressRadar(): void {
+    setRadar(!globe.radar)
+    play('beep')
+    if (globe.radar && !toldRadar) say(HUNT_LINES.radar)
+    toldRadar = true
+  }
 
   // ---------- Photo mission ----------
 
@@ -115,6 +136,7 @@ export function placeScreen(id: PlaceId): Screen {
   function snap(): void {
     const { target } = hunt
     if (!target || card.isOpen) return
+    if (globe.isHidden) return missGround()
     camera.flash()
     const guess = hunt.snap(globe.middle)
     if (guess === 'found') return develop(target)
@@ -125,6 +147,13 @@ export function placeScreen(id: PlaceId): Screen {
     camera.show('look')
     if (hunt.lost) lose()
     else say(HUNT_LINES[guess])
+  }
+
+  /** A picture of clouds does not use any film. */
+  function missGround(): void {
+    play('thunk')
+    radarButton.classList.add('hint')
+    say(HUNT_LINES.clouds)
   }
 
   /** A good picture. */
@@ -185,6 +214,7 @@ export function placeScreen(id: PlaceId): Screen {
     { class: 'screen place' },
     pinRoot,
     hunting && camera.root,
+    globe.hasClouds && radarButton,
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: place.moonOf }) }, icon('back')),
     el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
     card.root,

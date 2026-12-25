@@ -21,10 +21,10 @@ describe('what a failed launch was lacking', () => {
     ['a splitter under the ion engine', rocket(['engine', 'fuel', 'oxygen', 'ionEngine', 'cabin']), 'separator'],
     ['a better idea: it falls short', rocket(pair), null],
     ['a better idea: an engine is in the wrong place', rocket(['fuel', 'engine', 'oxygen', 'cabin']), null],
-  ])('%s', (_, design, part) => expect(lacking(design, tray, part === 'separator' ? 9 : NEED)).toBe(part))
+  ])('%s', (_, design, part) => expect(lacking(design, tray, { need: part === 'separator' ? 9 : NEED })).toBe(part))
 
   it('nothing, if there is none left to add', () => {
-    expect(lacking(rocket(pair, { left: true }), { ...tray, booster: 1 }, NEED)).toBeNull()
+    expect(lacking(rocket(pair, { left: true }), { ...tray, booster: 1 }, { need: NEED })).toBeNull()
   })
 })
 
@@ -44,5 +44,10 @@ describe('the next step', () => {
     expect(nextStep({ ...answer, fins: false }, answer)).toEqual({ do: 'add', kind: 'fins', slot: { at: 'fins' } })
     expect(nextStep({ ...answer, left: true }, answer)).toEqual({ do: 'remove', kind: 'booster', slot: { at: 'left' } })
     expect(nextStep(answer, answer)).toBeNull()
+  })
+  it('takes boosters off before solar wings go on', () => {
+    const winged = { ...answer, wings: true }
+    expect(nextStep({ ...answer, left: true }, winged)).toEqual({ do: 'remove', kind: 'booster', slot: { at: 'left' } })
+    expect(nextStep(answer, winged)).toEqual({ do: 'add', kind: 'solarWings', slot: { at: 'wings' } })
   })
 })

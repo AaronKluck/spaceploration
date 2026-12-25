@@ -1,4 +1,4 @@
-import type { PartKind } from '../builder/rules'
+import type { Goal, PartKind } from '../builder/rules'
 import type { WorldId } from '../world/worlds'
 import type { TruthLevel } from './truth'
 
@@ -12,6 +12,8 @@ export type PlaceId =
   | 'mars'
   | 'vesta'
   | 'ceres'
+  | 'venus'
+  | 'mercury'
   | 'jupiter'
   | 'europa'
   | 'io'
@@ -49,13 +51,11 @@ export interface Clue {
 }
 
 /** What every place has: a globe, and true things to find on it. This is all there is to a planet with no ground. */
-export interface Sight {
+export interface Sight extends Goal {
   id: PlaceId
   name: string
-  /** How far a rocket must reach, in the same friendly units as `rangeOf`. */
-  need: number
-  /** What must be earned before the map lets him go. */
-  requires?: PartKind
+  /** Everything he must earn before the map lets him go. */
+  requires?: PartKind[]
   /** Worth a visit, but not on the way to anywhere. The map never sends him here. */
   sideTrip?: boolean
   /** For a moon: its planet. He goes there first, and then hops over without building another rocket. */
@@ -110,11 +110,13 @@ export interface World {
   layers: [string, string, string, string]
   /** The dark behind the blocks. */
   cave: string
-  sky: 'space' | 'mars'
+  sky: 'space' | 'mars' | 'venus'
   /** Color of the air far away. Leave it out where there is no air. */
   haze?: string
   /** Another world to see from the ground, and how big it looks. Earth from the Moon is 5. */
   inSky?: { world: WorldId; size: number }
+  /** Who climbs out after landing and helps dig. Leave it out for the astronaut. */
+  explorer?: 'robot'
 }
 
 /** Something buried in the ground. */

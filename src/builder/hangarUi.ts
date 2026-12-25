@@ -1,17 +1,17 @@
 import { PART_INFO } from '../content/lines'
-import { places, type PlaceId, type Sight } from '../content/places'
+import { places, type RocketGoal, type Sight } from '../content/places'
 import { el, icon } from '../core/dom'
 import { followPress } from '../core/engine'
 import { go } from '../core/router'
 import { lacking } from './advice'
-import { fly, rangeOf, type Design, type PartKind } from './rules'
+import { fly, rangeOf, type Design, type Goal, type PartKind } from './rules'
 import { openSlot } from './snapping'
 import { MOST_STARS } from './stars'
 import { thumbnail } from './thumbnails'
 import { leftOf, partsIn, type Tray } from './tray'
 
-/** The top of the distance meter is a bit past the farthest place. */
-const RANGE_BAR_TOP = 1.2 * Math.max(...Object.values(places).map((place) => place.need))
+/** The top of the distance meter is a bit past the place he is flying to. */
+const topOfMeter = ({ need }: Goal): number => 1.2 * need
 /** How far apart two names on the meter must be, as a part of its height. */
 const NAME_GAP = 0.14
 
@@ -36,14 +36,14 @@ export class HangarUi {
   private readonly counter = el('div', { class: 'countdown' })
   /** The part that made the last launch fail, until he adds it. */
   private missing: PartKind | null = null
-  private readonly need: number
+  private readonly goal: Goal
 
   constructor(
-    target: PlaceId,
+    target: RocketGoal,
     private readonly tray: Tray,
     actions: Actions,
   ) {
-    this.need = places[target].need
+    this.goal = places[target]
     this.buttons = new Map(partsIn(tray).map((kind) => [kind, partButton(kind, actions)]))
     const buttons = el('div', { class: 'tray', label: 'Rocket pieces', role: 'group' }, ...this.buttons.values())
     this.helpButton = el('button', { onclick: actions.help }, 'Help me')
@@ -88,10 +88,10 @@ export class HangarUi {
 
   /** Shows what this rocket can do, and which pieces still fit. */
   refresh(design: Design): void {
-    const range = rangeOf(design)
-    this.fill.style.height = `${Math.min(1, range / RANGE_BAR_TOP) * 100}%`
-    this.fill.classList.toggle('enough', range >= this.need)
-    this.rangeBox.classList.toggle('heavy', fly(design, this.need).kind === 'tooHeavy')
+    const range = rangeOf(design, this.goal)
+    this.fill.style.height = `${Math.min(1, range / topOfMeter(this.goal)) * 100}%`
+    this.fill.classList.toggle('enough', range >= this.goal.need)
+    this.rangeBox.classList.toggle('heavy', fly(design, this.goal).kind === 'tooHeavy')
     for (const [kind, button] of this.buttons) {
       const left = leftOf(this.tray, design, kind)
       button.classList.toggle('full', !left || !openSlot(design, kind))
@@ -130,7 +130,7 @@ export class HangarUi {
   }
 
   private lackedBy(design: Design): PartKind | null {
-    return lacking(design, this.tray, this.need)
+    return lacking(design, this.tray, this.goal)
   }
 
   private hint(missing: PartKind | null): void {
@@ -171,11 +171,11 @@ function partButton(kind: PartKind, actions: Actions): HTMLButtonElement {
   return button
 }
 
-function rangeMeter(target: PlaceId, fill: HTMLElement): HTMLElement {
-  const named = placesToName(target)
-  const marks = Object.values(places).map((place) => {
-    const mark = el('div', { class: `range-mark ${place.id === target ? 'goal' : ''}` }, named.includes(place) && place.name)
-    mark.style.bottom = `${(place.need / RANGE_BAR_TOP) * 100}%`
+function rangeMeter(target: RocketGoal, fill: HTMLElement): HTMLElement {
+  const top = topOfMeter(places[target])
+  const marks = placesToShow(target, top).map(({ id, name, need }) => {
+    const mark = el('div', { class: `range-mark ${id === target ? 'goal' : ''}` }, name)
+    mark.style.bottom = `${(need / top) * 100}%`
     return mark
   })
   return el(
@@ -186,11 +186,12 @@ function rangeMeter(target: PlaceId, fill: HTMLElement): HTMLElement {
   )
 }
 
-/** Some places are nearly as far as each other. The goal always gets its name, and others only if there is room. */
-function placesToName(target: PlaceId): Sight[] {
-  const named: Sight[] = [places[target]]
+/** The goal, and other places on the way if there is room for their names. */
+function placesToShow(target: RocketGoal, top: number): Sight[] {
+  const shown: Sight[] = [places[target]]
   for (const place of Object.values(places)) {
-    if (named.every((other) => Math.abs(other.need - place.need) > NAME_GAP * RANGE_BAR_TOP)) named.push(place)
+    const hasRoom = shown.every((other) => Math.abs(other.need - place.need) > NAME_GAP * top)
+    if (place.need < places[target].need && hasRoom) shown.push(place)
   }
-  return named
+  return shown
 }

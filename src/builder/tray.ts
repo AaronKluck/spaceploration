@@ -13,5 +13,7 @@ export function leftOf(tray: Tray, d: Design, part: PartKind): number {
 function used(d: Design, part: PartKind): number {
   if (part === 'booster') return Number(d.left) + Number(d.right)
   if (part === 'fins') return Number(d.fins)
+  if (part === 'sunShield') return Number(!!d.shield)
+  if (part === 'solarWings') return Number(!!d.wings)
   return d.stack.filter((p) => p === part).length
 }

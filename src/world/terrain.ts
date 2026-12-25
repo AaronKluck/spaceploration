@@ -34,6 +34,8 @@ export interface Terrain {
   /** Inside this distance from the middle, the ground is flat. */
   flat: number
   width: number
+  /** How many squares the ground has on each side. Fewer is faster. */
+  detail?: number
 }
 
 /** Small bumps on top of big ones. */
@@ -58,7 +60,8 @@ export function heightAt(t: Terrain, x: number, z: number): number {
 
 /** Ground that reaches the horizon, with the finest detail in the middle. */
 export function terrain(t: Terrain): Mesh {
-  const shape = new PlaneGeometry(2, 2, 240, 240).rotateX(-Math.PI / 2)
+  const { detail = 240 } = t
+  const shape = new PlaneGeometry(2, 2, detail, detail).rotateX(-Math.PI / 2)
   const p = shape.getAttribute('position')
   const uv = shape.getAttribute('uv')
   const colors = new Float32Array(p.count * 3)
@@ -81,9 +84,9 @@ export function terrain(t: Terrain): Mesh {
   return mesh
 }
 
-/** A lumpy stone about 1 across. */
-export const boulder = (): BufferGeometry =>
-  once('boulder', () => grainByPlace(roughen(new IcosahedronGeometry(0.5, 7), 0.2, 2.6), 1.2))
+/** A lumpy stone about 1 across. Less detail is faster, for stones that are small or far away. */
+export const boulder = (detail = 7): BufferGeometry =>
+  once(`boulder-${detail}`, () => grainByPlace(roughen(new IcosahedronGeometry(0.5, detail), 0.2, 2.6), 1.2))
 
 /** Pushes every point in or out, as if the shape were broken stone. */
 export function roughen(shape: BufferGeometry, amount: number, scale: number, shift = 0): BufferGeometry {
@@ -104,8 +107,8 @@ export function roughen(shape: BufferGeometry, amount: number, scale: number, sh
 }
 
 /** Loose stones, mostly small. `place` picks a spot for each one. */
-export function stones(count: number, color: string, place: (at: Vector3) => void): InstancedMesh {
-  const mesh = new InstancedMesh(boulder(), paint(color, 'rock'), count)
+export function stones(count: number, color: string, place: (at: Vector3) => void, shape = boulder()): InstancedMesh {
+  const mesh = new InstancedMesh(shape, paint(color, 'rock'), count)
   const o = new Object3D()
   for (let i = 0; i < count; i++) {
     place(o.position)

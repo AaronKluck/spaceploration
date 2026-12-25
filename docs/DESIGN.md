@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres), and so does half of stage 4 (Jupiter and its four big moons), in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does half of stage 4 (Jupiter and its four big moons), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -23,7 +23,8 @@ A session should feel complete in 10 to 15 minutes.
 | Stage | Places | Earns | What it rests on |
 |---|---|---|---|
 | 1 | Earth, Moon | Ice into fuel | Real: there is ice near the Moon's poles, and water can be split into hydrogen and oxygen |
-| 2 | Mars | Methane fuel | Real chemistry: Mars has carbon dioxide air and water ice |
+| 2, outward | Mars | Methane fuel | Real chemistry: Mars has carbon dioxide air and water ice |
+| 2, toward the Sun | Venus, then Mercury | Sun shield, then giant solar wings | Real: Messenger flew to Mercury behind a cloth sunshade, and Juno runs on huge solar panels at Jupiter |
 | 3 | Asteroid belt (Vesta, Ceres) | Ion engine, then a fuel stop on Ceres | Real: NASA's Dawn used one to visit both. Making fuel from the ice on Ceres is only a plan on paper |
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
@@ -33,7 +34,16 @@ A session should feel complete in 10 to 15 minutes.
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there.
 
-Mercury and Venus are optional side trips that open with stage 2.
+The way splits in two after the Moon, and he can switch between the halves whenever he likes. The map names every place he can go next. Both halves are needed for Jupiter:
+
+- Moon → Mars → Vesta → Ceres (ends with the fuel stop)
+- Moon → Venus → Mercury (ends with the giant solar wings)
+
+`requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) or `dim` (an ion engine needs the solar wings). A place marked `sideTrip` is never on the way to anywhere.
+
+Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands and digs there, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
+
+Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
 
 ## Rocket builder
 
@@ -50,6 +60,8 @@ Parts snap onto a vertical stack, with side slots for boosters and fins. No free
 | Balanced left and right | Corkscrews into the sea. "One side pushed harder." |
 | Has fins or steering | Tips over |
 | An ion engine is not lifting off by itself | Glows softly and goes nowhere. "Put a big engine under it!" |
+| Has a Sun shield, if it goes close to the Sun | The Sun swings in and the rocket steams. "Ouch, hot, hot, hot!" |
+| An ion engine far from the Sun has giant solar wings | It blinks and fades. "The ion engine fell asleep!" The wings fold up where boosters go, so he must choose |
 | Enough range for the destination | Falls short and drifts home. "Almost! Drop empty tanks on the way up." |
 
 Underneath, range uses the real rocket equation with friendly numbers, so staging really helps and heavier rockets really struggle. He only sees a "how far can it go" bar with planets marked on it.
@@ -62,13 +74,15 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Mars | Drop the empty tanks and light a new engine |
 | Vesta | Save the best fuel for the top (as the real Saturn V did) |
 | Ceres | Let a normal engine lift the ion engine to space |
-| Jupiter | Pack light: he can fill up again on Ceres, so one tank of the best fuel is enough |
+| Venus | Pick the best fuel, and leave the rest behind |
+| Mercury | Wear the Sun shield, and save the best fuel for a brake at the end |
+| Jupiter | Give the ion engine giant solar wings where the Sun is dim, and lift it with the best fuel |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.
 - A crash blows a star out for this try, and so does "Show me". The last one always stays lit.
 - "Help me" says the idea, for free. Then it turns into "Show me", which points out one step at a time and always leads to a rocket that works.
-- The distance meter shows what each piece does while he builds, so he can try things before he launches.
+- The distance meter shows what each piece does while he builds, so he can try things before he launches. Its top is a bit past the place he is flying to.
 - Each place keeps its own rocket, ready on the pad when he comes back.
 - `puzzle.test.ts` plays every tray with pretend players: tapping at random has to fail nearly always, watching only the distance meter must never win three stars, and following the hints has to work every time.
 
@@ -103,8 +117,8 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Twist | What happens | Good for |
 |---|---|---|
 | `tough` | One layer of hard rock takes two taps | Mars, and anywhere rocky or frozen hard |
-| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids |
-| `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could |
+| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids, Venus |
+| `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
 
 | Type | Examples |
 |---|---|

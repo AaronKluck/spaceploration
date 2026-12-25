@@ -1,6 +1,7 @@
 import { Group, MathUtils, type Raycaster } from 'three'
+import type { World } from '../content/places'
 import { Flame } from '../world/effects'
-import { astronaut, parachute } from '../world/props'
+import { explorer, parachute } from '../world/props'
 import { jumpOff, type Landing } from './landRules'
 import { landerModel } from './landScenery'
 
@@ -88,16 +89,17 @@ export class LanderActor {
   }
 }
 
-/** The astronaut who climbs out after a landing, and jumps when tapped. */
+/** The astronaut or robot who climbs out after a landing, and jumps when tapped. */
 export class Jumper {
-  readonly body = astronaut()
+  readonly body: Group
   /** How high he is right now. */
   height = 0
   private speed = 0
   private clock = 0
   private readonly leap: ReturnType<typeof jumpOff>
 
-  constructor(weight: number) {
+  constructor({ weight, explorer: who }: World) {
+    this.body = explorer(who)
     this.leap = jumpOff(weight)
     this.body.visible = false
   }

@@ -35,6 +35,8 @@ prepareInSpareTime([
   () => preparePlanet('mars'),
   () => preparePlanet('vesta'),
   () => preparePlanet('ceres'),
+  () => preparePlanet('venus'),
+  () => preparePlanet('mercury'),
   () => preparePlanet('jupiter'),
   () => preparePlanet('europa'),
   () => preparePlanet('io'),

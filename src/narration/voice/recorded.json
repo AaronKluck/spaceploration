@@ -431,12 +431,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "part-fuel-stop": {
-    "text": "Your fuel stop is ready! Now we can fill up on Ceres, and fly all the way to Jupiter. Tap it!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "ceres-mountain": {
     "text": "This lonely mountain could be an ice volcano! It may have squeezed out cold, salty mud, not hot lava.",
     "voice": "af_heart",
@@ -786,7 +780,7 @@
     "pitch": 1
   },
   "hangar-jupiter": {
-    "text": "Next stop, Jupiter! We can fill up on Ceres on the way. So how much should we pack?",
+    "text": "Next stop, Jupiter! The Sun looks tiny out there, so its light is weak. How can we help our ion engine?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -798,7 +792,7 @@
     "pitch": 1
   },
   "map-jupiter-locked": {
-    "text": "Jupiter is super far away! Build a fuel stop on Ceres first.",
+    "text": "Jupiter is super far away! We need a fuel stop on Ceres, and giant solar wings from Mercury.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1362,7 +1356,319 @@
     "pitch": 1
   },
   "idea-jupiter": {
-    "text": "Pack light! We can fill up again on Ceres, so one tank of the very best fuel is enough.",
+    "text": "It is dim out there! Giant solar wings catch enough light for the ion engine. Then lift it with the very best fuel.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "part-sun-shield": {
+    "text": "A Sun shield! We stay cool behind it. A real robot named Messenger had one too, when it flew to Mercury.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-mercury": {
+    "text": "So close! We need a better brake for the end. Which fuel is the best one?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-mercury": {
+    "text": "Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-mercury-open": {
+    "text": "You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-mercury-locked": {
+    "text": "It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-mercury": {
+    "text": "Mercury is the closest planet to the Sun! Days are hotter than an oven, and nights are freezing!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-caloris": {
+    "text": "Crash! Something huge hit Mercury here. Then lava filled up the hole. It is about as big as Alaska!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-cliffs": {
+    "text": "Mercury is shrinking! Its inside cooled down and got smaller, so the ground cracked. That pushed up this giant cliff.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-mouse": {
+    "text": "It is a mouse! Space rocks made these three craters by accident. The big one is really named Disney!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-ice": {
+    "text": "There is ice in here! Mercury is so close to the Sun, but the Sun never shines into these deep craters.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mercury-day": {
+    "text": "One day here is longer than a year! From one morning to the next, Mercury goes around the Sun two times.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mercury-caloris": {
+    "text": "Find the biggest crater of all! It is filled with smooth, orange ground.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mercury-cliffs": {
+    "text": "Find a long, wiggly cliff. It looks like a giant step in the ground!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mercury-mouse": {
+    "text": "Find a mouse hiding on Mercury! Look for a round head, with two round ears.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mercury-ice": {
+    "text": "Find craters that are black inside. Can you see something shiny hiding in the dark?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-mercury": {
+    "text": "We are landing near the deep, dark craters. That is where the ice is hiding! Hold the button to slow down!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-mercury": {
+    "text": "You landed on Mercury! Tap the astronaut to jump. You can jump much higher than on Earth!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mercury": {
+    "text": "There is real ice on Mercury, hiding under dark dirt. Dig it all up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mercury-1": {
+    "text": "The Sun never touched this ice. It stayed frozen because it was in the shade!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mercury-2": {
+    "text": "But up here, the Sun is super bright! Solar wings catch the light and turn it into electricity.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mercury-3": {
+    "text": "Far away from the Sun it gets dim, so you need giant wings! A real robot named Juno took wings like these all the way to Jupiter!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-mercury": {
+    "text": "The Sun shield goes on top! Then split off the bottom, and save the ice fuel for a brake at the end.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-venus": {
+    "text": "So close! Some fuel takes us farther than other fuel. Which tanks would you pick?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-venus": {
+    "text": "Venus is closer to the Sun than we are. Which fuel should we take to get there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-venus-open": {
+    "text": "You can fly to Venus now, the hottest planet of all! Tap Venus!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-venus-locked": {
+    "text": "Venus is too far for now. Find better fuel on the Moon first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-clouds": {
+    "text": "All I see is clouds! Radar can look right through them. Press the radar button!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-radar": {
+    "text": "Beep, beep! Radar goes through the clouds. Now we can see the ground!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-venus": {
+    "text": "Welcome to Venus! It is the hottest planet of all, even hotter than Mercury. But where is the ground? What is hiding under those clouds?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-pancakes": {
+    "text": "Thick, gooey lava may have oozed out of the ground here. It spread out round and flat, just like pancakes!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-volcano": {
+    "text": "This giant volcano could still erupt today! A spaceship took pictures of it twice, and a hole had grown twice as big.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-spider": {
+    "text": "It looks like a giant spider, but it is made of cracks in the ground! Nobody knows for sure what made it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-metal": {
+    "text": "This mountain is taller than Mount Everest! It is much too hot for snow here. The shiny stuff could be frost made of metal!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-lander": {
+    "text": "A robot named Venera 13 landed here long ago. It worked for about two hours in the terrible heat. That is still the record!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-venus-pancakes": {
+    "text": "Find a row of giant pancakes! They are round and flat.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-venus-volcano": {
+    "text": "Find a giant volcano. Bright lava runs down every side of it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-venus-spider": {
+    "text": "Find something that looks like a giant spider! It has a round body and long legs.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-venus-metal": {
+    "text": "Find a mountain that looks like it has snow on it. How can that be, on the hottest planet?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-venus": {
+    "text": "Venus is too hot for people! You stay up here, and steer your robot down. Open the parachute when the bar is green!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-venus": {
+    "text": "Your robot flew through clouds of acid! Here the air pushes as hard as water deep in the ocean. Tap the robot to make it hop!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-venus": {
+    "text": "There could be green crystals in the old lava here! Help your robot find them.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-venus-1": {
+    "text": "These crystals come from hot lava. If they are still green, a volcano could have erupted not long ago!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-venus-2": {
+    "text": "Phew, it is hot here! So now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-venus-3": {
+    "text": "Your robot floats up in a balloon to bring it to you. Real balloons flew above Venus too! Look for yours on the map.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-venus": {
+    "text": "Ice fuel takes us farther than red fuel. Every tank is heavy, so pick only the best!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "part-solar-wings": {
+    "text": "Giant solar wings! They catch sunlight and make electricity, even where the Sun looks small.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-toohot": {
+    "text": "Ouch, hot, hot, hot! We got too close to the Sun. Put a Sun shield on top!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-toodim": {
+    "text": "The ion engine fell asleep! It needs more sunlight out here. Add giant solar wings!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-parker": {
+    "text": "That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-jupiter-open": {
+    "text": "You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-almost-fuel-stop": {
+    "text": "You have the solar wings! Now build a fuel stop on Ceres, and we can fly to Jupiter.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-almost-solar-wings": {
+    "text": "You have the fuel stop! But the Sun looks tiny at Jupiter. Get giant solar wings on Mercury first!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

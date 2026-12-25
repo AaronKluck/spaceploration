@@ -5,8 +5,10 @@ import { ganymede } from './ganymede'
 import { io } from './io'
 import { jupiter } from './jupiter'
 import { mars } from './mars'
+import { mercury } from './mercury'
 import { moon } from './moon'
 import type { Place, PlaceId, Sight } from './place'
+import { venus } from './venus'
 import { vesta } from './vesta'
 
 export type { Clue, Fact, Place, PlaceId, Sight, World } from './place'
@@ -17,6 +19,8 @@ export const places = {
   mars,
   vesta,
   ceres,
+  venus,
+  mercury,
   jupiter,
   europa,
   io,

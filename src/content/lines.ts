@@ -4,11 +4,11 @@ import type { PlaceId, RocketGoal } from './places'
 
 const line = (id: string, text: string): Line => ({ id, text })
 
-/** Things he earns that do nothing on a rocket or on the map. */
-type KeepsakeKind = 'sulfurBricks' | 'iceRadar' | 'moonBase'
+/** Things he earns that are not rocket parts, so they never snap on. */
+type KeepsakeKind = 'fuelStop' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'fuelStop' | 'slingshot', { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
+export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
@@ -25,10 +25,16 @@ export const PART_INFO: Record<PartKind | 'fuelStop' | 'slingshot', { name: stri
     name: 'Splitter',
     about: line('part-separator', 'A splitter! It drops the empty part, so you get lighter. Put a new engine on top!'),
   },
-  fuelStop: {
-    name: 'Fuel stop',
-    about: line('part-fuel-stop', 'Your fuel stop is ready! Now we can fill up on Ceres, and fly all the way to Jupiter. Tap it!'),
+  sunShield: {
+    name: 'Sun shield',
+    // https://science.nasa.gov/mission/messenger/
+    about: line('part-sun-shield', 'A Sun shield! We stay cool behind it. A real robot named Messenger had one too, when it flew to Mercury.'),
   },
+  solarWings: {
+    name: 'Solar wings',
+    about: line('part-solar-wings', 'Giant solar wings! They catch sunlight and make electricity, even where the Sun looks small.'),
+  },
+  fuelStop: { name: 'Fuel stop' },
   slingshot: {
     name: 'Gravity slingshot',
     about: line('part-slingshot', 'You know the gravity slingshot! One day, Jupiter can throw us all the way to Saturn. Where do you want to go now?'),
@@ -47,6 +53,8 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
   tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
   ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
+  tooHot: line('out-toohot', 'Ouch, hot, hot, hot! We got too close to the Sun. Put a Sun shield on top!'),
+  tooDim: line('out-toodim', 'The ion engine fell asleep! It needs more sunlight out here. Add giant solar wings!'),
   tooHeavy: line('out-heavy', 'Oof! Too heavy! We need more push, or fewer pieces.'),
   lopsided: line('out-lopsided', 'Whoa! One side pushed harder. Put a booster on the other side too!'),
   wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),
@@ -77,6 +85,8 @@ export const SHORT_LINES: Record<RocketGoal, Line> = {
   vesta: line('short-vesta', 'So close! Which fuel should burn first? And do we need more push?'),
   ceres: line('short-ceres', 'So close! Did you use the ion engine? It works best up in space.'),
   jupiter: line('short-jupiter', 'So close! Do we need more fuel, or better fuel?'),
+  venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
+  mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
 
 export const HANGAR_LINES: Record<RocketGoal, Line> = {
@@ -84,17 +94,22 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   mars: line('hangar-mars', 'Mars is far away, and we only have these pieces. How can we get there?'),
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
-  jupiter: line('hangar-jupiter', 'Next stop, Jupiter! We can fill up on Ceres on the way. So how much should we pack?'),
+  jupiter: line('hangar-jupiter', 'Next stop, Jupiter! The Sun looks tiny out there, so its light is weak. How can we help our ion engine?'),
+  venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
+  // https://science.nasa.gov/mission/messenger/
+  mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
 }
 
-/** Said on the map when this is the place to go next. Side trips are never next. */
+/** Said on the map when he can go here next. Two of these can follow each other. Side trips are never next. */
 export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   moon: line('map-first', 'Where should we go? Tap the Moon!'),
   mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
   vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
-  jupiter: PART_INFO.fuelStop.about,
+  jupiter: line('map-jupiter-open', 'You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!'),
   europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. We can land there! Tap it!'),
+  venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
+  mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
 }
 
 const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
@@ -104,11 +119,19 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
   vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
   ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
-  jupiter: line('map-jupiter-locked', 'Jupiter is super far away! Build a fuel stop on Ceres first.'),
+  jupiter: line('map-jupiter-locked', 'Jupiter is super far away! We need a fuel stop on Ceres, and giant solar wings from Mercury.'),
   europa: MOON_LOCKED,
   io: MOON_LOCKED,
   ganymede: MOON_LOCKED,
   callisto: MOON_LOCKED,
+  venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
+  mercury: line('map-mercury-locked', 'It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.'),
+}
+
+/** Said instead when this is the only thing still missing for a place that needs several. */
+export const ALMOST_LINES: Partial<Record<PartKind | 'fuelStop', Line>> = {
+  fuelStop: line('map-almost-fuel-stop', 'You have the solar wings! Now build a fuel stop on Ceres, and we can fly to Jupiter.'),
+  solarWings: line('map-almost-solar-wings', 'You have the fuel stop! But the Sun looks tiny at Jupiter. Get giant solar wings on Mercury first!'),
 }
 
 export const MAP_LINES = {
@@ -117,6 +140,8 @@ export const MAP_LINES = {
   mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
+  // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
+  parker: line('map-parker', 'That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!'),
   real: line('map-real', 'This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.'),
   moons: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
@@ -129,6 +154,8 @@ export const HUNT_LINES = {
   warm: line('hunt-warm', 'Warm! It is not far from here.'),
   cold: line('hunt-cold', 'Ooh, chilly! Try a different side.'),
   lost: line('hunt-lost', 'Oops! No more film. We took too many silly pictures! Here is a bigger roll. Try again!'),
+  clouds: line('hunt-clouds', 'All I see is clouds! Radar can look right through them. Press the radar button!'),
+  radar: line('hunt-radar', 'Beep, beep! Radar goes through the clouds. Now we can see the ground!'),
   won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 

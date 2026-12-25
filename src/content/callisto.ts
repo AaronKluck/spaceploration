@@ -1,11 +1,10 @@
-import { FUEL_STOP, ICE, MOON_BASE, type Place } from './place'
+import { ICE, MOON_BASE, type Place } from './place'
 
 export const callisto: Place = {
   id: 'callisto',
   name: 'Callisto',
-  need: 8,
+  need: 6.9,
   face: 90,
-  requires: FUEL_STOP,
   moonOf: 'jupiter',
   sideTrip: true,
   welcome: 'Welcome to Callisto! It has been hit by more space rocks than any other world. Look at all those craters!',

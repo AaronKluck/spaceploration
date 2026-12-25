@@ -90,8 +90,26 @@ const mars = (): Texture =>
     ),
   )
 
-type Where = 'day' | 'space' | 'mars'
-const PICTURES: Record<Where, () => Texture> = { day, space, mars }
+/** Clouds from edge to edge, with only a bright patch where the Sun should be. The air lets little blue light through. */
+const venus = (): Texture =>
+  once('sky-venus', () =>
+    bakeBall(
+      `
+      float h = max(d.y, 0.0);
+      vec3 c = mix(horizon, top, smoothstep(0.0, 0.6, h));
+      vec3 q = vec3(d.xz * 2.2, d.y * 7.0) + (fbm(d * 3.0) - 0.5) * 1.6;
+      c = mix(c, c * vec3(0.72, 0.6, 0.5), smoothstep(0.42, 0.66, fbm(q)) * smoothstep(0.02, 0.25, h));
+      float s = max(dot(d, sun), 0.0);
+      result.rgb = c + horizon * (pow(s, 4.0) * 0.18 + pow(s, 24.0) * 0.2);`,
+      {
+        uniforms: { horizon: color('#e08a2e'), top: color('#a8480f'), sun: { value: SUN.clone().normalize() } },
+        head: 'uniform vec3 horizon, top, sun;',
+      },
+    ),
+  )
+
+type Where = 'day' | 'space' | 'mars' | 'venus'
+const PICTURES: Record<Where, () => Texture> = { day, space, mars, venus }
 
 export interface Sky {
   mesh: Group
@@ -113,8 +131,8 @@ function dome(texture: Texture, distance: number, order: number): Mesh<SphereGeo
 const HIGH_UP = new Color('#4f8fe8')
 const WHITE = new Color('#ffffff')
 
-/** Daylight on Earth or Mars. */
-export function daySky(where: 'day' | 'mars', distance: number): Sky {
+/** Daylight, where there is air. */
+export function daySky(where: Exclude<Where, 'space'>, distance: number): Sky {
   const mesh = new Group()
   const ball = dome(PICTURES[where](), distance, -8)
   mesh.add(ball)
@@ -182,6 +200,7 @@ function stars(distance: number): Points {
 const SHINE: Record<Where, { strength: number; ground?: string }> = {
   day: { strength: 0.5, ground: '#6f8a72' },
   mars: { strength: 0.5, ground: '#a55a35' },
+  venus: { strength: 0.5, ground: '#8a5426' },
   space: { strength: 0.34 },
 }
 

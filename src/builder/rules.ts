@@ -7,7 +7,7 @@
 
 export type FuelKind = 'fuel' | 'iceFuel' | 'marsFuel'
 export type StackPart = 'engine' | 'ionEngine' | FuelKind | 'oxygen' | 'separator' | 'cabin'
-export type PartKind = StackPart | 'booster' | 'fins'
+export type PartKind = StackPart | 'booster' | 'fins' | 'sunShield' | 'solarWings'
 
 export interface Design {
   /** From the bottom up. The cabin, if any, is always last. */
@@ -15,6 +15,18 @@ export interface Design {
   left: boolean
   right: boolean
   fins: boolean
+  /** On the very top, over the nose. */
+  shield?: boolean
+  /** One on each side of the top stage. They fold up there, so there is no room for boosters too. */
+  wings?: boolean
+}
+
+/** What a rocket must cope with to get somewhere. */
+export interface Goal {
+  /** How far it must reach, in the same friendly units as `rangeOf`. */
+  need: number
+  /** Close to the Sun, a rocket needs a shield. Far away, an ion engine needs giant wings to catch enough light. */
+  sun?: 'hot' | 'dim'
 }
 
 export type OutcomeKind =
@@ -29,6 +41,8 @@ export type OutcomeKind =
   | 'lopsided'
   | 'wobbly'
   | 'ionStuck'
+  | 'tooHot'
+  | 'tooDim'
   | 'short'
   | 'ok'
 
@@ -47,6 +61,8 @@ const TANK = { empty: 0.25, load: 1.5 }
 const CABIN_MASS = 1.5
 const SEPARATOR_MASS = 0.1
 const FINS_MASS = 0.2
+const SHIELD_MASS = 0.3
+const WINGS_MASS = 0.4
 const BOOSTER = { full: 2, empty: 0.4, thrust: 8, speed: 2.5 }
 /** Exhaust speed: how much push each bite of fuel gives. Best first. */
 const FUEL_SPEED: Record<FuelKind, number> = { iceFuel: 4.4, marsFuel: 3.6, fuel: 3 }
@@ -94,12 +110,12 @@ function burnOf(stage: StackPart[]): Burn {
 
 /**
  * What each stage burns. An ion engine only works once a normal engine has carried it to space.
- * Boosters are not enough: they burn out on the way up.
+ * Boosters are not enough: they burn out on the way up. It also needs sunlight for its electricity.
  */
-function burnsOf(stages: StackPart[][]): Burn[] {
+function burnsOf(stages: StackPart[][], sunlight = true): Burn[] {
   let inSpace = false
   return stages.map((stage) => {
-    if (stage[0] === 'ionEngine') return { propellant: inSpace ? ION.xenon : 0, speed: ION.speed }
+    if (stage[0] === 'ionEngine') return { propellant: inSpace && sunlight ? ION.xenon : 0, speed: ION.speed }
     const burn = burnOf(stage)
     if (burn.propellant) inSpace = true
     return burn
@@ -120,8 +136,11 @@ function boosterCount(d: Design): number {
 }
 
 export function totalMass(d: Design): number {
-  return d.stack.reduce((sum, p) => sum + mass(p), 0) + boosterCount(d) * BOOSTER.full + (d.fins ? FINS_MASS : 0)
+  const extras = (d.fins ? FINS_MASS : 0) + (d.shield ? SHIELD_MASS : 0) + (d.wings ? WINGS_MASS : 0)
+  return d.stack.reduce((sum, p) => sum + mass(p), 0) + boosterCount(d) * BOOSTER.full + extras
 }
+
+const hasSunlight = (d: Design, { sun }: Pick<Goal, 'sun'>): boolean => sun !== 'dim' || !!d.wings
 
 function canLift(d: Design): boolean {
   const burning = burnOf(stagesOf(d.stack)[0] ?? []).propellant > 0
@@ -129,7 +148,7 @@ function canLift(d: Design): boolean {
 }
 
 /** How far it could go if nothing silly happens on the way up. */
-export function rangeOf(d: Design): number {
+export function rangeOf(d: Design, goal: Pick<Goal, 'sun'> = {}): number {
   if (!d.stack.includes('cabin') || !canLift(d)) return 0
   let weight = totalMass(d)
   let range = 0
@@ -140,7 +159,7 @@ export function rangeOf(d: Design): number {
     weight -= boosters * BOOSTER.full
   }
   const stages = stagesOf(d.stack)
-  const burns = burnsOf(stages)
+  const burns = burnsOf(stages, hasSunlight(d, goal))
   stages.forEach((stage, i) => {
     const burn = burns[i]
     if (burn.propellant) range += burn.speed * Math.log(weight / (weight - burn.propellant))
@@ -150,8 +169,8 @@ export function rangeOf(d: Design): number {
   return range
 }
 
-export function fly(d: Design, need: number): Outcome {
-  const range = rangeOf(d)
+export function fly(d: Design, goal: Goal): Outcome {
+  const range = rangeOf(d, goal)
   const is = (kind: OutcomeKind): Outcome => ({ kind, range })
   if (!d.stack.length && !boosterCount(d)) return is('empty')
   if (!d.stack.includes('cabin')) return is('noCabin')
@@ -171,6 +190,7 @@ export function fly(d: Design, need: number): Outcome {
   if (d.left !== d.right) return is('lopsided')
   if (!d.fins) return is('wobbly')
   if (hasWeakIon(stages)) return is('tooWeak')
-  if (range >= need) return is('ok')
-  return is(hasStuckIon(stages) ? 'ionStuck' : 'short')
+  if (range >= goal.need) return is(goal.sun === 'hot' && !d.shield ? 'tooHot' : 'ok')
+  if (hasStuckIon(stages)) return is('ionStuck')
+  return is(stages.some((stage) => stage[0] === 'ionEngine') && !hasSunlight(d, goal) ? 'tooDim' : 'short')
 }

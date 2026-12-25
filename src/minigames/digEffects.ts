@@ -1,10 +1,8 @@
-import { MathUtils, Vector3, type Material, type Object3D, type Scene } from 'three'
+import { MathUtils, Vector3, type Color, type Object3D, type Scene } from 'three'
 import { calm } from '../core/engine'
-import { quality } from '../core/quality'
-import { Debris, Puffs } from '../world/effects'
-import { solid } from '../world/paint'
-import { boulder } from '../world/terrain'
+import { Puffs } from '../world/effects'
 import { GAS_HOLES } from './digBlocks'
+import { DigRocks } from './digRocks'
 
 const FIRE = ['#ffd23e', '#ff7a1a', '#e8402f', '#5a5560']
 const GAS = ['#ffffff', '#dfe9f2']
@@ -19,7 +17,7 @@ const spread = (size: number): number => (Math.random() - 0.5) * 2 * size
 /** Everything that flies around while digging: rocks, smoke, gas, and the astronaut. */
 export class DigEffects {
   private readonly puffs = new Puffs(180)
-  private readonly debris = new Debris(GRAVITY, null)
+  private readonly rocks = new DigRocks()
   private readonly home: Vector3
   private readonly jetFrom = new Vector3()
   private jetLeft = 0
@@ -29,24 +27,18 @@ export class DigEffects {
   fainted = false
   /** 0 is standing, 1 is flat on the ground. */
   private lying = 0
+  private buddyMoves = false
 
   constructor(
-    private readonly scene: Scene,
+    scene: Scene,
     private readonly buddy: Object3D,
   ) {
     this.home = buddy.position.clone()
-    scene.add(this.puffs.mesh)
+    scene.add(this.puffs.mesh, this.rocks.mesh)
   }
 
-  throwRocks(from: Vector3, material: Material, count: number, size = 1): void {
-    for (let i = 0; i < count; i++) {
-      const rock = solid(boulder(), material)
-      rock.castShadow = !quality.light
-      rock.scale.setScalar(size * (0.2 + Math.random() * 0.25))
-      rock.position.copy(from).add(new Vector3(spread(0.35), spread(0.35), 0.4))
-      this.scene.add(rock)
-      this.debris.add(rock, new Vector3(spread(2), 2 + Math.random() * 2.5, 3 + Math.random() * 2), 9)
-    }
+  throwRocks(from: Vector3, color: Color, count: number, size = 1): void {
+    this.rocks.throw(from, color, count, size)
   }
 
   dust(at: Vector3, count: number, soil: string): void {
@@ -109,6 +101,11 @@ export class DigEffects {
     return calm.matches ? 0 : spread(this.shakeLeft * 0.25)
   }
 
+  /** True while something is moving that throws a shadow. */
+  get moving(): boolean {
+    return this.buddyMoves || this.rocks.throwShadows
+  }
+
   /** `cheer` is how high the astronaut is jumping for joy. */
   update(dt: number, cheer: number): void {
     this.shakeLeft = Math.max(0, this.shakeLeft - dt)
@@ -116,8 +113,10 @@ export class DigEffects {
       this.jetLeft -= dt
       for (const color of GAS) this.puffs.add(this.jetFrom, new Vector3(spread(0.8), 6 + Math.random() * 4, 1.5), 0.6, 0.9, color)
     }
+    const { x, y } = this.buddy.position
     this.moveBuddy(dt, cheer)
-    this.debris.update(dt)
+    this.buddyMoves = Math.hypot(this.buddy.position.x - x, this.buddy.position.y - y) > 0.0001
+    this.rocks.update(dt)
     this.puffs.update(dt)
   }
 }

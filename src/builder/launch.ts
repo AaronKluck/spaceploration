@@ -2,6 +2,7 @@ import { Group, MathUtils, Scene, Vector3 } from 'three'
 import { play, rumble } from '../core/sound'
 import { Debris, Flame, Puffs } from '../world/effects'
 import { parachute } from '../world/props'
+import { CloseSun } from './closeSun'
 import { PAD_HEIGHT } from './launchSite'
 import { QuietPad } from './quietPad'
 import { openWings, type PlacedPart, type RocketModel } from './rocketModel'
@@ -17,6 +18,9 @@ const FLIGHT_ENDS_AT: Partial<Record<OutcomeKind, number>> = { ok: 6.6, short: 5
 const SPACE_HEIGHT = 60
 /** Long enough to watch the glow and hear about it. */
 const ION_SECONDS = 6
+/** An ion engine in the dark stops after this long. */
+const DIM_SECONDS = 3.2
+const HOT_SECONDS = 3.8
 const WINGS_OPEN_IN = 1.6
 
 /** Plays one launch, from the engines lighting to however it ends. */
@@ -47,6 +51,7 @@ export class Launch {
   private flames: Flame[] = []
   private cabin: Group | null = null
   private quietPad: QuietPad | null = null
+  private sun: CloseSun | null = null
   private readonly drift = new Vector3()
   private readonly debris = new Debris(7, PAD_HEIGHT)
 
@@ -99,6 +104,7 @@ export class Launch {
     this.debris.clear()
     this.cabin?.removeFromParent()
     this.quietPad?.group.removeFromParent()
+    this.sun?.clear()
   }
 
   private burn(dt: number): void {
@@ -170,7 +176,8 @@ export class Launch {
     this.smoke(dt, this.rocket.position.y < 12 ? 1 : 0.4)
     if (this.boostersOn && this.time > BOOSTERS_DROP_AT) this.dropBoosters()
     if (this.time > this.nextStageAt) this.dropStage()
-    if (this.ionInSpace || this.away) this.cruise(dt)
+    if (this.outcome === 'tooHot') this.meetSun(dt)
+    if (this.ionInSpace || this.away || this.sun) this.cruise(dt)
     if (this.time < this.flightEndsAt || this.ionComesNext) return
     if (this.outcome === 'ok') this.away = true
     else this.fallShort()
@@ -181,6 +188,14 @@ export class Launch {
     this.speed = MathUtils.damp(this.speed, 4, 3, dt)
     this.wingsOpen = Math.min(1, this.wingsOpen + dt / WINGS_OPEN_IN)
     openWings(this.model.group, MathUtils.smoothstep(this.wingsOpen, 0, 1))
+  }
+
+  private meetSun(dt: number): void {
+    if (!this.sun && this.rocket.position.y > SPACE_HEIGHT) {
+      this.sun = new CloseSun(this.scene, this.height, this.puffs)
+      this.flightEndsAt = this.time + HOT_SECONDS
+    }
+    this.sun?.update(dt, new Vector3(0, this.bottom, 0).add(this.rocket.position))
   }
 
   // ---------- Engines ----------
@@ -199,8 +214,8 @@ export class Launch {
     play('hum')
     this.ionInSpace = this.rocket.position.y > SPACE_HEIGHT
     if (!this.ionInSpace) return
-    this.farther = 1
-    this.flightEndsAt = this.time + ION_SECONDS
+    this.farther = this.design.wings ? 3 : 1
+    this.flightEndsAt = this.time + (this.outcome === 'tooDim' ? DIM_SECONDS : ION_SECONDS)
   }
 
   private addFlame(x: number, y: number, size: number, kind: Flame['kind'] = 'fire'): void {
@@ -211,8 +226,15 @@ export class Launch {
   }
 
   private power(level: number): void {
-    for (const f of this.flames) f.power(level)
+    for (const f of this.flames) f.power(level * this.sunlight)
     rumble(this.onFire ? level * 0.6 : 0)
+  }
+
+  /** With too little of it, an ion engine blinks and fades away. */
+  private get sunlight(): number {
+    if (!this.ionInSpace || this.outcome !== 'tooDim') return 1
+    const left = Math.max(0, (this.flightEndsAt - this.time) / DIM_SECONDS - 0.25)
+    return left * (Math.sin(this.time * 17) > -0.3 ? 1 : 0.2)
   }
 
   private get onFire(): boolean {

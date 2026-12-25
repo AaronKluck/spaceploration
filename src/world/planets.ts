@@ -27,6 +27,7 @@ import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
 import { paint, SUN } from './paint'
 import { edit } from './shading'
+import { Veil, VEIL_SIZE } from './veil'
 import { RELIEF, worlds, type WorldId } from './worlds'
 
 const W = 1024
@@ -34,6 +35,7 @@ const H = 512
 const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   earth: { color: '#5db4ff', strength: 0.95 },
   mars: { color: '#ffb083', strength: 0.55 },
+  venus: { color: '#ffd890', strength: 0.7 },
 }
 
 /** How bumpy the ground is, and how ragged the edges of things are, when a world is not as rocky as the rest. */
@@ -99,7 +101,7 @@ const HEAD = `
   }`
 
 const headFor = (id: WorldId): string =>
-  HEAD.replace('WANDER', String(SMOOTH[id]?.wander ?? (AIR[id] ? 0.06 : 0.03)))
+  HEAD.replace('WANDER', String(SMOOTH[id]?.wander ?? (id === 'earth' || id === 'mars' ? 0.06 : 0.03)))
     .replace('ROUGH', String(0.085 * (SMOOTH[id]?.rough ?? 1)))
     .replace('WET', id === 'earth' ? '1.0' : '0.0')
 
@@ -200,7 +202,7 @@ const groundMaterial = (id: WorldId, map: Map2D): Material =>
 const sphere = (size: number): BufferGeometry => once(`sphere-${size}`, () => new SphereGeometry(size, 96, 64))
 
 /** A planet of radius 1. The inner ball spins; the outer group holds the tilt. */
-export function planet(id: WorldId): { group: Group; ball: Mesh } {
+export function planet(id: WorldId): { group: Group; ball: Mesh; veil?: Veil } {
   const { geometry, material } = preparePlanet(id)
   const ball = new Mesh(geometry, material)
   const group = new Group()
@@ -208,10 +210,13 @@ export function planet(id: WorldId): { group: Group; ball: Mesh } {
   if (id === 'earth') ball.add(cloudShell())
   // Added to the ball so that it goes wherever the ball goes. It looks the same from every side.
   if (id === 'sun') ball.add(halo('#ff8a1f', 0.6, 1.6, false))
+  const veil = worlds[id].veiled ? new Veil() : undefined
+  if (veil) ball.add(veil.mesh)
   const air = AIR[id]
-  if (air) ball.add(edgeGlow(air.color, air.strength, id === 'earth' ? 1.022 : 1.012), halo(air.color, air.strength, 1.2, true))
+  const airSize = veil ? VEIL_SIZE + 0.005 : id === 'earth' ? 1.022 : 1.012
+  if (air) ball.add(edgeGlow(air.color, air.strength, airSize), halo(air.color, air.strength, 1.2, true))
   group.rotation.z = worlds[id].tilt
-  return { group, ball }
+  return { group, ball, veil }
 }
 
 function cloudShell(): Mesh {

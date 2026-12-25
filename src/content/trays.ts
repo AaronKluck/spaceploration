@@ -35,9 +35,21 @@ export const missions: Record<RocketGoal, Mission> = {
     answer: rocket(['engine', 'marsFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']),
     idea: idea('ceres', 'The ion engine is weak, but it never gets tired. Let a big engine lift it to space first!'),
   },
+  // No boosters: they would take the space that the solar wings need.
   jupiter: {
-    tray: { engine: 3, marsFuel: 2, iceFuel: 1, oxygen: 3, separator: 1, ionEngine: 1, booster: 2, fins: 1, cabin: 1 },
-    answer: rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']),
-    idea: idea('jupiter', 'Pack light! We can fill up again on Ceres, so one tank of the very best fuel is enough.'),
+    tray: { engine: 2, marsFuel: 2, iceFuel: 1, oxygen: 3, separator: 1, ionEngine: 1, solarWings: 1, fins: 1, cabin: 1 },
+    answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']), wings: true },
+    idea: idea('jupiter', 'It is dim out there! Giant solar wings catch enough light for the ion engine. Then lift it with the very best fuel.'),
+  },
+  venus: {
+    tray: { engine: 2, fuel: 1, iceFuel: 2, oxygen: 3, booster: 2, fins: 1, cabin: 1 },
+    answer: rocket(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin']),
+    idea: idea('venus', 'Ice fuel takes us farther than red fuel. Every tank is heavy, so pick only the best!'),
+  },
+  // The Sun's pull makes it hard to slow down at Mercury: https://science.nasa.gov/mission/messenger/
+  mercury: {
+    tray: { engine: 3, fuel: 2, iceFuel: 1, oxygen: 3, separator: 1, sunShield: 1, booster: 2, fins: 1, cabin: 1 },
+    answer: { ...rocket(['engine', 'fuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin']), shield: true },
+    idea: idea('mercury', 'The Sun shield goes on top! Then split off the bottom, and save the ice fuel for a brake at the end.'),
   },
 }

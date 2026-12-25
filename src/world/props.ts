@@ -14,6 +14,7 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { once } from '../core/once'
 import { COLORS, grain, paint, solid } from './paint'
+import { robot } from './robot'
 
 /** A striped parachute. Attach it so y = 0 is where the strings meet. */
 export function parachute(): Group {
@@ -47,8 +48,11 @@ export function parachute(): Group {
   return g
 }
 
+/** Who explores the ground: the astronaut, or a robot where no person could survive. */
+export const explorer = (who?: 'robot'): Group => (who === 'robot' ? robot() : astronaut())
+
 /** A little astronaut, about 0.9 tall, standing on y = 0. */
-export function astronaut(): Group {
+function astronaut(): Group {
   const g = new Group()
   const suit = paint('#eceae4', 'cloth')
   const trim = paint(COLORS.metal, 'metal')

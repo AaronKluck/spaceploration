@@ -1,5 +1,5 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
+import { ALMOST_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
 import { FUEL_STOP } from '../content/place'
 import { isMoon, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
@@ -7,7 +7,7 @@ import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
-import { hush, quiet, say } from '../narration/narrator'
+import { hush, quiet, say, type Line } from '../narration/narrator'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
@@ -15,9 +15,11 @@ import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { Belt } from './belt'
 import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
+import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
-import { canVisit, isPlace, moonsOf, nextPlace, startFor } from './goals'
+import { canVisit, finished, isPlace, missing, moonsOf, nextPlaces, startFor } from './goals'
 import { RealScale } from './realScale'
+import { sunShield } from './sunShield'
 import { flightPath, Trip } from './trip'
 
 type View = 'easy' | 'moons' | 'real' | 'zoomed'
@@ -46,10 +48,12 @@ const SHOTS: Record<View, Shot> = {
 }
 const TRAVEL_TIMES = [
   ['The Moon', '3 days'],
+  ['Venus', 'Almost 4 months'],
   ['Mars', '7 months'],
   ['Vesta', 'Almost 4 years'],
   // https://science.nasa.gov/mission/juno/
   ['Jupiter', '5 years'],
+  ['Mercury', 'More than 6 years'],
   ['The next star', 'More than 70,000 years!'],
 ]
 
@@ -62,6 +66,12 @@ const isSideMoon = (id: BodyId): boolean => {
   return !!moonOf && !!sideTrip
 }
 
+/** What he needs for a place he cannot reach yet. If he has part of it, only the rest. */
+function lockedLine(id: keyof typeof LOCKED_LINES): Line {
+  const [part, ...others] = missing(id)
+  return (!others.length && ALMOST_LINES[part]) || LOCKED_LINES[id]
+}
+
 /** Pick where to go, or see how big space really is. */
 export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   const { scene, sky } = sceneIn('space', 200)
@@ -72,20 +82,22 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   const belt = new Belt()
   scene.add(extras.group, belt.rocks, puffs.mesh)
 
-  const goal = nextPlace()
+  const next = nextPlaces()
   // A tall screen has room above and below, so spread the worlds out that way.
-  const spread = new Vector3(1, innerHeight > innerWidth ? 2.4 : 1, 1)
+  const spread = new Vector3(1, innerHeight > innerWidth ? 2.7 : 1, 1)
   const bodies = BODIES.map((body) => {
     const { group, ball } = bodyModel(body.id)
     group.userData.body = body.id
     ball.rotation.y = body.turn
     scene.add(group)
     const pin = makePin(body, () => choose(body.id))
-    pin.classList.toggle('hint', body.id === goal)
+    pin.classList.toggle('hint', next.some((id) => id === body.id))
     return { ...body, easy: body.easy.clone().multiply(spread), group, ball, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
+  if (finished('venus')) find('venus').ball.add(cloudBalloon())
+  if (finished('mercury')) find('mercury').group.add(sunShield())
 
   /** The planet he is close to, when he is looking at its moons. */
   let planet = travelTo ? (places[travelTo] as Sight).moonOf : around
@@ -93,6 +105,8 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   let morph = 0
   let trip: Trip | null = null
   let arrived = false
+  /** Once he taps a world, the map stops telling him where to go. */
+  let tapped = false
   const choice = new Card(() => {
     quiet()
     hush()
@@ -131,9 +145,11 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
 
   function choose(id: BodyId): void {
     if (trip || view === 'real' || view === 'zoomed') return
+    tapped = true
     if (choice.isOpen) choice.close()
     if (!isPlace(id)) {
       play('tap')
+      if (id === 'sun' && save.earned.includes('sunShield')) return say(MAP_LINES.parker)
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
     }
     if (view === 'easy' && save.visited.includes(id) && moonsOf(id).length) {
@@ -145,7 +161,7 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
       return setOff(id)
     }
     play('thunk')
-    if (id !== 'moon') say(LOCKED_LINES[id])
+    if (id !== 'moon') say(lockedLine(id))
   }
 
   /** Moons are a short hop from their planet, so they do not need a new rocket. */
@@ -174,6 +190,21 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
     ui.classList.add('flying', 'can-skip')
   }
 
+  function whereNext(): Line[] {
+    if (view === 'moons') return [MAP_LINES.moons]
+    return next.length ? next.flatMap((id) => NEXT_LINES[id] ?? []) : [PART_INFO.slingshot.about]
+  }
+
+  function sayWhereNext(): void {
+    const lines = whereNext()
+    let wait = 500
+    for (const line of lines) {
+      later(wait, () => !tapped && say(line))
+      // Let each line finish.
+      wait += 2000 + line.text.length * 75
+    }
+  }
+
   function arrive(): void {
     if (!travelTo || arrived) return
     arrived = true
@@ -183,7 +214,7 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   }
 
   if (travelTo) startTrip(travelTo)
-  else later(500, () => !choice.isOpen && say(view === 'moons' ? MAP_LINES.moons : ((goal && NEXT_LINES[goal]) ?? PART_INFO.slingshot.about)))
+  else sayWhereNext()
 
   // ---------- Every frame ----------
 

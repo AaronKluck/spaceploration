@@ -9,9 +9,11 @@ export const jupiter: Sight = {
   id: 'jupiter',
   name: 'Jupiter',
   // From the fuel stop on Ceres, with full tanks.
-  need: 8,
+  need: 6.9,
   face: 60,
-  requires: FUEL_STOP,
+  requires: [FUEL_STOP, 'solarWings'],
+  // Juno needs huge solar panels there: https://science.nasa.gov/mission/juno/
+  sun: 'dim',
   // https://science.nasa.gov/jupiter/jupiter-facts/
   welcome: 'Welcome to Jupiter, the biggest planet! It is made of gas, so there is no ground to land on. But we can land on its moons!',
   facts: [

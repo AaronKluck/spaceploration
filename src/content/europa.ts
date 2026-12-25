@@ -1,12 +1,11 @@
-import { FUEL_STOP, ICE, SLINGSHOT, type Place } from './place'
+import { ICE, SLINGSHOT, type Place } from './place'
 
 export const europa: Place = {
   id: 'europa',
   name: 'Europa',
   // Close to Jupiter, so the same rocket gets there.
-  need: 8,
+  need: 6.9,
   face: 5,
-  requires: FUEL_STOP,
   moonOf: 'jupiter',
   welcome: 'Welcome to Europa! It is one of Jupiter’s moons, and it is covered in ice. Look at all those lines!',
   facts: [

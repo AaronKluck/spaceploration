@@ -10,6 +10,8 @@ export const AU = 8
 export const SUN_X = -6.5
 export const MARS_AU = 1.524
 export const JUPITER_AU = 5.203
+export const VENUS_AU = 0.723
+export const MERCURY_AU = 0.387
 /** Most asteroids are between these two distances from the Sun. */
 export const BELT_AU = { from: 2.1, to: 3.3 }
 /** Turns real kilometers into map distance. */
@@ -28,7 +30,7 @@ export interface Body {
   realSize: number
   /** Starting turn, so a familiar side shows first. */
   turn: number
-  /** Big moons always keep the same face to their planets, so they do not spin here. */
+  /** Big moons always keep the same face to their planets, so they do not spin here. Venus really spins backward. */
   spin: number
 }
 
@@ -48,6 +50,8 @@ export const BODIES: Body[] = [
   { id: 'mars', name: places.mars.name, secret: false, easy: new Vector3(2.7, -0.7, 0.2), easySize: 0.9, real: fromSun(MARS_AU), realSize: real(3390), turn: -0.4, spin: 0.1 },
   { id: 'vesta', name: places.vesta.name, secret: false, easy: new Vector3(4.6, 1.1, 0.2), easySize: 0.48, real: fromSun(2.36, 0.62), realSize: real(263), turn: 1.6, spin: 0.1 },
   { id: 'ceres', name: places.ceres.name, secret: false, easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.55, real: fromSun(2.77, 0.3), realSize: real(470), turn: 0.2, spin: 0.1 },
+  { id: 'venus', name: places.venus.name, secret: false, easy: new Vector3(-4.9, -2.1, 0.2), easySize: 0.75, real: fromSun(VENUS_AU, 0.9), realSize: real(6052), turn: 0.6, spin: -0.1 },
+  { id: 'mercury', name: places.mercury.name, secret: false, easy: new Vector3(-4.6, 2.2, 0.2), easySize: 0.6, real: fromSun(MERCURY_AU, 0.7), realSize: real(2440), turn: 0.6, spin: 0.05 },
   { id: 'jupiter', name: places.jupiter.name, secret: false, easy: new Vector3(7.7, 2.6, -3), easySize: 1.75, real: JUPITER_REAL, realSize: real(69_911), turn: -0.5, spin: 0.1 },
   { id: 'europa', name: places.europa.name, secret: false, easy: new Vector3(5.1, 3.4, -1.6), easySize: 0.42, real: besideJupiter(671_000), realSize: real(1561), turn: -0.3, spin: 0 },
   { id: 'io', name: places.io.name, secret: false, easy: new Vector3(5.2, 1.3, -1.6), easySize: 0.47, real: besideJupiter(421_800), realSize: real(1822), turn: 2.4, spin: 0 },

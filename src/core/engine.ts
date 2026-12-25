@@ -25,7 +25,7 @@ export interface Screen {
   /** Buttons and text. Added to the page while the screen is showing. */
   ui: HTMLElement
   update(dt: number): void
-  /** A quick press on the 3D scene. Not called after a drag. */
+  /** A press on the 3D scene, at the spot where it began. Not called after a drag. */
   tap?(ray: Raycaster): void
   /** Finger, mouse button or space bar went down or up. */
   hold?(down: boolean): void
@@ -43,7 +43,9 @@ const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
 const uiRoot = document.querySelector<HTMLElement>('#ui')!
 const veil = document.querySelector<HTMLElement>('#veil')!
 
-export const renderer = new WebGLRenderer({ canvas, antialias: true })
+/** The canvas smooths edges itself only if the game starts with light detail. Otherwise the composer does, and doing it twice is slow. */
+const direct = quality.light
+export const renderer = new WebGLRenderer({ canvas, antialias: direct })
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = PCFShadowMap
 renderer.toneMapping = ACESFilmicToneMapping
@@ -53,7 +55,8 @@ renderer.toneMappingExposure = 0.9
 const lens = new RenderPass(new Scene(), new PerspectiveCamera())
 const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }))
 composer.addPass(lens)
-composer.addPass(new UnrealBloomPass(new Vector2(256, 256), 0.18, 0.7, 0.95))
+const glow = new UnrealBloomPass(new Vector2(256, 256), 0.18, 0.7, 0.95)
+composer.addPass(glow)
 composer.addPass(new OutputPass())
 
 let current: Screen | null = null
@@ -94,7 +97,7 @@ function freeInstances(o: Object3D): void {
 function resize(): void {
   renderer.setPixelRatio(Math.min(devicePixelRatio, quality.light ? 1.25 : 2))
   renderer.setSize(innerWidth, innerHeight, false)
-  if (!quality.light) {
+  if (!direct) {
     composer.setPixelRatio(renderer.getPixelRatio())
     composer.setSize(innerWidth, innerHeight)
   }
@@ -147,20 +150,21 @@ canvas.addEventListener('pointerdown', (e) => {
   if (!changing) current?.hold?.(true)
 })
 addEventListener('pointermove', (e) => {
-  if (!press || press.id !== e.pointerId || changing) return
+  // Where nothing can be dragged, a finger or mouse that slides a bit still counts as a tap.
+  if (!press || press.id !== e.pointerId || changing || !current?.drag) return
   if (!press.moved && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 10) {
     press.moved = true
     document.body.classList.add('dragging')
     press.begin()
   }
-  if (press.moved) current?.drag?.(e.movementX, e.movementY, rayAt(e.clientX, e.clientY))
+  if (press.moved) current.drag(e.movementX, e.movementY, rayAt(e.clientX, e.clientY))
 })
 addEventListener('pointerup', (e) => {
   current?.hold?.(false)
   if (press?.id !== e.pointerId) return
   const tapped = !press.moved && e.target === canvas && !changing
   endPress()
-  if (tapped) current?.tap?.(rayAt(e.clientX, e.clientY))
+  if (tapped) current?.tap?.(rayAt(pressed.x, pressed.y))
 })
 function letGo(): void {
   current?.hold?.(false)
@@ -183,7 +187,8 @@ export function step(dt: number): void {
   if (!current) return
   clock.value += dt
   current.update(dt)
-  if (quality.light) return renderer.render(current.scene, current.camera)
+  if (direct) return renderer.render(current.scene, current.camera)
+  glow.enabled = !quality.light
   lens.scene = current.scene
   lens.camera = current.camera
   composer.render(dt)

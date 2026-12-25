@@ -1,11 +1,10 @@
-import { FUEL_STOP, ICE, ICE_RADAR, type Place } from './place'
+import { ICE, ICE_RADAR, type Place } from './place'
 
 export const ganymede: Place = {
   id: 'ganymede',
   name: 'Ganymede',
-  need: 8,
+  need: 6.9,
   face: 90,
-  requires: FUEL_STOP,
   moonOf: 'jupiter',
   sideTrip: true,
   welcome: 'Welcome to Ganymede, the biggest moon in the solar system! It is even bigger than the planet Mercury!',

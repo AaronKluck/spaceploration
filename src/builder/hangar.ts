@@ -29,7 +29,7 @@ const introduced = new Set<PartKind>()
 
 /** Build a rocket out of pieces, then launch it. */
 export function hangar(target: RocketGoal): Screen {
-  const { need } = places[target]
+  const goal = places[target]
   const { tray, answer, idea } = missions[target]
   const build = buildFor(target)
   const { scene, sky: day } = sceneIn('day', 900)
@@ -90,7 +90,7 @@ export function hangar(target: RocketGoal): Screen {
       ui.offerSteps()
       return say(idea)
     }
-    const step = fly(save.design, need).kind === 'ok' ? null : nextStep(save.design, answer)
+    const step = fly(save.design, goal).kind === 'ok' ? null : nextStep(save.design, answer)
     if (!step) return say(HINT_LINES.ready)
     if (helpedWith !== save.design) dimStar()
     helpedWith = save.design
@@ -112,7 +112,7 @@ export function hangar(target: RocketGoal): Screen {
 
   function launch(): void {
     if (!building() || shop.busy) return
-    const { kind } = fly(save.design, need)
+    const { kind } = fly(save.design, goal)
     if (kind === 'empty' || kind === 'noCabin') {
       play('thunk')
       say(OUTCOME_LINES[kind])
@@ -136,7 +136,7 @@ export function hangar(target: RocketGoal): Screen {
     ui.count('')
     play('go')
     countdown = -1
-    const outcome = fly(save.design, need).kind
+    const outcome = fly(save.design, goal).kind
     ui.setFlying(true, outcome === 'ok')
     if (outcome === 'ok') starsWon = winStars(build, neatness(save.design, answer))
     flight = { show: new Launch(scene, rocket, shop.model, save.design, outcome, puffs), outcome, told: false, ionSeen: false, cheered: false }
@@ -146,7 +146,8 @@ export function hangar(target: RocketGoal): Screen {
     if (!flight) return
     const { show: launchShow, outcome } = flight
     launchShow.update(dt)
-    if (launchShow.ionInSpace && !flight.ionSeen) {
+    // Without enough sunlight, it is about to stop.
+    if (launchShow.ionInSpace && outcome !== 'tooDim' && !flight.ionSeen) {
       flight.ionSeen = true
       say(SPACE_LINES.ion)
     }
@@ -170,7 +171,7 @@ export function hangar(target: RocketGoal): Screen {
     if (outcome === 'ok') return
     dimStar()
     say(outcome === 'short' ? SHORT_LINES[target] : OUTCOME_LINES[outcome])
-    if (outcome === 'noEngine' || outcome === 'noFuel' || outcome === 'noOxygen' || outcome === 'tooHeavy') play('whoops')
+    if (outcome === 'noEngine' || outcome === 'noFuel' || outcome === 'noOxygen' || outcome === 'tooHeavy' || outcome === 'tooHot') play('whoops')
   }
 
   function backToPad(): void {

@@ -1,11 +1,10 @@
-import { FUEL_STOP, SULFUR_BRICKS, type Place } from './place'
+import { SULFUR_BRICKS, type Place } from './place'
 
 export const io: Place = {
   id: 'io',
   name: 'Io',
-  need: 8,
+  need: 6.9,
   face: -25,
-  requires: FUEL_STOP,
   moonOf: 'jupiter',
   sideTrip: true,
   welcome: 'Welcome to Io! It has more volcanoes going off than any other world in the solar system. Can you find them?',

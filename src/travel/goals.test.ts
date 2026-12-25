@@ -1,14 +1,19 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { STARTING_PARTS } from '../builder/rules'
+import { fly, STARTING_PARTS } from '../builder/rules'
+import { HEIGHTS } from '../builder/snapping'
 import { partsIn } from '../builder/tray'
-import { FUEL_STOP, SLINGSHOT, type Sight } from '../content/place'
-import { hasGround, isMoon, places, type PlaceId, type RocketGoal } from '../content/places'
+import { FUEL_STOP, SLINGSHOT } from '../content/place'
+import { hasGround, places, type PlaceId, type RocketGoal } from '../content/places'
 import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
-import { canVisit, moonsOf, nextPlace, startFor } from './goals'
+import { canVisit, missing, moonsOf, nextPlaces, startFor } from './goals'
 
-/** The main path. Side trips can open at any time. */
-const order = (Object.keys(places) as PlaceId[]).filter((id) => !(places[id] as Sight).sideTrip)
+const outward: RocketGoal[] = ['moon', 'mars', 'vesta', 'ceres']
+const inward: RocketGoal[] = ['moon', 'venus', 'mercury']
+const ways = [
+  { name: 'out', way: outward },
+  { name: 'in, toward the Sun', way: inward },
+]
 
 function finish(...ids: PlaceId[]): void {
   save.visited.push(...ids)
@@ -18,61 +23,86 @@ function finish(...ids: PlaceId[]): void {
   }
 }
 
+/** Pieces in the place's tray that he does not have yet. */
+const notEarned = (id: RocketGoal) => partsIn(missions[id].tray).filter((part) => ![...STARTING_PARTS, ...save.earned].includes(part))
+
 beforeEach(() => void Object.assign(save, freshProgress()))
 
 describe('the way through the solar system', () => {
-  it('goes from the Moon to Mars, Vesta, Ceres, Jupiter and beyond', () => {
-    expect(order.slice(0, 6)).toEqual(['moon', 'mars', 'vesta', 'ceres', 'jupiter', 'europa'])
-    for (const id of order) {
-      expect(nextPlace()).toBe(id)
+  it('splits in two after the Moon, and comes together at Jupiter', () => {
+    expect(nextPlaces()).toEqual(['moon'])
+    finish('moon')
+    expect(nextPlaces()).toEqual(['mars', 'venus'])
+    finish('mars')
+    expect(nextPlaces()).toEqual(['vesta', 'venus'])
+    finish('venus')
+    expect(nextPlaces()).toEqual(['vesta', 'mercury'])
+    finish('vesta', 'ceres', 'mercury')
+    expect(nextPlaces()).toEqual(['jupiter'])
+    finish('jupiter')
+    expect(nextPlaces()).toEqual(['europa'])
+    finish('europa')
+    expect(nextPlaces()).toEqual([])
+  })
+  it.each(ways)('opens each world only after the one before it, on the way $name', ({ way }) => {
+    for (const [i, id] of way.entries()) {
+      expect(way.filter(canVisit)).toEqual(way.slice(0, i + 1))
       finish(id)
     }
-    expect(nextPlace()).toBeUndefined()
   })
-  it('opens each world only after the one before it', () => {
-    for (const [i, id] of order.entries()) {
-      expect(order.filter(canVisit)).toEqual(order.slice(0, i + 1))
+  it.each(ways)('only gives him pieces he has already earned, on the way $name', ({ way }) => {
+    for (const id of way) {
+      expect(notEarned(id)).toEqual([])
       finish(id)
     }
   })
-  it('only gives him pieces he has already earned', () => {
-    const notEarned = (id: RocketGoal) => partsIn(missions[id].tray).filter((part) => ![...STARTING_PARTS, ...save.earned].includes(part))
-    for (const id of order) {
-      if (!isMoon(id)) expect(notEarned(id)).toEqual([])
-      finish(id)
-    }
+  it('needs both the fuel stop and the solar wings for Jupiter, in either order', () => {
+    expect(missing('jupiter')).toEqual([FUEL_STOP, 'solarWings'])
+    finish(...outward)
+    expect(missing('jupiter')).toEqual(['solarWings'])
+    expect(canVisit('jupiter')).toBe(false)
+    finish(...inward)
+    expect(canVisit('jupiter')).toBe(true)
+    expect(notEarned('jupiter')).toEqual([])
   })
-  it('saves the ion engine as earned on Vesta', () => {
-    finish('vesta')
-    expect(save.earned).toEqual(['ionEngine'])
+  it('gives him something new everywhere, and a new rocket part before Jupiter, except for the fuel stop on Ceres', () => {
+    const rewards = Object.values(places).filter(hasGround).map((place) => place.dig.reward)
+    expect(new Set(rewards).size).toBe(rewards.length)
+    finish(...outward, ...inward)
+    expect(save.earned.filter((part) => !(part in HEIGHTS))).toEqual([FUEL_STOP])
   })
   it('is not done with Ceres until he has built the fuel stop', () => {
     finish('moon', 'mars', 'vesta')
     save.landed.push('ceres')
-    expect(nextPlace()).toBe('ceres')
+    expect(nextPlaces()).toContain('ceres')
   })
   it('leaves from Ceres for places that need the fuel stop, and from Earth for the rest', () => {
-    expect(startFor({ requires: FUEL_STOP })).toBe('ceres')
+    expect(startFor({ requires: [FUEL_STOP] })).toBe('ceres')
     expect(startFor(places.jupiter)).toBe('ceres')
     expect(startFor(places.ceres)).toBe('earth')
   })
   it('swings around Jupiter to places that need the slingshot, which he learns on Europa', () => {
     finish('europa')
     expect(save.earned).toEqual([SLINGSHOT])
-    expect(startFor({ requires: SLINGSHOT })).toBe('jupiter')
+    expect(startFor({ requires: [SLINGSHOT] })).toBe('jupiter')
   })
   it('hops from Jupiter to its moons, but only after he has been to Jupiter', () => {
     const moons = moonsOf('jupiter')
     expect(moons).toEqual(['europa', 'io', 'ganymede', 'callisto'])
     expect(moons.map((id) => startFor(places[id]))).toEqual(moons.map(() => 'jupiter'))
-    finish('moon', 'mars', 'vesta', 'ceres')
+    finish(...outward, ...inward)
     expect(moons.filter(canVisit)).toEqual([])
-    save.visited.push('jupiter')
+    finish('jupiter')
     expect(moons.filter(canVisit)).toEqual(moons)
-    expect(nextPlace()).toBe('europa')
   })
-  it('gets farther each time', () => {
-    const needs = order.map((id) => places[id].need)
+  it('gets farther each time, on the way out', () => {
+    const needs = [...outward, 'jupiter' as const].map((id) => places[id].need)
     expect(needs).toEqual([...needs].sort((a, b) => a - b))
   })
+})
+
+it('cannot reach Venus if red fuel takes the place of ice fuel', () => {
+  const { answer } = missions.venus
+  const red = { ...answer, stack: answer.stack.map((part) => (part === 'iceFuel' ? 'fuel' : part)) }
+  expect(fly(red, places.venus).kind).toBe('short')
 })

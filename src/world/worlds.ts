@@ -26,6 +26,8 @@ export interface World {
   tilt: number
   /** Only for planets made of gas: storms that stir the clouds around them. */
   storms?: Storm[]
+  /** Thick clouds hide the ground until radar looks through them. */
+  veiled?: boolean
 }
 
 export type WorldId =
@@ -35,6 +37,8 @@ export type WorldId =
   | 'mars'
   | 'vesta'
   | 'ceres'
+  | 'venus'
+  | 'mercury'
   | 'jupiter'
   | 'europa'
   | 'io'
@@ -300,6 +304,195 @@ const ceres: World = {
   },
 }
 
+// ---------- Venus ----------
+
+const MAAT_AT = { lat: 0.9, lon: -165.5 }
+const MAAT = spot(MAAT_AT.lat, MAAT_AT.lon, 7)
+/** Seven flat domes in a row, many times bigger than the real ones, on smooth lava that makes them stand out. */
+const PANCAKES = [1, -2, 1.5, -1.5, 2, -1.5, 1].map((up, i) => spot(-30 + up, 11.8 + (i - 3) * 5.6, i % 2 ? 3.2 : 2.7))
+const PANCAKE_PLAIN = [-12, -4, 4, 12].map((lon) => spot(-30, 11.8 + lon, 8))
+/** Rings and cracks that look like a spider. */
+const SPIDER_AT = { lat: 40, lon: 18 }
+const SPIDER = spot(SPIDER_AT.lat, SPIDER_AT.lon, 4.2)
+/** Where the legs leave the body, in degrees from straight sideways, and how much they bend. */
+const LEGS = [[-52, -34], [-17, -16], [17, 16], [52, 34]]
+const MAXWELL = spot(65, 6, 7.5)
+const ARTEMIS = spot(-35, 135, 11)
+const HIGHLANDS = [spot(68, -25, 17), spot(-5, 78, 13), spot(-7, 98, 14), spot(-9, 118, 11), spot(2, 172, 9), spot(27, -78, 10), spot(-8, -78, 6)]
+const SMALL_VOLCANOES = scatterCraters(130, 1.3, 2.6, 3.9).filter((v) =>
+  [...PANCAKES, SPIDER, MAXWELL, MAAT].every((s) => MathUtils.radToDeg(v.at.angleTo(s.at)) > s.size + 9),
+)
+const VENUS_CRATERS = [spot(12, 57, 3), spot(-30, 60, 2.4), spot(-56, -40, 2.8), spot(30, -130, 2.2), spot(52, 143, 2.6), spot(-27, -23, 2.6)]
+
+/** Each of these says what one landmark looks like here, or nothing if it is somewhere else. */
+type Landmark = (d: Vector3, wobble: number) => Surface | undefined
+
+const pancakes: Landmark = (d, wobble) => {
+  const r = Math.min(...PANCAKES.map((s) => within(d, s)))
+  if (r < 0.88) return { color: '#ffc873', height: 0.05 }
+  if (r < 1.05) return { color: '#7a350c', height: 0 }
+  if (PANCAKE_PLAIN.some((s) => within(d, s) < 1 + wobble * 0.4)) return { color: '#a3591d', height: 0 }
+}
+
+const maat: Landmark = (d, wobble) => {
+  const r = within(d, MAAT)
+  if (r < 1) return volcano(r, 0.15)
+  if (r < 4 && onLava(d, r, wobble)) return { color: '#ffe08a', height: 0.03 }
+}
+
+/** Winding rivers of lava, some longer than others. `reach` is the distance from the summit in volcano sizes. */
+function onLava(d: Vector3, reach: number, wobble: number): boolean {
+  const east = MathUtils.euclideanModulo(toLon(d) - MAAT_AT.lon + 180, 360) - 180
+  const angle = Math.atan2(toLat(d) - MAAT_AT.lat, east) + wobble * 1.6 + Math.sin(reach * 3) * 0.12
+  const longest = 2.6 + Math.sin(Math.round((angle * 9) / (Math.PI * 2)) * 2.4) * 0.8
+  return reach < longest && Math.cos(angle * 9) > 0.1 + 0.8 * (reach / longest) ** 1.5
+}
+
+const spider: Landmark = (d, wobble) => {
+  const r = within(d, SPIDER)
+  const crack = r < 1 ? Math.sin(r * 19) > 0.1 : r < 3.3 && onLeg(d, r)
+  if (crack) return { color: '#ffd27c', height: 0.04 }
+  if (r < 3.9 + wobble) return { color: r < 1 ? '#7a350c' : '#8f4414', height: 0 }
+}
+
+/** Eight legs, four on each side, with a knee in each one. `reach` is the distance in body sizes. */
+function onLeg(d: Vector3, reach: number): boolean {
+  const east = Math.abs(toLon(d) - SPIDER_AT.lon) * Math.cos(MathUtils.degToRad(SPIDER_AT.lat))
+  const angle = MathUtils.radToDeg(Math.atan2(toLat(d) - SPIDER_AT.lat, east))
+  const bend = MathUtils.clamp((reach - 1.7) / 1.2, 0, 1)
+  return LEGS.some(([from, turn]) => Math.abs(angle - from - bend * turn) * reach < 11)
+}
+
+const maxwell: Landmark = (d, wobble) => {
+  const r = within(d, MAXWELL) + wobble * 0.5
+  if (r < 0.8) return { color: '#fffaf0', height: 0.07 + 0.07 * (1 - r) }
+  if (r < 1.35) return { color: '#a4541c', height: 0.05 }
+}
+
+const smallThings: Landmark = (d) => {
+  const small = craterAt(d, SMALL_VOLCANOES)
+  if (small < 1) return volcano(small, 0.05)
+  const crater = craterAt(d, VENUS_CRATERS)
+  if (crater < 0.7) return { color: '#8f4414', height: -0.02 }
+  if (crater < 1.1) return { color: '#ffd89a', height: 0.03 }
+}
+
+function volcano(r: number, tall: number): Surface {
+  if (r < 0.2) return { color: '#5e2408', height: tall * 0.7 }
+  return { color: r < 0.55 ? '#f0a648' : '#cf7b2c', height: tall * (1 - r) + 0.02 }
+}
+
+const artemis: Landmark = (d, wobble) => {
+  const ring = within(d, ARTEMIS) + wobble * 0.15
+  if (Math.abs(ring - 1) < 0.09) return { color: '#6e2f0a', height: -0.03 }
+  if (Math.abs(ring - 1.2) < 0.09) return { color: '#eda64e', height: 0.035 }
+}
+
+/** High ground, belts of cracks where the ground was pulled apart, and lava plains everywhere else. */
+function plains(d: Vector3, wobble: number): Surface {
+  if (HIGHLANDS.some((s) => within(d, s) < 1 + wobble * 1.4)) return { color: wobble > 0.02 ? '#f3bd62' : '#dc9a3e', height: 0.03 }
+  const belt = Math.abs(fbm(d, 1.7, 3, 6.2))
+  if (belt < 0.013 && wobble > -0.04) return { color: '#e8a548', height: 0.012 }
+  if (belt < 0.035) return { color: '#8a4a14', height: 0 }
+  return { color: wobble > 0.08 ? '#d98f35' : wobble < -0.1 ? '#a8641f' : '#c47a29', height: 0.01 }
+}
+
+const venus: World = {
+  tilt: MathUtils.degToRad(-3),
+  veiled: true,
+  surface(d) {
+    const wobble = fbm(d, 4, 2, 17.9)
+    for (const landmark of [pancakes, maat, spider, maxwell, smallThings, artemis]) {
+      const here = landmark(d, wobble)
+      if (here) return here
+    }
+    return plains(d, wobble)
+  },
+}
+
+// ---------- Mercury ----------
+
+/** The biggest crater, almost a third as wide as the planet. Lava filled it with smooth, orange ground. */
+const CALORIS = spot(31.5, 162.7, 18)
+/** Cracks spread out from its middle, like the legs of a spider. */
+const CALORIS_CRACKS = spot(30.5, 163, 9)
+/** Three craters that look like a mouse: the head, named Disney, and two ears. */
+const MOUSE = [spot(-61, 100, 8.4), spot(-70.5, 81, 5.2), spot(-70.5, 119, 5.2)]
+/** Near both poles, the Sun never reaches the bottom of these. */
+const COLD_CRATERS = [spot(83, 63, 4.6), spot(84.5, -75, 3.6), spot(82, -175, 3.4), spot(-85, -134, 5)]
+/** Young craters, with bright lines that reach far across the planet. `reach` is in crater widths. */
+const SPLASHES = [
+  { crater: spot(58, 16, 3.4), reach: 17 },
+  { crater: spot(-34, 12.5, 2.8), reach: 11 },
+  { crater: spot(-11, -31, 2), reach: 6 },
+]
+/** Long cliffs, made when the planet shrank. The ground on one side was pushed up over the other. */
+const CLIFFS = [cliff(-20, -68, -53, -86), cliff(-44, -50, -62, -14), cliff(18, 94, -16, 107)]
+
+interface Cliff {
+  from: Vector3
+  /** Along the cliff, and across it toward the high side. */
+  along: Vector3
+  across: Vector3
+  /** In degrees. */
+  length: number
+}
+
+function cliff(lat: number, lon: number, endLat: number, endLon: number): Cliff {
+  const [from, to] = [latLon(lat, lon), latLon(endLat, endLon)]
+  const across = new Vector3().crossVectors(from, to).normalize()
+  return { from, across, along: new Vector3().crossVectors(across, from), length: MathUtils.radToDeg(from.angleTo(to)) }
+}
+
+/** Degrees from the edge of the nearest cliff: above zero on its high side, below zero on its low side. */
+function besideCliff(d: Vector3, wobble: number): number {
+  for (const { from, along, across, length } of CLIFFS) {
+    const t = MathUtils.radToDeg(Math.atan2(d.dot(along), d.dot(from))) / length
+    if (t < 0 || t > 1) continue
+    const off = MathUtils.radToDeg(Math.asin(d.dot(across))) + Math.sin(t * 13) * 1.1 + wobble * 2
+    // It gets lower toward both ends.
+    if (Math.abs(off) < 9 * Math.sqrt(Math.sin(Math.PI * t))) return off
+  }
+  return Infinity
+}
+
+/** On one of the bright lines around a young crater. Some are longer than others, and all get thinner toward the end. */
+const inSplash = (d: Vector3): boolean =>
+  SPLASHES.some(({ crater, reach }) => {
+    const r = within(d, crater)
+    const left = 1 - r / (stripes(d, crater, 4, 0) ? reach : reach * 0.55)
+    return left > 0 && stripes(d, crater, 11, Math.cos(Math.min(1.5, (7 * left) / r)))
+  })
+
+/** Also drawn on top of the lava and the bright lines. */
+const YOUNG_CRATERS = [...MOUSE, ...COLD_CRATERS, ...SPLASHES.map((s) => s.crater), spot(26, 168, 2), spot(42, 158, 1.6), spot(22, 156, 1.4)]
+/** Far enough from everything he has to find. */
+const isPlain = (at: Vector3): boolean =>
+  YOUNG_CRATERS.every((s) => at.angleTo(s.at) > 0.24) && at.angleTo(MOUSE[0].at) > 0.5 && within(at, CALORIS) > 1.35 && besideCliff(at, 0) === Infinity
+const MERCURY_CRATERS = [...YOUNG_CRATERS, ...scatterCraters(190, 1.6, 6, 5.3).filter((c) => isPlain(c.at))]
+
+const mercury: World = {
+  tilt: 0,
+  surface(d) {
+    const wobble = fbm(d, 4, 2, 17.9)
+    // Black inside, with a little ice shining in the dark.
+    if (COLD_CRATERS.some((s) => within(d, s) < 0.76)) return { color: fbm(d, 17, 1, 2.3) > 0.17 ? '#bfeaff' : '#0b0a0c', height: -0.05 }
+    const splash = inSplash(d)
+    const caloris = within(d, CALORIS) + wobble * 0.08
+    const crater = craterAt(d, splash || caloris < 1 ? YOUNG_CRATERS : MERCURY_CRATERS)
+    if (crater < 0.72) return { color: '#5c5350', height: -0.03 }
+    if (crater < 1) return { color: '#ded3c6', height: 0.04 }
+    if (splash) return { color: '#fbf8f0', height: 0.012 }
+    if (within(d, CALORIS_CRACKS) < 1 && stripes(d, CALORIS_CRACKS, 9, 0.5)) return { color: '#9c6a42', height: -0.03 }
+    if (caloris < 0.95) return { color: wobble > 0.05 ? '#dcab7a' : '#cf9a68', height: -0.02 }
+    if (caloris < 1.08) return { color: '#c9b8a6', height: 0.045 }
+    const step = besideCliff(d, wobble)
+    if (Math.abs(step) < 0.9) return { color: '#2f2826', height: 0.02 }
+    if (step > 0 && step < 9) return { color: step < 2.4 ? '#eadfd1' : '#beafa0', height: 0.1 * (1 - step / 9) + 0.01 }
+    return { color: wobble > 0.1 ? '#b3a496' : wobble < -0.14 ? '#7d7c84' : '#9b8e84', height: 0.01 }
+  },
+}
+
 /** How far mountains, craters and dents really push the ball in and out. The shading makes them look taller. */
 export const RELIEF = 0.25
 
@@ -310,6 +503,8 @@ export const worlds: Record<WorldId, World> = {
   mars,
   vesta,
   ceres,
+  venus,
+  mercury,
   jupiter,
   europa,
   io,
