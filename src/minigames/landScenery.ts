@@ -1,49 +1,97 @@
-import { CylinderGeometry, Group, SphereGeometry, TorusGeometry, Vector3 } from 'three'
-import { solid, studs } from '../world/toy'
+import { BoxGeometry, CylinderGeometry, Group, MathUtils, RingGeometry, SphereGeometry, TorusGeometry, Vector3, type BufferGeometry } from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import type { PlaceId } from '../content/places'
+import { once } from '../core/once'
+import { COLORS, drum, paint, solid } from '../world/paint'
+import { heightAt, stones, terrain, type Terrain } from '../world/terrain'
 
+const GOLD = '#c4862a'
+const RING = 2.3
+const CRATERS = [[-6, -4, 1.8], [6.5, -7, 2.6], [-11, -14, 3.6], [13, -16, 3], [5.4, 3.6, 0.8], [-5, 3.4, 0.7], [0, -22, 4.4], [-24, -34, 7], [21, -30, 5]]
+const HILLS = [[-24, -52, 6, 11], [-4, -84, 9, 17], [22, -70, 8, 13], [48, -54, 7, 14], [76, -40, 8, 14], [-58, -50, 8, 14]]
+
+/** Eight flat sides, one of them facing us. */
+const eightSided = (top: number, bottom: number, tall: number, y: number): BufferGeometry =>
+  new CylinderGeometry(top, bottom, tall, 8).toNonIndexed().rotateY(Math.PI / 8).translate(0, y, 0)
+
+/** A lander like the ones that flew to the Moon: gold foil below, a white cabin on top. */
 export function landerModel(): Group {
   const g = new Group()
+  const foil = eightSided(1.02, 1.02, 0.62, 1.05)
+  foil.computeVertexNormals()
+  const cabin = eightSided(0.6, 0.82, 0.8, 1.8)
+  cabin.computeVertexNormals()
+  const bell = once('lander-bell', () => new CylinderGeometry(0.16, 0.42, 0.42, 40, 1, true).translate(0, 0.58, 0))
   g.add(
-    solid(new CylinderGeometry(0.95, 1.05, 0.7, 8).translate(0, 1.05, 0), '#ffc21f'),
-    solid(new CylinderGeometry(0.62, 0.8, 0.75, 8).translate(0, 1.75, 0), '#fbf6ea'),
-    solid(new SphereGeometry(0.6, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 2.1, 0), '#fbf6ea'),
-    solid(new TorusGeometry(0.24, 0.06, 12, 28).translate(0, 1.8, 0.7), '#4a4f5c'),
-    solid(new SphereGeometry(0.22, 20, 14).scale(1, 1, 0.4).translate(0, 1.8, 0.69), '#7fe3ff'),
-    solid(new CylinderGeometry(0.24, 0.42, 0.34, 24).translate(0, 0.6, 0), '#4a4f5c'),
+    solid(foil, paint(GOLD, 'foil')),
+    solid(cabin, COLORS.white),
+    solid(mergeGeometries([drum(1.06, 1.34, 1.42), drum(1.06, 0.7, 0.78), drum(0.62, 2.18, 2.26), drum(0.22, 2.52, 2.62)]), paint(COLORS.metal, 'metal')),
+    solid(new SphereGeometry(0.58, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.62, 1).translate(0, 2.24, 0), COLORS.white),
+    solid(bell, paint('#5a5f6b', 'metal')),
+    solid(new TorusGeometry(0.24, 0.045, 14, 48).rotateX(-0.25).translate(0, 1.84, 0.655), paint(COLORS.metal, 'metal')),
+    solid(new SphereGeometry(0.23, 28, 18).scale(1, 1, 0.35).rotateX(-0.25).translate(0, 1.84, 0.64), once('lander-window', () => {
+      const glass = paint(COLORS.blue).clone()
+      glass.color.set('#0f4f86')
+      glass.emissive.set('#1d6fa8')
+      glass.emissiveIntensity = 0.35
+      glass.roughness = 0.04
+      return glass
+    })),
+    solid(new BoxGeometry(0.5, 0.05, 0.02).rotateX(-0.25).translate(0, 1.5, 0.735), COLORS.red),
   )
-  for (let i = 0; i < 4; i++) {
-    const leg = new Group()
-    const strut = solid(new CylinderGeometry(0.06, 0.06, 1.3, 10), '#c3c8d6')
-    strut.position.set(1.15, 0.62, 0)
-    strut.rotation.z = 0.55
-    leg.add(strut, solid(new CylinderGeometry(0.26, 0.3, 0.1, 20).translate(1.5, 0.06, 0), '#e8402f'))
-    leg.rotation.y = Math.PI / 4 + (i * Math.PI) / 2
-    g.add(leg)
-  }
+  for (let i = 0; i < 4; i++) g.add(leg((i + 0.5) * (Math.PI / 2)))
   return g
 }
 
-/** Flat ground with knobs, craters and hills, and a ring to land in. */
-export function ground(color: string, rock: string): Group {
+function leg(turn: number): Group {
   const g = new Group()
-  g.add(solid(new CylinderGeometry(60, 60, 1, 80).translate(0, -0.5, 0), color))
-  const pad = solid(new TorusGeometry(2.3, 0.1, 10, 56).rotateX(Math.PI / 2).translate(0, 0.02, 0), '#ffc21f')
-  g.add(pad)
-  const spots: Vector3[] = []
-  for (let i = 0; i < 260; i++) {
-    const a = i * 2.39996
-    const r = 3.4 + Math.sqrt(i) * 1.5
-    spots.push(new Vector3(Math.cos(a) * r, 0.03, Math.sin(a) * r))
+  const strut = (x: number, y: number, z: number, tall: number, thick: number, lean: number): BufferGeometry =>
+    new CylinderGeometry(thick, thick, tall, 14).rotateZ(lean).translate(x, y, z)
+  g.add(
+    solid(mergeGeometries([strut(1.22, 0.64, 0, 1.22, 0.05, 0.5), strut(1.12, 0.52, 0.16, 0.85, 0.025, 1.0), strut(1.12, 0.52, -0.16, 0.85, 0.025, 1.0)]), paint(COLORS.steel, 'metal')),
+    solid(strut(1.02, 0.98, 0, 0.5, 0.075, 0.5), paint(GOLD, 'foil')),
+    solid(drum(0.27, 0, 0.09, 0.03).translate(1.5, 0, 0), paint(COLORS.metal, 'metal')),
+  )
+  g.rotation.y = turn
+  return g
+}
+
+/** Cratered ground with hills far away, and a ring to land in. Built once for each world. */
+export const ground = (id: PlaceId, soil: string, rock: string): Group => once(`ground-${id}`, () => makeGround(soil, rock))
+
+function makeGround(soil: string, rock: string): Group {
+  const land: Terrain = {
+    soil,
+    rock,
+    craters: CRATERS.map(([x, z, r]) => ({ x, z, r })),
+    hills: (x, z) => HILLS.reduce((sum, [hx, hz, tall, wide]) => sum + tall * Math.exp(-((x - hx) ** 2 + (z - hz) ** 2) / wide ** 2), 0),
+    flat: 3.4,
+    width: 420,
   }
-  g.add(studs(new CylinderGeometry(0.32, 0.32, 0.14, 16), color, spots))
-  // Craters: a raised ring with a darker floor.
-  for (const [x, z, r] of [[-6, -4, 1.8], [6.5, -7, 2.6], [-11, -14, 3.6], [13, -16, 3], [4.6, 3.4, 0.8], [-4.4, 3.2, 0.7], [0, -22, 4.4]]) {
-    g.add(
-      solid(new TorusGeometry(r, r * 0.17, 12, 44).rotateX(Math.PI / 2).translate(x, 0, z), color),
-      solid(new CylinderGeometry(r * 0.94, r * 0.94, 0.08, 40).translate(x, 0.03, z), rock),
-    )
-  }
-  for (const [x, z, s] of [[-20, -30, 7], [-8, -38, 9], [10, -36, 8], [24, -30, 7], [36, -24, 6], [-34, -24, 7]])
-    g.add(solid(new SphereGeometry(s, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.55, 1).translate(x, 0, z), rock))
+  const g = new Group()
+  const rocks = stones(260, rock, (at) => {
+    const r = 3.7 + Math.random() ** 1.7 * 40
+    const a = Math.random() * Math.PI * 2
+    at.set(Math.cos(a) * r, 0, Math.sin(a) * r)
+    at.y = heightAt(land, at.x, at.z)
+  })
+  g.add(terrain(land), rocks, landingRing())
+  return g
+}
+
+/** A painted ring with small lights around it. */
+function landingRing(): Group {
+  const g = new Group()
+  const stripe = solid(new RingGeometry(RING - 0.09, RING + 0.09, 96).rotateX(-Math.PI / 2).translate(0, 0.03, 0), COLORS.yellow)
+  stripe.castShadow = false
+  const spots = Array.from({ length: 8 }, (_, i) => new Vector3().setFromCylindricalCoords(RING, MathUtils.degToRad(i * 45), 0))
+  const lamp = paint(COLORS.yellow).clone()
+  lamp.emissive.set('#ff9a1a')
+  lamp.emissiveIntensity = 2.2
+  g.add(
+    stripe,
+    solid(mergeGeometries(spots.map((s) => drum(0.12, 0, 0.09).translate(s.x, 0, s.z))), paint(COLORS.metal, 'metal')),
+    solid(mergeGeometries(spots.map((s) => new SphereGeometry(0.07, 16, 12).translate(s.x, 0.11, s.z))), lamp),
+  )
   return g
 }

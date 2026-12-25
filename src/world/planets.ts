@@ -1,110 +1,266 @@
 import {
-  BufferGeometry,
-  CanvasTexture,
+  AdditiveBlending,
+  BackSide,
   Color,
+  DataTexture,
+  DataUtils,
+  FrontSide,
   Group,
+  HalfFloatType,
+  LinearFilter,
   Mesh,
   MeshBasicMaterial,
   MeshPhysicalMaterial,
+  ObjectSpaceNormalMap,
+  RedFormat,
+  RepeatWrapping,
+  ShaderMaterial,
   SphereGeometry,
   SRGBColorSpace,
   Vector3,
+  type BufferGeometry,
   type Material,
+  type Texture,
 } from 'three'
+import { once } from '../core/once'
+import { bakeBall } from './bake'
+import { paint, SUN } from './paint'
+import { edit } from './shading'
 import { worlds, type WorldId } from './worlds'
 
-const SKIN_W = 1536
-const SKIN_H = 768
-
-function paintSkin(id: WorldId): CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = SKIN_W
-  canvas.height = SKIN_H
-  const ctx = canvas.getContext('2d')!
-  const image = ctx.createImageData(SKIN_W, SKIN_H)
-  const palette = new Map<string, [number, number, number]>()
-  const dir = new Vector3()
-  const rgb = { r: 0, g: 0, b: 0 }
-  for (let y = 0; y < SKIN_H; y++) {
-    const theta = ((y + 0.5) / SKIN_H) * Math.PI
-    for (let x = 0; x < SKIN_W; x++) {
-      const phi = ((x + 0.5) / SKIN_W) * Math.PI * 2
-      dir.set(-Math.cos(phi) * Math.sin(theta), Math.cos(theta), Math.sin(phi) * Math.sin(theta))
-      const { color } = worlds[id].surface(dir)
-      let bytes = palette.get(color)
-      if (!bytes) {
-        new Color(color).getRGB(rgb, SRGBColorSpace)
-        bytes = [rgb.r * 255, rgb.g * 255, rgb.b * 255]
-        palette.set(color, bytes)
-      }
-      const i = (y * SKIN_W + x) * 4
-      image.data[i] = bytes[0]
-      image.data[i + 1] = bytes[1]
-      image.data[i + 2] = bytes[2]
-      image.data[i + 3] = 255
-    }
-  }
-  ctx.putImageData(image, 0, 0)
-  const texture = new CanvasTexture(canvas)
-  texture.colorSpace = SRGBColorSpace
-  texture.anisotropy = 8
-  return texture
+const W = 1024
+const H = 512
+/** How far mountains and craters really push the ball in and out. The shading makes them look taller. */
+const RELIEF = 0.25
+const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
+  earth: { color: '#5db4ff', strength: 0.95 },
+  mars: { color: '#ffb083', strength: 0.55 },
 }
 
-/** A ball of radius 1, pushed in and out by the world's heights. */
-function reliefSphere(id: WorldId): BufferGeometry {
-  const cols = 256
-  const rows = 128
-  const g = new SphereGeometry(1, cols, rows)
-  const pos = g.getAttribute('position')
+interface Map2D {
+  color: DataTexture
+  height: DataTexture
+  heights: Float32Array
+}
+
+/** Writes down the world's rules as two small flat maps: color and height. */
+function chart(id: WorldId): Map2D {
+  const colors = new Uint8Array(W * H * 4)
+  const heights = new Float32Array(W * H)
+  const halves = new Uint16Array(W * H)
   const dir = new Vector3()
-  const near = new Vector3()
-  const world = worlds[id]
-  for (let i = 0; i < pos.count; i++) {
-    dir.fromBufferAttribute(pos, i).normalize()
-    let height = world.surface(dir).height
-    // Average nearby spots so steps become soft slopes.
-    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]])
-      height += world.surface(near.set(dir.x + a * 0.012, dir.y + b * 0.012, dir.z - a * 0.012).normalize()).height
-    dir.multiplyScalar(1 + (height / 5) * 0.8)
-    pos.setXYZ(i, dir.x, dir.y, dir.z)
+  const c = new Color()
+  const rgb = { r: 0, g: 0, b: 0 }
+  for (let y = 0; y < H; y++) {
+    const theta = (1 - (y + 0.5) / H) * Math.PI
+    for (let x = 0; x < W; x++) {
+      const phi = ((x + 0.5) / W) * Math.PI * 2
+      dir.set(-Math.cos(phi) * Math.sin(theta), Math.cos(theta), Math.sin(phi) * Math.sin(theta))
+      const here = worlds[id].surface(dir)
+      c.set(here.color).getRGB(rgb, SRGBColorSpace)
+      const i = y * W + x
+      colors.set([rgb.r * 255, rgb.g * 255, rgb.b * 255, 255], i * 4)
+      heights[i] = here.height
+      halves[i] = DataUtils.toHalfFloat(here.height)
+    }
   }
-  g.computeVertexNormals()
-  // The first and last columns are the same place, so give them the same normal.
-  const normal = g.getAttribute('normal')
-  const a = new Vector3()
-  const b = new Vector3()
-  for (let row = 0; row <= rows; row++) {
-    const first = row * (cols + 1)
-    const last = first + cols
-    a.fromBufferAttribute(normal, first).add(b.fromBufferAttribute(normal, last)).normalize()
-    normal.setXYZ(first, a.x, a.y, a.z)
-    normal.setXYZ(last, a.x, a.y, a.z)
+  const color = new DataTexture(colors, W, H)
+  color.colorSpace = SRGBColorSpace
+  const height = new DataTexture(halves, W, H, RedFormat, HalfFloatType)
+  for (const t of [color, height]) {
+    t.wrapS = RepeatWrapping
+    t.minFilter = t.magFilter = LinearFilter
+    t.needsUpdate = true
+  }
+  return { color, height, heights }
+}
+
+/** Shared by both pictures below: rough, natural edges instead of the chart's smooth ones. */
+const HEAD = `
+  uniform sampler2D chart, heights;
+  vec3 wander(vec3 d) {
+    vec3 pull = vec3(fbm(d * 7.0), fbm(d * 7.0 + 11.0), fbm(d * 7.0 + 23.0)) - 0.5;
+    pull += (vec3(fbm(d * 40.0), fbm(d * 40.0 + 5.0), fbm(d * 40.0 + 9.0)) - 0.5) * 0.35;
+    return normalize(d + pull * WANDER);
+  }
+  vec3 near(vec3 d, int i, float reach) {
+    float a = float(i) * 2.4;
+    return normalize(d + vec3(cos(a), sin(a), cos(a * 1.7)) * sqrt(float(i) / 9.0) * reach);
+  }
+  vec3 chartAt(vec3 d, float reach) {
+    vec3 sum = vec3(0.0);
+    for (int i = 0; i < 9; i++) sum += textureLod(chart, spotOf(near(d, i, reach)), 0.0).rgb;
+    return sum / 9.0;
+  }
+  float wetness(vec3 c) { return WET * smoothstep(0.12, 0.3, c.b - c.r) * smoothstep(0.0, 0.2, c.b - c.g); }
+  float ground(vec3 d) {
+    vec3 w = wander(d);
+    float h = 0.0;
+    for (int i = 0; i < 9; i++) h += textureLod(heights, spotOf(near(w, i, 0.007)), 0.0).r;
+    float rough = fbm(d * 7.0) * 0.5 + fbm(d * 24.0) * 0.16 + fbm(d * 70.0) * 0.05;
+    return h / 9.0 * 0.5 + rough * 0.085 * (1.0 - wetness(textureLod(chart, spotOf(w), 0.0).rgb));
+  }`
+
+const headFor = (id: WorldId): string =>
+  HEAD.replace('WANDER', id === 'moon' ? '0.03' : '0.06').replace('WET', id === 'earth' ? '1.0' : '0.0')
+
+/** Color, with how wet it is in the fourth number. */
+function skin(id: WorldId, map: Map2D): Texture {
+  return bakeBall(
+    `
+    vec3 w = wander(d);
+    vec3 c = chartAt(w, 0.009);
+    float wet = wetness(c);
+    float grain = fbm(d * 16.0) - 0.5 + (fbm(d * 60.0) - 0.5) * 0.5;
+    c *= 1.0 + grain * mix(${id === 'earth' ? '0.75' : '0.95'}, 0.2, wet);
+    ${id === 'earth' ? 'c = mix(c, c * vec3(0.4, 0.6, 0.84), wet * (0.65 + grain));' : ''}
+    ${id === 'mars' ? 'c = mix(c, c * vec3(1.05, 0.82, 0.68), smoothstep(0.42, 0.62, fbm(d * 3.0)));' : ''}
+    result = vec4(c, 1.0 - wet);`,
+    { uniforms: { chart: { value: map.color }, heights: { value: map.height } }, head: headFor(id) },
+  )
+}
+
+/** Which way each dot of the surface leans, so light shows every bump. */
+function lean(id: WorldId, map: Map2D): Texture {
+  return bakeBall(
+    `
+    vec3 side = normalize(cross(d, abs(d.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+    vec3 other = cross(d, side);
+    float e = 0.0025, here = ground(d);
+    vec3 n = d - side * (ground(normalize(d + side * e)) - here) / e - other * (ground(normalize(d + other * e)) - here) / e;
+    result = vec4(normalize(n) * 0.5 + 0.5, 1.0);`,
+    { uniforms: { chart: { value: map.color }, heights: { value: map.height } }, head: headFor(id), data: true },
+  )
+}
+
+const fire = (): Texture =>
+  bakeBall(`
+    vec3 swirl = d * 5.0 + (fbm(d * 4.0) - 0.5) * 2.4;
+    float cells = fbm(swirl * 3.4) * 0.55 + fbm(d * 46.0) * 0.45;
+    float hot = smoothstep(0.32, 0.62, cells);
+    result.rgb = mix(vec3(0.85, 0.2, 0.01), vec3(1.0, 0.5, 0.06), hot);
+    result.rgb = mix(result.rgb, vec3(1.0, 0.85, 0.42), smoothstep(0.54, 0.74, cells));`)
+
+const cloudCover = (): Texture =>
+  bakeBall(
+    `
+    vec3 swirl = d * vec3(2.4, 4.2, 2.4) + (fbm(d * 3.0) - 0.5) * 2.2;
+    float n = fbm(swirl) + (fbm(d * 22.0) - 0.5) * 0.35;
+    result = vec4(vec3(smoothstep(0.52, 0.76, n)), 1.0);`,
+    { data: true },
+  )
+
+/** A ball of radius 1, pushed in and out by the world's heights. */
+function reliefBall(heights: Float32Array): BufferGeometry {
+  const g = new SphereGeometry(1, 256, 128)
+  const p = g.getAttribute('position')
+  const uv = g.getAttribute('uv')
+  const v = new Vector3()
+  for (let i = 0; i < p.count; i++) {
+    const x = Math.floor(uv.getX(i) * W)
+    const y = Math.min(H - 3, Math.max(2, Math.floor(uv.getY(i) * H)))
+    let h = 0
+    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) h += heights[(y + b) * W + ((x + a + W) % W)]
+    v.fromBufferAttribute(p, i).multiplyScalar(1 + (h / 25) * RELIEF)
+    p.setXYZ(i, v.x, v.y, v.z)
   }
   return g
 }
 
-const planets = new Map<WorldId, { geometry: BufferGeometry; material: Material }>()
 
-/** Makes a planet's shape and paint ahead of time, so opening a screen does not stutter. */
-export function preparePlanet(id: WorldId): void {
-  if (planets.has(id)) return
-  const map = paintSkin(id)
-  const material =
-    id === 'sun'
-      ? new MeshBasicMaterial({ map, toneMapped: false })
-      : new MeshPhysicalMaterial({ map, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.25 })
-  planets.set(id, { geometry: reliefSphere(id), material })
+/** Makes a planet's shape and pictures ahead of time, so opening a screen does not stutter. */
+export const preparePlanet = (id: WorldId): Looks => once(`planet-${id}`, () => makeLooks(id))
+
+interface Looks {
+  geometry: BufferGeometry
+  material: Material
 }
+
+function makeLooks(id: WorldId): Looks {
+  if (id === 'sun') {
+    const material = new MeshBasicMaterial({ map: fire(), color: new Color(1.3, 1.2, 1.1) })
+    return { geometry: sphere(1), material }
+  }
+  const map = chart(id)
+  const material = edit(
+    new MeshPhysicalMaterial({ map: skin(id, map), normalMap: lean(id, map), normalMapType: ObjectSpaceNormalMap, roughness: 0.88 }),
+    'planet',
+    // Water is smoother than land.
+    { rough: 'roughnessFactor = mix(0.45, roughnessFactor, sampledDiffuseColor.a);' },
+  )
+  const geometry = reliefBall(map.heights)
+  map.color.dispose()
+  map.height.dispose()
+  return { geometry, material }
+}
+
+const sphere = (size: number): BufferGeometry => once(`sphere-${size}`, () => new SphereGeometry(size, 96, 64))
 
 /** A planet of radius 1. The inner ball spins; the outer group holds the tilt. */
 export function planet(id: WorldId): { group: Group; ball: Mesh } {
-  preparePlanet(id)
-  const { geometry, material } = planets.get(id)!
+  const { geometry, material } = preparePlanet(id)
   const ball = new Mesh(geometry, material)
-  ball.castShadow = ball.receiveShadow = id !== 'sun'
   const group = new Group()
   group.add(ball)
+  if (id === 'earth') ball.add(cloudShell())
+  // Added to the ball so that it goes wherever the ball goes. It looks the same from every side.
+  if (id === 'sun') ball.add(halo('#ff8a1f', 0.6, 1.6, false))
+  const air = AIR[id]
+  if (air) ball.add(edgeGlow(air.color, air.strength, id === 'earth' ? 1.022 : 1.012), halo(air.color, air.strength, 1.2, true))
   group.rotation.z = worlds[id].tilt
   return { group, ball }
+}
+
+function cloudShell(): Mesh {
+  const clouds = once('clouds', () => new MeshPhysicalMaterial({ alphaMap: cloudCover(), transparent: true, roughness: 1, depthWrite: false }))
+  const shell = new Mesh(sphere(1.02), clouds)
+  shell.renderOrder = 1
+  return shell
+}
+
+/** Air seen edge-on, over the day side. */
+const edgeGlow = (color: string, strength: number, size: number): Mesh =>
+  glow(color, strength, size, FrontSide, 'pow(1.0 - facing, 2.8) * 0.7 * day')
+
+/** A soft light around the outside. Around a planet, only its day side glows. */
+function halo(color: string, strength: number, size: number, sunlit: boolean): Mesh {
+  const edge = Math.sqrt(1 - 1 / size ** 2).toFixed(3)
+  return glow(color, strength, size, BackSide, `pow(smoothstep(0.0, ${edge}, facing), 3.0) * 0.45${sunlit ? ' * day' : ''}`)
+}
+
+function glow(color: string, strength: number, size: number, side: typeof FrontSide | typeof BackSide, amount: string): Mesh {
+  const material = new ShaderMaterial({
+    side,
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    uniforms: { color: { value: new Color(color) }, strength: { value: strength }, sun: { value: SUN.clone().normalize() } },
+    vertexShader: `varying vec3 vNormal2, vEye, vWorld;
+      void main() {
+        vec4 p = modelViewMatrix * vec4(position, 1.0);
+        vNormal2 = normalize(normalMatrix * normal);
+        vWorld = normalize(mat3(modelMatrix) * normal);
+        vEye = normalize(-p.xyz);
+        gl_Position = projectionMatrix * p;
+      }`,
+    fragmentShader: `uniform vec3 color, sun; uniform float strength; varying vec3 vNormal2, vEye, vWorld;
+      void main() {
+        float facing = abs(dot(normalize(vNormal2), normalize(vEye)));
+        float day = 0.12 + smoothstep(-0.35, 0.6, dot(normalize(vWorld), sun));
+        gl_FragColor = vec4(color * ${amount} * strength, 1.0);
+        #include <colorspace_fragment>
+      }`,
+  })
+  const mesh = new Mesh(sphere(size), material)
+  mesh.renderOrder = 2
+  // Taps go through to the planet.
+  mesh.raycast = () => undefined
+  return mesh
+}
+
+/** A world we have not reached yet: a dark ball with a hint of light at its edge. */
+export function mysteryBall(): Mesh {
+  const ball = new Mesh(sphere(1), paint('#2a2458', 'cloth'))
+  ball.add(edgeGlow('#8f7bff', 0.8, 1.01), halo('#8f7bff', 0.5, 1.2, true))
+  return ball
 }

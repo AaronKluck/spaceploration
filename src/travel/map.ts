@@ -3,13 +3,14 @@ import { MAP_LINES } from '../content/lines'
 import type { PlaceId } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
-import { calm, later, newScene, type Screen } from '../core/engine'
+import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
 import { quiet, say, type Line } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
-import { light, stars } from '../world/toy'
+import { light } from '../world/paint'
+import { sceneIn } from '../world/sky'
 import { BODIES, bodyModel, canVisit, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
 import { RealScale } from './realScale'
 import { flightPath, Trip } from './trip'
@@ -44,13 +45,12 @@ const TRAVEL_TIMES = [
 
 /** Pick where to go, or see how big space really is. */
 export function map(travelTo?: PlaceId): Screen {
-  const scene = newScene('#1b1147')
+  const { scene, sky } = sceneIn('space', 200)
   const camera = new PerspectiveCamera(38, 1, 0.1, 500)
   light(scene, 14).castShadow = false
-  const sky = stars(200, 320)
   const extras = new RealScale()
   const puffs = new Puffs(90)
-  scene.add(sky.mesh, extras.group, puffs.mesh)
+  scene.add(extras.group, puffs.mesh)
 
   const goal: BodyId | null = save.earned.includes('marsFuel') ? null : save.earned.includes('iceFuel') ? 'mars' : 'moon'
   const bodies = BODIES.map((body) => {

@@ -12,83 +12,74 @@ import {
   SRGBColorSpace,
   TorusGeometry,
   Vector2,
+  type Material,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { solid } from '../world/toy'
+import { once } from '../core/once'
+import { COLORS, drum, paint, solid } from '../world/paint'
 import type { Design, PartKind } from './rules'
 import { HEIGHTS, heightOf, restingPlace, type Slot } from './snapping'
 
 const RADIUS = 0.42
-const METAL = '#4a4f5c'
-const CREAM = '#fbf6ea'
-const YELLOW = '#ffc21f'
-const TANK_COLORS = { fuel: '#e8402f', iceFuel: '#8fe6f2', marsFuel: '#f08a24', oxygen: '#2f7de1' }
+const TANK_COLORS = { fuel: COLORS.red, iceFuel: '#4fbfd6', marsFuel: '#d9580c', oxygen: COLORS.blue }
 
-/** A drum with softened edges. */
-function drum(radius: number, y0: number, y1: number, bevel = 0.05): BufferGeometry {
-  const pts = [new Vector2(0, y0)]
-  for (let i = 0; i <= 4; i++) {
-    const a = (i / 4) * (Math.PI / 2)
-    pts.push(new Vector2(radius - bevel + Math.sin(a) * bevel, y0 + bevel - Math.cos(a) * bevel))
-  }
-  for (let i = 0; i <= 4; i++) {
-    const a = (i / 4) * (Math.PI / 2)
-    pts.push(new Vector2(radius - bevel + Math.cos(a) * bevel, y1 - bevel + Math.sin(a) * bevel))
-  }
-  pts.push(new Vector2(0, y1))
-  return new LatheGeometry(pts, 36)
+// ---------- Shapes ----------
+
+const pipe = (r: number, y0: number, y1: number): BufferGeometry =>
+  new CylinderGeometry(r, r, y1 - y0, 64, 1, true).translate(0, (y0 + y1) / 2, 0)
+
+/** Spins a curve into a shape. `outline` gives the radius from the bottom (0) to the top (1). */
+function turned(y: number, tall: number, outline: (t: number) => number): BufferGeometry {
+  const points = Array.from({ length: 33 }, (_, i) => new Vector2(Math.max(0.0001, outline(i / 32)), y + (i / 32) * tall))
+  return new LatheGeometry(points, 64)
 }
 
-function noseCone(radius: number, y0: number, height: number): BufferGeometry {
-  const pts = [new Vector2(0, y0)]
-  for (let i = 0; i <= 14; i++) {
-    const t = i / 14
-    pts.push(new Vector2(radius * Math.sqrt(1 - t * t) * (1 - 0.25 * t), y0 + t * height))
-  }
-  return new LatheGeometry(pts, 36)
-}
-
-/** Knobs around the side, leaving the front clear for the picture. */
-function knobs(): BufferGeometry {
-  const all: BufferGeometry[] = []
-  for (const y of [0.18, 0.44]) {
-    for (let i = 0; i < 8; i++) {
-      const g = new CylinderGeometry(0.05, 0.05, 0.06, 12)
-      g.rotateZ(-Math.PI / 2)
-      g.translate(RADIUS + 0.02, y, 0)
-      // From 50 degrees right of the front, round the back, to 50 degrees left.
-      g.rotateY(-Math.PI / 2 + ((50 + (i / 7) * 260) * Math.PI) / 180)
-      all.push(g)
-    }
-  }
-  return mergeGeometries(all)
-}
+const nose = (r: number, y: number, tall: number): BufferGeometry => turned(y, tall, (t) => r * Math.cos((t * Math.PI) / 2) ** 0.72)
+const bell = (top: number, bottom: number, tall: number): BufferGeometry => turned(0, tall, (t) => bottom + (top - bottom) * t ** 1.7)
+const hoop = (r: number, thick: number, y: number): BufferGeometry =>
+  new TorusGeometry(r, thick, 12, 64).rotateX(Math.PI / 2).translate(0, y, 0)
 
 function finShapes(): BufferGeometry {
   const shape = new Shape()
-  shape.moveTo(0.36, 0.95)
-  shape.lineTo(0.92, 0.3)
-  shape.lineTo(0.92, 0.02)
-  shape.lineTo(0.36, 0.3)
-  const all: BufferGeometry[] = []
-  for (let i = 0; i < 4; i++) {
-    const g = new ExtrudeGeometry(shape, { depth: 0.06, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 })
-    g.translate(0, 0, -0.03)
-    g.rotateY(Math.PI / 4 + (i * Math.PI) / 2)
-    all.push(g)
-  }
+  shape.moveTo(0.38, 1)
+  shape.bezierCurveTo(0.56, 0.86, 0.9, 0.62, 0.95, 0.1)
+  shape.quadraticCurveTo(0.96, 0, 0.88, 0.03)
+  shape.bezierCurveTo(0.7, 0.18, 0.55, 0.28, 0.38, 0.32)
+  const all = [0, 1, 2, 3].map((i) =>
+    new ExtrudeGeometry(shape, { depth: 0.035, bevelSize: 0.018, bevelThickness: 0.018, bevelSegments: 4, curveSegments: 20 })
+      .translate(0, 0, -0.018)
+      .rotateY(Math.PI / 4 + (i * Math.PI) / 2),
+  )
   return mergeGeometries(all)
 }
 
-export type Badge = keyof typeof TANK_COLORS
+/** The window's metal frame, with a ring of bolts. */
+function windowFrame(): BufferGeometry {
+  const bolts = Array.from({ length: 10 }, (_, i) => {
+    const a = (i / 10) * Math.PI * 2
+    return new SphereGeometry(0.011, 10, 8).translate(Math.cos(a) * 0.166, 0.32 + Math.sin(a) * 0.166, 0.44)
+  })
+  return mergeGeometries([new TorusGeometry(0.165, 0.036, 16, 56).translate(0, 0.32, 0.405), ...bolts])
+}
+
+// ---------- Materials ----------
+
+const metal = (): Material => paint(COLORS.metal, 'metal')
+/** Seen from inside too, when a rocket flies overhead. */
+const bellMetal = (): Material =>
+  once('bell-metal', () => new MeshPhysicalMaterial({ color: COLORS.steel, metalness: 0.85, roughness: 0.32, side: DoubleSide }))
+const glass = (): Material =>
+  once('glass', () => new MeshPhysicalMaterial({ color: '#0f4f86', roughness: 0.04, metalness: 0.1, clearcoat: 1, emissive: '#1d6fa8', emissiveIntensity: 0.35 }))
+
+type Badge = keyof typeof TANK_COLORS
 
 /** A round picture on the front of each tank, so parts differ by more than color. */
-export function badgeMaterial(kind: Badge): MeshPhysicalMaterial {
+function badgeMaterial(kind: Badge): MeshPhysicalMaterial {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 256
   const c = canvas.getContext('2d')!
   c.translate(128, 128)
-  c.fillStyle = CREAM
+  c.fillStyle = COLORS.white
   c.beginPath()
   c.arc(0, 0, 118, 0, Math.PI * 2)
   c.fill()
@@ -105,7 +96,7 @@ export function badgeMaterial(kind: Badge): MeshPhysicalMaterial {
   if (kind === 'fuel') {
     flame(1, '#e8402f')
     c.translate(0, 24)
-    flame(0.52, YELLOW)
+    flame(0.52, COLORS.yellow)
   } else if (kind === 'marsFuel') {
     c.fillStyle = '#db7040'
     c.beginPath()
@@ -143,31 +134,22 @@ export function badgeMaterial(kind: Badge): MeshPhysicalMaterial {
   return new MeshPhysicalMaterial({ map, transparent: true, roughness: 0.4, clearcoat: 0.6 })
 }
 
-const cache = new Map<string, unknown>()
-/** Makes something once and reuses it, since rockets are rebuilt on every tap. */
-function once<T>(key: string, make: () => T): T {
-  if (!cache.has(key)) cache.set(key, make())
-  return cache.get(key) as T
-}
-
-function glass(): MeshPhysicalMaterial {
-  return once('glass', () => new MeshPhysicalMaterial({ color: '#7fe3ff', roughness: 0.05, clearcoat: 1 }))
-}
+// ---------- Parts ----------
 
 function tank(kind: Badge): Group {
   const g = new Group()
   const color = TANK_COLORS[kind]
-  g.add(
-    solid(once('tank', () => drum(RADIUS, 0.03, 0.6)), color),
-    solid(once('ring', () => drum(RADIUS + 0.025, 0, 0.07, 0.025)), METAL),
-    solid(once('knobs', knobs), color),
-  )
-  const patch = solid(
-    once('patch', () => new CylinderGeometry(RADIUS + 0.006, RADIUS + 0.006, 0.4, 16, 1, true, -0.475, 0.95).translate(0, 0.33, 0)),
+  const sticker = solid(
+    once('sticker', () => new CylinderGeometry(RADIUS + 0.004, RADIUS + 0.004, 0.36, 24, 1, true, -0.43, 0.86).translate(0, 0.31, 0)),
     once(`badge-${kind}`, () => badgeMaterial(kind)),
   )
-  patch.castShadow = false
-  g.add(patch)
+  sticker.castShadow = false
+  g.add(
+    solid(once('tank', () => pipe(RADIUS, 0.05, 0.57)), paint(color, 'panels')),
+    solid(once('joint', () => drum(RADIUS + 0.014, 0, 0.055, 0.016)), metal()),
+    solid(once('tank-top', () => drum(RADIUS + 0.004, 0.545, 0.6)), color),
+    sticker,
+  )
   return g
 }
 
@@ -176,40 +158,37 @@ export function partModel(kind: PartKind): Group {
   const g = new Group()
   switch (kind) {
     case 'engine':
-      g.add(
-        solid(once('bell', () => {
-          const open = new CylinderGeometry(0.17, 0.35, 0.34, 32, 1, true).translate(0, 0.17, 0)
-          return open
-        }), once('bell-metal', () => new MeshPhysicalMaterial({ color: '#9aa1b2', metalness: 0.6, roughness: 0.3, side: DoubleSide }))),
-        solid(once('mount', () => drum(RADIUS, 0.3, 0.52)), METAL),
-        solid(once('mount-ring', () => new TorusGeometry(RADIUS - 0.02, 0.035, 10, 36).rotateX(Math.PI / 2).translate(0, 0.41, 0)), YELLOW),
+      return g.add(
+        solid(once('bell', () => bell(0.15, 0.34, 0.34)), bellMetal()),
+        solid(once('mount', () => mergeGeometries([
+          drum(RADIUS, 0.3, 0.52, 0.03),
+          ...[0.05, 0.13, 0.21].map((y) => hoop(0.138 + 0.19 * (1 - y / 0.34) ** 1.05, 0.011, y)),
+        ])), metal()),
+        solid(once('mount-ring', () => hoop(RADIUS - 0.012, 0.03, 0.41)), COLORS.yellow),
       )
-      return g
     case 'cabin':
-      g.add(
-        solid(once('hull', () => drum(RADIUS, 0, 0.6)), CREAM),
-        solid(once('nose', () => noseCone(RADIUS, 0.58, 0.62)), YELLOW),
-        solid(once('frame', () => new TorusGeometry(0.16, 0.045, 14, 32).translate(0, 0.31, 0.41)), METAL),
-        solid(once('window', () => new SphereGeometry(0.15, 24, 16).scale(1, 1, 0.45).translate(0, 0.31, 0.4)), glass()),
+      return g.add(
+        solid(once('hull', () => pipe(RADIUS, 0.05, 0.6)), paint(COLORS.white, 'panels')),
+        solid(once('joint', () => drum(RADIUS + 0.014, 0, 0.055, 0.016)), metal()),
+        solid(once('collar', () => drum(RADIUS + 0.006, 0.58, 0.635, 0.012)), COLORS.red),
+        solid(once('nose', () => nose(RADIUS, 0.63, 0.56)), COLORS.yellow),
+        solid(once('tip', () => new SphereGeometry(0.026, 20, 14).translate(0, 1.19, 0)), metal()),
+        solid(once('frame', windowFrame), metal()),
+        solid(once('window', () => new SphereGeometry(0.155, 36, 24).scale(1, 1, 0.36).translate(0, 0.32, 0.4)), glass()),
       )
-      return g
     case 'separator':
-      g.add(
-        solid(once('split', () => drum(RADIUS + 0.03, 0, 0.16, 0.03)), YELLOW),
-        solid(once('split-line', () => drum(RADIUS + 0.045, 0.06, 0.1, 0.015)), METAL),
+      return g.add(
+        solid(once('split', () => drum(RADIUS + 0.02, 0, 0.16)), COLORS.yellow),
+        solid(once('split-line', () => drum(RADIUS + 0.032, 0.055, 0.105, 0.012)), metal()),
       )
-      return g
     case 'fins':
-      g.add(solid(once('fins', finShapes), YELLOW))
-      return g
+      return g.add(solid(once('fins', finShapes), COLORS.yellow))
     case 'booster':
-      g.add(
-        solid(once('b-body', () => drum(0.18, 0.2, 1.15, 0.04)), CREAM),
-        solid(once('b-band', () => drum(0.186, 0.42, 0.56, 0.01)), '#e8402f'),
-        solid(once('b-nose', () => noseCone(0.18, 1.14, 0.3)), '#e8402f'),
-        solid(once('b-bell', () => new CylinderGeometry(0.09, 0.15, 0.18, 20).translate(0, 0.12, 0)), METAL),
+      return g.add(
+        solid(once('b-body', () => pipe(0.18, 0.22, 1.15)), paint(COLORS.white, 'panels')),
+        solid(once('b-joint', () => mergeGeometries([drum(0.19, 0.18, 0.24, 0.014), bell(0.08, 0.15, 0.19)])), metal()),
+        solid(once('b-red', () => mergeGeometries([drum(0.186, 0.44, 0.58, 0.008), nose(0.18, 1.14, 0.32)])), COLORS.red),
       )
-      return g
     default:
       return tank(kind)
   }

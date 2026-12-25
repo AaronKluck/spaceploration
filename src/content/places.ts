@@ -39,7 +39,7 @@ export interface Place {
     parachute: boolean
     ground: string
     rock: string
-    sky: string
+    sky: 'space' | 'mars'
     intro: string
     landed: string
     /** How floaty a jump is, from real gravity. Earth would be 1. */
@@ -112,9 +112,9 @@ export const places: Record<PlaceId, Place> = {
     land: {
       gravity: 1.6,
       parachute: false,
-      ground: '#c9c9c8',
-      rock: '#a5a8b4',
-      sky: '#0c0a24',
+      ground: '#a9a8a5',
+      rock: '#737276',
+      sky: 'space',
       intro: 'Hold the button to fire your rocket and slow down. Land gently!',
       landed: 'Perfect landing! Tap the astronaut to jump. On the Moon, you can jump super high!',
       weight: 1 / 6,
@@ -192,7 +192,7 @@ export const places: Record<PlaceId, Place> = {
       parachute: true,
       ground: '#db7040',
       rock: '#a04a30',
-      sky: '#e9b487',
+      sky: 'mars',
       intro: 'Mars has thin air. First, open your parachute when the bar is green!',
       landed: 'You landed on Mars! Tap the astronaut to jump.',
       weight: 0.38,

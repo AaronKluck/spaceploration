@@ -187,7 +187,7 @@ const mars: World = {
     if (lon > -96 && lon < -36) {
       const t = (lon + 96) / 60
       const middle = -7 - t * 6 + Math.sin(t * 9) * 1.6
-      const width = 3.4 * Math.sin(Math.PI * Math.min(1, t * 1.15 + 0.12)) + wobble * 3
+      const width = 3.4 * Math.sin(Math.PI * Math.min(1, t * 1.1)) + wobble * 3
       if (Math.abs(lat - middle) < width) return { color: '#7d2e1f', height: -0.06 }
     }
     const jezero = within(d, JEZERO_CRATER)

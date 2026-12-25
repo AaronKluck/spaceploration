@@ -6,7 +6,7 @@ import { PAD_HEIGHT } from './launchSite'
 import type { PlacedPart, RocketModel } from './rocketModel'
 import type { Design, OutcomeKind } from './rules'
 
-const BOOM_COLORS = ['#ff7a1a', '#ffc21f', '#fff6d8', '#ffffff', '#c3c8d6']
+const BOOM_COLORS = ['#ff5a0a', '#ff8a1a', '#ffc21f', '#ffe9a8', '#ff6a12', '#75707c']
 const BOOSTERS_DROP_AT = 2.4
 const FIRST_STAGE_DROPS_AT = 3.6
 const STAGE_GAP = 1.2

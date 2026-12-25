@@ -3,22 +3,22 @@ import { places, type Fact, type PlaceId } from '../content/places'
 import { factLine, placeLines } from '../content/script'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
-import { later, newScene, type Screen } from '../core/engine'
+import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
 import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { planet } from '../world/planets'
-import { light, stars } from '../world/toy'
+import { light } from '../world/paint'
+import { sceneIn } from '../world/sky'
 import { latLon } from '../world/worlds'
 
 /** Close to a world: spin it, tap the spots, then land. */
 export function placeScreen(id: PlaceId): Screen {
   const place = places[id]
-  const scene = newScene('#1b1147')
+  const { scene } = sceneIn('space', 90)
   const camera = new PerspectiveCamera(34, 1, 0.1, 200)
   light(scene, 6)
-  scene.add(stars(90).mesh)
   const { ball } = planet(id)
   const globe = new Group()
   globe.add(ball)

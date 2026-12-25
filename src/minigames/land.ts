@@ -1,9 +1,9 @@
-import { Group, MathUtils, PerspectiveCamera, Vector3, type Raycaster } from 'three'
+import { Fog, Group, MathUtils, PerspectiveCamera, Vector3, type Raycaster } from 'three'
 import { LAND_LINES } from '../content/lines'
 import { places, type PlaceId } from '../content/places'
 import { placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
-import { later, newScene, type Screen } from '../core/engine'
+import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
 import { quiet, say } from '../narration/narrator'
@@ -11,7 +11,8 @@ import { remember, save } from '../save/save'
 import { Flame, Puffs } from '../world/effects'
 import { astronaut, parachute } from '../world/props'
 import { planet } from '../world/planets'
-import { light, stars } from '../world/toy'
+import { light } from '../world/paint'
+import { sceneIn } from '../world/sky'
 import { ground, landerModel } from './landScenery'
 
 const START_HEIGHT = 26
@@ -27,17 +28,18 @@ type Mode = 'chute' | 'fall' | 'bounce' | 'landed'
 export function landScreen(id: PlaceId): Screen {
   const place = places[id]
   const rules = place.land
-  const scene = newScene(rules.sky)
-  const camera = new PerspectiveCamera(40, 1, 0.1, 300)
+  const { scene } = sceneIn(rules.sky, 400)
+  const camera = new PerspectiveCamera(40, 1, 0.1, 500)
   light(scene, 9)
   if (id === 'moon') {
-    scene.add(stars(140).mesh)
     const earth = planet('earth')
     earth.group.scale.setScalar(5)
     earth.group.position.set(17, 27, -60)
     scene.add(earth.group)
+  } else {
+    scene.fog = new Fog('#e3b48c', 30, 260)
   }
-  scene.add(ground(rules.ground, rules.rock))
+  scene.add(ground(id, rules.ground, rules.rock))
 
   const lander = new Group()
   lander.add(landerModel())

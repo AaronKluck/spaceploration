@@ -1,7 +1,5 @@
 import {
-  BoxGeometry,
-  Color,
-  CylinderGeometry,
+  Fog,
   Group,
   IcosahedronGeometry,
   MathUtils,
@@ -10,23 +8,26 @@ import {
   Object3D,
   PerspectiveCamera,
   Vector3,
+  type BufferGeometry,
+  type Material,
 } from 'three'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { thumbnail } from '../builder/thumbnails'
 import { DIG_LINES } from '../content/lines'
 import { places, type PlaceId } from '../content/places'
 import { placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
-import { later, newScene, type Screen } from '../core/engine'
+import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
 import { quiet, say } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { Debris, Puffs } from '../world/effects'
 import { astronaut } from '../world/props'
-import { light, plastic, solid, stars } from '../world/toy'
+import { light, mix, paint, solid } from '../world/paint'
+import { sceneIn } from '../world/sky'
+import { boulder } from '../world/terrain'
 import { COLS, frosty, ICE, newBoard, nextIce, reachable, type Cell } from './digBoard'
-import { surroundings, TOP } from './digScenery'
+import { blockShape, surroundings, TOP } from './digScenery'
 
 const HINT_AFTER = 9
 
@@ -34,14 +35,12 @@ const HINT_AFTER = 9
 export function digScreen(id: PlaceId): Screen {
   const place = places[id]
   const rules = place.dig
-  const scene = newScene(place.land.sky)
-  const camera = new PerspectiveCamera(36, 1, 0.1, 200)
+  const { scene } = sceneIn(place.land.sky, 400)
+  const camera = new PerspectiveCamera(36, 1, 0.1, 500)
   light(scene, 8, new Vector3(-5, 9, 10))
-  if (id === 'moon') scene.add(stars(90).mesh)
+  if (id === 'mars') scene.fog = new Fog('#e3b48c', 30, 200)
 
   const board = newBoard()
-  const blockShape = new RoundedBoxGeometry(0.96, 0.96, 0.96, 4, 0.09)
-  const knob = new CylinderGeometry(0.17, 0.17, 0.12, 18)
   const iceShape = new IcosahedronGeometry(0.36, 0)
   const iceMaterial = new MeshPhysicalMaterial({ color: '#8fe6f2', emissive: '#1a8fb0', emissiveIntensity: 0.55, roughness: 0.1, clearcoat: 1, flatShading: true })
   const blocks = new Map<Cell, Group>()
@@ -50,21 +49,13 @@ export function digScreen(id: PlaceId): Screen {
 
   for (const cell of board.flat()) {
     const block = new Group()
-    const paint = rules.blocks[cell.row]
-    block.add(solid(blockShape, paint))
-    // Knobs on the front, like bricks.
-    for (const [x, y] of [[-0.22, 0.22], [0.22, 0.22], [-0.22, -0.22], [0.22, -0.22]]) {
-      const k = solid(knob, paint)
-      k.rotation.x = Math.PI / 2
-      k.position.set(x, y, 0.52)
-      block.add(k)
-    }
+    block.add(solid(blockShape(cell.row * 3 + cell.col), paint(rules.blocks[cell.row], 'rock')))
     block.position.copy(at(cell))
     block.userData.cell = cell
     blocks.set(cell, block)
     scene.add(block)
   }
-  scene.add(surroundings(rules.blocks, rules.dark))
+  scene.add(surroundings(id, rules.blocks, rules.dark))
   const buddy = astronaut()
   buddy.scale.setScalar(1.5)
   buddy.position.set(-COLS / 2 - 1.2, TOP, 0.6)
@@ -79,8 +70,7 @@ export function digScreen(id: PlaceId): Screen {
   function showFrost(): void {
     for (const [cell, block] of blocks) {
       if (!reachable(board, cell) || !frosty(board, cell)) continue
-      const icy = new Color(rules.blocks[cell.row]).lerp(new Color('#8fdcf5'), 0.82)
-      for (const piece of block.children) (piece as Mesh).material = plastic(`#${icy.getHexString()}`)
+      ;(block.children[0] as Mesh).material = paint(mix(rules.blocks[cell.row], '#9fe4f7', 0.9), 'frost')
     }
   }
   showFrost()
@@ -123,10 +113,11 @@ export function digScreen(id: PlaceId): Screen {
   }
 
   function shatter(block: Group, cell: Cell): void {
-    const paint = (block.children[0] as Mesh).material as MeshPhysicalMaterial
+    const { material } = block.children[0] as Mesh<BufferGeometry, Material>
     block.removeFromParent()
     for (let i = 0; i < 7; i++) {
-      const bit = solid(new BoxGeometry(0.24, 0.24, 0.24), paint)
+      const bit = solid(boulder(), material)
+      bit.scale.setScalar(0.2 + Math.random() * 0.25)
       bit.position.copy(at(cell)).add(new Vector3((Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 0.7, 0.4))
       scene.add(bit)
       debris.add(bit, new Vector3((Math.random() - 0.5) * 4, 2 + Math.random() * 2.5, 3 + Math.random() * 2), 9)

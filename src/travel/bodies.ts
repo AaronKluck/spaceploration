@@ -1,8 +1,8 @@
-import { Group, Mesh, Object3D, SphereGeometry, TorusGeometry, Vector3 } from 'three'
+import { DoubleSide, Group, MeshStandardMaterial, Object3D, RingGeometry, Vector3 } from 'three'
 import { places, type PlaceId } from '../content/places'
 import { save } from '../save/save'
-import { planet } from '../world/planets'
-import { plastic, solid } from '../world/toy'
+import { solid } from '../world/paint'
+import { mysteryBall, planet } from '../world/planets'
 
 export type BodyId = 'sun' | 'earth' | PlaceId | 'jupiter' | 'saturn'
 
@@ -54,11 +54,10 @@ export function bodyModel(id: BodyId): { group: Group; ball: Object3D } {
 
 function mystery(ring: boolean): { group: Group; ball: Object3D } {
   const group = new Group()
-  const dark = plastic('#3b2c78')
-  const ball = new Mesh(new SphereGeometry(1, 48, 32), dark)
+  const ball = mysteryBall()
   group.add(ball)
   if (ring) {
-    const hoop = solid(new TorusGeometry(1.75, 0.27, 12, 72).scale(1, 1, 0.16), dark)
+    const hoop = solid(new RingGeometry(1.35, 2.1, 96), new MeshStandardMaterial({ color: '#7a6cc9', emissive: '#2d2560', roughness: 0.9, side: DoubleSide }))
     hoop.rotation.set(1.15, 0.35, 0)
     group.add(hoop)
   }

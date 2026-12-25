@@ -18,10 +18,11 @@ export class RealScale {
   readonly group = new Group()
   private readonly orbitPaint = new LineBasicMaterial({ color: '#a99be0', transparent: true, opacity: 0 })
   private readonly rowPaint = new MeshBasicMaterial({ color: '#8fc4ff', transparent: true, opacity: 0 })
+  private readonly orbits = [orbit(AU, this.orbitPaint), orbit(AU * MARS_AU, this.orbitPaint)]
   private readonly row = new InstancedMesh(new SphereGeometry(real(6371) * 0.94, 20, 14), this.rowPaint, EARTHS)
 
   constructor() {
-    this.group.add(orbit(AU, this.orbitPaint), orbit(AU * MARS_AU, this.orbitPaint), this.row)
+    this.group.add(...this.orbits, this.row)
     const m = new Matrix4()
     for (let i = 0; i < EARTHS; i++) {
       this.row.setMatrixAt(i, m.makeTranslation(EARTH_REAL.x + MOON_DISTANCE * ((i + 0.5) / EARTHS), 0, 0))
@@ -34,6 +35,7 @@ export class RealScale {
     this.orbitPaint.opacity = realness * 0.6 * (1 - closeness)
     this.rowPaint.opacity = realness * closeness * 0.4
     this.row.visible = this.rowPaint.opacity > 0
+    for (const o of this.orbits) o.visible = this.orbitPaint.opacity > 0
   }
 }
 

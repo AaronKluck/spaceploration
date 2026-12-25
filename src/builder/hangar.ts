@@ -1,13 +1,14 @@
-import { Color, MathUtils, PerspectiveCamera, Vector3 } from 'three'
+import { Color, Fog, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { HANGAR_LINES, OUTCOME_LINES, PART_INFO, SHORT_LINES } from '../content/lines'
 import { places, type PlaceId } from '../content/places'
-import { later, newScene, type Screen } from '../core/engine'
+import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
 import { quiet, say } from '../narration/narrator'
 import { save } from '../save/save'
 import { Puffs } from '../world/effects'
-import { light, stars } from '../world/toy'
+import { light } from '../world/paint'
+import { sceneIn, spaceSky } from '../world/sky'
 import { recipe } from './advice'
 import { HangarUi } from './hangarUi'
 import { Launch } from './launch'
@@ -15,8 +16,9 @@ import { launchSite, PAD_HEIGHT } from './launchSite'
 import { fly, STARTING_PARTS, type OutcomeKind, type PartKind } from './rules'
 import { Workshop } from './workshop'
 
-const DAY = new Color('#8fd3ff')
-const NIGHT = new Color('#1b1147')
+const HAZE = new Color('#d6eaf6')
+/** Seen from space, Earth's edge glows blue. */
+const EDGE = new Color('#79bbff')
 const COUNT_FROM = 3
 const COUNT_SECONDS = 0.75
 /** Each part is only introduced once per visit to the game. */
@@ -26,13 +28,16 @@ const introduced = new Set<PartKind>()
 export function hangar(target: PlaceId): Screen {
   const { need } = places[target]
   const unlocked: PartKind[] = [...STARTING_PARTS, ...save.earned]
-  const scene = newScene('#8fd3ff')
-  const camera = new PerspectiveCamera(34, 1, 0.1, 400)
-  const sun = light(scene, 9)
+  const { scene, sky: day } = sceneIn('day', 900)
+  const night = spaceSky(900)
+  const haze = new Fog(HAZE.clone(), 30, 330)
+  scene.fog = haze
+  const camera = new PerspectiveCamera(34, 1, 0.1, 1000)
+  const sun = light(scene, 13, new Vector3(-8, 9, 6))
   const sunOffset = sun.position.clone()
-  const sky = stars(150)
   const puffs = new Puffs(160)
-  scene.add(sky.mesh, launchSite(), puffs.mesh)
+  const site = launchSite()
+  scene.add(night.mesh, site.group, puffs.mesh)
 
   const ui = new HangarUi(target, unlocked, {
     add: (kind) => building() && !shop.busy && shop.add(kind),
@@ -158,9 +163,13 @@ export function hangar(target: PlaceId): Screen {
 
   function paintSky(): void {
     const height = MathUtils.smoothstep(camera.position.y, 14, 62)
-    ;(scene.background as Color).copy(DAY).lerp(NIGHT, height)
-    sky.material.opacity = height
-    sky.mesh.position.copy(camera.position)
+    haze.color.copy(HAZE).lerp(EDGE, height)
+    haze.near = MathUtils.lerp(30, 160, height)
+    haze.far = MathUtils.lerp(330, 920, height)
+    day.fade(1 - height)
+    night.fade(height)
+    day.mesh.position.copy(camera.position)
+    night.mesh.position.copy(camera.position)
   }
 
   backToPad()
@@ -178,6 +187,7 @@ export function hangar(target: PlaceId): Screen {
       if (flight) flightStep(dt)
       else shop.update(dt)
       if (countdown >= 0) countStep(dt)
+      site.swing(!building(), dt)
       puffs.update(dt)
       moveCamera(dt)
       paintSky()

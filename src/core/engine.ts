@@ -1,18 +1,22 @@
 import {
-  Color,
+  ACESFilmicToneMapping,
+  HalfFloatType,
   Object3D,
   PCFShadowMap,
   PerspectiveCamera,
-  PMREMGenerator,
-  NeutralToneMapping,
   Raycaster,
   Scene,
   Timer,
   Vector2,
   WebGLRenderer,
-  type Texture,
+  WebGLRenderTarget,
 } from 'three'
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+import { clock } from '../world/shading'
+import { quality, tooSlow } from './quality'
 
 /** One full-screen part of the game, such as the hangar or the map. */
 export interface Screen {
@@ -40,28 +44,17 @@ const uiRoot = document.querySelector<HTMLElement>('#ui')!
 const veil = document.querySelector<HTMLElement>('#veil')!
 
 export const renderer = new WebGLRenderer({ canvas, antialias: true })
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = PCFShadowMap
-renderer.toneMapping = NeutralToneMapping
+renderer.toneMapping = ACESFilmicToneMapping
+renderer.toneMappingExposure = 0.9
 
-/** Soft studio reflections that make everything look like shiny plastic. */
-export function makeReflections(target: WebGLRenderer): Texture {
-  const pmrem = new PMREMGenerator(target)
-  const texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
-  pmrem.dispose()
-  return texture
-}
-
-const reflections = makeReflections(renderer)
-
-export function newScene(background: string): Scene {
-  const scene = new Scene()
-  scene.background = new Color(background)
-  scene.environment = reflections
-  scene.environmentIntensity = 0.45
-  return scene
-}
+/** Full detail also adds a soft glow around very bright things. */
+const lens = new RenderPass(new Scene(), new PerspectiveCamera())
+const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }))
+composer.addPass(lens)
+composer.addPass(new UnrealBloomPass(new Vector2(256, 256), 0.18, 0.7, 0.95))
+composer.addPass(new OutputPass())
 
 let current: Screen | null = null
 let timers: number[] = []
@@ -99,7 +92,12 @@ function freeInstances(o: Object3D): void {
 }
 
 function resize(): void {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, quality.light ? 1.25 : 2))
   renderer.setSize(innerWidth, innerHeight, false)
+  if (!quality.light) {
+    composer.setPixelRatio(renderer.getPixelRatio())
+    composer.setSize(innerWidth, innerHeight)
+  }
   if (!current) return
   current.camera.aspect = innerWidth / innerHeight
   current.camera.updateProjectionMatrix()
@@ -183,8 +181,12 @@ addEventListener('keyup', (e) => {
 
 export function step(dt: number): void {
   if (!current) return
+  clock.value += dt
   current.update(dt)
-  renderer.render(current.scene, current.camera)
+  if (quality.light) return renderer.render(current.scene, current.camera)
+  lens.scene = current.scene
+  lens.camera = current.camera
+  composer.render(dt)
 }
 
 export function run(): void {
@@ -192,6 +194,7 @@ export function run(): void {
   timer.connect(document)
   renderer.setAnimationLoop((now) => {
     timer.update(now)
+    if (!changing && tooSlow(timer.getDelta())) resize()
     step(Math.min(timer.getDelta(), 0.05))
   })
 }

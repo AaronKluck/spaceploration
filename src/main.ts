@@ -2,6 +2,8 @@ import '@fontsource/andika/400.css'
 import '@fontsource/andika/700.css'
 import './style.css'
 import { hangar } from './builder/hangar'
+import { launchSite } from './builder/launchSite'
+import { thumbnail } from './builder/thumbnails'
 import { icon } from './core/dom'
 import { run, step } from './core/engine'
 import { go, setRoutes } from './core/router'
@@ -13,7 +15,7 @@ import { title } from './places/title'
 import { save, store } from './save/save'
 import { map } from './travel/map'
 import { preparePlanet } from './world/planets'
-import type { WorldId } from './world/worlds'
+import { sceneIn } from './world/sky'
 
 setRoutes({
   title: () => title(),
@@ -27,7 +29,14 @@ setRoutes({
 setUpSoundButton()
 go({ name: 'title' })
 run()
-prepareInSpareTime(['sun', 'moon', 'mars'])
+prepareInSpareTime([
+  () => preparePlanet('sun'),
+  () => preparePlanet('moon'),
+  () => preparePlanet('mars'),
+  launchSite,
+  () => thumbnail('engine'),
+  () => sceneIn('day', 1),
+])
 
 function setUpSoundButton(): void {
   const button = document.querySelector<HTMLButtonElement>('#sound')!
@@ -44,13 +53,13 @@ function setUpSoundButton(): void {
   draw()
 }
 
-/** Paints the other planets one at a time while the title is showing. */
-function prepareInSpareTime([next, ...rest]: WorldId[]): void {
+/** Makes big things one at a time while the title is showing, so the next screens open quickly. */
+function prepareInSpareTime([next, ...rest]: (() => unknown)[]): void {
   if (!next) return
   setTimeout(() => {
-    preparePlanet(next)
+    next()
     prepareInSpareTime(rest)
-  }, 600)
+  }, 400)
 }
 
 // For testing: jump between screens and run the clock by hand.

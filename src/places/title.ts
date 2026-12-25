@@ -1,19 +1,19 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { rocketModel } from '../builder/rocketModel'
 import { el } from '../core/dom'
-import { newScene, type Screen } from '../core/engine'
+import type { Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, wakeSound } from '../core/sound'
 import { save, startOver } from '../save/save'
 import { Flame, Puffs } from '../world/effects'
 import { planet } from '../world/planets'
-import { light, stars } from '../world/toy'
+import { light } from '../world/paint'
+import { sceneIn } from '../world/sky'
 
 export function title(): Screen {
-  const scene = newScene('#1b1147')
+  const { scene } = sceneIn('space', 90)
   const camera = new PerspectiveCamera(36, 1, 0.1, 200)
   light(scene, 7)
-  scene.add(stars(90).mesh)
   const earth = planet('earth')
   earth.group.scale.setScalar(2.3)
   scene.add(earth.group)

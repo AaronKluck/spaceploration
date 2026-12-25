@@ -1,30 +1,54 @@
 import {
+  AdditiveBlending,
   Color,
-  ConeGeometry,
+  DoubleSide,
   Group,
-  InstancedMesh,
+  InstancedBufferAttribute,
+  InstancedBufferGeometry,
+  LatheGeometry,
   Mesh,
-  MeshBasicMaterial,
-  MeshStandardMaterial,
   Object3D,
-  SphereGeometry,
+  PlaneGeometry,
+  ShaderMaterial,
+  Vector2,
   Vector3,
 } from 'three'
+import { SUN } from './paint'
+import { clock, NOISE } from './shading'
 
-const helper = new Object3D()
 const tint = new Color()
 
-/** Puffs of smoke, dust or sparkle. */
+interface Puff {
+  p: Vector3
+  v: Vector3
+  age: number
+  life: number
+  size: number
+}
+
+/** Puffs of smoke, dust or sparkle: soft, lit from the Sun's side, and always facing us. */
 export class Puffs {
-  readonly mesh: InstancedMesh
-  private readonly list: { p: Vector3; v: Vector3; age: number; life: number; size: number }[]
+  readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>
+  private readonly list: Puff[]
+  private readonly place: InstancedBufferAttribute
+  private readonly look: InstancedBufferAttribute
   private next = 0
 
   constructor(count = 120) {
-    this.mesh = new InstancedMesh(new SphereGeometry(0.5, 14, 10), new MeshStandardMaterial({ roughness: 0.7 }), count)
+    const shape = new InstancedBufferGeometry()
+    const square = new PlaneGeometry(1, 1)
+    shape.index = square.index
+    shape.attributes.position = square.attributes.position
+    this.place = new InstancedBufferAttribute(new Float32Array(count * 4), 4)
+    this.look = new InstancedBufferAttribute(new Float32Array(count * 4), 4)
+    shape.setAttribute('place', this.place)
+    shape.setAttribute('look', this.look)
+    shape.instanceCount = count
+    this.mesh = new Mesh(shape, puffMaterial())
     this.mesh.frustumCulled = false
+    this.mesh.renderOrder = 5
+    this.mesh.raycast = () => undefined
     this.list = Array.from({ length: count }, () => ({ p: new Vector3(), v: new Vector3(), age: 1, life: 1, size: 0 }))
-    for (let i = 0; i < count; i++) this.mesh.setColorAt(i, tint.set('#ffffff'))
     this.update(0)
   }
 
@@ -35,8 +59,7 @@ export class Puffs {
     puff.age = 0
     puff.life = life
     puff.size = size
-    this.mesh.setColorAt(this.next, tint.set(color))
-    this.mesh.instanceColor!.needsUpdate = true
+    tint.set(color).toArray(this.look.array, this.next * 4)
     this.next = (this.next + 1) % this.list.length
   }
 
@@ -51,16 +74,47 @@ export class Puffs {
   update(dt: number): void {
     this.list.forEach((puff, i) => {
       puff.age += dt
-      const t = puff.age / puff.life
+      const t = Math.min(1, puff.age / puff.life)
       puff.v.multiplyScalar(Math.exp(-1.6 * dt))
       puff.p.addScaledVector(puff.v, dt)
-      helper.position.copy(puff.p)
-      helper.scale.setScalar(t >= 1 ? 0 : puff.size * Math.min(1, t * 8) * (1 - t * t))
-      helper.updateMatrix()
-      this.mesh.setMatrixAt(i, helper.matrix)
+      // Smoke spreads as it fades.
+      const size = t >= 1 ? 0 : puff.size * Math.min(1, t * 8) * (1.25 + t * 1.1)
+      this.place.setXYZW(i, puff.p.x, puff.p.y, puff.p.z, size)
+      this.look.setW(i, t)
     })
-    this.mesh.instanceMatrix.needsUpdate = true
+    this.place.needsUpdate = this.look.needsUpdate = true
   }
+}
+
+function puffMaterial(): ShaderMaterial {
+  return new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { sun: { value: SUN.clone().normalize() } },
+    vertexShader: `
+      attribute vec4 place, look; varying vec2 vAt; varying vec4 vLook; varying float vSeed; varying vec3 vSun; uniform vec3 sun;
+      void main() {
+        vAt = position.xy * 2.0; vLook = look; vSeed = float(gl_InstanceID) * 7.31;
+        vSun = normalize((viewMatrix * vec4(sun, 0.0)).xyz);
+        vec4 p = modelViewMatrix * vec4(place.xyz, 1.0);
+        p.xy += position.xy * place.w;
+        gl_Position = projectionMatrix * p;
+      }`,
+    fragmentShader: `
+      varying vec2 vAt; varying vec4 vLook; varying float vSeed; varying vec3 vSun;
+      ${NOISE}
+      void main() {
+        float r = length(vAt);
+        float n = noise(vec3(vAt * 2.2, vSeed + vLook.a)) * 0.65 + noise(vec3(vAt * 5.0, vSeed)) * 0.35;
+        float thick = smoothstep(1.0, 0.3, r + (n - 0.35) * 0.55);
+        vec3 normal = vec3(vAt, sqrt(max(0.0, 1.0 - r * r)));
+        float lit = 0.55 + 0.5 * dot(normalize(normal + (n - 0.5) * 0.9), vSun);
+        gl_FragColor = vec4(vLook.rgb * lit * 1.15, thick * pow(1.0 - vLook.a, 1.3) * 0.92);
+        if (gl_FragColor.a < 0.01) discard;
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  })
 }
 
 /** Loose pieces that tumble and bounce. */
@@ -97,21 +151,13 @@ export class Debris {
   }
 }
 
-/** A flickering toy flame pointing down from y = 0. */
+/** Fire from an engine, pointing down from y = 0. */
 export class Flame {
   readonly group = new Group()
 
   constructor(size = 1) {
-    ;['#ff7a1a', '#ffc21f', '#fff6d8'].forEach((color, i) => {
-      const cone = new Mesh(
-        new ConeGeometry(0.27, 1.1, 20).rotateX(Math.PI).translate(0, -0.52, 0),
-        // Each layer is painted over the last, so the bright middle shows through.
-        new MeshBasicMaterial({ color, toneMapped: false, transparent: true, depthWrite: false }),
-      )
-      cone.renderOrder = i + 1
-      cone.userData.size = 1 - i * 0.28
-      this.group.add(cone)
-    })
+    // A wide orange plume with a small white-hot one inside.
+    this.group.add(plume(0.3, 1.5, '#ff5a0a', '#ffb52e', 1.1), plume(0.17, 0.85, '#ffc24a', '#fff6e0', 1.7))
     this.group.scale.setScalar(size)
     this.power(0)
   }
@@ -119,9 +165,37 @@ export class Flame {
   /** 0 is off, 1 is full. Call every frame while burning. */
   power(level: number): void {
     this.group.visible = level > 0.02
-    for (const cone of this.group.children) {
-      const s = cone.userData.size as number
-      cone.scale.set(s, s * level * (0.75 + Math.random() * 0.55), s)
-    }
+    for (const cone of this.group.children) cone.scale.set(1, level * (0.85 + Math.random() * 0.3), 1)
   }
+}
+
+function plume(wide: number, long: number, edge: string, core: string, bright: number): Mesh {
+  const outline = Array.from({ length: 25 }, (_, i) => {
+    const t = i / 24
+    return new Vector2(Math.max(0.001, wide * (0.55 + 0.9 * t) * (1 - t ** 3)), -t * long)
+  })
+  const mesh = new Mesh(
+    new LatheGeometry(outline, 32),
+    new ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: DoubleSide,
+      blending: AdditiveBlending,
+      uniforms: { time: clock, reach: { value: long }, bright: { value: bright }, edge: { value: new Color(edge) }, core: { value: new Color(core) } },
+      vertexShader: `varying vec3 vNormal2, vEye, vAt;
+        void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); vAt = position; vNormal2 = normalMatrix * normal; vEye = -p.xyz; gl_Position = projectionMatrix * p; }`,
+      fragmentShader: `uniform float time, reach, bright; uniform vec3 edge, core; varying vec3 vNormal2, vEye, vAt;
+        ${NOISE}
+        void main() {
+          float t = -vAt.y / reach;
+          float facing = abs(dot(normalize(vNormal2), normalize(vEye)));
+          float n = noise(vec3(vAt.xz * 9.0, vAt.y * 5.0 + time * 14.0));
+          float a = pow(facing, 1.6) * smoothstep(1.0, 0.35, t + (n - 0.5) * 0.6);
+          gl_FragColor = vec4(mix(edge, core, facing * (1.0 - t)) * a * bright, 1.0);
+          #include <colorspace_fragment>
+        }`,
+    }),
+  )
+  mesh.renderOrder = 4
+  return mesh
 }

@@ -1,5 +1,5 @@
-import { Box3, DirectionalLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
-import { makeReflections } from '../core/engine'
+import { ACESFilmicToneMapping, Box3, DirectionalLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
+import { reflections } from '../world/sky'
 import { partModel } from './rocketModel'
 import type { PartKind } from './rules'
 
@@ -15,10 +15,11 @@ function photographAll(): void {
   const camera = new PerspectiveCamera(24, 1, 0.1, 30)
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true })
   renderer.setSize(200, 200, false)
+  renderer.toneMapping = ACESFilmicToneMapping
   const scene = new Scene()
-  scene.environment = makeReflections(renderer)
+  scene.environment = reflections(renderer, 'day')
   scene.environmentIntensity = 0.7
-  const sun = new DirectionalLight('#fff1d6', 2.4)
+  const sun = new DirectionalLight('#fff1dc', 3.6)
   sun.position.set(-3, 5, 6)
   scene.add(sun)
   const kinds: PartKind[] = ['engine', 'fuel', 'iceFuel', 'marsFuel', 'oxygen', 'cabin', 'fins', 'booster', 'separator']
