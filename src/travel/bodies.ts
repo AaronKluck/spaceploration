@@ -10,6 +10,7 @@ export const AU = 8
 export const SUN_X = -6.5
 export const MARS_AU = 1.524
 export const VENUS_AU = 0.723
+export const MERCURY_AU = 0.387
 /** Most asteroids are between these two distances from the Sun. */
 export const BELT_AU = { from: 2.1, to: 3.3 }
 /** Turns real kilometers into map distance. */
@@ -44,6 +45,7 @@ export const BODIES: Body[] = [
   { id: 'vesta', name: places.vesta.name, secret: false, easy: new Vector3(4.6, 1.1, 0.2), easySize: 0.48, real: fromSun(2.36, 0.62), realSize: real(263), turn: 1.6, spin: 0.1 },
   { id: 'ceres', name: places.ceres.name, secret: false, easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.55, real: fromSun(2.77, 0.3), realSize: real(470), turn: 0.2, spin: 0.1 },
   { id: 'venus', name: places.venus.name, secret: false, easy: new Vector3(-4.9, -2.1, 0.2), easySize: 0.75, real: fromSun(VENUS_AU, 0.9), realSize: real(6052), turn: 0.6, spin: -0.1 },
+  { id: 'mercury', name: places.mercury.name, secret: false, easy: new Vector3(-4.6, 2.2, 0.2), easySize: 0.6, real: fromSun(MERCURY_AU, 0.7), realSize: real(2440), turn: 0.6, spin: 0.05 },
   { id: 'jupiter', name: 'Jupiter', secret: true, easy: new Vector3(7.6, 2.7, -3), easySize: 1.25, real: fromSun(5.2), realSize: real(69_911), turn: 0, spin: 0 },
   { id: 'saturn', name: 'Saturn', secret: true, easy: new Vector3(10.2, -0.9, -5), easySize: 1.05, real: fromSun(9.54), realSize: real(58_232), turn: 0, spin: 0 },
 ]

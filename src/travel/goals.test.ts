@@ -61,11 +61,13 @@ describe('the way through the solar system', () => {
 })
 
 describe('the side trip to Venus', () => {
-  it('opens after the Moon, and is mentioned until he goes there', () => {
+  it('opens after the Moon, and is mentioned until he goes there. Then it is Mercury’s turn', () => {
     expect([canVisit('venus'), sideTrip()]).toEqual([false, undefined])
     finish('moon')
     expect([canVisit('venus'), sideTrip()]).toEqual([true, 'venus'])
     save.visited.push('venus')
+    expect(sideTrip()).toBe('mercury')
+    save.visited.push('mercury')
     expect(sideTrip()).toBeUndefined()
   })
   it('never gets in the way', () => {
@@ -82,5 +84,23 @@ describe('the side trip to Venus', () => {
     const { answer } = missions.venus
     const red = { ...answer, stack: answer.stack.map((part) => (part === 'iceFuel' ? 'fuel' : part)) }
     expect(fly(red, places.venus.need).kind).toBe('short')
+  })
+})
+
+describe('Mercury is a side trip', () => {
+  it('opens with ice fuel from the Moon', () => {
+    expect(canVisit('mercury')).toBe(false)
+    finish('moon')
+    expect(canVisit('mercury')).toBe(true)
+  })
+  it('only gives him pieces he has after the Moon', () => {
+    const has = [...STARTING_PARTS, places.moon.dig.reward]
+    expect(partsIn(missions.mercury.tray).filter((part) => !has.includes(part))).toEqual([])
+  })
+  it('is never the next place, and finishing it changes nothing else', () => {
+    finish('moon', 'mercury')
+    expect(nextPlace()).toBe('mars')
+    finish('mars', 'vesta', 'ceres')
+    expect(nextPlace()).toBeUndefined()
   })
 })

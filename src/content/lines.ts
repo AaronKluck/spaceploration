@@ -5,7 +5,7 @@ import type { PlaceId } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'fuelStop', { name: string; about: Line }> = {
+export const PART_INFO: Record<PartKind | 'fuelStop' | 'sunShield', { name: string; about: Line }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
@@ -25,6 +25,11 @@ export const PART_INFO: Record<PartKind | 'fuelStop', { name: string; about: Lin
   fuelStop: {
     name: 'Fuel stop',
     about: line('part-fuel-stop', 'Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?'),
+  },
+  sunShield: {
+    name: 'Sun shield',
+    // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
+    about: line('part-sun-shield', 'That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!'),
   },
 }
 
@@ -67,6 +72,7 @@ export const SHORT_LINES: Record<PlaceId, Line> = {
   vesta: line('short-vesta', 'So close! Which fuel should burn first? And do we need more push?'),
   ceres: line('short-ceres', 'So close! Did you use the ion engine? It works best up in space.'),
   venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
+  mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
 
 export const HANGAR_LINES: Record<PlaceId, Line> = {
@@ -75,6 +81,8 @@ export const HANGAR_LINES: Record<PlaceId, Line> = {
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
+  // https://science.nasa.gov/mission/messenger/
+  mercury: line('hangar-mercury', 'Mercury is tricky! The Sun pulls us in faster and faster. How can we slow down at the end?'),
 }
 
 /** Said on the map when this is the place to go next, or a side trip he has not taken yet. */
@@ -84,6 +92,7 @@ export const NEXT_LINES: Record<PlaceId, Line> = {
   vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
   venus: line('map-venus-open', 'Or do you want to take a side trip? You can go to Venus now, the hottest planet!'),
+  mercury: line('map-mercury-open', 'Or do you want to see the closest planet to the Sun? Tap Mercury!'),
 }
 
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
@@ -92,6 +101,7 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
   ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
   venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
+  mercury: line('map-mercury-locked', 'Mercury is very hard to reach. Find better fuel on the Moon first!'),
 }
 
 export const MAP_LINES = {

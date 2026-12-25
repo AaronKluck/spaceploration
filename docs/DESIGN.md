@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres), plus a side trip to Venus, in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres), plus side trips to Venus and Mercury, in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -36,6 +36,8 @@ The ruins stay out past Pluto on purpose. They mark the point where the story tu
 Mercury and Venus are optional side trips that open with stage 2. The map mentions an open side trip until he has been there.
 
 Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands and digs there, because no person could survive (`explorer: 'robot'` in the place file). It earns a balloon that floats around Venus on the map.
+
+Mercury earns a Sun shield, which stands beside Mercury on the map and unlocks a story about the Sun.
 
 ## Rocket builder
 

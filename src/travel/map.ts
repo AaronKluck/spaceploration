@@ -1,6 +1,6 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
 import { LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
-import { CLOUD_BALLOON, FUEL_STOP } from '../content/place'
+import { CLOUD_BALLOON, FUEL_STOP, SUN_SHIELD } from '../content/place'
 import { places, type PlaceId } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
@@ -19,6 +19,7 @@ import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
 import { canVisit, isPlace, nextPlace, sideTrip, startFor } from './goals'
 import { RealScale } from './realScale'
+import { sunShield } from './sunShield'
 import { flightPath, Trip } from './trip'
 
 type View = 'easy' | 'real' | 'zoomed'
@@ -48,6 +49,7 @@ const TRAVEL_TIMES = [
   ['Venus', 'Almost 4 months'],
   ['Mars', '7 months'],
   ['Vesta', 'Almost 4 years'],
+  ['Mercury', 'More than 6 years'],
   ['The next star', 'More than 70,000 years!'],
 ]
 
@@ -76,6 +78,7 @@ export function map(travelTo?: PlaceId): Screen {
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
   if (save.earned.includes(CLOUD_BALLOON)) find('venus').ball.add(cloudBalloon())
+  if (save.earned.includes(SUN_SHIELD)) find('mercury').group.add(sunShield())
 
   let view: View = 'easy'
   let morph = 0
@@ -117,6 +120,7 @@ export function map(travelTo?: PlaceId): Screen {
     if (choice.isOpen) choice.close()
     if (!isPlace(id)) {
       play('tap')
+      if (id === 'sun' && save.earned.includes(SUN_SHIELD)) return say(PART_INFO.sunShield.about)
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
     }
     if (canVisit(id)) {
