@@ -595,11 +595,6 @@ body.dragging * {
   }
 }
 
-.pin.above .name {
-  top: auto;
-  bottom: calc(var(--r) + 14px);
-}
-
 .pin .line-icon {
   width: 24px;
   height: 24px;
@@ -627,25 +622,6 @@ body.dragging * {
   }
 }
 
-.pin .dot {
-  display: none;
-}
-
-.pin.tiny .dot {
-  display: block;
-  position: absolute;
-  inset: calc(-1 * var(--r) - 5px);
-  border: 3px solid #fff;
-  border-radius: 50%;
-}
-
-.pin.tiny .name {
-  color: var(--text);
-  background: var(--panel);
-  box-shadow: var(--drop);
-  animation: none;
-}
-
 .pin.gone,
 .miss.gone,
 .spot.gone {
@@ -663,34 +639,99 @@ body.dragging * {
 }
 
 [data-view='easy'] :is(.only-real, .only-zoomed, .not-easy),
-[data-view='moons'] .views,
+[data-view='close'] .views,
 [data-view='real'] :is(.only-easy, .only-zoomed),
 [data-view='zoomed'] :is(.only-easy, .only-real),
-.map:not([data-view='real']) .times {
+.map:not([data-view='real']) .only-real {
   display: none;
 }
 
-.times {
+/* ---------- The real map ---------- */
+
+.real-names,
+.real-names svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.real-names line {
+  stroke: #fff;
+  stroke-width: 2.5;
+  opacity: 0.75;
+}
+
+.real-circle {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1b1245;
+  transform: translate(-50%, -50%);
+}
+
+.real-name {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  padding: 5px 16px 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--panel);
+  border-radius: 20px;
+  box-shadow: var(--drop);
+  transform: translate(-50%, -50%);
+}
+
+.real-name span {
+  font-size: 0.82em;
+}
+
+:is(.real-circle, .real-name)[hidden] {
+  display: none;
+}
+
+.slide-back,
+.slide-on {
+  position: absolute;
+  bottom: 112px;
+}
+
+.slide-back {
+  left: var(--edge);
+}
+
+.slide-on {
+  right: var(--edge);
+}
+
+.slide-on .line-icon {
+  transform: scaleX(-1);
+}
+
+.real-truth {
   position: absolute;
   left: var(--edge);
-  bottom: 24px;
-  display: grid;
-  gap: 12px;
+  bottom: 30px;
+  color: #fff;
 }
 
-.times dl {
-  display: grid;
-  gap: 6px;
+@media (max-width: 600px), (max-height: 480px) {
+  .real-name {
+    padding: 3px 11px 5px;
+    font-size: 15px;
+  }
 }
 
-.times dl div {
-  display: flex;
-  justify-content: space-between;
-  gap: 26px;
-}
-
-.times dd {
-  font-weight: 700;
+/* The buttons take the whole width there. */
+@media (max-width: 600px) {
+  .real-truth {
+    bottom: 186px;
+    font-size: 16px;
+  }
 }
 
 /* ---------- Planet ---------- */
@@ -1572,23 +1613,6 @@ body.dragging * {
     left: 16px;
     right: 16px;
     justify-content: center;
-  }
-
-  .times {
-    left: 16px;
-    right: 16px;
-    bottom: 160px;
-    gap: 6px;
-    padding: 12px 18px 14px;
-    font-size: 16px;
-  }
-
-  .times h2 {
-    font-size: 20px;
-  }
-
-  .times dl {
-    gap: 1px;
   }
 
   .place:has(.hunt) .heading {

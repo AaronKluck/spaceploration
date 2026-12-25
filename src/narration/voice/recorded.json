@@ -168,7 +168,7 @@
     "pitch": 1
   },
   "map-real": {
-    "text": "This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.",
+    "text": "This is how far apart they really are! The planets are too tiny to see, so we drew circles. Slide the map to fly farther out!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -504,7 +504,7 @@
     "pitch": 1
   },
   "map-vesta-open": {
-    "text": "Now you can fly past Mars, to the asteroid belt! Tap Vesta!",
+    "text": "Now you can fly past Mars, to the asteroid belt! Tap it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -564,7 +564,7 @@
     "pitch": 1
   },
   "map-ceres-open": {
-    "text": "Next is Ceres, the biggest world in the asteroid belt. Tap it!",
+    "text": "Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -648,7 +648,7 @@
     "pitch": 1
   },
   "map-vesta-locked": {
-    "text": "Vesta is even farther than Mars. Explore the Moon and Mars first!",
+    "text": "The asteroid belt is even farther than Mars. Explore the Moon and Mars first!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -786,7 +786,7 @@
     "pitch": 1
   },
   "map-europa-open": {
-    "text": "Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap it!",
+    "text": "Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap Jupiter to find it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -798,7 +798,7 @@
     "pitch": 1
   },
   "welcome-jupiter": {
-    "text": "Welcome to Jupiter, the biggest planet! It is made of gas, so there is no ground to land on. But we can land on its moons!",
+    "text": "Welcome to Jupiter, the biggest planet! It is made of gas, so there is no ground to land on. But we can throw a probe with its gravity, or visit its moons!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1673,6 +1673,30 @@
     "speed": 0.87,
     "pitch": 1
   },
+  "map-vesta-close": {
+    "text": "Here is the asteroid belt! Tap Vesta!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-ceres-close": {
+    "text": "You have an ion engine! Now you can reach Ceres. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-belt": {
+    "text": "Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-next-star": {
+    "text": "Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
   "map-jupiter-back": {
     "text": "Jupiter has something new to try! Can you throw a probe with its gravity? Tap Jupiter!",
     "voice": "af_heart",
@@ -1783,6 +1807,12 @@
   },
   "slingshot-jupiter-3": {
     "text": "Two real robots named Voyager did this. Jupiter threw them all the way to Saturn!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-jupiter-close": {
+    "text": "Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -2,11 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { fly, STARTING_PARTS } from '../builder/rules'
 import { HEIGHTS } from '../builder/snapping'
 import { partsIn } from '../builder/tray'
+import { BACK_LINES, CLOSE_LINES } from '../content/lines'
 import { FUEL_STOP, SLINGSHOT } from '../content/place'
-import { hasGround, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
+import { hasGround, membersOf, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
-import { canVisit, finished, missing, moonsOf, nextPlaces, startFor } from './goals'
+import { canVisit, finished, mapAfter, missing, nextPlaces, startFor } from './goals'
 
 const outward: RocketGoal[] = ['moon', 'mars', 'vesta', 'ceres']
 const inward: RocketGoal[] = ['moon', 'venus', 'mercury']
@@ -102,15 +103,26 @@ describe('the way through the solar system', () => {
     expect(nextPlaces()).toEqual(['jupiter', 'europa'])
     finish('europa')
     expect(nextPlaces()).toEqual(['jupiter'])
+    expect(mapAfter('europa')).toBe('jupiter')
+    // The map tells him the way back, from far away and up close.
+    expect(BACK_LINES.jupiter?.text).toContain('Tap Jupiter')
+    expect(CLOSE_LINES.jupiter?.text).toContain('Tap Jupiter')
   })
   it('hops from Jupiter to its moons, but only after he has been to Jupiter', () => {
-    const moons = moonsOf('jupiter')
+    const moons = membersOf('jupiter')
     expect(moons).toEqual(['europa', 'io', 'ganymede', 'callisto'])
     expect(moons.map((id) => startFor(places[id]))).toEqual(moons.map(() => 'jupiter'))
     finish(...outward, ...inward)
     expect(moons.filter(canVisit)).toEqual([])
     finish('jupiter')
     expect(moons.filter(canVisit)).toEqual(moons)
+  })
+  it('shows the asteroid belt up close as long as there is something new in it', () => {
+    expect(membersOf('belt')).toEqual(['vesta', 'ceres'])
+    finish('moon', 'mars', 'vesta')
+    expect(mapAfter('vesta')).toBe('belt')
+    finish('ceres')
+    expect([mapAfter('ceres'), mapAfter('mars'), mapAfter('europa')]).toEqual([undefined, undefined, 'jupiter'])
   })
   it('gets farther each time, on the way out', () => {
     const needs = [...outward, 'jupiter' as const].map((id) => places[id].need)

@@ -15,7 +15,7 @@ export const jupiter: Sight = {
   // Juno needs huge solar panels there: https://science.nasa.gov/mission/juno/
   sun: 'dim',
   // https://science.nasa.gov/jupiter/jupiter-facts/
-  welcome: 'Welcome to Jupiter, the biggest planet! It is made of gas, so there is no ground to land on. But we can land on its moons!',
+  welcome: 'Welcome to Jupiter, the biggest planet! It is made of gas, so there is no ground to land on. But we can throw a probe with its gravity, or visit its moons!',
   facts: [
     {
       id: 'jupiter-spot',

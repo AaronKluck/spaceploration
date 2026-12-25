@@ -60,6 +60,8 @@ export interface Sight extends Goal {
   sideTrip?: boolean
   /** For a moon: its planet. He goes there first, and then hops over without building another rocket. */
   moonOf?: PlaceId
+  /** One of the worlds in the asteroid belt. The map shows the belt as one thing, until he taps it. */
+  inBelt?: boolean
   /** The longitude to show first. */
   face: number
   welcome: string
