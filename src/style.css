@@ -1815,6 +1815,26 @@ body:has(.reward) #bubble {
   background: #ff6a55;
 }
 
+/* With a lot of ice to find, everything in this row is a bit smaller. */
+.remote .meters:has(.found-count i:nth-child(7)) {
+  .found-count {
+    gap: 3px;
+  }
+
+  .found-count i {
+    width: 17px;
+    height: 20px;
+  }
+
+  .battery {
+    gap: 2px;
+  }
+
+  .battery i {
+    width: 9px;
+  }
+}
+
 .plan {
   display: grid;
   grid-template-columns: repeat(auto-fill, var(--slot));

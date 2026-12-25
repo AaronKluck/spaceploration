@@ -2068,5 +2068,59 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "rover-sun": {
+    "text": "This rover runs on sunlight! Stop at the sunny spot to fill up its battery.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-sun-later": {
+    "text": "Great driving! Now, when should you stop at the sunny spot? Too early will not help!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-two-suns": {
+    "text": "Wow! Now you need both sunny spots. A real rover named Spirit parked on a sunny slope for the winter!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-ledge": {
+    "text": "The rover can hop down the ledge, but it cannot climb back up! What should it get first?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-ledge-way": {
+    "text": "Look before you hop! Real drivers made sure their rover could get back out before it went into a crater.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-ledge-sun": {
+    "text": "Wow, you did it! Now there is a ledge and a sunny spot. Think about them both!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-dark": {
+    "text": "The battery is empty! Can you stop at a sunny spot before it runs out?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-steep": {
+    "text": "That is too steep to climb! Get everything up there before you hop down.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-above": {
+    "text": "Oh no, there is still ice up on the ledge! Get it before you hop down.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

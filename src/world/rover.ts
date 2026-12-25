@@ -6,7 +6,7 @@ import { COLORS, drum, paint, solid } from './paint'
 const WHEEL = 0.1
 const AXLES = [-0.27, 0, 0.27]
 
-/** A Mars rover, about 0.8 long, standing on y = 0 and looking along +z. */
+/** A Mars rover, about 0.8 long, standing on y = 0 and looking along +z. A solar one has wings that catch sunlight, like Spirit and Opportunity. */
 export interface Rover {
   group: Group
   head: Group
@@ -16,25 +16,24 @@ export interface Rover {
   eyes: MeshPhysicalMaterial
 }
 
-export function rover(): Rover {
+export function rover(solar = false): Rover {
   const group = new Group()
   const body = new Group()
   const head = new Group()
   const steel = paint(COLORS.steel, 'metal')
   const eyes = paint('#7fe9ff').clone()
   eyes.emissive.set('#35c8ee')
+  const dish = solid(drum(0.075, 0.41, 0.44), steel)
+  dish.position.set(0.13, 0, -0.17)
   body.add(
     solid(new RoundedBoxGeometry(0.4, 0.16, 0.56, 5, 0.04).translate(0, 0.29, 0), paint('#c4862a', 'foil')),
     solid(new RoundedBoxGeometry(0.46, 0.04, 0.62, 4, 0.018).translate(0, 0.39, 0), COLORS.white),
-    // The box at the back makes its electricity.
-    solid(new RoundedBoxGeometry(0.24, 0.17, 0.17, 4, 0.03).rotateX(0.5).translate(0, 0.4, -0.36), COLORS.dark),
-    solid(mergeGeometries([-0.08, 0, 0.08].map((x) => new BoxGeometry(0.014, 0.19, 0.19).rotateX(0.5).translate(x, 0.41, -0.37))), steel),
+    ...(solar ? solarWings() : powerBox()),
     solid(arrow(), COLORS.red),
-    solid(drum(0.075, 0.41, 0.44), steel),
+    dish,
     solid(new CylinderGeometry(0.024, 0.03, 0.28, 18).translate(-0.1, 0.53, 0.2), steel),
     ...arm(),
   )
-  ;(body.children[5] as Mesh).position.set(0.13, 0, -0.17)
   head.position.set(-0.1, 0.72, 0.2)
   head.add(
     solid(new RoundedBoxGeometry(0.3, 0.15, 0.15, 5, 0.045), COLORS.white),
@@ -54,6 +53,23 @@ export function rover(): Rover {
   }
   group.add(body, ...wheels)
   return { group, head, body, wheels, eyes }
+}
+
+/** The box at the back that makes its electricity. */
+const powerBox = (): Mesh[] => [
+  solid(new RoundedBoxGeometry(0.24, 0.17, 0.17, 4, 0.03).rotateX(0.5).translate(0, 0.4, -0.36), COLORS.dark),
+  solid(mergeGeometries([-0.08, 0, 0.08].map((x) => new BoxGeometry(0.014, 0.19, 0.19).rotateX(0.5).translate(x, 0.41, -0.37))), paint(COLORS.steel, 'metal')),
+]
+
+/** Blue solar panels on both sides and at the back, with thin silver lines. */
+function solarWings(): Mesh[] {
+  const panels = [[-0.335, -0.02, 0.21, 0.5], [0.335, -0.02, 0.21, 0.5], [0, -0.4, 0.46, 0.17]]
+  const blue = panels.map(([x, z, w, d]) => new RoundedBoxGeometry(w, 0.02, d, 2, 0.008).translate(x, 0.4, z))
+  const lines = panels.flatMap(([x, z, w, d]) => [
+    new BoxGeometry(0.008, 0.004, d).translate(x, 0.412, z),
+    ...[-1, 0, 1].map((i) => new BoxGeometry(w, 0.004, 0.008).translate(x, 0.412, z + (i * d) / 4)),
+  ])
+  return [solid(mergeGeometries(blue), '#1d3f9e'), solid(mergeGeometries(lines), paint('#c9d4ea', 'metal'))]
 }
 
 const eye = (side: number, size: number, z: number) => new SphereGeometry(size, 24, 16).scale(1, 1, 0.5).translate(side * 0.075, 0, z)

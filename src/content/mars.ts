@@ -104,6 +104,11 @@ export const mars: Place = {
     // It hit on December 24, 2021: https://www.jpl.nasa.gov/news/nasas-insight-lander-detects-stunning-meteoroid-impact-on-mars/
     intro: 'A big space rock hit Mars, and chunks of ice flew out! Send a rover to get some.',
     treasure: ICE,
+    levels: [
+      ['rocks', 'sand', 'hills'],
+      ['sun', 'sunLater', 'twoSuns'],
+      ['ledge', 'ledgeWay', 'ledgeSun'],
+    ],
     reward: 'marsFuel',
     rewardName: 'Mars fuel tank',
     steps: [

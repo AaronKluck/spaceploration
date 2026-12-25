@@ -251,11 +251,22 @@ export const ROVER_LINES = {
   sand: line('rover-sand', 'Great driving! Now watch out for soft sand. A real rover named Spirit got stuck in sand on Mars!'),
   // https://www.jpl.nasa.gov/news/nasas-perseverance-rover-looks-back-while-climbing-slippery-slope/
   hills: line('rover-hills', 'Wow, you did it! Now there are hills. They are hard work! Each hill uses three bars of battery.'),
+  sun: line('rover-sun', 'This rover runs on sunlight! Stop at the sunny spot to fill up its battery.'),
+  sunLater: line('rover-sun-later', 'Great driving! Now, when should you stop at the sunny spot? Too early will not help!'),
+  // https://science.nasa.gov/photojournal/spirit-greets-new-terrain-new-season-on-mars
+  twoSuns: line('rover-two-suns', 'Wow! Now you need both sunny spots. A real rover named Spirit parked on a sunny slope for the winter!'),
+  ledge: line('rover-ledge', 'The rover can hop down the ledge, but it cannot climb back up! What should it get first?'),
+  // https://science.nasa.gov/?p=943626
+  ledgeWay: line('rover-ledge-way', 'Look before you hop! Real drivers made sure their rover could get back out before it went into a crater.'),
+  ledgeSun: line('rover-ledge-sun', 'Wow, you did it! Now there is a ledge and a sunny spot. Think about them both!'),
   crash: line('rover-crash', 'Bonk! That’s a rock! Look for the red move, and fix your plan.'),
   stuck: line('rover-stuck', 'Uh-oh! We sank into the soft sand! Can you plan a way around it?'),
   fell: line('rover-fell', 'Whoops! We drove right off the edge! Look for the red move, and fix your plan.'),
   empty: line('rover-empty', 'The battery is empty! Can you find a shorter way?'),
   tired: line('rover-tired', 'Phew! That hill used up our battery! Can you find a way around it?'),
+  dark: line('rover-dark', 'The battery is empty! Can you stop at a sunny spot before it runs out?'),
+  steep: line('rover-steep', 'That is too steep to climb! Get everything up there before you hop down.'),
+  above: line('rover-above', 'Oh no, there is still ice up on the ledge! Get it before you hop down.'),
   early: line('rover-early', 'Hmm, the plan is over, but there is still ice out there. Add more moves!'),
   full: line('rover-full', 'Your plan is full! Tap a move to take it out.'),
   none: line('rover-none', 'The rover needs a plan first! Tap an arrow.'),

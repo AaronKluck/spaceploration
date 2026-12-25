@@ -19,7 +19,7 @@ export function solve(trip: Trip, done: readonly Move[] = []): Move[] | undefine
   const all = 2 ** trip.ice.length - 1
   const got = steps.reduce((sum, { ice }) => (ice === undefined ? sum : sum | (1 << ice)), 0)
   if (got === all) return []
-  const most = new Map<number, number>()
+  const most = new Int8Array((trip.size * trip.size * 4) << trip.ice.length).fill(-1)
   let edge: Stand[] = [{ pose: last?.to ?? trip.start, battery: last?.battery ?? trip.battery, got }]
   for (let left = trip.slots - done.length; left > 0 && edge.length; left--) {
     const next: Stand[] = []
@@ -27,14 +27,13 @@ export function solve(trip: Trip, done: readonly Move[] = []): Move[] | undefine
       for (const move of MOVES) {
         const { to: pose, battery, mishap } = act(trip, before.pose, move, before.battery)
         if (mishap) continue
-        const found = trip.ice.findIndex((ice) => same(ice, pose))
-        const got = found < 0 ? before.got : before.got | (1 << found)
+        const got = move === 'forward' ? before.got | iceAt(trip, pose) : before.got
         const stand: Stand = { pose, battery, got, before, move }
         if (got === all) return movesTo(stand)
         // Being here again only helps with more battery than last time.
         const key = (((pose.row * trip.size + pose.col) * 4 + pose.facing) << trip.ice.length) | got
-        if ((most.get(key) ?? -1) >= battery) continue
-        most.set(key, battery)
+        if (most[key] >= battery) continue
+        most[key] = battery
         next.push(stand)
       }
     }
@@ -43,10 +42,29 @@ export function solve(trip: Trip, done: readonly Move[] = []): Move[] | undefine
   return undefined
 }
 
+/** The bit for the ice on this square, or 0. */
+function iceAt({ ice }: Trip, pose: Pose): number {
+  const found = ice.findIndex((spot) => same(spot, pose))
+  return found < 0 ? 0 : 1 << found
+}
+
 function movesTo(stand: Stand): Move[] {
   const moves: Move[] = []
   for (let at: Stand | undefined = stand; at?.move; at = at.before) moves.unshift(at.move)
   return moves
+}
+
+/** Goes for whatever ice is nearest, then the next, and never thinks about the battery or how to get back. */
+export function nearestFirst(trip: Trip): Move[] {
+  const easy = { ...trip, battery: 99 }
+  const plan: Move[] = []
+  for (;;) {
+    const { steps } = drive(easy, plan)
+    const left = trip.ice.filter((_, i) => !steps.some((s) => s.ice === i))
+    const ways = left.map((ice) => solve({ ...easy, ice: [ice], start: steps.at(-1)?.to ?? trip.start })).filter((way) => way !== undefined)
+    if (!ways.length) return plan
+    plan.push(...ways.reduce((a, b) => (b.length < a.length ? b : a)))
+  }
 }
 
 /** `add` goes at the end of the plan. `remove` is the place of a move to take out. */

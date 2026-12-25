@@ -112,7 +112,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors is the first one. The others still have one way to play.
+- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors and the rover route have them. The others still have one way to play.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
 - The save keeps his best for each place. A prize from before there were stars counts as one star. See `src/minigames/puzzleStars.ts`.
@@ -139,7 +139,22 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | 2 | Soft sand, right where the shortest way would go. The real Spirit got stuck in some | 6 to 8 moves |
 | 3 | Hills, which use three bars of battery. The shortest way is over one, and the battery cannot do that | 8 or 9 moves |
 
-- Maps are made at random, and only used if they can be solved and their lesson is really in the way (`roverDeal.ts`).
+Two and three stars have three maps each, and each star brings one new thing to think about. The best plan never gets longer than 11 moves, because longer is not the same as trickier.
+
+| Stars | New | Why he has to think |
+|---|---|---|
+| 2 | Sunny spots, which fill up the battery | He has to stop at one on the way. On the second map, going there first is too early, and the last map needs both of its sunny spots |
+| 3 | A ledge that the rover can hop down but never climb back up | He has to get everything up there first. The second map also has sand below some places to hop down, and the last one has a sunny spot too |
+
+- The rover for these stars has solar wings, because sunlight fills its battery. The real Spirit [parked on a slope that faces the Sun](https://science.nasa.gov/photojournal/spirit-greets-new-terrain-new-season-on-mars) for the winter. The one-star rover makes its own electricity, like Perseverance.
+- The ledge is our stand-in for a crater. Before Opportunity went down into one, its drivers [checked that it could get back out](https://science.nasa.gov/?p=943626).
+- High ground is light, low ground is dark, and white arrows show where the rover can hop down. No wall faces away from us, so nothing hides behind one.
+- `rover.test.ts` plays all of it. Planning the whole way always wins. A player who finds a safe way to one ice at a time, without looking further, wins all three maps in one go each about 60% of the time for one star, 24% for two and 7% for three. Random plans win a map with a new piece less than 1 time in 1,000.
+- What is on each map is in `RECIPES` in `roverDeal.ts`, and what makes it a puzzle is in `roverLessons.ts`.
+
+For every star:
+
+- Maps are made at random, and only used if they can be solved and their lesson is really in the way (`roverLessons.ts`).
 - The plan has room for two extra moves, and the battery for one extra square. Turning is free.
 - Tapping a move takes it out, and the next one he picks goes in the same place. So he can swap a move, or squeeze one in.
 - After a miss his plan stays, and so do the rover's tracks. Each miss on a map adds help. First there is more room, then blue dots along a good way, then a blue rover that shows where his plan ends, and at last the next button glows.

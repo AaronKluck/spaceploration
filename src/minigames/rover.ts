@@ -1,6 +1,6 @@
 import { Fog, MathUtils, Vector3 } from 'three'
 import { ROVER_LINES } from '../content/lines'
-import type { Place, RoverRules } from '../content/place'
+import type { Place, RoverMap, RoverRules } from '../content/place'
 import { puzzleLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { play, rumble } from '../core/sound'
@@ -12,10 +12,10 @@ import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
 import { RoverActor } from './roverActor'
 import { RoverCamera } from './roverCamera'
-import { ALL_ICE, deal, easier, TRIPS } from './roverDeal'
+import { deal, easier, iceIn } from './roverDeal'
 import { RoverPanel } from './roverPanel'
 import { RoverPlan } from './roverPlan'
-import { drive, type Drive, type Move, type Pose } from './roverRules'
+import { drive, isHigh, type Drive, type Move, type Pose, type Step } from './roverRules'
 import { DROP, RoverStage, surroundings } from './roverStage'
 import { hint, solve } from './roverThinking'
 
@@ -26,12 +26,14 @@ const GHOST = 3
 const GLOW = 4
 
 /** What is new on each map. The welcome takes care of the first one. */
-const NEWS: Record<number, Line> = { 1: ROVER_LINES.sand, 2: ROVER_LINES.hills }
+const NEWS: Record<Exclude<RoverMap, 'rocks'>, Line> = ROVER_LINES
 /** Said as soon as each kind of help shows up. */
 const HELP: Record<number, Line> = { [TRAIL]: ROVER_LINES.trail, [GHOST]: ROVER_LINES.ghost, [GLOW]: ROVER_LINES.glow }
 
-/** Plan the rover's whole way on the map, press Go, and watch what happens. */
-export function roverScreen(place: Place, rules: RoverRules): Screen {
+/** Plan the rover's whole way on the map, press Go, and watch what happens. More `stars` are harder. */
+export function roverScreen(place: Place, rules: RoverRules, stars: number): Screen {
+  const maps = rules.levels[stars - 1]
+  const allIce = maps.reduce((sum, map) => sum + iceIn(map), 0)
   const { id, world } = place
   const { scene } = sceneIn(world.sky, 400)
   const view = new RoverCamera()
@@ -44,7 +46,7 @@ export function roverScreen(place: Place, rules: RoverRules): Screen {
   scene.add(buddy)
 
   let number = 0
-  let trip = deal(number)
+  let trip = deal(maps[number])
   let misses = 0
   /** Ice from the maps he already finished. That is his to keep. */
   let kept = 0
@@ -54,7 +56,7 @@ export function roverScreen(place: Place, rules: RoverRules): Screen {
   let clock = 0
 
   const stage = new RoverStage(scene, world, rules.treasure)
-  const rover = new RoverActor(scene, world.layers[0])
+  const rover = new RoverActor(scene, world.layers[0], stars > 1)
   const panel = new RoverPanel(place, rules.treasure.color, { add, take, toEnd, go: send })
   begin()
 
@@ -63,12 +65,14 @@ export function roverScreen(place: Place, rules: RoverRules): Screen {
     plan = new RoverPlan()
     stage.lay(trip)
     startPlanning()
-    buddy.position.set(-trip.size / 2 + 0.6, -DROP, -trip.size / 2 - 0.7)
+    // He stands behind the low side, where we can see him.
+    const side = trip.ledge?.[0][0] ? 1 : -1
+    buddy.position.set(side * (trip.size / 2 - 0.6), -DROP, -trip.size / 2 - 0.7)
     refresh()
   }
 
   function refresh(): void {
-    panel.showFound(kept, ALL_ICE)
+    panel.showFound(kept, allIce)
     panel.showBattery(trip.battery, trip.battery)
     panel.showPlan(plan, trip.slots, misses >= GLOW ? glow() : undefined)
     rover.showGhost(misses >= GHOST ? planEnd() : undefined)
@@ -146,12 +150,17 @@ export function roverScreen(place: Place, rules: RoverRules): Screen {
   function start(): void {
     const result = drive(trip, plan.moves)
     let found = kept
+    let bars = trip.battery
     rover.drive(result, {
       start(i, step) {
         panel.showStep(i, step.mishap ? 'bad' : 'on')
-        panel.showBattery(step.battery, trip.battery)
+        // Going to a sunny spot uses a bar too, before it fills up the battery.
+        bars = step.filled ? bars - 1 : step.battery
+        panel.showBattery(bars, trip.battery)
       },
       done(step) {
+        if (step.filled) fillUp()
+        bars = step.battery
         stage.addTrack(trip, step)
         if (step.ice !== undefined) pickUp(step.ice, ++found)
       },
@@ -160,17 +169,31 @@ export function roverScreen(place: Place, rules: RoverRules): Screen {
     })
   }
 
+  function fillUp(): void {
+    rover.soakUpSun()
+    panel.showBattery(trip.battery, trip.battery)
+    play('go')
+  }
+
   function pickUp(ice: number, found: number): void {
     rover.glitter(stage.placeOfIce(ice), rules.treasure.color)
     stage.takeIce(ice)
-    panel.showFound(found, ALL_ICE)
+    panel.showFound(found, allIce)
     play('sparkle')
   }
 
   function tell({ ending, steps }: Drive): Line {
+    if (ending === 'early' && isTooLow(steps)) return ROVER_LINES.above
     if (ending !== 'empty') return ROVER_LINES[ending as Exclude<typeof ending, 'won'>]
+    if (trip.ground.flat().includes('sun')) return ROVER_LINES.dark
     const climbed = steps.some(({ to }) => trip.ground[to.row][to.col] === 'hill')
     return climbed ? ROVER_LINES.tired : ROVER_LINES.empty
+  }
+
+  /** The rover is down below, and there is still ice up on the ledge. */
+  function isTooLow(steps: Step[]): boolean {
+    const left = trip.ice.filter((_, i) => !steps.some((s) => s.ice === i))
+    return !isHigh(trip, steps.at(-1)!.to) && left.some((ice) => isHigh(trip, ice))
   }
 
   /** The rover is back at the start. His plan is still there, so he can fix it. */
@@ -200,22 +223,28 @@ export function roverScreen(place: Place, rules: RoverRules): Screen {
   function win(): void {
     kept += trip.ice.length
     number++
-    if (number === TRIPS) return finish()
+    if (number === maps.length) return finish()
     misses = 0
-    trip = deal(number)
+    trip = deal(maps[number])
     begin()
     aim()
-    say(NEWS[number])
+    sayNews()
+  }
+
+  function sayNews(): void {
+    const map = maps[number]
+    if (map !== 'rocks') say(NEWS[map])
   }
 
   function finish(): void {
     state = 'won'
     panel.hideTools()
-    givePrize(panel.ui, place, rules, `You got all the ${rules.treasure.name}!`)
+    givePrize(panel.ui, place, rules, `You got all the ${rules.treasure.name}!`, stars)
   }
 
   /** The welcome. The first time, it also explains what to do. */
   function introduce(): void {
+    if (stars > 1) return sayNews()
     say(puzzleLines(place)!.intro)
     if (save.earned.includes(rules.reward)) return
     let wait = speakingTime(rules.intro)
