@@ -90,7 +90,7 @@
     "pitch": 1
   },
   "out-heavy": {
-    "text": "Rrrrgh! Too heavy! We need more push, or fewer pieces.",
+    "text": "Oof! Too heavy! We need more push, or fewer pieces.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -33,7 +33,7 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
   tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
   ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
-  tooHeavy: line('out-heavy', 'Rrrrgh! Too heavy! We need more push, or fewer pieces.'),
+  tooHeavy: line('out-heavy', 'Oof! Too heavy! We need more push, or fewer pieces.'),
   lopsided: line('out-lopsided', 'Whoa! One side pushed harder. Put a booster on the other side too!'),
   wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),
 }
