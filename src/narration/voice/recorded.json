@@ -329,30 +329,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "dig-mars": {
-    "text": "Mars has ice under the ground too! Find all the ice.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mars-1": {
-    "text": "Melt the ice to make water.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mars-2": {
-    "text": "Mix it with gas from the Mars air.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mars-3": {
-    "text": "Now you have methane! You can make fuel for the trip home, right here on Mars.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "dig-tough": {
     "text": "Tough rock! That takes two hits.",
     "voice": "af_heart",
@@ -1813,6 +1789,120 @@
   },
   "map-jupiter-close": {
     "text": "Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-why": {
+    "text": "Radio takes many minutes to reach another planet. So rover drivers send the whole plan at once!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-how": {
+    "text": "Tap the arrows to make a plan. Then press Go! You can tap a move to take it out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-sand": {
+    "text": "Great driving! Now watch out for soft sand. A real rover named Spirit got stuck in sand on Mars!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-hills": {
+    "text": "Wow, you did it! Now there are hills. They are hard work! Each hill uses three bars of battery.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-crash": {
+    "text": "Bonk! That’s a rock! Look for the red move, and fix your plan.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-stuck": {
+    "text": "Uh-oh! We sank into the soft sand! Can you plan a way around it?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-fell": {
+    "text": "Whoops! We drove right off the edge! Look for the red move, and fix your plan.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-empty": {
+    "text": "The battery is empty! Can you find a shorter way?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-tired": {
+    "text": "Phew! That hill used up our battery! Can you find a way around it?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-early": {
+    "text": "Hmm, the plan is over, but there is still ice out there. Add more moves!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-full": {
+    "text": "Your plan is full! Tap a move to take it out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-none": {
+    "text": "The rover needs a plan first! Tap an arrow.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-trail": {
+    "text": "Follow the blue dots! They show a good way to go.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-ghost": {
+    "text": "Look, a blue rover! It shows where your plan ends.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-glow": {
+    "text": "Tap the button that glows!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-mars": {
+    "text": "A big space rock hit Mars, and chunks of ice flew out! Send a rover to get some.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-mars-1": {
+    "text": "Your rover brought ice! Melt it to make water.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-mars-2": {
+    "text": "Mix it with gas from the Mars air.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-mars-3": {
+    "text": "Now you have methane! You can make fuel for the trip home, right here on Mars.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

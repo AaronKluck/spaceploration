@@ -96,8 +96,15 @@ export interface SlingshotRules extends Prize {
   onward: { ball: string; ring: string }
 }
 
+/** Plan a rover's whole way on a small map, and then watch it drive. */
+export interface RoverRules extends Prize {
+  kind: 'rover'
+  /** What the rover brings back. It lies on top of the ground. */
+  treasure: Treasure
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | SlingshotRules
+export type Puzzle = DigRules | SlingshotRules | RoverRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {

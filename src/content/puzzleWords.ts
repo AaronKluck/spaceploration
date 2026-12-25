@@ -7,5 +7,7 @@ export function puzzleWords(puzzle: Puzzle): { first: string; again: string } {
       return { first: `Dig for ${puzzle.treasure.name}!`, again: 'Dig again' }
     case 'slingshot':
       return { first: 'Slingshot!', again: 'Slingshot again' }
+    case 'rover':
+      return { first: 'Drive the rover!', again: 'Drive again' }
   }
 }

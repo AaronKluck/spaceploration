@@ -217,3 +217,24 @@ export const SLING_LINES = {
   empty: line('sling-empty', 'Uh-oh, no more probes! Here is a bigger box, and bigger rings. Try again!'),
   again: line('sling-again', 'The green dots show what worked before. Can you do it again?'),
 } satisfies Record<string, Line>
+
+export const ROVER_LINES = {
+  // https://www.nasa.gov/podcasts/on-a-mission/how-to-drive-a-mars-rover-s4e8/
+  why: line('rover-why', 'Radio takes many minutes to reach another planet. So rover drivers send the whole plan at once!'),
+  how: line('rover-how', 'Tap the arrows to make a plan. Then press Go! You can tap a move to take it out.'),
+  // https://www.jpl.nasa.gov/news/nasa-to-begin-attempts-to-free-sand-trapped-mars-rover/
+  sand: line('rover-sand', 'Great driving! Now watch out for soft sand. A real rover named Spirit got stuck in sand on Mars!'),
+  // https://www.jpl.nasa.gov/news/nasas-perseverance-rover-looks-back-while-climbing-slippery-slope/
+  hills: line('rover-hills', 'Wow, you did it! Now there are hills. They are hard work! Each hill uses three bars of battery.'),
+  crash: line('rover-crash', 'Bonk! That’s a rock! Look for the red move, and fix your plan.'),
+  stuck: line('rover-stuck', 'Uh-oh! We sank into the soft sand! Can you plan a way around it?'),
+  fell: line('rover-fell', 'Whoops! We drove right off the edge! Look for the red move, and fix your plan.'),
+  empty: line('rover-empty', 'The battery is empty! Can you find a shorter way?'),
+  tired: line('rover-tired', 'Phew! That hill used up our battery! Can you find a way around it?'),
+  early: line('rover-early', 'Hmm, the plan is over, but there is still ice out there. Add more moves!'),
+  full: line('rover-full', 'Your plan is full! Tap a move to take it out.'),
+  none: line('rover-none', 'The rover needs a plan first! Tap an arrow.'),
+  trail: line('rover-trail', 'Follow the blue dots! They show a good way to go.'),
+  ghost: line('rover-ghost', 'Look, a blue rover! It shows where your plan ends.'),
+  glow: line('rover-glow', 'Tap the button that glows!'),
+} satisfies Record<string, Line>

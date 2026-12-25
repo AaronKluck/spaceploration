@@ -1380,6 +1380,196 @@ body.dragging * {
   font-weight: 700;
 }
 
+/* ---------- Rover ---------- */
+
+.rover {
+  --remote: 396px;
+  --slot: 60px;
+}
+
+/* The camera fits the map in here. */
+.rover-room {
+  position: absolute;
+  inset: 112px calc(var(--remote) + 2 * var(--edge)) 24px var(--edge);
+}
+
+.remote {
+  position: absolute;
+  right: var(--edge);
+  bottom: 24px;
+  display: grid;
+  gap: 16px;
+  width: var(--remote);
+  padding: 18px 20px 24px;
+}
+
+.remote .meters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.remote .found-count {
+  gap: 6px;
+  padding: 0;
+}
+
+.remote .found-count i {
+  width: 24px;
+  height: 28px;
+}
+
+.remote .battery {
+  gap: 3px;
+  margin-right: 7px;
+  padding: 5px;
+  background: var(--text);
+  border-radius: 9px;
+}
+
+.remote .battery::after {
+  right: -6px;
+  width: 6px;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+}
+
+.remote .battery i {
+  width: 10px;
+  height: 22px;
+  background: #5b4d86;
+  border-radius: 3px;
+}
+
+.remote .battery i.full {
+  background: #4fce74;
+}
+
+.remote .battery.low i.full {
+  background: #ff6a55;
+}
+
+.plan {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--slot));
+  gap: 7px;
+  justify-content: center;
+  padding: 10px;
+  background: #e6dabd;
+  border-radius: 18px;
+}
+
+.plan button {
+  width: var(--slot);
+  height: var(--slot);
+  min-height: 0;
+  padding: 0;
+  border-radius: 15px;
+}
+
+.remote svg {
+  display: block;
+  width: 72%;
+  margin: auto;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Each kind of move has its own color, on its button and in the plan. */
+.remote .left {
+  background: #7a3ff0;
+  box-shadow: 0 5px 0 #5320bb;
+}
+
+.remote .forward {
+  background: #1c8a49;
+  box-shadow: 0 5px 0 #0f5f30;
+}
+
+.remote .right {
+  background: #0f6fd1;
+  box-shadow: 0 5px 0 #084a90;
+}
+
+.plan .gap {
+  background: #d3c5a0;
+  box-shadow: none;
+}
+
+.plan .gap.next {
+  background: #fffdf5;
+  box-shadow: inset 0 0 0 4px var(--go);
+}
+
+.plan .now {
+  transform: scale(1.14);
+  outline: 5px solid var(--go);
+}
+
+.plan .did {
+  opacity: 0.45;
+}
+
+.remote .plan .bad {
+  background: #e02a1b;
+  box-shadow: 0 5px 0 #98160b;
+  animation: no 0.3s 3;
+}
+
+.moves {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.25fr;
+  gap: 10px;
+}
+
+.moves button {
+  height: 82px;
+  min-height: 0;
+  padding: 0;
+}
+
+.moves svg {
+  width: 56px;
+}
+
+.moves .send {
+  font-size: 28px;
+}
+
+.moves .send.wait {
+  opacity: 0.5;
+}
+
+.moves .glow {
+  outline: 6px solid #fff;
+  animation: glow 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  to {
+    outline-color: var(--go);
+    transform: scale(1.09);
+  }
+}
+
+.driving .moves button,
+.driving .gap {
+  opacity: 0.35;
+}
+
+.driving button {
+  cursor: default;
+}
+
+/* The speech bubble stays over the map, beside the remote control. */
+body:has(.rover .remote:not([hidden])) #bubble {
+  left: calc((100vw - 396px - var(--edge)) / 2);
+  max-width: calc(100vw - 396px - 200px);
+}
+
 /* ---------- The fuel stop's picture ---------- */
 /* It is not a rocket part, so it has no thumbnail and its address is "undefined". */
 
@@ -1744,6 +1934,126 @@ body.dragging * {
   .clue svg:first-child {
     width: 62px;
     height: 62px;
+  }
+}
+
+/* ---------- Rover, on small screens ---------- */
+
+/* A phone held sideways: the remote control stands beside the sound button. */
+@media (max-height: 560px) {
+  .rover {
+    --remote: 330px;
+    --slot: 36px;
+  }
+
+  .rover-room {
+    inset: 78px calc(var(--remote) + 88px + var(--edge)) 6px 12px;
+  }
+
+  .remote {
+    right: calc(var(--edge) + 70px);
+    bottom: 12px;
+    gap: 11px;
+    padding: 13px 14px 18px;
+  }
+
+  .plan {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .plan button {
+    border-radius: 11px;
+  }
+
+  .moves button {
+    height: 66px;
+  }
+
+  .moves svg {
+    width: 44px;
+  }
+
+  .moves .send {
+    font-size: 23px;
+  }
+
+  body:has(.rover .remote:not([hidden])) #bubble {
+    top: 12px;
+    left: calc((100vw - 400px - var(--edge)) / 2 + 36px);
+    width: calc(100vw - 400px - var(--edge) - 100px);
+    max-width: none;
+    padding: 7px 14px 9px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  /* The picture goes beside the story, so the button is in sight. */
+  .rover .reward {
+    top: calc(50% + 42px);
+    grid-template-columns: 130px 1fr;
+    gap: 7px 18px;
+    padding: 14px 24px 20px;
+    font-size: 16px;
+  }
+
+  .rover .reward img {
+    grid-row: 1 / 4;
+    align-self: center;
+    width: 130px;
+    height: 130px;
+  }
+
+  .rover .reward ol {
+    gap: 3px;
+  }
+
+  .rover .reward .big {
+    min-height: 54px;
+    padding: 5px 28px 9px;
+    font-size: 21px;
+  }
+}
+
+/* A phone held upright: the remote control goes below the map. */
+@media (max-aspect-ratio: 1) {
+  .rover {
+    --remote: calc(100vw - 20px);
+    --slot: min(58px, calc((100vw - 96px) / 7));
+  }
+
+  .rover-room {
+    inset: 200px 14px 306px;
+  }
+
+  .remote {
+    right: 10px;
+    bottom: 12px;
+    gap: 12px;
+    padding: 14px 14px 20px;
+  }
+
+  .plan {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .plan button {
+    border-radius: 12px;
+  }
+
+  .moves button {
+    height: 74px;
+  }
+
+  body:has(.rover .remote:not([hidden])) #bubble {
+    left: 50%;
+    max-width: calc(100vw - 32px);
+  }
+
+  /* Below the speech bubble. */
+  .rover .reward {
+    top: calc(50% + 62px);
   }
 }
 

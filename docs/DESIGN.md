@@ -118,17 +118,31 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 
 | Twist | What happens | Good for |
 |---|---|---|
-| `tough` | One layer of hard rock takes two taps | Mars, and anywhere rocky or frozen hard |
+| `tough` | One layer of hard rock takes two taps | Anywhere rocky or frozen hard |
 | `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids, Venus |
 | `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
 
 **Landing gets harder with every jump from Earth.** He lands on almost every world before its puzzle, so landing has no stars or harder versions to replay. Instead, each world he has to visit first counts as a jump, and more jumps mean more ledges and more wrong turns (`src/minigames/landLevel.ts`). The Moon has one ledge and one wrong turn, and Jupiter's moons have three of each. Spare fuel stays the same, because less fuel only makes it a test of quick fingers.
 
+**Rover route.** He lines up moves (drive, turn left, turn right), presses Go, and watches the rover do them one by one. Each move lights up as it happens, and the one that went wrong turns red. There are three small maps in a row, and ice from a finished map is his to keep:
+
+| Map | New | Best plan |
+|---|---|---|
+| 1 | Rocks, with one right behind the turn, so he has to count squares | 4 or 5 moves |
+| 2 | Soft sand, right where the shortest way would go. The real Spirit got stuck in some | 6 to 8 moves |
+| 3 | Hills, which use three bars of battery. The shortest way is over one, and the battery cannot do that | 8 or 9 moves |
+
+- Maps are made at random, and only used if they can be solved and their lesson is really in the way (`roverDeal.ts`).
+- The plan has room for two extra moves, and the battery for one extra square. Turning is free.
+- Tapping a move takes it out, and the next one he picks goes in the same place. So he can swap a move, or squeeze one in.
+- After a miss his plan stays, and so do the rover's tracks. Each miss on a map adds help. First there is more room, then blue dots along a good way, then a blue rover that shows where his plan ends, and at last the next button glows.
+- On the first two maps the best way never drives toward us, because then left and right look swapped.
+
 | Type | Where | Why it fits |
 |---|---|---|
 | Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |
 | Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
-| Rover route (being built) | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
+| Rover route | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
 | Mirrors (being built) | Mercury, instead of digging | Some craters there never see the Sun |
 | Balloon ride (being built) | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
