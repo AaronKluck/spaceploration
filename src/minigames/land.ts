@@ -39,7 +39,7 @@ export function landScreen(id: PlaceId): Screen {
   const buddy = new Jumper(world.weight)
   const puffs = new Puffs(110)
   const dust = [world.ground, world.rock, '#ffffff']
-  scene.add(cliff.group, lander.group, buddy.body, puffs.mesh)
+  scene.add(cliff.group, lander.group, lander.chute, buddy.body, puffs.mesh)
   const view = new LandCamera()
   const controls = new LandControls(place, press)
   const steering = new Steering(landing, view.placeAt, controls.fire)
@@ -121,7 +121,7 @@ export function landScreen(id: PlaceId): Screen {
       if (landing.firing && landing.height < 5) blowDust()
       rumble(landing.firing ? 0.45 : 0)
       view.update(landing, buddy.height, dt)
-      controls.update(landing, view.screenAt(COLUMNS[landing.column]))
+      controls.update(landing, view.screenAt(landing.column === undefined ? landing.x : COLUMNS[landing.column]))
       cliff.update(dt)
       puffs.update(dt)
     },

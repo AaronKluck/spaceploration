@@ -27,7 +27,7 @@ export function playRound(landing: Landing, player: Player): { news: string; sec
   return { news: 'never', seconds: 90 }
 }
 
-/** Flies along a route. Slows down only if he would get too low before he is in the right column. `lag` is how late he reacts. */
+/** Flies along a route, and lets go when he is in the right column. Slows down only if he would get too low before he is in the right column. `lag` is how late he reacts. */
 export function follow(route: Spot[], lag = 0): Player {
   let next = 1
   const seen: { height: number; speed: number; x: number }[] = []
@@ -38,8 +38,8 @@ export function follow(route: Spot[], lag = 0): Player {
     if (landing.mode === 'chute') return void landing.press(true)
     if (!goal) return void landing.press(speed > 1.9 && height < 5)
 
-    landing.column = goal.col
     const off = Math.abs(x - COLUMNS[goal.col])
+    landing.column = off < 0.5 ? undefined : goal.col
     const dropping = goal.level < route[next - 1].level
     if (dropping ? height < (goal.level + 1) * ROW - 3 : off < 0.5) next++
     const lowest = dropping ? (goal.level + 1) * ROW + 1 : goal.level * ROW + 1.5

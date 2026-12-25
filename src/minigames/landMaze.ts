@@ -50,12 +50,18 @@ function anyMaze(rows: number, random: () => number): Maze {
   return { ...maze, route: wayFrom(maze, { col: maze.start, level: rows }) }
 }
 
-/** There is a way, but not straight down to the ring, and at least one hole at the top is a trap. */
+/** There is a way, but he has to turn on every level, and at least one hole at the top is a trap. */
 function isPuzzle(maze: Maze): boolean {
   const { rows, holes, ring, route } = maze
   const straightDown = holes.every((level) => level[ring])
   const trap = holes[rows - 1].some((open, col) => open && !wayFrom(maze, { col, level: rows - 1 }).length)
-  return route.length > 0 && !straightDown && trap
+  return route.length > 0 && !straightDown && trap && !hasShortcut(maze)
+}
+
+/** Two holes in a row, one right below the other, that lead to the ring. As a dead end, they are a fine trap. */
+function hasShortcut(maze: Maze): boolean {
+  const { holes } = maze
+  return holes.slice(1).some((above, level) => above.some((open, col) => open && holes[level][col] && wayFrom(maze, { col, level }).length > 0))
 }
 
 /** The shortest way from a spot to the ring, or nothing. He can only go down and sideways. */

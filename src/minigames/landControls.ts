@@ -26,7 +26,7 @@ export class LandControls {
     this.listen(press)
   }
 
-  /** `screenX` is where the column he points at is. The button waits there. */
+  /** The button waits at `screenX`: below the column he points at, or below the lander. */
   update(landing: Landing, screenX: number): void {
     const { mode, speed, safeSpeed, firing, canOpenChute, cells } = landing
     this.words.data = mode === 'ready' ? 'Go!' : mode === 'chute' ? 'Open parachute!' : cells ? 'Slow down' : 'Empty!'

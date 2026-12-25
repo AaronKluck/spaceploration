@@ -2,18 +2,21 @@
 import { COLUMNS, isDeadEnd, nearestColumn, ROW, STONE, stonesOf, type Maze, type Spot, type Stone } from './landMaze'
 
 /** How far above the top ledge he starts, and where the parachute comes in. */
-const ABOVE = { start: 10, green: 7.5, late: 4.5, chuteOff: 1.5 }
+const ABOVE = { start: 10, green: 8.8, late: 5.8, chuteOff: 1.2 }
 /** The engine slows the fall this hard. */
 const THRUST = 5.2
 /** However weak the gravity, the lander is pulled down this hard, so landing never takes forever. */
 const LEAST_PULL = 0.8
 const FASTEST = 5
+const CHUTE_SPEED = 2.4
 /** After a miss, he is thrown all the way back up in this many seconds. */
 const BOUNCE_SECONDS = 3.2
 /** Steering: the fastest it goes sideways, and how quickly it gets there. */
 const SIDE_SPEED = 5
 const SIDE_PUSH = 14
-/** After a bump, it needs this many seconds before it flies where he points again. */
+/** He hops off a ledge for this long, which is enough to reach the next column. */
+const HOP_SECONDS = 2.2
+/** After hitting a wall, it needs this many seconds before it flies where he points again. */
 const DIZZY_SECONDS = 0.7
 /** The lander as a ball, for bumping into things. */
 const BODY = { size: 0.85, middle: 1.1 }
@@ -40,8 +43,10 @@ export class Landing {
   /** How far it is to the side, and how fast it is going there. */
   x = 0
   sideSpeed = 0
-  /** The column he points at. */
-  column = 0
+  /** The parachute lets go just above the first ledge, or at the first bump. */
+  chuteHolds = false
+  /** The column he points at. When he lets go, there is none, and the lander just falls. */
+  column?: number
   readonly stones: Stone[]
   private readonly pull: number
   private readonly top: number
@@ -70,7 +75,7 @@ export class Landing {
 
   /** Every miss makes the next try a bit easier. */
   get safeSpeed(): number {
-    return 2.6 + this.misses * 0.5
+    return 3.4 + this.misses * 0.5
   }
 
   /** How many fuel cells he starts with, and how many are left. */
@@ -91,16 +96,11 @@ export class Landing {
     return this.mode === 'chute' && this.height < this.top + ABOVE.green
   }
 
-  /** The parachute lets go just above the first ledge. */
-  get chuteHolds(): boolean {
-    return this.air && this.mode === 'fall' && this.height > this.top + ABOVE.chuteOff
-  }
-
   private getReady(): void {
     this.mode = 'ready'
     this.height = this.top + ABOVE.start
-    this.column = this.maze.start
-    this.x = COLUMNS[this.column]
+    this.column = undefined
+    this.x = COLUMNS[this.maze.start]
     this.speed = this.sideSpeed = 0
     this.fuel = this.tank * CELL
   }
@@ -130,14 +130,15 @@ export class Landing {
   private steer(dt: number): void {
     this.dizzy -= dt
     const column = this.dizzy > 0 ? nearestColumn(this.x) : this.column
-    const want = clamp((COLUMNS[column] - this.x) * 3, SIDE_SPEED)
+    const want = column === undefined ? 0 : clamp((COLUMNS[column] - this.x) * 3, SIDE_SPEED)
     this.sideSpeed += clamp(want - this.sideSpeed, SIDE_PUSH * dt)
     this.x += this.sideSpeed * dt
   }
 
   private openChute(news: News): News {
     this.mode = 'fall'
-    this.speed = 2.4
+    this.speed = CHUTE_SPEED
+    this.chuteHolds = true
     return news
   }
 
@@ -151,6 +152,7 @@ export class Landing {
     this.changeSpeed(dt)
     if (this.firing) this.fuel = Math.max(0, this.fuel - dt)
     this.height -= this.speed * dt
+    if (this.height < this.top + ABOVE.chuteOff) this.chuteHolds = false
     const stone = this.stones.find((s) => this.touches(s))
     if (stone) return this.bump(stone)
     if (this.height <= 0) return this.touchDown()
@@ -159,29 +161,36 @@ export class Landing {
   private changeSpeed(dt: number): void {
     // Every miss makes him a bit lighter.
     const eased = this.pull * Math.max(0.55, 1 - this.misses * 0.12)
-    const pull = this.chuteHolds ? eased * 0.25 : eased
-    // Never shoot back up into space.
+    // The parachute always brings him back to the same slow speed.
+    const pull = this.chuteHolds ? (CHUTE_SPEED - this.speed) * 3 : eased
+    // The engine never shoots him back up into space.
     const slowest = this.height > this.top + ABOVE.start - 2 ? 0.4 : -1.2
-    const speed = this.speed + (pull - (this.firing ? THRUST : 0)) * dt
-    this.speed = Math.min(FASTEST, Math.max(slowest, speed))
+    const push = this.firing && this.speed > slowest ? THRUST : 0
+    this.speed = Math.min(FASTEST, this.speed + (pull - push) * dt)
   }
 
   private touches({ x, y }: Stone): boolean {
     return (this.x - x) ** 2 + (this.height + BODY.middle - y) ** 2 < (STONE + BODY.size) ** 2
   }
 
-  /** Bounces off, and loses some fuel. */
+  /** Bounces off, and loses some fuel. In a dead end there is nothing left to try, so the round is over. */
   private bump(stone: Stone): News {
+    if (isDeadEnd(this.maze, this.x, this.height + BODY.middle)) return this.miss('deadEnd')
+    this.fuel = Math.max(0, this.fuel - BUMP_CELLS * CELL)
+    if (!this.fuel) return this.miss('noFuel')
+    this.bounceOff(stone)
+    return 'bump'
+  }
+
+  private bounceOff(stone: Stone): void {
+    this.chuteHolds = false
     const [dx, dy] = [this.x - stone.x, this.height + BODY.middle - stone.y]
     const [right, up] = [dx, dy].map((d) => d / Math.hypot(dx, dy))
-    this.fuel = Math.max(0, this.fuel - BUMP_CELLS * CELL)
-    if (!this.fuel) return this.miss(isDeadEnd(this.maze, this.x, this.height + BODY.middle) ? 'deadEnd' : 'noFuel')
     this.x = stone.x + right * (STONE + BODY.size)
     this.height = stone.y - BODY.middle + up * (STONE + BODY.size)
     this.sideSpeed = right * 3
-    this.speed = up * -2
-    this.dizzy = DIZZY_SECONDS
-    return 'bump'
+    this.speed = up > 0 ? (-up * this.pull * HOP_SECONDS) / 2 : 2
+    this.dizzy = Math.abs(right) * DIZZY_SECONDS
   }
 
   private touchDown(): News {
@@ -196,6 +205,7 @@ export class Landing {
     this.misses++
     this.mode = 'bounce'
     this.speed = this.sideSpeed = this.rise = 0
+    this.chuteHolds = false
     this.fellAt = { x: this.x, height: this.height }
     return news
   }
