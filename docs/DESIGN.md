@@ -87,11 +87,11 @@ The real map also shows travel times. The Moon is about 3 days away, Mars about 
 
 | Level | Badge | Voice |
 |---|---|---|
-| **We know** | Green check | Friendly scientist |
-| **Scientists think** | Yellow question mark | Friendly scientist |
-| **Made up** (from the ruins onward) | Pink star | Goofy alien |
+| **We know** | Green check | Just says it |
+| **Scientists think** | Yellow question mark | Starts with "Scientists think..." |
+| **Made up** (from the ruins onward) | Pink star | Goofy alien, and starts with "This one is made up!" |
 
-Never rely on color alone: icon, word and voice all differ.
+Never rely on color alone: the icon, the word and what is said all differ.
 
 **Where each one belongs:**
 
@@ -113,9 +113,8 @@ All shapes are built in code. Generated images are only for flat things: charact
 
 ## Voice and sound
 
-- **Emma** (Kokoro `bf_emma`) is the guide: instructions, parts, what went wrong.
-- **George** (Kokoro `bm_george`) is the scientist: every fact.
-- **The alien** is Emma, pitched up. It is not heard until the ruins.
+- **Heart** (Kokoro `af_heart`, its best-graded voice) says everything. Emma and George were tried first and had odd quirks.
+- **The alien** is Heart, pitched up. It is not heard until the ruins.
 - Lines are recorded ahead of time and shipped as files, so the game costs nothing to play and works offline. `npm run voices` records whatever is new or changed. The browser's own voice fills in for anything missing.
 - To use Dad's voice for a line, replace its file in `src/narration/voice/`. The tool leaves it alone until that line's text changes.
 

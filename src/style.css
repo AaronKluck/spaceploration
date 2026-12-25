@@ -312,6 +312,27 @@ button:focus-visible {
   pointer-events: none;
 }
 
+/* A piece can be dragged out of its button. */
+.part {
+  touch-action: none;
+  cursor: grab;
+}
+
+body.dragging * {
+  cursor: grabbing !important;
+}
+
+/* While he holds a piece, the buttons fade so it shows through. */
+.bottom,
+.range-box {
+  transition: opacity 0.15s;
+}
+
+.holding .bottom,
+.holding .range-box {
+  opacity: 0.25;
+}
+
 .part.full img {
   opacity: 0.35;
 }

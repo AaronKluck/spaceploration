@@ -1,362 +1,362 @@
 {
   "part-engine": {
     "text": "An engine! Fire shoots down, and the rocket goes up.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "part-fuel": {
     "text": "Fuel! This is what burns.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "part-ice": {
     "text": "Ice fuel! It is light, so you go farther.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "part-mars": {
     "text": "Mars fuel! You made it from ice and air.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "part-oxygen": {
     "text": "Oxygen! Fire needs it, and there is no air in space.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "part-cabin": {
     "text": "The cabin! This is where you sit.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "part-fins": {
     "text": "Fins! They keep you flying straight.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "part-booster": {
     "text": "A booster! Extra push. Do you need one on each side?",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "part-separator": {
     "text": "A splitter! It drops the empty part, so you get lighter. Put a new engine on top!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-empty": {
-    "text": "Tap a piece to start building. Try an engine!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "text": "Drag a piece over here to start building. Try an engine!",
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-nocabin": {
     "text": "Wait! Where do I sit? Add a cabin!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-noengine": {
     "text": "Click. Nothing happened! Put an engine at the bottom.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-nofuel": {
     "text": "Puff! There is nothing to burn. Add fuel!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-nooxygen": {
     "text": "Puff! Fire needs oxygen. Add a blue tank!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-hotseat": {
     "text": "Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-heavy": {
     "text": "Rrrrgh! Too heavy! Add boosters, or take something off.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-lopsided": {
     "text": "Whoa! One side pushed harder. Put a booster on the other side too!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "out-wobbly": {
     "text": "Wibble, wobble! Fins help a rocket fly straight.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "short-moon": {
     "text": "So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "short-mars": {
     "text": "So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "hangar-moon": {
-    "text": "Let’s build a rocket to the Moon! Tap a piece to snap it on.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "text": "Let’s build a rocket to the Moon! Drag the pieces over, or just tap them.",
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "hangar-mars": {
     "text": "Mars is far away! Take off the red tanks, and use your new ice fuel.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-first": {
     "text": "Where should we go? Tap the Moon!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-mars-locked": {
     "text": "Mars is too far for now. Find better fuel on the Moon first!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-mars-open": {
     "text": "You have ice fuel! Now you can reach Mars. Tap it!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-done": {
     "text": "You explored the Moon and Mars! Where do you want to go again?",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-mystery": {
     "text": "We can’t go there yet. More worlds are coming!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-earth": {
     "text": "That’s Earth. That’s where we live!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-sun": {
     "text": "That’s the Sun. Way too hot to visit!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-real": {
     "text": "This is how far apart they really are! Space is mostly empty. The planets are too tiny to see.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "map-zoomed": {
     "text": "Here is Earth and the Moon, the real way. Thirty Earths would fit in between!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "land-fast": {
     "text": "Boing! Too fast. Hold the button longer to slow down!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "land-chute": {
     "text": "Whoosh! Great parachute! Now hold the button to land gently.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "land-chute-late": {
     "text": "Phew! It opened by itself. Now hold the button to land gently.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-buried": {
     "text": "You have to dig down to that one first!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-hint": {
     "text": "Look for the sparkle!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "welcome-moon": {
     "text": "You made it to the Moon! Tap the spots to explore. Then land!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "moon-craters": {
     "text": "Crash! Space rocks smashed into the Moon and made all these craters.",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "moon-apollo": {
     "text": "The first people landed here in 1969. Their footprints are still there! The Moon has no wind to blow them away.",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "moon-lava": {
     "text": "The dark patches used to be hot lava. Long, long ago, it filled up giant holes.",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "moon-birth": {
     "text": "A world as big as Mars may have crashed into Earth. The pieces could have become the Moon!",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "moon-ice": {
     "text": "Some craters down here never see the Sun. They are freezing cold, and there is ice inside!",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "land-moon": {
     "text": "Hold the button to fire your rocket and slow down. Land gently!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "landed-moon": {
     "text": "Perfect landing! Tap the astronaut to jump. On the Moon, you can jump super high!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-moon": {
     "text": "There is real ice hiding on the Moon! Tap the blocks to dig. Frosty blue blocks mean ice is close.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-moon-1": {
     "text": "Melt the ice to make water.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-moon-2": {
     "text": "Zap the water. It splits into hydrogen and oxygen!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-moon-3": {
     "text": "Hydrogen is great rocket fuel. It is light, so you can go farther!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "welcome-mars": {
     "text": "Welcome to Mars, the red planet! Tap the spots to explore. Then land!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "mars-olympus": {
     "text": "This is the biggest volcano of all the planets. It makes Mount Everest look small!",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "mars-canyon": {
     "text": "This canyon is so long it would stretch from California all the way to New York!",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "mars-rover": {
     "text": "A robot named Perseverance came here to look for signs of tiny living things from long ago. This crater used to be a lake!",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "mars-ocean": {
     "text": "There could have been a big ocean here, long, long ago. Now it is all dry.",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "mars-ice": {
     "text": "It gets so cold here that some of the air freezes! It turns into dry ice.",
-    "voice": "bm_george",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "land-mars": {
     "text": "Mars has thin air. First, open your parachute when the bar is green!",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "landed-mars": {
     "text": "You landed on Mars! Tap the astronaut to jump.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-mars": {
     "text": "Mars has ice under the ground too! Find all the ice.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-mars-1": {
     "text": "Melt the ice to make water.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-mars-2": {
     "text": "Mix it with gas from the Mars air.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   },
   "dig-mars-3": {
     "text": "Now you have methane! You can make fuel for the trip home, right here on Mars.",
-    "voice": "bf_emma",
-    "speed": 0.95,
+    "voice": "af_heart",
+    "speed": 0.87,
     "pitch": 1
   }
 }

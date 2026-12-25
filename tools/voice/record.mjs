@@ -1,6 +1,6 @@
 // Records every line in the game with Kokoro, which runs on this computer.
 // Only new or changed lines are recorded. Run it from the project folder: npm run voices
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -10,23 +10,24 @@ import { KokoroTTS } from 'kokoro-js'
 const OUT = 'src/narration/voice'
 const LOG = join(OUT, 'recorded.json')
 const RATE = 24000
-const PAUSE = `aevalsrc=0:s=${RATE}:d=0.32`
 /** Kokoro leaves silence around every clip. Cut it from the front, then flip and cut the back. */
 const CUT = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse'
-const TRIM = `${CUT},${CUT}`
 
-/** Who says what. `pitch` above 1 sounds smaller and sillier. */
-const CAST = {
-  guide: { voice: 'bf_emma', speed: 0.95, pitch: 1 },
-  scientist: { voice: 'bm_george', speed: 0.95, pitch: 1 },
-  alien: { voice: 'bf_emma', speed: 0.9, pitch: 1.4 },
-}
-const castFor = ({ level }) => (!level ? 'guide' : level === 'madeUp' ? 'alien' : 'scientist')
+/** How loud every line should be, in LUFS. */
+const LOUDNESS = -18
+
+const VOICE = 'af_heart'
+const SPEED = 0.87
+/** Made-up things are told by the alien: the same voice, but smaller and sillier. */
+const ALIEN_PITCH = 1.4
 
 const work = mkdtempSync(join(tmpdir(), 'voices-'))
 const { everyLine, TRUTH } = await loadScript()
 const recorded = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {}
-const jobs = everyLine().map((line) => ({ line, entry: { text: line.text, ...CAST[castFor(line)] } }))
+const jobs = everyLine().map((line) => ({
+  line,
+  entry: { text: line.text, voice: VOICE, speed: SPEED, pitch: line.level === 'madeUp' ? ALIEN_PITCH : 1 },
+}))
 const todo = jobs.filter(
   ({ line, entry }) => JSON.stringify(recorded[line.id]) !== JSON.stringify(entry) || !existsSync(join(OUT, `${line.id}.mp3`)),
 )
@@ -62,26 +63,20 @@ async function loadScript() {
   return import(outfile)
 }
 
-/** One sentence at a time, because Kokoro cuts long text off, then joined with short pauses. */
+/** Says the whole line at once: Kokoro sounds odd on very short pieces. (It cuts off after about 500 sounds.) */
 async function record(tts, line, { voice, speed, pitch }) {
   const words = `${line.level ? TRUTH[line.level].spoken : ''} ${line.text}`.trim()
-  const clips = []
-  for (const sentence of words.match(/[^.!?]+[.!?]+/g)) {
-    const file = join(work, `${line.id}-${clips.length}.wav`)
-    const audio = await tts.generate(sentence.trim(), { voice, speed })
-    await audio.save(file)
-    clips.push(file)
-  }
-  joinClips(clips, pitch, join(OUT, `${line.id}.mp3`))
+  const raw = join(work, `${line.id}.wav`)
+  await (await tts.generate(words, { voice, speed })).save(raw)
+  const squeak = pitch === 1 ? [] : [`asetrate=${RATE * pitch}`, `aresample=${RATE}`]
+  const shape = [CUT, CUT, ...squeak].join(',')
+  const polish = `${shape},volume=${LOUDNESS - loudnessOf(raw, shape)}dB,alimiter=limit=0.8:level=false`
+  const out = join(OUT, `${line.id}.mp3`)
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-af', polish, '-ar', `${RATE}`, '-ac', '1', '-b:a', '64k', out])
 }
 
-function joinClips(clips, pitch, out) {
-  const inputs = clips.flatMap((file) => ['-i', file])
-  const gaps = clips.slice(1).map((_, i) => `${PAUSE}[gap${i}]`)
-  const trims = clips.map((_, i) => `[${i}:a]${TRIM}[clip${i}]`)
-  const order = clips.map((_, i) => `[clip${i}]${i < clips.length - 1 ? `[gap${i}]` : ''}`).join('')
-  const pieces = clips.length * 2 - 1
-  const squeak = pitch === 1 ? '' : `,asetrate=${RATE * pitch},aresample=${RATE}`
-  const graph = [...trims, ...gaps, `${order}concat=n=${pieces}:v=0:a=1${squeak},loudnorm=I=-17:TP=-2[out]`].join(';')
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', graph, '-map', '[out]', '-ar', `${RATE}`, '-ac', '1', '-b:a', '64k', out])
+/** Measured first, then corrected, because one-step leveling leaves short lines too quiet. */
+function loudnessOf(file, shape) {
+  const { stderr } = spawnSync('ffmpeg', ['-hide_banner', '-i', file, '-af', `${shape},apad=pad_dur=0.4,ebur128`, '-f', 'null', '-'], { encoding: 'utf8' })
+  return Number(stderr.slice(stderr.lastIndexOf('Summary:')).match(/I:\s+(-?[\d.]+) LUFS/)[1])
 }

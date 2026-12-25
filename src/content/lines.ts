@@ -21,7 +21,7 @@ export const PART_INFO: Record<PartKind, { name: string; about: Line }> = {
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
-  empty: line('out-empty', 'Tap a piece to start building. Try an engine!'),
+  empty: line('out-empty', 'Drag a piece over here to start building. Try an engine!'),
   noCabin: line('out-nocabin', 'Wait! Where do I sit? Add a cabin!'),
   noEngine: line('out-noengine', 'Click. Nothing happened! Put an engine at the bottom.'),
   noFuel: line('out-nofuel', 'Puff! There is nothing to burn. Add fuel!'),
@@ -38,7 +38,7 @@ export const SHORT_LINES: Record<PlaceId, Line> = {
 }
 
 export const HANGAR_LINES: Record<PlaceId, Line> = {
-  moon: line('hangar-moon', 'Let’s build a rocket to the Moon! Tap a piece to snap it on.'),
+  moon: line('hangar-moon', 'Let’s build a rocket to the Moon! Drag the pieces over, or just tap them.'),
   mars: line('hangar-mars', 'Mars is far away! Take off the red tanks, and use your new ice fuel.'),
 }
 

@@ -1,14 +1,19 @@
 import { PART_INFO } from '../content/lines'
 import { places, type PlaceId } from '../content/places'
 import { el, icon } from '../core/dom'
+import { followPress } from '../core/engine'
 import { go } from '../core/router'
-import { addPart, fly, rangeOf, suggest, type Design, type PartKind } from './rules'
+import { lacking } from './advice'
+import { rangeOf, type Design, type PartKind } from './rules'
+import { openSlot } from './snapping'
 import { thumbnail } from './thumbnails'
 
 const RANGE_BAR_TOP = 5.4
 
 interface Actions {
   add(kind: PartKind): void
+  /** A piece is being dragged out of its button. */
+  hold(kind: PartKind): void
   help(): void
   launch(): void
   skip(): void
@@ -20,7 +25,8 @@ export class HangarUi {
   private readonly buttons: Map<PartKind, HTMLButtonElement>
   private readonly fill = el('div', { class: 'range-fill' })
   private readonly counter = el('div', { class: 'countdown' })
-  private readonly launchButton: HTMLButtonElement
+  /** The part that made the last launch fail, until he adds it. */
+  private missing: PartKind | null = null
   private readonly need: number
 
   constructor(
@@ -29,8 +35,7 @@ export class HangarUi {
     actions: Actions,
   ) {
     this.need = places[target].need
-    this.buttons = new Map(unlocked.map((kind) => [kind, partButton(kind, () => actions.add(kind))]))
-    this.launchButton = el('button', { class: 'big go', onclick: actions.launch }, 'Launch!')
+    this.buttons = new Map(unlocked.map((kind) => [kind, partButton(kind, actions)]))
     const tray = el('div', { class: 'tray', label: 'Rocket pieces', role: 'group' }, ...this.buttons.values())
     this.root = el(
       'div',
@@ -41,7 +46,12 @@ export class HangarUi {
         'div',
         { class: 'bottom' },
         tray,
-        el('div', { class: 'stack' }, el('button', { onclick: actions.help }, 'Help me'), this.launchButton),
+        el(
+          'div',
+          { class: 'stack' },
+          el('button', { onclick: actions.help }, 'Help me'),
+          el('button', { class: 'big go', onclick: actions.launch }, 'Launch!'),
+        ),
       ),
       this.counter,
       el('button', { class: 'skip', onclick: actions.skip }, 'Skip'),
@@ -49,21 +59,26 @@ export class HangarUi {
   }
 
   /** Shows what this rocket can do, and which pieces still fit. */
-  refresh(design: Design, hint: boolean): void {
+  refresh(design: Design): void {
     const range = rangeOf(design)
     this.fill.style.height = `${Math.min(1, range / RANGE_BAR_TOP) * 100}%`
     this.fill.classList.toggle('enough', range >= this.need)
-    for (const [kind, button] of this.buttons) button.classList.toggle('full', !addPart(design, kind))
-    this.showHint(design, hint)
+    for (const [kind, button] of this.buttons) button.classList.toggle('full', !openSlot(design, kind))
+    if (this.missing !== this.lackedBy(design)) this.hint(null)
   }
 
-  /** Makes the most useful next button bounce gently. */
-  showHint(design: Design, on: boolean): void {
-    for (const b of [...this.buttons.values(), this.launchButton]) b.classList.remove('hint')
-    if (!on) return
-    const next = suggest(design, this.unlocked, this.need)
-    if (next) this.buttons.get(next)?.classList.add('hint')
-    else if (fly(design, this.need).kind === 'ok') this.launchButton.classList.add('hint')
+  /** After a launch fails, the piece it needed bounces gently. Nothing bounces before that. */
+  hintAfterFailing(design: Design): void {
+    this.hint(this.lackedBy(design))
+  }
+
+  private lackedBy(design: Design): PartKind | null {
+    return lacking(design, this.unlocked, this.need)
+  }
+
+  private hint(missing: PartKind | null): void {
+    this.missing = missing
+    for (const [kind, button] of this.buttons) button.classList.toggle('hint', kind === missing)
   }
 
   refuse(kind: PartKind): void {
@@ -78,17 +93,23 @@ export class HangarUi {
     this.counter.textContent = text
   }
 
+  setHolding(holding: boolean): void {
+    this.root.classList.toggle('holding', holding)
+  }
+
   setFlying(flying: boolean, canSkip = false): void {
     this.root.classList.toggle('flying', flying)
     this.root.classList.toggle('can-skip', canSkip)
   }
 }
 
-function partButton(kind: PartKind, onclick: () => void): HTMLButtonElement {
+function partButton(kind: PartKind, actions: Actions): HTMLButtonElement {
   const picture = el('img')
   picture.src = thumbnail(kind)
   picture.alt = ''
-  return el('button', { class: 'part', onclick }, picture, PART_INFO[kind].name)
+  const button = el('button', { class: 'part', onclick: () => actions.add(kind) }, picture, PART_INFO[kind].name)
+  button.addEventListener('pointerdown', (e) => followPress(e, () => actions.hold(kind)))
+  return button
 }
 
 function rangeMeter(target: PlaceId, fill: HTMLElement): HTMLElement {

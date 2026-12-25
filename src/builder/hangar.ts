@@ -1,32 +1,22 @@
-import { Color, Group, MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
+import { Color, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { HANGAR_LINES, OUTCOME_LINES, PART_INFO, SHORT_LINES } from '../content/lines'
 import { places, type PlaceId } from '../content/places'
 import { later, newScene, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
 import { quiet, say } from '../narration/narrator'
-import { save, store } from '../save/save'
+import { save } from '../save/save'
 import { Puffs } from '../world/effects'
 import { light, stars } from '../world/toy'
+import { recipe } from './advice'
 import { HangarUi } from './hangarUi'
 import { Launch } from './launch'
 import { launchSite, PAD_HEIGHT } from './launchSite'
-import { rocketModel, type PlacedPart, type RocketModel } from './rocketModel'
-import {
-  addPart,
-  fly,
-  recipe,
-  removePart,
-  STARTING_PARTS,
-  type Design,
-  type OutcomeKind,
-  type PartKind,
-  type Slot,
-} from './rules'
+import { fly, STARTING_PARTS, type OutcomeKind, type PartKind } from './rules'
+import { Workshop } from './workshop'
 
 const DAY = new Color('#8fd3ff')
 const NIGHT = new Color('#1b1147')
-const EMPTY: Design = { stack: [], left: false, right: false, fins: false }
 const COUNT_FROM = 3
 const COUNT_SECONDS = 0.75
 /** Each part is only introduced once per visit to the game. */
@@ -42,101 +32,49 @@ export function hangar(target: PlaceId): Screen {
   const sunOffset = sun.position.clone()
   const sky = stars(150)
   const puffs = new Puffs(160)
-  const rocket = new Group()
-  scene.add(sky.mesh, launchSite(), puffs.mesh, rocket)
+  scene.add(sky.mesh, launchSite(), puffs.mesh)
 
-  const ui = new HangarUi(target, unlocked, { add, help, launch, skip: () => flight?.outcome === 'ok' && leave() })
-  let model: RocketModel
-  /** How far each part still has to fall into place. */
-  let falling = new Map<PlacedPart, number>()
-  /** Pieces waiting to be snapped on by "Help me". */
-  let queue: PartKind[] = []
-  let queueClock = 0
-  let spin = 0
-  let fails = 0
+  const ui = new HangarUi(target, unlocked, {
+    add: (kind) => building() && !shop.busy && shop.add(kind),
+    hold: (kind) => building() && shop.hold(kind),
+    help: () => building() && !shop.busy && shop.follow(recipe(unlocked, need)),
+    launch,
+    skip: () => flight?.outcome === 'ok' && leave(),
+  })
+  const shop = new Workshop(scene, puffs, {
+    changed: (design) => ui.refresh(design),
+    added: introduce,
+    refused(kind) {
+      play('thunk')
+      ui.refuse(kind)
+    },
+    holding: (on) => ui.setHolding(on),
+  })
+  const { rocket } = shop
   let countdown = -1
   let flight: { show: Launch; outcome: OutcomeKind; told: boolean } | null = null
   let leaving = false
 
   const building = () => countdown < 0 && !flight
-  const wantsHint = () => fails > 0 || !save.visited.length
 
-  // ---------- Building ----------
-
-  function add(kind: PartKind): void {
-    if (!building()) return
-    const next = addPart(save.design, kind)
-    if (!next) {
-      play('thunk')
-      return ui.refuse(kind)
-    }
-    change(next, newSlot(save.design, next, kind), 1)
-    play('snap')
+  function introduce(kind: PartKind): void {
     if (introduced.has(kind)) return
     introduced.add(kind)
     say(PART_INFO[kind].about)
   }
 
-  function remove(slot: Slot): void {
-    change(removePart(save.design, slot), slot, -1)
-    play('pop')
-  }
-
-  /** Swaps in a changed rocket, letting the parts above the change slide into place. */
-  function change(next: Design, slot: Slot, by: 1 | -1): void {
-    const before = new Map(model.parts.map((p) => [slotKey(p.slot), p.y + (falling.get(p) ?? 0)]))
-    show(next)
-    falling = new Map(
-      model.parts.map((p) => {
-        const isNew = by === 1 && slotKey(p.slot) === slotKey(slot)
-        const from = isNew ? p.y + 3 : before.get(slotKey(slotBefore(p.slot, slot, by)))
-        return [p, (from ?? p.y) - p.y]
-      }),
-    )
-  }
-
-  function show(design: Design): void {
-    save.design = design
-    store()
-    model?.group.removeFromParent()
-    model = rocketModel(design)
-    rocket.add(model.group)
-    falling = new Map()
-    ui.refresh(design, wantsHint())
-  }
-
-  function help(): void {
-    if (!building()) return
-    const d = recipe(unlocked, need)
-    show(EMPTY)
-    queue = [...d.stack, 'fins', ...(d.left ? (['booster', 'booster'] as const) : [])]
-  }
-
-  function buildStep(dt: number): void {
-    for (const [part, offset] of falling) {
-      falling.set(part, MathUtils.damp(offset, 0, 14, dt))
-      part.group.position.y = part.y + falling.get(part)!
-    }
-    spin = MathUtils.damp(spin, 0, 0.5, dt)
-    rocket.rotation.y = spin
-    queueClock += dt
-    if (!queue.length || queueClock < 0.4) return
-    queueClock = 0
-    add(queue.shift()!)
-  }
-
   // ---------- Launching ----------
 
   function launch(): void {
-    if (!building() || queue.length) return
+    if (!building() || shop.busy) return
     const { kind } = fly(save.design, need)
     if (kind === 'empty' || kind === 'noCabin') {
       play('thunk')
       say(OUTCOME_LINES[kind])
-      return ui.showHint(save.design, true)
+      return ui.hintAfterFailing(save.design)
     }
     quiet()
-    spin = rocket.rotation.y = 0
+    shop.faceFront()
     countdown = 0
     ui.setFlying(true)
   }
@@ -155,7 +93,7 @@ export function hangar(target: PlaceId): Screen {
     countdown = -1
     const outcome = fly(save.design, need).kind
     ui.setFlying(true, outcome === 'ok')
-    flight = { show: new Launch(scene, rocket, model, save.design, outcome, puffs), outcome, told: false }
+    flight = { show: new Launch(scene, rocket, shop.model, save.design, outcome, puffs), outcome, told: false }
   }
 
   function flightStep(dt: number): void {
@@ -164,7 +102,6 @@ export function hangar(target: PlaceId): Screen {
     launchShow.update(dt)
     if (launchShow.failed && !flight.told) {
       flight.told = true
-      fails++
       explain(outcome)
     }
     if (launchShow.away) leave()
@@ -179,11 +116,13 @@ export function hangar(target: PlaceId): Screen {
 
   function backToPad(): void {
     flight?.show.clear()
+    const failed = !!flight
     flight = null
     rocket.position.set(0, PAD_HEIGHT, 0)
     rocket.rotation.set(0, 0, 0)
     ui.setFlying(false)
-    show(save.design)
+    shop.show(save.design)
+    if (failed) ui.hintAfterFailing(save.design)
   }
 
   function leave(): void {
@@ -199,7 +138,7 @@ export function hangar(target: PlaceId): Screen {
   let distance = 11
 
   function moveCamera(dt: number): void {
-    const tall = Math.max(2.6, model.height)
+    const tall = Math.max(2.6, shop.height)
     const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
     const roomy = Math.max((tall + 2.9) / (2 * half), 4.6 / (2 * half * camera.aspect))
     if (flight) flight.show.focus(wantLook)
@@ -231,19 +170,14 @@ export function hangar(target: PlaceId): Screen {
     scene,
     camera,
     ui: ui.root,
-    tap(ray) {
-      if (!building() || queue.length) return
-      let node: Object3D | null = ray.intersectObject(model.group, true)[0]?.object ?? null
-      while (node && !node.userData.slot) node = node.parent
-      if (node) remove(node.userData.slot as Slot)
-    },
-    drag(dx) {
-      if (building()) spin += dx * 0.01
-    },
+    tap: (ray) => building() && shop.tap(ray),
+    grab: (ray) => building() && shop.grab(ray),
+    drag: (dx, _, ray) => shop.drag(dx, ray),
+    drop: () => shop.drop(),
     update(dt) {
+      if (flight) flightStep(dt)
+      else shop.update(dt)
       if (countdown >= 0) countStep(dt)
-      else if (flight) flightStep(dt)
-      else buildStep(dt)
       puffs.update(dt)
       moveCamera(dt)
       paintSky()
@@ -253,19 +187,4 @@ export function hangar(target: PlaceId): Screen {
       quiet()
     },
   }
-}
-
-const slotKey = (slot: Slot): string => (slot.at === 'stack' ? `stack-${slot.index}` : slot.at)
-
-/** Where the part now in `slot` was before the change. */
-function slotBefore(slot: Slot, changed: Slot, by: 1 | -1): Slot {
-  if (slot.at !== 'stack' || changed.at !== 'stack' || slot.index < changed.index) return slot
-  return { at: 'stack', index: slot.index - by }
-}
-
-/** Where a part that was just added ended up. */
-function newSlot(before: Design, after: Design, kind: PartKind): Slot {
-  if (kind === 'fins') return { at: 'fins' }
-  if (kind === 'booster') return { at: before.left ? 'right' : 'left' }
-  return { at: 'stack', index: after.stack.findIndex((part, i) => part !== before.stack[i]) }
 }

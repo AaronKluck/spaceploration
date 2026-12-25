@@ -15,18 +15,10 @@ import {
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { solid } from '../world/toy'
-import type { Design, PartKind, Slot, StackPart } from './rules'
+import type { Design, PartKind } from './rules'
+import { HEIGHTS, heightOf, restingPlace, type Slot } from './snapping'
 
 const RADIUS = 0.42
-const HEIGHTS: Record<StackPart, number> = {
-  engine: 0.52,
-  fuel: 0.6,
-  iceFuel: 0.6,
-  marsFuel: 0.6,
-  oxygen: 0.6,
-  separator: 0.16,
-  cabin: 1.2,
-}
 const METAL = '#4a4f5c'
 const CREAM = '#fbf6ea'
 const YELLOW = '#ffc21f'
@@ -227,7 +219,8 @@ export interface PlacedPart {
   slot: Slot
   kind: PartKind
   group: Group
-  /** Resting height. */
+  /** Where it rests on the rocket. */
+  x: number
   y: number
 }
 
@@ -241,20 +234,16 @@ export interface RocketModel {
 export function rocketModel(d: Design): RocketModel {
   const group = new Group()
   const parts: PlacedPart[] = []
-  const place = (slot: Slot, kind: PartKind, x: number, y: number) => {
+  const place = (slot: Slot, kind: PartKind) => {
+    const { x, y } = restingPlace(d, slot)
     const part = partModel(kind)
     part.position.set(x, y, 0)
-    part.userData.slot = slot
     group.add(part)
-    parts.push({ slot, kind, group: part, y })
+    parts.push({ slot, kind, group: part, x, y })
   }
-  let y = 0
-  d.stack.forEach((kind, index) => {
-    place({ at: 'stack', index }, kind, 0, y)
-    y += HEIGHTS[kind]
-  })
-  if (d.left) place({ at: 'left' }, 'booster', -0.63, 0)
-  if (d.right) place({ at: 'right' }, 'booster', 0.63, 0)
-  if (d.fins) place({ at: 'fins' }, 'fins', 0, 0)
-  return { group, parts, height: Math.max(y, d.left || d.right ? 1.45 : 0) }
+  d.stack.forEach((kind, index) => place({ at: 'stack', index }, kind))
+  if (d.left) place({ at: 'left' }, 'booster')
+  if (d.right) place({ at: 'right' }, 'booster')
+  if (d.fins) place({ at: 'fins' }, 'fins')
+  return { group, parts, height: Math.max(heightOf(d.stack), d.left || d.right ? HEIGHTS.booster : 0) }
 }

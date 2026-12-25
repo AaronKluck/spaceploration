@@ -25,8 +25,12 @@ export interface Screen {
   tap?(ray: Raycaster): void
   /** Finger, mouse button or space bar went down or up. */
   hold?(down: boolean): void
+  /** A press on the 3D scene turned into a drag. The ray points at where it began. */
+  grab?(ray: Raycaster): void
   /** Sideways and up-down movement, in pixels, while pressed. */
-  drag?(dx: number, dy: number): void
+  drag?(dx: number, dy: number, ray: Raycaster): void
+  /** The drag ended. */
+  drop?(): void
   resize?(): void
   dispose?(): void
 }
@@ -108,27 +112,64 @@ addEventListener('resize', resize)
 const pressed = new Vector2()
 const pointer = new Vector2()
 const ray = new Raycaster()
-let dragging = false
+/** The finger or mouse now pressing, and what to do if it starts to drag. */
+let press: { id: number; begin: () => void; moved: boolean } | null = null
+
+/** Starts following a press. Buttons whose pieces can be dragged out call this too. */
+export function followPress(e: PointerEvent, begin: () => void): void {
+  if (e.button || changing) return
+  // The end of a press can get lost, for example when a menu opens. Finish it before starting over.
+  if (press?.id === e.pointerId) endPress()
+  if (press) return
+  pressed.set(e.clientX, e.clientY)
+  press = { id: e.pointerId, begin, moved: false }
+}
+
+function rayAt(x: number, y: number): Raycaster {
+  pointer.set((x / innerWidth) * 2 - 1, 1 - (y / innerHeight) * 2)
+  if (current) ray.setFromCamera(pointer, current.camera)
+  return ray
+}
+
+function endPress(): void {
+  const moved = press?.moved
+  press = null
+  document.body.classList.remove('dragging')
+  if (!moved) return
+  current?.drop?.()
+  // Letting go over the button it came from must not count as a click.
+  addEventListener('click', stop, true)
+  setTimeout(() => removeEventListener('click', stop, true))
+}
+
+const stop = (e: Event): void => e.stopPropagation()
 
 canvas.addEventListener('pointerdown', (e) => {
-  pressed.set(e.clientX, e.clientY)
-  dragging = true
+  followPress(e, () => current?.grab?.(rayAt(pressed.x, pressed.y)))
   if (!changing) current?.hold?.(true)
 })
 addEventListener('pointermove', (e) => {
-  if (dragging && !changing) current?.drag?.(e.movementX, e.movementY)
+  if (!press || press.id !== e.pointerId || changing) return
+  if (!press.moved && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 10) {
+    press.moved = true
+    document.body.classList.add('dragging')
+    press.begin()
+  }
+  if (press.moved) current?.drag?.(e.movementX, e.movementY, rayAt(e.clientX, e.clientY))
 })
 addEventListener('pointerup', (e) => {
-  dragging = false
   current?.hold?.(false)
-  if (e.target !== canvas || changing || !current?.tap) return
-  if (Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 10) return
-  pointer.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2)
-  ray.setFromCamera(pointer, current.camera)
-  current.tap(ray)
+  if (press?.id !== e.pointerId) return
+  const tapped = !press.moved && e.target === canvas && !changing
+  endPress()
+  if (tapped) current?.tap?.(rayAt(e.clientX, e.clientY))
 })
-addEventListener('pointercancel', () => current?.hold?.(false))
-addEventListener('blur', () => current?.hold?.(false))
+function letGo(): void {
+  current?.hold?.(false)
+  endPress()
+}
+addEventListener('pointercancel', letGo)
+addEventListener('blur', letGo)
 addEventListener('keydown', (e) => {
   if (e.code !== 'Space' || e.repeat || e.target instanceof HTMLButtonElement) return
   e.preventDefault()
