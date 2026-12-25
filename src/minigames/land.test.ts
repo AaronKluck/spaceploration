@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { hasGround, places } from '../content/places'
-import { nearestColumn, newMaze, wayFrom, type Maze } from './landMaze'
+import { hasGround, jumpsFromEarth, places, type PlaceId } from '../content/places'
+import { levelAt, mazeAt } from './landLevel'
+import { nearestColumn, newMaze, wayFrom, wrongTurnsIn, type Maze } from './landMaze'
 import { dice, follow, FRAME, guess, nearestHoles, playRound } from './landPlayers'
 import { jumpOff, Landing, type News } from './landRules'
 
@@ -72,6 +73,38 @@ describe('mazes', () => {
       expect(traps.length).toBeGreaterThan(0)
     }
   })
+})
+
+describe('farther from Earth', () => {
+  const jumps: Partial<Record<PlaceId, number>> = { moon: 1, mars: 2, venus: 2, vesta: 3, mercury: 3, ceres: 4, jupiter: 5, europa: 6, io: 6, ganymede: 6, callisto: 6 }
+
+  it('counts the worlds he has to visit first', () => {
+    expect(Object.fromEntries(Object.keys(places).map((id) => [id, jumpsFromEarth(id as PlaceId)]))).toEqual(jumps)
+  })
+
+  it.each([1, 2, 3, 4, 5, 6])('has enough ledges and wrong turns after %i jumps', (jump) => {
+    const { ledges, wrongTurns } = levelAt(jump)
+    for (let i = 0; i < 40; i++) {
+      const maze = mazeAt(jump)
+      expect(maze.rows).toBe(ledges)
+      expect(wrongTurnsIn(maze)).toBeGreaterThanOrEqual(wrongTurns)
+    }
+  })
+
+  it('is always harder for someone who does not look ahead, and never for a planner', () => {
+    const [careless, careful] = [(maze: Maze) => nearestHoles(maze), (maze: Maze) => maze.route].map((plan) =>
+      [1, 2, 3, 4, 5].map((jump) => {
+        const random = dice(jump)
+        return rate(() => {
+          const maze = mazeAt(jump, random)
+          return playRound(new Landing(1.6, false, maze), follow(plan(maze), 0.25)).news
+        }, 150)
+      }),
+    )
+    expect(careless).toEqual([...careless].sort((a, b) => b - a))
+    expect(careless[4]).toBeLessThan(careless[0] / 2)
+    expect(Math.min(...careful)).toBeGreaterThan(0.97)
+  }, 20_000)
 })
 
 describe('landing', () => {

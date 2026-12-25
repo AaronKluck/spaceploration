@@ -100,14 +100,14 @@ export const mars: Place = {
     landed: 'You landed on Mars! Tap the astronaut to jump.',
   },
   puzzle: {
-    kind: 'dig',
-    intro: 'Mars has ice under the ground too! Find all the ice.',
+    kind: 'rover',
+    // It hit on December 24, 2021: https://www.jpl.nasa.gov/news/nasas-insight-lander-detects-stunning-meteoroid-impact-on-mars/
+    intro: 'A big space rock hit Mars, and chunks of ice flew out! Send a rover to get some.',
     treasure: ICE,
-    twists: ['tough'],
     reward: 'marsFuel',
     rewardName: 'Mars fuel tank',
     steps: [
-      'Melt the ice to make water.',
+      'Your rover brought ice! Melt it to make water.',
       'Mix it with gas from the Mars air.',
       'Now you have methane! You can make fuel for the trip home, right here on Mars.',
     ],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { DigTwist } from '../content/place'
+import type { DigTwist, Place } from '../content/place'
 import { places } from '../content/places'
 import { around, blast, buried, emptyBoard, GAS_DRAIN, hit, lights, reachable, touching, whoosh, type Board, type Cell } from './digBoard'
 import { deal, type Deal } from './digDeal'
@@ -57,8 +57,9 @@ describe.each(MIXES.map((twists) => [twists.join(' + ') || 'plain', twists] as c
 
 describe('dig rules', () => {
   it('starts plain on the Moon, and adds one thing at a time', () => {
-    const { moon, mars, vesta, ceres } = places
-    expect([moon, mars, vesta, ceres].map(({ puzzle }) => 'twists' in puzzle ? puzzle.twists : undefined)).toEqual([undefined, ['tough'], ['boom'], ['tough', 'boom']])
+    const { moon, vesta, ceres } = places
+    const twists = [moon, vesta, ceres].map(({ puzzle }: Place) => puzzle.kind === 'dig' && puzzle.twists)
+    expect(twists).toEqual([undefined, ['boom'], ['tough', 'boom']])
     expect(count(deal().board, 'plain')).toBe(deal().board.flat().length)
   })
 

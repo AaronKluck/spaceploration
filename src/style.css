@@ -1333,6 +1333,302 @@ body.dragging * {
   background: var(--found);
 }
 
+/* The counters of the balloon ride: air in jars, gas, and how hot the robot is. */
+.jars {
+  display: flex;
+  gap: 9px;
+  padding: 10px 18px 12px;
+}
+
+.jars i {
+  position: relative;
+  width: 28px;
+  height: 32px;
+  margin-top: 6px;
+  background: #e6dabd;
+  border: 4px solid #0a8fb8;
+  border-radius: 6px 6px 10px 10px;
+}
+
+/* The lid. */
+.jars i::before {
+  position: absolute;
+  inset: -10px -3px auto;
+  height: 6px;
+  background: #0a8fb8;
+  border-radius: 3px;
+  content: '';
+}
+
+.jars i.got {
+  background: var(--air);
+}
+
+.gas {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 18px 12px;
+}
+
+.gas i {
+  width: 22px;
+  height: 22px;
+  box-shadow: inset 0 0 0 3px #d8cfb9;
+  border-radius: 50%;
+}
+
+.gas i.full {
+  background: radial-gradient(circle at 35% 30%, #b793ff, #7b3fe4 60%);
+  box-shadow: none;
+}
+
+.heat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 18px 12px;
+}
+
+/* A thermometer lying down, with the bulb on the left. */
+.heat::before {
+  width: 34px;
+  height: 34px;
+  margin-right: -8px;
+  background: #e8402f;
+  border-radius: 50%;
+  content: '';
+}
+
+.heat i {
+  width: 24px;
+  height: 18px;
+  background: #e6dabd;
+}
+
+.heat i:last-child {
+  border-radius: 0 9px 9px 0;
+}
+
+.heat i.on {
+  background: #e8402f;
+}
+
+.heat.hot {
+  animation: no 0.3s infinite;
+}
+
+/* ---------- Mirrors ---------- */
+
+.mirror-tools {
+  position: absolute;
+  top: 50%;
+  right: var(--edge);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  transform: translateY(-50%);
+}
+
+.crater-count,
+.mirror-count,
+.flash-count {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px 12px;
+}
+
+.crater-count {
+  gap: 10px;
+}
+
+.crater-count i {
+  width: 26px;
+  height: 26px;
+  background: #d8cfb9;
+  border: 5px solid #b3a78c;
+  border-radius: 50%;
+}
+
+.crater-count i.now {
+  border-color: var(--text);
+}
+
+.crater-count i.got {
+  background: #4fd0ff;
+  border-color: #1a8fb0;
+}
+
+.mirror-count svg,
+.flash-count svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: #f59a00;
+  stroke-linecap: round;
+  stroke-width: 2.6;
+}
+
+.flash-count circle {
+  fill: #ffc21f;
+}
+
+.mirror-count .glass {
+  stroke: #dff3ff;
+}
+
+.mirror-tools svg.used {
+  opacity: 0.22;
+  filter: grayscale(1);
+}
+
+.mirror-tools button:disabled {
+  opacity: 0.55;
+}
+
+/* A tall screen: everything goes in one block below the crater. */
+@media (max-aspect-ratio: 1/1) {
+  .mirror-tools {
+    top: auto;
+    right: 0;
+    bottom: 24px;
+    left: 0;
+    grid-template-columns: auto auto;
+    gap: 14px 12px;
+    justify-content: center;
+    align-items: center;
+    transform: none;
+  }
+}
+
+/* A phone held sideways: the speech bubble goes beside the crater, so it never covers it. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .mirror-tools {
+    top: auto;
+    bottom: 14px;
+    gap: 9px;
+    transform: none;
+  }
+
+  .mirror-count svg,
+  .flash-count svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  body:has(.mirrors) #bubble {
+    top: 92px;
+    left: var(--edge);
+    width: 190px;
+    padding: 10px 14px 12px;
+    font-size: 16px;
+    line-height: 1.3;
+    transform: none;
+  }
+}
+
+/* ---------- Stars for playing a puzzle in a harder way ---------- */
+
+.star-row {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 10px;
+  vertical-align: -5px;
+}
+
+.star-row .line-icon,
+.reward .next .line-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.star-picker {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.star-picker button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 72px;
+}
+
+/* White would not stand out on the card. */
+.star-picker button:not(.go) {
+  background: #d9e9ff;
+  box-shadow: 0 5px 0 #9dbbe6;
+}
+
+.star-picker button:disabled {
+  opacity: 0.5;
+}
+
+.star-picker .star.empty .line-icon,
+.reward .next .star.empty .line-icon {
+  fill: rgb(255 255 255 / 0.65);
+}
+
+/* A phone held sideways: the stars need the room of the buttons below them. */
+@media (max-height: 480px) {
+  .place:has(.card:not([hidden]) .star-picker) .corner {
+    display: none;
+  }
+
+  .place .card:has(.star-picker) {
+    top: 84px;
+    gap: 4px;
+    max-height: calc(100vh - 94px);
+  }
+
+  .star-picker {
+    gap: 9px;
+  }
+
+  .star-picker button {
+    min-height: 54px;
+  }
+}
+
+.reward > .star-row {
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+
+.reward > .star-row .line-icon {
+  width: min(96px, 20vw);
+  height: min(96px, 20vw);
+}
+
+.reward > .star-row .star {
+  animation: arrive-star 0.5s backwards cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+
+.reward > .star-row .star:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.reward > .star-row .star:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.reward .next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.reward .next button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------- The prize at the end of every puzzle ---------- */
+
 .reward {
   position: absolute;
   top: 50%;
@@ -1378,6 +1674,266 @@ body.dragging * {
 .reward li.on {
   opacity: 1;
   font-weight: 700;
+}
+
+/* The panel lights up each line while it is read out, so the bubble would only cover it. */
+body:has(.reward) #bubble {
+  display: none;
+}
+
+/* A phone held upright: below the sound button. */
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  .reward {
+    top: auto;
+    bottom: 16px;
+    gap: 10px;
+    width: calc(100vw - 32px);
+    max-height: calc(100vh - 110px);
+    padding: 20px 20px 24px;
+    font-size: 18px;
+    transform: translateX(-50%);
+  }
+
+  .reward img {
+    width: 110px;
+    height: 110px;
+  }
+
+  /* Small enough to stay side by side. */
+  .reward .next {
+    gap: 10px;
+  }
+
+  .reward .next button {
+    min-height: 64px;
+    padding: 8px 14px 12px;
+    font-size: 21px;
+  }
+}
+
+/* A phone held sideways: the picture goes beside the story, so the button is in sight. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .reward {
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 6px 20px;
+    /* Room for the sound button on the right. */
+    width: min(620px, calc(100vw - 200px));
+    max-height: calc(100vh - 20px);
+    padding: 14px 24px 18px;
+    font-size: 17px;
+  }
+
+  .reward img {
+    grid-row: 1 / 4;
+    width: 120px;
+    height: 120px;
+  }
+
+  .reward ol {
+    gap: 3px;
+  }
+
+  .reward .big {
+    min-height: 52px;
+    padding: 5px 26px 9px;
+    font-size: 21px;
+  }
+
+  /* Only stars, without a picture. */
+  .reward:has(> .star-row) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Rover ---------- */
+
+.rover {
+  --remote: 396px;
+  --slot: 60px;
+}
+
+/* The camera fits the map in here. */
+.rover-room {
+  position: absolute;
+  inset: 112px calc(var(--remote) + 2 * var(--edge)) 24px var(--edge);
+}
+
+.remote {
+  position: absolute;
+  right: var(--edge);
+  bottom: 24px;
+  display: grid;
+  gap: 16px;
+  width: var(--remote);
+  padding: 18px 20px 24px;
+}
+
+.remote .meters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.remote .found-count {
+  gap: 6px;
+  padding: 0;
+}
+
+.remote .found-count i {
+  width: 24px;
+  height: 28px;
+}
+
+.remote .battery {
+  gap: 3px;
+  margin-right: 7px;
+  padding: 5px;
+  background: var(--text);
+  border-radius: 9px;
+}
+
+.remote .battery::after {
+  right: -6px;
+  width: 6px;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+}
+
+.remote .battery i {
+  width: 10px;
+  height: 22px;
+  background: #5b4d86;
+  border-radius: 3px;
+}
+
+.remote .battery i.full {
+  background: #4fce74;
+}
+
+.remote .battery.low i.full {
+  background: #ff6a55;
+}
+
+.plan {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--slot));
+  gap: 7px;
+  justify-content: center;
+  padding: 10px;
+  background: #e6dabd;
+  border-radius: 18px;
+}
+
+.plan button {
+  width: var(--slot);
+  height: var(--slot);
+  min-height: 0;
+  padding: 0;
+  border-radius: 15px;
+}
+
+.remote svg {
+  display: block;
+  width: 72%;
+  margin: auto;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Each kind of move has its own color, on its button and in the plan. */
+.remote .left {
+  background: #7a3ff0;
+  box-shadow: 0 5px 0 #5320bb;
+}
+
+.remote .forward {
+  background: #1c8a49;
+  box-shadow: 0 5px 0 #0f5f30;
+}
+
+.remote .right {
+  background: #0f6fd1;
+  box-shadow: 0 5px 0 #084a90;
+}
+
+.plan .gap {
+  background: #d3c5a0;
+  box-shadow: none;
+}
+
+.plan .gap.next {
+  background: #fffdf5;
+  box-shadow: inset 0 0 0 4px var(--go);
+}
+
+.plan .now {
+  transform: scale(1.14);
+  outline: 5px solid var(--go);
+}
+
+.plan .did {
+  opacity: 0.45;
+}
+
+.remote .plan .bad {
+  background: #e02a1b;
+  box-shadow: 0 5px 0 #98160b;
+  animation: no 0.3s 3;
+}
+
+.moves {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.25fr;
+  gap: 10px;
+}
+
+.moves button {
+  height: 82px;
+  min-height: 0;
+  padding: 0;
+}
+
+.moves svg {
+  width: 56px;
+}
+
+.moves .send {
+  font-size: 28px;
+}
+
+.moves .send.wait {
+  opacity: 0.5;
+}
+
+.moves .glow {
+  outline: 6px solid #fff;
+  animation: glow 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  to {
+    outline-color: var(--go);
+    transform: scale(1.09);
+  }
+}
+
+.driving .moves button,
+.driving .gap {
+  opacity: 0.35;
+}
+
+.driving button {
+  cursor: default;
+}
+
+/* The speech bubble stays over the map, beside the remote control. */
+body:has(.rover .remote:not([hidden])) #bubble {
+  left: calc((100vw - 396px - var(--edge)) / 2);
+  max-width: calc(100vw - 396px - 200px);
 }
 
 /* ---------- The fuel stop's picture ---------- */
@@ -1690,6 +2246,16 @@ body.dragging * {
     height: 22px;
   }
 
+  /* The jars and the heat share the first row, so there are never more than two. */
+  .balloon .gas {
+    order: 1;
+  }
+
+  .gas i {
+    width: 18px;
+    height: 18px;
+  }
+
   .heading {
     left: 0;
     right: 0;
@@ -1744,6 +2310,95 @@ body.dragging * {
   .clue svg:first-child {
     width: 62px;
     height: 62px;
+  }
+}
+
+/* ---------- Rover, on small screens ---------- */
+
+/* A phone held sideways: the remote control stands beside the sound button. */
+@media (max-height: 560px) {
+  .rover {
+    --remote: 330px;
+    --slot: 36px;
+  }
+
+  .rover-room {
+    inset: 78px calc(var(--remote) + 88px + var(--edge)) 6px 12px;
+  }
+
+  .remote {
+    right: calc(var(--edge) + 70px);
+    bottom: 12px;
+    gap: 11px;
+    padding: 13px 14px 18px;
+  }
+
+  .plan {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .plan button {
+    border-radius: 11px;
+  }
+
+  .moves button {
+    height: 66px;
+  }
+
+  .moves svg {
+    width: 44px;
+  }
+
+  .moves .send {
+    font-size: 23px;
+  }
+
+  body:has(.rover .remote:not([hidden])) #bubble {
+    top: 12px;
+    left: calc((100vw - 400px - var(--edge)) / 2 + 36px);
+    width: calc(100vw - 400px - var(--edge) - 100px);
+    max-width: none;
+    padding: 7px 14px 9px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+
+/* A phone held upright: the remote control goes below the map. */
+@media (max-aspect-ratio: 1) {
+  .rover {
+    --remote: calc(100vw - 20px);
+    --slot: min(58px, calc((100vw - 96px) / 7));
+  }
+
+  .rover-room {
+    inset: 200px 14px 306px;
+  }
+
+  .remote {
+    right: 10px;
+    bottom: 12px;
+    gap: 12px;
+    padding: 14px 14px 20px;
+  }
+
+  .plan {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .plan button {
+    border-radius: 12px;
+  }
+
+  .moves button {
+    height: 74px;
+  }
+
+  body:has(.rover .remote:not([hidden])) #bubble {
+    left: 50%;
+    max-width: calc(100vw - 32px);
   }
 }
 

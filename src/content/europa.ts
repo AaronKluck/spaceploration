@@ -95,7 +95,6 @@ export const europa: Place = {
   },
   land: {
     gravity: 1.5,
-    ledges: 3,
     intro: 'Look, there is Jupiter! Europa is all ice. Hold the button to slow down, and land gently!',
     landed: 'You landed on Europa! See how big Jupiter is? Tap the astronaut to jump.',
   },

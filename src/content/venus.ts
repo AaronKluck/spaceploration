@@ -98,17 +98,21 @@ export const venus: Place = {
     landed: 'Your robot flew through clouds of acid! Here the air pushes as hard as water deep in the ocean. Tap the robot to make it hop!',
   },
   puzzle: {
-    kind: 'dig',
-    // Lava with green olivine in it: https://phys.org/news/2020-01-scientists-evidence-venus-volcanoes.html
-    intro: 'There could be green crystals in the old lava here! Help your robot find them.',
-    treasure: { name: 'crystals', color: '#8fe05a', glow: '#2f7a1c', clue: '#b4ec86' },
-    twists: ['boom'],
+    kind: 'balloon',
+    // Two balloons flew here in 1985: https://ntrs.nasa.gov/citations/19860046078
+    intro: 'Your robot has a balloon! Long ago, two real balloons rode the wind here too. Catch the air in every blue ring!',
+    // The wind is about 1 to 3 meters a second near the ground, and about 100 at the tops of the clouds. It blows west
+    // at every height: https://ui.adsabs.harvard.edu/abs/2017SSRv..212.1541S/abstract
+    winds: [1, 2, 3, 4],
+    // About 465 degrees Celsius at the ground, but only 30 to 70 in the clouds: https://science.nasa.gov/venus/venus-facts/
+    air: ['#e23c08', '#f08a12', '#f8b024', '#ffd45e'],
     reward: 'sunShield',
     rewardName: 'Sun shield',
     steps: [
-      'These crystals come from hot lava. If they are still green, a volcano could have erupted not long ago!',
+      // Planned, not launched yet: https://science.nasa.gov/mission/davinci/
+      'You caught air from high and low! NASA wants to do that too, with a robot named DaVinci.',
       'Phew, it is hot here! So now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.',
-      'Your robot floats up in a balloon to bring it to you. Real balloons flew above Venus too! Look for yours on the map.',
+      'Your balloon stays here to ride the wind. Look for it on the map!',
     ],
     source: 'https://www.jpl.nasa.gov/news/jpls-venus-aerial-robotic-balloon-prototype-aces-test-flights/',
   },
