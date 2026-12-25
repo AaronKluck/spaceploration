@@ -1,4 +1,5 @@
 import type { PartKind } from '../builder/rules'
+import type { WorldId } from '../world/worlds'
 import type { TruthLevel } from './truth'
 
 /**
@@ -6,7 +7,16 @@ import type { TruthLevel } from './truth'
  * Minigames read this and never ask which planet they are on, so a new place works in all of them.
  */
 
-export type PlaceId = 'moon' | 'mars' | 'vesta' | 'ceres'
+export type PlaceId =
+  | 'moon'
+  | 'mars'
+  | 'vesta'
+  | 'ceres'
+  | 'jupiter'
+  | 'europa'
+  | 'io'
+  | 'ganymede'
+  | 'callisto'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -38,7 +48,8 @@ export interface Clue {
   where: { lat: number; lon: number; size: number }[]
 }
 
-export interface Place {
+/** What every place has: a globe, and true things to find on it. This is all there is to a planet with no ground. */
+export interface Sight {
   id: PlaceId
   name: string
   /** How far a rocket must reach, in the same friendly units as `rangeOf`. */
@@ -47,10 +58,16 @@ export interface Place {
   requires?: PartKind
   /** Worth a visit, but not on the way to anywhere. The map never sends him here. */
   sideTrip?: boolean
+  /** For a moon: its planet. He goes there first, and then hops over without building another rocket. */
+  moonOf?: PlaceId
   /** The longitude to show first. */
   face: number
   welcome: string
   facts: Fact[]
+}
+
+/** A place with ground, where he can also land and dig. */
+export interface Place extends Sight {
   world: World
   land: {
     /** How hard the lander is pulled down. Tuned for fun, so it is not the real number. */
@@ -96,7 +113,8 @@ export interface World {
   sky: 'space' | 'mars'
   /** Color of the air far away. Leave it out where there is no air. */
   haze?: string
-  earthInSky?: boolean
+  /** Another world to see from the ground, and how big it looks. Earth from the Moon is 5. */
+  inSky?: { world: WorldId; size: number }
 }
 
 /** Something buried in the ground. */
@@ -114,5 +132,16 @@ export const ION_ENGINE = 'ionEngine' as string as PartKind
 
 /** Earned on Ceres. It is not a rocket part: rockets to places that require it fill up on Ceres and leave from there. */
 export const FUEL_STOP = 'fuelStop' as string as PartKind
+
+/**
+ * Earned on Europa. It is not a rocket part either: trips to places that require it start with a swing around Jupiter,
+ * the way the Voyagers got to Saturn.
+ */
+export const SLINGSHOT = 'slingshot' as string as PartKind
+
+/** Earned on Jupiter's other moons, just for fun. Nothing needs them yet. */
+export const SULFUR_BRICKS = 'sulfurBricks' as string as PartKind
+export const ICE_RADAR = 'iceRadar' as string as PartKind
+export const MOON_BASE = 'moonBase' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

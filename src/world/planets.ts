@@ -23,7 +23,8 @@ import {
   type Texture,
 } from 'three'
 import { once } from '../core/once'
-import { bakeBall } from './bake'
+import { bakeBall, CHART_AT } from './bake'
+import { cloudTops } from './clouds'
 import { paint, SUN } from './paint'
 import { edit } from './shading'
 import { RELIEF, worlds, type WorldId } from './worlds'
@@ -33,6 +34,12 @@ const H = 512
 const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   earth: { color: '#5db4ff', strength: 0.95 },
   mars: { color: '#ffb083', strength: 0.55 },
+}
+
+/** How bumpy the ground is, and how ragged the edges of things are, when a world is not as rocky as the rest. */
+const SMOOTH: Partial<Record<WorldId, { rough: number; wander: number; grain: number }>> = {
+  europa: { rough: 0.05, wander: 0.009, grain: 0.35 },
+  io: { rough: 0.45, wander: 0.03, grain: 0.7 },
 }
 
 interface Map2D {
@@ -81,26 +88,20 @@ const HEAD = `
     pull += (vec3(fbm(d * 40.0), fbm(d * 40.0 + 5.0), fbm(d * 40.0 + 9.0)) - 0.5) * 0.35;
     return normalize(d + pull * WANDER);
   }
-  vec3 near(vec3 d, int i, float reach) {
-    float a = float(i) * 2.4;
-    return normalize(d + vec3(cos(a), sin(a), cos(a * 1.7)) * sqrt(float(i) / 9.0) * reach);
-  }
-  vec3 chartAt(vec3 d, float reach) {
-    vec3 sum = vec3(0.0);
-    for (int i = 0; i < 9; i++) sum += textureLod(chart, spotOf(near(d, i, reach)), 0.0).rgb;
-    return sum / 9.0;
-  }
+  ${CHART_AT}
   float wetness(vec3 c) { return WET * smoothstep(0.12, 0.3, c.b - c.r) * smoothstep(0.0, 0.2, c.b - c.g); }
   float ground(vec3 d) {
     vec3 w = wander(d);
     float h = 0.0;
     for (int i = 0; i < 9; i++) h += textureLod(heights, spotOf(near(w, i, 0.007)), 0.0).r;
     float rough = fbm(d * 7.0) * 0.5 + fbm(d * 24.0) * 0.16 + fbm(d * 70.0) * 0.05;
-    return h / 9.0 * 0.5 + rough * 0.085 * (1.0 - wetness(textureLod(chart, spotOf(w), 0.0).rgb));
+    return h / 9.0 * 0.5 + rough * ROUGH * (1.0 - wetness(textureLod(chart, spotOf(w), 0.0).rgb));
   }`
 
 const headFor = (id: WorldId): string =>
-  HEAD.replace('WANDER', AIR[id] ? '0.06' : '0.03').replace('WET', id === 'earth' ? '1.0' : '0.0')
+  HEAD.replace('WANDER', String(SMOOTH[id]?.wander ?? (AIR[id] ? 0.06 : 0.03)))
+    .replace('ROUGH', String(0.085 * (SMOOTH[id]?.rough ?? 1)))
+    .replace('WET', id === 'earth' ? '1.0' : '0.0')
 
 /** Color, with how wet it is in the fourth number. */
 function skin(id: WorldId, map: Map2D): Texture {
@@ -110,7 +111,7 @@ function skin(id: WorldId, map: Map2D): Texture {
     vec3 c = chartAt(w, 0.009);
     float wet = wetness(c);
     float grain = fbm(d * 16.0) - 0.5 + (fbm(d * 60.0) - 0.5) * 0.5;
-    c *= 1.0 + grain * mix(${id === 'earth' ? '0.75' : '0.95'}, 0.2, wet);
+    c *= 1.0 + grain * mix(${SMOOTH[id]?.grain ?? (id === 'earth' ? 0.75 : 0.95)}, 0.2, wet);
     ${id === 'earth' ? 'c = mix(c, c * vec3(0.4, 0.6, 0.84), wet * (0.65 + grain));' : ''}
     ${id === 'mars' ? 'c = mix(c, c * vec3(1.05, 0.82, 0.68), smoothstep(0.42, 0.62, fbm(d * 3.0)));' : ''}
     result = vec4(c, 1.0 - wet);`,
@@ -180,17 +181,21 @@ function makeLooks(id: WorldId): Looks {
     return { geometry: sphere(1), material }
   }
   const map = chart(id)
-  const material = edit(
-    new MeshPhysicalMaterial({ map: skin(id, map), normalMap: lean(id, map), normalMapType: ObjectSpaceNormalMap, roughness: 0.88 }),
-    'planet',
-    // Water is smoother than land.
-    { rough: 'roughnessFactor = mix(0.45, roughnessFactor, sampledDiffuseColor.a);' },
-  )
+  const { storms } = worlds[id]
+  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms), roughness: 0.95 }) : groundMaterial(id, map)
   const geometry = reliefBall(map.heights)
   map.color.dispose()
   map.height.dispose()
   return { geometry, material }
 }
+
+const groundMaterial = (id: WorldId, map: Map2D): Material =>
+  edit(
+    new MeshPhysicalMaterial({ map: skin(id, map), normalMap: lean(id, map), normalMapType: ObjectSpaceNormalMap, roughness: 0.88 }),
+    'planet',
+    // Water is smoother than land.
+    { rough: 'roughnessFactor = mix(0.45, roughnessFactor, sampledDiffuseColor.a);' },
+  )
 
 const sphere = (size: number): BufferGeometry => once(`sphere-${size}`, () => new SphereGeometry(size, 96, 64))
 

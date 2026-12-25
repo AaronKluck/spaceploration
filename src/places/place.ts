@@ -1,4 +1,4 @@
-import { places, type Fact, type PlaceId } from '../content/places'
+import { hasGround, places, type Fact, type PlaceId, type Sight } from '../content/places'
 import { HUNT_LINES } from '../content/lines'
 import { clueLine, factLine, placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
@@ -7,6 +7,7 @@ import { go } from '../core/router'
 import { play } from '../core/sound'
 import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
+import { moonsOf } from '../travel/goals'
 import { onSurface } from '../world/worlds'
 import { Card } from './card'
 import { Globe } from './globe'
@@ -16,9 +17,9 @@ import { HuntUi, missMark } from './huntUi'
 /** Unfinished photo missions, so leaving a world and coming back does not refill the film. */
 const unfinished = new Map<PlaceId, Hunt>()
 
-/** Close to a world: spin it, find its secrets, then land. */
+/** Close to a world: spin it, find its secrets, then land, or go on to its moons if there is no ground. */
 export function placeScreen(id: PlaceId): Screen {
-  const place = places[id]
+  const place: Sight = places[id]
   const globe = new Globe(id, place.face)
   const isFound = (fact: Fact) => save.found.includes(fact.id)
   const hunt = unfinished.get(id) ?? new Hunt(place.facts.filter((f): f is HuntFact => !!f.clue && !isFound(f)))
@@ -166,21 +167,28 @@ export function placeScreen(id: PlaceId): Screen {
 
   // ---------- Buttons ----------
 
-  const canDig = save.landed.includes(id) && save.earned.includes(place.dig.reward)
+  function nextButtons(): (Node | false)[] {
+    const big = (words: string, onclick: () => void) => el('button', { class: 'big go', onclick }, words)
+    if (hasGround(place)) {
+      const landed = save.landed.includes(id)
+      const canDig = landed && save.earned.includes(place.dig.reward)
+      return [
+        canDig && el('button', { onclick: () => go({ name: 'dig', id }) }, 'Dig again'),
+        big(landed ? 'Land again' : 'Land!', () => go({ name: 'land', id })),
+      ]
+    }
+    return [moonsOf(id).length > 0 && big('Visit a moon!', () => go({ name: 'map', around: id }))]
+  }
+
   const ui = el(
     'div',
     { class: 'screen place' },
     pinRoot,
     hunting && camera.root,
-    el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map' }) }, icon('back')),
+    el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: place.moonOf }) }, icon('back')),
     el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
     card.root,
-    el(
-      'div',
-      { class: 'corner' },
-      canDig && el('button', { onclick: () => go({ name: 'dig', id }) }, 'Dig again'),
-      el('button', { class: 'big go', onclick: () => go({ name: 'land', id }) }, save.landed.includes(id) ? 'Land again' : 'Land!'),
-    ),
+    el('div', { class: 'corner' }, ...nextButtons()),
   )
   showSpots()
   later(500, () => !card.isOpen && !started && say(placeLines(id).welcome))

@@ -4,8 +4,11 @@ import type { PlaceId } from './places'
 
 const line = (id: string, text: string): Line => ({ id, text })
 
+/** Things he earns that do nothing on a rocket or on the map. */
+type KeepsakeKind = 'sulfurBricks' | 'iceRadar' | 'moonBase'
+
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'ionEngine' | 'fuelStop', { name: string; about: Line }> = {
+export const PART_INFO: Record<PartKind | 'ionEngine' | 'fuelStop' | 'slingshot', { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
@@ -24,8 +27,15 @@ export const PART_INFO: Record<PartKind | 'ionEngine' | 'fuelStop', { name: stri
   },
   fuelStop: {
     name: 'Fuel stop',
-    about: line('part-fuel-stop', 'Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?'),
+    about: line('part-fuel-stop', 'Your fuel stop is ready! Now we can fill up on Ceres, and fly all the way to Jupiter. Tap it!'),
   },
+  slingshot: {
+    name: 'Gravity slingshot',
+    about: line('part-slingshot', 'You know the gravity slingshot! One day, Jupiter can throw us all the way to Saturn. Where do you want to go now?'),
+  },
+  sulfurBricks: { name: 'Sulfur bricks' },
+  iceRadar: { name: 'Ice radar' },
+  moonBase: { name: 'Moon base' },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -40,33 +50,57 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),
 }
 
+/** The rocket that gets to Jupiter also gets to its moons. */
+const SHORT_JUPITER = line('short-jupiter', 'So close! Jupiter is super far, even from Ceres. Try more fuel and oxygen, and a booster on each side!')
+
 export const SHORT_LINES: Record<PlaceId, Line> = {
   moon: line('short-moon', 'So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!'),
   mars: line('short-mars', 'So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!'),
   vesta: line('short-vesta', 'So close! Vesta is past Mars. Use two ice fuels, two oxygens, and a booster on each side!'),
   ceres: line('short-ceres', 'So close! Ceres is even farther than Vesta. Use lots of ice fuel and oxygen, and a booster on each side!'),
+  jupiter: SHORT_JUPITER,
+  europa: SHORT_JUPITER,
+  io: SHORT_JUPITER,
+  ganymede: SHORT_JUPITER,
+  callisto: SHORT_JUPITER,
 }
+
+const HANGAR_JUPITER = line('hangar-jupiter', 'Next stop, Jupiter! We will fill up on Ceres on the way. Build a rocket that goes really, really far!')
 
 export const HANGAR_LINES: Record<PlaceId, Line> = {
   moon: line('hangar-moon', 'Let’s build a rocket to the Moon! Drag the pieces over, or just tap them.'),
   mars: line('hangar-mars', 'Mars is far away! Take off the red tanks, and use your new ice fuel.'),
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! Ice fuel goes the farthest. Do you need boosters too?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Fill your rocket with ice fuel, and add boosters.'),
+  jupiter: HANGAR_JUPITER,
+  europa: HANGAR_JUPITER,
+  io: HANGAR_JUPITER,
+  ganymede: HANGAR_JUPITER,
+  callisto: HANGAR_JUPITER,
 }
 
-/** Said on the map when this is the place to go next. */
-export const NEXT_LINES: Record<PlaceId, Line> = {
+/** Said on the map when this is the place to go next. Side trips are never next. */
+export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   moon: line('map-first', 'Where should we go? Tap the Moon!'),
   mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
   vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
+  jupiter: PART_INFO.fuelStop.about,
+  europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. We can land there! Tap it!'),
 }
+
+const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
 
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
 export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
   vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
   ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
+  jupiter: line('map-jupiter-locked', 'Jupiter is super far away! Build a fuel stop on Ceres first.'),
+  europa: MOON_LOCKED,
+  io: MOON_LOCKED,
+  ganymede: MOON_LOCKED,
+  callisto: MOON_LOCKED,
 }
 
 export const MAP_LINES = {
@@ -74,6 +108,7 @@ export const MAP_LINES = {
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
   real: line('map-real', 'This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.'),
+  moons: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
 
@@ -83,7 +118,7 @@ export const HUNT_LINES = {
   hot: line('hunt-hot', 'Ooh, hot! So close! Move just a little.'),
   warm: line('hunt-warm', 'Warm! It is not far from here.'),
   cold: line('hunt-cold', 'Ooh, chilly! Try a different side.'),
-  lost: line('hunt-lost', 'Oops! No more film. We have too many pictures of plain old rocks! Here is a bigger roll. Try again!'),
+  lost: line('hunt-lost', 'Oops! No more film. We took too many silly pictures! Here is a bigger roll. Try again!'),
   won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 

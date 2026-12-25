@@ -532,6 +532,7 @@ body.dragging * {
 }
 
 [data-view='easy'] :is(.only-real, .only-zoomed, .not-easy),
+[data-view='moons'] .views,
 [data-view='real'] :is(.only-easy, .only-zoomed),
 [data-view='zoomed'] :is(.only-easy, .only-real),
 .map:not([data-view='real']) .times {
@@ -1061,6 +1062,27 @@ body.dragging * {
 
 .reward:has(li:nth-child(4)) img[src='undefined'] {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 52h44l14 44H14z' fill='%234fb4ff' opacity='.55'/%3E%3Cpath d='M38 52h24l5 40H33z' fill='%23d8f3ff' opacity='.8'/%3E%3Cpath d='M34 8h32l10 32H24z' fill='%23a9adb8'/%3E%3Crect x='20' y='38' width='60' height='15' rx='6' fill='%233a3f4a'/%3E%3Crect x='30' y='43' width='40' height='5' rx='2.5' fill='%234fb4ff'/%3E%3Crect x='40' y='4' width='20' height='9' rx='3' fill='%23f59a00'/%3E%3C/svg%3E");
+}
+
+/* ---------- The gravity slingshot's picture ---------- */
+/* Not a rocket part either. It has four steps, so this must beat the ion engine's rule above. */
+
+.dig:has([aria-label='Back to Europa']) .reward img[src='undefined'] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='44' cy='52' r='25' fill='%23f4e8cf'/%3E%3Cpath d='M22 41h44q2 4 3 8H19q1-4 3-8zM20 59h48q-2 5-4 8H24q-3-3-4-8z' fill='%23a54f2b'/%3E%3Cellipse cx='53' cy='63' rx='7' ry='4' fill='%23de6d43'/%3E%3Cpath d='M4 30Q2 92 46 90T90 26' fill='none' stroke='%23f59a00' stroke-width='6' stroke-linecap='round' stroke-dasharray='1 11'/%3E%3Cpath d='M91 4l9 24H78z' fill='%23d0220f'/%3E%3C/svg%3E");
+}
+
+/* ---------- What Jupiter's other moons give ---------- */
+
+.dig:has([aria-label='Back to Io']) .reward img[src='undefined'] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='70' width='40' height='21' rx='4' fill='%23e0b02c'/%3E%3Crect x='52' y='70' width='40' height='21' rx='4' fill='%23f2ca4a'/%3E%3Crect x='30' y='45' width='40' height='21' rx='4' fill='%23f7d75e'/%3E%3Crect x='30' y='20' width='40' height='21' rx='4' fill='%23e8bb38'/%3E%3Cpath d='M36 26h12M36 51h12M14 76h12M58 76h12' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E");
+}
+
+.dig:has([aria-label='Back to Ganymede']) .reward img[src='undefined'] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 54h100v42H0z' fill='%23b9d9ea'/%3E%3Cpath d='M0 78h100v18H0z' fill='%232f7de1'/%3E%3Crect x='32' y='16' width='36' height='22' rx='5' fill='%23f59a00'/%3E%3Cpath d='M50 38v10M32 27H8M68 27h24' stroke='%233a3f4a' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M38 56q12 10 24 0M31 63q19 16 38 0M24 70q26 22 52 0' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.dig:has([aria-label='Back to Callisto']) .reward img[src='undefined'] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 78h100v18H0z' fill='%236b5d50'/%3E%3Cpath d='M20 80a30 34 0 0 1 60 0z' fill='%23eef3f7'/%3E%3Cpath d='M42 80V66a8 8 0 0 1 16 0v14z' fill='%233a3f4a'/%3E%3Ccircle cx='32' cy='68' r='5' fill='%23ffd54f'/%3E%3Ccircle cx='68' cy='68' r='5' fill='%23ffd54f'/%3E%3Cpath d='M50 46V18' stroke='%233a3f4a' stroke-width='4'/%3E%3Cpath d='M50 16l22 8-22 8z' fill='%23d0220f'/%3E%3Ccircle cx='84' cy='20' r='10' fill='%23e0a878'/%3E%3C/svg%3E");
 }
 
 /* ---------- Small screens ---------- */

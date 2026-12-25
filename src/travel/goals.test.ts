@@ -1,24 +1,27 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { recipe } from '../builder/advice'
 import { fly, STARTING_PARTS, type Design, type PartKind } from '../builder/rules'
-import { FUEL_STOP } from '../content/place'
-import { places, type PlaceId } from '../content/places'
+import { FUEL_STOP, SLINGSHOT, type Sight } from '../content/place'
+import { hasGround, places, type PlaceId } from '../content/places'
 import { freshProgress, save } from '../save/save'
-import { canVisit, nextPlace, startFor } from './goals'
+import { canVisit, moonsOf, nextPlace, startFor } from './goals'
 
 /** The main path. Side trips can open at any time. */
-const order = (Object.keys(places) as PlaceId[]).filter((id) => !places[id].sideTrip)
+const order = (Object.keys(places) as PlaceId[]).filter((id) => !(places[id] as Sight).sideTrip)
 
 function finish(...ids: PlaceId[]): void {
-  save.landed.push(...ids)
-  save.earned.push(...ids.map((id) => places[id].dig.reward))
+  save.visited.push(...ids)
+  for (const place of ids.map((id) => places[id]).filter(hasGround)) {
+    save.landed.push(place.id)
+    save.earned.push(place.dig.reward)
+  }
 }
 
 beforeEach(() => void Object.assign(save, freshProgress()))
 
 describe('the way through the solar system', () => {
-  it('goes from the Moon to Mars, Vesta, Ceres and beyond', () => {
-    expect(order.slice(0, 4)).toEqual(['moon', 'mars', 'vesta', 'ceres'])
+  it('goes from the Moon to Mars, Vesta, Ceres, Jupiter and beyond', () => {
+    expect(order.slice(0, 6)).toEqual(['moon', 'mars', 'vesta', 'ceres', 'jupiter', 'europa'])
     for (const id of order) {
       expect(nextPlace()).toBe(id)
       finish(id)
@@ -42,7 +45,23 @@ describe('the way through the solar system', () => {
   })
   it('leaves from Ceres for places that need the fuel stop, and from Earth for the rest', () => {
     expect(startFor({ requires: FUEL_STOP })).toBe('ceres')
+    expect(startFor(places.jupiter)).toBe('ceres')
     expect(startFor(places.ceres)).toBe('earth')
+  })
+  it('swings around Jupiter to places that need the slingshot, which he learns on Europa', () => {
+    finish('europa')
+    expect(save.earned).toEqual([SLINGSHOT])
+    expect(startFor({ requires: SLINGSHOT })).toBe('jupiter')
+  })
+  it('hops from Jupiter to its moons, but only after he has been to Jupiter', () => {
+    const moons = moonsOf('jupiter')
+    expect(moons).toEqual(['europa', 'io', 'ganymede', 'callisto'])
+    expect(moons.map((id) => startFor(places[id]))).toEqual(moons.map(() => 'jupiter'))
+    finish('moon', 'mars', 'vesta', 'ceres')
+    expect(moons.filter(canVisit)).toEqual([])
+    save.visited.push('jupiter')
+    expect(moons.filter(canVisit)).toEqual(moons)
+    expect(nextPlace()).toBe('europa')
   })
   it('gets farther each time', () => {
     const needs = order.map((id) => places[id].need)
@@ -50,13 +69,13 @@ describe('the way through the solar system', () => {
   })
 })
 
-describe('Vesta and Ceres can be reached after Mars', () => {
+describe('Vesta, Ceres and Jupiter can be reached after Mars', () => {
   const unlocked: PartKind[] = [...STARTING_PARTS, 'iceFuel', 'marsFuel']
   const boosted = (stack: Design['stack']): Design => ({ stack, left: true, right: true, fins: true })
   const twoStages = boosted(['engine', 'iceFuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin'])
   const oneStage = boosted(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin'])
 
-  describe.each(['vesta', 'ceres'] as const)('%s', (id) => {
+  describe.each(['vesta', 'ceres', 'jupiter'] as const)('%s', (id) => {
     const { need } = places[id]
     it('with the "Help me" rocket', () => expect(fly(recipe(unlocked, need), need).kind).toBe('ok'))
     it('with boosters', () => expect(fly(oneStage, need).kind).toBe('ok'))

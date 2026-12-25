@@ -21,6 +21,18 @@ interface Extra {
   data?: boolean
 }
 
+/** For pictures made from a world's small map: the map's color around a spot, softened. */
+export const CHART_AT = `
+  vec3 near(vec3 d, int i, float reach) {
+    float a = float(i) * 2.4;
+    return normalize(d + vec3(cos(a), sin(a), cos(a * 1.7)) * sqrt(float(i) / 9.0) * reach);
+  }
+  vec3 chartAt(vec3 d, float reach) {
+    vec3 sum = vec3(0.0);
+    for (int i = 0; i < 9; i++) sum += textureLod(chart, spotOf(near(d, i, reach)), 0.0).rgb;
+    return sum / 9.0;
+  }`
+
 /** A picture that wraps around a ball. `body` gets `d`, the direction each dot faces, and must set `result`. */
 export function bakeBall(body: string, extra: Extra = {}): Texture {
   const width = quality.light ? 1536 : 3072

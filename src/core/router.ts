@@ -3,7 +3,8 @@ import { show, type Screen } from './engine'
 
 export type Route =
   | { name: 'title' }
-  | { name: 'map'; travelTo?: PlaceId }
+  /** `around` opens it close to a planet, to pick one of its moons. */
+  | { name: 'map'; travelTo?: PlaceId; around?: PlaceId }
   | { name: 'hangar'; target: PlaceId }
   | { name: 'place'; id: PlaceId }
   | { name: 'land'; id: PlaceId }
