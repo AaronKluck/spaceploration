@@ -168,7 +168,7 @@
     "pitch": 1
   },
   "map-real": {
-    "text": "This is how far apart they really are! The planets are too tiny to see, so we drew circles. Slide the map to fly farther out!",
+    "text": "This is how far apart they really are! The planets are too tiny to see, so each circle is a zoomed-in picture. Slide the map to fly farther out!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

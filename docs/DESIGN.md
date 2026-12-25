@@ -148,7 +148,7 @@ Test it with two pretend players: one that follows the clues should always be ab
 - **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own.
 - **Real map:** true sizes and distances. One button smoothly morphs between them, and the planets shrink to specks.
 
-The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling or tapping the arrows. The planets are too tiny to see there, so each gets a circle and a name with a line to it. Names move out of each other's way (`src/travel/spread.ts`). Under each name is how long a real robot took to fly there, such as 7 months to Mars. Past Pluto, Heart says that the next star is over 70,000 years away at Voyager 1's speed. That is the reason he needs a warp drive. Our Moon only shows up after zooming in on Earth.
+The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling or tapping the arrows. The planets are too tiny to see there, so each gets a circle with a zoomed-in picture of it (`src/travel/closeUps.ts`) and a name with a line to it. Names move out of each other's way (`src/travel/spread.ts`). Under each name is how long a real robot took to fly there, such as 7 months to Mars. Past Pluto, Heart says that the next star is over 70,000 years away at Voyager 1's speed. That is the reason he needs a warp drive. Our Moon only shows up after zooming in on Earth.
 
 ## Real or made up
 

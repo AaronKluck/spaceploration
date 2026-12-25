@@ -39,7 +39,7 @@ const CLOSE_FROM = new Vector3(0, 0.1, 1)
 const SHOTS: Record<Exclude<View, 'close'>, Shot> = {
   easy: { look: new Vector3(0.3, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 15.5, width: 18.3 },
   /** Looks straight along the map. How far out is up to him. */
-  real: { look: new Vector3(0, 0, 0), from: new Vector3(0, 0.62, 1), distance: 40, width: 30 },
+  real: { look: new Vector3(0, 0, 0), from: new Vector3(0, 0.62, 1), distance: 40, width: 24 },
   zoomed: {
     look: EARTH_REAL.clone().setX(EARTH_REAL.x + MOON_DISTANCE / 2),
     from: new Vector3(0, 0.12, 1),
@@ -278,6 +278,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     distance = powerLerp(distance, want, 1 - Math.exp(-1.5 * hurry * dt))
     camera.position.copy(from).setLength(distance).add(look)
     camera.near = Math.max(0.0002, distance * 0.02)
+    camera.updateProjectionMatrix()
     camera.lookAt(look)
     camera.updateMatrixWorld()
     sky.mesh.position.copy(camera.position)
