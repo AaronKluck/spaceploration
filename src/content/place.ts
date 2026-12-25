@@ -38,6 +38,8 @@ export interface Place {
   land: {
     /** How hard the lander is pulled down. Tuned for fun, so it is not the real number. */
     gravity: number
+    /** How many rock ledges are in the way, from 1 (easy) to 3. Leave it out for 2. */
+    ledges?: number
     intro: string
     landed: string
   }

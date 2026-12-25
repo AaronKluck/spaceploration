@@ -400,5 +400,35 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "land-hint": {
+    "text": "Follow the blue lights. They show the way!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-no-fuel": {
+    "text": "Out of fuel! Boing, back to the top! Hold the button only when you need it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-bump": {
+    "text": "Bonk! That knocked off some fuel!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-dead-end": {
+    "text": "Dead end! Boing, back to the top! Find another way down.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-look": {
+    "text": "Look first! Find a way down to the yellow ring. Slide your finger to steer. Then press Go!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }
