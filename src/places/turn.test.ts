@@ -1,5 +1,5 @@
 import { MathUtils, Vector3 } from 'three'
-import { expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { latLon } from '../world/worlds'
 import { Turn } from './turn'
 
@@ -37,4 +37,35 @@ it('brings any spot to the middle', () => {
     for (let i = 0; i < 180; i++) turn.update(1 / 60, false)
     expect(degreesApart(turn.middle, spot)).toBeLessThan(0.1)
   }
+})
+
+describe('spinning by itself', () => {
+  const wait = (turn: Turn, seconds: number) => {
+    for (let i = 0; i < seconds * 60; i++) turn.update(1 / 60, true)
+  }
+  const moved = (turn: Turn, act: () => void) => {
+    const before = turn.middle
+    act()
+    return degreesApart(turn.middle, before)
+  }
+
+  it('stops while he touches it, and goes on after', () => {
+    const turn = new Turn(latLon(0, 0))
+    turn.held = true
+    expect(moved(turn, () => wait(turn, 2))).toBe(0)
+    turn.held = false
+    expect(moved(turn, () => wait(turn, 2))).toBeGreaterThan(5)
+  })
+  it('keeps going after a flick, but not if he stops before letting go', () => {
+    const spinAfter = (pause: number) => {
+      const turn = new Turn(latLon(0, 0))
+      turn.held = true
+      turn.drag(20, 0, true)
+      wait(turn, pause)
+      turn.held = false
+      return moved(turn, () => wait(turn, 1))
+    }
+    expect(spinAfter(0)).toBeGreaterThan(40)
+    expect(spinAfter(0.5)).toBeLessThan(5)
+  })
 })

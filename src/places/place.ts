@@ -190,6 +190,7 @@ export function placeScreen(id: PlaceId): Screen {
     camera: globe.camera,
     ui,
     tap: (ray) => globe.still && !card.isOpen && globe.turnToTap(ray),
+    hold: (down) => globe.hold(down),
     drag: (dx, dy) => globe.drag(dx, dy),
     update(dt) {
       globe.update(dt)

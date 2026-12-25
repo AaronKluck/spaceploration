@@ -11,6 +11,8 @@ const DRIFT = 0.06
 /** Drags always turn the world the way he sees them, so he can keep going over the poles and back up the other side. */
 export class Turn {
   readonly now = new Quaternion()
+  /** While his finger is on it, it only moves with his finger. */
+  held = false
   private aim: Quaternion | null = null
   /** How fast it is still going after a flick: sideways and up or down. */
   private readonly speed = new Vector2()
@@ -46,6 +48,8 @@ export class Turn {
 
   /** `idle` lets it turn slowly on its own axis. */
   update(dt: number, idle: boolean): void {
+    // If he stops before letting go, there is no flick.
+    if (this.held) return void this.speed.multiplyScalar(Math.exp(-12 * dt))
     if (this.aim) return void this.now.slerp(this.aim, 1 - Math.exp(-4 * dt))
     this.roll(this.speed.x * dt, this.speed.y * dt)
     this.speed.multiplyScalar(Math.exp(-2.5 * dt))

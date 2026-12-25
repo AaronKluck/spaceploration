@@ -54,6 +54,10 @@ export class Globe {
     this.pins.splice(this.pins.findIndex((p) => p.node === node), 1)
   }
 
+  hold(down: boolean): void {
+    this.turn.held = down
+  }
+
   drag(dx: number, dy: number): void {
     // A flick keeps it spinning, but not while he is aiming.
     this.turn.drag(dx, dy, !this.still)
