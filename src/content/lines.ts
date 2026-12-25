@@ -69,5 +69,5 @@ export const DIG_LINES = {
   kaboom: line('dig-kaboom', 'Kaboom! That broke everything around it!'),
   gas: line('dig-gas', 'Careful! Blocks that puff gas drain your battery. Dig around those!'),
   whoosh: line('dig-whoosh', 'Whoosh! The gas drained your battery and blew dirt back in!'),
-  empty: line('dig-empty', 'Bzzzt! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!'),
+  empty: line('dig-empty', 'Uh-oh! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!'),
 } satisfies Record<string, Line>
