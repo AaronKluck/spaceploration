@@ -1,6 +1,6 @@
 import { Fog, Scene, Vector3, type Raycaster } from 'three'
 import { LAND_LINES } from '../content/lines'
-import { withGround, type Place, type PlaceId } from '../content/places'
+import { jumpsFromEarth, withGround, type Place, type PlaceId } from '../content/places'
 import { groundLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { play, rumble } from '../core/sound'
@@ -14,12 +14,12 @@ import { Jumper, LanderActor } from './landActors'
 import { LandCamera } from './landCamera'
 import { Cliff } from './landCliff'
 import { LandControls } from './landControls'
+import { mazeAt } from './landLevel'
 import { COLUMNS, newMaze, ROW, type Maze } from './landMaze'
 import { BUMP_CELLS, Landing, type News } from './landRules'
 import { ground, landingRing } from './landScenery'
 import { Steering } from './landSteering'
 
-const LEDGES = 2
 /** From the front, so the shadows on the cliff do not look like walls. */
 const SUN = new Vector3(-4, 7, 12)
 /** Add ?ledges=3 to the address to try more or fewer ledges on any planet. */
@@ -31,7 +31,7 @@ const CONFETTI = ['#ffc21f', '#e8402f', '#2f7de1', '#5fc256']
 export function landScreen(id: PlaceId): Screen {
   const place = withGround(id)
   const { world } = place
-  const maze = newMaze(asked || place.land.ledges || LEDGES)
+  const maze = asked ? newMaze(asked) : mazeAt(jumpsFromEarth(id))
   const scene = landingSite(place, maze)
   const cliff = new Cliff(maze, world)
   const landing = new Landing(place.land.gravity, world.air, maze)

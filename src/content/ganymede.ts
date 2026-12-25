@@ -96,7 +96,6 @@ export const ganymede: Place = {
   },
   land: {
     gravity: 1.6,
-    ledges: 3,
     intro: 'Ganymede has old, dark ground and newer, bright ground. Hold the button to slow down, and land gently!',
     landed: 'You landed on the biggest moon in the solar system! Tap the astronaut to jump.',
   },

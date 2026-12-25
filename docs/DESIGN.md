@@ -122,6 +122,8 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids, Venus |
 | `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
 
+**Landing gets harder with every jump from Earth.** He lands on almost every world before its puzzle, so landing has no stars or harder versions to replay. Instead, each world he has to visit first counts as a jump, and more jumps mean more ledges and more wrong turns (`src/minigames/landLevel.ts`). The Moon has one ledge and one wrong turn, and Jupiter's moons have three of each. Spare fuel stays the same, because less fuel only makes it a test of quick fingers.
+
 | Type | Where | Why it fits |
 |---|---|---|
 | Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |

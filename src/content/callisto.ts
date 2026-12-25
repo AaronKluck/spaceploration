@@ -90,7 +90,6 @@ export const callisto: Place = {
   },
   land: {
     gravity: 1.5,
-    ledges: 3,
     intro: 'Callisto is far from Jupiter, so Jupiter looks smaller here. Hold the button to slow down, and land gently!',
     landed: 'You landed on Callisto! Tap the astronaut to jump over all those craters.',
   },
