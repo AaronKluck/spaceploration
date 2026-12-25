@@ -63,6 +63,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Vesta | Save the best fuel for the top (as the real Saturn V did) |
 | Ceres | Let a normal engine lift the ion engine to space |
 
+- Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off.
 - A crash blows a star out for this try, and so does "Show me". The last one always stays lit.
 - "Help me" says the idea, for free. Then it turns into "Show me", which points out one step at a time and always leads to a rocket that works.

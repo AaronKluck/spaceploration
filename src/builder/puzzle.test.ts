@@ -30,6 +30,10 @@ describe.each(Object.entries(everyMission))('the puzzle for %s', (id, mission) =
     expect(Math.min(...left)).toBe(0)
     expect(Math.max(...left)).toBeGreaterThan(0)
   })
+  it('has one oxygen tank for every fuel tank', () => {
+    const { fuel = 0, marsFuel = 0, iceFuel = 0, oxygen } = tray
+    expect(oxygen).toBe(fuel + marsFuel + iceFuel)
+  })
   it('has just one neatest rocket, which is the answer', () => {
     const neatest = working.filter((d) => neatness(d, answer) === MOST_STARS)
     expect(neatest).toHaveLength(1)
@@ -61,4 +65,9 @@ it('does not need the ion engine for Vesta, where it is earned, but does for the
   const { answer } = everyMission.ceres
   const without: Design = { ...answer, stack: answer.stack.filter((part) => part !== 'ionEngine') }
   expect(rangeOf(without)).toBeLessThan(NEEDS.ceres)
+})
+
+it('has none left of a piece that a saved rocket uses too many of', () => {
+  const saved: Design = { ...EMPTY, stack: ['engine', 'fuel', 'fuel'] }
+  expect(leftOf({ fuel: 1 }, saved, 'fuel')).toBe(0)
 })

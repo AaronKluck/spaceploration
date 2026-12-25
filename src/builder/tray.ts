@@ -5,8 +5,9 @@ export type Tray = Partial<Record<PartKind, number>>
 
 export const partsIn = (tray: Tray): PartKind[] => Object.keys(tray) as PartKind[]
 
+/** Never below zero, even if a rocket he saved earlier used more than the tray holds now. */
 export function leftOf(tray: Tray, d: Design, part: PartKind): number {
-  return (tray[part] ?? 0) - used(d, part)
+  return Math.max(0, (tray[part] ?? 0) - used(d, part))
 }
 
 function used(d: Design, part: PartKind): number {
