@@ -1418,6 +1418,24 @@ body.dragging * {
   animation: no 0.3s infinite;
 }
 
+.drop {
+  width: 84px;
+  height: 84px;
+  margin: -14px 0;
+  padding: 8px;
+  background: #1f5cf0;
+  border-radius: 50%;
+}
+
+.drop[hidden] {
+  display: none;
+}
+
+.drop.hint {
+  background: #ffc21f;
+  animation: no 0.5s infinite;
+}
+
 /* ---------- Mirrors ---------- */
 
 .mirror-tools {

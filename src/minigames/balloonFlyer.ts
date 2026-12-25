@@ -12,6 +12,8 @@ import type { BalloonView } from './balloonView'
 /** Seconds to rise or sink one step, and to ride the wind for one stretch, however far that is. */
 const [CLIMB, STRETCH] = [0.45, 1.5]
 const LOAD = 0.62
+/** How much room it takes, from the robot's feet to the top of the bag, and how far its middle is above the robot's head. */
+const [WIDE, HIGH, MIDDLE] = [0.92, 1.75, 0.3]
 const CONFETTI = ['#ffc21f', '#e8402f', '#2f7de1', '#5fc256']
 
 /** The robot under its balloon: how it flies, and how the ride ends. */
@@ -51,6 +53,11 @@ export class BalloonFlyer {
     return this.balloon.group
   }
 
+  /** Whatever it carries hangs here, next to the robot. */
+  get load(): Object3D {
+    return this.buddy
+  }
+
   /** Whole again, and ready to fly. */
   reset(): void {
     this.end = undefined
@@ -71,7 +78,7 @@ export class BalloonFlyer {
   /** Gas goes into the bag at the bottom, or out at the top. */
   private hiss(up: boolean): void {
     play('puff')
-    const at = this.group.position.clone().add(new Vector3(0, (up ? 0.25 : 1.25) * this.view.size, 0.2))
+    const at = this.group.position.clone().add(new Vector3(0, (up ? 0.25 : 1.25) * this.group.scale.y, 0.2))
     this.puffs.burst(at, 10, 1.4, 0.22, ['#ffffff', '#d9c8ff'], 0.8)
   }
 
@@ -130,10 +137,11 @@ export class BalloonFlyer {
   }
 
   private float(): void {
-    const { size } = this.view
-    this.view.at(this.spot.col, this.spot.row, this.group.position, 0.4)
-    this.group.position.y += (-0.12 + Math.sin(this.clock * 1.4) * 0.035) * size
-    this.group.scale.setScalar(size * 0.95)
+    const { view, group, spot } = this
+    const size = view.snug(WIDE, HIGH)
+    view.at(spot.col, spot.row, group.position, 0.4)
+    group.position.y += (Math.sin(this.clock * 1.4) * 0.03 - MIDDLE) * size
+    group.scale.setScalar(size)
   }
 
   private warm(dt: number, heat: number): void {

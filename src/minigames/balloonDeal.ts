@@ -1,24 +1,17 @@
-import { COLS, COOL, setOff, type Course, type Spot } from './balloonCourse'
+import type { BalloonPart } from '../content/place'
+import { COLS, COOL, setOff, type Course, type Draft, type Spot } from './balloonCourse'
 import { grabber, guesser, plan, winChance } from './balloonThinking'
 
 /** Makes courses that can always be won, but not by luck. */
 
-export interface Level {
-  samples: number
-  storms: number
-  ship: boolean
-  /** Gas he gets on top of what the best way needs. */
-  spare: number
-  /** How often tapping at random may win, and how often looking only one stretch ahead may. */
-  luck: number
-  grab: number
+/**
+ * How often tapping at random may win, how often looking only one stretch ahead may, and how much gas he gets on top of
+ * what the best way needs. A part without a ship teaches, so it is easier. Everything new after that is for thinkers.
+ */
+function limits({ ship, drafts, robot }: BalloonPart) {
+  const care = (drafts ? 0.7 : 1) * (robot ? 0.5 : 1)
+  return { luck: (ship ? 0.02 : 0.07) * care, grab: (ship ? 0.3 : 0.7) * care, spare: drafts ? 1 : 2 }
 }
-
-/** A ride has two parts. The first one teaches. */
-export const LEVELS: Level[] = [
-  { samples: 2, storms: 0, ship: false, spare: 2, luck: 0.07, grab: 0.7 },
-  { samples: 3, storms: 3, ship: true, spare: 2, luck: 0.02, grab: 0.3 },
-]
 /** No ride needs more picks than this. */
 const LONGEST = 7
 /** The gas has to fit in the counter on a small phone, also after a few misses. */
@@ -26,23 +19,27 @@ const BIGGEST_TANK = 9
 /** One more gas after each miss, up to this many. */
 export const MOST_HELP = 3
 
-export function deal(winds: number[], level: Level, start = 0): Course {
+export function deal(winds: number[], part: BalloonPart, start = 0): Course {
+  const { luck, grab, spare } = limits(part)
   for (;;) {
-    const course = lay(winds, level, start)
+    const course = lay(winds, part, start)
     const way = plan(course, setOff(course))
-    if (!way || way.length > LONGEST) continue
-    course.gas = gasFor(course, way) + level.spare
-    if (course.gas > BIGGEST_TANK) continue
+    if (!way || way.picks.length > LONGEST) continue
+    course.gas += spare - way.left
+    if (course.gas > BIGGEST_TANK || !needsDrafts(course)) continue
     // Trying again adds gas, so luck must not be enough then either.
-    if (winChance(course, setOff({ ...course, gas: course.gas + MOST_HELP }), guesser) > level.luck) continue
-    if (winChance(course, setOff(course), grabber) <= level.grab) return course
+    if (winChance(course, setOff({ ...course, gas: course.gas + MOST_HELP }), guesser) > luck) continue
+    if (winChance(course, setOff(course), grabber) <= grab) return course
   }
 }
 
-/** How much gas these picks use. */
-export const gasFor = ({ start }: Course, picks: number[]): number => picks.reduce((sum, to, i) => sum + Math.abs(to - (picks[i - 1] ?? start)), 0)
+/** Without the rising and sinking air, this must be impossible. */
+function needsDrafts(course: Course): boolean {
+  const calm = { ...course, drafts: [] }
+  return !course.drafts.length || !plan(calm, setOff(calm))
+}
 
-function lay(winds: number[], { samples, storms, ship }: Level, start: number): Course {
+function lay(winds: number[], { samples, storms = 0, drafts = 0, robot, ship }: BalloonPart, start: number): Course {
   const taken: Spot[] = []
   const put = (low: number, from: number, until: number, apart: number): Spot => {
     for (;;) {
@@ -52,14 +49,22 @@ function lay(winds: number[], { samples, storms, ship }: Level, start: number): 
       return spot
     }
   }
-  const many = (count: number, make: () => Spot): Spot[] => Array.from({ length: count }, make)
+  const many = <T>(count: number, make: () => T): T[] => Array.from({ length: count }, make)
   return {
     winds,
     start,
     gas: 20,
     ship: ship ? put(1, COLS - 1, COLS, 0) : undefined,
     samples: many(samples, () => put(0, 1, COLS - 1, 2)),
+    drafts: many(drafts, () => draft(winds.length, put(0, 1, COLS - 2, 1))),
     // Only up high, where the real clouds are.
     storms: many(storms, () => put(COOL, 1, COLS - 1, 0)),
+    target: robot ? 4 + Math.floor(Math.random() * (COLS - 6)) : undefined,
   }
+}
+
+/** Air at the bottom can only rise, and air at the top can only sink. */
+function draft(rows: number, spot: Spot): Draft {
+  const way = spot.row === 0 ? 1 : spot.row === rows - 1 ? -1 : Math.random() < 0.5 ? 1 : -1
+  return { ...spot, way }
 }

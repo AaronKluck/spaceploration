@@ -132,6 +132,22 @@ export interface BalloonRules extends Prize {
   winds: number[]
   /** The color of the air at each of those heights. */
   air: string[]
+  /** One part of the ride after another, for every star. */
+  levels: BalloonPart[][]
+}
+
+/** What is in the air in one part of a balloon ride. */
+export interface BalloonPart {
+  /** Air to catch in jars. */
+  samples: number
+  /** Dark clouds of acid, only up high. Leave them out where the clouds are not acid. */
+  storms?: number
+  /** Rising or sinking air, which carries him one height up or down for free. He needs it, because the gas alone is not enough. */
+  drafts?: number
+  /** A little robot to drop on a target. The wind blows it along while it falls. */
+  robot?: boolean
+  /** His ship waits at the end, at one of the heights. */
+  ship?: boolean
 }
 
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */

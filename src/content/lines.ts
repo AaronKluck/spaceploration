@@ -275,4 +275,12 @@ export const BALLOON_LINES = {
   toast: line('balloon-toast', 'Too hot! We popped up like toast! Cool off up high before you get that hot.'),
   missed: line('balloon-missed', 'Oh no, we blew right past! The wind never blows back. Which way could work?'),
   hint: line('balloon-hint', 'Follow the yellow arrow!'),
+  drafts: line('balloon-drafts', 'See the arrows in the air? Rising air lifts you up, and sinking air pulls you down. And that uses no gas!'),
+  sinking: line('balloon-sinking', 'That happened to the real balloons here, too! Sinking air pushed them way down.'),
+  onward: line('balloon-onward', 'Great flying! Now watch out for the dark clouds, and find your ship!'),
+  robot: line('balloon-robot', 'Now you have a little robot to drop! It has to land right on the target.'),
+  dots: line('balloon-dots', 'The wind blows it along while it falls. The dots show where it would land from here.'),
+  planned: line('balloon-planned', 'Engineers once had a plan to drop little robots from a balloon here. Nobody has done it yet!'),
+  landed: line('balloon-landed', 'What a perfect landing!'),
+  astray: line('balloon-astray', 'Oops! The little robot landed in the wrong place. Look where the dots go before you drop it!'),
 } satisfies Record<string, Line>

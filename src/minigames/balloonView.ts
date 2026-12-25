@@ -11,7 +11,7 @@ const [LOWEST, HIGHEST] = [1.3, 3.4]
 /** Pixels kept free for the speech bubble above, and for the counters below. */
 function margins(): { top: number; bottom: number } {
   if (innerWidth <= 760) return { top: 205, bottom: 150 }
-  return innerHeight <= 480 ? { top: 88, bottom: 58 } : { top: 138, bottom: 104 }
+  return innerHeight <= 480 ? { top: 88, bottom: 58 } : { top: 138, bottom: 118 }
 }
 
 /** Fits the whole course on any screen. On a tall one, the heights are farther apart. */
@@ -44,6 +44,11 @@ export class BalloonView {
     const { y } = this.camera.position
     const grow = 1 - z / this.distance
     return out.set((col - (COLS - 1) / 2) * grow, y + (row * this.tall - y) * grow, z)
+  }
+
+  /** How big to draw something, so that it stays inside its own spot, with room to spare. Then a gap looks as safe as it is. */
+  snug(wide: number, high: number): number {
+    return Math.min(0.94 / wide, (0.92 * this.tall) / high)
   }
 
   /** The ground is just under the lowest height. */
