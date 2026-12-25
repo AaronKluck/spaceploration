@@ -1,8 +1,9 @@
 import { BoxGeometry, Group, type Mesh } from 'three'
 import type { PlaceId, World } from '../content/places'
 import { once } from '../core/once'
+import { quality } from '../core/quality'
 import { grainByPlace, paint, solid } from '../world/paint'
-import { bumps, stones, terrain } from '../world/terrain'
+import { boulder, bumps, stones, terrain } from '../world/terrain'
 import { COLS, ROWS } from './digBoard'
 
 /** Height of the ground beside the puzzle. */
@@ -11,7 +12,7 @@ const WIDE = 40
 
 /** Solid ground around the puzzle, with a dark cave behind it. */
 export const surroundings = (id: PlaceId, world: World): Group =>
-  once(`dig-around-${id}`, () => makeSurroundings(world))
+  once(`dig-around-${id}-${quality.light}`, () => makeSurroundings(world))
 
 function makeSurroundings({ layers, cave: dark }: World): Group {
   const g = new Group()
@@ -27,7 +28,8 @@ function makeSurroundings({ layers, cave: dark }: World): Group {
 
 /** One layer of ground, cut through so we can see inside it. */
 function layer(wide: number, tall: number, x: number, y: number, color: string): Mesh {
-  const shape = new BoxGeometry(wide, tall, 1.02, Math.round(wide * 5), Math.round(tall * 5), 4).translate(x, y, 0)
+  const fine = quality.light ? 2.5 : 5
+  const shape = new BoxGeometry(wide, tall, 1.02, Math.round(wide * fine), Math.round(tall * fine), 4).translate(x, y, 0)
   const p = shape.getAttribute('position')
   // Only the cut face is rough, so the layers still fit together.
   for (let i = 0; i < p.count; i++) if (p.getZ(i) > 0.5) p.setZ(i, 0.44 + bumps(p.getX(i) * 0.9, p.getY(i) * 1.5, 2) * 0.16)
@@ -46,6 +48,7 @@ function plain(colors: string[]): Group {
     hills: (x, z) => 7 * Math.exp(-((x + 22) ** 2 + (z + 46) ** 2) / 200) + 9 * Math.exp(-((x - 20) ** 2 + (z + 52) ** 2) / 260),
     flat: 2,
     width: 300,
+    detail: quality.light ? 120 : 240,
   })
   // Slide it back so nothing pokes through the cut face.
   const p = land.geometry.getAttribute('position')
@@ -56,7 +59,8 @@ function plain(colors: string[]): Group {
   }
   land.geometry.computeVertexNormals()
   land.position.set(0, TOP - 0.02, far)
-  const rocks = stones(90, colors[1], (at) => void at.set((Math.random() - 0.5) * 40, TOP, -1.5 - Math.random() ** 1.5 * 26))
+  const rocks = stones(90, colors[1], (at) => void at.set((Math.random() - 0.5) * 40, TOP, -1.5 - Math.random() ** 1.5 * 26), boulder(quality.light ? 3 : 7))
+  if (quality.light) rocks.castShadow = false
   g.add(land, rocks)
   return g
 }

@@ -18,6 +18,7 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { once } from '../core/once'
+import { quality } from '../core/quality'
 import { COLORS, grainByPlace, mix, paint, solid } from '../world/paint'
 import { roughen } from '../world/terrain'
 import type { Cell } from './digBoard'
@@ -68,8 +69,8 @@ export function makeBlock(cell: Cell, soil: string): Group {
 
 /** A chunk of rock that fills one square. There are a few shapes, so neighbors look different. */
 const blockShape = (which: number): BufferGeometry =>
-  once(`dig-block-${which % SHAPES}`, () => {
-    const shape = roughen(new RoundedBoxGeometry(0.94, 0.94, 0.94, 9, 0.14), 0.075, 2.2, which * 9)
+  once(`dig-block-${which % SHAPES}-${quality.light}`, () => {
+    const shape = roughen(new RoundedBoxGeometry(0.94, 0.94, 0.94, quality.light ? 4 : 9, 0.14), 0.075, 2.2, which * 9)
     return grainByPlace(shape, 1.5, which * 0.37)
   })
 

@@ -6,7 +6,7 @@ import { placeLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { quality } from '../core/quality'
 import { play } from '../core/sound'
-import { quiet, say, type Line } from '../narration/narrator'
+import { isShowing, quiet, say, type Line } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { light } from '../world/paint'
 import { astronaut } from '../world/props'
@@ -44,7 +44,8 @@ export function digScreen(id: PlaceId): Screen {
   const { world, dig: rules } = place
   const { scene } = sceneIn(world.sky, 400)
   const camera = new PerspectiveCamera(36, 1, 0.1, 500)
-  light(scene, 8, new Vector3(-5, 9, 10))
+  const sun = light(scene, 8, new Vector3(-5, 9, 10))
+  sun.shadow.autoUpdate = false
   if (world.haze) scene.fog = new Fog(world.haze, 30, 200)
   scene.add(surroundings(id, world))
   const buddy = astronaut()
@@ -93,14 +94,14 @@ export function digScreen(id: PlaceId): Screen {
   /** Too deep to reach yet. This does not use any battery. */
   function refuse(cell: Cell): void {
     play('thunk')
-    say(DIG_LINES.buried)
+    if (!isShowing(DIG_LINES.buried)) say(DIG_LINES.buried)
     stage.wiggle([cell], 0.35)
   }
 
   function crackRock(cell: Cell): void {
     play('thunk')
     stage.crack(cell)
-    effects.throwRocks(placeOf(cell), stage.rockOf(cell), 4, 0.45)
+    effects.throwRocks(placeOf(cell), stage.colorOf(cell), 4, 0.45)
     sayOnce(DIG_LINES.tough)
   }
 
@@ -253,6 +254,7 @@ export function digScreen(id: PlaceId): Screen {
       stage.update(dt, (c) => (fuses.has(c) ? 30 : c === hintCell ? 7 : 0))
       if (hintCell && Math.random() < dt * 8) effects.twinkle(placeOf(hintCell), rules.treasure.color)
       effects.update(dt, state === 'won' ? Math.abs(Math.sin(clock * 5)) * 0.5 : 0)
+      if (stage.moving || effects.moving) sun.shadow.needsUpdate = true
       const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
       const distance = Math.max(8.2 / (2 * half), (COLS + 1.4) / (2 * half * camera.aspect))
       camera.position.set(effects.shake(), 0.5 + effects.shake(), distance)

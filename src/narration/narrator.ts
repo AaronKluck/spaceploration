@@ -65,6 +65,9 @@ export function say(line: Line): void {
   timer = window.setTimeout(quiet, 3500 + line.text.length * 85)
 }
 
+/** True while this line is in the bubble. */
+export const isShowing = (line: Line): boolean => last === line && bubble.classList.contains('on')
+
 /** Hides the bubble and stops talking. */
 export function quiet(): void {
   clearTimeout(timer)
