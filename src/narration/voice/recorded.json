@@ -994,5 +994,11 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "map-visited": {
+    "text": "You have been here before! Do you want to visit, or build a rocket?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

@@ -793,6 +793,19 @@ body.dragging * {
   outline-color: var(--text);
 }
 
+/* On the map, it asks whether to visit or to fly there again. */
+.map .card {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.map .card .big {
+  width: 100%;
+}
+
 /* ---------- Photo mission ---------- */
 
 .hunt :is(.frame, .clue, .film, .snap, .start),

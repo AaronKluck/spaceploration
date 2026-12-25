@@ -7,7 +7,8 @@ import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
-import { quiet, say } from '../narration/narrator'
+import { hush, quiet, say } from '../narration/narrator'
+import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
@@ -80,6 +81,10 @@ export function map(travelTo?: PlaceId): Screen {
   let morph = 0
   let trip: Trip | null = null
   let arrived = false
+  const choice = new Card(() => {
+    quiet()
+    hush()
+  })
 
   const ui = el(
     'div',
@@ -95,10 +100,12 @@ export function map(travelTo?: PlaceId): Screen {
       el('button', { class: 'only-zoomed', onclick: () => setView('real') }, 'Zoom out'),
       el('button', { class: 'not-easy go', onclick: () => setView('easy') }, 'Back to the easy map'),
     ),
+    choice.root,
     el('button', { class: 'skip', onclick: arrive }, 'Skip'),
   )
 
   function setView(next: View): void {
+    choice.close()
     view = ui.dataset.view = next
     play('tap')
     if (next === 'easy') quiet()
@@ -107,6 +114,7 @@ export function map(travelTo?: PlaceId): Screen {
 
   function choose(id: BodyId): void {
     if (trip || view !== 'easy') return
+    if (choice.isOpen) choice.close()
     if (!isPlace(id)) {
       play('tap')
       if (id === 'sun' && save.earned.includes(SUN_SHIELD)) return say(PART_INFO.sunShield.about)
@@ -114,10 +122,20 @@ export function map(travelTo?: PlaceId): Screen {
     }
     if (canVisit(id)) {
       play('tap')
-      return go({ name: 'hangar', target: id })
+      return save.visited.includes(id) ? offerVisit(id) : go({ name: 'hangar', target: id })
     }
     play('thunk')
     if (id !== 'moon') say(LOCKED_LINES[id])
+  }
+
+  /** He has been there before, so he does not have to fly again. */
+  function offerVisit(id: PlaceId): void {
+    choice.open(
+      places[id].name,
+      el('button', { class: 'big go', onclick: () => go({ name: 'place', id }) }, 'Visit'),
+      el('button', { class: 'big go', onclick: () => go({ name: 'hangar', target: id }) }, 'Build a rocket'),
+    )
+    say(MAP_LINES.visited)
   }
 
   function startTrip(to: PlaceId): void {
@@ -137,7 +155,7 @@ export function map(travelTo?: PlaceId): Screen {
   }
 
   if (travelTo) startTrip(travelTo)
-  else later(500, () => say(goal ? NEXT_LINES[goal] : PART_INFO.fuelStop.about))
+  else later(500, () => !choice.isOpen && say(goal ? NEXT_LINES[goal] : PART_INFO.fuelStop.about))
 
   // ---------- Every frame ----------
 
