@@ -1,13 +1,13 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
 import { LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
-import { FUEL_STOP } from '../content/place'
+import { CLOUD_BALLOON, FUEL_STOP } from '../content/place'
 import { places, type PlaceId } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
-import { hush, quiet, say } from '../narration/narrator'
+import { hush, quiet, say, type Line } from '../narration/narrator'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
@@ -15,8 +15,9 @@ import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { Belt } from './belt'
 import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
+import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
-import { canVisit, isPlace, nextPlace, startFor } from './goals'
+import { canVisit, isPlace, nextPlace, sideTrip, startFor } from './goals'
 import { RealScale } from './realScale'
 import { flightPath, Trip } from './trip'
 
@@ -44,6 +45,7 @@ const SHOTS: Record<View, Shot> = {
 }
 const TRAVEL_TIMES = [
   ['The Moon', '3 days'],
+  ['Venus', 'Almost 4 months'],
   ['Mars', '7 months'],
   ['Vesta', 'Almost 4 years'],
   ['The next star', 'More than 70,000 years!'],
@@ -73,6 +75,7 @@ export function map(travelTo?: PlaceId): Screen {
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
+  if (save.earned.includes(CLOUD_BALLOON)) find('venus').ball.add(cloudBalloon())
 
   let view: View = 'easy'
   let morph = 0
@@ -142,6 +145,15 @@ export function map(travelTo?: PlaceId): Screen {
     ui.classList.add('flying', 'can-skip')
   }
 
+  function sayWhereNext(): void {
+    const next = goal ? NEXT_LINES[goal] : PART_INFO.fuelStop.about
+    const detour = sideTrip()
+    const suggest = (line: Line) => !choice.isOpen && say(line)
+    later(500, () => suggest(next))
+    // Let the first line finish.
+    if (detour) later(2500 + next.text.length * 75, () => suggest(NEXT_LINES[detour]))
+  }
+
   function arrive(): void {
     if (!travelTo || arrived) return
     arrived = true
@@ -151,7 +163,7 @@ export function map(travelTo?: PlaceId): Screen {
   }
 
   if (travelTo) startTrip(travelTo)
-  else later(500, () => !choice.isOpen && say(goal ? NEXT_LINES[goal] : PART_INFO.fuelStop.about))
+  else sayWhereNext()
 
   // ---------- Every frame ----------
 

@@ -35,4 +35,9 @@ export const missions: Record<PlaceId, Mission> = {
     answer: rocket(['engine', 'marsFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']),
     idea: idea('ceres', 'The ion engine is weak, but it never gets tired. Let a big engine lift it to space first!'),
   },
+  venus: {
+    tray: { engine: 2, fuel: 1, iceFuel: 2, oxygen: 3, booster: 2, fins: 1, cabin: 1 },
+    answer: rocket(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin']),
+    idea: idea('venus', 'Ice fuel takes us farther than red fuel. Every tank is heavy, so pick only the best!'),
+  },
 }

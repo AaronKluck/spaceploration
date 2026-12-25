@@ -66,6 +66,7 @@ export const SHORT_LINES: Record<PlaceId, Line> = {
   mars: line('short-mars', 'So close! Those empty tanks are heavy. What could we drop on the way up?'),
   vesta: line('short-vesta', 'So close! Which fuel should burn first? And do we need more push?'),
   ceres: line('short-ceres', 'So close! Did you use the ion engine? It works best up in space.'),
+  venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
 }
 
 export const HANGAR_LINES: Record<PlaceId, Line> = {
@@ -73,14 +74,16 @@ export const HANGAR_LINES: Record<PlaceId, Line> = {
   mars: line('hangar-mars', 'Mars is far away, and we only have these pieces. How can we get there?'),
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
+  venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
 }
 
-/** Said on the map when this is the place to go next. */
+/** Said on the map when this is the place to go next, or a side trip he has not taken yet. */
 export const NEXT_LINES: Record<PlaceId, Line> = {
   moon: line('map-first', 'Where should we go? Tap the Moon!'),
   mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
   vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
+  venus: line('map-venus-open', 'Or do you want to take a side trip? You can go to Venus now, the hottest planet!'),
 }
 
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
@@ -88,6 +91,7 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
   vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
   ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
+  venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
 }
 
 export const MAP_LINES = {
@@ -107,6 +111,8 @@ export const HUNT_LINES = {
   warm: line('hunt-warm', 'Warm! It is not far from here.'),
   cold: line('hunt-cold', 'Ooh, chilly! Try a different side.'),
   lost: line('hunt-lost', 'Oops! No more film. We have too many pictures of plain old rocks! Here is a bigger roll. Try again!'),
+  clouds: line('hunt-clouds', 'All I see is clouds! Radar can look right through them. Press the radar button!'),
+  radar: line('hunt-radar', 'Beep, beep! Radar goes through the clouds. Now we can see the ground!'),
   won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 

@@ -868,5 +868,143 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "short-venus": {
+    "text": "So close! Some fuel takes us farther than other fuel. Which tanks would you pick?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-venus": {
+    "text": "Venus is closer to the Sun than we are. Which fuel should we take to get there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-venus-open": {
+    "text": "Or do you want to take a side trip? You can go to Venus now, the hottest planet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-venus-locked": {
+    "text": "Venus is too far for now. Find better fuel on the Moon first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-clouds": {
+    "text": "All I see is clouds! Radar can look right through them. Press the radar button!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-radar": {
+    "text": "Beep, beep! Radar goes through the clouds. Now we can see the ground!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-venus": {
+    "text": "Welcome to Venus! It is the hottest planet of all, even hotter than Mercury. But where is the ground? What is hiding under those clouds?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-pancakes": {
+    "text": "Thick, gooey lava may have oozed out of the ground here. It spread out round and flat, just like pancakes!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-volcano": {
+    "text": "This giant volcano could still erupt today! A spaceship took pictures of it twice, and a hole had grown twice as big.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-spider": {
+    "text": "It looks like a giant spider, but it is made of cracks in the ground! Nobody knows for sure what made it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-metal": {
+    "text": "This mountain is taller than Mount Everest! It is much too hot for snow here. The shiny stuff could be frost made of metal!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "venus-lander": {
+    "text": "A robot named Venera 13 landed here long ago. It worked for about two hours in the terrible heat. That is still the record!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-venus-pancakes": {
+    "text": "Find a row of giant pancakes! They are round and flat.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-venus-volcano": {
+    "text": "Find a giant volcano. Bright lava runs down every side of it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-venus-spider": {
+    "text": "Find something that looks like a giant spider! It has a round body and long legs.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-venus-metal": {
+    "text": "Find a mountain that looks like it has snow on it. How can that be, on the hottest planet?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-venus": {
+    "text": "Venus is too hot for people! You stay up here, and steer your robot down. Open the parachute when the bar is green!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-venus": {
+    "text": "Your robot flew through clouds of acid! Here the air pushes as hard as water deep in the ocean. Tap the robot to make it hop!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-venus": {
+    "text": "There could be green crystals in the old lava here! Help your robot find them.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-venus-1": {
+    "text": "These crystals come from hot lava. If they are still green, a volcano could have erupted not long ago!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-venus-2": {
+    "text": "It is too hot to stay on the ground. So your robot floats up in a balloon, and takes the crystals along!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-venus-3": {
+    "text": "Real balloons floated high above Venus too, where it is not so hot. Look for your balloon on the map!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-venus": {
+    "text": "Ice fuel takes us farther than red fuel. Every tank is heavy, so pick only the best!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

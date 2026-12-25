@@ -54,7 +54,7 @@ export class DigPanel {
     this.ui.append(
       el(
         'section',
-        { class: 'panel reward' },
+        { class: 'panel reward', 'data-reward': reward },
         el('h2', {}, isNew ? `You earned: ${rewardName}!` : `You found all the ${treasure.name}!`),
         picture,
         el('ol', {}, ...lines),

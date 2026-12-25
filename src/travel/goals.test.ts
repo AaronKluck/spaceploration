@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { partsIn } from '../builder/tray'
-import { STARTING_PARTS } from '../builder/rules'
+import { fly, STARTING_PARTS } from '../builder/rules'
 import { FUEL_STOP } from '../content/place'
 import { places, type PlaceId } from '../content/places'
 import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
-import { canVisit, nextPlace, startFor } from './goals'
+import { canVisit, nextPlace, sideTrip, startFor } from './goals'
 
 /** The main path. Side trips can open at any time. */
 const order = (Object.keys(places) as PlaceId[]).filter((id) => !places[id].sideTrip)
@@ -14,6 +14,9 @@ function finish(...ids: PlaceId[]): void {
   save.landed.push(...ids)
   save.earned.push(...ids.map((id) => places[id].dig.reward))
 }
+
+/** Pieces in the place's tray that he does not have yet. */
+const notEarned = (id: PlaceId) => partsIn(missions[id].tray).filter((part) => ![...STARTING_PARTS, ...save.earned].includes(part))
 
 beforeEach(() => void Object.assign(save, freshProgress()))
 
@@ -34,8 +37,7 @@ describe('the way through the solar system', () => {
   })
   it('only gives him pieces he has already earned', () => {
     for (const id of order) {
-      const has = [...STARTING_PARTS, ...save.earned]
-      expect(partsIn(missions[id].tray).filter((part) => !has.includes(part))).toEqual([])
+      expect(notEarned(id)).toEqual([])
       finish(id)
     }
   })
@@ -55,5 +57,30 @@ describe('the way through the solar system', () => {
   it('gets farther each time', () => {
     const needs = order.map((id) => places[id].need)
     expect(needs).toEqual([...needs].sort((a, b) => a - b))
+  })
+})
+
+describe('the side trip to Venus', () => {
+  it('opens after the Moon, and is mentioned until he goes there', () => {
+    expect([canVisit('venus'), sideTrip()]).toEqual([false, undefined])
+    finish('moon')
+    expect([canVisit('venus'), sideTrip()]).toEqual([true, 'venus'])
+    save.visited.push('venus')
+    expect(sideTrip()).toBeUndefined()
+  })
+  it('never gets in the way', () => {
+    finish('moon')
+    expect(nextPlace()).toBe('mars')
+    finish('venus')
+    expect(nextPlace()).toBe('mars')
+  })
+  it('only gives him pieces he has earned on the Moon', () => {
+    finish('moon')
+    expect(notEarned('venus')).toEqual([])
+  })
+  it('cannot be reached if red fuel takes the place of ice fuel', () => {
+    const { answer } = missions.venus
+    const red = { ...answer, stack: answer.stack.map((part) => (part === 'iceFuel' ? 'fuel' : part)) }
+    expect(fly(red, places.venus.need).kind).toBe('short')
   })
 })

@@ -9,7 +9,7 @@ import { play } from '../core/sound'
 import { isShowing, quiet, say, type Line } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { light } from '../world/paint'
-import { astronaut } from '../world/props'
+import { explorer } from '../world/props'
 import { sceneIn } from '../world/sky'
 import { blast, buried, COLS, GAS_DRAIN, hit, lights, reachable, touching, whoosh, type Cell } from './digBoard'
 import { deal } from './digDeal'
@@ -48,7 +48,7 @@ export function digScreen(id: PlaceId): Screen {
   sun.shadow.autoUpdate = false
   if (world.haze) scene.fog = new Fog(world.haze, 30, 200)
   scene.add(surroundings(id, world))
-  const buddy = astronaut()
+  const buddy = explorer(world.explorer)
   buddy.scale.setScalar(1.5)
   buddy.position.set(-COLS / 2 - 1.2, TOP, 0.6)
   buddy.rotation.y = 0.5

@@ -6,7 +6,7 @@ import type { TruthLevel } from './truth'
  * Minigames read this and never ask which planet they are on, so a new place works in all of them.
  */
 
-export type PlaceId = 'moon' | 'mars' | 'vesta' | 'ceres'
+export type PlaceId = 'moon' | 'mars' | 'vesta' | 'ceres' | 'venus'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -93,10 +93,12 @@ export interface World {
   layers: [string, string, string, string]
   /** The dark behind the blocks. */
   cave: string
-  sky: 'space' | 'mars'
+  sky: 'space' | 'mars' | 'venus'
   /** Color of the air far away. Leave it out where there is no air. */
   haze?: string
   earthInSky?: boolean
+  /** Who climbs out after landing and helps dig. Leave it out for the astronaut. */
+  explorer?: 'robot'
 }
 
 /** Something buried in the ground. */
@@ -111,5 +113,8 @@ export interface Treasure {
 
 /** Earned on Ceres. It is not a rocket part: rockets to places that require it fill up on Ceres and leave from there. */
 export const FUEL_STOP = 'fuelStop' as string as PartKind
+
+/** Earned on Venus. Not a rocket part either: it floats around Venus on the map. */
+export const CLOUD_BALLOON = 'cloudBalloon' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }
