@@ -468,7 +468,7 @@
     "pitch": 1
   },
   "map-ceres-locked": {
-    "text": "Ceres is even farther than Mars. Explore the Moon and Mars first!",
+    "text": "Ceres is even farther than Vesta. Explore Vesta first!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -732,7 +732,7 @@
     "pitch": 1
   },
   "dig-vesta": {
-    "text": "The rocks on Vesta have iron in them. Iron is a strong metal! Orange blocks mean iron is close.",
+    "text": "The rocks on Vesta have iron in them. Iron is a strong metal! The orange lights show where it is hiding.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

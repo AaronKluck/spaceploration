@@ -93,8 +93,9 @@ export const vesta: Place = {
   },
   dig: {
     // Dawn measured iron in the rocks: https://www.jpl.nasa.gov/news/dawn-sees-hydrated-minerals-on-giant-asteroid/
-    intro: 'The rocks on Vesta have iron in them. Iron is a strong metal! Orange blocks mean iron is close.',
+    intro: 'The rocks on Vesta have iron in them. Iron is a strong metal! The orange lights show where it is hiding.',
     treasure: { name: 'iron', color: '#f0a15e', glow: '#8a3d12', clue: '#e8a468' },
+    twists: ['boom'],
     reward: ION_ENGINE,
     rewardName: 'Ion engine',
     steps: [

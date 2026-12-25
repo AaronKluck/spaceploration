@@ -66,7 +66,7 @@ export const NEXT_LINES: Record<PlaceId, Line> = {
 export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
   vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
-  ceres: line('map-ceres-locked', 'Ceres is even farther than Mars. Explore the Moon and Mars first!'),
+  ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
 }
 
 export const MAP_LINES = {

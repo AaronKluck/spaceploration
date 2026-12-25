@@ -56,9 +56,8 @@ describe.each(MIXES.map((twists) => [twists.join(' + ') || 'plain', twists] as c
 })
 
 describe('dig rules', () => {
-  it('Moon is plain, and Mars only has tough rock', () => {
-    expect(places.moon.dig.twists).toBeUndefined()
-    expect(places.mars.dig.twists).toEqual(['tough'])
+  it('starts plain on the Moon, and each place has its own mix of twists', () => {
+    expect(Object.values(places).map((p) => p.dig.twists)).toEqual([undefined, ['tough'], ['boom'], ['tough', 'boom']])
     expect(count(deal().board, 'plain')).toBe(deal().board.flat().length)
   })
 

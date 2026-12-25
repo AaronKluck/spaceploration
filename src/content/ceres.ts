@@ -1,11 +1,11 @@
-import { FUEL_STOP, ICE, type Place } from './place'
+import { FUEL_STOP, ICE, ION_ENGINE, type Place } from './place'
 
 export const ceres: Place = {
   id: 'ceres',
   name: 'Ceres',
   need: 4.9,
   face: -75,
-  requires: 'marsFuel',
+  requires: ION_ENGINE,
   welcome: 'Welcome to Ceres! It is a dwarf planet, just like Pluto. It is the biggest thing in the asteroid belt!',
   facts: [
     {
@@ -95,6 +95,7 @@ export const ceres: Place = {
   dig: {
     intro: 'Ceres has salty ice under the ground. Find all of it!',
     treasure: { ...ICE, name: 'salty ice', color: '#e2f6f4' },
+    twists: ['tough', 'boom'],
     reward: FUEL_STOP,
     rewardName: 'Fuel stop',
     steps: [

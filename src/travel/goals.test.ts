@@ -23,11 +23,11 @@ describe('the way through the solar system', () => {
     }
     expect(nextPlace()).toBeUndefined()
   })
-  it('opens both asteroid belt worlds after Mars, and not before', () => {
-    finish('moon')
-    expect([canVisit('vesta'), canVisit('ceres')]).toEqual([false, false])
-    finish('mars')
-    expect([canVisit('vesta'), canVisit('ceres')]).toEqual([true, true])
+  it('opens each world only after the one before it', () => {
+    for (const [i, id] of order.entries()) {
+      expect(order.filter(canVisit)).toEqual(order.slice(0, i + 1))
+      finish(id)
+    }
   })
   it('saves the ion engine as earned on Vesta', () => {
     finish('vesta')
