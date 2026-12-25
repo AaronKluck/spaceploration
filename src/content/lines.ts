@@ -5,7 +5,7 @@ import type { PlaceId } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'fuelStop' | 'cloudBalloon', { name: string; about: Line }> = {
+export const PART_INFO: Record<PartKind | 'fuelStop', { name: string; about: Line }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
@@ -25,10 +25,6 @@ export const PART_INFO: Record<PartKind | 'fuelStop' | 'cloudBalloon', { name: s
   fuelStop: {
     name: 'Fuel stop',
     about: line('part-fuel-stop', 'Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?'),
-  },
-  cloudBalloon: {
-    name: 'Cloud balloon',
-    about: line('part-cloud-balloon', 'Your balloon! It floats high above Venus, with your robot inside.'),
   },
 }
 

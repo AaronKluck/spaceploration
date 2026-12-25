@@ -869,12 +869,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "part-cloud-balloon": {
-    "text": "Your balloon! It floats high above Venus, with your robot inside.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "short-venus": {
     "text": "So close! Some fuel takes us farther than other fuel. Which tanks would you pick?",
     "voice": "af_heart",
