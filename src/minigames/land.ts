@@ -1,6 +1,6 @@
 import { Fog, Scene, Vector3, type Raycaster } from 'three'
 import { LAND_LINES } from '../content/lines'
-import { places, type LandTwist, type Place, type PlaceId } from '../content/places'
+import { places, type Place, type PlaceId } from '../content/places'
 import { placeLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { play, rumble } from '../core/sound'
@@ -12,37 +12,39 @@ import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
 import { Jumper, LanderActor } from './landActors'
 import { LandCamera } from './landCamera'
+import { Cliff } from './landCliff'
 import { LandControls } from './landControls'
-import { RockActors } from './landRockActors'
-import { FIELD_EDGE, newRockField, type RockField } from './landRocks'
-import { Landing, type News } from './landRules'
+import { COLUMNS, newMaze, ROW, type Maze } from './landMaze'
+import { BUMP_CELLS, Landing, type News } from './landRules'
 import { ground, landingRing } from './landScenery'
 import { Steering } from './landSteering'
 
-/** Add ?twist=rocks to the address to try a twist on any planet. */
-const asked = new URLSearchParams(location.search).getAll('twist')
+const LEDGES = 2
+/** From the front, so the shadows on the cliff do not look like walls. */
+const SUN = new Vector3(-4, 7, 12)
+/** Add ?ledges=3 to the address to try more or fewer ledges on any planet. */
+const asked = Number(new URLSearchParams(location.search).get('ledges'))
 
 const CONFETTI = ['#ffc21f', '#e8402f', '#2f7de1', '#5fc256']
 
-/** Hold to slow down, and touch the ground gently. */
+/** Find the way down the cliff, save some fuel, and touch the ground gently. */
 export function landScreen(id: PlaceId): Screen {
   const place = places[id]
   const { world } = place
-  const field = hasTwist(place, 'rocks') ? newRockField() : undefined
-  const scene = landingSite(place, field)
-  const landing = new Landing(place.land.gravity, world.air, field)
-  const rocks = field && new RockActors(field, world.rock)
-  if (rocks) scene.add(rocks.group)
+  const maze = newMaze(asked || place.land.ledges || LEDGES)
+  const scene = landingSite(place, maze)
+  const cliff = new Cliff(maze, world)
+  const landing = new Landing(place.land.gravity, world.air, maze)
   const lander = new LanderActor()
   const buddy = new Jumper(world.weight)
   const puffs = new Puffs(110)
   const dust = [world.ground, world.rock, '#ffffff']
-  scene.add(lander.group, buddy.body, puffs.mesh)
-  const view = new LandCamera(field && FIELD_EDGE)
-  const controls = new LandControls(place, press, !!field)
-  const steering = field && new Steering(landing, (screenX) => view.placeAt(screenX))
+  scene.add(cliff.group, lander.group, buddy.body, puffs.mesh)
+  const view = new LandCamera()
+  const controls = new LandControls(place, press)
+  const steering = new Steering(landing, view.placeAt, controls.fire)
   later(500, () => say(placeLines(id).land))
-  if (field) later(5300, () => landing.hovering && say(LAND_LINES.rocks))
+  later(5300, () => landing.mode === 'ready' && say(LAND_LINES.look))
 
   function press(down: boolean): void {
     show(landing.press(down))
@@ -51,8 +53,8 @@ export function landScreen(id: PlaceId): Screen {
   function show(news?: News): void {
     if (!news) return
     if (news === 'chuteGood' || news === 'chuteLate') openChute(news)
-    if (news === 'tooFast') bounce(news)
-    if (news === 'hitRock') crash()
+    if (news === 'bump') bump()
+    if (news === 'noFuel' || news === 'deadEnd' || news === 'tooFast') miss(news)
     if (news === 'landed') celebrate()
     if (news === 'again') startAgain()
   }
@@ -63,22 +65,24 @@ export function landScreen(id: PlaceId): Screen {
     say(LAND_LINES[news])
   }
 
-  function bounce(news: 'tooFast' | 'hitRock'): void {
+  function bump(): void {
+    cliff.knock(landing.x, landing.height + 1, BUMP_CELLS)
+    play('crunch')
+    say(LAND_LINES.bump)
+  }
+
+  function miss(news: 'noFuel' | 'deadEnd' | 'tooFast'): void {
+    cliff.knock(landing.x, landing.height + 1, 0)
     lander.tumble()
     kickUpDust()
     play('boing')
     say(LAND_LINES[news])
   }
 
-  function crash(): void {
-    rocks?.shatter()
-    play('crunch')
-    bounce('hitRock')
-  }
-
   function startAgain(): void {
     lander.reset()
-    rocks?.sweepUp()
+    cliff.showWay(landing.hint)
+    if (landing.hint.length) say(LAND_LINES.hint)
   }
 
   function celebrate(): void {
@@ -86,7 +90,7 @@ export function landScreen(id: PlaceId): Screen {
     puffs.burst(new Vector3(landing.x, 3, 0), 30, 6, 0.35, CONFETTI, 1.6)
     buddy.climbOut(landing.x)
     controls.finish()
-    rocks?.finish()
+    cliff.finish()
     remember(save.landed, id)
     play('fanfare')
     say(placeLines(id).landed)
@@ -111,40 +115,39 @@ export function landScreen(id: PlaceId): Screen {
       if (buddy.touchedBy(ray) && buddy.jump()) play('boing')
     },
     update(dt) {
-      steering?.update()
       show(landing.update(dt))
       lander.update(landing, dt)
       if (buddy.update(dt)) puffs.burst(buddy.body.position, 8, 1.2, 0.3, dust)
       if (landing.firing && landing.height < 5) blowDust()
       rumble(landing.firing ? 0.45 : 0)
-      controls.update(landing)
       view.update(landing, buddy.height, dt)
-      rocks?.update(dt)
-      if (field) controls.follow(view.screenAt(landing.x))
+      controls.update(landing, view.screenAt(COLUMNS[landing.column]))
+      cliff.update(dt)
       puffs.update(dt)
     },
     dispose() {
-      steering?.dispose()
+      steering.dispose()
       rumble(0)
       quiet()
     },
   }
 }
 
-const hasTwist = ({ land }: Place, twist: LandTwist): boolean => asked.includes(twist) || !!land.twists?.includes(twist)
-
-function landingSite({ id, world }: Place, field?: RockField): Scene {
+function landingSite({ id, world }: Place, { rows, ring }: Maze): Scene {
   const { scene } = sceneIn(world.sky, 400)
-  light(scene, 9)
-  if (world.haze) scene.fog = new Fog(world.haze, 30, 260)
+  const middle = (rows * ROW) / 2
+  const sun = light(scene, middle + 9, SUN)
+  sun.position.y += middle
+  sun.target.position.y = middle
+  if (world.haze) scene.fog = new Fog(world.haze, 60, 260)
   if (world.earthInSky) {
     const earth = planet('earth').group
     earth.scale.setScalar(5)
-    earth.position.set(17, 27, -60)
+    earth.position.set(24, 27, -60)
     scene.add(earth)
   }
   const target = landingRing()
-  target.position.x = field?.ring ?? 0
-  scene.add(ground(id, world, !!field), target)
+  target.position.x = COLUMNS[ring]
+  scene.add(ground(id, world), target)
   return scene
 }

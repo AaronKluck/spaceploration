@@ -4,14 +4,14 @@ import type { PlaceId, World } from '../content/places'
 import { once } from '../core/once'
 import { COLORS, drum, paint, solid } from '../world/paint'
 import { heightAt, stones, terrain, type Terrain } from '../world/terrain'
-import { RING } from './landRocks'
 
 const GOLD = '#c4862a'
+export const RING = 2.3
 const CRATERS = [[-6, -4, 1.8], [6.5, -7, 2.6], [-11, -14, 3.6], [13, -16, 3], [5.4, 3.6, 0.8], [-5, 3.4, 0.7], [0, -22, 4.4], [-24, -34, 7], [21, -30, 5]]
 const HILLS = [[-24, -52, 6, 11], [-4, -84, 9, 17], [22, -70, 8, 13], [48, -54, 7, 14], [76, -40, 8, 14], [-58, -50, 8, 14]]
 
-/** Half of how deep the flat strip is, from front to back. */
-const STRIP = 2
+/** Half of how deep the flat strip below the cliff is, from front to back. */
+const STRIP = 3
 
 /** Eight flat sides, one of them facing us. */
 const eightSided = (top: number, bottom: number, tall: number, y: number): BufferGeometry =>
@@ -59,16 +59,16 @@ function leg(turn: number): Group {
   return g
 }
 
-/** Cratered ground with hills far away. `strip` keeps a wide strip flat, for rocks and steering. Built once for each world. */
-export const ground = (id: PlaceId, world: World, strip: boolean): Group => once(`ground-${id}-${strip}`, () => makeGround(world, strip))
+/** Cratered ground with hills far away, and a flat strip for the cliff to stand on. Built once for each world. */
+export const ground = (id: PlaceId, world: World): Group => once(`ground-${id}`, () => makeGround(world))
 
-function makeGround({ ground: soil, rock }: World, strip: boolean): Group {
+function makeGround({ ground: soil, rock }: World): Group {
   const land: Terrain = {
     soil,
     rock,
-    craters: CRATERS.map(([x, z, r]) => ({ x, z, r })).filter(({ z, r }) => !strip || Math.abs(z) > r * 1.9 + STRIP),
+    craters: CRATERS.map(([x, z, r]) => ({ x, z, r })).filter(({ z, r }) => Math.abs(z) > r * 1.9 + STRIP),
     hills: (x, z) => HILLS.reduce((sum, [hx, hz, tall, wide]) => sum + tall * Math.exp(-((x - hx) ** 2 + (z - hz) ** 2) / wide ** 2), 0),
-    flat: strip ? 8 : 3.4,
+    flat: 8,
     width: 420,
   }
   const g = new Group()
@@ -76,7 +76,7 @@ function makeGround({ ground: soil, rock }: World, strip: boolean): Group {
     const r = 3.7 + Math.random() ** 1.7 * 40
     const a = Math.random() * Math.PI * 2
     at.set(Math.cos(a) * r, 0, Math.sin(a) * r)
-    if (strip) at.z += Math.sign(at.z) * STRIP
+    at.z += Math.sign(at.z) * STRIP
     at.y = heightAt(land, at.x, at.z)
   })
   g.add(terrain(land), rocks)

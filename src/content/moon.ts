@@ -65,6 +65,7 @@ export const moon: Place = {
   },
   land: {
     gravity: 1.6,
+    ledges: 1,
     intro: 'Hold the button to fire your rocket and slow down. Land gently!',
     landed: 'Perfect landing! Tap the astronaut to jump. On the Moon, you can jump super high!',
   },

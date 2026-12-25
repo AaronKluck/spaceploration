@@ -1,130 +1,124 @@
 import { describe, expect, it } from 'vitest'
 import { places } from '../content/places'
-import { FIELD_EDGE, newRockField, RING, smashRocks } from './landRocks'
-import { jumpOff, Landing } from './landRules'
+import { nearestColumn, newMaze, wayFrom } from './landMaze'
+import { dice, follow, FRAME, guess, nearestHoles, playRound } from './landPlayers'
+import { jumpOff, Landing, type News } from './landRules'
 
-const FRAME = 1 / 60
+const ROUNDS = 100
+/** How often a player lands, from 0 to 1. */
+const rate = (play: () => string, rounds = ROUNDS) => Array.from({ length: rounds }, play).filter((news) => news === 'landed').length / rounds
 
-/** Plays one whole try, and tells how it ended and how long it took. */
-function play(landing: Landing, brake: (l: Landing) => boolean) {
-  for (let seconds = 0; seconds < 90; seconds += FRAME) {
-    if (brake(landing) !== landing.firing) landing.press(!landing.firing)
-    const news = landing.update(FRAME)
-    if (news === 'landed' || news === 'tooFast') return { news, seconds }
-  }
-  return { news: 'never', seconds: 90 }
-}
+const worlds = [
+  ...Object.values(places).map(({ name, land, world }) => ({ name, gravity: land.gravity, air: world.air })),
+  { name: 'an asteroid', gravity: 1.2, air: false },
+  { name: 'a place with almost no gravity', gravity: 0.02, air: false },
+]
 
-const never = () => false
-/** Slows down near the ground, like someone watching the bar. */
-const careful = (l: Landing) => l.height < 9 && l.speed > l.safeSpeed * 0.7
-const wait = (l: Landing, news: string) => {
-  for (let i = 0; i < 6000; i++) if (l.update(FRAME) === news) return
-  throw new Error(`never: ${news}`)
-}
-
-describe.each(Object.values(places))('landing on $name', ({ land, world }) => {
-  const start = () => new Landing(land.gravity, world.air)
-
-  it('works for someone who slows down', () => {
-    expect(play(start(), careful).news).toBe('landed')
-  })
-
-  it('bounces someone who never slows down, then lets them try again from the top', () => {
-    const landing = start()
-    expect(play(landing, never).news).toBe('tooFast')
-    wait(landing, 'again')
-    expect(landing.height).toBe(26)
-  })
-
-  it('gets easier until even doing nothing works', () => {
-    const landing = start()
-    let misses = 0
-    while (play(landing, never).news === 'tooFast') {
-      misses++
-      wait(landing, 'again')
+describe.each(worlds)('the way down on $name', ({ gravity, air }) => {
+  describe.each([1, 2, 3])('with %i ledges', (rows) => {
+    const random = dice(rows)
+    const setUp = () => {
+      const maze = newMaze(rows, random)
+      return { maze, landing: new Landing(gravity, air, maze) }
     }
-    expect(misses).toBeLessThan(6)
+
+    it('always works for someone who plans the way', () => {
+      const plays = Array.from({ length: ROUNDS }, () => {
+        const { maze, landing } = setUp()
+        return { ...playRound(landing, follow(maze.route)), inRing: nearestColumn(landing.x) === maze.ring }
+      })
+      expect(plays.filter((p) => p.news !== 'landed' || !p.inRing || p.seconds > 25)).toEqual([])
+    })
+
+    it('nearly always works for a planner who reacts late', () => {
+      const play = () => {
+        const { maze, landing } = setUp()
+        return playRound(landing, follow(maze.route, 0.25)).news
+      }
+      expect(rate(play)).toBeGreaterThan(0.9)
+    })
+
+    it('often fails for someone who does not look ahead', () => {
+      const play = () => {
+        const { maze, landing } = setUp()
+        return playRound(landing, follow(nearestHoles(maze))).news
+      }
+      expect(rate(play)).toBeLessThan(0.75)
+    })
+
+    it.each([0, 0.15, 0.3, 0.5, 1])('usually fails when pressing at random, %f of the time', (press) => {
+      expect(rate(() => playRound(setUp().landing, guess(press, random)).news)).toBeLessThan(0.15)
+    })
+  })
+})
+
+describe('mazes', () => {
+  it('always have a way through, a turn and a trap', () => {
+    for (let i = 0; i < 300; i++) {
+      const maze = newMaze(1 + (i % 3))
+      expect(maze.route.at(-1)).toEqual({ col: maze.ring, level: 0 })
+      expect(maze.holes.every((level) => level[maze.ring])).toBe(false)
+      const top = maze.holes[maze.rows - 1]
+      const traps = top.filter((open, col) => open && !wayFrom(maze, { col, level: maze.rows - 1 }).length)
+      expect(traps.length).toBeGreaterThan(0)
+    }
   })
 })
 
 describe('landing', () => {
+  const wait = (landing: Landing, news: News) => {
+    for (let i = 0; i < 6000; i++) if (landing.update(FRAME) === news) return
+    throw new Error(`never: ${news}`)
+  }
+  const start = (air = false) => {
+    const landing = new Landing(1.6, air, newMaze(2))
+    landing.press(true)
+    landing.press(false)
+    return landing
+  }
+
+  it('waits for him to look before he presses Go', () => {
+    const landing = new Landing(1.6, false, newMaze(2))
+    const { height } = landing
+    for (let i = 0; i < 600; i++) landing.update(FRAME)
+    expect(landing.height).toBe(height)
+  })
+
   it('opens the parachute when asked, or by itself if he forgets', () => {
-    const [asked, forgot] = [new Landing(2.6, true), new Landing(2.6, true)]
-    expect(asked.press(true)).toBeUndefined()
-    while (asked.height > 20) asked.update(FRAME)
+    const [asked, forgot] = [start(true), start(true)]
+    while (!asked.canOpenChute) asked.update(FRAME)
     expect(asked.press(true)).toBe('chuteGood')
     wait(forgot, 'chuteLate')
-    expect(forgot.height).toBeGreaterThan(14)
   })
 
-  it('stays a game where there is almost no gravity', () => {
-    expect(play(new Landing(0.02, false), never)).toMatchObject({ news: 'tooFast' })
-    const { news, seconds } = play(new Landing(0.02, false), careful)
-    expect(news).toBe('landed')
-    expect(seconds).toBeLessThan(20)
-  })
-
-  it('never lets the engine push him back into space', () => {
-    const landing = new Landing(0.02, false)
+  it('takes fuel for burning and for bumps, and then goes back to the top', () => {
+    const landing = start()
     landing.press(true)
-    for (let i = 0; i < 6000; i++) landing.update(FRAME)
-    expect(landing.height).toBeLessThan(26)
+    for (let i = 0; i < 60; i++) landing.update(FRAME)
     landing.press(false)
-    expect(play(landing, careful).seconds).toBeLessThan(20)
-  })
-})
-
-describe('rocks', () => {
-  const fields = Array.from({ length: 200 }, () => newRockField())
-  const clearAt = (field: (typeof fields)[number], x: number) => !smashRocks(structuredClone(field), x, 0)
-
-  it('leave a clear ring, and cover everything else, including the way straight down', () => {
-    for (const field of fields) {
-      expect(clearAt(field, field.ring)).toBe(true)
-      expect(clearAt(field, field.start)).toBe(false)
-      for (let x = -FIELD_EDGE + 1; x < FIELD_EDGE - 1; x += 0.1) {
-        if (Math.abs(x - field.ring) > RING) expect(clearAt(field, x)).toBe(false)
-      }
-    }
+    expect(landing.cells).toBe(landing.tank - 2)
+    const straightDown = new Landing(1.6, false, { ...newMaze(1), holes: [[false, false, false]] })
+    straightDown.press(true)
+    wait(straightDown, 'bump')
+    expect(straightDown.cells).toBe(straightDown.tank - 2)
+    wait(straightDown, 'deadEnd')
+    wait(straightDown, 'again')
+    expect(straightDown.mode).toBe('ready')
   })
 
-  it('smash, so the same spot is clear next time', () => {
-    for (const field of fields) {
-      expect(smashRocks(field, field.start, 0)).toBe(true)
-      expect(clearAt(field, field.start)).toBe(true)
-    }
-  })
-
-  it.each(Object.values(places))('can be missed by steering to the ring on $name', ({ land, world }) => {
-    for (let i = 0; i < 50; i++) {
-      const field = newRockField()
-      const landing = new Landing(land.gravity, world.air, field)
-      landing.steerTo = field.ring
-      expect(play(landing, careful).news).toBe('landed')
-      expect(Math.abs(landing.x - field.ring)).toBeLessThan(0.3)
-    }
-  })
-
-  it('never stop someone who does not steer: the second try lands where the rocks were', () => {
-    for (const { land, world } of Object.values(places)) {
-      const landing = new Landing(land.gravity, world.air, newRockField())
-      wait(landing, 'hitRock')
+  it('gets easier after misses: more fuel, and lights along the way', () => {
+    const landing = start()
+    const { tank } = landing
+    const hints = [0, 1, 2].map(() => {
+      landing.press(true)
+      landing.press(true)
       wait(landing, 'again')
-      expect(play(landing, careful).news).toBe('landed')
-    }
-  })
-
-  it('can also be hit from the side', () => {
-    const field = newRockField(() => 0.9)
-    const landing = new Landing(0.8, false, field)
-    const tall = field.rocks.find((r) => r.tall > 4)!
-    landing.press(true)
-    while (landing.height > 4) landing.press(landing.update(FRAME) === undefined && landing.speed > 2)
-    landing.steerTo = tall.x
-    wait(landing, 'hitRock')
-    expect(tall.smashed).toBe(true)
-    expect(landing.height).toBeGreaterThan(1)
+      return landing.hint.length
+    })
+    expect(landing.tank).toBe(tank + 3)
+    expect(hints[0]).toBe(0)
+    expect(hints[1]).toBeGreaterThan(0)
+    expect(hints[2]).toBeGreaterThan(hints[1])
   })
 })
 

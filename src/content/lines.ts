@@ -56,8 +56,11 @@ export const MAP_LINES = {
 
 export const LAND_LINES = {
   tooFast: line('land-fast', 'Boing! Too fast. Hold the button longer to slow down!'),
-  rocks: line('land-rocks', 'Look out for the rocks! Slide your finger to steer into the yellow light.'),
-  hitRock: line('land-hit-rock', 'Crunch! You squished a rock! Slide your finger to steer into the yellow light.'),
+  look: line('land-look', 'Look first! Find a way down to the yellow ring. Slide your finger to steer. Then press Go!'),
+  bump: line('land-bump', 'Bonk! That knocked off some fuel!'),
+  noFuel: line('land-no-fuel', 'Out of fuel! Boing, back to the top! Hold the button only when you need it.'),
+  deadEnd: line('land-dead-end', 'Dead end! Boing, back to the top! Find another way down.'),
+  hint: line('land-hint', 'Follow the blue lights. They show the way!'),
   chuteGood: line('land-chute', 'Whoosh! Great parachute! Now hold the button to land gently.'),
   chuteLate: line('land-chute-late', 'Phew! It opened by itself. Now hold the button to land gently.'),
 } satisfies Record<string, Line>

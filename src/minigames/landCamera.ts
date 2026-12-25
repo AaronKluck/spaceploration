@@ -1,35 +1,30 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
-import { START_HEIGHT, type Landing } from './landRules'
+import type { Landing } from './landRules'
 
 const FIELD_OF_VIEW = 40
 /** How much of the picture's half height fits at a distance of 1. */
 const VIEW = Math.tan(MathUtils.degToRad(FIELD_OF_VIEW / 2))
+/** The cliff must always fit from side to side. */
+const SIDES = 9
 
-/** High up, it follows the lander. Close to the ground, it frames the landing spot. */
+/** Keeps the lander and everything below it in view, so he can plan. Then it frames the landing spot. */
 export class LandCamera {
-  readonly camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.1, 500)
-  private readonly look = new Vector3(0, START_HEIGHT, 0)
+  readonly camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.5, 900)
+  private readonly look = new Vector3()
   private readonly wantLook = new Vector3()
-  private distance = 15
+  private distance = 0
 
-  /** `sides` is how far to each side must stay in view, if he can steer. */
-  constructor(private readonly sides = 0) {}
-
-  update({ mode, height, x }: Landing, jump: number, dt: number): void {
-    const landed = mode === 'landed'
-    // Follow a very high jump, and back up to keep the ground in view too.
-    const high = Math.max(0, jump - 4)
-    if (landed) this.wantLook.set(x + 1, 1.7 + jump * 0.35 + high * 0.15, 0)
-    else this.wantLook.set(0, height * 0.86 + 1.6, 0)
-    this.look.lerp(this.wantLook, 1 - Math.exp(-5 * dt))
-    const near = landed ? 9 + high * 2 : 11 + Math.min(6, height * 0.5)
-    const wide = landed ? 0 : this.sides / VIEW / this.camera.aspect
-    const want = Math.max(near / MathUtils.clamp(this.camera.aspect, 0.6, 1), wide)
-    this.distance = MathUtils.damp(this.distance, want, 2.5, dt)
-    this.aim(landed ? 0 : 0.1)
+  update(landing: Landing, jump: number, dt: number): void {
+    const want = landing.mode === 'landed' ? this.frameLanded(landing.x, jump) : this.frameWay(landing.height)
+    // Start in the right place, then move smoothly.
+    const first = !this.distance
+    this.distance = first ? want : MathUtils.damp(this.distance, want, 2.5, dt)
+    this.look.lerp(this.wantLook, first ? 1 : 1 - Math.exp(-4 * dt))
+    this.camera.position.set(this.look.x, this.look.y + this.distance * 0.12, this.distance)
+    this.camera.lookAt(this.look)
   }
 
-  /** Turns a place along the ground into a spot on the screen, and back. */
+  /** Turns a place along the cliff into a spot on the screen, and back. */
   screenAt = (x: number): number => (((x - this.look.x) / this.halfWidth + 1) / 2) * innerWidth
   placeAt = (screenX: number): number => this.look.x + ((screenX / innerWidth) * 2 - 1) * this.halfWidth
 
@@ -37,10 +32,21 @@ export class LandCamera {
     return this.distance * VIEW * this.camera.aspect
   }
 
-  /** `lift` raises the picture, to keep the landing spot above the button. */
-  private aim(lift: number): void {
-    this.camera.position.set(this.look.x, this.look.y + this.distance * 0.16, this.distance)
-    this.camera.lookAt(this.look)
-    this.camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * lift, innerWidth, innerHeight)
+  /** Room is left at the top for the speech bubble, and at the bottom for the controls. */
+  private frameWay(height: number): number {
+    const tall = this.camera.aspect < 1
+    const [above, below] = tall ? [0.27, 0.25] : [0.16, 0.13]
+    const needed = Math.max(11, height + 3.5) / (1 - above - below)
+    const distance = Math.max(needed / 2, SIDES / this.camera.aspect) / VIEW
+    const all = distance * VIEW * 2
+    this.wantLook.set(0, all * (0.5 - below), 0)
+    return distance
+  }
+
+  /** Follows a very high jump, and backs up to keep the ground in view too. */
+  private frameLanded(x: number, jump: number): number {
+    const high = Math.max(0, jump - 4)
+    this.wantLook.set(x + 1, 1.7 + jump * 0.35 + high * 0.15, 0)
+    return (9 + high * 2) / MathUtils.clamp(this.camera.aspect, 0.6, 1)
   }
 }

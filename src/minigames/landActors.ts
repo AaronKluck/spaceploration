@@ -4,9 +4,9 @@ import { astronaut, parachute } from '../world/props'
 import { jumpOff, type Landing } from './landRules'
 import { landerModel } from './landScenery'
 
-const CHUTE_SIZE = 1.5
-/** The parachute floats off just before the feet come into view. */
-const CHUTE_GONE = 7
+/** A bit smaller than life, to fit through the holes. */
+const SIZE = 0.82
+const CHUTE_SIZE = 1.4
 
 /** The lander you see: it follows the rules, with fire, a parachute and a tumble when it bounces. */
 export class LanderActor {
@@ -17,10 +17,10 @@ export class LanderActor {
   private spin = 0
   private tumbled = 0
   private tilt = 0
-  private sway = 0
   private clock = 0
 
   constructor() {
+    this.group.scale.setScalar(SIZE)
     this.flame.group.position.y = 0.55
     this.chute.position.y = 2.6
     this.group.add(landerModel(), this.flame.group, this.chute)
@@ -30,30 +30,37 @@ export class LanderActor {
     this.chuteOpen = 0.01
   }
 
+  /** Spins head over heels. */
   tumble(): void {
-    this.spin = 3.4
+    this.chuteOpen = 0
+    this.spin = 9
   }
 
   reset(): void {
-    this.chuteOpen = this.spin = this.tumbled = this.sway = 0
+    this.chuteOpen = this.spin = this.tumbled = 0
   }
 
   update(landing: Landing, dt: number): void {
     this.clock += dt
-    if (landing.hovering) this.sway = Math.sin(this.clock * 1.4) * 0.25
-    this.spin *= Math.exp(-0.8 * dt)
+    const sway = landing.mode === 'ready' ? Math.sin(this.clock * 1.4) * 0.2 : 0
+    this.spin *= Math.exp(-0.6 * dt)
     this.tumbled += this.spin * dt
     // It leans into a turn.
     this.tilt = MathUtils.damp(this.tilt, landing.sideSpeed * -0.07, 8, dt)
     this.group.rotation.z = this.tumbled + this.tilt
-    this.group.position.set(landing.x + this.sway, landing.height, 0)
+    this.group.position.set(landing.x + sway, landing.height, this.inFront(landing, dt))
     this.flame.power(landing.firing ? 1 : 0)
     this.showChute(landing, dt)
   }
 
-  private showChute({ mode, height }: Landing, dt: number): void {
+  /** On the way back up, it flies in front of the cliff instead of through it. */
+  private inFront({ mode }: Landing, dt: number): number {
+    return MathUtils.damp(this.group.position.z, mode === 'bounce' ? 5 : 0, 5, dt)
+  }
+
+  private showChute({ chuteHolds }: Landing, dt: number): void {
     if (this.chuteOpen) this.chuteOpen = Math.min(1, this.chuteOpen + dt * 3)
-    this.chute.visible = this.chuteOpen > 0 && height > CHUTE_GONE && mode === 'fall'
+    this.chute.visible = this.chuteOpen > 0 && chuteHolds
     this.chute.scale.setScalar(CHUTE_SIZE * Math.max(0.01, this.chuteOpen))
   }
 }
@@ -74,7 +81,7 @@ export class Jumper {
 
   climbOut(x: number): void {
     this.body.visible = true
-    this.body.position.set(x + 2.1, 0, 1.6)
+    this.body.position.set(x + 1.7, 0, 2)
   }
 
   touchedBy = (ray: Raycaster): boolean => this.body.visible && ray.intersectObject(this.body, true).length > 0
