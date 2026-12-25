@@ -182,6 +182,15 @@ export const DIG_LINES = {
   empty: line('dig-empty', 'Uh-oh! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!'),
 } satisfies Record<string, Line>
 
+/** For puzzles that can be won again in a harder way. */
+export const PUZZLE_STAR_LINES = {
+  first: line('puzzle-stars-first', 'You won a star too! Want to try a trickier one, for more stars?'),
+  pick: line('puzzle-stars-pick', 'How many stars do you want to play for? More stars are trickier!'),
+  more: line('puzzle-stars-more', 'Two stars! Can you get the last one, too?'),
+  all: line('puzzle-stars-all', 'Three stars! You won them all! You are a real puzzle master!'),
+  again: line('puzzle-stars-again', 'You did it again! Hooray!'),
+} satisfies Record<string, Line>
+
 /** Bouncing sunlight into a dark crater. */
 export const MIRROR_LINES = {
   place: line('mirror-place', 'See the thin light? Tap a square on it to put down a mirror. Tap again to turn it!'),

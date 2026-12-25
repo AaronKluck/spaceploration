@@ -76,6 +76,11 @@ export interface Prize {
   /** How what he did becomes the reward. */
   steps: string[]
   source: string
+  /**
+   * What the puzzle is like for one star, two stars and three stars, each harder than the one before. One star already
+   * earns the prize. Leave it out if there is only one way to play.
+   */
+  levels?: readonly unknown[]
 }
 
 export interface DigRules extends Prize {

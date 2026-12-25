@@ -1,4 +1,5 @@
 import { thumbnail } from '../builder/thumbnails'
+import { PUZZLE_STAR_LINES } from '../content/lines'
 import type { Prize, Sight } from '../content/place'
 import { puzzleLines } from '../content/script'
 import { el } from '../core/dom'
@@ -7,32 +8,46 @@ import { go } from '../core/router'
 import { play } from '../core/sound'
 import { say, speakingTime } from '../narration/narrator'
 import { remember, save } from '../save/save'
+import { mostStarsAt, starsAt, winStarsAt } from './puzzleStars'
+import { starButton, starRow } from './starPicker'
 
-/** The end of every puzzle: keeps the prize, shows it, and tells its story line by line. `ui` is the puzzle's own screen. */
-export function givePrize(ui: HTMLElement, place: Sight, prize: Prize, wonAgain: string): void {
+/**
+ * The end of every puzzle: keeps the prize and the stars he played for, and shows them. The first star also tells the
+ * story of the prize, line by line. `ui` is the puzzle's own screen.
+ */
+export function givePrize(ui: HTMLElement, place: Sight, prize: Prize, wonAgain: string, stars = 1): void {
   const isNew = !save.earned.includes(prize.reward)
+  const isMore = winStarsAt(place.id, stars)
   remember(save.earned, prize.reward)
   play('fanfare')
+  if (stars > 1) return showStars(ui, place, isMore ? `${stars} stars!` : wonAgain, isMore)
   const lines = prize.steps.map((text) => el('li', {}, text))
   const picture = el('img')
   picture.src = thumbnail(prize.reward)
   picture.alt = ''
-  ui.append(
-    el(
-      'section',
-      { class: 'panel reward', 'data-reward': prize.reward },
-      el('h2', {}, isNew ? `You earned: ${prize.rewardName}!` : wonAgain),
-      picture,
-      el('ol', {}, ...lines),
-      el('button', { class: 'big go', onclick: () => go({ name: 'place', id: place.id }) }, 'Keep exploring!'),
-    ),
-  )
+  const title = isNew ? `You earned: ${prize.rewardName}!` : wonAgain
+  ui.append(el('section', { class: 'panel reward', 'data-reward': prize.reward }, el('h2', {}, title), picture, el('ol', {}, ...lines), ...nextButtons(place)))
   tell(place, lines, 0)
+}
+
+/** He has the prize already, so this is all about the stars. */
+function showStars(ui: HTMLElement, place: Sight, title: string, isMore: boolean): void {
+  ui.append(el('section', { class: 'panel reward' }, el('h2', {}, title), starRow(place.id), ...nextButtons(place)))
+  const { again, all, more } = PUZZLE_STAR_LINES
+  say(!isMore ? again : hasMore(place) ? more : all)
+}
+
+const hasMore = ({ id }: Sight): boolean => starsAt(id) < mostStarsAt(id)
+
+function nextButtons(place: Sight): HTMLElement[] {
+  const leave = el('button', { class: 'big go', onclick: () => go({ name: 'place', id: place.id }) }, 'Keep exploring!')
+  if (!hasMore(place)) return [leave]
+  return [el('div', { class: 'next' }, starButton(place.id, starsAt(place.id) + 1), leave)]
 }
 
 /** Each line lights up while it is read out. */
 function tell(place: Sight, lines: HTMLElement[], i: number): void {
-  if (i >= lines.length) return
+  if (i >= lines.length) return void (hasMore(place) && say(PUZZLE_STAR_LINES.first))
   const step = puzzleLines(place)!.steps[i]
   lines[i].classList.add('on')
   say(step)

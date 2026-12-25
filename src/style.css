@@ -1330,6 +1330,106 @@ body.dragging * {
   }
 }
 
+/* ---------- Stars for playing a puzzle in a harder way ---------- */
+
+.star-row {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 10px;
+  vertical-align: -5px;
+}
+
+.star-row .line-icon,
+.reward .next .line-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.star-picker {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.star-picker button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 72px;
+}
+
+/* White would not stand out on the card. */
+.star-picker button:not(.go) {
+  background: #d9e9ff;
+  box-shadow: 0 5px 0 #9dbbe6;
+}
+
+.star-picker button:disabled {
+  opacity: 0.5;
+}
+
+.star-picker .star.empty .line-icon,
+.reward .next .star.empty .line-icon {
+  fill: rgb(255 255 255 / 0.65);
+}
+
+/* A phone held sideways: the stars need the room of the buttons below them. */
+@media (max-height: 480px) {
+  .place:has(.card:not([hidden]) .star-picker) .corner {
+    display: none;
+  }
+
+  .place .card:has(.star-picker) {
+    top: 84px;
+    gap: 4px;
+    max-height: calc(100vh - 94px);
+  }
+
+  .star-picker {
+    gap: 9px;
+  }
+
+  .star-picker button {
+    min-height: 54px;
+  }
+}
+
+.reward > .star-row {
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+
+.reward > .star-row .line-icon {
+  width: min(96px, 20vw);
+  height: min(96px, 20vw);
+}
+
+.reward > .star-row .star {
+  animation: arrive-star 0.5s backwards cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+
+.reward > .star-row .star:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.reward > .star-row .star:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.reward .next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.reward .next button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 /* ---------- The prize at the end of every puzzle ---------- */
 
 .reward {

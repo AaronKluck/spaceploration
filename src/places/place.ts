@@ -1,11 +1,13 @@
 import { hasGround, places, type Fact, type PlaceId, type Sight } from '../content/places'
-import { HUNT_LINES, MAP_LINES } from '../content/lines'
+import { HUNT_LINES, MAP_LINES, PUZZLE_STAR_LINES } from '../content/lines'
 import { puzzleWords } from '../content/puzzleWords'
 import { clueLine, factLine, placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
 import { go, type Route } from '../core/router'
 import { play } from '../core/sound'
+import { mostStarsAt } from '../minigames/puzzleStars'
+import { starPicker, starRow } from '../minigames/starPicker'
 import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { finished, moonsOf } from '../travel/goals'
@@ -201,16 +203,30 @@ export function placeScreen(id: PlaceId): Screen {
   const done = !!place.puzzle && finished(id)
   const button = (words: string, route: Route, big = true) => el('button', { class: big ? 'big go' : '', onclick: () => go(route) }, words)
 
+  /** If there are stars to win, he first picks how tricky it should be. */
+  function playAgain(words: string): HTMLButtonElement {
+    if (mostStarsAt(id) === 1) return button(words, { name: 'puzzle', id }, false)
+    return el('button', { onclick: pickStars }, words, starRow(id))
+  }
+
+  function pickStars(): void {
+    play('tap')
+    globe.aside = true
+    card.open('How tricky?', starPicker(id))
+    camera.show('card')
+    say(PUZZLE_STAR_LINES.pick)
+  }
+
   function nextButtons(): (Node | false | undefined)[] {
     const words = place.puzzle && puzzleWords(place.puzzle)
     if (!hasGround(place)) {
       return [
-        words && button(done ? words.again : words.first, { name: 'puzzle', id }, !done),
+        words && (done ? playAgain(words.again) : button(words.first, { name: 'puzzle', id })),
         moonsOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id }),
       ]
     }
     return [
-      done && button(words!.again, { name: 'puzzle', id }, false),
+      done && playAgain(words!.again),
       button(save.landed.includes(id) ? 'Land again' : 'Land!', { name: 'land', id }, !done),
       done && button('Where next?', { name: 'map', around: place.moonOf }),
     ]

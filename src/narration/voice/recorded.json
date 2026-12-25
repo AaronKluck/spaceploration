@@ -1732,5 +1732,35 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "puzzle-stars-first": {
+    "text": "You won a star too! Want to try a trickier one, for more stars?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-stars-pick": {
+    "text": "How many stars do you want to play for? More stars are trickier!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-stars-more": {
+    "text": "Two stars! Can you get the last one, too?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-stars-all": {
+    "text": "Three stars! You won them all! You are a real puzzle master!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-stars-again": {
+    "text": "You did it again! Hooray!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

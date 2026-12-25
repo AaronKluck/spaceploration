@@ -23,7 +23,7 @@ import { givePrize } from './prize'
 const HOLD = 1100
 
 /** Stand the mirrors so that one flash of sunlight touches all the ice, before the flashes run out. */
-export function mirrorScreen(place: Place, rules: MirrorRules): Screen {
+export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): Screen {
   const { id, world } = place
   const { scene } = sceneIn(world.sky, 250)
   scene.environmentIntensity *= 0.8
@@ -158,7 +158,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules): Screen {
 
   function celebrate(): void {
     panel.hideTools()
-    givePrize(panel.ui, place, rules, 'You lit up all the ice!')
+    givePrize(panel.ui, place, rules, 'You lit up all the ice!', stars)
   }
 
   /** The ice steams, the mirrors go crazy, and then he gets to see how it could have gone. */

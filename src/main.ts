@@ -23,7 +23,7 @@ setRoutes({
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   land: (r) => landScreen(r.id),
-  puzzle: (r) => puzzleScreen(r.id),
+  puzzle: (r) => puzzleScreen(r.id, r.stars),
 })
 
 setUpSoundButton()

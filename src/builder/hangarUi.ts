@@ -1,6 +1,6 @@
 import { PART_INFO } from '../content/lines'
 import { places, type RocketGoal, type Sight } from '../content/places'
-import { el, icon } from '../core/dom'
+import { el, icon, star } from '../core/dom'
 import { followPress } from '../core/engine'
 import { go } from '../core/router'
 import { lacking } from './advice'
@@ -29,7 +29,7 @@ export class HangarUi {
   readonly root: HTMLElement
   private readonly buttons: Map<PartKind, HTMLButtonElement>
   private readonly fill = el('div', { class: 'range-fill' })
-  private readonly stars = Array.from({ length: MOST_STARS }, star)
+  private readonly stars = Array.from({ length: MOST_STARS }, () => star())
   private readonly rangeBox: HTMLElement
   private readonly helpButton: HTMLButtonElement
   private readonly rocketRoom = el('div', { class: 'rocket-room' })
@@ -125,7 +125,7 @@ export class HangarUi {
   }
 
   celebrate(won: number): void {
-    const stars = Array.from({ length: won }, star)
+    const stars = Array.from({ length: won }, () => star())
     this.root.append(el('div', { class: 'stars won' }, ...stars))
   }
 
@@ -159,8 +159,6 @@ export class HangarUi {
     this.root.classList.toggle('can-skip', canSkip)
   }
 }
-
-const star = (): HTMLElement => el('i', { class: 'star' }, icon('star'))
 
 function partButton(kind: PartKind, actions: Actions): HTMLButtonElement {
   const picture = el('img')
