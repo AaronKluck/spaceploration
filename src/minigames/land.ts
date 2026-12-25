@@ -1,240 +1,142 @@
-import { Fog, Group, MathUtils, PerspectiveCamera, Vector3, type Raycaster } from 'three'
+import { Fog, MathUtils, PerspectiveCamera, Scene, Vector3, type Raycaster } from 'three'
 import { LAND_LINES } from '../content/lines'
-import { places, type PlaceId } from '../content/places'
+import { places, type PlaceId, type World } from '../content/places'
 import { placeLines } from '../content/script'
-import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
-import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
 import { quiet, say } from '../narration/narrator'
 import { remember, save } from '../save/save'
-import { Flame, Puffs } from '../world/effects'
-import { astronaut, parachute } from '../world/props'
-import { planet } from '../world/planets'
+import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
+import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
-import { ground, landerModel } from './landScenery'
+import { Jumper, LanderActor } from './landActors'
+import { LandControls } from './landControls'
+import { Landing, START_HEIGHT, type News } from './landRules'
+import { ground } from './landScenery'
 
-const START_HEIGHT = 26
-const CHUTE_GREEN = { from: 23, to: 15 }
-const THRUST = 5.2
-const GAUGE_TOP = 9
-/** The lander hovers this long the first time, while the instructions are read out. */
-const HOVER_SECONDS = 5
-
-type Mode = 'chute' | 'fall' | 'bounce' | 'landed'
+const CONFETTI = ['#ffc21f', '#e8402f', '#2f7de1', '#5fc256']
 
 /** Hold to slow down, and touch the ground gently. */
 export function landScreen(id: PlaceId): Screen {
   const place = places[id]
-  const { world, land: rules } = place
-  const { scene } = sceneIn(world.sky, 400)
-  const camera = new PerspectiveCamera(40, 1, 0.1, 500)
-  light(scene, 9)
-  if (world.earthInSky) {
-    const earth = planet('earth')
-    earth.group.scale.setScalar(5)
-    earth.group.position.set(17, 27, -60)
-    scene.add(earth.group)
-  }
-  if (world.haze) scene.fog = new Fog(world.haze, 30, 260)
-  scene.add(ground(id, world))
-
-  const lander = new Group()
-  lander.add(landerModel())
-  const flame = new Flame(1.1)
-  flame.group.position.y = 0.55
-  const canopy = parachute()
-  canopy.position.y = 2.6
-  canopy.scale.setScalar(1.5)
-  lander.add(flame.group, canopy)
-  scene.add(lander)
-  const buddy = astronaut()
-  buddy.visible = false
-  scene.add(buddy)
+  const { world } = place
+  const scene = landingSite(id, world)
+  const landing = new Landing(place.land.gravity, world.air)
+  const lander = new LanderActor()
+  const buddy = new Jumper(world.weight)
   const puffs = new Puffs(110)
-  scene.add(puffs.mesh)
-  const dust = [world.ground, world.rock, '#ffffff']
-
-  let mode: Mode = 'fall'
-  let height = START_HEIGHT
-  let speed = 0
-  let firing = false
-  let misses = 0
-  let clock = 0
-  let jump = 0
-  let jumpSpeed = 0
-  let chuteSize = 0
-  let hover = HOVER_SECONDS
-
-  /** Every miss makes the next try a bit easier. */
-  const safeSpeed = () => 2.6 + misses * 0.9
-  const gravity = () => rules.gravity * Math.max(0.55, 1 - misses * 0.12)
-
-  const needle = el('div', { class: 'needle' })
-  const gauge = el('div', { class: 'gauge' }, el('span', { class: 'fast' }, 'Too fast'), el('span', { class: 'slow' }, 'Just right'), needle)
-  const fire = el('button', { class: 'big go fire' }, 'Hold to slow down')
-  const digButton = el('button', { class: 'big go', onclick: () => go({ name: 'dig', id }) }, `Dig for ${place.dig.treasure.name}!`)
-  const corner = el('div', { class: 'corner' }, digButton)
-  corner.hidden = true
-  const ui = el(
-    'div',
-    { class: 'screen land' },
-    el('button', { class: 'round top-left', label: `Back to ${place.name}`, onclick: () => go({ name: 'place', id }) }, icon('back')),
-    gauge,
-    fire,
-    corner,
-  )
-  fire.addEventListener('pointerdown', () => press(true))
-  fire.addEventListener('keydown', (e) => {
-    if (e.code !== 'Space' && e.code !== 'Enter') return
-    e.preventDefault()
-    if (!e.repeat) press(true)
-  })
-  fire.addEventListener('keyup', () => press(false))
-  fire.addEventListener('contextmenu', (e) => e.preventDefault())
-
-  function start(): void {
-    mode = world.air ? 'chute' : 'fall'
-    height = START_HEIGHT
-    speed = world.air ? 3.2 : 1
-    chuteSize = 0
-    lander.rotation.set(0, 0, 0)
-    lander.position.x = 0
-    fire.textContent = world.air ? 'Open parachute!' : 'Hold to slow down'
-  }
+  scene.add(lander.group, buddy.body, puffs.mesh)
+  const view = new LandCamera()
+  const controls = new LandControls(place, press)
+  later(500, () => say(placeLines(id).land))
 
   function press(down: boolean): void {
-    if (down && mode === 'fall') hover = 0
-    if (mode === 'chute') {
-      if (down && height < CHUTE_GREEN.from) openChute(true)
-      return
-    }
-    firing = down && mode === 'fall'
-    fire.classList.toggle('down', firing)
+    show(landing.press(down))
   }
 
-  function openChute(onTime: boolean): void {
-    mode = 'fall'
-    speed = 2.4
-    chuteSize = 0.01
+  function show(news?: News): void {
+    if (!news) return
+    if (news === 'chuteGood' || news === 'chuteLate') openChute(news)
+    if (news === 'tooFast') bounce(news)
+    if (news === 'landed') celebrate()
+    if (news === 'again') lander.reset()
+  }
+
+  function openChute(news: 'chuteGood' | 'chuteLate'): void {
+    lander.openChute()
     play('puff')
-    say(onTime ? LAND_LINES.chuteGood : LAND_LINES.chuteLate)
-    fire.textContent = 'Hold to slow down'
+    say(LAND_LINES[news])
   }
 
-  function touchDown(): void {
-    height = 0
-    firing = false
-    fire.classList.remove('down')
-    puffs.burst(new Vector3(0, 0.2, 0), 26, 3.4, 0.7, dust)
-    if (speed <= safeSpeed()) return succeed()
-    misses++
-    mode = 'bounce'
-    clock = 0
-    speed = -Math.min(6, speed * 0.8)
+  function bounce(news: 'tooFast'): void {
+    lander.tumble()
+    kickUpDust()
     play('boing')
-    say(LAND_LINES.tooFast)
+    say(LAND_LINES[news])
   }
 
-  function succeed(): void {
-    mode = 'landed'
+  function celebrate(): void {
+    kickUpDust()
+    puffs.burst(new Vector3(0, 3, 0), 30, 6, 0.35, CONFETTI, 1.6)
+    buddy.climbOut(0)
+    controls.finish()
     remember(save.landed, id)
     play('fanfare')
     say(placeLines(id).landed)
-    buddy.visible = true
-    buddy.position.set(2.1, 0, 1.6)
-    gauge.hidden = fire.hidden = true
-    corner.hidden = false
-    puffs.burst(new Vector3(0, 3, 0), 30, 6, 0.35, ['#ffc21f', '#e8402f', '#2f7de1', '#5fc256'], 1.6)
   }
 
-  function hop(): void {
-    if (jump > 0) return
-    play('boing')
-    // A real jump leaves the ground at the same speed everywhere. Gravity does the rest.
-    jumpSpeed = 3.1
-    jump = 0.001
+  function kickUpDust(): void {
+    puffs.burst(new Vector3(0, 0.2, 0), 26, 3.4, 0.7, [world.ground, world.rock, '#ffffff'])
   }
 
-  start()
-  later(500, () => say(placeLines(id).land))
-
-  const look = new Vector3(0, START_HEIGHT, 0)
-  const wantLook = new Vector3()
-  let distance = 15
+  /** The engine blows dust around when it is close to the ground. */
+  function blowDust(): void {
+    const off = () => Math.random() - 0.5
+    puffs.add(new Vector3(off() * 2, 0.2, off() * 2), new Vector3(off() * 5, 0.8, off() * 5), 0.5, 1, world.ground)
+  }
 
   return {
     scene,
-    camera,
-    ui,
+    camera: view.camera,
+    ui: controls.ui,
     hold: press,
     tap(ray: Raycaster) {
-      if (mode === 'landed' && ray.intersectObject(buddy, true).length) hop()
+      if (buddy.touchedBy(ray) && buddy.jump()) play('boing')
     },
     update(dt) {
-      clock += dt
-      hover -= dt
-      if (hover > 0) lander.position.x = Math.sin(clock * 1.4) * 0.25
-      else if (mode === 'chute') {
-        speed = Math.min(7, speed + 1.2 * dt)
-        height -= speed * dt
-        const green = height < CHUTE_GREEN.from
-        fire.classList.toggle('hint', green)
-        if (height < CHUTE_GREEN.to) openChute(false)
-      } else if (mode === 'fall') {
-        fire.classList.remove('hint')
-        const pull = gravity() * (canopy.visible && height > 9 ? 0.25 : 1)
-        speed += (pull - (firing ? THRUST : 0)) * dt
-        // Never shoot back up into space.
-        speed = Math.max(speed, height > START_HEIGHT - 2 ? 0.4 : -1.2)
-        height -= speed * dt
-        if (firing && height < 5) puffs.add(new Vector3((Math.random() - 0.5) * 2, 0.2, (Math.random() - 0.5) * 2), new Vector3((Math.random() - 0.5) * 5, 0.8, (Math.random() - 0.5) * 5), 0.5, 1, world.ground)
-        if (height <= 0) touchDown()
-      } else if (mode === 'bounce') {
-        speed += 4 * dt
-        height = Math.max(0, height - speed * dt)
-        if (height === 0 && speed > 0) speed *= -0.45
-        lander.rotation.z += dt * 3.4 * Math.exp(-clock * 0.8)
-        if (clock > 3.2) start()
-      }
-
-      if (canopy.visible || chuteSize) chuteSize = world.air && chuteSize ? Math.min(1, chuteSize + dt * 3) : 0
-      // The parachute lets go near the ground.
-      canopy.visible = chuteSize > 0 && height > 7 && mode === 'fall'
-      canopy.scale.setScalar(1.5 * Math.max(0.01, chuteSize))
-      lander.position.y = height
-      flame.power(firing ? 1 : 0)
-      rumble(firing ? 0.45 : 0)
-
-      if (buddy.visible) {
-        if (jump > 0) {
-          jumpSpeed -= 9.8 * world.weight * dt
-          jump = Math.max(0, jump + jumpSpeed * dt)
-          if (jump === 0) puffs.burst(buddy.position, 8, 1.2, 0.3, dust)
-        }
-        buddy.position.y = jump
-        buddy.rotation.y = 0.2 + Math.sin(clock * 1.2) * 0.25
-      }
-
-      gauge.style.setProperty('--safe', `${(1 - safeSpeed() / GAUGE_TOP) * 100}%`)
-      needle.style.top = `${(1 - MathUtils.clamp(speed / GAUGE_TOP, 0, 1)) * 100}%`
-
-      // Close to the ground, frame the landing spot. High up, follow the lander.
-      const landed = mode === 'landed'
-      wantLook.set(landed ? 1 : 0, landed ? 1.7 + jump * 0.35 : height * 0.86 + 1.6, 0)
-      const want = landed ? 9 : 11 + Math.min(6, height * 0.5)
-      look.lerp(wantLook, 1 - Math.exp(-5 * dt))
-      distance = MathUtils.damp(distance, Math.max(want, want / Math.max(0.6, camera.aspect)), 2.5, dt)
-      camera.position.set(look.x, look.y + distance * 0.16, distance)
-      camera.lookAt(look)
-      // Keep the landing spot above the button.
-      camera.setViewOffset(innerWidth, innerHeight, 0, landed ? 0 : innerHeight * 0.1, innerWidth, innerHeight)
+      show(landing.update(dt))
+      lander.update(landing, dt)
+      if (buddy.update(dt)) puffs.burst(buddy.body.position, 8, 1.2, 0.3, [world.ground, world.rock, '#ffffff'])
+      if (landing.firing && landing.height < 5) blowDust()
+      rumble(landing.firing ? 0.45 : 0)
+      controls.update(landing)
+      view.update(landing, buddy.height, dt)
       puffs.update(dt)
     },
     dispose() {
       rumble(0)
       quiet()
     },
+  }
+}
+
+function landingSite(id: PlaceId, world: World): Scene {
+  const { scene } = sceneIn(world.sky, 400)
+  light(scene, 9)
+  if (world.haze) scene.fog = new Fog(world.haze, 30, 260)
+  if (world.earthInSky) {
+    const earth = planet('earth').group
+    earth.scale.setScalar(5)
+    earth.position.set(17, 27, -60)
+    scene.add(earth)
+  }
+  scene.add(ground(id, world))
+  return scene
+}
+
+/** High up, it follows the lander. Close to the ground, it frames the landing spot. */
+class LandCamera {
+  readonly camera = new PerspectiveCamera(40, 1, 0.1, 500)
+  private readonly look = new Vector3(0, START_HEIGHT, 0)
+  private readonly wantLook = new Vector3()
+  private distance = 15
+
+  update({ mode, height }: Landing, jump: number, dt: number): void {
+    const landed = mode === 'landed'
+    if (landed) this.wantLook.set(1, 1.7 + jump * 0.35, 0)
+    else this.wantLook.set(0, height * 0.86 + 1.6, 0)
+    this.look.lerp(this.wantLook, 1 - Math.exp(-5 * dt))
+    // Back up to keep a very high jump in view.
+    const want = landed ? 9 + Math.max(0, jump - 4) * 1.6 : 11 + Math.min(6, height * 0.5)
+    this.distance = MathUtils.damp(this.distance, want / MathUtils.clamp(this.camera.aspect, 0.6, 1), 2.5, dt)
+    this.aim(landed ? 0 : 0.1)
+  }
+
+  /** `lift` raises the picture, to keep the landing spot above the button. */
+  private aim(lift: number): void {
+    this.camera.position.set(this.look.x, this.look.y + this.distance * 0.16, this.distance)
+    this.camera.lookAt(this.look)
+    this.camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * lift, innerWidth, innerHeight)
   }
 }
