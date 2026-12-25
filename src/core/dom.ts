@@ -38,6 +38,9 @@ const ICONS = {
   check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
 } as const
 
+/** A star to win. The classes `empty` and `out` show one he does not have. */
+export const star = (isWon = true): HTMLElement => el('i', { class: isWon ? 'star' : 'star empty' }, icon('star'))
+
 export function icon(name: keyof typeof ICONS): Node {
   const holder = document.createElement('template')
   holder.innerHTML = `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`

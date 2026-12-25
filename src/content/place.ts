@@ -78,6 +78,11 @@ export interface Prize {
   /** How what he did becomes the reward. */
   steps: string[]
   source: string
+  /**
+   * What the puzzle is like for one star, two stars and three stars, each harder than the one before. One star already
+   * earns the prize. Leave it out if there is only one way to play.
+   */
+  levels?: readonly unknown[]
 }
 
 export interface DigRules extends Prize {
@@ -85,6 +90,23 @@ export interface DigRules extends Prize {
   treasure: Treasure
   /** What makes digging here special. More twists also mean more treasure and fewer lights. Leave it out for a plain dig. */
   twists?: DigTwist[]
+}
+
+/** Bouncing sunlight to ice in a crater that is always dark. Only for worlds that really have such ice. */
+export interface MirrorRules extends Prize {
+  kind: 'mirrors'
+  /** One crater after another, for every star. */
+  levels: Crater[][]
+}
+
+/** What is on the floor of a dark crater. More pieces also mean more ice and more rocks. */
+export interface Crater {
+  /** Mirrors he can put down. He needs them all. */
+  mirrors: number
+  /** Mirrors that are frozen stuck, so he has to plan around them. */
+  stuck?: number
+  /** Half window, half mirror: they split the light into two beams, and each beam has its own ice. */
+  halves?: number
 }
 
 /** Throw a probe past the planet, so that its gravity bends the path. For big planets made of gas. */
@@ -113,7 +135,7 @@ export interface BalloonRules extends Prize {
 }
 
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | SlingshotRules | RoverRules | BalloonRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {

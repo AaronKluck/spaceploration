@@ -201,6 +201,31 @@ export const DIG_LINES = {
   empty: line('dig-empty', 'Uh-oh! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!'),
 } satisfies Record<string, Line>
 
+/** For puzzles that can be won again in a harder way. */
+export const PUZZLE_STAR_LINES = {
+  first: line('puzzle-stars-first', 'You won a star too! Want to try a trickier one, for more stars?'),
+  pick: line('puzzle-stars-pick', 'How many stars do you want to play for? More stars are trickier!'),
+  more: line('puzzle-stars-more', 'Two stars! Can you get the last one, too?'),
+  all: line('puzzle-stars-all', 'Three stars! You won them all! You are a real puzzle master!'),
+  again: line('puzzle-stars-again', 'You did it again! Hooray!'),
+} satisfies Record<string, Line>
+
+/** Bouncing sunlight into a dark crater. */
+export const MIRROR_LINES = {
+  stuck: line('mirror-stuck', 'Blue mirrors are frozen stuck! They never turn, but light still bounces off them.'),
+  half: line('mirror-half', 'The pink mirror is half window! Some light goes through it, and some bounces off.'),
+  place: line('mirror-place', 'See the thin light? Tap a square on it to put down a mirror. Tap again to turn it!'),
+  shine: line('mirror-shine', 'The light has to touch all the ice. When you are ready, press Shine!'),
+  flashes: line('mirror-flashes', 'You only get three flashes, so the ice stays cold. Think first!'),
+  almost: line('mirror-almost', 'So close! Some ice is still in the dark. Where should the light go?'),
+  missed: line('mirror-missed', 'Bonk! That missed the ice! Look where the light went.'),
+  none: line('mirror-none', 'No more mirrors! Tap one until it goes away. Then put it somewhere else.'),
+  next: line('mirror-next', 'Wow, look at it sparkle! Now try a trickier crater!'),
+  lost: line('mirror-lost', 'Uh-oh! That was too much light, and the ice is getting warm! Look, this way works. Now try a new crater!'),
+  more: line('mirror-more', 'Now the thin light shows you more of the way!'),
+  ring: line('mirror-ring', 'See the yellow ring? A mirror goes there!'),
+} satisfies Record<string, Line>
+
 /** The slingshot puzzle. It works at any big planet, so these never say its name. */
 export const SLING_LINES = {
   far: line('sling-far', 'Pull back anywhere, and let go! The farther you pull, the harder it throws. Get the probe through the yellow ring!'),

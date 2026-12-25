@@ -110,6 +110,13 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **One puzzle per place earns its prize.** It is `puzzle` in the place file, and its `kind` picks the game. A new kind needs its rules in `src/content/place.ts`, its button words in `src/content/puzzleWords.ts`, its screen in `src/minigames/puzzles.ts`, and `givePrize` from `src/minigames/prize.ts` at the end. On a world with ground, the puzzle comes after landing. A world without ground can have one too.
 
+**More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
+
+- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors is the first one. The others still have one way to play.
+- He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
+- A harder version should ask for more thinking, not faster fingers, and still help after a loss.
+- The save keeps his best for each place. A prize from before there were stars counts as one star. See `src/minigames/puzzleStars.ts`.
+
 **The planet supplies, the minigame plays.** Each place has one file in `src/content/` with its ground, sky, air, gravity, soil layers, buried treasure and facts. Minigames read that file and never ask which planet they are on. So a new planet works in every minigame right away, and a better minigame improves every planet.
 
 **Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses.
@@ -143,7 +150,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |
 | Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
 | Rover route | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
-| Mirrors (being built) | Mercury, instead of digging | Some craters there never see the Sun |
+| Mirrors | Mercury, instead of digging | Some craters there never see the Sun, and there is ice in them |
 | Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
@@ -178,6 +185,26 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 - After a miss he flies the same course again, so he can use what he saw, with one more gas (three at most). After two misses a yellow arrow shows the first two picks. After three it shows them all.
 
 `balloon.test.ts` works out exactly how often pretend players win. Planning ahead always does. Tapping at random wins the first part about 1 time in 30, and the second about 1 in 350. Grabbing whatever is close, without looking further, wins the second about 1 time in 7.
+
+**Mirrors** (`src/minigames/mirrors.ts`): a Sun catcher on the crater wall sends a beam onto the dark floor. He puts down a few mirrors so that one flash touches all the ice.
+
+- One tap puts a mirror on a square, the next one turns it, and the next takes it away. Rocks stop the light. Ice lets it through.
+- A thin light always shows the way up to the second mirror. After that he has to work it out himself. Then he presses Shine! and the real light runs along the mirrors.
+- There are three flashes for each crater, so the ice stays cold. After a flash the thin light remembers the whole way, until he moves a mirror.
+- Every star is three craters (`levels` in the place file), and every mirror is needed:
+  - One star: one, two and three mirrors.
+  - Two stars: two, three and four mirrors, and some mirrors that are frozen stuck, so he has to plan around them.
+  - Three stars: also a half mirror, which lets some light through and bounces the rest. Each of the two beams has its own ice at the end.
+- Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater, and the thin light shows one more bounce for every miss. After as many misses as there are mirrors, a yellow ring marks a square for a mirror.
+- The mirrors are our own idea. Never say or suggest that a real robot did this.
+- Only for worlds with real ice in craters that are always dark.
+
+| Pretend player (4,000 games), all three craters, none lost | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks all the way (500 games) | 100% | 100% | 100% |
+| Plans one mirror at a time | 41% | 11% | 13% |
+| Puts mirrors in the light without looking ahead | 0.1% | 0% | 0% |
+| Taps at random | 0% | 0% | 0% |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 
