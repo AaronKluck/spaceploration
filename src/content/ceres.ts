@@ -4,7 +4,7 @@ export const ceres: Place = {
   id: 'ceres',
   name: 'Ceres',
   need: 4.9,
-  face: -110,
+  face: -75,
   requires: 'marsFuel',
   welcome: 'Welcome to Ceres! It is a dwarf planet, just like Pluto. It is the biggest thing in the asteroid belt!',
   facts: [

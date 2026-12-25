@@ -4,7 +4,7 @@ export const vesta: Place = {
   id: 'vesta',
   name: 'Vesta',
   need: 4.65,
-  face: -150,
+  face: -105,
   requires: 'marsFuel',
   // Asteroids are about 2 million miles apart: https://science.nasa.gov/mission/dawn/faq/
   welcome: 'Welcome to Vesta! Asteroids are so far apart that we did not bump into any. Can you find its secrets?',

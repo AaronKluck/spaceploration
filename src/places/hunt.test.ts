@@ -8,7 +8,7 @@ import { FILM, Hunt, type HuntFact } from './hunt'
 type Player = (target: HuntFact, all: HuntFact[], random: () => number) => Vector3
 
 const hunts = Object.values(places)
-  .map((p) => ({ id: p.id, facts: p.facts.filter((f): f is HuntFact => !!f.clue) }))
+  .map((p) => ({ id: p.id, face: p.face, facts: p.facts.filter((f): f is HuntFact => !!f.clue) }))
   .filter((h) => h.facts.length)
 
 /** The same "random" numbers every time, so the test never changes its mind. */
@@ -48,7 +48,7 @@ function winRate(facts: HuntFact[], player: Player, losses = 0): number {
   return Array.from({ length: games }, () => wins(facts, player, random, losses)).filter(Boolean).length / games
 }
 
-describe.each(hunts)('the photo mission on $id', ({ id, facts }) => {
+describe.each(hunts)('the photo mission on $id', ({ id, face, facts }) => {
   it('is always won by following the clues', () => expect(winRate(facts, followsClues)).toBe(1))
   it('is hardly ever won by snapping at random, even after losing three times', () => {
     expect(winRate(facts, tapsAtRandom)).toBeLessThan(0.02)
@@ -58,6 +58,9 @@ describe.each(hunts)('the photo mission on $id', ({ id, facts }) => {
   it('is usually won by someone who gets mixed up, and more often after losing', () => {
     expect(winRate(facts, getsMixedUp)).toBeGreaterThan(0.6)
     expect(winRate(facts, getsMixedUp, 2)).toBeGreaterThan(winRate(facts, getsMixedUp))
+  })
+  it('does not open with the first answer already in the frame', () => {
+    expect(new Hunt(facts).snap(latLon(0, face))).not.toMatch(/found|hot/)
   })
   it('puts the marker for each fact on or beside the thing itself', () => {
     for (const fact of facts) {
