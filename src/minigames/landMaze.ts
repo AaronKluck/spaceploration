@@ -35,12 +35,19 @@ export interface Stone {
   y: number
 }
 
-/** Makes mazes until one is worth solving. */
-export function newMaze(rows: number, random: () => number = Math.random): Maze {
+/** Makes mazes until one is worth solving. At least `wrongTurns` of the places he can get to lead nowhere. With 2 or 3 ledges, up to 3 is always possible. */
+export function newMaze(rows: number, random: () => number = Math.random, wrongTurns = 1): Maze {
   for (;;) {
     const maze = anyMaze(rows, random)
-    if (isPuzzle(maze)) return maze
+    if (isPuzzle(maze) && wrongTurnsIn(maze) >= wrongTurns) return maze
   }
+}
+
+/** How many places he can get to where there is no way to the ring anymore. */
+export function wrongTurnsIn(maze: Maze): number {
+  const from = { col: maze.start, level: maze.rows }
+  const all = COLUMNS.flatMap((_, col) => Array.from({ length: maze.rows }, (_, level) => ({ col, level })))
+  return all.filter((spot) => wayFrom(maze, from, spot).length && !wayFrom(maze, spot).length).length
 }
 
 function anyMaze(rows: number, random: () => number): Maze {
@@ -64,13 +71,13 @@ function hasShortcut(maze: Maze): boolean {
   return holes.slice(1).some((above, level) => above.some((open, col) => open && holes[level][col] && wayFrom(maze, { col, level }).length > 0))
 }
 
-/** The shortest way from a spot to the ring, or nothing. He can only go down and sideways. */
-export function wayFrom(maze: Omit<Maze, 'route'>, from: Spot): Spot[] {
+/** The shortest way from a spot to the ring, or to another spot, or nothing. He can only go down and sideways. */
+export function wayFrom(maze: Omit<Maze, 'route'>, from: Spot, to: Spot = { col: maze.ring, level: 0 }): Spot[] {
   const ways = [[from]]
   const seen = new Set<string>()
   for (const way of ways) {
     const { col, level } = way[way.length - 1]
-    if (level === 0 && col === maze.ring) return way
+    if (level === to.level && col === to.col) return way
     if (seen.has(`${col} ${level}`)) continue
     seen.add(`${col} ${level}`)
     const door = (i: number) => level === maze.rows || maze.doors[level][i]

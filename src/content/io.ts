@@ -90,7 +90,6 @@ export const io: Place = {
   },
   land: {
     gravity: 1.7,
-    ledges: 3,
     intro: 'Io is covered in yellow sulfur from its volcanoes. Hold the button to slow down, and land gently!',
     landed: 'You landed on Io, the volcano moon! Tap the astronaut to jump.',
   },

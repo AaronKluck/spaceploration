@@ -3,12 +3,16 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { PlaceId, World } from '../content/places'
 import { once } from '../core/once'
 import { COLORS, drum, paint, solid } from '../world/paint'
+import { planet } from '../world/planets'
 import { heightAt, stones, terrain, type Terrain } from '../world/terrain'
 
 const GOLD = '#c4862a'
 export const RING = 2.3
 const CRATERS = [[-6, -4, 1.8], [6.5, -7, 2.6], [-11, -14, 3.6], [13, -16, 3], [5.4, 3.6, 0.8], [-5, 3.4, 0.7], [0, -22, 4.4], [-24, -34, 7], [21, -30, 5]]
 const HILLS = [[-24, -52, 6, 11], [-4, -84, 9, 17], [22, -70, 8, 13], [48, -54, 7, 14], [76, -40, 8, 14], [-58, -50, 8, 14]]
+
+/** Far behind the last of the ground, so the horizon covers the bottom of a big planet. */
+const NEIGHBOR = { x: 132, xOnTallScreen: 78, y: 40, z: -550, grow: 5.5 }
 
 /** Half of how deep the flat strip below the cliff is, from front to back. */
 const STRIP = 3
@@ -81,6 +85,15 @@ function makeGround({ ground: soil, rock }: World): Group {
   })
   g.add(terrain(land), rocks)
   return g
+}
+
+/** Another world in the sky. It is too far away to seem to move when the camera does. */
+export function neighbor({ world, size }: NonNullable<World['inSky']>): Group {
+  const { group } = planet(world)
+  group.scale.setScalar(size * NEIGHBOR.grow)
+  const x = innerWidth < innerHeight ? NEIGHBOR.xOnTallScreen : NEIGHBOR.x
+  group.position.set(x, NEIGHBOR.y, NEIGHBOR.z)
+  return group
 }
 
 /** A painted ring with small lights around it. */

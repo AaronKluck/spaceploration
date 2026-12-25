@@ -2,6 +2,8 @@ import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import type { Landing } from './landRules'
 
 const FIELD_OF_VIEW = 40
+/** Beyond the far side of the sky, even when the camera backs up. */
+const FARTHEST = 1200
 /** How much of the picture's half height fits at a distance of 1. */
 const VIEW = Math.tan(MathUtils.degToRad(FIELD_OF_VIEW / 2))
 /** The cliff must always fit from side to side. */
@@ -9,7 +11,7 @@ const SIDES = 9
 
 /** Keeps the lander and everything below it in view, so he can plan. Then it frames the landing spot. */
 export class LandCamera {
-  readonly camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.5, 900)
+  readonly camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.5, FARTHEST)
   private readonly look = new Vector3()
   private readonly wantLook = new Vector3()
   private distance = 0

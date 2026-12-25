@@ -1,7 +1,7 @@
 /** Where he can go, and where to go next. No 3D in here, so it can be tested on its own. */
 import type { PartKind } from '../builder/rules'
 import { FUEL_STOP, SLINGSHOT, type Sight } from '../content/place'
-import { hasGround, places, type PlaceId } from '../content/places'
+import { clusterOf, hasGround, places, type Cluster, type PlaceId } from '../content/places'
 import { save } from '../save/save'
 
 export const isPlace = (id: string): id is PlaceId => id in places
@@ -23,9 +23,6 @@ export function startFor({ requires = [], moonOf }: Pick<Sight, 'requires' | 'mo
 
 const ids = Object.keys(places) as PlaceId[]
 
-/** The moons he can visit from a planet. */
-export const moonsOf = (planet: PlaceId): PlaceId[] => ids.filter((id) => (places[id] as Sight).moonOf === planet)
-
 /** The open places on the main path that he has not finished. The way splits in two after the Moon. */
 export const nextPlaces = (): PlaceId[] => ids.filter((id) => !(places[id] as Sight).sideTrip && canVisit(id) && !finished(id))
 
@@ -34,4 +31,10 @@ export function finished(id: PlaceId): boolean {
   const place: Sight = places[id]
   const been = hasGround(place) ? save.landed : save.visited
   return been.includes(id) && (!place.puzzle || save.earned.includes(place.puzzle.reward))
+}
+
+/** Where the map opens when he leaves a finished place. Once the asteroid belt has nothing new, he sees the whole map. */
+export function mapAfter(id: PlaceId): Cluster | undefined {
+  const cluster = clusterOf(id)
+  return cluster === 'belt' && !nextPlaces().some((next) => clusterOf(next) === 'belt') ? undefined : cluster
 }

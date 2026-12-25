@@ -41,7 +41,7 @@ The way splits in two after the Moon, and he can switch between the halves whene
 
 `requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) or `dim` (an ion engine needs the solar wings). A place marked `sideTrip` is never on the way to anywhere.
 
-Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands and digs there, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
+Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands there and rides the wind in a balloon, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
 
 Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
 
@@ -100,7 +100,7 @@ Failed launches never destroy a design. He gets it back immediately.
 - Tap a destination. The camera follows the rocket there in 5 to 10 seconds, skippable.
 - At the planet: drag to spin, tap glowing hotspots. Three to five per place, chosen for wow.
 - Each place has one activity that earns something.
-- A planet with no ground, such as Jupiter, has everything except landing and digging. Its big button leads to its moons.
+- A planet with no ground, such as Jupiter, has everything except landing and digging. Its buttons lead to its puzzle and its moons.
 - Moons skip the hangar: he hops over from their planet. One moon is on the main path (Europa), and the others are side trips.
 - A visit adds a card to his collection. For real places, the card shows an actual photo.
 
@@ -125,19 +125,66 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 
 | Twist | What happens | Good for |
 |---|---|---|
-| `tough` | One layer of hard rock takes two taps | Mars, and anywhere rocky or frozen hard |
-| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids, Venus |
+| `tough` | One layer of hard rock takes two taps | Anywhere rocky or frozen hard |
+| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids |
 | `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
+
+**Landing gets harder with every jump from Earth.** He lands on almost every world before its puzzle, so landing has no stars or harder versions to replay. Instead, each world he has to visit first counts as a jump, and more jumps mean more ledges and more wrong turns (`src/minigames/landLevel.ts`). The Moon has one ledge and one wrong turn, and Jupiter's moons have three of each. Spare fuel stays the same, because less fuel only makes it a test of quick fingers.
+
+**Rover route.** He lines up moves (drive, turn left, turn right), presses Go, and watches the rover do them one by one. Each move lights up as it happens, and the one that went wrong turns red. There are three small maps in a row, and ice from a finished map is his to keep:
+
+| Map | New | Best plan |
+|---|---|---|
+| 1 | Rocks, with one right behind the turn, so he has to count squares | 4 or 5 moves |
+| 2 | Soft sand, right where the shortest way would go. The real Spirit got stuck in some | 6 to 8 moves |
+| 3 | Hills, which use three bars of battery. The shortest way is over one, and the battery cannot do that | 8 or 9 moves |
+
+- Maps are made at random, and only used if they can be solved and their lesson is really in the way (`roverDeal.ts`).
+- The plan has room for two extra moves, and the battery for one extra square. Turning is free.
+- Tapping a move takes it out, and the next one he picks goes in the same place. So he can swap a move, or squeeze one in.
+- After a miss his plan stays, and so do the rover's tracks. Each miss on a map adds help. First there is more room, then blue dots along a good way, then a blue rover that shows where his plan ends, and at last the next button glows.
+- On the first two maps the best way never drives toward us, because then left and right look swapped.
 
 | Type | Where | Why it fits |
 |---|---|---|
 | Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |
 | Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
-| Rover route (being built) | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
+| Rover route | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
 | Mirrors | Mercury, instead of digging | Some craters there never see the Sun, and there is ice in them |
-| Balloon ride (being built) | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
-| Slingshot (being built) | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
+| Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
+| Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
+
+**The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row, and each one shows one thing:
+
+| Ring | What it shows |
+|---|---|
+| 1 | Gravity bends the path a little, even far away |
+| 2 | A close pass bends it more |
+| 3 | A soft throw bends it the most. No hard throw can turn that far |
+| 4 | Two moons are in the way, and the next planet waits behind the ring |
+
+- He starts with 5 probes, and every ring gives him 3 more. When they run out, he goes back to the first ring with one more probe.
+- White dots show only the start of the path. Orange dots show his whole last throw, and an orange circle shows how far he had pulled. A lost round keeps them, so he can copy what worked (green).
+- A meter on the side fills up as he pulls, because a farther pull throws harder. A mark on it shows his last pull, orange or green like the dots.
+- After every miss at a ring, the ring grows and the white dots reach a bit farther.
+- A throw straight at a ring always misses. Each miss says why: it turned too much, or not enough.
+- The picture moves along with the planet, so a pass only bends the path. The extra speed of a real slingshot comes from the planet's trip around the Sun, and the prize story says so.
+- On a tall screen the whole board is turned, so he pulls down and throws up.
+- The levels are in `src/minigames/slingLevels.ts`, and half of them are dealt upside down. `sling.test.ts` plays them: a player who learns from the last path always wins, random throws win about 1% of rounds, and throwing straight at the rings never wins.
+
+It earns the gravity slingshot. Europa's digging earns an ice-melting robot, which then stands on Europa on the map. NASA only studies such robots so far, and the game says so.
+
+**The balloon ride** (`balloon` in the place file) is about planning ahead. He taps a height, the balloon goes there, and the wind blows it along for one stretch. Then he picks again, with all the time he wants.
+
+- **The higher, the faster.** On Venus the wind blows 1, 2, 3 or 4 steps in a stretch (`winds`). Low down he can place the balloon exactly. High up he gets far, but flies through everything on the way. The wind blows the same way at every height, as it [really does](https://ui.adsabs.harvard.edu/abs/2017SSRv..212.1541S/abstract), so what he passes is gone.
+- **Every step up or down uses gas,** so there is not enough to fix a bad pick.
+- **The lowest height is hot.** Three stretches there without cooling off in the clouds, and the robot pops up like toast.
+- Everything he needs is in the picture: an arrow at each height ends where the wind would take him, purple balls show the gas it costs, and small dots mark the steps for counting further ahead.
+- The first part only has air to catch, in blue rings. The second adds dark acid clouds, only up high where the real clouds are, and a ship to meet at the right height.
+- After a miss he flies the same course again, so he can use what he saw, with one more gas (three at most). After two misses a yellow arrow shows the first two picks. After three it shows them all.
+
+`balloon.test.ts` works out exactly how often pretend players win. Planning ahead always does. Tapping at random wins the first part about 1 time in 30, and the second about 1 in 350. Grabbing whatever is close, without looking further, wins the second about 1 time in 7.
 
 **Mirrors** (`src/minigames/mirrors.ts`): a Sun catcher on the crater wall sends a beam onto the dark floor. He puts down a few mirrors so that one flash touches all the ice.
 
@@ -172,10 +219,10 @@ Test it with two pretend players: one that follows the clues should always be ab
 
 ### Two maps
 
-- **Easy map:** big planets, close together. Used for play.
+- **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own. While he still has to win Jupiter's prize, Jupiter bounces up close too, and tapping it there leads straight back to it.
 - **Real map:** true sizes and distances. One button smoothly morphs between them, and the planets shrink to specks.
 
-The real map also shows travel times. The Moon is about 3 days away, Mars about 7 months, and at Voyager 1's speed the nearest star is over 70,000 years away. That is the reason he needs a warp drive.
+The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling or tapping the arrows. The planets are too tiny to see there, so each gets a circle with a zoomed-in picture of it (`src/travel/closeUps.ts`) and a name with a line to it. Names move out of each other's way (`src/travel/spread.ts`). Under each name is how long a real robot took to fly there, such as 7 months to Mars. Past Pluto, Heart says that the next star is over 70,000 years away at Voyager 1's speed. That is the reason he needs a warp drive. Our Moon only shows up after zooming in on Earth.
 
 ## Real or made up
 

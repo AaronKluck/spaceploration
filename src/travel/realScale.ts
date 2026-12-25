@@ -12,7 +12,22 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three'
-import { AU, BELT_AU, EARTH_REAL, JUPITER_AU, MARS_AU, MERCURY_AU, MOON_DISTANCE, real, SUN_X, VENUS_AU } from './bodies'
+import {
+  AU,
+  BELT_AU,
+  EARTH_REAL,
+  JUPITER_AU,
+  MARS_AU,
+  MERCURY_AU,
+  MOON_DISTANCE,
+  NEPTUNE_AU,
+  PLUTO_AU,
+  real,
+  SATURN_AU,
+  SUN_X,
+  URANUS_AU,
+  VENUS_AU,
+} from './bodies'
 
 const EARTHS = 30
 
@@ -21,7 +36,7 @@ export class RealScale {
   readonly group = new Group()
   private readonly orbitPaint = new LineBasicMaterial({ color: '#a99be0', transparent: true, opacity: 0 })
   private readonly rowPaint = new MeshBasicMaterial({ color: '#8fc4ff', transparent: true, opacity: 0 })
-  private readonly orbits = [1, MARS_AU, VENUS_AU, MERCURY_AU, JUPITER_AU].map((far) => orbit(AU * far, this.orbitPaint))
+  private readonly orbits = [1, MARS_AU, VENUS_AU, MERCURY_AU, JUPITER_AU, SATURN_AU, URANUS_AU, NEPTUNE_AU, PLUTO_AU].map((far) => orbit(AU * far, this.orbitPaint))
   // Not rocks: the real ones are far too small and far apart to see.
   private readonly beltPaint = new MeshBasicMaterial({ color: '#c9a77a', transparent: true, opacity: 0, side: DoubleSide, depthWrite: false })
   private readonly belt = new Mesh(new RingGeometry(AU * BELT_AU.from, AU * BELT_AU.to, 160).rotateX(Math.PI / 2), this.beltPaint)
@@ -49,8 +64,10 @@ export class RealScale {
 }
 
 function orbit(radius: number, paint: LineBasicMaterial): LineLoop {
-  const points = Array.from({ length: 160 }, (_, i) => {
-    const a = (i / 160) * Math.PI * 2
+  // Enough corners to look round, even on the biggest circle.
+  const corners = 720
+  const points = Array.from({ length: corners }, (_, i) => {
+    const a = (i / corners) * Math.PI * 2
     return new Vector3(SUN_X + Math.cos(a) * radius, 0, Math.sin(a) * radius)
   })
   return new LineLoop(new BufferGeometry().setFromPoints(points), paint)

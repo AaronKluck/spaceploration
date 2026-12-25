@@ -60,6 +60,8 @@ export interface Sight extends Goal {
   sideTrip?: boolean
   /** For a moon: its planet. He goes there first, and then hops over without building another rocket. */
   moonOf?: PlaceId
+  /** One of the worlds in the asteroid belt. The map shows the belt as one thing, until he taps it. */
+  inBelt?: boolean
   /** The longitude to show first. */
   face: number
   welcome: string
@@ -107,8 +109,33 @@ export interface Crater {
   halves?: number
 }
 
+/** Throw a probe past the planet, so that its gravity bends the path. For big planets made of gas. */
+export interface SlingshotRules extends Prize {
+  kind: 'slingshot'
+  /** The moons that get in the way. */
+  moons: WorldId[]
+  /** The next world, seen far away through the last gate: its color, and the color of its ring. */
+  onward: { ball: string; ring: string }
+}
+
+/** Plan a rover's whole way on a small map, and then watch it drive. */
+export interface RoverRules extends Prize {
+  kind: 'rover'
+  /** What the rover brings back. It lies on top of the ground. */
+  treasure: Treasure
+}
+
+/** Ride the wind in a balloon. Only the height is his to pick, and the lowest one is too hot to stay in for long. */
+export interface BalloonRules extends Prize {
+  kind: 'balloon'
+  /** How many steps the wind blows in one stretch, at each height from the ground up. It never blows back. */
+  winds: number[]
+  /** The color of the air at each of those heights. */
+  air: string[]
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | MirrorRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {
@@ -116,8 +143,6 @@ export interface Place extends Sight {
   land: {
     /** How hard the lander is pulled down. Tuned for fun, so it is not the real number. */
     gravity: number
-    /** How many rock ledges are in the way, from 1 (easy) to 3. Leave it out for 2. */
-    ledges?: number
     intro: string
     landed: string
   }
@@ -167,12 +192,13 @@ export interface Treasure {
 export const FUEL_STOP = 'fuelStop' as string as PartKind
 
 /**
- * Earned on Europa. It is not a rocket part either: trips to places that require it start with a swing around Jupiter,
+ * Earned at Jupiter. It is not a rocket part either: trips to places that require it start with a swing around Jupiter,
  * the way the Voyagers got to Saturn.
  */
 export const SLINGSHOT = 'slingshot' as string as PartKind
 
-/** Earned on Jupiter's other moons, just for fun. Nothing needs them yet. */
+/** Earned on Jupiter's moons, just for fun. Nothing needs them yet. */
+export const MELT_PROBE = 'meltProbe' as string as PartKind
 export const SULFUR_BRICKS = 'sulfurBricks' as string as PartKind
 export const ICE_RADAR = 'iceRadar' as string as PartKind
 export const MOON_BASE = 'moonBase' as string as PartKind

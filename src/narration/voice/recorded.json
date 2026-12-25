@@ -168,7 +168,7 @@
     "pitch": 1
   },
   "map-real": {
-    "text": "This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.",
+    "text": "This is how far apart they really are! The planets are too tiny to see, so each circle is a zoomed-in picture. Slide the map to fly farther out!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -329,30 +329,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "dig-mars": {
-    "text": "Mars has ice under the ground too! Find all the ice.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mars-1": {
-    "text": "Melt the ice to make water.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mars-2": {
-    "text": "Mix it with gas from the Mars air.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-mars-3": {
-    "text": "Now you have methane! You can make fuel for the trip home, right here on Mars.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "dig-tough": {
     "text": "Tough rock! That takes two hits.",
     "voice": "af_heart",
@@ -504,7 +480,7 @@
     "pitch": 1
   },
   "map-vesta-open": {
-    "text": "Now you can fly past Mars, to the asteroid belt! Tap Vesta!",
+    "text": "Now you can fly past Mars, to the asteroid belt! Tap it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -564,7 +540,7 @@
     "pitch": 1
   },
   "map-ceres-open": {
-    "text": "Next is Ceres, the biggest world in the asteroid belt. Tap it!",
+    "text": "Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -648,7 +624,7 @@
     "pitch": 1
   },
   "map-vesta-locked": {
-    "text": "Vesta is even farther than Mars. Explore the Moon and Mars first!",
+    "text": "The asteroid belt is even farther than Mars. Explore the Moon and Mars first!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -786,7 +762,7 @@
     "pitch": 1
   },
   "map-europa-open": {
-    "text": "Jupiter has an icy moon named Europa. We can land there! Tap it!",
+    "text": "Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap Jupiter to find it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -798,7 +774,7 @@
     "pitch": 1
   },
   "welcome-jupiter": {
-    "text": "Welcome to Jupiter, the biggest planet! It is made of gas, so there is no ground to land on. But we can land on its moons!",
+    "text": "Welcome to Jupiter, the biggest planet! It is made of gas, so there is no ground to land on. But we can throw a probe with its gravity, or visit its moons!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -942,19 +918,19 @@
     "pitch": 1
   },
   "dig-europa-2": {
-    "text": "Turn the rest into fuel, and fly close to Jupiter.",
+    "text": "The ice is miles thick, and there could be an ocean under it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-europa-3": {
-    "text": "Jupiter pulls you in, and throws you away super fast. That is a gravity slingshot!",
+    "text": "Scientists have an idea: a hot robot that melts its way down, with tiny swimming robots inside.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-europa-4": {
-    "text": "Two real robots named Voyager did this. Jupiter threw them all the way to Saturn!",
+    "text": "It is only an idea so far. Maybe you will build it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1577,30 +1553,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "dig-venus": {
-    "text": "There could be green crystals in the old lava here! Help your robot find them.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-venus-1": {
-    "text": "These crystals come from hot lava. If they are still green, a volcano could have erupted not long ago!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-venus-2": {
-    "text": "Phew, it is hot here! So now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-venus-3": {
-    "text": "Your robot floats up in a balloon to bring it to you. Real balloons flew above Venus too! Look for yours on the map.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "idea-venus": {
     "text": "Ice fuel takes us farther than red fuel. Every tank is heavy, so pick only the best!",
     "voice": "af_heart",
@@ -1645,6 +1597,348 @@
   },
   "map-almost-solar-wings": {
     "text": "You have the fuel stop! But the Sun looks tiny at Jupiter. Get giant solar wings on Mercury first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-vesta-close": {
+    "text": "Here is the asteroid belt! Tap Vesta!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-ceres-close": {
+    "text": "You have an ion engine! Now you can reach Ceres. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-belt": {
+    "text": "Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-next-star": {
+    "text": "Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-jupiter-back": {
+    "text": "Jupiter has something new to try! Can you throw a probe with its gravity? Tap Jupiter!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "place-explore-moons": {
+    "text": "Look around as long as you like! When you are ready to go, tap “Visit a moon!”",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-far": {
+    "text": "Pull back anywhere, and let go! The farther you pull, the harder it throws. Get the probe through the yellow ring!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-close": {
+    "text": "You did it! The next ring needs a bigger turn. What happens if you fly closer to the planet?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-soft": {
+    "text": "Great shot! Now the ring is way around the corner. What happens if you only pull a little?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-onward": {
+    "text": "Wow! Last one! Slip past the moons, and fly on to the next planet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-tap": {
+    "text": "Hold on, and pull back like a slingshot. The farther you pull, the harder it throws!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-planet": {
+    "text": "Sploosh! Right into the clouds! Stay a bit farther away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-moon": {
+    "text": "Bonk! That moon was in the way.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-too-much": {
+    "text": "Whoops, it turned too much! Try flying a bit farther from the planet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-too-little": {
+    "text": "Whee! It didn’t turn enough. Fly closer to the planet, or pull less.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-around": {
+    "text": "Round and round it goes! Now it is a tiny moon. Try a bigger pull!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-dots": {
+    "text": "See the orange dots? That was your last throw. Now change it just a little!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-empty": {
+    "text": "Uh-oh, no more probes! Here is a bigger box, and bigger rings. Try again!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-again": {
+    "text": "The green dots show what worked before. Can you do it again?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "slingshot-jupiter": {
+    "text": "Jupiter is so big that it pulls on everything that flies by. That is gravity! Can it bend a probe around the corner?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "slingshot-jupiter-1": {
+    "text": "Fly past Jupiter, close but not too close. Its gravity pulls you in and bends your path.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "slingshot-jupiter-2": {
+    "text": "Jupiter is racing around the Sun, so it throws you on, super fast. That is a gravity slingshot!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "slingshot-jupiter-3": {
+    "text": "Two real robots named Voyager did this. Jupiter threw them all the way to Saturn!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-jupiter-close": {
+    "text": "Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-why": {
+    "text": "Radio takes many minutes to reach another planet. So rover drivers send the whole plan at once!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-how": {
+    "text": "Tap the arrows to make a plan. Then press Go! You can tap a move to take it out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-sand": {
+    "text": "Great driving! Now watch out for soft sand. A real rover named Spirit got stuck in sand on Mars!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-hills": {
+    "text": "Wow, you did it! Now there are hills. They are hard work! Each hill uses three bars of battery.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-crash": {
+    "text": "Bonk! That’s a rock! Look for the red move, and fix your plan.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-stuck": {
+    "text": "Uh-oh! We sank into the soft sand! Can you plan a way around it?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-fell": {
+    "text": "Whoops! We drove right off the edge! Look for the red move, and fix your plan.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-empty": {
+    "text": "The battery is empty! Can you find a shorter way?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-tired": {
+    "text": "Phew! That hill used up our battery! Can you find a way around it?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-early": {
+    "text": "Hmm, the plan is over, but there is still ice out there. Add more moves!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-full": {
+    "text": "Your plan is full! Tap a move to take it out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-none": {
+    "text": "The rover needs a plan first! Tap an arrow.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-trail": {
+    "text": "Follow the blue dots! They show a good way to go.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-ghost": {
+    "text": "Look, a blue rover! It shows where your plan ends.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-glow": {
+    "text": "Tap the button that glows!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-mars": {
+    "text": "A big space rock hit Mars, and chunks of ice flew out! Send a rover to get some.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-mars-1": {
+    "text": "Your rover brought ice! Melt it to make water.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-mars-2": {
+    "text": "Mix it with gas from the Mars air.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-mars-3": {
+    "text": "Now you have methane! You can make fuel for the trip home, right here on Mars.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-arrows": {
+    "text": "Tap how high you want to fly! The arrows show how far the wind will blow you. High up, it is super fast!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-gas": {
+    "text": "Going up or down uses gas. And the wind never blows back, so look ahead before you pick!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-storms": {
+    "text": "Great flying! Now stay away from the dark clouds. They are full of acid, and it could eat a hole in our balloon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-ship": {
+    "text": "See your ship? Catch all the air first, and then fly into it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-warm": {
+    "text": "Phew, it is hot down here! Fly up high to cool off.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-no-gas": {
+    "text": "We do not have enough gas to go there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-popped": {
+    "text": "Whoosh! The acid made a hole in our balloon! Stay out of the dark clouds.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-toast": {
+    "text": "Too hot! We popped up like toast! Cool off up high before you get that hot.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-missed": {
+    "text": "Oh no, we blew right past! The wind never blows back. Which way could work?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-hint": {
+    "text": "Follow the yellow arrow!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-venus": {
+    "text": "Your robot has a balloon! Long ago, two real balloons rode the wind here too. Catch the air in every blue ring!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-venus-1": {
+    "text": "You caught air from high and low! NASA wants to do that too, with a robot named DaVinci.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-venus-2": {
+    "text": "Phew, it is hot here! So now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-venus-3": {
+    "text": "Your balloon stays here to ride the wind. Look for it on the map!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -6,6 +6,7 @@ export const ceres: Place = {
   need: 4.9,
   face: -75,
   requires: ['ionEngine'],
+  inBelt: true,
   welcome: 'Welcome to Ceres! It is a dwarf planet, just like Pluto. It is the biggest thing in the asteroid belt!',
   facts: [
     {

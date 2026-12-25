@@ -5,7 +5,7 @@ import type { PlaceId, RocketGoal } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
+type KeepsakeKind = 'fuelStop' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
@@ -39,6 +39,7 @@ export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Li
     name: 'Gravity slingshot',
     about: line('part-slingshot', 'You know the gravity slingshot! One day, Jupiter can throw us all the way to Saturn. Where do you want to go now?'),
   },
+  meltProbe: { name: 'Ice-melting robot' },
   sulfurBricks: { name: 'Sulfur bricks' },
   iceRadar: { name: 'Ice radar' },
   moonBase: { name: 'Moon base' },
@@ -100,16 +101,29 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
 }
 
-/** Said on the map when he can go here next. Two of these can follow each other. Side trips are never next. */
+/** Said on the main map when he can go here next. Two of these can follow each other. Side trips are never next. */
 export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   moon: line('map-first', 'Where should we go? Tap the Moon!'),
   mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
-  vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
-  ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
+  vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap it!'),
+  ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!'),
   jupiter: line('map-jupiter-open', 'You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!'),
-  europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. We can land there! Tap it!'),
+  europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap Jupiter to find it!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
+}
+
+/** Said instead when he has been there, but still has to win its prize. */
+export const BACK_LINES: Partial<Record<PlaceId, Line>> = {
+  jupiter: line('map-jupiter-back', 'Jupiter has something new to try! Can you throw a probe with its gravity? Tap Jupiter!'),
+}
+
+/** Said up close instead, when he can go here next. */
+export const CLOSE_LINES: Partial<Record<PlaceId, Line>> = {
+  vesta: line('map-vesta-close', 'Here is the asteroid belt! Tap Vesta!'),
+  ceres: line('map-ceres-close', 'You have an ion engine! Now you can reach Ceres. Tap it!'),
+  // Moons are open too, while he still has to win the prize here.
+  jupiter: line('map-jupiter-close', 'Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!'),
 }
 
 const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
@@ -117,7 +131,8 @@ const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. G
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
 export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
-  vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
+  // He hears this when he taps the whole belt, because Vesta comes first there.
+  vesta: line('map-vesta-locked', 'The asteroid belt is even farther than Mars. Explore the Moon and Mars first!'),
   ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
   jupiter: line('map-jupiter-locked', 'Jupiter is super far away! We need a fuel stop on Ceres, and giant solar wings from Mercury.'),
   europa: MOON_LOCKED,
@@ -136,14 +151,18 @@ export const ALMOST_LINES: Partial<Record<PartKind | 'fuelStop', Line>> = {
 
 export const MAP_LINES = {
   explore: line('place-explore', 'Look around as long as you like! When you are ready to go, tap “Where next?”'),
+  exploreMoons: line('place-explore-moons', 'Look around as long as you like! When you are ready to go, tap “Visit a moon!”'),
   visited: line('map-visited', 'You have been here before! Do you want to visit, or build a rocket?'),
   mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
   // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
   parker: line('map-parker', 'That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!'),
-  real: line('map-real', 'This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.'),
+  real: line('map-real', 'This is how far apart they really are! The planets are too tiny to see, so each circle is a zoomed-in picture. Slide the map to fly farther out!'),
+  // At the speed of Voyager 1: https://science.nasa.gov/mission/voyager/
+  nextStar: line('map-next-star', 'Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.'),
   moons: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
+  belt: line('map-belt', 'Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
 
@@ -205,4 +224,55 @@ export const MIRROR_LINES = {
   lost: line('mirror-lost', 'Uh-oh! That was too much light, and the ice is getting warm! Look, this way works. Now try a new crater!'),
   more: line('mirror-more', 'Now the thin light shows you more of the way!'),
   ring: line('mirror-ring', 'See the yellow ring? A mirror goes there!'),
+} satisfies Record<string, Line>
+
+/** The slingshot puzzle. It works at any big planet, so these never say its name. */
+export const SLING_LINES = {
+  far: line('sling-far', 'Pull back anywhere, and let go! The farther you pull, the harder it throws. Get the probe through the yellow ring!'),
+  close: line('sling-close', 'You did it! The next ring needs a bigger turn. What happens if you fly closer to the planet?'),
+  soft: line('sling-soft', 'Great shot! Now the ring is way around the corner. What happens if you only pull a little?'),
+  onward: line('sling-onward', 'Wow! Last one! Slip past the moons, and fly on to the next planet!'),
+  tap: line('sling-tap', 'Hold on, and pull back like a slingshot. The farther you pull, the harder it throws!'),
+  planet: line('sling-planet', 'Sploosh! Right into the clouds! Stay a bit farther away.'),
+  moon: line('sling-moon', 'Bonk! That moon was in the way.'),
+  tooMuch: line('sling-too-much', 'Whoops, it turned too much! Try flying a bit farther from the planet.'),
+  tooLittle: line('sling-too-little', 'Whee! It didn’t turn enough. Fly closer to the planet, or pull less.'),
+  around: line('sling-around', 'Round and round it goes! Now it is a tiny moon. Try a bigger pull!'),
+  dots: line('sling-dots', 'See the orange dots? That was your last throw. Now change it just a little!'),
+  empty: line('sling-empty', 'Uh-oh, no more probes! Here is a bigger box, and bigger rings. Try again!'),
+  again: line('sling-again', 'The green dots show what worked before. Can you do it again?'),
+} satisfies Record<string, Line>
+
+export const ROVER_LINES = {
+  // https://www.nasa.gov/podcasts/on-a-mission/how-to-drive-a-mars-rover-s4e8/
+  why: line('rover-why', 'Radio takes many minutes to reach another planet. So rover drivers send the whole plan at once!'),
+  how: line('rover-how', 'Tap the arrows to make a plan. Then press Go! You can tap a move to take it out.'),
+  // https://www.jpl.nasa.gov/news/nasa-to-begin-attempts-to-free-sand-trapped-mars-rover/
+  sand: line('rover-sand', 'Great driving! Now watch out for soft sand. A real rover named Spirit got stuck in sand on Mars!'),
+  // https://www.jpl.nasa.gov/news/nasas-perseverance-rover-looks-back-while-climbing-slippery-slope/
+  hills: line('rover-hills', 'Wow, you did it! Now there are hills. They are hard work! Each hill uses three bars of battery.'),
+  crash: line('rover-crash', 'Bonk! That’s a rock! Look for the red move, and fix your plan.'),
+  stuck: line('rover-stuck', 'Uh-oh! We sank into the soft sand! Can you plan a way around it?'),
+  fell: line('rover-fell', 'Whoops! We drove right off the edge! Look for the red move, and fix your plan.'),
+  empty: line('rover-empty', 'The battery is empty! Can you find a shorter way?'),
+  tired: line('rover-tired', 'Phew! That hill used up our battery! Can you find a way around it?'),
+  early: line('rover-early', 'Hmm, the plan is over, but there is still ice out there. Add more moves!'),
+  full: line('rover-full', 'Your plan is full! Tap a move to take it out.'),
+  none: line('rover-none', 'The rover needs a plan first! Tap an arrow.'),
+  trail: line('rover-trail', 'Follow the blue dots! They show a good way to go.'),
+  ghost: line('rover-ghost', 'Look, a blue rover! It shows where your plan ends.'),
+  glow: line('rover-glow', 'Tap the button that glows!'),
+} satisfies Record<string, Line>
+
+export const BALLOON_LINES = {
+  arrows: line('balloon-arrows', 'Tap how high you want to fly! The arrows show how far the wind will blow you. High up, it is super fast!'),
+  gas: line('balloon-gas', 'Going up or down uses gas. And the wind never blows back, so look ahead before you pick!'),
+  storms: line('balloon-storms', 'Great flying! Now stay away from the dark clouds. They are full of acid, and it could eat a hole in our balloon!'),
+  ship: line('balloon-ship', 'See your ship? Catch all the air first, and then fly into it!'),
+  warm: line('balloon-warm', 'Phew, it is hot down here! Fly up high to cool off.'),
+  noGas: line('balloon-no-gas', 'We do not have enough gas to go there!'),
+  popped: line('balloon-popped', 'Whoosh! The acid made a hole in our balloon! Stay out of the dark clouds.'),
+  toast: line('balloon-toast', 'Too hot! We popped up like toast! Cool off up high before you get that hot.'),
+  missed: line('balloon-missed', 'Oh no, we blew right past! The wind never blows back. Which way could work?'),
+  hint: line('balloon-hint', 'Follow the yellow arrow!'),
 } satisfies Record<string, Line>

@@ -35,6 +35,26 @@ export type RocketGoal = Exclude<PlaceId, MoonId>
 
 export const isMoon = (id: PlaceId): id is MoonId => !!(places[id] as Sight).moonOf
 
+/** Worlds that share one spot on the map, until he looks closer: a planet with its moons, or the asteroid belt. */
+export type Cluster = PlaceId | 'belt'
+
+export function clusterOf(id: PlaceId): Cluster | undefined {
+  const { moonOf, inBelt }: Sight = places[id]
+  return moonOf ?? (inBelt ? 'belt' : undefined)
+}
+
+/** The worlds he only sees up close. A planet itself is not one of them. */
+export const membersOf = (cluster: Cluster): PlaceId[] => (Object.keys(places) as PlaceId[]).filter((id) => clusterOf(id) === cluster)
+
+/** How many trips out from Earth he makes to get here, one world after another. Farther worlds have harder landings. */
+export function jumpsFromEarth(id: PlaceId): number {
+  const { requires = [], moonOf }: Sight = places[id]
+  const ids = Object.keys(places) as PlaceId[]
+  const givesPart = (from: PlaceId) => requires.some((part) => part === (places[from] as Sight).puzzle?.reward)
+  const before = moonOf ? [moonOf] : ids.filter(givesPart)
+  return 1 + Math.max(0, ...before.map(jumpsFromEarth))
+}
+
 /** False for planets made of gas: there is nothing to land on or dig in. */
 export const hasGround = (place: Sight): place is Place => 'land' in place
 

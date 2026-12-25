@@ -32,9 +32,10 @@ export function givePrize(ui: HTMLElement, place: Sight, prize: Prize, wonAgain:
 
 /** He has the prize already, so this is all about the stars. */
 function showStars(ui: HTMLElement, place: Sight, title: string, isMore: boolean): void {
-  ui.append(el('section', { class: 'panel reward' }, el('h2', {}, title), starRow(place.id), ...nextButtons(place)))
   const { again, all, more } = PUZZLE_STAR_LINES
-  say(!isMore ? again : hasMore(place) ? more : all)
+  const line = !isMore ? again : hasMore(place) ? more : all
+  ui.append(el('section', { class: 'panel reward' }, el('h2', {}, title), starRow(place.id), el('p', {}, line.text), ...nextButtons(place)))
+  say(line)
 }
 
 const hasMore = ({ id }: Sight): boolean => starsAt(id) < mostStarsAt(id)
