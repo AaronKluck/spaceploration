@@ -2,7 +2,7 @@
 
 A playground app I made for my kid. Let's see how it goes!
 
-It's a 3D space game: build a rocket, fly to the Moon, dig for ice, and use it to reach Mars.
+It's a 3D space game: build a rocket, fly to the Moon, dig for ice, and use it to reach Mars and the asteroid belt.
 
 ```bash
 npm install

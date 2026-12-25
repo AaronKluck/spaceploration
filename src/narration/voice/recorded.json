@@ -150,7 +150,7 @@
     "pitch": 1
   },
   "map-done": {
-    "text": "You explored the Moon and Mars! Where do you want to go again?",
+    "text": "You explored every world we can reach! Where do you want to go again?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -174,7 +174,7 @@
     "pitch": 1
   },
   "map-real": {
-    "text": "This is how far apart they really are! Space is mostly empty. The planets are too tiny to see.",
+    "text": "This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -355,6 +355,210 @@
   },
   "dig-mars-3": {
     "text": "Now you have methane! You can make fuel for the trip home, right here on Mars.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "part-ion": {
+    "text": "An ion engine! It has its own gas, so it needs no fuel. It pushes softly, but for a very long time.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-vesta": {
+    "text": "So close! Vesta is past Mars. Use two ice fuels, two oxygens, and a booster on each side!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-ceres": {
+    "text": "So close! Ceres is even farther than Vesta. Use lots of ice fuel and oxygen, and a booster on each side!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-vesta": {
+    "text": "Vesta is even farther than Mars! Ice fuel goes the farthest. Do you need boosters too?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-ceres": {
+    "text": "Ceres is the farthest yet! Fill your rocket with ice fuel, and add boosters.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-vesta-open": {
+    "text": "Now you can fly past Mars, to the asteroid belt! Tap Vesta!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-ceres-open": {
+    "text": "Next is Ceres, the biggest world in the asteroid belt. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-vesta-locked": {
+    "text": "Vesta is even farther than Mars. Explore the Moon and Mars first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-ceres-locked": {
+    "text": "Ceres is even farther than Mars. Explore the Moon and Mars first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-vesta": {
+    "text": "Welcome to Vesta! Asteroids are very far apart, so we did not bump into any. Tap the spots to explore. Then land!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "vesta-crash": {
+    "text": "Crash! Something huge hit Vesta and left this giant hole. The mountain in the middle is more than twice as tall as Mount Everest!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "vesta-grooves": {
+    "text": "Long grooves go around the middle of Vesta. The biggest one is bigger than the Grand Canyon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "vesta-meteorites": {
+    "text": "Some pieces of Vesta broke off and flew all the way to Earth. People have found them on the ground!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "vesta-lava": {
+    "text": "Vesta used to be so hot that rock melted! Lava flowed here, long, long ago.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "vesta-gullies": {
+    "text": "A little water may have flowed here for a short time. It could have washed mud down the sides of this crater!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-vesta": {
+    "text": "Vesta is small, so it only pulls a little. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-vesta": {
+    "text": "You landed on an asteroid! Tap the astronaut to jump. You are so light here that you go way, way up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-vesta": {
+    "text": "The rocks on Vesta have iron in them. Iron is a strong metal! Orange blocks mean iron is close.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-vesta-1": {
+    "text": "Get the iron out of the rocks, and build a new engine.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-vesta-2": {
+    "text": "An ion engine has no fire. It uses electricity to shoot out tiny bits of gas!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-vesta-3": {
+    "text": "It pushes as softly as a piece of paper in your hand. But it keeps going for years, so you get super fast!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-vesta-4": {
+    "text": "A real robot named Dawn used ion engines to visit both Vesta and Ceres!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-ceres": {
+    "text": "Welcome to Ceres! Something white is shining in a crater. What could it be? Tap the spots to explore. Then land!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ceres-salt": {
+    "text": "These bright spots are salt! Salty water came up from deep inside. The water dried up, and the salt stayed here.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ceres-mountain": {
+    "text": "This lonely mountain could be an ice volcano! It may have squeezed out cold, salty mud, not hot lava.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ceres-size": {
+    "text": "Ceres is the biggest thing in the whole asteroid belt. It is a dwarf planet, just like Pluto!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ceres-ice": {
+    "text": "The Sun never shines inside some craters up here. They are so cold that ice can hide there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ceres-life": {
+    "text": "Tiny living things could have lived inside Ceres once, because it has water. Nobody has found any yet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-ceres": {
+    "text": "The ground on Ceres is dark, and the salt is bright. Hold the button to slow down!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-ceres": {
+    "text": "You landed on a dwarf planet! Tap the astronaut to jump. You are super light here too!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ceres": {
+    "text": "Ceres has salty ice under the ground. Find all of it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ceres-1": {
+    "text": "Melt the salty ice to make salty water.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ceres-2": {
+    "text": "Take out the salt. Now the water is clean!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ceres-3": {
+    "text": "Zap the water to make more ice fuel. Ceres has so much ice that rockets could fill up here one day!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

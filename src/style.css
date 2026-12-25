@@ -791,6 +791,17 @@ body.dragging * {
   font-weight: 700;
 }
 
+/* ---------- Until the ion engine is a real rocket part ---------- */
+/* It has no picture yet, so its address is "undefined". Delete these two rules when the part arrives. */
+
+.part:has(img[src='undefined']) {
+  display: none;
+}
+
+.reward img[src='undefined'] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 52h44l14 44H14z' fill='%234fb4ff' opacity='.55'/%3E%3Cpath d='M38 52h24l5 40H33z' fill='%23d8f3ff' opacity='.8'/%3E%3Cpath d='M34 8h32l10 32H24z' fill='%23a9adb8'/%3E%3Crect x='20' y='38' width='60' height='15' rx='6' fill='%233a3f4a'/%3E%3Crect x='30' y='43' width='40' height='5' rx='2.5' fill='%234fb4ff'/%3E%3Crect x='40' y='4' width='20' height='9' rx='3' fill='%23f59a00'/%3E%3C/svg%3E");
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 1240px) {

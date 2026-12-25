@@ -59,9 +59,11 @@ export class Trip {
 }
 
 /** A curve that lifts off from one world and arrives beside the other. */
-export function flightPath(from: Vector3, fromSize: number, to: Vector3, toSize: number, lift: number): CatmullRomCurve3 {
+export function flightPath(from: Vector3, fromSize: number, to: Vector3, toSize: number): CatmullRomCurve3 {
   const start = from.clone().add(new Vector3(0, fromSize + 0.3, 0.4))
   const end = to.clone().add(new Vector3(-toSize * 0.9, toSize * 0.9, toSize * 0.9))
+  // Longer trips arc higher, over the worlds on the way.
+  const lift = Math.max(1, from.distanceTo(to) * 0.4 - 0.2)
   const middle = start.clone().lerp(end, 0.5).add(new Vector3(0, lift, 1.4))
   return new CatmullRomCurve3([start, start.clone().add(new Vector3(0.1, 0.9, 0.6)), middle, end])
 }

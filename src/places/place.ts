@@ -11,7 +11,7 @@ import { remember, save } from '../save/save'
 import { planet } from '../world/planets'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
-import { latLon } from '../world/worlds'
+import { onSurface } from '../world/worlds'
 
 /** Close to a world: spin it, tap the spots, then land. */
 export function placeScreen(id: PlaceId): Screen {
@@ -36,7 +36,7 @@ export function placeScreen(id: PlaceId): Screen {
   const spots = place.facts.map((fact) => {
     const pin = el('button', { class: 'spot', label: fact.title, onclick: () => show(fact) }, el('span', { class: 'plus' }))
     pin.classList.toggle('found', save.found.includes(fact.id))
-    return { fact, pin, at: latLon(fact.lat, fact.lon).multiplyScalar(1.06) }
+    return { fact, pin, at: onSurface(id, fact.lat, fact.lon).multiplyScalar(1.06) }
   })
   const progress = el('p', { class: 'progress' })
 
@@ -81,7 +81,7 @@ export function placeScreen(id: PlaceId): Screen {
     hush()
   }
 
-  const earned = save.earned.includes(place.dig.reward)
+  const canDig = save.landed.includes(id) && save.earned.includes(place.dig.reward)
   const ui = el(
     'div',
     { class: 'screen place' },
@@ -92,7 +92,7 @@ export function placeScreen(id: PlaceId): Screen {
     el(
       'div',
       { class: 'corner' },
-      earned && el('button', { onclick: () => go({ name: 'dig', id }) }, 'Dig again'),
+      canDig && el('button', { onclick: () => go({ name: 'dig', id }) }, 'Dig again'),
       el('button', { class: 'big go', onclick: () => go({ name: 'land', id }) }, save.landed.includes(id) ? 'Land again' : 'Land!'),
     ),
   )

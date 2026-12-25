@@ -5,8 +5,12 @@ import type { PlaceId } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind, { name: string; about: Line }> = {
+export const PART_INFO: Record<PartKind | 'ionEngine', { name: string; about: Line }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
+  ionEngine: {
+    name: 'Ion engine',
+    about: line('part-ion', 'An ion engine! It has its own gas, so it needs no fuel. It pushes softly, but for a very long time.'),
+  },
   fuel: { name: 'Fuel', about: line('part-fuel', 'Fuel! This is what burns.') },
   iceFuel: { name: 'Ice fuel', about: line('part-ice', 'Ice fuel! It is light, so you go farther.') },
   marsFuel: { name: 'Mars fuel', about: line('part-mars', 'Mars fuel! You made it from ice and air.') },
@@ -35,22 +39,38 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
 export const SHORT_LINES: Record<PlaceId, Line> = {
   moon: line('short-moon', 'So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!'),
   mars: line('short-mars', 'So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!'),
+  vesta: line('short-vesta', 'So close! Vesta is past Mars. Use two ice fuels, two oxygens, and a booster on each side!'),
+  ceres: line('short-ceres', 'So close! Ceres is even farther than Vesta. Use lots of ice fuel and oxygen, and a booster on each side!'),
 }
 
 export const HANGAR_LINES: Record<PlaceId, Line> = {
   moon: line('hangar-moon', 'Let’s build a rocket to the Moon! Drag the pieces over, or just tap them.'),
   mars: line('hangar-mars', 'Mars is far away! Take off the red tanks, and use your new ice fuel.'),
+  vesta: line('hangar-vesta', 'Vesta is even farther than Mars! Ice fuel goes the farthest. Do you need boosters too?'),
+  ceres: line('hangar-ceres', 'Ceres is the farthest yet! Fill your rocket with ice fuel, and add boosters.'),
+}
+
+/** Said on the map when this is the place to go next. */
+export const NEXT_LINES: Record<PlaceId, Line> = {
+  moon: line('map-first', 'Where should we go? Tap the Moon!'),
+  mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
+  vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
+  ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
+}
+
+/** Said when he taps a place he cannot reach yet. The Moon is always open. */
+export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
+  mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
+  vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
+  ceres: line('map-ceres-locked', 'Ceres is even farther than Mars. Explore the Moon and Mars first!'),
 }
 
 export const MAP_LINES = {
-  first: line('map-first', 'Where should we go? Tap the Moon!'),
-  marsLocked: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
-  marsOpen: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
-  done: line('map-done', 'You explored the Moon and Mars! Where do you want to go again?'),
+  done: line('map-done', 'You explored every world we can reach! Where do you want to go again?'),
   mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
-  real: line('map-real', 'This is how far apart they really are! Space is mostly empty. The planets are too tiny to see.'),
+  real: line('map-real', 'This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
 

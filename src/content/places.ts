@@ -1,8 +1,10 @@
+import { ceres } from './ceres'
 import { mars } from './mars'
 import { moon } from './moon'
 import type { Place, PlaceId } from './place'
+import { vesta } from './vesta'
 
 export type { Fact, Place, PlaceId, World } from './place'
 
-/** Every place he can visit. To add one, write its file like moon.ts and paint its globe in src/world/worlds.ts. */
-export const places: Record<PlaceId, Place> = { moon, mars }
+/** Every place he can visit, in the order he reaches them. To add one, write its file like moon.ts and paint its globe in src/world/worlds.ts. */
+export const places: Record<PlaceId, Place> = { moon, mars, vesta, ceres }

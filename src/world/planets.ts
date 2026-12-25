@@ -26,12 +26,10 @@ import { once } from '../core/once'
 import { bakeBall } from './bake'
 import { paint, SUN } from './paint'
 import { edit } from './shading'
-import { worlds, type WorldId } from './worlds'
+import { RELIEF, worlds, type WorldId } from './worlds'
 
 const W = 1024
 const H = 512
-/** How far mountains and craters really push the ball in and out. The shading makes them look taller. */
-const RELIEF = 0.25
 const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   earth: { color: '#5db4ff', strength: 0.95 },
   mars: { color: '#ffb083', strength: 0.55 },
@@ -102,7 +100,7 @@ const HEAD = `
   }`
 
 const headFor = (id: WorldId): string =>
-  HEAD.replace('WANDER', id === 'moon' ? '0.03' : '0.06').replace('WET', id === 'earth' ? '1.0' : '0.0')
+  HEAD.replace('WANDER', AIR[id] ? '0.06' : '0.03').replace('WET', id === 'earth' ? '1.0' : '0.0')
 
 /** Color, with how wet it is in the fourth number. */
 function skin(id: WorldId, map: Map2D): Texture {

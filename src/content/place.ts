@@ -1,4 +1,4 @@
-import type { FuelKind } from '../builder/rules'
+import type { FuelKind, PartKind } from '../builder/rules'
 import type { TruthLevel } from './truth'
 
 /**
@@ -6,7 +6,7 @@ import type { TruthLevel } from './truth'
  * Minigames read this and never ask which planet they are on, so a new place works in all of them.
  */
 
-export type PlaceId = 'moon' | 'mars'
+export type PlaceId = 'moon' | 'mars' | 'vesta' | 'ceres'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -44,7 +44,7 @@ export interface Place {
   dig: {
     intro: string
     treasure: Treasure
-    reward: FuelKind
+    reward: PartKind
     rewardName: string
     /** How the treasure becomes the reward. */
     steps: string[]
@@ -79,5 +79,8 @@ export interface Treasure {
   /** Blocks near the treasure turn this color. */
   clue: string
 }
+
+/** The ion engine is not a rocket part yet. Once it is in PartKind, write 'ionEngine' in vesta.ts and delete this. */
+export const ION_ENGINE = 'ionEngine' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

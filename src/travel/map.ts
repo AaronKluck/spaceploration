@@ -1,17 +1,19 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { MAP_LINES } from '../content/lines'
+import { LOCKED_LINES, MAP_LINES, NEXT_LINES } from '../content/lines'
 import type { PlaceId } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
-import { quiet, say, type Line } from '../narration/narrator'
+import { quiet, say } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
-import { BODIES, bodyModel, canVisit, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
+import { Belt } from './belt'
+import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
+import { canVisit, isPlace, nextPlace } from './goals'
 import { RealScale } from './realScale'
 import { flightPath, Trip } from './trip'
 
@@ -29,7 +31,7 @@ const MORPH_SECONDS = 3.2
 const TRIP_DISTANCE = 9
 const SHOTS: Record<View, Shot> = {
   easy: { look: new Vector3(0.3, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 15.5, width: 17.6 },
-  real: { look: new Vector3(-0.6, -0.6, 0), from: new Vector3(0, 0.62, 1), distance: 17, width: 17 },
+  real: { look: new Vector3(3.4, -0.6, -1.5), from: new Vector3(0, 0.62, 1), distance: 25, width: 28 },
   zoomed: {
     look: EARTH_REAL.clone().setX(EARTH_REAL.x + MOON_DISTANCE / 2),
     from: new Vector3(0, 0.12, 1),
@@ -40,6 +42,7 @@ const SHOTS: Record<View, Shot> = {
 const TRAVEL_TIMES = [
   ['The Moon', '3 days'],
   ['Mars', '7 months'],
+  ['Vesta', 'Almost 4 years'],
   ['The next star', 'More than 70,000 years!'],
 ]
 
@@ -50,9 +53,12 @@ export function map(travelTo?: PlaceId): Screen {
   light(scene, 14).castShadow = false
   const extras = new RealScale()
   const puffs = new Puffs(90)
-  scene.add(extras.group, puffs.mesh)
+  const belt = new Belt()
+  scene.add(extras.group, belt.rocks, puffs.mesh)
 
-  const goal: BodyId | null = save.earned.includes('marsFuel') ? null : save.earned.includes('iceFuel') ? 'mars' : 'moon'
+  const goal = nextPlace()
+  // A tall screen has room above and below, so spread the worlds out that way.
+  const spread = new Vector3(1, innerHeight > innerWidth ? 3 : 1, 1)
   const bodies = BODIES.map((body) => {
     const { group, ball } = bodyModel(body.id)
     group.userData.body = body.id
@@ -60,7 +66,7 @@ export function map(travelTo?: PlaceId): Screen {
     scene.add(group)
     const pin = makePin(body, () => choose(body.id))
     pin.classList.toggle('hint', body.id === goal)
-    return { ...body, group, ball, pin }
+    return { ...body, easy: body.easy.clone().multiply(spread), group, ball, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
 
@@ -95,7 +101,7 @@ export function map(travelTo?: PlaceId): Screen {
 
   function choose(id: BodyId): void {
     if (trip || view !== 'easy') return
-    if (id !== 'moon' && id !== 'mars') {
+    if (!isPlace(id)) {
       play('tap')
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
     }
@@ -104,14 +110,13 @@ export function map(travelTo?: PlaceId): Screen {
       return go({ name: 'hangar', target: id })
     }
     play('thunk')
-    say(MAP_LINES.marsLocked)
+    if (id !== 'moon') say(LOCKED_LINES[id])
   }
 
   function startTrip(to: PlaceId): void {
     const a = find('earth')
     const b = find(to)
-    // The way to Mars arcs over the Moon.
-    const path = flightPath(a.easy, a.easySize, b.easy, b.easySize, to === 'mars' ? 2.2 : 1)
+    const path = flightPath(a.easy, a.easySize, b.easy, b.easySize)
     trip = new Trip(scene, save.design, path, puffs)
     ui.classList.add('flying', 'can-skip')
   }
@@ -125,7 +130,7 @@ export function map(travelTo?: PlaceId): Screen {
   }
 
   if (travelTo) startTrip(travelTo)
-  else later(500, () => say(greeting()))
+  else later(500, () => say(goal ? NEXT_LINES[goal] : MAP_LINES.done))
 
   // ---------- Every frame ----------
 
@@ -195,6 +200,7 @@ export function map(travelTo?: PlaceId): Screen {
       trip?.update(dt)
       if (trip?.done) arrive()
       moveCamera(dt)
+      belt.update(realness, dt)
       extras.show(realness, MathUtils.smoothstep(-Math.log10(distance), 0.6, 1.2))
       puffs.update(dt)
       placePins(realness)
@@ -209,13 +215,8 @@ export function map(travelTo?: PlaceId): Screen {
 /** Blends by powers, so shrinking from huge to tiny feels even the whole way. */
 const powerLerp = (a: number, b: number, t: number): number => Math.exp(MathUtils.lerp(Math.log(a), Math.log(b), t))
 
-function greeting(): Line {
-  if (save.earned.includes('marsFuel')) return MAP_LINES.done
-  return save.earned.includes('iceFuel') ? MAP_LINES.marsOpen : MAP_LINES.first
-}
-
 function makePin(body: Body, onclick: () => void): HTMLButtonElement {
-  const locked = (body.id === 'moon' || body.id === 'mars') && !canVisit(body.id)
+  const locked = isPlace(body.id) && !canVisit(body.id)
   return el(
     'button',
     { class: `pin ${body.secret || locked ? 'locked' : ''}`, label: body.secret ? 'A mystery world' : body.name, onclick },

@@ -18,7 +18,7 @@ export interface World {
   tilt: number
 }
 
-export type WorldId = 'sun' | 'earth' | 'moon' | 'mars'
+export type WorldId = 'sun' | 'earth' | 'moon' | 'mars' | 'vesta' | 'ceres'
 
 const perlin = new ImprovedNoise()
 
@@ -202,4 +202,109 @@ const mars: World = {
   },
 }
 
-export const worlds: Record<WorldId, World> = { sun, earth, moon, mars }
+// ---------- Vesta ----------
+
+const MARCIA = spot(10, -170, 8)
+const CALPURNIA = spot(20, -161, 6)
+const MINUCIA = spot(28, -155, 3.5)
+/** Three craters in a row that look like a snowman. */
+const SNOWMAN = [MARCIA, CALPURNIA, MINUCIA]
+/** The giant crater at the south pole, with an older one half buried under it. */
+const RHEASILVIA = spot(-75, -59, 57)
+const VENENEIA = spot(-52, 170, 44)
+const VESTA_CRATERS = [
+  ...SNOWMAN,
+  spot(-9, -135, 3),
+  spot(-8, -51, 4.5),
+  // The giant crater is young, so little has hit it since.
+  ...scatterCraters(150, 1.8, 7, 2.6).filter((c) => within(c.at, RHEASILVIA) > 1.1 && c.at.angleTo(CALPURNIA.at) > 0.42),
+]
+/** Bowls and shaved-off corners that make it a lumpy rock instead of a ball. */
+const DENTS = [spot(30, 60, 42), spot(48, -80, 34), spot(5, 130, 30), spot(12, -20, 26)]
+/** Long grooves around the middle, left by the crash at the south pole. `lon` is the middle of each one. */
+const GROOVES = [
+  { lat: 1, lon: -120, reach: 130, wide: 2.2 },
+  { lat: -7, lon: -92, reach: 72, wide: 1.5 },
+  { lat: 8, lon: -50, reach: 70, wide: 1.3 },
+]
+
+const bump = (x: number): number => Math.exp(-x * x)
+
+/** Vesta's overall shape: squashed from top to bottom, dented, and with a bite out of its south end. */
+function vestaShape(d: Vector3, wobble: number): number {
+  const crash = within(d, RHEASILVIA) + wobble * 0.08
+  const dents = DENTS.reduce((sum, s) => sum + bump(1.7 * within(d, s)), 0)
+  const bite = 0.45 * (1 - MathUtils.smoothstep(crash, 0.7, 1)) + 0.1 * bump((crash - 0.6) / 0.25)
+  const rim = 0.2 * bump((crash - 1.05) / 0.12)
+  const mountain = 0.42 * bump(crash / 0.27)
+  return -0.5 * d.y * d.y - 0.2 * dents - 0.18 * bump(1.7 * within(d, VENENEIA)) - bite + rim + mountain
+}
+
+/** How deep in a groove this is, from 0 to 1. */
+function grooveAt(d: Vector3, wobble: number): number {
+  const lat = toLat(d) + wobble * 4
+  const lon = toLon(d)
+  const depths = GROOVES.map((g) => {
+    const along = Math.abs(MathUtils.euclideanModulo(lon - g.lon + 180, 360) - 180)
+    return MathUtils.smoothstep(g.reach - along, 0, 14) * bump((lat - g.lat) / g.wide)
+  })
+  return Math.max(...depths)
+}
+
+const vesta: World = {
+  tilt: MathUtils.degToRad(-27),
+  surface(d) {
+    const wobble = fbm(d, 4, 2, 13.7)
+    const shape = vestaShape(d, wobble)
+    const dark = within(d, MARCIA) < 2.4 + wobble * 3
+    const crater = craterAt(d, VESTA_CRATERS)
+    if (crater < 0.72) return { color: dark ? '#6d655d' : '#8d867c', height: shape - 0.045 }
+    if (crater < 1) return { color: '#d9d2c4', height: shape + 0.03 }
+    const groove = grooveAt(d, wobble)
+    const height = shape + 0.015 - groove * 0.09
+    const crash = within(d, RHEASILVIA) + wobble * 0.08
+    if (crash < 0.94) return { color: Math.sin(crash * 26 + wobble * 9) > 0.2 ? '#b8b09d' : '#a59d8c', height }
+    if (crash < 1.1) return { color: '#ddd6c6', height }
+    if (groove > 0.45) return { color: '#8f877b', height }
+    return { color: dark ? '#857b70' : wobble > 0.08 ? '#c6bfb1' : '#aaa397', height }
+  },
+}
+
+// ---------- Ceres ----------
+
+const OCCATOR = spot(20, -121, 8)
+/** Salt, left behind where salty water dried up. */
+const SALT = [spot(20, -122, 2.5), spot(21.5, -117.4, 1.2), spot(18.4, -117, 1), spot(16.5, -119, 0.8)]
+const HAULANI = spot(6, 11, 2.6)
+const AHUNA = spot(-10.5, -44, 3.2)
+const OLD_BASINS = [spot(-11, 124, 17), spot(-46, -111, 10), spot(-42, -68, 15)]
+const CERES_CRATERS = [OCCATOR, HAULANI, ...scatterCraters(150, 1.8, 6.5, 8.3).filter((c) => c.at.angleTo(OCCATOR.at) > 0.25)]
+
+const ceres: World = {
+  tilt: MathUtils.degToRad(-4),
+  surface(d) {
+    const wobble = fbm(d, 4, 2, 21.3)
+    // Spinning fast makes it a little flat at the poles.
+    const shape = -0.16 * d.y * d.y
+    if (SALT.some((s) => within(d, s) < 1 + wobble)) return { color: '#ffffff', height: shape - 0.02 }
+    const mountain = within(d, AHUNA)
+    if (mountain < 1) return { color: mountain < 0.75 ? '#a7a5a4' : '#85817f', height: shape + 0.15 * (1 - mountain ** 3) }
+    const crater = craterAt(d, CERES_CRATERS)
+    if (crater < 0.72) return { color: '#4f4b4b', height: shape - 0.035 }
+    if (crater < 1) return { color: '#87827f', height: shape + 0.03 }
+    if (within(d, HAULANI) < 3.4 + wobble * 5) return { color: '#8d9099', height: shape + 0.01 }
+    if (OLD_BASINS.some((s) => within(d, s) < 1 + wobble * 0.3)) return { color: '#5b5655', height: shape - 0.04 }
+    return { color: wobble > 0.08 ? '#716b69' : '#635e5d', height: shape + 0.01 }
+  },
+}
+
+/** How far mountains, craters and dents really push the ball in and out. The shading makes them look taller. */
+export const RELIEF = 0.25
+
+export const worlds: Record<WorldId, World> = { sun, earth, moon, mars, vesta, ceres }
+
+/** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */
+export function onSurface(id: WorldId, lat: number, lon: number): Vector3 {
+  const dir = latLon(lat, lon)
+  return dir.multiplyScalar(1 + worlds[id].surface(dir).height * RELIEF)
+}
