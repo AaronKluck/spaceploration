@@ -853,6 +853,15 @@ body.dragging * {
 
 /* ---------- Small screens ---------- */
 
+/* A phone held sideways: keep the bottom row of the dig in sight. */
+@media (max-height: 480px) {
+  .dig-tools {
+    bottom: 8px;
+    transform: translateX(-50%) scale(0.65);
+    transform-origin: bottom;
+  }
+}
+
 @media (max-width: 1240px) {
   .part {
     width: 84px;
