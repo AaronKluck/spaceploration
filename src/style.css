@@ -1465,6 +1465,60 @@ body.dragging * {
   font-weight: 700;
 }
 
+/* The panel lights up each line while it is read out, so the bubble would only cover it. */
+body:has(.reward) #bubble {
+  display: none;
+}
+
+/* A phone held upright: below the sound button. */
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  .reward {
+    top: auto;
+    bottom: 16px;
+    gap: 10px;
+    width: calc(100vw - 32px);
+    max-height: calc(100vh - 110px);
+    padding: 20px 20px 24px;
+    font-size: 18px;
+    transform: translateX(-50%);
+  }
+
+  .reward img {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+/* A phone held sideways: the picture goes beside the story, so the button is in sight. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .reward {
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 6px 20px;
+    /* Room for the sound button on the right. */
+    width: min(620px, calc(100vw - 200px));
+    max-height: calc(100vh - 20px);
+    padding: 14px 24px 18px;
+    font-size: 17px;
+  }
+
+  .reward img {
+    grid-row: 1 / 4;
+    width: 120px;
+    height: 120px;
+  }
+
+  .reward ol {
+    gap: 3px;
+  }
+
+  .reward .big {
+    min-height: 52px;
+    padding: 5px 26px 9px;
+    font-size: 21px;
+  }
+}
+
 /* ---------- Rover ---------- */
 
 .rover {
@@ -2082,32 +2136,6 @@ body:has(.rover .remote:not([hidden])) #bubble {
     font-size: 15px;
     line-height: 1.25;
   }
-
-  /* The picture goes beside the story, so the button is in sight. */
-  .rover .reward {
-    top: calc(50% + 42px);
-    grid-template-columns: 130px 1fr;
-    gap: 7px 18px;
-    padding: 14px 24px 20px;
-    font-size: 16px;
-  }
-
-  .rover .reward img {
-    grid-row: 1 / 4;
-    align-self: center;
-    width: 130px;
-    height: 130px;
-  }
-
-  .rover .reward ol {
-    gap: 3px;
-  }
-
-  .rover .reward .big {
-    min-height: 54px;
-    padding: 5px 28px 9px;
-    font-size: 21px;
-  }
 }
 
 /* A phone held upright: the remote control goes below the map. */
@@ -2144,11 +2172,6 @@ body:has(.rover .remote:not([hidden])) #bubble {
   body:has(.rover .remote:not([hidden])) #bubble {
     left: 50%;
     max-width: calc(100vw - 32px);
-  }
-
-  /* Below the speech bubble. */
-  .rover .reward {
-    top: calc(50% + 62px);
   }
 }
 
