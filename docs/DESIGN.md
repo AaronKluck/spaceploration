@@ -49,11 +49,34 @@ Parts snap onto a vertical stack, with side slots for boosters and fins. No free
 | Pushes harder than it weighs | Shakes, never leaves the pad. "Too heavy! Add an engine." |
 | Balanced left and right | Corkscrews into the sea. "One side pushed harder." |
 | Has fins or steering | Tips over |
+| An ion engine is not lifting off by itself | Glows softly and goes nowhere. "Put a big engine under it!" |
 | Enough range for the destination | Falls short and drifts home. "Almost! Drop empty tanks on the way up." |
 
 Underneath, range uses the real rocket equation with friendly numbers, so staging really helps and heavier rockets really struggle. He only sees a "how far can it go" bar with planets marked on it.
 
-The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goes very far once in space. The answer is to put it on top of a chemical stage.
+**Each place is a building puzzle** with its own small tray of pieces, in `src/content/trays.ts`. Several rockets can get there, but the neatest one uses the idea that the place teaches:
+
+| Place | The idea |
+|---|---|
+| Moon | Every fuel tank needs an oxygen tank, and too many tanks is too heavy |
+| Mars | Drop the empty tanks and light a new engine |
+| Vesta | Save the best fuel for the top (as the real Saturn V did) |
+| Ceres | Let a normal engine lift the ion engine to space |
+
+- Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
+- **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.
+- A crash blows a star out for this try, and so does "Show me". The last one always stays lit.
+- "Help me" says the idea, for free. Then it turns into "Show me", which points out one step at a time and always leads to a rocket that works.
+- The distance meter shows what each piece does while he builds, so he can try things before he launches.
+- Each place keeps its own rocket, ready on the pad when he comes back.
+- `puzzle.test.ts` plays every tray with pretend players: tapping at random has to fail nearly always, watching only the distance meter must never win three stars, and following the hints has to work every time.
+
+The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goes very far once in space. The answer is to put it on top of a chemical stage, above a splitter.
+
+- It is one piece with its own xenon gas inside, so it needs no tanks. The real one on NASA's [Dawn](https://science.nasa.gov/mission/dawn/technology/ion-propulsion/) carried its own xenon too, pushed about as hard as a sheet of paper weighs, and ran on sunlight. In space, the solar wings open.
+- On the pad it glows and nothing moves. A bird lands on the nose.
+- It only works after a normal engine has burned. Boosters alone burn out too low.
+- Without a splitter under it, it is only extra weight.
 
 Failed launches never destroy a design. He gets it back immediately.
 

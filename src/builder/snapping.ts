@@ -5,6 +5,7 @@ export type Slot = { at: 'stack'; index: number } | { at: 'left' } | { at: 'righ
 
 export const HEIGHTS: Record<PartKind, number> = {
   engine: 0.52,
+  ionEngine: 0.56,
   fuel: 0.6,
   iceFuel: 0.6,
   marsFuel: 0.6,
@@ -29,7 +30,9 @@ export function openSlot(d: Design, part: PartKind): Slot | null {
   if (part === 'cabin') return top < d.stack.length ? null : { at: 'stack', index: top }
   // Always leave a space for the cabin.
   if (top >= MAX_STACK - 1) return null
-  return { at: 'stack', index: part === 'engine' ? engineSpot(d.stack) : top }
+  if (part === 'ionEngine') return { at: 'stack', index: top }
+  const end = underIonStage(d.stack)
+  return { at: 'stack', index: part === 'engine' ? engineSpot(d.stack, end) : end }
 }
 
 /** Where a piece held at this spot would snap on. The rocket stands on y = 0, in the middle. */
@@ -75,8 +78,15 @@ export function removePart(d: Design, slot: Slot): Design {
 
 const underCabin = (stack: StackPart[]): number => stack.length - Number(stack.at(-1) === 'cabin')
 
-/** An engine slides in under the top stage's tanks. If there already is one, it goes on top. */
-function engineSpot(stack: StackPart[]): number {
-  const start = stack.lastIndexOf('separator') + 1
-  return stack[start] === 'engine' ? underCabin(stack) : start
+/** An ion engine riding on top needs nothing else, so new pieces go below it and its splitter. */
+function underIonStage(stack: StackPart[]): number {
+  const ion = stack.lastIndexOf('ionEngine')
+  if (ion < 1 || stack.lastIndexOf('separator') > ion) return underCabin(stack)
+  return stack[ion - 1] === 'separator' ? ion - 1 : ion
+}
+
+/** An engine slides in under the tanks of the stage that ends here. If there already is one, it goes on top. */
+function engineSpot(stack: StackPart[], end: number): number {
+  const start = stack.slice(0, end).lastIndexOf('separator') + 1
+  return stack[start] === 'engine' ? end : start
 }

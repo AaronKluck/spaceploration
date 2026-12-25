@@ -5,11 +5,11 @@ import type { PlaceId } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'ionEngine' | 'fuelStop' | 'sunShield', { name: string; about: Line }> = {
+export const PART_INFO: Record<PartKind | 'fuelStop' | 'sunShield', { name: string; about: Line }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
-    about: line('part-ion', 'An ion engine! It has its own gas, so it needs no fuel. It pushes softly, but for a very long time.'),
+    about: line('part-ion', 'An ion engine! It carries its own gas. It pushes softly, but for a very long time.'),
   },
   fuel: { name: 'Fuel', about: line('part-fuel', 'Fuel! This is what burns.') },
   iceFuel: { name: 'Ice fuel', about: line('part-ice', 'Ice fuel! It is light, so you go farther.') },
@@ -40,26 +40,47 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   noFuel: line('out-nofuel', 'Puff! There is nothing to burn. Add fuel!'),
   noOxygen: line('out-nooxygen', 'Puff! Fire needs oxygen. Add a blue tank!'),
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
-  tooHeavy: line('out-heavy', 'Rrrrgh! Too heavy! Add boosters, or take something off.'),
+  tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
+  ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
+  tooHeavy: line('out-heavy', 'Oof! Too heavy! We need more push, or fewer pieces.'),
   lopsided: line('out-lopsided', 'Whoa! One side pushed harder. Put a booster on the other side too!'),
   wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),
 }
 
+/** "Help me" gives the place's idea first, and then one step at a time. */
+export const HINT_LINES = {
+  add: line('hint-add', 'Try this piece next. See where it glows?'),
+  remove: line('hint-remove', 'This piece is in the way. Tap it to take it off!'),
+  ready: line('hint-ready', 'This rocket can make it! Press Launch!'),
+} satisfies Record<string, Line>
+
+/** Said when he gets there. */
+export const STAR_LINES = {
+  all: line('stars-all', 'Wow, three stars! You didn’t waste a single piece!'),
+  boosters: line('stars-boosters', 'We made it! But boosters are heavy. Can you get here without them, for more stars?'),
+  tanks: line('stars-tanks', 'We made it! But all those tanks are heavy. Can you use fewer, for more stars?'),
+  again: line('stars-again', 'We made it, and nothing was wasted! Fly it again to win all the stars!'),
+} satisfies Record<string, Line>
+
+export const SPACE_LINES = {
+  ion: line('space-ion', 'We’re in space! See the blue glow? It pushes softly, but it can keep going for years!'),
+} satisfies Record<string, Line>
+
 export const SHORT_LINES: Record<PlaceId, Line> = {
-  moon: line('short-moon', 'So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!'),
-  mars: line('short-mars', 'So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!'),
-  vesta: line('short-vesta', 'So close! Vesta is past Mars. Use two ice fuels, two oxygens, and a booster on each side!'),
-  ceres: line('short-ceres', 'So close! Ceres is even farther than Vesta. Use lots of ice fuel and oxygen, and a booster on each side!'),
-  mercury: line('short-mercury', 'So close! Mercury is hard to reach. Use two ice fuels, two oxygens, and a booster on each side!'),
+  moon: line('short-moon', 'So close! We ran out of fuel. Can you fit a bit more?'),
+  mars: line('short-mars', 'So close! Those empty tanks are heavy. What could we drop on the way up?'),
+  vesta: line('short-vesta', 'So close! Which fuel should burn first? And do we need more push?'),
+  ceres: line('short-ceres', 'So close! Did you use the ion engine? It works best up in space.'),
+  mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
 
 export const HANGAR_LINES: Record<PlaceId, Line> = {
   moon: line('hangar-moon', 'Let’s build a rocket to the Moon! Drag the pieces over, or just tap them.'),
-  mars: line('hangar-mars', 'Mars is far away! Take off the red tanks, and use your new ice fuel.'),
-  vesta: line('hangar-vesta', 'Vesta is even farther than Mars! Ice fuel goes the farthest. Do you need boosters too?'),
-  ceres: line('hangar-ceres', 'Ceres is the farthest yet! Fill your rocket with ice fuel, and add boosters.'),
+  mars: line('hangar-mars', 'Mars is far away, and we only have these pieces. How can we get there?'),
+  vesta: line('hangar-vesta', 'Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?'),
+  ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
   // https://science.nasa.gov/mission/messenger/
-  mercury: line('hangar-mercury', 'Mercury is tricky! The Sun pulls you in too fast, so you need lots of ice fuel to slow down.'),
+  mercury: line('hangar-mercury', 'Mercury is tricky! The Sun pulls us in faster and faster. How can we slow down at the end?'),
 }
 
 /** Said on the map when this is the place to go next. */
@@ -80,6 +101,7 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
 }
 
 export const MAP_LINES = {
+  explore: line('place-explore', 'Look around as long as you like! When you are ready to go, tap “Where next?”'),
   mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),

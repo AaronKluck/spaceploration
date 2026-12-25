@@ -1,12 +1,13 @@
 import { Group, MathUtils, MeshBasicMaterial, Object3D, Plane, Scene, Vector3, type Mesh, type Raycaster } from 'three'
 import { play } from '../core/sound'
 import { save, store } from '../save/save'
+import type { Step } from './advice'
 import type { Puffs } from '../world/effects'
 import { partModel, rocketModel, type PlacedPart, type RocketModel } from './rocketModel'
 import type { Design, PartKind } from './rules'
 import { HEIGHTS, openSlot, placePart, removePart, restingPlace, sameSlot, slotNear, type Slot } from './snapping'
+import { leftOf, type Tray } from './tray'
 
-const EMPTY: Design = { stack: [], left: false, right: false, fins: false }
 /** The rocket stands on the first. A held piece moves along the second, a little nearer to us. */
 const ROCKET_PLANE = new Plane(new Vector3(0, 0, 1), 0)
 const HAND_PLANE = new Plane(new Vector3(0, 0, 1), -0.9)
@@ -39,20 +40,21 @@ export class Workshop {
   private held: Held | null = null
   private turning = false
   private spin = 0
-  /** Pieces waiting to be snapped on by "Help me". */
-  private queue: PartKind[] = []
-  private queueClock = 0
+  private clock = 0
+  /** What "Help me" is pointing at. */
+  private suggested: { step: Step; ghost: Object3D | null } | null = null
 
   constructor(
     private readonly scene: Scene,
     private readonly puffs: Puffs,
+    private readonly tray: Tray,
     private readonly listener: Listener,
   ) {
     scene.add(this.rocket)
   }
 
   get busy(): boolean {
-    return !!this.held || this.queue.length > 0
+    return !!this.held
   }
 
   /** How much space to leave for the rocket on screen, with room for the piece in his hand. */
@@ -66,15 +68,23 @@ export class Workshop {
   }
 
   add(kind: PartKind): void {
-    const slot = openSlot(save.design, kind)
+    const slot = this.slotFor(kind)
     if (!slot) return this.listener.refused(kind)
     this.snapOn(kind, slot)
   }
 
-  /** Builds a rocket that works, one piece at a time. */
-  follow(d: Design): void {
-    this.show(EMPTY)
-    this.queue = [...d.stack, ...(d.fins ? (['fins'] as const) : []), ...(d.left ? (['booster', 'booster'] as const) : [])]
+  /** Shows where a piece should go, or which one should come off. */
+  suggest(step: Step): void {
+    this.forgetSuggestion()
+    const ghost = step.do === 'add' ? this.addGhost(step.kind, step.slot) : null
+    this.suggested = { step, ghost }
+  }
+
+  /** Where a new piece goes, or null if there is none left or no room for it. */
+  private slotFor(kind: PartKind): Slot | null {
+    if (!leftOf(this.tray, save.design, kind)) return null
+    const step = this.suggested?.step
+    return step?.do === 'add' && step.kind === kind ? step.slot : openSlot(save.design, kind)
   }
 
   faceFront(): void {
@@ -91,10 +101,16 @@ export class Workshop {
     }
     this.spin = MathUtils.damp(this.spin, 0, this.held ? 8 : 0.5, dt)
     this.rocket.rotation.y = this.spin
-    this.queueClock += dt
-    if (!this.queue.length || this.queueClock < 0.4) return
-    this.queueClock = 0
-    this.add(this.queue.shift()!)
+    this.clock += dt
+    if (this.suggested) this.pointOut(this.suggested)
+  }
+
+  /** The ghost blinks, and a piece that should come off wiggles. */
+  private pointOut({ step, ghost }: { step: Step; ghost: Object3D | null }): void {
+    if (ghost) ghost.visible = !this.held?.slot && Math.sin(this.clock * 7) > -0.5
+    if (step.do === 'add') return
+    const part = this.model.parts.find((p) => sameSlot(p.slot, step.slot))
+    if (part) part.group.position.x += Math.sin(this.clock * 22) * 0.05
   }
 
   // ---------- Pressing and dragging ----------
@@ -121,8 +137,13 @@ export class Workshop {
   }
 
   /** Picks up a new piece. */
-  hold(kind: PartKind): void {
+  take(kind: PartKind): void {
     if (this.busy) return
+    if (leftOf(this.tray, save.design, kind)) this.hold(kind)
+    else this.listener.refused(kind)
+  }
+
+  private hold(kind: PartKind): void {
     this.held = { kind, group: partModel(kind), slot: null, ghost: null }
     this.scene.add(this.held.group)
     this.listener.holding(true)
@@ -148,7 +169,7 @@ export class Workshop {
     ghost?.removeFromParent()
     this.listener.holding(false)
     if (slot) return this.snapOn(kind, slot, this.rocket.worldToLocal(group.position))
-    if (!openSlot(save.design, kind)) return this.listener.refused(kind)
+    if (!this.slotFor(kind)) return this.listener.refused(kind)
     play('pop')
     this.puffs.burst(group.position.setY(group.position.y + HEIGHTS[kind] / 2), 9, 1.8, 0.3, ['#ffffff'], 0.6)
     this.listener.changed(save.design)
@@ -168,18 +189,23 @@ export class Workshop {
     if (slot === held.slot || (slot && held.slot && sameSlot(slot, held.slot))) return
     held.slot = slot
     held.ghost?.removeFromParent()
-    held.ghost = slot && ghostOf(held.kind)
-    if (!slot || !held.ghost) return
+    held.ghost = slot && this.addGhost(held.kind, slot)
+  }
+
+  private addGhost(kind: PartKind, slot: Slot): Object3D {
+    const ghost = ghostOf(kind)
     const { x, y } = restingPlace(save.design, slot)
-    held.ghost.position.set(x, y, 0)
-    this.rocket.add(held.ghost)
+    ghost.position.set(x, y, 0)
+    this.rocket.add(ghost)
+    return ghost
   }
 
   /** Parts above the ghost move up to make room for it. */
   private gapUnder(part: PlacedPart): number {
-    const slot = this.held?.slot
+    const coming = this.held?.slot ? this.held : this.suggested?.ghost ? this.suggested.step : null
+    const slot = coming?.slot
     const above = slot?.at === 'stack' && part.slot.at === 'stack' && part.slot.index >= slot.index
-    return above ? HEIGHTS[this.held!.kind] : 0
+    return above ? HEIGHTS[coming!.kind] : 0
   }
 
   // ---------- Changing the rocket ----------
@@ -208,7 +234,13 @@ export class Workshop {
     }
   }
 
+  private forgetSuggestion(): void {
+    this.suggested?.ghost?.removeFromParent()
+    this.suggested = null
+  }
+
   private build(design: Design): void {
+    this.forgetSuggestion()
     save.design = design
     store()
     this.model?.group.removeFromParent()

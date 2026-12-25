@@ -1,59 +1,63 @@
 /** Help for a rocket that does not work yet. */
-import { fly, FUEL_KINDS, isFuel, rangeOf, stagesOf, type Design, type FuelKind, type PartKind } from './rules'
-import { addPart } from './snapping'
+import { fly, FUEL_KINDS, type Design, type PartKind, type StackPart } from './rules'
+import { addPart, type Slot } from './snapping'
+import { leftOf, type Tray } from './tray'
 
-/** The part this rocket needs most, or null if adding one will not fix it. */
-export function lacking(d: Design, unlocked: PartKind[], need: number): PartKind | null {
+/** Put this piece here, or take off the one that is there. */
+export type Step = { do: 'add' | 'remove'; kind: PartKind; slot: Slot }
+
+/** The part that the last launch failed for lack of. Null if it needs a better idea, not one more part. */
+export function lacking(d: Design, tray: Tray, need: number): PartKind | null {
+  const wanted = wantedParts(d, need)
+  return wanted.find((part) => leftOf(tray, d, part) > 0) ?? null
+}
+
+function wantedParts(d: Design, need: number): PartKind[] {
   switch (fly(d, need).kind) {
     case 'empty':
     case 'noEngine':
-      return 'engine'
+      return ['engine']
     case 'noCabin':
-      return 'cabin'
+      return ['cabin']
     case 'noFuel':
-      return bestFuel(unlocked)
+      return FUEL_KINDS
     case 'noOxygen':
-      return 'oxygen'
+      return ['oxygen']
     case 'lopsided':
-      return 'booster'
-    case 'wobbly':
-      return 'fins'
     case 'tooHeavy':
-      return d.left && d.right ? null : 'booster'
-    case 'short':
-      return goFarther(d, bestFuel(unlocked), need)
+      return ['booster']
+    case 'wobbly':
+      return ['fins']
+    case 'ionStuck':
+      return ['separator']
+    case 'tooWeak':
+      return addPart(d, 'engine')?.stack[0] === 'engine' ? ['engine'] : []
     default:
-      return null
+      return []
   }
 }
 
-/** Everything works but it falls short: try what one or two more pieces would do. */
-function goFarther(d: Design, fuel: FuelKind, need: number): PartKind | null {
-  const top = stagesOf(d.stack).at(-1) ?? []
-  const fuels = top.filter(isFuel).length
-  const oxygens = top.filter((p) => p === 'oxygen').length
-  if (oxygens && top[0] !== 'engine') return 'engine'
-  if (fuels !== oxygens) return fuels < oxygens ? fuel : 'oxygen'
-
-  const boosted = { ...d, left: true, right: true }
-  if (!d.left && fly(boosted, need).kind === 'ok') return 'booster'
-  const fueled = addPart(d, fuel)
-  const grown = fueled && addPart(fueled, 'oxygen')
-  if (grown && rangeOf(grown) > rangeOf(d)) return fuel
-  return !d.left && rangeOf(boosted) > rangeOf(d) ? 'booster' : null
+/** The next step from this rocket to the answer, building from the bottom up. */
+export function nextStep(d: Design, answer: Design): Step | null {
+  return stackStep(d.stack, answer.stack) ?? sideStep(d, answer)
 }
 
-/** A rocket that works, for the "Help me" button. */
-export function recipe(unlocked: PartKind[], need: number): Design {
-  const best = bestFuel(unlocked)
-  const simple: Design = {
-    stack: ['engine', best, 'oxygen', best, 'oxygen', 'cabin'],
-    left: false,
-    right: false,
-    fins: true,
+/** Lines up his pieces with the answer's, in order. The first that does not line up goes, then the gaps are filled. */
+function stackStep(stack: StackPart[], answer: StackPart[]): Step | null {
+  const spots: number[] = []
+  for (const [index, kind] of stack.entries()) {
+    const spot = answer.indexOf(kind, (spots.at(-1) ?? -1) + 1)
+    if (spot < 0) return { do: 'remove', kind, slot: { at: 'stack', index } }
+    spots.push(spot)
   }
-  if (rangeOf(simple) >= need) return simple
-  return { ...simple, left: true, right: true }
+  const gap = answer.findIndex((_, i) => spots[i] !== i)
+  return gap < 0 ? null : { do: 'add', kind: answer[gap], slot: { at: 'stack', index: gap } }
 }
 
-const bestFuel = (unlocked: PartKind[]): FuelKind => FUEL_KINDS.find((f) => unlocked.includes(f)) ?? 'fuel'
+function sideStep(d: Design, answer: Design): Step | null {
+  for (const at of ['fins', 'left', 'right'] as const) {
+    if (d[at] === answer[at]) continue
+    return { do: answer[at] ? 'add' : 'remove', kind: at === 'fins' ? 'fins' : 'booster', slot: { at } }
+  }
+  return null
+}

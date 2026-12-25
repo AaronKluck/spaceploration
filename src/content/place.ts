@@ -110,9 +110,6 @@ export interface Treasure {
   clue: string
 }
 
-/** The ion engine is not a rocket part yet. Once it is in PartKind, write 'ionEngine' in vesta.ts and delete this. */
-export const ION_ENGINE = 'ionEngine' as string as PartKind
-
 /** Earned on Ceres. It is not a rocket part: rockets to places that require it fill up on Ceres and leave from there. */
 export const FUEL_STOP = 'fuelStop' as string as PartKind
 

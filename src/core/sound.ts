@@ -69,6 +69,8 @@ const effects = {
   crunch: () => hiss(0.18, 2600, 300, 0.7),
   thunk: () => tone(150, 90, 0, 0.12, 'triangle', 0.6),
   puff: () => hiss(0.5, 900, 150, 0.5),
+  hum: () => tone(210, 240, 0, 3.5, 'sine', 0.22),
+  tweet: () => [0, 0.16, 0.42].forEach((at) => tone(2300, 3100, at, 0.09, 'sine', 0.22)),
   boing: () => {
     tone(180, 520, 0, 0.16, 'sine', 0.6)
     tone(500, 210, 0.16, 0.24, 'sine', 0.5)

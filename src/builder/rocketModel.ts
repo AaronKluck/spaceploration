@@ -1,4 +1,5 @@
 import {
+  BoxGeometry,
   BufferGeometry,
   CanvasTexture,
   CylinderGeometry,
@@ -7,6 +8,7 @@ import {
   Group,
   LatheGeometry,
   MeshPhysicalMaterial,
+  Object3D,
   Shape,
   SphereGeometry,
   SRGBColorSpace,
@@ -62,6 +64,15 @@ function windowFrame(): BufferGeometry {
   return mergeGeometries([new TorusGeometry(0.165, 0.036, 16, 56).translate(0, 0.32, 0.405), ...bolts])
 }
 
+/** Round tanks of xenon gas, in a ring. */
+function gasTanks(): BufferGeometry {
+  const around = Array.from({ length: 8 }, (_, i) => {
+    const a = ((i + 0.5) / 8) * Math.PI * 2
+    return new SphereGeometry(0.118, 24, 16).translate(Math.cos(a) * 0.285, 0.335, Math.sin(a) * 0.285)
+  })
+  return mergeGeometries(around)
+}
+
 // ---------- Materials ----------
 
 const metal = (): Material => paint(COLORS.metal, 'metal')
@@ -70,6 +81,30 @@ const bellMetal = (): Material =>
   once('bell-metal', () => new MeshPhysicalMaterial({ color: COLORS.steel, metalness: 0.85, roughness: 0.32, side: DoubleSide }))
 const glass = (): Material =>
   once('glass', () => new MeshPhysicalMaterial({ color: '#0f4f86', roughness: 0.04, metalness: 0.1, clearcoat: 1, emissive: '#1d6fa8', emissiveIntensity: 0.35 }))
+
+const ionGlow = (): Material =>
+  once('ion-glow', () => new MeshPhysicalMaterial({ color: '#0a2a66', emissive: '#1463ff', emissiveIntensity: 2 }))
+
+/** Dark blue squares with thin silver lines. */
+const solarCells = (): Material =>
+  once('solar-cells', () => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = 128
+    const c = canvas.getContext('2d')!
+    c.fillStyle = '#aeb9cc'
+    c.fillRect(0, 0, 512, 128)
+    for (let x = 0; x < 16; x++) {
+      for (let y = 0; y < 4; y++) {
+        c.fillStyle = (x + y) % 2 ? '#12307c' : '#173a90'
+        c.fillRect(x * 32 + 2, y * 32 + 2, 28, 28)
+      }
+    }
+    const map = new CanvasTexture(canvas)
+    map.colorSpace = SRGBColorSpace
+    map.anisotropy = 8
+    return new MeshPhysicalMaterial({ map, roughness: 0.25, metalness: 0.3, clearcoat: 0.8 })
+  })
 
 type Badge = keyof typeof TANK_COLORS
 
@@ -153,6 +188,25 @@ function tank(kind: Badge): Group {
   return g
 }
 
+const WING = 'solar-wing'
+const WING_LENGTH = 1.7
+
+/** Folded flat against the side. Opens out along x. */
+function solarWing(side: 1 | -1): Object3D {
+  const wing = solid(once('solar-wing', () => new BoxGeometry(WING_LENGTH, 0.34, 0.02).translate(WING_LENGTH / 2, 0, 0)), solarCells())
+  wing.name = WING
+  wing.position.set(side * 0.4, 0.34, 0)
+  wing.rotation.y = side < 0 ? Math.PI : 0
+  return wing
+}
+
+/** Folds an ion engine's solar wings in (0) or out (1). They make its electricity, so it needs them out to run. */
+export function openWings(model: Object3D, open: number): void {
+  model.traverse((o) => {
+    if (o.name === WING) o.scale.x = 0.03 + 0.97 * open
+  })
+}
+
 /** One part on its own, standing on y = 0. */
 export function partModel(kind: PartKind): Group {
   const g = new Group()
@@ -166,6 +220,17 @@ export function partModel(kind: PartKind): Group {
         ])), metal()),
         solid(once('mount-ring', () => hoop(RADIUS - 0.012, 0.03, 0.41)), COLORS.yellow),
       )
+    case 'ionEngine':
+      g.add(
+        solid(once('ion-bell', () => mergeGeometries([bell(0.3, 0.27, 0.17), hoop(0.27, 0.022, 0.02)])), bellMetal()),
+        solid(once('ion-ring', () => mergeGeometries([drum(0.25, 0.03, 0.06, 0.01), hoop(0.292, 0.016, 0.1)])), ionGlow()),
+        solid(once('ion-plates', () => mergeGeometries([drum(0.37, 0.16, 0.21, 0.016), drum(RADIUS, 0.46, 0.56, 0.02)])), metal()),
+        solid(once('ion-tanks', gasTanks), paint('#e8a93a', 'foil')),
+        solarWing(1),
+        solarWing(-1),
+      )
+      openWings(g, 0)
+      return g
     case 'cabin':
       return g.add(
         solid(once('hull', () => pipe(RADIUS, 0.05, 0.6)), paint(COLORS.white, 'panels')),

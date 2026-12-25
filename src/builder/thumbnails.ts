@@ -22,7 +22,7 @@ function photographAll(): void {
   const sun = new DirectionalLight('#fff1dc', 3.6)
   sun.position.set(-3, 5, 6)
   scene.add(sun)
-  const kinds: PartKind[] = ['engine', 'fuel', 'iceFuel', 'marsFuel', 'oxygen', 'cabin', 'fins', 'booster', 'separator']
+  const kinds: PartKind[] = ['engine', 'ionEngine', 'fuel', 'iceFuel', 'marsFuel', 'oxygen', 'cabin', 'fins', 'booster', 'separator']
   const box = new Box3()
   const middle = new Vector3()
   const size = new Vector3()

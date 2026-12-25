@@ -3,15 +3,21 @@ import { play, rumble } from '../core/sound'
 import { Debris, Flame, Puffs } from '../world/effects'
 import { parachute } from '../world/props'
 import { PAD_HEIGHT } from './launchSite'
-import type { PlacedPart, RocketModel } from './rocketModel'
+import { QuietPad } from './quietPad'
+import { openWings, type PlacedPart, type RocketModel } from './rocketModel'
 import type { Design, OutcomeKind } from './rules'
 
 const BOOM_COLORS = ['#ff5a0a', '#ff8a1a', '#ffc21f', '#ffe9a8', '#ff6a12', '#75707c']
 const BOOSTERS_DROP_AT = 2.4
 const FIRST_STAGE_DROPS_AT = 3.6
 const STAGE_GAP = 1.2
-const FALLS_SHORT_AT = 5.4
-const REACHES_SPACE_AT = 6.6
+/** How long each climb lasts. An ion engine that starts too low gives up soon after its boosters drop. */
+const FLIGHT_ENDS_AT: Partial<Record<OutcomeKind, number>> = { ok: 6.6, short: 5.4, ionStuck: 5.4, tooWeak: 3.4 }
+/** High enough for a black sky. Ion engines only start here. */
+const SPACE_HEIGHT = 60
+/** Long enough to watch the glow and hear about it. */
+const ION_SECONDS = 6
+const WINGS_OPEN_IN = 1.6
 
 /** Plays one launch, from the engines lighting to however it ends. */
 export class Launch {
@@ -21,17 +27,26 @@ export class Launch {
   over = false
   /** It made it to space. */
   away = false
+  /** An ion engine is running, up in space. */
+  ionInSpace = false
   shake = 0
+  /** How much farther back than usual the camera should stay. */
+  farther = 4
 
   private time = 0
-  private endTime = 0
+  private overAt = 0
   private lean = 0
   private speed = 0
   private smokeClock = 0
   private nextStageAt = FIRST_STAGE_DROPS_AT
+  private flightEndsAt: number
+  private wingsOpen = 0
   private boostersOn: boolean
+  /** Coming down gently on a parachute. */
+  private gliding = false
   private flames: Flame[] = []
   private cabin: Group | null = null
+  private quietPad: QuietPad | null = null
   private readonly drift = new Vector3()
   private readonly debris = new Debris(7, PAD_HEIGHT)
 
@@ -44,6 +59,8 @@ export class Launch {
     private readonly puffs: Puffs,
   ) {
     this.boostersOn = design.left || design.right
+    this.flightEndsAt = FLIGHT_ENDS_AT[outcome] ?? Infinity
+    if (outcome === 'tooWeak' && !this.boostersOn) this.stayOnPad()
     if (outcome === 'noEngine') this.fizzle('thunk')
     else if (outcome === 'noFuel' || outcome === 'noOxygen') this.fizzle('puff')
     else this.lightEngines()
@@ -57,9 +74,22 @@ export class Launch {
     this.debris.update(dt)
   }
 
+  /** How tall the part that is still flying is. */
+  get height(): number {
+    return this.model.height - this.bottom
+  }
+
+  private get bottom(): number {
+    return this.lowest?.y ?? 0
+  }
+
+  private get lowest(): PlacedPart | undefined {
+    return this.model.parts.find((p) => p.slot.at === 'stack' && this.attached(p))
+  }
+
   /** Where the camera should look. */
   focus(out: Vector3): Vector3 {
-    const middle = Math.max(2.6, this.model.height) / 2
+    const middle = this.bottom + Math.max(2.6, this.height) / 2
     if (this.cabin) return out.set(this.cabin.position.x * 0.8, Math.max(2, this.cabin.position.y), 0)
     return out.set(this.rocket.position.x * 0.8, this.rocket.position.y + middle, 0)
   }
@@ -68,6 +98,7 @@ export class Launch {
     this.power(0)
     this.debris.clear()
     this.cabin?.removeFromParent()
+    this.quietPad?.group.removeFromParent()
   }
 
   private burn(dt: number): void {
@@ -79,6 +110,10 @@ export class Launch {
         break
       case 'tooHeavy':
         this.strain(dt)
+        break
+      case 'tooWeak':
+        if (this.quietPad) this.whisper(this.quietPad, dt)
+        else this.climb(dt)
         break
       case 'lopsided':
         this.lean = (this.design.left ? 1 : -1) * Math.min(Math.PI * 2 + 2.75, 0.55 * this.time ** 1.9)
@@ -106,6 +141,17 @@ export class Launch {
     if (this.time > 2.6) this.fail(2.4)
   }
 
+  private stayOnPad(): void {
+    this.farther = 0
+    this.quietPad = new QuietPad(this.model.height)
+    this.scene.add(this.quietPad.group)
+  }
+
+  private whisper(pad: QuietPad, dt: number): void {
+    pad.update(dt)
+    if (pad.birdLanded) this.fail(5)
+  }
+
   /** Steers off course until it hits the ground. */
   private tumble(dt: number): void {
     const { position } = this.rocket
@@ -124,8 +170,17 @@ export class Launch {
     this.smoke(dt, this.rocket.position.y < 12 ? 1 : 0.4)
     if (this.boostersOn && this.time > BOOSTERS_DROP_AT) this.dropBoosters()
     if (this.time > this.nextStageAt) this.dropStage()
-    if (this.outcome === 'short' && this.time > FALLS_SHORT_AT) this.fallShort()
-    if (this.time > REACHES_SPACE_AT) this.away = true
+    if (this.ionInSpace || this.away) this.cruise(dt)
+    if (this.time < this.flightEndsAt || this.ionComesNext) return
+    if (this.outcome === 'ok') this.away = true
+    else this.fallShort()
+  }
+
+  /** Nothing out in space shows how fast it goes, so it slows down to let the camera keep it in the middle. */
+  private cruise(dt: number): void {
+    this.speed = MathUtils.damp(this.speed, 4, 3, dt)
+    this.wingsOpen = Math.min(1, this.wingsOpen + dt / WINGS_OPEN_IN)
+    openWings(this.model.group, MathUtils.smoothstep(this.wingsOpen, 0, 1))
   }
 
   // ---------- Engines ----------
@@ -133,14 +188,23 @@ export class Launch {
   private lightEngines(): void {
     for (const f of this.flames) f.group.removeFromParent()
     this.flames = []
-    const bottom = this.model.parts.find((p) => p.slot.at === 'stack' && this.attached(p))
-    if (bottom?.kind === 'engine') this.addFlame(0, bottom.y, 1)
+    if (this.lowest?.kind === 'engine') this.addFlame(0, this.bottom, 1)
+    if (this.lowest?.kind === 'ionEngine' && !this.boostersOn) this.lightIon()
     if (this.boostersOn && this.design.left) this.addFlame(-0.63, 0, 0.55)
     if (this.boostersOn && this.design.right) this.addFlame(0.63, 0, 0.55)
   }
 
-  private addFlame(x: number, y: number, size: number): void {
-    const flame = new Flame(size)
+  private lightIon(): void {
+    this.addFlame(0, this.bottom, 1, 'ion')
+    play('hum')
+    this.ionInSpace = this.rocket.position.y > SPACE_HEIGHT
+    if (!this.ionInSpace) return
+    this.farther = 1
+    this.flightEndsAt = this.time + ION_SECONDS
+  }
+
+  private addFlame(x: number, y: number, size: number, kind: Flame['kind'] = 'fire'): void {
+    const flame = new Flame(size, kind)
     flame.group.position.set(x, y + 0.06, 0)
     this.model.group.add(flame.group)
     this.flames.push(flame)
@@ -148,10 +212,15 @@ export class Launch {
 
   private power(level: number): void {
     for (const f of this.flames) f.power(level)
-    rumble(this.flames.length ? level * 0.6 : 0)
+    rumble(this.onFire ? level * 0.6 : 0)
+  }
+
+  private get onFire(): boolean {
+    return this.flames.some((f) => f.kind === 'fire')
   }
 
   private smoke(dt: number, amount: number): void {
+    if (!this.onFire) return
     this.smokeClock += dt * amount
     if (this.smokeClock < 0.035) return
     this.smokeClock = 0
@@ -167,6 +236,18 @@ export class Launch {
 
   private attached(part: PlacedPart): boolean {
     return part.group.parent === this.model.group
+  }
+
+  /** The lowest splitter still on the rocket. */
+  private get splitter(): PlacedPart | undefined {
+    return this.model.parts.find((p) => p.kind === 'separator' && this.attached(p))
+  }
+
+  /** The next stage has an ion engine that will work, so it is worth waiting for space. */
+  private get ionComesNext(): boolean {
+    const { splitter, outcome, model } = this
+    if (!splitter || outcome === 'tooWeak') return false
+    return model.parts[model.parts.indexOf(splitter) + 1]?.kind === 'ionEngine'
   }
 
   private drop(part: PlacedPart, sideways: number): void {
@@ -185,9 +266,9 @@ export class Launch {
   }
 
   private dropStage(): void {
+    const splitter = this.splitter
+    if (!splitter || (this.ionComesNext && this.rocket.position.y < SPACE_HEIGHT)) return
     this.nextStageAt += STAGE_GAP
-    const splitter = this.model.parts.find((p) => p.kind === 'separator' && this.attached(p))
-    if (!splitter) return
     for (const p of this.model.parts) {
       const below = p.slot.at === 'fins' || (p.slot.at === 'stack' && p.y <= splitter.y)
       if (below && this.attached(p)) this.drop(p, 0.5)
@@ -223,6 +304,7 @@ export class Launch {
   }
 
   private fallShort(): void {
+    this.gliding = true
     play('puff')
     const canopy = parachute()
     canopy.position.y = this.model.height - 0.05
@@ -235,19 +317,22 @@ export class Launch {
   private fail(showFor: number): void {
     this.power(0)
     this.failed = true
-    this.endTime = this.time + showFor
+    this.overAt = this.time + showFor
   }
 
   private settle(dt: number): void {
-    if (this.cabin) {
+    if (this.quietPad) {
+      this.power(1)
+      this.quietPad.update(dt)
+    } else if (this.cabin) {
       this.drift.y = MathUtils.damp(this.drift.y, -1.5, 1.6, dt)
       this.cabin.position.addScaledVector(this.drift, dt)
       this.cabin.position.y = Math.max(PAD_HEIGHT, this.cabin.position.y)
-    } else if (this.outcome === 'short') {
+    } else if (this.gliding) {
       this.speed = MathUtils.damp(this.speed, -3, 1.3, dt)
       this.rocket.position.y += this.speed * dt
       this.rocket.rotation.z = Math.sin(this.time * 1.6) * 0.12
     }
-    if (this.time > this.endTime) this.over = true
+    if (this.time > this.overAt) this.over = true
   }
 }

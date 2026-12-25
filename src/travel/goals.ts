@@ -17,4 +17,5 @@ export const startFor = ({ requires }: Pick<Place, 'requires'>): 'earth' | 'cere
 export const nextPlace = (): PlaceId | undefined =>
   (Object.keys(places) as PlaceId[]).find((id) => !places[id].sideTrip && canVisit(id) && !finished(id))
 
-const finished = (id: PlaceId): boolean => save.landed.includes(id) && save.earned.includes(places[id].dig.reward)
+/** He has landed there and earned the reward. He can still go back and play again. */
+export const finished = (id: PlaceId): boolean => save.landed.includes(id) && save.earned.includes(places[id].dig.reward)

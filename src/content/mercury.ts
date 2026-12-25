@@ -3,7 +3,7 @@ import { ICE, SUN_SHIELD, type Place } from './place'
 export const mercury: Place = {
   id: 'mercury',
   name: 'Mercury',
-  need: 4.55,
+  need: 4,
   face: -20,
   requires: 'iceFuel',
   sideTrip: true,

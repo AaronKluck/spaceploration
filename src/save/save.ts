@@ -1,8 +1,17 @@
 import type { Design, PartKind } from '../builder/rules'
 import type { PlaceId } from '../content/places'
 
+/** His rocket for one place, and the stars it is worth. */
+export interface Build {
+  design: Design
+  /** Stars he would win if he got there now, and the most he has won. */
+  lit: number
+  best: number
+}
+
 export interface Progress {
   design: Design
+  builds: Partial<Record<PlaceId, Build>>
   /** Parts earned by exploring, on top of the starting set. */
   earned: PartKind[]
   visited: PlaceId[]
@@ -16,6 +25,7 @@ const KEY = 'spaceploration.v1'
 
 export const freshProgress = (): Progress => ({
   design: { stack: [], left: false, right: false, fins: false },
+  builds: {},
   earned: [],
   visited: [],
   landed: [],
@@ -33,6 +43,7 @@ export function parseProgress(text: string | null): Progress {
     const list = <T>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : [])
     return {
       design: Array.isArray(data.design?.stack) ? { ...fresh.design, ...data.design } : fresh.design,
+      builds: typeof data.builds === 'object' && data.builds !== null ? data.builds : {},
       earned: list(data.earned),
       visited: list(data.visited),
       landed: list(data.landed),
