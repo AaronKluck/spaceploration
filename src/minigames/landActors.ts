@@ -1,4 +1,4 @@
-import { Group, type Raycaster } from 'three'
+import { Group, MathUtils, type Raycaster } from 'three'
 import { Flame } from '../world/effects'
 import { astronaut, parachute } from '../world/props'
 import { jumpOff, type Landing } from './landRules'
@@ -15,6 +15,8 @@ export class LanderActor {
   private readonly chute = parachute()
   private chuteOpen = 0
   private spin = 0
+  private tumbled = 0
+  private tilt = 0
   private sway = 0
   private clock = 0
 
@@ -33,16 +35,18 @@ export class LanderActor {
   }
 
   reset(): void {
-    this.chuteOpen = this.spin = this.sway = 0
-    this.group.rotation.set(0, 0, 0)
+    this.chuteOpen = this.spin = this.tumbled = this.sway = 0
   }
 
   update(landing: Landing, dt: number): void {
     this.clock += dt
     if (landing.hovering) this.sway = Math.sin(this.clock * 1.4) * 0.25
     this.spin *= Math.exp(-0.8 * dt)
-    this.group.rotation.z += this.spin * dt
-    this.group.position.set(this.sway, landing.height, 0)
+    this.tumbled += this.spin * dt
+    // It leans into a turn.
+    this.tilt = MathUtils.damp(this.tilt, landing.sideSpeed * -0.07, 8, dt)
+    this.group.rotation.z = this.tumbled + this.tilt
+    this.group.position.set(landing.x + this.sway, landing.height, 0)
     this.flame.power(landing.firing ? 1 : 0)
     this.showChute(landing, dt)
   }

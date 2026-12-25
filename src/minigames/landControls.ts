@@ -16,20 +16,26 @@ export class LandControls {
   private readonly afterwards: HTMLElement
   readonly ui: HTMLElement
 
-  constructor({ id, name, dig }: Place, press: (down: boolean) => void) {
+  constructor({ id, name, dig }: Place, press: (down: boolean) => void, private readonly steers: boolean) {
     this.afterwards = el('div', { class: 'corner' }, el('button', { class: 'big go', onclick: () => go({ name: 'dig', id }) }, `Dig for ${dig.treasure.name}!`))
     this.afterwards.hidden = true
     const back = el('button', { class: 'round top-left', label: `Back to ${name}`, onclick: () => go({ name: 'place', id }) }, icon('back'))
-    this.ui = el('div', { class: 'screen land' }, back, this.gauge, this.fire, this.afterwards)
+    this.ui = el('div', { class: `screen land ${steers ? 'steers' : ''}` }, back, this.gauge, this.fire, this.afterwards)
     this.listen(press)
   }
 
   update({ mode, height, speed, safeSpeed, firing }: Landing): void {
-    this.words.data = mode === 'chute' ? 'Open parachute!' : 'Hold to slow down'
+    this.words.data = mode === 'chute' ? 'Open parachute!' : this.steers ? 'Slow down' : 'Hold to slow down'
     this.fire.classList.toggle('hint', mode === 'chute' && height < CHUTE_GREEN.from)
     this.fire.classList.toggle('down', firing)
     this.gauge.style.setProperty('--safe', percentDown(safeSpeed))
     this.needle.style.top = percentDown(speed)
+  }
+
+  /** Keeps the button under the lander, so holding and steering are one move. */
+  follow(screenX: number): void {
+    const half = this.fire.offsetWidth / 2 + 12
+    this.fire.style.left = `${MathUtils.clamp(screenX, half, innerWidth - half)}px`
   }
 
   /** Swaps the landing controls for what to do next. */

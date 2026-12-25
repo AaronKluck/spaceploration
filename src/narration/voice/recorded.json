@@ -358,5 +358,17 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "land-rocks": {
+    "text": "Look out for the rocks! Slide your finger to steer into the yellow light.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-hit-rock": {
+    "text": "Crunch! You squished a rock! Slide your finger to steer into the yellow light.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

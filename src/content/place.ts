@@ -38,6 +38,8 @@ export interface Place {
   land: {
     /** How hard the lander is pulled down. Tuned for fun, so it is not the real number. */
     gravity: number
+    /** What makes landing here trickier. Leave it out for a plain landing. */
+    twists?: LandTwist[]
     intro: string
     landed: string
   }
@@ -51,6 +53,9 @@ export interface Place {
     source: string
   }
 }
+
+/** `rocks`: steer sideways to a clear spot between rocks. */
+export type LandTwist = 'rocks'
 
 /** What a place is like to stand on. */
 export interface World {

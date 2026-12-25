@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { places } from '../content/places'
+import { FIELD_EDGE, newRockField, RING, smashRocks } from './landRocks'
 import { jumpOff, Landing } from './landRules'
 
 const FRAME = 1 / 60
@@ -71,6 +72,59 @@ describe('landing', () => {
     expect(landing.height).toBeLessThan(26)
     landing.press(false)
     expect(play(landing, careful).seconds).toBeLessThan(20)
+  })
+})
+
+describe('rocks', () => {
+  const fields = Array.from({ length: 200 }, () => newRockField())
+  const clearAt = (field: (typeof fields)[number], x: number) => !smashRocks(structuredClone(field), x, 0)
+
+  it('leave a clear ring, and cover everything else, including the way straight down', () => {
+    for (const field of fields) {
+      expect(clearAt(field, field.ring)).toBe(true)
+      expect(clearAt(field, field.start)).toBe(false)
+      for (let x = -FIELD_EDGE + 1; x < FIELD_EDGE - 1; x += 0.1) {
+        if (Math.abs(x - field.ring) > RING) expect(clearAt(field, x)).toBe(false)
+      }
+    }
+  })
+
+  it('smash, so the same spot is clear next time', () => {
+    for (const field of fields) {
+      expect(smashRocks(field, field.start, 0)).toBe(true)
+      expect(clearAt(field, field.start)).toBe(true)
+    }
+  })
+
+  it.each(Object.values(places))('can be missed by steering to the ring on $name', ({ land, world }) => {
+    for (let i = 0; i < 50; i++) {
+      const field = newRockField()
+      const landing = new Landing(land.gravity, world.air, field)
+      landing.steerTo = field.ring
+      expect(play(landing, careful).news).toBe('landed')
+      expect(Math.abs(landing.x - field.ring)).toBeLessThan(0.3)
+    }
+  })
+
+  it('never stop someone who does not steer: the second try lands where the rocks were', () => {
+    for (const { land, world } of Object.values(places)) {
+      const landing = new Landing(land.gravity, world.air, newRockField())
+      wait(landing, 'hitRock')
+      wait(landing, 'again')
+      expect(play(landing, careful).news).toBe('landed')
+    }
+  })
+
+  it('can also be hit from the side', () => {
+    const field = newRockField(() => 0.9)
+    const landing = new Landing(0.8, false, field)
+    const tall = field.rocks.find((r) => r.tall > 4)!
+    landing.press(true)
+    while (landing.height > 4) landing.press(landing.update(FRAME) === undefined && landing.speed > 2)
+    landing.steerTo = tall.x
+    wait(landing, 'hitRock')
+    expect(tall.smashed).toBe(true)
+    expect(landing.height).toBeGreaterThan(1)
   })
 })
 

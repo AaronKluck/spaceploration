@@ -723,6 +723,30 @@ body.dragging * {
   box-shadow: none;
 }
 
+/* It bounces in place, still centered. */
+.fire.hint {
+  animation-name: fire-hint;
+}
+
+@keyframes fire-hint {
+  50% {
+    transform: translate(-50%, -9px);
+  }
+}
+
+/* Where he can steer, the button stays under the lander. */
+.steers .fire {
+  white-space: nowrap;
+}
+
+.steers .fire::before {
+  content: '\2039\a0\a0';
+}
+
+.steers .fire::after {
+  content: '\a0\a0\203a';
+}
+
 .found-count {
   position: absolute;
   left: 50%;
@@ -915,6 +939,11 @@ body.dragging * {
     width: calc(100vw - 32px);
     max-height: 44vh;
     font-size: 18px;
+  }
+
+  /* The lander flies behind them here. */
+  .steers .gauge span {
+    display: none;
   }
 
   .heading {
