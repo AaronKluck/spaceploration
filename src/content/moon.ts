@@ -65,7 +65,7 @@ export const moon: Place = {
       lat: -82,
       lon: 20,
       level: 'known',
-      text: 'Some craters down here never see the Sun. They are freezing cold, and there is ice inside!',
+      text: 'Some craters here never see the Sun. They are freezing cold, and there is ice inside!',
       source: 'https://www.jpl.nasa.gov/news/ice-confirmed-at-the-moons-poles/',
       clue: {
         text: 'Find some craters that are black inside. The Sun never shines in there!',

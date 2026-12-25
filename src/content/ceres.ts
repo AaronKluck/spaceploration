@@ -59,7 +59,7 @@ export const ceres: Place = {
       lat: 76,
       lon: -60,
       level: 'known',
-      text: 'The Sun never shines inside some craters up here. They are so cold that ice can hide there!',
+      text: 'The Sun never shines inside some craters here. They are so cold that ice can hide there!',
       source: 'https://www.jpl.nasa.gov/news/where-is-the-ice-on-ceres-new-nasa-dawn-findings/',
       clue: {
         text: 'Find the darkest crater of all. It is black inside, because the Sun never shines in there.',

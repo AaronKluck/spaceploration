@@ -3,11 +3,10 @@ import type { PlaceId } from '../content/places'
 import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
+import { latLon } from '../world/worlds'
+import { Turn } from './turn'
 
 const SIZE = 2.2
-/** Far enough to bring things near a pole to the middle, without flipping over it. */
-const STEEPEST = 1.4
-const DRIFT = 0.06
 
 /** A world he can turn with his finger, with buttons and marks stuck to its surface. */
 export class Globe {
@@ -21,10 +20,7 @@ export class Globe {
   private readonly ball: Mesh
   private readonly turning = new Group()
   private readonly pins: { node: HTMLElement; at: Vector3 }[] = []
-  private yaw: number
-  private pitch = 0.1
-  private yawSpeed = 0
-  private aim: { yaw: number; pitch: number } | null = null
+  private readonly turn: Turn
   private room = 0
 
   constructor(id: PlaceId, face: number) {
@@ -34,12 +30,12 @@ export class Globe {
     this.turning.add(this.ball)
     this.turning.scale.setScalar(SIZE)
     this.scene.add(this.turning)
-    this.yaw = MathUtils.degToRad(-90 - face)
+    this.turn = new Turn(latLon(0, face))
   }
 
   /** The direction from the world's center to the spot in the middle of the picture. */
   get middle(): Vector3 {
-    return this.ball.worldToLocal(this.camera.position.clone()).normalize()
+    return this.turn.middle
   }
 
   /** How big the globe looks, in pixels from its middle to its edge. */
@@ -59,19 +55,12 @@ export class Globe {
   }
 
   drag(dx: number, dy: number): void {
-    this.aim = null
-    this.yaw += dx * 0.006
-    this.pitch = MathUtils.clamp(this.pitch + dy * 0.006, -STEEPEST, STEEPEST)
     // A flick keeps it spinning, but not while he is aiming.
-    this.yawSpeed = this.still ? 0 : dx * 0.25
+    this.turn.drag(dx, dy, !this.still)
   }
 
-  /** Brings a spot to the middle, the short way round. */
   turnTo(at: Vector3): void {
-    const turn = Math.atan2(at.z, at.x) - Math.PI / 2
-    const near = this.yaw + MathUtils.euclideanModulo(turn - this.yaw + Math.PI, Math.PI * 2) - Math.PI
-    const pitch = Math.asin(at.y / at.length())
-    this.aim = { yaw: near, pitch: MathUtils.clamp(pitch, -STEEPEST, STEEPEST) }
+    this.turn.toward(at)
   }
 
   /** Brings the spot he tapped to the middle. */
@@ -80,29 +69,17 @@ export class Globe {
     if (hit) this.turnTo(this.ball.worldToLocal(hit.point.clone()))
   }
 
-  /** Spins like a top, for a silly ending. */
   whirl(): void {
-    this.aim = null
-    this.yawSpeed = 16
+    this.turn.whirl()
   }
 
   update(dt: number): void {
-    this.turn(dt)
+    this.turn.update(dt, !this.still && !this.aside)
+    this.turning.quaternion.copy(this.turn.now)
     this.placeCamera(dt)
     this.scene.updateMatrixWorld()
     this.camera.updateMatrixWorld()
     for (const { node, at } of this.pins) this.placePin(node, at)
-  }
-
-  private turn(dt: number): void {
-    if (this.aim) {
-      this.yaw = MathUtils.damp(this.yaw, this.aim.yaw, 4, dt)
-      this.pitch = MathUtils.damp(this.pitch, this.aim.pitch, 4, dt)
-    } else {
-      this.yawSpeed = MathUtils.damp(this.yawSpeed, this.still || this.aside ? 0 : DRIFT, this.still ? 4 : 2.5, dt)
-      this.yaw += this.yawSpeed * dt
-    }
-    this.turning.rotation.set(this.pitch, this.yaw, 0)
   }
 
   private placeCamera(dt: number): void {

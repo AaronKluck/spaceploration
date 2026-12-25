@@ -240,7 +240,7 @@
     "pitch": 1
   },
   "moon-ice": {
-    "text": "Some craters down here never see the Sun. They are freezing cold, and there is ice inside!",
+    "text": "Some craters here never see the Sun. They are freezing cold, and there is ice inside!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -498,7 +498,7 @@
     "pitch": 1
   },
   "ceres-ice": {
-    "text": "The Sun never shines inside some craters up here. They are so cold that ice can hide there!",
+    "text": "The Sun never shines inside some craters here. They are so cold that ice can hide there!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -690,7 +690,7 @@
     "pitch": 1
   },
   "clue-mars-ice": {
-    "text": "Look at the very bottom of Mars. Find the white part!",
+    "text": "Find white ice! Mars has some at each end, like two little hats.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

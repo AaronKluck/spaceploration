@@ -50,9 +50,13 @@ export const mars: Place = {
       text: 'It gets so cold here that some of the air freezes! It turns into dry ice.',
       source: 'https://www.jpl.nasa.gov/images/pia21216-the-coolest-landscape-on-mars-or-earth/',
       clue: {
-        text: 'Look at the very bottom of Mars. Find the white part!',
-        sketch: 'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M19 78q10 -10 20 -3t22 -2t20 5',
-        where: [{ lat: -86, lon: 15, size: 17 }],
+        text: 'Find white ice! Mars has some at each end, like two little hats.',
+        sketch: 'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M23 18q9 9 18 3t18 2t18 -5M23 82q9 -9 18 -3t18 -2t18 5',
+        // Either end counts, because he may have turned Mars upside down.
+        where: [
+          { lat: 86, lon: 15, size: 17 },
+          { lat: -86, lon: 15, size: 17 },
+        ],
       },
     },
     {

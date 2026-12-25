@@ -21,7 +21,7 @@ const middleOf = ({ clue }: HuntFact): Vector3 => {
   const { lat, lon } = clue.where[Math.floor(clue.where.length / 2)]
   return latLon(lat, lon)
 }
-const anywhere = (random: () => number): Vector3 => latLon(random() * 150 - 75, random() * 360)
+const anywhere = (random: () => number): Vector3 => latLon(MathUtils.radToDeg(Math.asin(random() * 2 - 1)), random() * 360)
 const nudge = (at: Vector3, degrees: number, random: () => number): Vector3 =>
   at.clone().applyAxisAngle(anywhere(random), MathUtils.degToRad(degrees * random()))
 
