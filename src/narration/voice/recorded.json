@@ -168,7 +168,7 @@
     "pitch": 1
   },
   "map-real": {
-    "text": "This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.",
+    "text": "This is how far apart they really are! The planets are too tiny to see, so we drew circles. Slide the map to fly farther out!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1687,6 +1687,12 @@
   },
   "map-belt": {
     "text": "Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-next-star": {
+    "text": "Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

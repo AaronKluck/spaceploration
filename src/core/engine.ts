@@ -32,9 +32,11 @@ export interface Screen {
   /** A press on the 3D scene turned into a drag. The ray points at where it began. */
   grab?(ray: Raycaster): void
   /** Sideways and up-down movement, in pixels, while pressed. */
-  drag?(dx: number, dy: number, ray: Raycaster): void
+  drag?: ((dx: number, dy: number, ray: Raycaster) => void) | undefined
   /** The drag ended. */
   drop?(): void
+  /** Two fingers on a trackpad, or a mouse wheel, in pixels. */
+  scroll?(by: number): void
   resize?(): void
   dispose?(): void
 }
@@ -166,6 +168,15 @@ addEventListener('pointerup', (e) => {
   endPress()
   if (tapped) current?.tap?.(rayAt(pressed.x, pressed.y))
 })
+canvas.addEventListener(
+  'wheel',
+  (e) => {
+    // Otherwise a sideways swipe could leave the page.
+    e.preventDefault()
+    if (!changing) current?.scroll?.(Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY)
+  },
+  { passive: false },
+)
 function letGo(): void {
   current?.hold?.(false)
   endPress()
