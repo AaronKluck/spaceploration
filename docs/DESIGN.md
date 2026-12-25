@@ -80,6 +80,17 @@ Five reusable types, dressed differently per place. We do not build one-off game
 | Aim | Gravity slingshot, light sail |
 | Repair | Rover, satellite, alien gate |
 
+**Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
+
+- **He has to work something out.** What to do is clear, but how to win takes looking and thinking. The clues he needs are always on the screen.
+- **Careless play costs something:** limited fuel, tries or tools, or losing progress on this round after straying too far.
+- **Timing stays light.** A well-timed tap can help, but quick fingers never decide it alone.
+- **Borrow from real games** and give the idea a space reason, such as counting clues from Minesweeper or saving fuel from Lunar Lander. Borrow the rules, not names or art.
+- **Losing is quick and funny.** It costs the round, never anything he earned or built. The next try starts in one tap and is a bit easier.
+- **The first one teaches.** The Moon has the smallest version of each puzzle, and farther places add to it.
+
+Test it with two pretend players: one that follows the clues should always be able to win, and one that taps at random should usually lose.
+
 ### Two maps
 
 - **Easy map:** big planets, close together. Used for play.
