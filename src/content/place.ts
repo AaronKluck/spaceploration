@@ -64,9 +64,31 @@ export interface Sight extends Goal {
   face: number
   welcome: string
   facts: Fact[]
+  /** How he earns the prize here. */
+  puzzle?: Puzzle
 }
 
-/** A place with ground, where he can also land and dig. */
+/** What every puzzle has: a prize at the end, and the story of how he gets it. */
+export interface Prize {
+  intro: string
+  reward: PartKind
+  rewardName: string
+  /** How what he did becomes the reward. */
+  steps: string[]
+  source: string
+}
+
+export interface DigRules extends Prize {
+  kind: 'dig'
+  treasure: Treasure
+  /** What makes digging here special. More twists also mean more treasure and fewer lights. Leave it out for a plain dig. */
+  twists?: DigTwist[]
+}
+
+/** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
+export type Puzzle = DigRules
+
+/** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {
   world: World
   land: {
@@ -77,17 +99,7 @@ export interface Place extends Sight {
     intro: string
     landed: string
   }
-  dig: {
-    intro: string
-    treasure: Treasure
-    /** What makes digging here special. More twists also mean more treasure and fewer lights. Leave it out for a plain dig. */
-    twists?: DigTwist[]
-    reward: PartKind
-    rewardName: string
-    /** How the treasure becomes the reward. */
-    steps: string[]
-    source: string
-  }
+  puzzle: Puzzle
 }
 
 /**

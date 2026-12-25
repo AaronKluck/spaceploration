@@ -8,7 +8,8 @@ export type Route =
   | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }
   | { name: 'land'; id: PlaceId }
-  | { name: 'dig'; id: PlaceId }
+  /** Whatever earns the prize there, such as digging. */
+  | { name: 'puzzle'; id: PlaceId }
 
 type Factories = { [N in Route['name']]: (route: Extract<Route, { name: N }>) => Screen }
 

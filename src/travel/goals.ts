@@ -29,9 +29,9 @@ export const moonsOf = (planet: PlaceId): PlaceId[] => ids.filter((id) => (place
 /** The open places on the main path that he has not finished. The way splits in two after the Moon. */
 export const nextPlaces = (): PlaceId[] => ids.filter((id) => !(places[id] as Sight).sideTrip && canVisit(id) && !finished(id))
 
-/** He has landed there and earned the reward. Where there is no ground, going there is enough. He can still go back. */
+/** He has landed there, or just been there if it has no ground, and earned its prize if it has one. He can still go back. */
 export function finished(id: PlaceId): boolean {
   const place: Sight = places[id]
-  if (!hasGround(place)) return save.visited.includes(id)
-  return save.landed.includes(id) && save.earned.includes(place.dig.reward)
+  const been = hasGround(place) ? save.landed : save.visited
+  return been.includes(id) && (!place.puzzle || save.earned.includes(place.puzzle.reward))
 }

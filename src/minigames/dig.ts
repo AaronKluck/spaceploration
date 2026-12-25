@@ -1,13 +1,12 @@
 import { Fog, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { DIG_LINES } from '../content/lines'
-import type { DigTwist } from '../content/place'
-import { withGround, type PlaceId } from '../content/places'
-import { groundLines } from '../content/script'
+import type { DigRules, DigTwist, Place } from '../content/place'
+import { puzzleLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { quality } from '../core/quality'
 import { play } from '../core/sound'
-import { isShowing, quiet, say, type Line } from '../narration/narrator'
-import { remember, save } from '../save/save'
+import { isShowing, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { save } from '../save/save'
 import { light } from '../world/paint'
 import { explorer } from '../world/props'
 import { sceneIn } from '../world/sky'
@@ -17,6 +16,7 @@ import { DigEffects } from './digEffects'
 import { DigPanel } from './digPanel'
 import { surroundings, TOP } from './digScenery'
 import { DigStage, placeOf } from './digStage'
+import { givePrize } from './prize'
 
 /** After this many tries, one treasure sparkles from the start. */
 const HINT_AFTER = 2
@@ -35,13 +35,9 @@ const LESSONS: Lesson[] = [
   { about: 'gas', line: DIG_LINES.gas },
 ]
 
-/** About how many milliseconds it takes to say something. */
-const speakingTime = (text: string): number => 1500 + text.length * 75
-
 /** Work out where the treasure is from the lights, and dig it all up before the battery runs out. */
-export function digScreen(id: PlaceId): Screen {
-  const place = withGround(id)
-  const { world, dig: rules } = place
+export function digScreen(place: Place, rules: DigRules): Screen {
+  const { id, world } = place
   const { scene } = sceneIn(world.sky, 400)
   const camera = new PerspectiveCamera(36, 1, 0.1, 500)
   const sun = light(scene, 8, new Vector3(-5, 9, 10))
@@ -68,7 +64,7 @@ export function digScreen(id: PlaceId): Screen {
 
   const stage = new DigStage(scene, world, rules.treasure, round.board)
   const effects = new DigEffects(scene, buddy)
-  const panel = new DigPanel(place)
+  const panel = new DigPanel(place, rules)
   showCounts()
 
   function showCounts(): void {
@@ -162,17 +158,8 @@ export function digScreen(id: PlaceId): Screen {
   }
 
   function celebrate(): void {
-    const isNew = !save.earned.includes(rules.reward)
-    remember(save.earned, rules.reward)
-    play('fanfare')
-    tellSteps(panel.showReward(isNew), 0)
-  }
-
-  function tellSteps(steps: HTMLElement[], i: number): void {
-    if (i >= steps.length) return
-    steps[i].classList.add('on')
-    say(groundLines(place).digSteps[i])
-    later(speakingTime(rules.steps[i]), () => tellSteps(steps, i + 1))
+    panel.hideTools()
+    givePrize(panel.ui, place, rules, `You found all the ${rules.treasure.name}!`)
   }
 
   /** The drill gives up, and he gets to see where the treasure was. */
@@ -207,7 +194,7 @@ export function digScreen(id: PlaceId): Screen {
 
   /** The welcome. The first time he digs here, it also explains the lights and the twists, one by one. */
   function introduce(): void {
-    say(groundLines(place).dig)
+    say(puzzleLines(place)!.intro)
     if (save.earned.includes(rules.reward)) return
     let wait = speakingTime(rules.intro)
     for (const { about, line } of LESSONS) {

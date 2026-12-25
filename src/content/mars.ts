@@ -99,7 +99,8 @@ export const mars: Place = {
     intro: 'Mars has thin air. First, open your parachute when the bar is green!',
     landed: 'You landed on Mars! Tap the astronaut to jump.',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     intro: 'Mars has ice under the ground too! Find all the ice.',
     treasure: ICE,
     twists: ['tough'],

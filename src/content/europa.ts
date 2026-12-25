@@ -99,7 +99,8 @@ export const europa: Place = {
     intro: 'Look, there is Jupiter! Europa is all ice. Hold the button to slow down, and land gently!',
     landed: 'You landed on Europa! See how big Jupiter is? Tap the astronaut to jump.',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     // Frozen as hard as rock: https://spaceplace.nasa.gov/europa/en/
     // Rays only change the top of the ice: https://www.jpl.nasa.gov/news/radiation-maps-of-jupiters-moon-europa-key-to-future-missions/
     intro: 'The ice here is frozen as hard as rock! Strong rays hit the top of it, so dig down to find clean ice.',

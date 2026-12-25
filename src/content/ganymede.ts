@@ -100,7 +100,8 @@ export const ganymede: Place = {
     intro: 'Ganymede has old, dark ground and newer, bright ground. Hold the button to slow down, and land gently!',
     landed: 'You landed on the biggest moon in the solar system! Tap the astronaut to jump.',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     intro: 'There could be a giant ocean deep under Ganymede! Dig up some ice to find out more.',
     treasure: ICE,
     twists: ['tough'],

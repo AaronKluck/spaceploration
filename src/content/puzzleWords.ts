@@ -1,0 +1,9 @@
+import type { Puzzle } from './place'
+
+/** What the buttons for a puzzle say: before he has won it, and after. */
+export function puzzleWords(puzzle: Puzzle): { first: string; again: string } {
+  switch (puzzle.kind) {
+    case 'dig':
+      return { first: `Dig for ${puzzle.treasure.name}!`, again: 'Dig again' }
+  }
+}

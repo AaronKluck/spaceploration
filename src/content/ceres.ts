@@ -92,7 +92,8 @@ export const ceres: Place = {
     intro: 'The ground on Ceres is dark, and the salt is bright. Hold the button to slow down!',
     landed: 'You landed on a dwarf planet! Tap the astronaut to jump. You are super light here too!',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     intro: 'Ceres has salty ice under the ground. Find all of it!',
     treasure: { ...ICE, name: 'salty ice', color: '#e2f6f4' },
     twists: ['tough', 'boom'],

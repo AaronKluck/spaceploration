@@ -1,5 +1,6 @@
 import { MathUtils } from 'three'
 import type { Place } from '../content/places'
+import { puzzleWords } from '../content/puzzleWords'
 import { el, icon } from '../core/dom'
 import { go } from '../core/router'
 import type { Landing } from './landRules'
@@ -18,8 +19,8 @@ export class LandControls {
   private readonly afterwards: HTMLElement
   readonly ui: HTMLElement
 
-  constructor({ id, name, dig }: Place, press: (down: boolean) => void) {
-    this.afterwards = el('div', { class: 'corner' }, el('button', { class: 'big go', onclick: () => go({ name: 'dig', id }) }, `Dig for ${dig.treasure.name}!`))
+  constructor({ id, name, puzzle }: Place, press: (down: boolean) => void) {
+    this.afterwards = el('div', { class: 'corner' }, el('button', { class: 'big go', onclick: () => go({ name: 'puzzle', id }) }, puzzleWords(puzzle).first))
     this.afterwards.hidden = true
     const back = el('button', { class: 'round top-left', label: `Back to ${name}`, onclick: () => go({ name: 'place', id }) }, icon('back'))
     this.ui = el('div', { class: 'screen land' }, back, this.gauge, this.fuel, this.fire, this.afterwards)

@@ -3,7 +3,7 @@ import { fly, STARTING_PARTS } from '../builder/rules'
 import { HEIGHTS } from '../builder/snapping'
 import { partsIn } from '../builder/tray'
 import { FUEL_STOP, SLINGSHOT } from '../content/place'
-import { hasGround, places, type PlaceId, type RocketGoal } from '../content/places'
+import { hasGround, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
 import { canVisit, missing, moonsOf, nextPlaces, startFor } from './goals'
@@ -17,9 +17,9 @@ const ways = [
 
 function finish(...ids: PlaceId[]): void {
   save.visited.push(...ids)
-  for (const place of ids.map((id) => places[id]).filter(hasGround)) {
-    save.landed.push(place.id)
-    save.earned.push(place.dig.reward)
+  for (const place of ids.map((id): Sight => places[id])) {
+    if (hasGround(place)) save.landed.push(place.id)
+    if (place.puzzle) save.earned.push(place.puzzle.reward)
   }
 }
 
@@ -66,7 +66,7 @@ describe('the way through the solar system', () => {
     expect(notEarned('jupiter')).toEqual([])
   })
   it('gives him something new everywhere, and a new rocket part before Jupiter, except for the fuel stop on Ceres', () => {
-    const rewards = Object.values(places).filter(hasGround).map((place) => place.dig.reward)
+    const rewards = Object.values<Sight>(places).flatMap(({ puzzle }) => puzzle?.reward ?? [])
     expect(new Set(rewards).size).toBe(rewards.length)
     finish(...outward, ...inward)
     expect(save.earned.filter((part) => !(part in HEIGHTS))).toEqual([FUEL_STOP])

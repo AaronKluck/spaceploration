@@ -15,7 +15,7 @@ import {
   SPACE_LINES,
   STAR_LINES,
 } from './lines'
-import { hasGround, places, type Clue, type Fact, type Place, type PlaceId } from './places'
+import { hasGround, places, type Clue, type Fact, type Place, type PlaceId, type Sight } from './places'
 import { missions } from './trays'
 
 /** Everything said while he looks at a globe, with the ids that recordings are named after. */
@@ -29,12 +29,20 @@ export function placeLines(id: PlaceId) {
 }
 
 /** Everything said on the ground. */
-export function groundLines({ id, land, dig }: Place) {
+export function groundLines({ id, land }: Place) {
   return {
     land: { id: `land-${id}`, text: land.intro },
     landed: { id: `landed-${id}`, text: land.landed },
-    dig: { id: `dig-${id}`, text: dig.intro },
-    digSteps: dig.steps.map((text, i) => ({ id: `dig-${id}-${i + 1}`, text })),
+  } satisfies Record<string, Line | Line[]>
+}
+
+/** What is said at the start of a place's puzzle, and when he wins it. */
+export function puzzleLines({ id, puzzle }: Sight) {
+  if (!puzzle) return undefined
+  const { kind, intro, steps } = puzzle
+  return {
+    intro: { id: `${kind}-${id}`, text: intro },
+    steps: steps.map((text, i) => ({ id: `${kind}-${id}-${i + 1}`, text })),
   } satisfies Record<string, Line | Line[]>
 }
 
@@ -51,6 +59,7 @@ export function everyLine(): Line[] {
     ...groups.flatMap((group): Line[] => Object.values(group)),
     ...(Object.keys(places) as PlaceId[]).flatMap((id) => Object.values(placeLines(id)).flat()),
     ...Object.values(places).filter(hasGround).flatMap((place) => Object.values(groundLines(place)).flat()),
+    ...Object.values(places).flatMap((place) => Object.values(puzzleLines(place) ?? {}).flat()),
   ]
   // Some lines are used in two places.
   return [...new Set(lines)]

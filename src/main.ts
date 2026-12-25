@@ -7,8 +7,8 @@ import { thumbnail } from './builder/thumbnails'
 import { icon } from './core/dom'
 import { run, step } from './core/engine'
 import { go, setRoutes } from './core/router'
-import { digScreen } from './minigames/dig'
 import { landScreen } from './minigames/land'
+import { puzzleScreen } from './minigames/puzzles'
 import { hush } from './narration/narrator'
 import { placeScreen } from './places/place'
 import { title } from './places/title'
@@ -23,7 +23,7 @@ setRoutes({
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   land: (r) => landScreen(r.id),
-  dig: (r) => digScreen(r.id),
+  puzzle: (r) => puzzleScreen(r.id),
 })
 
 setUpSoundButton()

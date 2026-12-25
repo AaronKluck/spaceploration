@@ -105,7 +105,8 @@ export const mercury: Place = {
     intro: 'We are landing near the deep, dark craters. That is where the ice is hiding! Hold the button to slow down!',
     landed: 'You landed on Mercury! Tap the astronaut to jump. You can jump much higher than on Earth!',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     intro: 'There is real ice on Mercury, hiding under dark dirt. Dig it all up!',
     treasure: ICE,
     twists: ['tough'],

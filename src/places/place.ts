@@ -1,5 +1,6 @@
 import { hasGround, places, type Fact, type PlaceId, type Sight } from '../content/places'
 import { HUNT_LINES, MAP_LINES } from '../content/lines'
+import { puzzleWords } from '../content/puzzleWords'
 import { clueLine, factLine, placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
@@ -196,14 +197,20 @@ export function placeScreen(id: PlaceId): Screen {
 
   // ---------- Buttons ----------
 
-  /** He has landed and earned the reward here. He can still stay and play again. */
-  const done = hasGround(place) && finished(id)
+  /** He has done everything here, so the map comes first now. He can still stay and play again. */
+  const done = !!place.puzzle && finished(id)
   const button = (words: string, route: Route, big = true) => el('button', { class: big ? 'big go' : '', onclick: () => go(route) }, words)
 
-  function nextButtons(): (Node | false)[] {
-    if (!hasGround(place)) return [moonsOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id })]
+  function nextButtons(): (Node | false | undefined)[] {
+    const words = place.puzzle && puzzleWords(place.puzzle)
+    if (!hasGround(place)) {
+      return [
+        words && button(done ? words.again : words.first, { name: 'puzzle', id }, !done),
+        moonsOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id }),
+      ]
+    }
     return [
-      done && button('Dig again', { name: 'dig', id }, false),
+      done && button(words!.again, { name: 'puzzle', id }, false),
       button(save.landed.includes(id) ? 'Land again' : 'Land!', { name: 'land', id }, !done),
       done && button('Where next?', { name: 'map', around: place.moonOf }),
     ]

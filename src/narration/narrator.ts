@@ -73,3 +73,6 @@ export function quiet(): void {
   clearTimeout(timer)
   bubble.classList.remove('on')
 }
+
+/** About how many milliseconds it takes to say something. */
+export const speakingTime = (text: string): number => 1500 + text.length * 75

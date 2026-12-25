@@ -94,7 +94,8 @@ export const callisto: Place = {
     intro: 'Callisto is far from Jupiter, so Jupiter looks smaller here. Hold the button to slow down, and land gently!',
     landed: 'You landed on Callisto! Tap the astronaut to jump over all those craters.',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     intro: 'Callisto is made of rock and ice. Dig up the ice, and we can use it to build a base!',
     treasure: ICE,
     twists: ['boom'],

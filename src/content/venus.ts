@@ -97,7 +97,8 @@ export const venus: Place = {
     // As hard as deep water, and clouds of acid: https://science.nasa.gov/venus/venus-facts/
     landed: 'Your robot flew through clouds of acid! Here the air pushes as hard as water deep in the ocean. Tap the robot to make it hop!',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     // Lava with green olivine in it: https://phys.org/news/2020-01-scientists-evidence-venus-volcanoes.html
     intro: 'There could be green crystals in the old lava here! Help your robot find them.',
     treasure: { name: 'crystals', color: '#8fe05a', glow: '#2f7a1c', clue: '#b4ec86' },

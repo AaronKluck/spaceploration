@@ -91,7 +91,8 @@ export const vesta: Place = {
     intro: 'Vesta is small, so it only pulls a little. Hold the button to slow down, and land gently!',
     landed: 'You landed on an asteroid! Tap the astronaut to jump. You are so light here that you go way, way up!',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     // Dawn measured iron in the rocks: https://www.jpl.nasa.gov/news/dawn-sees-hydrated-minerals-on-giant-asteroid/
     intro: 'The rocks on Vesta have iron in them. Iron is a strong metal! The orange lights show where it is hiding.',
     treasure: { name: 'iron', color: '#f0a15e', glow: '#8a3d12', clue: '#e8a468' },

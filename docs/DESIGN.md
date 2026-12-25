@@ -106,13 +106,15 @@ Failed launches never destroy a design. He gets it back immediately.
 
 ### Mini-games
 
-Five reusable types, dressed differently per place. We do not build one-off games.
+A few reusable types, dressed differently per place. Not every world has the same ones: each world gets the puzzle that fits something true about it, and any other world may use it later.
+
+**One puzzle per place earns its prize.** It is `puzzle` in the place file, and its `kind` picks the game. A new kind needs its rules in `src/content/place.ts`, its button words in `src/content/puzzleWords.ts`, its screen in `src/minigames/puzzles.ts`, and `givePrize` from `src/minigames/prize.ts` at the end. On a world with ground, the puzzle comes after landing. A world without ground can have one too.
 
 **The planet supplies, the minigame plays.** Each place has one file in `src/content/` with its ground, sky, air, gravity, soil layers, buried treasure and facts. Minigames read that file and never ask which planet they are on. So a new planet works in every minigame right away, and a better minigame improves every planet.
 
 **Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses.
 
-In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. On top of that, digging has three twists, picked with `dig.twists` in the place file:
+In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. On top of that, digging has three twists, picked with `puzzle.twists` in the place file:
 
 | Twist | What happens | Good for |
 |---|---|---|
@@ -120,13 +122,15 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids, Venus |
 | `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
 
-| Type | Examples |
-|---|---|
-| Land | Moon (no air), Mars (parachute), Titan (thick air) |
-| Dig | Moon ice, Mars ice, Europa |
-| Catch | Asteroid samples, Saturn ring ice, comet dust |
-| Aim | Gravity slingshot, light sail |
-| Repair | Rover, satellite, alien gate |
+| Type | Where | Why it fits |
+|---|---|---|
+| Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |
+| Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
+| Rover route (being built) | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
+| Mirrors (being built) | Mercury, instead of digging | Some craters there never see the Sun |
+| Balloon ride (being built) | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
+| Slingshot (being built) | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
+| Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 

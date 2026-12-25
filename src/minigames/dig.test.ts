@@ -58,7 +58,7 @@ describe.each(MIXES.map((twists) => [twists.join(' + ') || 'plain', twists] as c
 describe('dig rules', () => {
   it('starts plain on the Moon, and adds one thing at a time', () => {
     const { moon, mars, vesta, ceres } = places
-    expect([moon, mars, vesta, ceres].map((p) => p.dig.twists)).toEqual([undefined, ['tough'], ['boom'], ['tough', 'boom']])
+    expect([moon, mars, vesta, ceres].map((p) => p.puzzle.twists)).toEqual([undefined, ['tough'], ['boom'], ['tough', 'boom']])
     expect(count(deal().board, 'plain')).toBe(deal().board.flat().length)
   })
 

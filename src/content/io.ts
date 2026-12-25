@@ -94,7 +94,8 @@ export const io: Place = {
     intro: 'Io is covered in yellow sulfur from its volcanoes. Hold the button to slow down, and land gently!',
     landed: 'You landed on Io, the volcano moon! Tap the astronaut to jump.',
   },
-  dig: {
+  puzzle: {
+    kind: 'dig',
     intro: 'Dig up some yellow sulfur! But look out: on Io, gas from the volcanoes blasts out of the ground.',
     treasure: { name: 'sulfur', color: '#ffe14d', glow: '#b07a00', clue: '#ffe680' },
     // Real gas: a cloud of it stands over Prometheus.
