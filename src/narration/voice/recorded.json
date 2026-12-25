@@ -358,5 +358,29 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "part-ion": {
+    "text": "An ion engine! It carries its own gas. It pushes softly, but for a very long time.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-tooweak": {
+    "text": "It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-ionstuck": {
+    "text": "The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "space-ion": {
+    "text": "We’re in space! See the blue glow? It pushes softly, but it can keep going for years!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

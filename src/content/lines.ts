@@ -7,6 +7,10 @@ const line = (id: string, text: string): Line => ({ id, text })
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind, { name: string; about: Line }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
+  ionEngine: {
+    name: 'Ion engine',
+    about: line('part-ion', 'An ion engine! It carries its own gas. It pushes softly, but for a very long time.'),
+  },
   fuel: { name: 'Fuel', about: line('part-fuel', 'Fuel! This is what burns.') },
   iceFuel: { name: 'Ice fuel', about: line('part-ice', 'Ice fuel! It is light, so you go farther.') },
   marsFuel: { name: 'Mars fuel', about: line('part-mars', 'Mars fuel! You made it from ice and air.') },
@@ -27,10 +31,16 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   noFuel: line('out-nofuel', 'Puff! There is nothing to burn. Add fuel!'),
   noOxygen: line('out-nooxygen', 'Puff! Fire needs oxygen. Add a blue tank!'),
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
+  tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
+  ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
   tooHeavy: line('out-heavy', 'Rrrrgh! Too heavy! Add boosters, or take something off.'),
   lopsided: line('out-lopsided', 'Whoa! One side pushed harder. Put a booster on the other side too!'),
   wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),
 }
+
+export const SPACE_LINES = {
+  ion: line('space-ion', 'We’re in space! See the blue glow? It pushes softly, but it can keep going for years!'),
+} satisfies Record<string, Line>
 
 export const SHORT_LINES: Record<PlaceId, Line> = {
   moon: line('short-moon', 'So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!'),

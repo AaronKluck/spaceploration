@@ -1,5 +1,5 @@
-import { Color, Fog, MathUtils, PerspectiveCamera, Vector3 } from 'three'
-import { HANGAR_LINES, OUTCOME_LINES, PART_INFO, SHORT_LINES } from '../content/lines'
+import { Color, Fog, MathUtils, Vector3 } from 'three'
+import { HANGAR_LINES, OUTCOME_LINES, PART_INFO, SHORT_LINES, SPACE_LINES } from '../content/lines'
 import { places, type PlaceId } from '../content/places'
 import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
@@ -10,6 +10,7 @@ import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { sceneIn, spaceSky } from '../world/sky'
 import { recipe } from './advice'
+import { HangarCamera } from './hangarCamera'
 import { HangarUi } from './hangarUi'
 import { Launch } from './launch'
 import { launchSite, PAD_HEIGHT } from './launchSite'
@@ -32,7 +33,8 @@ export function hangar(target: PlaceId): Screen {
   const night = spaceSky(900)
   const haze = new Fog(HAZE.clone(), 30, 330)
   scene.fog = haze
-  const camera = new PerspectiveCamera(34, 1, 0.1, 1000)
+  const view = new HangarCamera()
+  const { camera } = view
   const sun = light(scene, 13, new Vector3(-8, 9, 6))
   const sunOffset = sun.position.clone()
   const puffs = new Puffs(160)
@@ -42,7 +44,7 @@ export function hangar(target: PlaceId): Screen {
   const ui = new HangarUi(target, unlocked, {
     add: (kind) => building() && !shop.busy && shop.add(kind),
     hold: (kind) => building() && shop.hold(kind),
-    help: () => building() && !shop.busy && shop.follow(recipe(unlocked, need)),
+    help: () => building() && !shop.busy && shop.follow(recipe(unlocked, need, save.design)),
     launch,
     skip: () => flight?.outcome === 'ok' && leave(),
   })
@@ -57,7 +59,7 @@ export function hangar(target: PlaceId): Screen {
   })
   const { rocket } = shop
   let countdown = -1
-  let flight: { show: Launch; outcome: OutcomeKind; told: boolean } | null = null
+  let flight: { show: Launch; outcome: OutcomeKind; told: boolean; cheered: boolean } | null = null
   let leaving = false
 
   const building = () => countdown < 0 && !flight
@@ -98,13 +100,17 @@ export function hangar(target: PlaceId): Screen {
     countdown = -1
     const outcome = fly(save.design, need).kind
     ui.setFlying(true, outcome === 'ok')
-    flight = { show: new Launch(scene, rocket, shop.model, save.design, outcome, puffs), outcome, told: false }
+    flight = { show: new Launch(scene, rocket, shop.model, save.design, outcome, puffs), outcome, told: false, cheered: false }
   }
 
   function flightStep(dt: number): void {
     if (!flight) return
     const { show: launchShow, outcome } = flight
     launchShow.update(dt)
+    if (launchShow.ionInSpace && !flight.cheered) {
+      flight.cheered = true
+      say(SPACE_LINES.ion)
+    }
     if (launchShow.failed && !flight.told) {
       flight.told = true
       explain(outcome)
@@ -138,27 +144,11 @@ export function hangar(target: PlaceId): Screen {
 
   // ---------- Camera and sky ----------
 
-  const look = new Vector3(0, 1.6, 0)
-  const wantLook = new Vector3()
-  let distance = 11
-
   function moveCamera(dt: number): void {
-    const tall = Math.max(2.6, shop.height)
-    const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
-    const roomy = Math.max((tall + 2.9) / (2 * half), 4.6 / (2 * half * camera.aspect))
-    if (flight) flight.show.focus(wantLook)
-    else wantLook.set(0, PAD_HEIGHT + tall / 2, 0)
-    look.lerp(wantLook, 1 - Math.exp(-(flight ? 9 : 4) * dt))
-    distance = MathUtils.damp(distance, roomy + (flight ? 4 : 0), 3, dt)
-    camera.position.set(look.x, look.y + distance * 0.1, look.z + distance)
-    const shake = (flight?.show.shake ?? 0) * 0.3
-    camera.position.x += (Math.random() - 0.5) * shake
-    camera.position.y += (Math.random() - 0.5) * shake
-    camera.lookAt(look)
-    // While building, keep the rocket clear of the buttons.
-    camera.setViewOffset(innerWidth, innerHeight, 0, flight ? 0 : innerHeight * 0.07, innerWidth, innerHeight)
-    sun.target.position.copy(look)
-    sun.position.copy(look).add(sunOffset)
+    if (flight) view.watchFlight(flight.show, dt)
+    else view.watchPad(shop.height, dt)
+    sun.target.position.copy(view.look)
+    sun.position.copy(view.look).add(sunOffset)
   }
 
   function paintSky(): void {
@@ -183,6 +173,7 @@ export function hangar(target: PlaceId): Screen {
     grab: (ray) => building() && shop.grab(ray),
     drag: (dx, _, ray) => shop.drag(dx, ray),
     drop: () => shop.drop(),
+    resize: () => void (view.room = ui.roomForRocket()),
     update(dt) {
       if (flight) flightStep(dt)
       else shop.update(dt)

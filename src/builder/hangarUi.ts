@@ -8,7 +8,8 @@ import { rangeOf, type Design, type PartKind } from './rules'
 import { openSlot } from './snapping'
 import { thumbnail } from './thumbnails'
 
-const RANGE_BAR_TOP = 5.4
+/** The top of the distance meter is a bit past the farthest place. */
+const RANGE_BAR_TOP = 1.2 * Math.max(...Object.values(places).map((place) => place.need))
 
 interface Actions {
   add(kind: PartKind): void
@@ -24,6 +25,7 @@ export class HangarUi {
   readonly root: HTMLElement
   private readonly buttons: Map<PartKind, HTMLButtonElement>
   private readonly fill = el('div', { class: 'range-fill' })
+  private readonly rocketRoom = el('div', { class: 'rocket-room' })
   private readonly counter = el('div', { class: 'countdown' })
   /** The part that made the last launch fail, until he adds it. */
   private missing: PartKind | null = null
@@ -41,7 +43,12 @@ export class HangarUi {
       'div',
       { class: 'screen hangar' },
       el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map' }) }, icon('back')),
-      el('div', { class: 'panel range-box' }, el('b', {}, 'How far?'), rangeMeter(target, this.fill)),
+      el(
+        'div',
+        { class: 'workspace' },
+        this.rocketRoom,
+        el('div', { class: 'panel range-box' }, el('b', {}, 'How far?'), rangeMeter(target, this.fill)),
+      ),
       el(
         'div',
         { class: 'bottom' },
@@ -56,6 +63,11 @@ export class HangarUi {
       this.counter,
       el('button', { class: 'skip', onclick: actions.skip }, 'Skip'),
     )
+  }
+
+  /** The part of the screen with nothing in the rocket's way. */
+  roomForRocket(): DOMRect {
+    return this.rocketRoom.getBoundingClientRect()
   }
 
   /** Shows what this rocket can do, and which pieces still fit. */

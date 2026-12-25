@@ -49,11 +49,18 @@ Parts snap onto a vertical stack, with side slots for boosters and fins. No free
 | Pushes harder than it weighs | Shakes, never leaves the pad. "Too heavy! Add an engine." |
 | Balanced left and right | Corkscrews into the sea. "One side pushed harder." |
 | Has fins or steering | Tips over |
+| An ion engine is not lifting off by itself | Glows softly and goes nowhere. "Put a big engine under it!" |
 | Enough range for the destination | Falls short and drifts home. "Almost! Drop empty tanks on the way up." |
 
 Underneath, range uses the real rocket equation with friendly numbers, so staging really helps and heavier rockets really struggle. He only sees a "how far can it go" bar with planets marked on it.
 
-The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goes very far once in space. The answer is to put it on top of a chemical stage.
+The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goes very far once in space. The answer is to put it on top of a chemical stage, above a splitter.
+
+- It is one piece with its own xenon gas inside, so it needs no tanks. The real one on NASA's [Dawn](https://science.nasa.gov/mission/dawn/technology/ion-propulsion/) carried its own xenon too, pushed about as hard as a sheet of paper weighs, and ran on sunlight. In space, the solar wings open.
+- On the pad it glows and nothing moves. A bird lands on the nose.
+- It only works after a normal engine has burned. Boosters alone burn out too low.
+- Without a splitter under it, it is only extra weight.
+- "Help me" shows how to use it if there is one on the rocket, or if nothing simpler can reach the place.
 
 Failed launches never destroy a design. He gets it back immediately.
 
