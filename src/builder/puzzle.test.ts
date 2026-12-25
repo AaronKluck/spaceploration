@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { places, type PlaceId } from '../content/places'
+import { places, type RocketGoal } from '../content/places'
 import { missions, type Mission } from '../content/trays'
 import {
   EMPTY,
@@ -16,7 +16,7 @@ import { fly, isFuel, rangeOf, type Design } from './rules'
 import { MOST_STARS, neatness, praise } from './stars'
 import { leftOf, partsIn } from './tray'
 
-describe.each(Object.entries(missions) as [PlaceId, Mission][])('the puzzle for %s', (id, mission) => {
+describe.each(Object.entries(missions) as [RocketGoal, Mission][])('the puzzle for %s', (id, mission) => {
   const { tray, answer } = mission
   const goal = places[id]
   const working = [...everyRocket(tray)].filter((d) => fly(d, goal).kind === 'ok')
@@ -71,6 +71,12 @@ it('does not need the ion engine for Vesta, where it is earned, but does for the
   const { answer } = missions.ceres
   const without: Design = { ...answer, stack: answer.stack.filter((part) => part !== 'ionEngine') }
   expect(rangeOf(without)).toBeLessThan(places.ceres.need)
+})
+
+it('needs the solar wings and a better rocket for Jupiter than for Ceres', () => {
+  const { answer } = missions.jupiter
+  expect(fly({ ...answer, wings: false }, places.jupiter).kind).toBe('tooDim')
+  expect(fly({ ...missions.ceres.answer, wings: true }, places.jupiter).kind).toBe('short')
 })
 
 it('needs the Sun shield for Mercury, and it can never be forgotten', () => {

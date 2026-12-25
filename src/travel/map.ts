@@ -1,13 +1,13 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
+import { ALMOST_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
 import { FUEL_STOP } from '../content/place'
-import { places, type PlaceId } from '../content/places'
+import { isMoon, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
-import { hush, quiet, say } from '../narration/narrator'
+import { hush, quiet, say, type Line } from '../narration/narrator'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
@@ -17,12 +17,12 @@ import { Belt } from './belt'
 import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
 import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
-import { canVisit, finished, isPlace, nextPlaces, startFor } from './goals'
+import { canVisit, finished, isPlace, missing, moonsOf, nextPlaces, startFor } from './goals'
 import { RealScale } from './realScale'
 import { sunShield } from './sunShield'
 import { flightPath, Trip } from './trip'
 
-type View = 'easy' | 'real' | 'zoomed'
+type View = 'easy' | 'moons' | 'real' | 'zoomed'
 
 interface Shot {
   look: Vector3
@@ -35,8 +35,10 @@ interface Shot {
 const MORPH_SECONDS = 3.2
 const TRIP_DISTANCE = 9
 const SHOTS: Record<View, Shot> = {
-  easy: { look: new Vector3(0.3, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 15.5, width: 17.6 },
-  real: { look: new Vector3(3.4, -0.6, -1.5), from: new Vector3(0, 0.62, 1), distance: 25, width: 28 },
+  easy: { look: new Vector3(0.3, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 15.5, width: 18.3 },
+  /** Looks at whichever planet he is close to. */
+  moons: { look: new Vector3(), from: new Vector3(0, 0.1, 1), distance: 10.5, width: 8.8 },
+  real: { look: new Vector3(3.4, -0.6, -3), from: new Vector3(0, 0.62, 1), distance: 40, width: 28 },
   zoomed: {
     look: EARTH_REAL.clone().setX(EARTH_REAL.x + MOON_DISTANCE / 2),
     from: new Vector3(0, 0.12, 1),
@@ -49,12 +51,29 @@ const TRAVEL_TIMES = [
   ['Venus', 'Almost 4 months'],
   ['Mars', '7 months'],
   ['Vesta', 'Almost 4 years'],
+  // https://science.nasa.gov/mission/juno/
+  ['Jupiter', '5 years'],
   ['Mercury', 'More than 6 years'],
   ['The next star', 'More than 70,000 years!'],
 ]
 
+/** At real size, these share a spot with their planets. */
+const MOONS: BodyId[] = ['moon', 'europa']
+
+/** Only shown up close to their planet, because the easy map has no room for them. */
+const isSideMoon = (id: BodyId): boolean => {
+  const { moonOf, sideTrip }: Partial<Sight> = isPlace(id) ? places[id] : {}
+  return !!moonOf && !!sideTrip
+}
+
+/** What he needs for a place he cannot reach yet. If he has part of it, only the rest. */
+function lockedLine(id: keyof typeof LOCKED_LINES): Line {
+  const [part, ...others] = missing(id)
+  return (!others.length && ALMOST_LINES[part]) || LOCKED_LINES[id]
+}
+
 /** Pick where to go, or see how big space really is. */
-export function map(travelTo?: PlaceId): Screen {
+export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   const { scene, sky } = sceneIn('space', 200)
   const camera = new PerspectiveCamera(38, 1, 0.1, 500)
   light(scene, 14).castShadow = false
@@ -65,7 +84,7 @@ export function map(travelTo?: PlaceId): Screen {
 
   const next = nextPlaces()
   // A tall screen has room above and below, so spread the worlds out that way.
-  const spread = new Vector3(1, innerHeight > innerWidth ? 3 : 1, 1)
+  const spread = new Vector3(1, innerHeight > innerWidth ? 2.7 : 1, 1)
   const bodies = BODIES.map((body) => {
     const { group, ball } = bodyModel(body.id)
     group.userData.body = body.id
@@ -80,10 +99,14 @@ export function map(travelTo?: PlaceId): Screen {
   if (finished('venus')) find('venus').ball.add(cloudBalloon())
   if (finished('mercury')) find('mercury').group.add(sunShield())
 
-  let view: View = 'easy'
+  /** The planet he is close to, when he is looking at its moons. */
+  let planet = travelTo ? (places[travelTo] as Sight).moonOf : around
+  let view: View = planet ? 'moons' : 'easy'
   let morph = 0
   let trip: Trip | null = null
   let arrived = false
+  /** Once he taps a world, the map stops telling him where to go. */
+  let tapped = false
   const choice = new Card(() => {
     quiet()
     hush()
@@ -91,10 +114,10 @@ export function map(travelTo?: PlaceId): Screen {
 
   const ui = el(
     'div',
-    { class: 'screen map', 'data-view': 'easy' },
+    { class: 'screen map', 'data-view': view },
     el('div', { class: 'pins' }, ...bodies.map((b) => b.pin)),
     timesPanel(),
-    el('button', { class: 'round top-left', label: 'Back to the start', onclick: () => go({ name: 'title' }) }, icon('back')),
+    el('button', { class: 'round top-left', label: 'Back', onclick: back }, icon('back')),
     el(
       'div',
       { class: 'views' },
@@ -115,24 +138,42 @@ export function map(travelTo?: PlaceId): Screen {
     else say(MAP_LINES[next])
   }
 
+  function back(): void {
+    if (view === 'moons' && !trip) setView('easy')
+    else go({ name: 'title' })
+  }
+
   function choose(id: BodyId): void {
-    if (trip || view !== 'easy') return
+    if (trip || view === 'real' || view === 'zoomed') return
+    tapped = true
     if (choice.isOpen) choice.close()
     if (!isPlace(id)) {
       play('tap')
       if (id === 'sun' && save.earned.includes('sunShield')) return say(MAP_LINES.parker)
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
     }
+    if (view === 'easy' && save.visited.includes(id) && moonsOf(id).length) {
+      planet = id
+      return setView('moons')
+    }
     if (canVisit(id)) {
       play('tap')
-      return save.visited.includes(id) ? offerVisit(id) : go({ name: 'hangar', target: id })
+      return setOff(id)
     }
     play('thunk')
-    if (id !== 'moon') say(LOCKED_LINES[id])
+    if (id !== 'moon') say(lockedLine(id))
+  }
+
+  /** Moons are a short hop from their planet, so they do not need a new rocket. */
+  function setOff(id: PlaceId): void {
+    const visited = save.visited.includes(id)
+    if (isMoon(id)) go(visited ? { name: 'place', id } : { name: 'map', travelTo: id })
+    else if (visited) offerVisit(id)
+    else go({ name: 'hangar', target: id })
   }
 
   /** He has been there before, so he does not have to fly again. */
-  function offerVisit(id: PlaceId): void {
+  function offerVisit(id: RocketGoal): void {
     choice.open(
       places[id].name,
       el('button', { class: 'big go', onclick: () => go({ name: 'place', id }) }, 'Visit'),
@@ -149,11 +190,16 @@ export function map(travelTo?: PlaceId): Screen {
     ui.classList.add('flying', 'can-skip')
   }
 
+  function whereNext(): Line[] {
+    if (view === 'moons') return [MAP_LINES.moons]
+    return next.length ? next.flatMap((id) => NEXT_LINES[id] ?? []) : [PART_INFO.slingshot.about]
+  }
+
   function sayWhereNext(): void {
-    const lines = next.length ? next.map((id) => NEXT_LINES[id]) : [PART_INFO.fuelStop.about]
+    const lines = whereNext()
     let wait = 500
     for (const line of lines) {
-      later(wait, () => !choice.isOpen && say(line))
+      later(wait, () => !tapped && say(line))
       // Let each line finish.
       wait += 2000 + line.text.length * 75
     }
@@ -172,22 +218,27 @@ export function map(travelTo?: PlaceId): Screen {
 
   // ---------- Every frame ----------
 
+  const isShown = (id: BodyId): boolean =>
+    view === 'moons' ? id === planet || moonsOf(planet!).some((moon) => moon === id) : !isSideMoon(id)
+
   function placeBodies(dt: number, realness: number): void {
     for (const b of bodies) {
+      b.group.visible = isShown(b.id)
       b.group.position.lerpVectors(b.easy, b.real, realness)
       b.group.scale.setScalar(powerLerp(b.easySize, b.realSize, realness))
       b.ball.rotation.y += b.spin * dt
     }
   }
 
-  const look = SHOTS.easy.look.clone()
-  const from = SHOTS.easy.from.clone()
+  const shotNow = (): Shot => (view === 'moons' ? { ...SHOTS.moons, look: find(planet!).easy } : SHOTS[view])
+  const look = shotNow().look.clone()
+  const from = shotNow().from.clone()
   const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
-  let distance = SHOTS.easy.distance
+  let distance = shotNow().distance
   let lift = 0
 
   function moveCamera(dt: number): void {
-    const shot = SHOTS[view]
+    const shot = shotNow()
     const want = trip ? TRIP_DISTANCE : Math.max(shot.distance, shot.width / (2 * half * camera.aspect))
     const hurry = calm.matches ? 99 : 1
     const k = 1 - Math.exp(-(view === 'zoomed' ? 3.4 : 2.4) * hurry * dt)
@@ -215,10 +266,10 @@ export function map(travelTo?: PlaceId): Screen {
       const x = ((spot.x + 1) / 2) * innerWidth
       const y = ((1 - spot.y) / 2) * innerHeight
       const offScreen = spot.z > 1 || x < -40 || x > innerWidth + 40 || y < -40 || y > innerHeight + 40
-      b.pin.classList.toggle('gone', offScreen || (b.id === 'sun' && !isReal) || (b.secret && realness > 0.2))
+      b.pin.classList.toggle('gone', !b.group.visible || offScreen || (b.id === 'sun' && !isReal) || (b.secret && realness > 0.2))
       b.pin.classList.toggle('tiny', isReal)
-      // At real size Earth and the Moon share a spot, so one label goes up and one down.
-      b.pin.classList.toggle('above', isReal && b.id === 'moon')
+      // One label goes up, and the other one down.
+      b.pin.classList.toggle('above', isReal && MOONS.includes(b.id))
       b.pin.style.transform = `translate(${x}px, ${y}px)`
       b.pin.style.setProperty('--r', `${Math.max(radius, 9)}px`)
     }
@@ -229,19 +280,20 @@ export function map(travelTo?: PlaceId): Screen {
     camera,
     ui,
     tap(ray) {
-      let node: Object3D | null = ray.intersectObjects(bodies.map((b) => b.group), true)[0]?.object ?? null
+      let node: Object3D | null = ray.intersectObjects(bodies.map((b) => b.group).filter((g) => g.visible), true)[0]?.object ?? null
       while (node && !node.userData.body) node = node.parent
       if (node) choose(node.userData.body as BodyId)
     },
     update(dt) {
       const change = calm.matches ? 1 : dt / MORPH_SECONDS
-      morph = MathUtils.clamp(morph + (view === 'easy' ? -change : change), 0, 1)
+      morph = MathUtils.clamp(morph + (view === 'real' || view === 'zoomed' ? change : -change), 0, 1)
       const realness = MathUtils.smootherstep(morph, 0, 1)
       placeBodies(dt, realness)
       trip?.update(dt)
       if (trip?.done) arrive()
       moveCamera(dt)
       belt.update(realness, dt)
+      if (view === 'moons') belt.rocks.visible = false
       extras.show(realness, MathUtils.smoothstep(-Math.log10(distance), 0.6, 1.2))
       puffs.update(dt)
       placePins(realness)

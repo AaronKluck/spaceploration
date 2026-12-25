@@ -1,6 +1,14 @@
 import { MathUtils, Vector3 } from 'three'
-import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js'
 import { LAND } from './continents'
+import { bump, craterAt, fbm, latLon, scatterCraters, spot, stripes, toLat, toLon, within, type Storm } from './features'
+import { callisto } from './jupiter/callisto'
+import { europa } from './jupiter/europa'
+import { ganymede } from './jupiter/ganymede'
+import { io } from './jupiter/io'
+import { jupiter } from './jupiter/jupiter'
+
+export { latLon } from './features'
+export type { Storm } from './features'
 
 /**
  * A world is described only by rules: "in this direction, what is there?".
@@ -16,53 +24,26 @@ export interface Surface {
 export interface World {
   surface(dir: Vector3): Surface
   tilt: number
+  /** Only for planets made of gas: storms that stir the clouds around them. */
+  storms?: Storm[]
   /** Thick clouds hide the ground until radar looks through them. */
   veiled?: boolean
 }
 
-export type WorldId = 'sun' | 'earth' | 'moon' | 'mars' | 'vesta' | 'ceres' | 'venus' | 'mercury'
-
-const perlin = new ImprovedNoise()
-
-function fbm(p: Vector3, scale: number, octaves: number, offset = 0): number {
-  let sum = 0
-  let amp = 0.5
-  let f = scale
-  for (let i = 0; i < octaves; i++) {
-    sum += amp * perlin.noise(p.x * f + offset, p.y * f + offset, p.z * f + offset)
-    amp *= 0.5
-    f *= 2
-  }
-  return sum
-}
-
-/** Unit direction for a latitude and longitude in degrees. Matches SphereGeometry's texture layout. */
-export function latLon(lat: number, lon: number, out = new Vector3()): Vector3 {
-  const a = MathUtils.degToRad(lat)
-  const b = MathUtils.degToRad(lon)
-  return out.set(Math.cos(a) * Math.cos(b), Math.sin(a), -Math.cos(a) * Math.sin(b))
-}
-
-const toLat = (d: Vector3) => MathUtils.radToDeg(Math.asin(MathUtils.clamp(d.y, -1, 1)))
-const toLon = (d: Vector3) => MathUtils.radToDeg(Math.atan2(-d.z, d.x))
-
-/** A round feature, with its size in degrees. */
-interface Spot {
-  at: Vector3
-  size: number
-}
-const spot = (lat: number, lon: number, size: number): Spot => ({ at: latLon(lat, lon), size })
-
-/** 0 in the middle of the spot, 1 at its edge. */
-const within = (d: Vector3, s: Spot): number =>
-  MathUtils.radToDeg(Math.acos(MathUtils.clamp(d.dot(s.at), -1, 1))) / s.size
-
-/** True on stripes that run from the middle of a spot outward. A higher `gap` makes them thinner. */
-function stripes(d: Vector3, s: Spot, count: number, gap = 0.1): boolean {
-  const east = new Vector3(0, 1, 0).cross(s.at).normalize()
-  const north = new Vector3().crossVectors(s.at, east)
-  return Math.sin(Math.atan2(d.dot(north), d.dot(east)) * count) > gap
-}
+export type WorldId =
+  | 'sun'
+  | 'earth'
+  | 'moon'
+  | 'mars'
+  | 'vesta'
+  | 'ceres'
+  | 'venus'
+  | 'mercury'
+  | 'jupiter'
+  | 'europa'
+  | 'io'
+  | 'ganymede'
+  | 'callisto'
 
 // ---------- Sun ----------
 
@@ -133,33 +114,12 @@ const RINGS = [0.45, 0.7, 1]
 /** Near the south pole, the Sun never reaches the bottom of these. */
 const SHADOWS = [spot(-85, -35, 3.2), spot(-87, 60, 3.2), spot(-81, 110, 3)]
 
-function scatterCraters(count: number, smallest: number, biggest: number, seed: number): Spot[] {
-  const golden = Math.PI * (3 - Math.sqrt(5))
-  return Array.from({ length: count }, (_, i) => {
-    const y = 1 - (2 * (i + 0.5)) / count
-    const r = Math.sqrt(1 - y * y)
-    const a = golden * i + Math.sin(i * 91.7 + seed) * 0.4
-    const chance = Math.abs(Math.sin(i * 12.9898 + seed) * 43758.5453) % 1
-    return { at: new Vector3(Math.cos(a) * r, y, Math.sin(a) * r), size: smallest + chance ** 3 * (biggest - smallest) }
-  })
-}
-
 /** Also drawn on top of the seas. */
 const MAIN_CRATERS = [TYCHO, spot(10, -20, 4), spot(8, -38, 2.5), ...SHADOWS]
 const MOON_CRATERS = [
   ...MAIN_CRATERS,
   ...scatterCraters(110, 2, 7.5, 4.2).filter((c) => within(c.at, ORIENTALE) > 1.5 && [TYCHO, ...SHADOWS].every((s) => c.at.angleTo(s.at) > 0.25)),
 ]
-
-function craterAt(d: Vector3, craters: Spot[]): number {
-  let nearest = 9
-  for (const c of craters) {
-    // Cheap test first: most craters are nowhere near.
-    if (d.dot(c.at) < 0.97) continue
-    nearest = Math.min(nearest, within(d, c))
-  }
-  return nearest
-}
 
 const moon: World = {
   tilt: MathUtils.degToRad(-6),
@@ -254,8 +214,6 @@ const GROOVES = [
   { lat: -7, lon: -92, reach: 72, wide: 1.5 },
   { lat: 8, lon: -50, reach: 70, wide: 1.3 },
 ]
-
-const bump = (x: number): number => Math.exp(-x * x)
 
 /** Vesta's overall shape: squashed from top to bottom, dented, and with a bite out of its south end. */
 function vestaShape(d: Vector3, wobble: number): number {
@@ -538,7 +496,21 @@ const mercury: World = {
 /** How far mountains, craters and dents really push the ball in and out. The shading makes them look taller. */
 export const RELIEF = 0.25
 
-export const worlds: Record<WorldId, World> = { sun, earth, moon, mars, vesta, ceres, venus, mercury }
+export const worlds: Record<WorldId, World> = {
+  sun,
+  earth,
+  moon,
+  mars,
+  vesta,
+  ceres,
+  venus,
+  mercury,
+  jupiter,
+  europa,
+  io,
+  ganymede,
+  callisto,
+}
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */
 export function onSurface(id: WorldId, lat: number, lon: number): Vector3 {

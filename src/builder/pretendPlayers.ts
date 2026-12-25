@@ -99,7 +99,9 @@ function basicRocket(tray: Tray): { rocket: Design; rest: PartKind[] } {
     (p) => p === 'cabin',
     (p) => p === 'fins',
   ]
+  // A failed launch tells him about these.
   if (tray.sunShield) basics.push((p) => p === 'sunShield')
+  if (tray.solarWings) basics.push((p) => p === 'solarWings')
   const taken = basics.map((wanted) => rest.splice(rest.findIndex(wanted), 1)[0])
   return { rocket: tapOn(EMPTY, taken), rest }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { places } from '../content/places'
+import { hasGround, places } from '../content/places'
 import { nearestColumn, newMaze, wayFrom, type Maze } from './landMaze'
 import { dice, follow, FRAME, guess, nearestHoles, playRound } from './landPlayers'
 import { jumpOff, Landing, type News } from './landRules'
@@ -9,7 +9,7 @@ const ROUNDS = 100
 const rate = (play: () => string, rounds = ROUNDS) => Array.from({ length: rounds }, play).filter((news) => news === 'landed').length / rounds
 
 const worlds = [
-  ...Object.values(places).map(({ name, land, world }) => ({ name, gravity: land.gravity, air: world.air })),
+  ...Object.values(places).filter(hasGround).map(({ name, land, world }) => ({ name, gravity: land.gravity, air: world.air })),
   { name: 'an asteroid', gravity: 1.2, air: false },
   { name: 'a place with almost no gravity', gravity: 0.02, air: false },
 ]

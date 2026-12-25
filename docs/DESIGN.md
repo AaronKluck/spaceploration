@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury) in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does half of stage 4 (Jupiter and its four big moons), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -76,12 +76,13 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Ceres | Let a normal engine lift the ion engine to space |
 | Venus | Pick the best fuel, and leave the rest behind |
 | Mercury | Wear the Sun shield, and save the best fuel for a brake at the end |
+| Jupiter | Give the ion engine giant solar wings where the Sun is dim, and lift it with the best fuel |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.
 - A crash blows a star out for this try, and so does "Show me". The last one always stays lit.
 - "Help me" says the idea, for free. Then it turns into "Show me", which points out one step at a time and always leads to a rocket that works.
-- The distance meter shows what each piece does while he builds, so he can try things before he launches.
+- The distance meter shows what each piece does while he builds, so he can try things before he launches. Its top is a bit past the place he is flying to.
 - Each place keeps its own rocket, ready on the pad when he comes back.
 - `puzzle.test.ts` plays every tray with pretend players: tapping at random has to fail nearly always, watching only the distance meter must never win three stars, and following the hints has to work every time.
 
@@ -99,6 +100,8 @@ Failed launches never destroy a design. He gets it back immediately.
 - Tap a destination. The camera follows the rocket there in 5 to 10 seconds, skippable.
 - At the planet: drag to spin, tap glowing hotspots. Three to five per place, chosen for wow.
 - Each place has one activity that earns something.
+- A planet with no ground, such as Jupiter, has everything except landing and digging. Its big button leads to its moons.
+- Moons skip the hangar: he hops over from their planet. One moon is on the main path (Europa), and the others are side trips.
 - A visit adds a card to his collection. For real places, the card shows an actual photo.
 
 ### Mini-games

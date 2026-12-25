@@ -431,12 +431,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "part-fuel-stop": {
-    "text": "Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "ceres-mountain": {
     "text": "This lonely mountain could be an ice volcano! It may have squeezed out cold, salty mud, not hot lava.",
     "voice": "af_heart",
@@ -582,7 +576,7 @@
     "pitch": 1
   },
   "hunt-lost": {
-    "text": "Oops! No more film. We have too many pictures of plain old rocks! Here is a bigger roll. Try again!",
+    "text": "Oops! No more film. We took too many silly pictures! Here is a bigger roll. Try again!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -773,6 +767,498 @@
     "speed": 0.87,
     "pitch": 1
   },
+  "part-slingshot": {
+    "text": "You know the gravity slingshot! One day, Jupiter can throw us all the way to Saturn. Where do you want to go now?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-jupiter": {
+    "text": "So close! Do we need more fuel, or better fuel?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-jupiter": {
+    "text": "Next stop, Jupiter! The Sun looks tiny out there, so its light is weak. How can we help our ion engine?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-europa-open": {
+    "text": "Jupiter has an icy moon named Europa. We can land there! Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-jupiter-locked": {
+    "text": "Jupiter is super far away! We need a fuel stop on Ceres, and giant solar wings from Mercury.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-jupiter": {
+    "text": "Welcome to Jupiter, the biggest planet! It is made of gas, so there is no ground to land on. But we can land on its moons!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "jupiter-spot": {
+    "text": "This is a giant storm, and it is bigger than Earth! It has been blowing for hundreds of years.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "jupiter-pearls": {
+    "text": "These white dots are huge storms, spinning round and round. Scientists really call them the String of Pearls!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "jupiter-holes": {
+    "text": "These dark patches are holes in the clouds! A real robot fell into one, to find out what is inside Jupiter.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "jupiter-flower": {
+    "text": "Eight storms go around one storm in the middle! A robot named Juno found them, and they are still here.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "jupiter-big": {
+    "text": "If Jupiter was empty inside, 1,000 Earths could fit in it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-jupiter-spot": {
+    "text": "Find a giant red storm. It looks like a big eye, staring at you!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-jupiter-pearls": {
+    "text": "Find a row of white dots, like beads on a necklace.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-jupiter-holes": {
+    "text": "Find a dark blue patch. It is a hole in the clouds!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-jupiter-flower": {
+    "text": "Find a flower made of storms! One is in the middle, and more go all around it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-europa": {
+    "text": "Welcome to Europa! It is one of Jupiter’s moons, and it is covered in ice. Look at all those lines!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "europa-salt": {
+    "text": "There is salt here, like the salt in your kitchen! Strong rays in space turned it yellow.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "europa-puzzle": {
+    "text": "The ice broke into big pieces here! They slid around and turned, and then it all froze again.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "europa-curves": {
+    "text": "Jupiter pulls on Europa really hard. That could be what made these curvy lines in the ice!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "europa-rings": {
+    "text": "Something big crashed here, and made rings in the ice. There may have been water hiding right under it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "europa-life": {
+    "text": "There could be an ocean under all this ice, with more water than all the oceans on Earth. Maybe something is alive in there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-europa-salt": {
+    "text": "Find a big yellow patch on the ice. What could it be?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-europa-puzzle": {
+    "text": "Find a place where the ice broke into pieces, like a giant puzzle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-europa-curves": {
+    "text": "Find lines made of lots of curves, like the path of a bouncing ball.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-europa-rings": {
+    "text": "Find rings inside of rings, like when you drop a stone in a puddle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-europa": {
+    "text": "Look, there is Jupiter! Europa is all ice. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-europa": {
+    "text": "You landed on Europa! See how big Jupiter is? Tap the astronaut to jump.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-europa": {
+    "text": "The ice here is frozen as hard as rock! Strong rays hit the top of it, so dig down to find clean ice.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-europa-1": {
+    "text": "Melt the ice, and look really closely. Could something tiny live in here? Nobody knows yet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-europa-2": {
+    "text": "Turn the rest into fuel, and fly close to Jupiter.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-europa-3": {
+    "text": "Jupiter pulls you in, and throws you away super fast. That is a gravity slingshot!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-europa-4": {
+    "text": "Two real robots named Voyager did this. Jupiter threw them all the way to Saturn!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-moon-locked": {
+    "text": "That is one of Jupiter’s moons. Go to Jupiter first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-moons": {
+    "text": "Jupiter has four big moons! Which one do you want to visit?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-io": {
+    "text": "Welcome to Io! It has more volcanoes going off than any other world in the solar system. Can you find them?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "io-ring": {
+    "text": "A volcano named Pele made this giant ring! It shoots red sulfur way up high, and then it falls down all around.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "io-faithful": {
+    "text": "This volcano is named Prometheus. For 20 years, it was going off every time a robot looked at it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "io-lake": {
+    "text": "This is a lake full of lava, and it has islands! It is so long that it would take two hours to drive past it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "io-flow": {
+    "text": "This is the longest lava flow in the solar system that is still going! A robot named Juno saw it get even bigger.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "io-tug": {
+    "text": "Jupiter pulls Io one way, and two other moons pull it the other way. That tug of war is why it has so many volcanoes!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-io-ring": {
+    "text": "Find a giant red ring, with a volcano in the middle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-io-faithful": {
+    "text": "Find a small, dark volcano with a bright white ring, like a donut with sugar on it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-io-lake": {
+    "text": "Find a black lake with an island in it. Do not go swimming, because it is lava!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-io-flow": {
+    "text": "Find a long, dark river with arms. It is not water, it is lava!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-ganymede": {
+    "text": "Welcome to Ganymede, the biggest moon in the solar system! It is even bigger than the planet Mercury!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ganymede-dark": {
+    "text": "The dark ground is really, really old. Space rocks have been crashing into it for a very long time!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ganymede-stripes": {
+    "text": "The ice may have been stretched here, and that could have made all these long lines.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ganymede-splash": {
+    "text": "Crash! Something hit Ganymede here, and splashed clean, bright ice all over the place.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ganymede-frost": {
+    "text": "It is so cold at both ends of Ganymede that frost covers the ground!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ganymede-magnet": {
+    "text": "Ganymede is the only moon that is a giant magnet! That gives it glowing lights around both ends.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ganymede-dark": {
+    "text": "Find the biggest dark patch of all. It is almost round.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ganymede-stripes": {
+    "text": "Find ground full of stripes, like someone pulled a giant comb across it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ganymede-splash": {
+    "text": "Find a bright white splash, like where a snowball hit a wall.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ganymede-frost": {
+    "text": "Find a big, frosty white cap. Ganymede has one at each end!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-callisto": {
+    "text": "Welcome to Callisto! It has been hit by more space rocks than any other world. Look at all those craters!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "callisto-rings": {
+    "text": "Something enormous crashed here! From side to side, these rings are almost as wide as the whole United States.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "callisto-dome": {
+    "text": "This crater has a big bump inside! There may have been slushy ice under the ground when it was made.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "callisto-chain": {
+    "text": "A comet may have come too close to Jupiter and broken apart. Then the pieces hit here, one after another!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "callisto-spikes": {
+    "text": "These hills are made of ice and dark dust. They are as tall as a building with 25 floors!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "callisto-old": {
+    "text": "The ground here is about 4 billion years old! No other world has ground as old as this.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-callisto-rings": {
+    "text": "Find a giant target! It is bright in the middle, and has lots of rings around it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-callisto-dome": {
+    "text": "Find a crater with a big, round bump in the middle, like a fried egg.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-callisto-chain": {
+    "text": "Find a row of craters, one after the other, like footprints in the sand.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-callisto-spikes": {
+    "text": "Find a bunch of pointy white hills, like the spikes on a dinosaur’s back.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-io": {
+    "text": "Io is covered in yellow sulfur from its volcanoes. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-io": {
+    "text": "You landed on Io, the volcano moon! Tap the astronaut to jump.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-io": {
+    "text": "Dig up some yellow sulfur! But look out: on Io, gas from the volcanoes blasts out of the ground.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-io-1": {
+    "text": "Melt the sulfur, and mix in some crushed rock.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-io-2": {
+    "text": "Let it cool, and it turns into hard bricks! You do not even need water.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-io-3": {
+    "text": "Scientists tested bricks like these on Earth, for building on the Moon one day.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-ganymede": {
+    "text": "Ganymede has old, dark ground and newer, bright ground. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-ganymede": {
+    "text": "You landed on the biggest moon in the solar system! Tap the astronaut to jump.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ganymede": {
+    "text": "There could be a giant ocean deep under Ganymede! Dig up some ice to find out more.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ganymede-1": {
+    "text": "The ice goes down for miles and miles. We can not dig that deep!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ganymede-2": {
+    "text": "But radar can look under the ground without digging.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ganymede-3": {
+    "text": "A real robot named Juice is on its way to Jupiter right now. It has a radar, to look under the ice!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-callisto": {
+    "text": "Callisto is far from Jupiter, so Jupiter looks smaller here. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-callisto": {
+    "text": "You landed on Callisto! Tap the astronaut to jump over all those craters.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-callisto": {
+    "text": "Callisto is made of rock and ice. Dig up the ice, and we can use it to build a base!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-callisto-1": {
+    "text": "Melt the ice. Now you have water!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-callisto-2": {
+    "text": "Zap some of the water to make oxygen to breathe, and rocket fuel.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-callisto-3": {
+    "text": "Scientists at NASA really planned a base like this on Callisto. Nobody has built it yet. Maybe you will!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
   "out-tooweak": {
     "text": "It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.",
     "voice": "af_heart",
@@ -859,6 +1345,18 @@
   },
   "place-explore": {
     "text": "Look around as long as you like! When you are ready to go, tap “Where next?”",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-visited": {
+    "text": "You have been here before! Do you want to visit, or build a rocket?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-jupiter": {
+    "text": "It is dim out there! Giant solar wings catch enough light for the ion engine. Then lift it with the very best fuel.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -991,12 +1489,6 @@
   },
   "idea-mercury": {
     "text": "The Sun shield goes on top! Then split off the bottom, and save the ice fuel for a brake at the end.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "map-visited": {
-    "text": "You have been here before! Do you want to visit, or build a rocket?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1159,6 +1651,24 @@
   },
   "map-parker": {
     "text": "That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-jupiter-open": {
+    "text": "You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-almost-fuel-stop": {
+    "text": "You have the solar wings! Now build a fuel stop on Ceres, and we can fly to Jupiter.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-almost-solar-wings": {
+    "text": "You have the fuel stop! But the Sun looks tiny at Jupiter. Get giant solar wings on Mercury first!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

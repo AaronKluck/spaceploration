@@ -1,7 +1,7 @@
 import { Fog, Scene, Vector3, type Raycaster } from 'three'
 import { LAND_LINES } from '../content/lines'
-import { places, type Place, type PlaceId } from '../content/places'
-import { placeLines } from '../content/script'
+import { withGround, type Place, type PlaceId } from '../content/places'
+import { groundLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { play, rumble } from '../core/sound'
 import { quiet, say } from '../narration/narrator'
@@ -29,7 +29,7 @@ const CONFETTI = ['#ffc21f', '#e8402f', '#2f7de1', '#5fc256']
 
 /** Find the way down the cliff, save some fuel, and touch the ground gently. */
 export function landScreen(id: PlaceId): Screen {
-  const place = places[id]
+  const place = withGround(id)
   const { world } = place
   const maze = newMaze(asked || place.land.ledges || LEDGES)
   const scene = landingSite(place, maze)
@@ -43,7 +43,7 @@ export function landScreen(id: PlaceId): Screen {
   const view = new LandCamera()
   const controls = new LandControls(place, press)
   const steering = new Steering(landing, view.placeAt, controls.fire)
-  later(500, () => say(placeLines(id).land))
+  later(500, () => say(groundLines(place).land))
   later(5300, () => landing.mode === 'ready' && say(LAND_LINES.look))
 
   function press(down: boolean): void {
@@ -93,7 +93,7 @@ export function landScreen(id: PlaceId): Screen {
     cliff.finish()
     remember(save.landed, id)
     play('fanfare')
-    say(placeLines(id).landed)
+    say(groundLines(place).landed)
   }
 
   function kickUpDust(): void {
@@ -140,11 +140,11 @@ function landingSite({ id, world }: Place, { rows, ring }: Maze): Scene {
   sun.position.y += middle
   sun.target.position.y = middle
   if (world.haze) scene.fog = new Fog(world.haze, 60, 260)
-  if (world.earthInSky) {
-    const earth = planet('earth').group
-    earth.scale.setScalar(5)
-    earth.position.set(24, 27, -60)
-    scene.add(earth)
+  if (world.inSky) {
+    const neighbor = planet(world.inSky.world).group
+    neighbor.scale.setScalar(world.inSky.size)
+    neighbor.position.set(24, 27, -60)
+    scene.add(neighbor)
   }
   const target = landingRing()
   target.position.x = COLUMNS[ring]

@@ -1,6 +1,6 @@
 import { Color, Fog, MathUtils, Vector3 } from 'three'
 import { HANGAR_LINES, HINT_LINES, OUTCOME_LINES, PART_INFO, SHORT_LINES, SPACE_LINES, STAR_LINES } from '../content/lines'
-import { places, type PlaceId } from '../content/places'
+import { places, type RocketGoal } from '../content/places'
 import { missions } from '../content/trays'
 import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
@@ -28,7 +28,7 @@ const COUNT_SECONDS = 0.75
 const introduced = new Set<PartKind>()
 
 /** Build a rocket out of pieces, then launch it. */
-export function hangar(target: PlaceId): Screen {
+export function hangar(target: RocketGoal): Screen {
   const goal = places[target]
   const { tray, answer, idea } = missions[target]
   const build = buildFor(target)

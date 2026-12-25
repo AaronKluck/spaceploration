@@ -1,8 +1,8 @@
 import { Fog, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { DIG_LINES } from '../content/lines'
 import type { DigTwist } from '../content/place'
-import { places, type PlaceId } from '../content/places'
-import { placeLines } from '../content/script'
+import { withGround, type PlaceId } from '../content/places'
+import { groundLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { quality } from '../core/quality'
 import { play } from '../core/sound'
@@ -40,7 +40,7 @@ const speakingTime = (text: string): number => 1500 + text.length * 75
 
 /** Work out where the treasure is from the lights, and dig it all up before the battery runs out. */
 export function digScreen(id: PlaceId): Screen {
-  const place = places[id]
+  const place = withGround(id)
   const { world, dig: rules } = place
   const { scene } = sceneIn(world.sky, 400)
   const camera = new PerspectiveCamera(36, 1, 0.1, 500)
@@ -171,7 +171,7 @@ export function digScreen(id: PlaceId): Screen {
   function tellSteps(steps: HTMLElement[], i: number): void {
     if (i >= steps.length) return
     steps[i].classList.add('on')
-    say(placeLines(id).digSteps[i])
+    say(groundLines(place).digSteps[i])
     later(speakingTime(rules.steps[i]), () => tellSteps(steps, i + 1))
   }
 
@@ -207,7 +207,7 @@ export function digScreen(id: PlaceId): Screen {
 
   /** The welcome. The first time he digs here, it also explains the lights and the twists, one by one. */
   function introduce(): void {
-    say(placeLines(id).dig)
+    say(groundLines(place).dig)
     if (save.earned.includes(rules.reward)) return
     let wait = speakingTime(rules.intro)
     for (const { about, line } of LESSONS) {

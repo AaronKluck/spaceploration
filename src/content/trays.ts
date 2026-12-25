@@ -1,7 +1,7 @@
 import type { Design, StackPart } from '../builder/rules'
 import type { Tray } from '../builder/tray'
 import type { Line } from '../narration/narrator'
-import type { PlaceId } from './places'
+import type { RocketGoal } from './places'
 
 /** The building puzzle for one place. Many rockets can get there, but the neatest one uses the place's idea. */
 export interface Mission {
@@ -14,7 +14,7 @@ export interface Mission {
 const rocket = (stack: StackPart[], boosters = false): Design => ({ stack, left: boosters, right: boosters, fins: true })
 const idea = (id: string, text: string): Line => ({ id: `idea-${id}`, text })
 
-export const missions: Record<PlaceId, Mission> = {
+export const missions: Record<RocketGoal, Mission> = {
   moon: {
     tray: { engine: 2, fuel: 3, oxygen: 3, booster: 2, fins: 1, cabin: 1 },
     answer: rocket(['engine', 'fuel', 'oxygen', 'fuel', 'oxygen', 'cabin']),
@@ -34,6 +34,12 @@ export const missions: Record<PlaceId, Mission> = {
     tray: { engine: 2, marsFuel: 2, oxygen: 2, separator: 1, ionEngine: 1, booster: 2, fins: 1, cabin: 1 },
     answer: rocket(['engine', 'marsFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']),
     idea: idea('ceres', 'The ion engine is weak, but it never gets tired. Let a big engine lift it to space first!'),
+  },
+  // No boosters: they would take the space that the solar wings need.
+  jupiter: {
+    tray: { engine: 2, marsFuel: 2, iceFuel: 1, oxygen: 3, separator: 1, ionEngine: 1, solarWings: 1, fins: 1, cabin: 1 },
+    answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']), wings: true },
+    idea: idea('jupiter', 'It is dim out there! Giant solar wings catch enough light for the ion engine. Then lift it with the very best fuel.'),
   },
   venus: {
     tray: { engine: 2, fuel: 1, iceFuel: 2, oxygen: 3, booster: 2, fins: 1, cabin: 1 },

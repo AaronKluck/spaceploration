@@ -1,10 +1,11 @@
-import type { PlaceId } from '../content/places'
+import type { PlaceId, RocketGoal } from '../content/places'
 import { show, type Screen } from './engine'
 
 export type Route =
   | { name: 'title' }
-  | { name: 'map'; travelTo?: PlaceId }
-  | { name: 'hangar'; target: PlaceId }
+  /** `around` opens it close to a planet, to pick one of its moons. */
+  | { name: 'map'; travelTo?: PlaceId; around?: PlaceId }
+  | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }
   | { name: 'land'; id: PlaceId }
   | { name: 'dig'; id: PlaceId }

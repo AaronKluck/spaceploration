@@ -101,7 +101,7 @@ export const moon: Place = {
     layers: ['#b9bac4', '#a5a8b4', '#9498a8', '#868a9c'],
     cave: '#17142f',
     sky: 'space',
-    earthInSky: true,
+    inSky: { world: 'earth', size: 5 },
   },
   land: {
     gravity: 1.6,

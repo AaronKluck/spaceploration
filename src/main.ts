@@ -19,7 +19,7 @@ import { sceneIn } from './world/sky'
 
 setRoutes({
   title: () => title(),
-  map: (r) => map(r.travelTo),
+  map: (r) => map(r.travelTo, r.around),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   land: (r) => landScreen(r.id),
@@ -37,6 +37,11 @@ prepareInSpareTime([
   () => preparePlanet('ceres'),
   () => preparePlanet('venus'),
   () => preparePlanet('mercury'),
+  () => preparePlanet('jupiter'),
+  () => preparePlanet('europa'),
+  () => preparePlanet('io'),
+  () => preparePlanet('ganymede'),
+  () => preparePlanet('callisto'),
   launchSite,
   () => thumbnail('engine'),
   () => sceneIn('day', 1),
