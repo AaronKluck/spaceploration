@@ -1,9 +1,19 @@
 import type { PlaceId } from '../content/places'
 import { save, store, type Build } from '../save/save'
-import type { Design } from './rules'
+import { totalMass, type Design } from './rules'
 
 export const MOST_STARS = 3
 const EMPTY: Design = { stack: [], left: false, right: false, fins: false }
+
+/** How much heavier than the neatest rocket still gets two stars. */
+const NEARLY = 3.2
+
+/** How many stars this rocket is worth. Lighter is better, so every piece counts, and heavy ones count more. */
+export function neatness(d: Design, neatest: Design): number {
+  const extra = totalMass(d) - totalMass(neatest)
+  if (extra < 0.01) return MOST_STARS
+  return extra < NEARLY ? 2 : 1
+}
 
 /** His rocket for this place, and the stars still lit. Each place keeps its own. */
 export function buildFor(id: PlaceId): Build {
@@ -16,9 +26,9 @@ export function loseStar(build: Build): void {
   store()
 }
 
-/** He made it: keeps his best, and lights all the stars again for next time. */
-export function winStars(build: Build): number {
-  const won = build.lit
+/** He made it, in a rocket this neat: keeps his best, and lights all the stars again for next time. */
+export function winStars(build: Build, neat: number): number {
+  const won = Math.min(build.lit, neat)
   build.best = Math.max(build.best, won)
   build.lit = MOST_STARS
   store()

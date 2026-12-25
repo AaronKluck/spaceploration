@@ -116,8 +116,12 @@ export class HangarUi {
     this.helpButton.replaceChildren('Show me', star())
   }
 
-  showStars(lit: number): void {
-    this.stars.forEach((s, i) => s.classList.toggle('out', i >= lit))
+  /** A crash puts a star out. A heavy rocket only empties it, so taking some off fills it again. */
+  showStars(lit: number, neat: number): void {
+    this.stars.forEach((s, i) => {
+      s.classList.toggle('out', i >= lit)
+      s.classList.toggle('empty', i >= neat)
+    })
   }
 
   celebrate(won: number): void {

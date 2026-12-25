@@ -28,6 +28,7 @@ describe('ways to fail', () => {
     ['empty', rocket([], { fins: false })],
     ['noCabin', rocket(['engine', 'fuel', 'oxygen'])],
     ['noEngine', rocket(['fuel', 'oxygen', 'cabin'])],
+    ['noEngine', rocket(['separator', 'engine', 'fuel', 'oxygen', 'cabin'], { left: true, right: true })],
     ['noFuel', rocket(['engine', 'oxygen', 'cabin'])],
     ['noOxygen', rocket(['engine', 'fuel', 'cabin'])],
     ['hotSeat', rocket(['fuel', 'oxygen', 'engine', 'cabin'])],
@@ -96,12 +97,10 @@ describe('the ion engine', () => {
   it('gets nowhere from the pad', () => {
     expect(rangeOf(rocket(['ionEngine', 'cabin']))).toBe(0)
   })
-  it('gets no farther on boosters alone, with or without a splitter', () => {
-    const boosted = { left: true, right: true }
-    for (const stack of [['ionEngine', 'cabin'], ['separator', 'ionEngine', 'cabin']] as StackPart[][]) {
-      expect(kind(rocket(stack, boosted))).toBe('tooWeak')
-      expect(rangeOf(rocket(stack, boosted))).toBeLessThan(NEED.moon)
-    }
+  it('gets no farther on boosters alone', () => {
+    const d = rocket(['ionEngine', 'cabin'], { left: true, right: true })
+    expect(kind(d)).toBe('tooWeak')
+    expect(rangeOf(d)).toBeLessThan(NEED.moon)
   })
   it('is only dead weight without a splitter, but a strong rocket still arrives', () => {
     expect(rangeOf(rocket([...lifter, 'ionEngine', 'cabin']))).toBeLessThan(rangeOf(rocket([...lifter, 'cabin'])))

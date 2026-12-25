@@ -3,32 +3,50 @@ import { places } from '../content/places'
 import { everyMission } from '../content/trays'
 import {
   EMPTY,
+  everyRocket,
   followsHints,
   followsTheMeter,
   knowsTheBasics,
+  play,
   sameEveryTime,
-  successRate,
   tapsAnything,
   tapsEverything,
 } from './pretendPlayers'
 import { fly, rangeOf, type Design } from './rules'
+import { MOST_STARS, neatness } from './stars'
 import { leftOf, partsIn } from './tray'
 
 /** Vesta and Ceres are not in the game yet. Once they are, this can use the places alone. */
 const NEEDS: Record<string, number> = { vesta: 4.65, ceres: 4.9, moon: places.moon.need, mars: places.mars.need }
 
-describe.each(Object.entries(everyMission))('the puzzle for %s', (id, { tray, answer }) => {
+describe.each(Object.entries(everyMission))('the puzzle for %s', (id, mission) => {
+  const { tray, answer } = mission
   const need = NEEDS[id]
+  const working = [...everyRocket(tray)].filter((d) => fly(d, need).kind === 'ok')
+
   it('has an answer that fits its tray, with pieces to spare', () => {
     expect(fly(answer, need).kind).toBe('ok')
     const left = partsIn(tray).map((part) => leftOf(tray, answer, part))
     expect(Math.min(...left)).toBe(0)
     expect(Math.max(...left)).toBeGreaterThan(0)
   })
-  it('is rarely solved by tapping at random, and never by using everything', () => {
-    expect(successRate(tapsAnything, tray, need)).toBeLessThan(0.05)
-    expect(successRate(knowsTheBasics, tray, need)).toBeLessThan(0.1)
-    expect(successRate(tapsEverything, tray, need)).toBe(0)
+  it('has just one neatest rocket, which is the answer', () => {
+    const neatest = working.filter((d) => neatness(d, answer) === MOST_STARS)
+    expect(neatest).toHaveLength(1)
+    expect(neatest[0].stack.slice().sort()).toEqual(answer.stack.slice().sort())
+  })
+  it('has heavier rockets that get there too, for two stars and for one', () => {
+    expect(new Set(working.map((d) => neatness(d, answer)))).toEqual(new Set([1, 2, 3]))
+  })
+  it('is rarely solved by tapping at random, and hardly ever neatly', () => {
+    for (const player of [tapsAnything, tapsEverything]) expect(play(player, mission, need).arrived).toBeLessThan(0.05)
+    expect(play(knowsTheBasics, mission, need).arrived).toBeLessThan(0.1)
+    for (const player of [tapsAnything, tapsEverything, knowsTheBasics]) expect(play(player, mission, need).neat).toBeLessThan(0.03)
+  })
+  it('never gives three stars for only watching the distance meter', () => {
+    const { arrived, neat } = play(followsTheMeter, mission, need, 1000)
+    expect(arrived).toBeGreaterThan(0.3)
+    expect(neat).toBe(0)
   })
   it('can always be finished by following the hints', () => {
     const random = sameEveryTime()
@@ -38,11 +56,7 @@ describe.each(Object.entries(everyMission))('the puzzle for %s', (id, { tray, an
   })
 })
 
-it('needs an idea for Mars and Vesta: watching the distance meter is not enough', () => {
-  for (const id of ['mars', 'vesta']) expect(successRate(followsTheMeter, everyMission[id].tray, NEEDS[id], 1000)).toBe(0)
-})
-
-it('does not need the ion engine for Vesta, where it is earned, but does for Ceres', () => {
+it('does not need the ion engine for Vesta, where it is earned, but does for the neatest rocket to Ceres', () => {
   expect(everyMission.vesta.tray.ionEngine).toBeUndefined()
   const { answer } = everyMission.ceres
   const without: Design = { ...answer, stack: answer.stack.filter((part) => part !== 'ionEngine') }

@@ -395,6 +395,10 @@ body.dragging * {
     fill 0.4s;
 }
 
+.star.empty .line-icon {
+  fill: transparent;
+}
+
 .star.out .line-icon {
   color: #cdb98f;
   fill: #e6dabd;

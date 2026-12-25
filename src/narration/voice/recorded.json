@@ -425,20 +425,20 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "stars-1": {
-    "text": "We made it! That is one star. Next time, try for more!",
+  "stars-all": {
+    "text": "Wow, three stars! You didn’t waste a single piece!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
-  "stars-2": {
-    "text": "We made it! Two stars! Great building!",
+  "stars-again": {
+    "text": "We made it, and nothing was wasted! Fly it again to win all the stars!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
-  "stars-3": {
-    "text": "Wow, three stars! You worked it out all by yourself!",
+  "stars-lighter": {
+    "text": "We made it! Can you get here in a lighter rocket? That wins more stars!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -45,12 +45,12 @@ export const HINT_LINES = {
   ready: line('hint-ready', 'This rocket can make it! Press Launch!'),
 } satisfies Record<string, Line>
 
-/** How many stars were still lit when he got there. */
-export const STAR_LINES: Record<number, Line> = {
-  1: line('stars-1', 'We made it! That is one star. Next time, try for more!'),
-  2: line('stars-2', 'We made it! Two stars! Great building!'),
-  3: line('stars-3', 'Wow, three stars! You worked it out all by yourself!'),
-}
+/** Said when he gets there. */
+export const STAR_LINES = {
+  all: line('stars-all', 'Wow, three stars! You didn’t waste a single piece!'),
+  lighter: line('stars-lighter', 'We made it! Can you get here in a lighter rocket? That wins more stars!'),
+  again: line('stars-again', 'We made it, and nothing was wasted! Fly it again to win all the stars!'),
+} satisfies Record<string, Line>
 
 export const SPACE_LINES = {
   ion: line('space-ion', 'We’re in space! See the blue glow? It pushes softly, but it can keep going for years!'),

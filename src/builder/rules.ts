@@ -159,6 +159,8 @@ export function fly(d: Design, need: number): Outcome {
   const stages = stagesOf(d.stack)
   const bottom = stages[0]
   if (stages.some((stage) => stage.lastIndexOf('engine') > 0)) return is('hotSeat')
+  // A splitter with nothing below it has nothing to drop.
+  if (bottom[0] === 'separator') return is('noEngine')
   if (!boosterCount(d)) {
     if (bottom[0] === 'ionEngine') return is('tooWeak')
     if (bottom[0] !== 'engine') return is('noEngine')

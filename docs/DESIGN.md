@@ -54,7 +54,7 @@ Parts snap onto a vertical stack, with side slots for boosters and fins. No free
 
 Underneath, range uses the real rocket equation with friendly numbers, so staging really helps and heavier rockets really struggle. He only sees a "how far can it go" bar with planets marked on it.
 
-**Each place is a building puzzle** with its own small tray of pieces, in `src/content/trays.ts`. There are always more pieces than he needs, so using everything never works. Each place teaches one idea:
+**Each place is a building puzzle** with its own small tray of pieces, in `src/content/trays.ts`. Several rockets can get there, but the neatest one uses the idea that the place teaches:
 
 | Place | The idea |
 |---|---|
@@ -63,11 +63,12 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Vesta | Save the best fuel for the top (as the real Saturn V did) |
 | Ceres | Let a normal engine lift the ion engine to space |
 
-- Three stars are lit for each place. A crash blows one out, and so does "Show me". The last one always stays lit.
+- **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off.
+- A crash blows a star out for this try, and so does "Show me". The last one always stays lit.
 - "Help me" says the idea, for free. Then it turns into "Show me", which points out one step at a time and always leads to a rocket that works.
 - The distance meter shows what each piece does while he builds, so he can try things before he launches.
 - Each place keeps its own rocket, ready on the pad when he comes back.
-- `puzzle.test.ts` plays every tray with pretend players: tapping at random has to fail nearly always, and following the hints has to work every time.
+- `puzzle.test.ts` plays every tray with pretend players: tapping at random has to fail nearly always, watching only the distance meter must never win three stars, and following the hints has to work every time.
 
 The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goes very far once in space. The answer is to put it on top of a chemical stage, above a splitter.
 

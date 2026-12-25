@@ -16,7 +16,7 @@ import { HangarUi } from './hangarUi'
 import { Launch } from './launch'
 import { launchSite, PAD_HEIGHT } from './launchSite'
 import { fly, type Design, type OutcomeKind, type PartKind } from './rules'
-import { buildFor, loseStar, winStars } from './stars'
+import { buildFor, loseStar, MOST_STARS, neatness, winStars } from './stars'
 import { Workshop } from './workshop'
 
 const HAZE = new Color('#d6eaf6')
@@ -57,6 +57,7 @@ export function hangar(target: PlaceId): Screen {
       store()
       helpedWith = null
       ui.refresh(design)
+      showStars()
     },
     added: introduce,
     refused(kind) {
@@ -100,7 +101,11 @@ export function hangar(target: PlaceId): Screen {
 
   function dimStar(): void {
     loseStar(build)
-    ui.showStars(build.lit)
+    showStars()
+  }
+
+  function showStars(): void {
+    ui.showStars(build.lit, neatness(save.design, answer))
   }
 
   // ---------- Launching ----------
@@ -133,7 +138,7 @@ export function hangar(target: PlaceId): Screen {
     countdown = -1
     const outcome = fly(save.design, need).kind
     ui.setFlying(true, outcome === 'ok')
-    if (outcome === 'ok') starsWon = winStars(build)
+    if (outcome === 'ok') starsWon = winStars(build, neatness(save.design, answer))
     flight = { show: new Launch(scene, rocket, shop.model, save.design, outcome, puffs), outcome, told: false, ionSeen: false, cheered: false }
   }
 
@@ -157,7 +162,8 @@ export function hangar(target: PlaceId): Screen {
     flight!.cheered = true
     ui.celebrate(starsWon)
     play('fanfare')
-    say(STAR_LINES[starsWon])
+    const neat = neatness(save.design, answer) === MOST_STARS
+    say(STAR_LINES[!neat ? 'lighter' : starsWon < MOST_STARS ? 'again' : 'all'])
     later(3600, leave)
   }
 
@@ -206,7 +212,6 @@ export function hangar(target: PlaceId): Screen {
   }
 
   save.design = build.design
-  ui.showStars(build.lit)
   backToPad()
   later(500, () => building() && say(HANGAR_LINES[target]))
 

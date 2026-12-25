@@ -1,11 +1,14 @@
 /** Pretend players, for testing that the building puzzles need thought. */
 import { nextStep } from './advice'
-import { fly, isFuel, rangeOf, type Design, type PartKind, type StackPart } from './rules'
+import type { Mission } from '../content/trays'
+import { fly, isFuel, MAX_STACK, rangeOf, type Design, type PartKind, type StackPart } from './rules'
 import { addPart, placePart, removePart } from './snapping'
+import { MOST_STARS, neatness } from './stars'
 import { partsIn, type Tray } from './tray'
 
 export const EMPTY: Design = { stack: [], left: false, right: false, fins: false }
 
+type Puzzle = Pick<Mission, 'tray' | 'answer'>
 type Random = () => number
 type Player = (tray: Tray, random: Random) => Design
 
@@ -50,12 +53,36 @@ export function followsHints(start: Design, answer: Design, need: number): numbe
   return Infinity
 }
 
-/** How often a player gets there, from 0 to 1. */
-export function successRate(player: Player, tray: Tray, need: number, launches = 4000): number {
+/** How often a player gets there, and how often in the neatest rocket. Both from 0 to 1. */
+export function play(player: Player, { tray, answer }: Puzzle, need: number, launches = 4000) {
   const random = sameEveryTime()
   let arrived = 0
-  for (let i = 0; i < launches; i++) if (fly(player(tray, random), need).kind === 'ok') arrived++
-  return arrived / launches
+  let neat = 0
+  for (let i = 0; i < launches; i++) {
+    const d = player(tray, random)
+    if (fly(d, need).kind !== 'ok') continue
+    arrived++
+    if (neatness(d, answer) === MOST_STARS) neat++
+  }
+  return { arrived: arrived / launches, neat: neat / launches }
+}
+
+/** Every rocket that can be built from a tray, with fins and a cabin. Tank order inside a stage makes no difference. */
+export function* everyRocket(tray: Tray): Generator<Design> {
+  const kinds = partsIn(tray).filter((part): part is StackPart => part !== 'booster' && part !== 'fins' && part !== 'cabin')
+  function* grow(stack: StackPart[]): Generator<StackPart[]> {
+    yield stack
+    if (stack.length === MAX_STACK - 1) return
+    for (const part of kinds) {
+      const spare = stack.filter((p) => p === part).length < tray[part]!
+      const last = stack.at(-1)
+      const inOrder = !last || last === 'separator' || part === 'separator' || kinds.indexOf(part) >= kinds.indexOf(last)
+      if (spare && inOrder) yield* grow([...stack, part])
+    }
+  }
+  for (const stack of grow([])) {
+    for (const both of tray.booster === 2 ? [false, true] : [false]) yield { stack: [...stack, 'cabin'], left: both, right: both, fins: true }
+  }
 }
 
 export function sameEveryTime(seed = 7): Random {
