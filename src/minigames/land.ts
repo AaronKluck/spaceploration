@@ -8,7 +8,6 @@ import { quiet, say } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
-import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
 import { Jumper, LanderActor } from './landActors'
 import { LandCamera } from './landCamera'
@@ -16,7 +15,7 @@ import { Cliff } from './landCliff'
 import { LandControls } from './landControls'
 import { COLUMNS, newMaze, ROW, type Maze } from './landMaze'
 import { BUMP_CELLS, Landing, type News } from './landRules'
-import { ground, landingRing } from './landScenery'
+import { ground, landingRing, neighbor } from './landScenery'
 import { Steering } from './landSteering'
 
 const LEDGES = 2
@@ -24,6 +23,9 @@ const LEDGES = 2
 const SUN = new Vector3(-4, 7, 12)
 /** Add ?ledges=3 to the address to try more or fewer ledges on any planet. */
 const asked = Number(new URLSearchParams(location.search).get('ledges'))
+
+/** How far away the sky is. It must be behind the neighbor. */
+const SKY = 800
 
 const CONFETTI = ['#ffc21f', '#e8402f', '#2f7de1', '#5fc256']
 
@@ -134,18 +136,13 @@ export function landScreen(id: PlaceId): Screen {
 }
 
 function landingSite({ id, world }: Place, { rows, ring }: Maze): Scene {
-  const { scene } = sceneIn(world.sky, 400)
+  const { scene } = sceneIn(world.sky, SKY)
   const middle = (rows * ROW) / 2
   const sun = light(scene, middle + 9, SUN)
   sun.position.y += middle
   sun.target.position.y = middle
   if (world.haze) scene.fog = new Fog(world.haze, 60, 260)
-  if (world.inSky) {
-    const neighbor = planet(world.inSky.world).group
-    neighbor.scale.setScalar(world.inSky.size)
-    neighbor.position.set(24, 27, -60)
-    scene.add(neighbor)
-  }
+  if (world.inSky) scene.add(neighbor(world.inSky))
   const target = landingRing()
   target.position.x = COLUMNS[ring]
   scene.add(ground(id, world), target)
