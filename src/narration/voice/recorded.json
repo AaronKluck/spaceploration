@@ -856,5 +856,11 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "place-explore": {
+    "text": "Look around as long as you like! When you are ready to go, tap “Where next?”",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

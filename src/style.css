@@ -712,6 +712,11 @@ body.dragging * {
   gap: 14px;
 }
 
+/* One above the other, so they never cover the camera in the middle. */
+.corner.done {
+  flex-direction: column;
+}
+
 .spot {
   position: absolute;
   top: -28px;
@@ -1412,6 +1417,19 @@ body.dragging * {
 
   .camera {
     bottom: 108px;
+  }
+
+  /* The buttons for playing again take a row of their own, and make way during the photo mission. */
+  .corner.done {
+    flex-direction: row;
+  }
+
+  .place:has(.done) .hunt[data-step='ready'] .camera {
+    bottom: 182px;
+  }
+
+  .hunt[data-step='look'] ~ .done button:not(.go) {
+    display: none;
   }
 
   .clue {
