@@ -74,6 +74,16 @@ export const MAP_LINES = {
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
 
+/** The photo mission: finding things on a globe. */
+export const HUNT_LINES = {
+  intro: line('hunt-intro', 'Photo mission! Turn the world until you see it in the frame. Then press Snap! Wrong pictures use up your film.'),
+  hot: line('hunt-hot', 'Ooh, hot! So close! Move just a little.'),
+  warm: line('hunt-warm', 'Warm! It is not far from here.'),
+  cold: line('hunt-cold', 'Brr, cold! Try a different side.'),
+  lost: line('hunt-lost', 'Oops! No more film. We have too many pictures of plain old rocks! Here is a bigger roll. Try again!'),
+  won: line('hunt-won', 'You did it! You took every picture. Look, a secret spot opened up. Tap it!'),
+} satisfies Record<string, Line>
+
 export const LAND_LINES = {
   tooFast: line('land-fast', 'Boing! Too fast. Hold the button longer to slow down!'),
   chuteGood: line('land-chute', 'Whoosh! Great parachute! Now hold the button to land gently.'),

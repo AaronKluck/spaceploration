@@ -414,7 +414,7 @@
     "pitch": 1
   },
   "welcome-vesta": {
-    "text": "Welcome to Vesta! Asteroids are very far apart, so we did not bump into any. Tap the spots to explore. Then land!",
+    "text": "Welcome to Vesta! Asteroids are so far apart that we did not bump into any. Can you find its secrets?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -433,12 +433,6 @@
   },
   "vesta-meteorites": {
     "text": "Some pieces of Vesta broke off and flew all the way to Earth. People have found them on the ground!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "vesta-lava": {
-    "text": "Vesta used to be so hot that rock melted! Lava flowed here, long, long ago.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -492,7 +486,7 @@
     "pitch": 1
   },
   "welcome-ceres": {
-    "text": "Welcome to Ceres! Something white is shining in a crater. What could it be? Tap the spots to explore. Then land!",
+    "text": "Welcome to Ceres! It is a dwarf planet, just like Pluto. It is the biggest thing in the asteroid belt!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -505,12 +499,6 @@
   },
   "ceres-mountain": {
     "text": "This lonely mountain could be an ice volcano! It may have squeezed out cold, salty mud, not hot lava.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ceres-size": {
-    "text": "Ceres is the biggest thing in the whole asteroid belt. It is a dwarf planet, just like Pluto!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -559,6 +547,102 @@
   },
   "dig-ceres-3": {
     "text": "Zap the water to make more ice fuel. Ceres has so much ice that rockets could fill up here one day!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-intro": {
+    "text": "Photo mission! Turn the world until you see it in the frame. Then press Snap! Wrong pictures use up your film.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-hot": {
+    "text": "Ooh, hot! So close! Move just a little.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-warm": {
+    "text": "Warm! It is not far from here.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-cold": {
+    "text": "Brr, cold! Try a different side.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-lost": {
+    "text": "Oops! No more film. We have too many pictures of plain old rocks! Here is a bigger roll. Try again!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-won": {
+    "text": "You did it! You took every picture. Look, a secret spot opened up. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "vesta-snowman": {
+    "text": "Scientists saw a snowman here too! They really call these three craters the Snowman.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-vesta-snowman": {
+    "text": "Find the snowman! It is three craters in a row. One is big, one is medium, and one is small.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-vesta-grooves": {
+    "text": "Find the long lines that wrap around Vesta, like a belt.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-vesta-crash": {
+    "text": "Find a giant mountain, standing in the middle of a giant hole. Did you look at every side of Vesta?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-vesta-gullies": {
+    "text": "Find a crater with stripes running down its sides, like muddy slides.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ceres-pancake": {
+    "text": "This is the biggest crater on Ceres. Over a long, long time it got soft and flat, like a pancake!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ceres-salt": {
+    "text": "Find something bright and white, shining inside a crater. What could it be?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ceres-mountain": {
+    "text": "Find a mountain that stands all alone. It has bright stripes down its sides.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ceres-pancake": {
+    "text": "Find a giant pancake! It is a huge, flat crater, with a little crater right in the middle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ceres-ice": {
+    "text": "Find the darkest crater of all. It is black inside, because the Sun never shines in there.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

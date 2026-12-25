@@ -212,12 +212,13 @@ const SNOWMAN = [MARCIA, CALPURNIA, MINUCIA]
 /** The giant crater at the south pole, with an older one half buried under it. */
 const RHEASILVIA = spot(-75, -59, 57)
 const VENENEIA = spot(-52, 170, 44)
+const CORNELIA = spot(-9, -135, 6.5)
 const VESTA_CRATERS = [
   ...SNOWMAN,
-  spot(-9, -135, 3),
+  CORNELIA,
   spot(-8, -51, 4.5),
   // The giant crater is young, so little has hit it since.
-  ...scatterCraters(150, 1.8, 7, 2.6).filter((c) => within(c.at, RHEASILVIA) > 1.1 && c.at.angleTo(CALPURNIA.at) > 0.42),
+  ...scatterCraters(150, 1.8, 7, 2.6).filter((c) => within(c.at, RHEASILVIA) > 1.1 && c.at.angleTo(CALPURNIA.at) > 0.42 && c.at.angleTo(CORNELIA.at) > 0.24),
 ]
 /** Bowls and shaved-off corners that make it a lumpy rock instead of a ball. */
 const DENTS = [spot(30, 60, 42), spot(48, -80, 34), spot(5, 130, 30), spot(12, -20, 26)]
@@ -228,6 +229,13 @@ const GROOVES = [
   { lat: 8, lon: -50, reach: 70, wide: 1.3 },
 ]
 
+/** True on stripes that run from the edge of a spot toward its middle. */
+function stripes(d: Vector3, s: Spot, count: number): boolean {
+  const east = new Vector3(0, 1, 0).cross(s.at).normalize()
+  const north = new Vector3().crossVectors(s.at, east)
+  return Math.sin(Math.atan2(d.dot(north), d.dot(east)) * count) > 0.1
+}
+
 const bump = (x: number): number => Math.exp(-x * x)
 
 /** Vesta's overall shape: squashed from top to bottom, dented, and with a bite out of its south end. */
@@ -236,7 +244,7 @@ function vestaShape(d: Vector3, wobble: number): number {
   const dents = DENTS.reduce((sum, s) => sum + bump(1.7 * within(d, s)), 0)
   const bite = 0.45 * (1 - MathUtils.smoothstep(crash, 0.7, 1)) + 0.1 * bump((crash - 0.6) / 0.25)
   const rim = 0.2 * bump((crash - 1.05) / 0.12)
-  const mountain = 0.42 * bump(crash / 0.27)
+  const mountain = 0.36 * bump(crash / 0.27)
   return -0.5 * d.y * d.y - 0.2 * dents - 0.18 * bump(1.7 * within(d, VENENEIA)) - bite + rim + mountain
 }
 
@@ -257,6 +265,12 @@ const vesta: World = {
     const wobble = fbm(d, 4, 2, 13.7)
     const shape = vestaShape(d, wobble)
     const dark = within(d, MARCIA) < 2.4 + wobble * 3
+    // Mud slid down the sides of this one.
+    const cornelia = within(d, CORNELIA)
+    if (cornelia < 0.86) {
+      const muddy = cornelia < 0.3 || stripes(d, CORNELIA, 8)
+      return { color: muddy ? '#4a3d33' : '#e9e1d0', height: shape - 0.09 * (1 - cornelia) }
+    }
     const crater = craterAt(d, VESTA_CRATERS)
     if (crater < 0.72) return { color: dark ? '#6d655d' : '#8d867c', height: shape - 0.045 }
     if (crater < 1) return { color: '#d9d2c4', height: shape + 0.03 }
@@ -276,9 +290,20 @@ const OCCATOR = spot(20, -121, 8)
 /** Salt, left behind where salty water dried up. */
 const SALT = [spot(20, -122, 2.5), spot(21.5, -117.4, 1.2), spot(18.4, -117, 1), spot(16.5, -119, 0.8)]
 const HAULANI = spot(6, 11, 2.6)
-const AHUNA = spot(-10.5, -44, 3.2)
-const OLD_BASINS = [spot(-11, 124, 17), spot(-46, -111, 10), spot(-42, -68, 15)]
-const CERES_CRATERS = [OCCATOR, HAULANI, ...scatterCraters(150, 1.8, 6.5, 8.3).filter((c) => c.at.angleTo(OCCATOR.at) > 0.25)]
+const AHUNA = spot(-10.5, -44, 4.5)
+/** The biggest crater, softened until it is as flat as a pancake, with a small one in its bullseye. */
+const KERWAN = spot(-11, 124, 18)
+const INSITOR = spot(-11, 124, 3)
+const OLD_BASINS = [spot(-46, -111, 10), spot(-42, -68, 14)]
+/** Near the pole, the Sun never reaches the bottom of this one. */
+const DARKEST = spot(76, -60, 7)
+const CERES_CRATERS = [
+  OCCATOR,
+  HAULANI,
+  INSITOR,
+  DARKEST,
+  ...scatterCraters(150, 1.8, 6.5, 8.3).filter((c) => [OCCATOR, KERWAN, DARKEST, AHUNA].every((s) => within(c.at, s) > 1.3 && c.at.angleTo(s.at) > 0.25)),
+]
 
 const ceres: World = {
   tilt: MathUtils.degToRad(-4),
@@ -288,11 +313,15 @@ const ceres: World = {
     const shape = -0.16 * d.y * d.y
     if (SALT.some((s) => within(d, s) < 1 + wobble)) return { color: '#ffffff', height: shape - 0.02 }
     const mountain = within(d, AHUNA)
-    if (mountain < 1) return { color: mountain < 0.75 ? '#a7a5a4' : '#85817f', height: shape + 0.15 * (1 - mountain ** 3) }
+    if (mountain < 1) return { color: stripes(d, AHUNA, 6) ? '#e9e7e4' : '#75706e', height: shape + 0.2 * (1 - mountain ** 2.5) }
+    if (within(d, DARKEST) < 0.76) return { color: '#0b0a0c', height: shape - 0.06 }
     const crater = craterAt(d, CERES_CRATERS)
     if (crater < 0.72) return { color: '#4f4b4b', height: shape - 0.035 }
     if (crater < 1) return { color: '#87827f', height: shape + 0.03 }
     if (within(d, HAULANI) < 3.4 + wobble * 5) return { color: '#8d9099', height: shape + 0.01 }
+    const pancake = within(d, KERWAN) + wobble * 0.06
+    if (pancake < 0.93) return { color: '#807a77', height: shape - 0.03 }
+    if (pancake < 1.04) return { color: '#989290', height: shape + 0.025 }
     if (OLD_BASINS.some((s) => within(d, s) < 1 + wobble * 0.3)) return { color: '#5b5655', height: shape - 0.04 }
     return { color: wobble > 0.08 ? '#716b69' : '#635e5d', height: shape + 0.01 }
   },

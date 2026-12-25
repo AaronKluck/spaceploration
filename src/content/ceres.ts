@@ -6,7 +6,7 @@ export const ceres: Place = {
   need: 4.9,
   face: -110,
   requires: 'marsFuel',
-  welcome: 'Welcome to Ceres! Something white is shining in a crater. What could it be? Tap the spots to explore. Then land!',
+  welcome: 'Welcome to Ceres! It is a dwarf planet, just like Pluto. It is the biggest thing in the asteroid belt!',
   facts: [
     {
       id: 'ceres-salt',
@@ -17,6 +17,12 @@ export const ceres: Place = {
       level: 'known',
       text: 'These bright spots are salt! Salty water came up from deep inside. The water dried up, and the salt stayed here.',
       source: 'https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/',
+      clue: {
+        text: 'Find something bright and white, shining inside a crater. What could it be?',
+        sketch:
+          'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M28 50a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M62 38a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M62 60a5 5 0 1 0 10 0a5 5 0 1 0 -10 0',
+        where: [{ lat: 20, lon: -121, size: 16 }],
+      },
     },
     {
       id: 'ceres-mountain',
@@ -27,15 +33,25 @@ export const ceres: Place = {
       text: 'This lonely mountain could be an ice volcano! It may have squeezed out cold, salty mud, not hot lava.',
       source:
         'https://www.nasa.gov/missions/nasa-discovers-lonely-mountain-on-ceres-likely-a-salty-mud-cryovolcano/',
+      clue: {
+        text: 'Find a mountain that stands all alone. It has bright stripes down its sides.',
+        sketch: 'M4 80H96M18 80L42 26Q50 18 58 26L82 80M42 40L34 66M50 36V68M58 40L66 66',
+        where: [{ lat: -10.5, lon: -44, size: 16 }],
+      },
     },
     {
-      id: 'ceres-size',
-      title: 'Dwarf planet',
+      id: 'ceres-pancake',
+      title: 'Kerwan crater',
       lat: -11,
       lon: 124,
       level: 'known',
-      text: 'Ceres is the biggest thing in the whole asteroid belt. It is a dwarf planet, just like Pluto!',
-      source: 'https://science.nasa.gov/mission/dawn/science/ceres/',
+      text: 'This is the biggest crater on Ceres. Over a long, long time it got soft and flat, like a pancake!',
+      source: 'https://science.nasa.gov/photojournal/kerwan-in-full/',
+      clue: {
+        text: 'Find a giant pancake! It is a huge, flat crater, with a little crater right in the middle.',
+        sketch: 'M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0M41 50a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
+        where: [{ lat: -11, lon: 124, size: 16 }],
+      },
     },
     {
       id: 'ceres-ice',
@@ -45,6 +61,11 @@ export const ceres: Place = {
       level: 'known',
       text: 'The Sun never shines inside some craters up here. They are so cold that ice can hide there!',
       source: 'https://www.jpl.nasa.gov/news/where-is-the-ice-on-ceres-new-nasa-dawn-findings/',
+      clue: {
+        text: 'Find the darkest crater of all. It is black inside, because the Sun never shines in there.',
+        sketch: 'M10 50a40 40 0 1 0 80 0a40 40 0 1 0 -80 0M22 40H78M18 50H82M22 60H78M30 30H70M30 70H70M42 20H58M42 80H58',
+        where: [{ lat: 76, lon: -60, size: 16 }],
+      },
     },
     {
       id: 'ceres-life',

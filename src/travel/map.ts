@@ -146,6 +146,7 @@ export function map(travelTo?: PlaceId): Screen {
   const from = SHOTS.easy.from.clone()
   const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
   let distance = SHOTS.easy.distance
+  let lift = 0
 
   function moveCamera(dt: number): void {
     const shot = SHOTS[view]
@@ -157,7 +158,9 @@ export function map(travelTo?: PlaceId): Screen {
     distance = powerLerp(distance, want, 1 - Math.exp(-1.5 * hurry * dt))
     camera.position.copy(from).setLength(distance).add(look)
     camera.near = Math.max(0.0002, distance * 0.02)
-    camera.updateProjectionMatrix()
+    // On a tall screen the travel times cover the lower half, so the real map moves up.
+    lift = MathUtils.damp(lift, view === 'real' && camera.aspect < 1 ? 0.15 : 0, 3, dt)
+    camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * lift, innerWidth, innerHeight)
     camera.lookAt(look)
     camera.updateMatrixWorld()
     sky.mesh.position.copy(camera.position)

@@ -1,94 +1,180 @@
-import { Group, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { places, type Fact, type PlaceId } from '../content/places'
-import { factLine, placeLines } from '../content/script'
-import { TRUTH } from '../content/truth'
+import { HUNT_LINES } from '../content/lines'
+import { clueLine, factLine, placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
 import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
-import { planet } from '../world/planets'
-import { light } from '../world/paint'
-import { sceneIn } from '../world/sky'
 import { onSurface } from '../world/worlds'
+import { Card } from './card'
+import { Globe } from './globe'
+import { Hunt, type HuntFact } from './hunt'
+import { HuntUi, missMark } from './huntUi'
 
-/** Close to a world: spin it, tap the spots, then land. */
+/** Unfinished photo missions, so leaving a world and coming back does not refill the film. */
+const unfinished = new Map<PlaceId, Hunt>()
+
+/** Close to a world: spin it, find its secrets, then land. */
 export function placeScreen(id: PlaceId): Screen {
   const place = places[id]
-  const { scene } = sceneIn('space', 90)
-  const camera = new PerspectiveCamera(34, 1, 0.1, 200)
-  light(scene, 6)
-  const { ball } = planet(id)
-  const globe = new Group()
-  globe.add(ball)
-  globe.scale.setScalar(2.2)
-  scene.add(globe)
+  const globe = new Globe(id, place.face)
+  const isFound = (fact: Fact) => save.found.includes(fact.id)
+  const hunt = unfinished.get(id) ?? new Hunt(place.facts.filter((f): f is HuntFact => !!f.clue && !isFound(f)))
+  let hunting = !hunt.won
+  if (hunting) unfinished.set(id, hunt)
+  const isKnown = (fact: Fact) => isFound(fact) || hunt.found.some((f) => f === fact)
 
-  let yaw = MathUtils.degToRad(-90 - place.face)
-  let pitch = 0.1
-  let yawSpeed = 0
-  let aim: { yaw: number; pitch: number } | null = null
-  let open: Fact | null = null
+  const pinRoot = el('div', { class: 'pins' })
+  const spots = new Map<Fact, HTMLElement>()
+  const misses: HTMLElement[] = []
+  const progress = el('p', { class: 'progress' })
 
   // ---------- Spots ----------
 
-  const spots = place.facts.map((fact) => {
-    const pin = el('button', { class: 'spot', label: fact.title, onclick: () => show(fact) }, el('span', { class: 'plus' }))
-    pin.classList.toggle('found', save.found.includes(fact.id))
-    return { fact, pin, at: onSurface(id, fact.lat, fact.lon).multiplyScalar(1.06) }
-  })
-  const progress = el('p', { class: 'progress' })
+  function stick(node: HTMLElement, at = globe.middle): void {
+    pinRoot.append(node)
+    globe.pin(node, at)
+  }
 
-  function count(): void {
-    const found = place.facts.filter((f) => save.found.includes(f.id)).length
+  function addSpot(fact: Fact): void {
+    const spot = el('button', { class: 'spot', label: fact.title, onclick: () => visit(fact) }, el('span', { class: 'plus' }))
+    spot.classList.toggle('found', isKnown(fact))
+    spots.set(fact, spot)
+    stick(spot, onSurface(id, fact.lat, fact.lon))
+  }
+
+  /** Things to hunt for stay hidden until he finds them. The rest wait until the hunt is over. */
+  function showSpots(): void {
+    spots.forEach((spot) => globe.unpin(spot))
+    spots.clear()
+    place.facts.filter((f) => !hunting || isKnown(f)).forEach(addSpot)
+    const found = place.facts.filter(isKnown).length
     progress.textContent = found === place.facts.length ? 'You found them all!' : `${found} of ${place.facts.length} found`
   }
 
-  const card = el('section', { class: 'panel card' })
-  card.hidden = true
+  /** A spot he can see and tap. */
+  function visit(fact: Fact): void {
+    play(isFound(fact) ? 'tap' : 'sparkle')
+    if (!hunting) remember(save.found, fact.id)
+    showSpots()
+    tell(fact, el('button', { class: 'go', onclick: () => speak(factLine(fact)) }, 'Say it again'))
+  }
 
-  function show(fact: Fact): void {
-    open = fact
-    const wasNew = !save.found.includes(fact.id)
-    play(wasNew ? 'sparkle' : 'tap')
-    remember(save.found, fact.id)
-    spots.find((s) => s.fact === fact)!.pin.classList.add('found')
-    count()
-    const turn = MathUtils.degToRad(-90 - fact.lon)
-    // Take the short way round.
-    const near = yaw + MathUtils.euclideanModulo(turn - yaw + Math.PI, Math.PI * 2) - Math.PI
-    aim = { yaw: near, pitch: MathUtils.clamp(MathUtils.degToRad(fact.lat), -1, 1) }
-    card.replaceChildren(
-      el('header', {}, el('h2', {}, fact.title), el('button', { class: 'close', label: 'Close', onclick: hide }, icon('close'))),
-      el(
-        'p',
-        { class: 'badge', 'data-level': fact.level },
-        el('span', { class: 'icon' }, TRUTH[fact.level].icon),
-        TRUTH[fact.level].label,
-      ),
-      el('p', {}, fact.text),
-      el('button', { class: 'go', onclick: () => speak(factLine(fact)) }, 'Say it again'),
-    )
-    card.hidden = false
+  function tell(fact: Fact, button: HTMLElement): void {
+    globe.turnTo(onSurface(id, fact.lat, fact.lon))
+    globe.aside = true
+    card.openFact(fact, button)
+    camera.show('card')
+    spots.get(fact)?.classList.add('open')
     quiet()
     speak(factLine(fact))
   }
 
-  function hide(): void {
-    open = null
-    card.hidden = true
+  const card = new Card(() => {
+    globe.aside = false
+    spots.forEach((spot) => spot.classList.remove('open'))
     hush()
+    if (hunting) resume()
+  })
+  const closeButton = (words: string) => el('button', { class: 'go', onclick: () => card.close() }, words)
+
+  // ---------- Photo mission ----------
+
+  const camera = new HuntUi(hunt, { start, snap, repeat: sayClue })
+  let started = false
+
+  function start(): void {
+    play('tap')
+    started = true
+    resume()
+    if (!hunt.fresh) return
+    say(HUNT_LINES.intro)
+    // Let the instructions finish first, unless he has already begun.
+    later(7500, () => hunt.fresh && sayClue())
   }
+
+  /** Goes on with the hunt after a card closes. */
+  function resume(): void {
+    if (!started) return camera.show('ready')
+    if (hunt.lost) hunt.again()
+    if (hunt.won) return finish()
+    showSpots()
+    globe.still = true
+    camera.show('look')
+    sayClue()
+  }
+
+  function sayClue(): void {
+    const { target } = hunt
+    if (target) say(clueLine(target.id, target.clue))
+  }
+
+  function snap(): void {
+    const { target } = hunt
+    if (!target || card.isOpen) return
+    camera.flash()
+    const guess = hunt.snap(globe.middle)
+    if (guess === 'found') return develop(target)
+    play('thunk')
+    const mark = missMark(guess)
+    misses.push(mark)
+    stick(mark)
+    camera.show('look')
+    if (hunt.lost) lose()
+    else say(HUNT_LINES[guess])
+  }
+
+  /** A good picture. */
+  function develop(fact: HuntFact): void {
+    play('sparkle')
+    clearMisses()
+    if (hunt.won) keep()
+    showSpots()
+    tell(fact, closeButton(hunt.won ? 'All done!' : 'Next clue'))
+  }
+
+  function lose(): void {
+    clearMisses()
+    play('whoops')
+    globe.still = false
+    globe.whirl()
+    globe.aside = true
+    camera.show('card')
+    card.open('Out of film!', closeButton('Try again'))
+    say(HUNT_LINES.lost)
+  }
+
+  /** Pictures are his for good once he has them all. */
+  function keep(): void {
+    unfinished.delete(id)
+    hunt.found.forEach((fact) => remember(save.found, fact.id))
+  }
+
+  function finish(): void {
+    hunting = globe.still = false
+    camera.root.remove()
+    showSpots()
+    play('fanfare')
+    say(HUNT_LINES.won)
+  }
+
+  function clearMisses(): void {
+    misses.splice(0).forEach((mark) => globe.unpin(mark))
+  }
+
+  // ---------- Buttons ----------
 
   const canDig = save.landed.includes(id) && save.earned.includes(place.dig.reward)
   const ui = el(
     'div',
     { class: 'screen place' },
-    el('div', { class: 'pins' }, ...spots.map((s) => s.pin)),
+    pinRoot,
+    hunting && camera.root,
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map' }) }, icon('back')),
     el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
-    card,
+    card.root,
     el(
       'div',
       { class: 'corner' },
@@ -96,56 +182,18 @@ export function placeScreen(id: PlaceId): Screen {
       el('button', { class: 'big go', onclick: () => go({ name: 'land', id }) }, save.landed.includes(id) ? 'Land again' : 'Land!'),
     ),
   )
-  count()
-  later(500, () => open || say(placeLines(id).welcome))
-
-  const p = new Vector3()
-  const out = new Vector3()
-  let room = 0
+  showSpots()
+  later(500, () => !card.isOpen && !started && say(placeLines(id).welcome))
 
   return {
-    scene,
-    camera,
+    scene: globe.scene,
+    camera: globe.camera,
     ui,
-    drag(dx, dy) {
-      aim = null
-      yaw += dx * 0.006
-      pitch = MathUtils.clamp(pitch + dy * 0.006, -1.2, 1.2)
-      yawSpeed = dx * 0.25
-    },
+    tap: (ray) => globe.still && !card.isOpen && globe.turnToTap(ray),
+    drag: (dx, dy) => globe.drag(dx, dy),
     update(dt) {
-      if (aim) {
-        yaw = MathUtils.damp(yaw, aim.yaw, 4, dt)
-        pitch = MathUtils.damp(pitch, aim.pitch, 4, dt)
-      } else {
-        yawSpeed = MathUtils.damp(yawSpeed, open ? 0 : 0.06, 2.5, dt)
-        yaw += yawSpeed * dt
-      }
-      globe.rotation.set(pitch, yaw, 0)
-      const wide = camera.aspect > 1
-      const distance = Math.max(9.6, 5.6 / (2 * Math.tan(MathUtils.degToRad(17)) * camera.aspect))
-      camera.position.set(0, 0, distance)
-      camera.lookAt(0, 0, 0)
-      room = MathUtils.damp(room, open ? 1 : 0, 5, dt)
-      camera.setViewOffset(
-        innerWidth,
-        innerHeight,
-        wide ? innerWidth * 0.12 * room : 0,
-        wide ? 0 : innerHeight * 0.17 * room,
-        innerWidth,
-        innerHeight,
-      )
-      scene.updateMatrixWorld()
-      camera.updateMatrixWorld()
-      for (const s of spots) {
-        p.copy(s.at).applyMatrix4(globe.matrixWorld)
-        out.copy(p).normalize()
-        const facing = out.dot(camera.position.clone().sub(p).normalize())
-        p.project(camera)
-        s.pin.classList.toggle('gone', facing < 0.12)
-        s.pin.classList.toggle('open', s.fact === open)
-        s.pin.style.transform = `translate(${((p.x + 1) / 2) * innerWidth}px, ${((1 - p.y) / 2) * innerHeight}px)`
-      }
+      globe.update(dt)
+      camera.root.style.setProperty('--globe', `${globe.pixels}px`)
     },
     dispose() {
       quiet()

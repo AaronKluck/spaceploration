@@ -516,6 +516,7 @@ body.dragging * {
 }
 
 .pin.gone,
+.miss.gone,
 .spot.gone {
   visibility: hidden;
 }
@@ -663,6 +664,139 @@ body.dragging * {
 
 .card button:focus-visible {
   outline-color: var(--text);
+}
+
+/* ---------- Photo mission ---------- */
+
+.hunt :is(.frame, .clue, .film, .snap, .start),
+.hunt[data-step='look'] .start {
+  display: none;
+}
+
+.hunt[data-step='ready'] .start,
+.hunt[data-step='look'] :is(.clue, .film, .snap) {
+  display: flex;
+}
+
+.hunt[data-step='look'] .frame {
+  display: block;
+}
+
+.frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* About 21 degrees of the globe each way, on every screen. */
+  width: calc(var(--globe) * 0.74);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.frame i {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 26%;
+  height: 26%;
+  border: solid #fff;
+  border-width: 6px 0 0 6px;
+  border-radius: 12px 0 0;
+  filter: drop-shadow(0 2px 4px rgb(27 17 71 / 80%));
+}
+
+.frame i:nth-child(2) {
+  inset: 0 0 auto auto;
+  rotate: 90deg;
+}
+
+.frame i:nth-child(3) {
+  inset: auto 0 0 auto;
+  rotate: 180deg;
+}
+
+.frame i:nth-child(4) {
+  inset: auto auto 0 0;
+  rotate: 270deg;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+
+.flash.on {
+  animation: flash 0.45s ease-out;
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.85;
+  }
+}
+
+.clue {
+  position: absolute;
+  top: 100px;
+  left: var(--edge);
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 12px 8px;
+}
+
+.clue svg:first-child {
+  width: 104px;
+  height: 104px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.camera {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  transform: translateX(-50%);
+}
+
+.camera button {
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.film {
+  padding: 7px 9px;
+  gap: 7px;
+  background: var(--text);
+  border-radius: 10px;
+}
+
+.film i {
+  width: 28px;
+  height: 24px;
+  background: var(--go);
+  border-radius: 4px;
+}
+
+.film i.used {
+  background: none;
+  box-shadow: inset 0 0 0 2px #7a6cc9;
+}
+
+.miss {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 40px;
+  font-size: 30px;
+  line-height: 40px;
+  text-align: center;
 }
 
 /* ---------- Mini-games ---------- */
@@ -945,7 +1079,38 @@ body.dragging * {
   .times {
     left: 16px;
     right: 16px;
-    bottom: 166px;
+    bottom: 160px;
+    gap: 6px;
+    padding: 12px 18px 14px;
+    font-size: 16px;
+  }
+
+  .times h2 {
+    font-size: 20px;
+  }
+
+  .times dl {
+    gap: 1px;
+  }
+
+  .place:has(.hunt) .heading {
+    display: none;
+  }
+
+  .camera {
+    bottom: 108px;
+  }
+
+  .clue {
+    top: auto;
+    bottom: 112px;
+    left: 16px;
+    padding: 8px 8px 4px;
+  }
+
+  .clue svg:first-child {
+    width: 62px;
+    height: 62px;
   }
 }
 

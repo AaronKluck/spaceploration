@@ -21,6 +21,21 @@ export interface Fact {
   text: string
   /** Where it comes from. Required unless it is made up. */
   source?: string
+  /** Makes this fact part of the photo mission. Without one, it is a spot to tap. */
+  clue?: Clue
+}
+
+/** Something he must find on the globe by looking for it. It has to be easy to recognize there. */
+export interface Clue {
+  /** Says what to look for, never where to tap. */
+  text: string
+  /** A small line drawing of it, as an SVG path in a 100 by 100 box. */
+  sketch: string
+  /**
+   * Pictures with their middle inside any of these areas count. `size` is in degrees, from middle to edge.
+   * The frame shows about 21 degrees each way, so with less than 16, something small could be in the frame and not count.
+   */
+  where: { lat: number; lon: number; size: number }[]
 }
 
 export interface Place {
