@@ -9,7 +9,7 @@ import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
-import { bend, type End, type Flight, type Point, type Shot } from './slingGravity'
+import { whyMissed, type End, type Flight, type Point, type Shot } from './slingGravity'
 import { SlingPanel } from './slingPanel'
 import { SlingRound } from './slingRules'
 import { SlingStage } from './slingStage'
@@ -26,14 +26,14 @@ const SOUNDS: Record<End, Parameters<typeof play>[0][]> = {
   around: ['thunk'],
 }
 
-/** Throw probes past a planet, so that gravity bends them through one gate after another. */
-export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
+/** Throw probes past a planet, so that gravity bends them through one gate after another. More `stars` are harder. */
+export function slingshotScreen(place: Sight, rules: SlingshotRules, stars: number): Screen {
   const { scene } = sceneIn('space', 200)
   const camera = new PerspectiveCamera(36, 1, 0.1, 500)
   light(scene, 9).castShadow = false
 
-  const round = new SlingRound()
-  const stage = new SlingStage(scene, place, rules, round.level)
+  const round = SlingRound.deal(rules.levels[stars - 1])
+  const stage = new SlingStage(scene, place, rules)
   const panel = new SlingPanel(place)
   let state: 'aiming' | 'flying' | 'won' | 'lost' = 'aiming'
   /** Where he started to pull, and the shot he would take if he let go now. */
@@ -41,7 +41,9 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
   /** Before his first pull, the launcher shows him how. */
   let idle = 0
   let pulled = false
+  /** The first miss explains what is left on the screen. */
   let toldDots = false
+  stage.setLevel(round.level, round.at, round.lesson)
   showCounts()
 
   function showCounts(): void {
@@ -88,8 +90,7 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
     play('boing')
     play('puff')
     showCounts()
-    stage.hidePreview()
-    stage.probe.launch(flight, shot, () => arrive(flight))
+    stage.launch(flight, shot, () => play('sparkle'), () => arrive(flight))
   }
 
   // ---------- How it ended ----------
@@ -127,25 +128,25 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
   function reason(flight: Flight): Line {
     const { end } = flight
     if (end === 'planet' || end === 'moon' || end === 'around') return SLING_LINES[end]
-    return SLING_LINES[bend(round.level, flight)]
+    const { ring, how } = whyMissed(round.level, flight)
+    if (ring === 'stop') return SLING_LINES[how === 'tooMuch' ? 'stopTooMuch' : 'stopTooLittle']
+    if (round.level.stop) return SLING_LINES[how === 'tooMuch' ? 'thenTooMuch' : 'thenTooLittle']
+    return SLING_LINES[how]
   }
 
-  /** Once, after his first miss. */
+  /** Explains what is left on the screen after a miss: the dots, or the orange ring where a moving gate was. */
   function tellDots(): void {
-    if (state !== 'aiming' || pulling) return
+    if (state !== 'aiming' || pulling || toldDots || !round.last) return
     toldDots = true
-    say(SLING_LINES.dots)
+    const { last, level } = round
+    const sawGate = level.orbit && whyMissed(level, last.flight).ring === 'gate'
+    say(sawGate ? SLING_LINES.flewOn : SLING_LINES.dots)
   }
 
   function nextProbe(): void {
     state = 'aiming'
-    stage.setLevel(round.level, round.at, round.lesson.id === 'onward')
+    stage.setLevel(round.level, round.at, round.lesson, round.last)
     panel.showPull()
-    showLast()
-  }
-
-  function showLast(): void {
-    stage.remember(round.last)
     panel.rememberPull(round.last)
   }
 
@@ -153,14 +154,14 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
     state = 'won'
     later(1900, () => {
       panel.showTools(false)
-      givePrize(panel.ui, place, rules, 'You did it again!')
+      givePrize(panel.ui, place, rules, 'You did it again!', stars)
     })
   }
 
   function lose(): void {
     state = 'lost'
     play('whoops')
-    showLast()
+    stage.remember(round.last)
     say(SLING_LINES.empty)
     later(PAUSE, () => panel.offerRetry(startOver))
   }
@@ -177,6 +178,7 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
 
   function introduce(): void {
     if (pulled) return
+    if (stars > 1) return say(SLING_LINES[round.lesson.id])
     const { intro } = puzzleLines(place)!
     say(intro)
     later(speakingTime(intro.text), () => !pulled && say(SLING_LINES.far))

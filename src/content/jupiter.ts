@@ -91,6 +91,7 @@ export const jupiter: Sight = {
   ],
   puzzle: {
     kind: 'slingshot',
+    levels: ['bend', 'stop', 'orbit'],
     intro: 'Jupiter is so big that it pulls on everything that flies by. That is gravity! Can it bend a probe around the corner?',
     moons: ['europa', 'io', 'ganymede'],
     onward: { ball: '#e6c98f', ring: '#cdb387' },

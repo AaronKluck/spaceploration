@@ -112,11 +112,20 @@ export interface Crater {
 /** Throw a probe past the planet, so that its gravity bends the path. For big planets made of gas. */
 export interface SlingshotRules extends Prize {
   kind: 'slingshot'
+  /** What is new for every star. */
+  levels: SlingTwist[]
   /** The moons that get in the way. */
   moons: WorldId[]
   /** The next world, seen far away through the last gate: its color, and the color of its ring. */
   onward: { ball: string; ring: string }
 }
+
+/**
+ * - `bend`: one ring at a time.
+ * - `stop`: two rings with one throw, so both his aim and his pull have to be right.
+ * - `orbit`: the ring goes around the planet with a moon, so he has to aim at where it will be.
+ */
+export type SlingTwist = 'bend' | 'stop' | 'orbit'
 
 /** Plan a rover's whole way on a small map, and then watch it drive. */
 export interface RoverRules extends Prize {

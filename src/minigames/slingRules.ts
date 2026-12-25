@@ -1,8 +1,10 @@
 /** One round of the slingshot game: a few probes, and one gate after another. No 3D in here. */
+import type { SlingTwist } from '../content/place'
 import { fly, near, type Flight, type Level, type Point, type Shot } from './slingGravity'
 import { dealLevels, type Lesson } from './slingLevels'
 
-const PROBES = 5
+/** Two rings with one throw take more tries, because he has to find both his aim and his pull. */
+const PROBES: Record<SlingTwist, number> = { bend: 5, stop: 10, orbit: 5 }
 /** Every gate he gets through gives him some new probes. */
 const BONUS = 3
 /** How far ahead of the probe he can see its path before he lets go. */
@@ -20,7 +22,7 @@ export interface Memory {
 
 export class SlingRound {
   at = 0
-  probes = PROBES
+  probes: number
   /** How many rounds he has lost. */
   private lost = 0
   /** Misses at this gate. */
@@ -28,7 +30,16 @@ export class SlingRound {
   /** The last shot at each gate. A lost round does not forget them, so he can do again what worked before. */
   private readonly memories: (Memory | undefined)[] = []
 
-  constructor(readonly lessons: Lesson[] = dealLevels()) {}
+  constructor(
+    readonly lessons: Lesson[],
+    private readonly start = PROBES.bend,
+  ) {
+    this.probes = start
+  }
+
+  static deal(twist: SlingTwist, random?: () => number): SlingRound {
+    return new SlingRound(dealLevels(twist, random), PROBES[twist])
+  }
 
   get lesson(): Lesson {
     return this.lessons[this.at]
@@ -84,7 +95,7 @@ export class SlingRound {
   again(): void {
     this.lost++
     this.at = this.misses = 0
-    this.probes = PROBES + this.lost
+    this.probes = this.start + this.lost
   }
 }
 

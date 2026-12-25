@@ -21,6 +21,10 @@ export interface Level {
   from: Point
   gate: Circle
   moons: Circle[]
+  /** Another ring. The gate only opens once he has flown through this one, with the same throw. */
+  stop?: Circle
+  /** Which way the moons go around the planet, and the gate with them: 1 is against the clock. They start when he lets go. */
+  orbit?: 1 | -1
 }
 
 /** `angle` is in radians, and 0 is to the right. `power` goes from 0 to 1. */
@@ -36,6 +40,8 @@ export interface Flight {
   /** Where it is after every STEP seconds. */
   path: Point[]
   end: End
+  /** The step at which it went through the first ring, if there is one. */
+  stopAt?: number
 }
 
 /** The board he plays on reaches this far each way from the planet. */
@@ -55,7 +61,23 @@ export const speedOf = (power: number): number => SPEED.soft + (SPEED.hard - SPE
 
 export const near = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y)
 
-export function fly({ from, gate, moons }: Level, { angle, power }: Shot): Flight {
+/** Moons move as fast as gravity makes them, so the close ones are faster. In radians per second. */
+const orbitSpeed = ({ orbit }: Level, { x, y }: Point): number => (orbit ?? 0) * Math.sqrt(PULL / Math.hypot(x, y) ** 3)
+
+/** Where a moon or the gate is, some seconds after he let go. */
+export function whereAt(level: Level, thing: Circle, seconds: number): Circle {
+  return turned(thing, orbitSpeed(level, thing) * seconds)
+}
+
+function turned({ x, y, r }: Circle, angle: number): Circle {
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)]
+  return { x: x * cos - y * sin, y: x * sin + y * cos, r }
+}
+
+export function fly(level: Level, { angle, power }: Shot): Flight {
+  const { from, stop } = level
+  let { gate, moons } = level
+  let stopAt: number | undefined
   const speed = speedOf(power)
   let { x, y } = from
   let [vx, vy] = [Math.cos(angle) * speed, Math.sin(angle) * speed]
@@ -69,32 +91,51 @@ export function fly({ from, gate, moons }: Level, { angle, power }: Shot): Fligh
     vy += y * pull
     x += vx * dt
     y += vy * dt
-    const end = endAt(x, y, gate, moons)
+    if (level.orbit && i % FINE === 0) {
+      gate = whereAt(level, level.gate, i * dt)
+      moons = level.moons.map((moon) => whereAt(level, moon, i * dt))
+    }
+    if (stop && stopAt === undefined && isIn(x, y, stop)) stopAt = path.length
+    const end = endAt(x, y, stop && stopAt === undefined ? undefined : gate, moons)
     if (i % FINE === 0 || end) path.push({ x, y })
-    if (end) return { path, end }
+    if (end) return { path, end, stopAt }
   }
-  return { path, end: 'around' }
+  return { path, end: 'around', stopAt }
 }
 
 const isIn = (x: number, y: number, c: Circle): boolean => (x - c.x) ** 2 + (y - c.y) ** 2 < c.r * c.r
 
-function endAt(x: number, y: number, gate: Circle, moons: Circle[]): End | undefined {
-  if (isIn(x, y, gate)) return 'gate'
+/** Without a gate, there is none that is open. */
+function endAt(x: number, y: number, gate: Circle | undefined, moons: Circle[]): End | undefined {
+  if (gate && isIn(x, y, gate)) return 'gate'
   if (x * x + y * y < PLANET * PLANET) return 'planet'
   for (const moon of moons) if (isIn(x, y, moon)) return 'moon'
   if (Math.abs(x) > BOARD.x + MARGIN || Math.abs(y) > BOARD.y + MARGIN) return 'lost'
 }
 
-/**
- * A path that missed the gate: did gravity bend it too much, or not enough? He sees the same thing by looking at his
- * last path.
- */
-export function bend({ from, gate }: Level, { path }: Flight): 'tooMuch' | 'tooLittle' {
-  const direct = path[1].x * from.y - path[1].y * from.x
-  let i = 1
-  for (let j = 1; j < path.length; j++) if (near(path[j], gate) < near(path[i], gate)) i = j
-  const [a, b] = [path[i - 1], path[i]]
-  const gateSide = (b.x - a.x) * (gate.y - a.y) - (b.y - a.y) * (gate.x - a.x)
-  // The path always curves toward the planet, so a gate on that side needs more of a curve.
-  return gateSide * direct < 0 ? 'tooLittle' : 'tooMuch'
+/** Which ring he missed, and how: did gravity bend the path too much, or not enough? */
+export interface Miss {
+  ring: 'stop' | 'gate'
+  how: 'tooMuch' | 'tooLittle'
 }
+
+/** He sees the same thing by looking at his last path. */
+export function whyMissed(level: Level, flight: Flight): Miss {
+  const ring = level.stop && flight.stopAt === undefined ? 'stop' : 'gate'
+  const { step, where } = nearMiss(level, flight, ring)
+  const [a, b] = flight.path.slice(step - 1, step + 1)
+  const turned = across(flight.path[0], flight.path[1], { x: 0, y: 0 })
+  // The path always curves toward the planet, so a ring on that side needs more of a curve.
+  return { ring, how: across(a, b, where) * turned > 0 ? 'tooLittle' : 'tooMuch' }
+}
+
+/** When the path came closest to a ring, and where the ring was by then. */
+export function nearMiss(level: Level, { path, stopAt = 0 }: Flight, ring: Miss['ring'] = 'gate'): { step: number; where: Circle } {
+  const ringAt = (step: number): Circle => (ring === 'stop' ? level.stop! : whereAt(level, level.gate, step * STEP))
+  let step = Math.max(1, stopAt)
+  for (let i = step; i < path.length; i++) if (near(path[i], ringAt(i)) < near(path[step], ringAt(step))) step = i
+  return { step, where: ringAt(step) }
+}
+
+/** Positive if `at` is on the left of the way from a to b, and negative if it is on the right. */
+const across = (a: Point, b: Point, at: Point): number => (b.x - a.x) * (at.y - a.y) - (b.y - a.y) * (at.x - a.x)

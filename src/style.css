@@ -1307,6 +1307,11 @@ body.dragging * {
   clip-path: path('M2 3Q14 15 26 3Q26 14 17 16V21H22V26H6V21H11V16Q2 14 2 3z');
 }
 
+.probes.many {
+  max-width: 384px;
+  zoom: 0.6;
+}
+
 .probes.low i {
   background: #e8402f;
 }
@@ -2040,6 +2045,10 @@ body:has(.rover .remote:not([hidden])) #bubble {
     left: 10px;
     transform: scale(0.8);
     transform-origin: bottom left;
+  }
+
+  .rings {
+    flex: none;
   }
 
   .rings i {

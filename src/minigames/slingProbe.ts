@@ -69,6 +69,11 @@ export class SlingProbe {
     this.age = 0
   }
 
+  /** How many steps of its flight it has done. */
+  get step(): number {
+    return this.flying ? Math.min(this.age / STEP, this.flying.flight.path.length - 1) : 0
+  }
+
   // ---------- Endings ----------
 
   drift(): void {
@@ -129,7 +134,7 @@ export class SlingProbe {
   }
 
   private fly({ flight: { path }, done }: { flight: Flight; done: () => void }, dt: number): void {
-    const step = Math.min(this.age / STEP, path.length - 1)
+    const { step } = this
     const i = Math.min(Math.floor(step), path.length - 2)
     const [a, b] = [path[i], path[i + 1]]
     this.probe.position.set(MathUtils.lerp(a.x, b.x, step - i), MathUtils.lerp(a.y, b.y, step - i), 0)

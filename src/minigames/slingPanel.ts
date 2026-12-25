@@ -6,6 +6,8 @@ import type { Memory } from './slingRules'
 
 /** At this many probes or fewer, they turn red. */
 const LOW = 1
+/** With more than this, they get smaller, or they would cover the launcher on a phone. */
+const MANY = 10
 /** Even the softest throw fills a bit of the pull meter. */
 const SOFTEST = 0.08
 
@@ -37,6 +39,7 @@ export class SlingPanel {
   showProbes(left: number): void {
     this.probes.replaceChildren(...Array.from({ length: left }, () => el('i')))
     this.probes.classList.toggle('low', left <= LOW)
+    this.probes.classList.toggle('many', left > MANY)
     this.probes.setAttribute('aria-label', `Probes left: ${left}`)
   }
 
