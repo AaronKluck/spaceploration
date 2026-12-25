@@ -663,7 +663,7 @@ body.dragging * {
 }
 
 [data-view='easy'] :is(.only-real, .only-zoomed, .not-easy),
-[data-view='moons'] .views,
+[data-view='close'] .views,
 [data-view='real'] :is(.only-easy, .only-zoomed),
 [data-view='zoomed'] :is(.only-easy, .only-real),
 .map:not([data-view='real']) .times {

@@ -100,16 +100,22 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
 }
 
-/** Said on the map when he can go here next. Two of these can follow each other. Side trips are never next. */
+/** Said on the main map when he can go here next. Two of these can follow each other. Side trips are never next. */
 export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   moon: line('map-first', 'Where should we go? Tap the Moon!'),
   mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
-  vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
-  ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
+  vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap it!'),
+  ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!'),
   jupiter: line('map-jupiter-open', 'You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!'),
-  europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. We can land there! Tap it!'),
+  europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. We can land there! Tap Jupiter to find it!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
+}
+
+/** Said up close instead, when he can go here next. */
+export const CLOSE_LINES: Partial<Record<PlaceId, Line>> = {
+  vesta: line('map-vesta-close', 'Here is the asteroid belt! Tap Vesta!'),
+  ceres: line('map-ceres-close', 'You have an ion engine! Now you can reach Ceres. Tap it!'),
 }
 
 const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
@@ -117,7 +123,8 @@ const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. G
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
 export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
-  vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
+  // He hears this when he taps the whole belt, because Vesta comes first there.
+  vesta: line('map-vesta-locked', 'The asteroid belt is even farther than Mars. Explore the Moon and Mars first!'),
   ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
   jupiter: line('map-jupiter-locked', 'Jupiter is super far away! We need a fuel stop on Ceres, and giant solar wings from Mercury.'),
   europa: MOON_LOCKED,
@@ -144,6 +151,7 @@ export const MAP_LINES = {
   parker: line('map-parker', 'That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!'),
   real: line('map-real', 'This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.'),
   moons: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
+  belt: line('map-belt', 'Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
 

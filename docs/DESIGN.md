@@ -145,7 +145,7 @@ Test it with two pretend players: one that follows the clues should always be ab
 
 ### Two maps
 
-- **Easy map:** big planets, close together. Used for play.
+- **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own.
 - **Real map:** true sizes and distances. One button smoothly morphs between them, and the planets shrink to specks.
 
 The real map also shows travel times. The Moon is about 3 days away, Mars about 7 months, and at Voyager 1's speed the nearest star is over 70,000 years away. That is the reason he needs a warp drive.

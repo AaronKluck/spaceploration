@@ -1,9 +1,10 @@
 import { DoubleSide, Group, MeshStandardMaterial, Object3D, RingGeometry, Vector3 } from 'three'
 import { places, type PlaceId } from '../content/places'
-import { solid } from '../world/paint'
+import { paint, solid } from '../world/paint'
 import { mysteryBall, planet } from '../world/planets'
+import { boulder } from '../world/terrain'
 
-export type BodyId = 'sun' | 'earth' | PlaceId | 'saturn'
+export type BodyId = 'sun' | 'earth' | 'belt' | PlaceId | 'saturn'
 
 /** One astronomical unit (Earth to the Sun) in the real view. Everything there is true to scale. */
 export const AU = 8
@@ -48,6 +49,7 @@ export const BODIES: Body[] = [
   { id: 'earth', name: 'Earth', secret: false, easy: new Vector3(-2.7, -0.5, 0), easySize: 1.3, real: EARTH_REAL, realSize: real(6371), turn: 0.1, spin: 0.1 },
   { id: 'moon', name: places.moon.name, secret: false, easy: new Vector3(0.1, 1.5, 0.3), easySize: 0.55, real: EARTH_REAL.clone().setX(EARTH_REAL.x + MOON_DISTANCE), realSize: real(1737), turn: -Math.PI / 2, spin: 0 },
   { id: 'mars', name: places.mars.name, secret: false, easy: new Vector3(2.7, -0.7, 0.2), easySize: 0.9, real: fromSun(MARS_AU), realSize: real(3390), turn: -0.4, spin: 0.1 },
+  { id: 'belt', name: 'Asteroid Belt', secret: false, easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.9, real: fromSun(2.6, 0.45), realSize: real(470), turn: 0, spin: 0.04 },
   { id: 'vesta', name: places.vesta.name, secret: false, easy: new Vector3(4.6, 1.1, 0.2), easySize: 0.48, real: fromSun(2.36, 0.62), realSize: real(263), turn: 1.6, spin: 0.1 },
   { id: 'ceres', name: places.ceres.name, secret: false, easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.55, real: fromSun(2.77, 0.3), realSize: real(470), turn: 0.2, spin: 0.1 },
   { id: 'venus', name: places.venus.name, secret: false, easy: new Vector3(-4.9, -2.1, 0.2), easySize: 0.75, real: fromSun(VENUS_AU, 0.9), realSize: real(6052), turn: 0.6, spin: -0.1 },
@@ -62,7 +64,33 @@ export const BODIES: Body[] = [
 
 /** The 3D model for a body, plus the part that spins. */
 export function bodyModel(id: BodyId): { group: Group; ball: Object3D } {
+  if (id === 'belt') return clump()
   return id === 'saturn' ? mystery() : planet(id)
+}
+
+/** A few asteroids close together, to stand for the whole belt. `x, y, z, size` for each. */
+const CLUMP = [
+  [-0.35, 0.3, 0, 0.5],
+  [0.5, 0.45, -0.2, 0.33],
+  [0.3, -0.35, 0.2, 0.42],
+  [-0.55, -0.5, -0.1, 0.24],
+  [0.95, -0.1, 0, 0.18],
+  [-0.95, 0.05, 0.1, 0.16],
+  [0.05, 0.95, 0, 0.15],
+]
+
+function clump(): { group: Group; ball: Object3D } {
+  const group = new Group()
+  const ball = new Group()
+  CLUMP.forEach(([x, y, z, size], i) => {
+    const rock = solid(boulder(), paint('#9a8f86', 'rock'))
+    rock.position.set(x, y, z)
+    rock.rotation.set(i * 1.3, i * 2.1, 0)
+    rock.scale.set(size, size * 0.8, size * 0.88)
+    ball.add(rock)
+  })
+  group.add(ball)
+  return { group, ball }
 }
 
 /** A dark ball with a ring. */

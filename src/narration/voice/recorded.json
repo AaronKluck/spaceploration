@@ -504,7 +504,7 @@
     "pitch": 1
   },
   "map-vesta-open": {
-    "text": "Now you can fly past Mars, to the asteroid belt! Tap Vesta!",
+    "text": "Now you can fly past Mars, to the asteroid belt! Tap it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -564,7 +564,7 @@
     "pitch": 1
   },
   "map-ceres-open": {
-    "text": "Next is Ceres, the biggest world in the asteroid belt. Tap it!",
+    "text": "Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -648,7 +648,7 @@
     "pitch": 1
   },
   "map-vesta-locked": {
-    "text": "Vesta is even farther than Mars. Explore the Moon and Mars first!",
+    "text": "The asteroid belt is even farther than Mars. Explore the Moon and Mars first!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -786,7 +786,7 @@
     "pitch": 1
   },
   "map-europa-open": {
-    "text": "Jupiter has an icy moon named Europa. We can land there! Tap it!",
+    "text": "Jupiter has an icy moon named Europa. We can land there! Tap Jupiter to find it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1669,6 +1669,24 @@
   },
   "map-almost-solar-wings": {
     "text": "You have the fuel stop! But the Sun looks tiny at Jupiter. Get giant solar wings on Mercury first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-vesta-close": {
+    "text": "Here is the asteroid belt! Tap Vesta!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-ceres-close": {
+    "text": "You have an ion engine! Now you can reach Ceres. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-belt": {
+    "text": "Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

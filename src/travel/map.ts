@@ -1,7 +1,7 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { ALMOST_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
+import { ALMOST_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
 import { FUEL_STOP } from '../content/place'
-import { isMoon, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
+import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
@@ -17,12 +17,12 @@ import { Belt } from './belt'
 import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
 import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
-import { canVisit, finished, isPlace, missing, moonsOf, nextPlaces, startFor } from './goals'
+import { canVisit, finished, isPlace, missing, nextPlaces, startFor } from './goals'
 import { RealScale } from './realScale'
 import { sunShield } from './sunShield'
 import { flightPath, Trip } from './trip'
 
-type View = 'easy' | 'moons' | 'real' | 'zoomed'
+type View = 'easy' | 'close' | 'real' | 'zoomed'
 
 interface Shot {
   look: Vector3
@@ -34,10 +34,9 @@ interface Shot {
 
 const MORPH_SECONDS = 3.2
 const TRIP_DISTANCE = 9
-const SHOTS: Record<View, Shot> = {
+const CLOSE_FROM = new Vector3(0, 0.1, 1)
+const SHOTS: Record<Exclude<View, 'close'>, Shot> = {
   easy: { look: new Vector3(0.3, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 15.5, width: 18.3 },
-  /** Looks at whichever planet he is close to. */
-  moons: { look: new Vector3(), from: new Vector3(0, 0.1, 1), distance: 10.5, width: 8.8 },
   real: { look: new Vector3(3.4, -0.6, -3), from: new Vector3(0, 0.62, 1), distance: 40, width: 28 },
   zoomed: {
     look: EARTH_REAL.clone().setX(EARTH_REAL.x + MOON_DISTANCE / 2),
@@ -57,14 +56,11 @@ const TRAVEL_TIMES = [
   ['The next star', 'More than 70,000 years!'],
 ]
 
-/** At real size, these share a spot with their planets. */
-const MOONS: BodyId[] = ['moon', 'europa']
+/** The planet, or the asteroid belt, that a world is hidden behind on the easy map. */
+const hiddenIn = (id: BodyId): Cluster | undefined => (isPlace(id) ? clusterOf(id) : undefined)
 
-/** Only shown up close to their planet, because the easy map has no room for them. */
-const isSideMoon = (id: BodyId): boolean => {
-  const { moonOf, sideTrip }: Partial<Sight> = isPlace(id) ? places[id] : {}
-  return !!moonOf && !!sideTrip
-}
+/** A whole cluster is locked until he can go to one of its worlds. */
+const isLocked = (id: BodyId): boolean => (id === 'belt' ? !membersOf(id).some(canVisit) : isPlace(id) && !canVisit(id))
 
 /** What he needs for a place he cannot reach yet. If he has part of it, only the rest. */
 function lockedLine(id: keyof typeof LOCKED_LINES): Line {
@@ -73,7 +69,7 @@ function lockedLine(id: keyof typeof LOCKED_LINES): Line {
 }
 
 /** Pick where to go, or see how big space really is. */
-export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
+export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   const { scene, sky } = sceneIn('space', 200)
   const camera = new PerspectiveCamera(38, 1, 0.1, 500)
   light(scene, 14).castShadow = false
@@ -91,17 +87,18 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
     ball.rotation.y = body.turn
     scene.add(group)
     const pin = makePin(body, () => choose(body.id))
-    pin.classList.toggle('hint', next.some((id) => id === body.id))
-    return { ...body, easy: body.easy.clone().multiply(spread), group, ball, pin }
+    // The belt is only seen up close, where there is enough room already.
+    const easy = hiddenIn(body.id) === 'belt' ? body.easy : body.easy.clone().multiply(spread)
+    return { ...body, easy, group, ball, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
   if (finished('venus')) find('venus').ball.add(cloudBalloon())
   if (finished('mercury')) find('mercury').group.add(sunShield())
 
-  /** The planet he is close to, when he is looking at its moons. */
-  let planet = travelTo ? (places[travelTo] as Sight).moonOf : around
-  let view: View = planet ? 'moons' : 'easy'
+  /** What he is looking at up close: a planet with its moons, or the asteroid belt. */
+  let cluster = travelTo ? (places[travelTo] as Sight).moonOf : around
+  let view: View = cluster ? 'close' : 'easy'
   let morph = 0
   let trip: Trip | null = null
   let arrived = false
@@ -135,11 +132,16 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
     view = ui.dataset.view = next
     play('tap')
     if (next === 'easy') quiet()
-    else say(MAP_LINES[next])
+    else say(next === 'close' ? closeLine() : MAP_LINES[next])
+  }
+
+  function lookCloser(at: Cluster): void {
+    cluster = at
+    setView('close')
   }
 
   function back(): void {
-    if (view === 'moons' && !trip) setView('easy')
+    if (view === 'close' && !trip) setView('easy')
     else go({ name: 'title' })
   }
 
@@ -147,15 +149,17 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
     if (trip || view === 'real' || view === 'zoomed') return
     tapped = true
     if (choice.isOpen) choice.close()
+    if (id === 'belt') {
+      if (!isLocked(id)) return lookCloser(id)
+      play('thunk')
+      return say(LOCKED_LINES.vesta)
+    }
     if (!isPlace(id)) {
       play('tap')
       if (id === 'sun' && save.earned.includes('sunShield')) return say(MAP_LINES.parker)
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
     }
-    if (view === 'easy' && save.visited.includes(id) && moonsOf(id).length) {
-      planet = id
-      return setView('moons')
-    }
+    if (view === 'easy' && save.visited.includes(id) && membersOf(id).length) return lookCloser(id)
     if (canVisit(id)) {
       play('tap')
       return setOff(id)
@@ -190,8 +194,13 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
     ui.classList.add('flying', 'can-skip')
   }
 
+  function closeLine(): Line {
+    const goal = next.find((id) => clusterOf(id) === cluster)
+    return (goal && CLOSE_LINES[goal]) ?? (cluster === 'belt' ? MAP_LINES.belt : MAP_LINES.moons)
+  }
+
   function whereNext(): Line[] {
-    if (view === 'moons') return [MAP_LINES.moons]
+    if (view === 'close') return [closeLine()]
     return next.length ? next.flatMap((id) => NEXT_LINES[id] ?? []) : [PART_INFO.slingshot.about]
   }
 
@@ -218,19 +227,39 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
 
   // ---------- Every frame ----------
 
-  const isShown = (id: BodyId): boolean =>
-    view === 'moons' ? id === planet || moonsOf(planet!).some((moon) => moon === id) : !isSideMoon(id)
+  /** Both ends of a trip must be there, even if they are usually hidden. */
+  const ends: BodyId[] = travelTo ? [travelTo, startFor(places[travelTo])] : []
+
+  function isShown(id: BodyId): boolean {
+    const home = hiddenIn(id)
+    if (view === 'close') return id !== 'belt' && (id === cluster || home === cluster)
+    if (ends.includes(id)) return true
+    if (id === 'belt') return view === 'easy' && !ends.some((end) => hiddenIn(end) === id)
+    // The real map has room for the asteroids, but moons are too close to their planets.
+    return !home || (home === 'belt' && view !== 'easy')
+  }
+
+  /** The way to the next place starts at its planet, or at the belt. */
+  const isNext = (id: BodyId): boolean => next.some((goal) => goal === id || (view === 'easy' && clusterOf(goal) === id))
 
   function placeBodies(dt: number, realness: number): void {
     for (const b of bodies) {
       b.group.visible = isShown(b.id)
+      b.pin.classList.toggle('hint', isNext(b.id))
       b.group.position.lerpVectors(b.easy, b.real, realness)
       b.group.scale.setScalar(powerLerp(b.easySize, b.realSize, realness))
       b.ball.rotation.y += b.spin * dt
     }
   }
 
-  const shotNow = (): Shot => (view === 'moons' ? { ...SHOTS.moons, look: find(planet!).easy } : SHOTS[view])
+  const beltMiddle = find('vesta').easy.clone().lerp(find('ceres').easy, 0.5)
+
+  function shotNow(): Shot {
+    if (view !== 'close') return SHOTS[view]
+    if (cluster === 'belt') return { look: beltMiddle, from: CLOSE_FROM, distance: 7.5, width: 4.4 }
+    return { look: find(cluster!).easy, from: CLOSE_FROM, distance: 10.5, width: 8.8 }
+  }
+
   const look = shotNow().look.clone()
   const from = shotNow().from.clone()
   const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
@@ -270,8 +299,8 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
       const offScreen = spot.z > 1 || x < -40 || x > innerWidth + edge || y < -40 || y > innerHeight + 40
       b.pin.classList.toggle('gone', !b.group.visible || offScreen || (b.id === 'sun' && !isReal) || (b.secret && realness > 0.2))
       b.pin.classList.toggle('tiny', isReal)
-      // One label goes up, and the other one down.
-      b.pin.classList.toggle('above', isReal && MOONS.includes(b.id))
+      // The Moon shares a spot with Earth there, so one label goes up, and the other one down.
+      b.pin.classList.toggle('above', isReal && b.id === 'moon')
       b.pin.style.transform = `translate(${x}px, ${y}px)`
       b.pin.style.setProperty('--r', `${Math.max(radius, 9)}px`)
       b.pin.style.setProperty('--nudge', `${intoView(x, b.pin.lastElementChild as HTMLElement)}px`)
@@ -296,7 +325,7 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
       if (trip?.done) arrive()
       moveCamera(dt)
       belt.update(realness, dt)
-      if (view === 'moons') belt.rocks.visible = false
+      if (view === 'close' && cluster !== 'belt') belt.rocks.visible = false
       extras.show(realness, MathUtils.smoothstep(-Math.log10(distance), 0.6, 1.2))
       puffs.update(dt)
       placePins(realness)
@@ -318,7 +347,7 @@ function intoView(x: number, name: HTMLElement): number {
 const powerLerp = (a: number, b: number, t: number): number => Math.exp(MathUtils.lerp(Math.log(a), Math.log(b), t))
 
 function makePin(body: Body, onclick: () => void): HTMLButtonElement {
-  const locked = isPlace(body.id) && !canVisit(body.id)
+  const locked = isLocked(body.id)
   return el(
     'button',
     { class: `pin ${body.secret || locked ? 'locked' : ''}`, label: body.secret ? 'A mystery world' : body.name, onclick },
