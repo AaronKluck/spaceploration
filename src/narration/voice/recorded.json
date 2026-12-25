@@ -882,7 +882,7 @@
     "pitch": 1
   },
   "map-mercury-open": {
-    "text": "Want to see the closest planet to the Sun? Tap Mercury!",
+    "text": "Or do you want to see the closest planet to the Sun? Tap Mercury!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -83,13 +83,13 @@ export const HANGAR_LINES: Record<PlaceId, Line> = {
   mercury: line('hangar-mercury', 'Mercury is tricky! The Sun pulls us in faster and faster. How can we slow down at the end?'),
 }
 
-/** Said on the map when this is the place to go next. */
+/** Said on the map when this is the place to go next, or a side trip he has not taken yet. */
 export const NEXT_LINES: Record<PlaceId, Line> = {
   moon: line('map-first', 'Where should we go? Tap the Moon!'),
   mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
   vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
-  mercury: line('map-mercury-open', 'Want to see the closest planet to the Sun? Tap Mercury!'),
+  mercury: line('map-mercury-open', 'Or do you want to see the closest planet to the Sun? Tap Mercury!'),
 }
 
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
