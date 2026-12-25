@@ -1,0 +1,9 @@
+{
+  "name": "spaceploration-voices",
+  "private": true,
+  "type": "module",
+  "description": "Records the game's lines. Kept apart so playing the game does not need the speech model.",
+  "dependencies": {
+    "kokoro-js": "1.2.1"
+  }
+}

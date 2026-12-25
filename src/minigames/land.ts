@@ -1,6 +1,7 @@
 import { Group, MathUtils, PerspectiveCamera, Vector3, type Raycaster } from 'three'
 import { LAND_LINES } from '../content/lines'
 import { places, type PlaceId } from '../content/places'
+import { placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
 import { later, newScene, type Screen } from '../core/engine'
 import { go } from '../core/router'
@@ -139,7 +140,7 @@ export function landScreen(id: PlaceId): Screen {
     mode = 'landed'
     remember(save.landed, id)
     play('fanfare')
-    say({ id: `landed-${id}`, text: rules.landed })
+    say(placeLines(id).landed)
     buddy.visible = true
     buddy.position.set(2.1, 0, 1.6)
     gauge.hidden = fire.hidden = true
@@ -156,7 +157,7 @@ export function landScreen(id: PlaceId): Screen {
   }
 
   start()
-  later(500, () => say({ id: `land-${id}`, text: rules.intro }))
+  later(500, () => say(placeLines(id).land))
 
   const look = new Vector3(0, START_HEIGHT, 0)
   const wantLook = new Vector3()

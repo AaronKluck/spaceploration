@@ -8,6 +8,10 @@ import type { TruthLevel } from './truth'
 
 export type PlaceId = 'moon' | 'mars'
 
+/**
+ * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
+ * Made-up things start at the alien ruins, past the edge of what we know.
+ */
 export interface Fact {
   id: string
   title: string
@@ -92,16 +96,17 @@ export const places: Record<PlaceId, Place> = {
         lat: 5,
         lon: 62,
         level: 'think',
-        text: 'A world as big as Mars crashed into Earth, and the pieces became the Moon!',
+        text: 'A world as big as Mars may have crashed into Earth. The pieces could have become the Moon!',
         source: 'https://science.nasa.gov/moon/formation/',
       },
       {
-        id: 'moon-cheese',
-        title: 'Moon snack',
-        lat: 22,
-        lon: -58,
-        level: 'madeUp',
-        text: 'This part is made of cheese. Moon mice come here for lunch!',
+        id: 'moon-ice',
+        title: 'Dark craters',
+        lat: -82,
+        lon: 20,
+        level: 'known',
+        text: 'Some craters down here never see the Sun. They are freezing cold, and there is ice inside!',
+        source: 'https://www.jpl.nasa.gov/news/ice-confirmed-at-the-moons-poles/',
       },
     ],
     land: {
@@ -168,17 +173,18 @@ export const places: Record<PlaceId, Place> = {
         lat: 48,
         lon: -30,
         level: 'think',
-        text: 'Long ago, Mars had a big blue ocean here. Now it is all dry.',
+        text: 'There could have been a big ocean here, long, long ago. Now it is all dry.',
         source:
           'https://www.nasa.gov/news-release/nasa-research-suggests-mars-once-had-more-water-than-earths-arctic-ocean/',
       },
       {
-        id: 'mars-soccer',
-        title: 'Martian soccer',
-        lat: -30,
+        id: 'mars-ice',
+        title: 'Frozen air',
+        lat: -80,
         lon: 15,
-        level: 'madeUp',
-        text: 'Martians play soccer here every Tuesday. The ball is a very grumpy space potato!',
+        level: 'known',
+        text: 'It gets so cold here that some of the air freezes! It turns into dry ice.',
+        source: 'https://www.jpl.nasa.gov/images/pia21216-the-coolest-landscape-on-mars-or-earth/',
       },
     ],
     land: {

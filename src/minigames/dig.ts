@@ -15,6 +15,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { thumbnail } from '../builder/thumbnails'
 import { DIG_LINES } from '../content/lines'
 import { places, type PlaceId } from '../content/places'
+import { placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
 import { later, newScene, type Screen } from '../core/engine'
 import { go } from '../core/router'
@@ -173,11 +174,11 @@ export function digScreen(id: PlaceId): Screen {
   function tellSteps(steps: HTMLElement[], i: number): void {
     if (i >= steps.length) return
     steps[i].classList.add('on')
-    say({ id: `dig-${id}-${i + 1}`, text: rules.steps[i] })
+    say(placeLines(id).digSteps[i])
     later(1500 + rules.steps[i].length * 75, () => tellSteps(steps, i + 1))
   }
 
-  later(500, () => say({ id: `dig-${id}`, text: rules.intro }))
+  later(500, () => say(placeLines(id).dig))
 
   return {
     scene,

@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: building the first playable version.
+Status: the first playable version is built. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -89,9 +89,15 @@ The real map also shows travel times. The Moon is about 3 days away, Mars about 
 |---|---|---|
 | **We know** | Green check | Friendly scientist |
 | **Scientists think** | Yellow question mark | Friendly scientist |
-| **Made up** | Pink star | Goofy alien |
+| **Made up** (from the ruins onward) | Pink star | Goofy alien |
 
 Never rely on color alone: icon, word and voice all differ.
+
+**Where each one belongs:**
+
+- **Solar system:** real things only. There is plenty that is amazing and true. Guesses are welcome when scientists make them too, but must sound like guesses: "scientists think there *could be* life under Europa's ice."
+- **Alien ruins, at the edge of the solar system:** the first made-up thing in the game.
+- **Other stars:** say what we really know first, then invent something wild that still fits the science. A planet locked to one side of its star could have creatures living in the sunset ring. No Moon cheese.
 
 Exoplanets need care. We often know a planet's size, year length and rough temperature, but not its appearance. The planet gets **We know** facts, and its scenery is labeled **Made up**.
 
@@ -107,9 +113,11 @@ All shapes are built in code. Generated images are only for flat things: charact
 
 ## Voice and sound
 
-- Audio is generated ahead of time from the fact data and shipped as files. The game never calls an AI service or contains a key, so it costs nothing to play and works offline.
-- The browser's built-in voice stands in until then.
-- Dad recording some lines is an option. The audio lookup does not care where a file came from.
+- **Emma** (Kokoro `bf_emma`) is the guide: instructions, parts, what went wrong.
+- **George** (Kokoro `bm_george`) is the scientist: every fact.
+- **The alien** is Emma, pitched up. It is not heard until the ruins.
+- Lines are recorded ahead of time and shipped as files, so the game costs nothing to play and works offline. `npm run voices` records whatever is new or changed. The browser's own voice fills in for anything missing.
+- To use Dad's voice for a line, replace its file in `src/narration/voice/`. The tool leaves it alone until that line's text changes.
 
 ## Tech
 
@@ -158,4 +166,4 @@ Then in parallel, since each touches its own folder: builder and flight rules; t
 ## Open questions
 
 - What is the game called, and does his character have a name?
-- Dad's voice, generated voices, or both?
+- Should Dad record some of the lines?

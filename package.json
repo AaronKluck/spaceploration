@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "voices": "npm install --prefix tools/voice --no-audit --no-fund && node tools/voice/record.mjs"
   },
   "dependencies": {
     "@fontsource/andika": "^6.0.0",

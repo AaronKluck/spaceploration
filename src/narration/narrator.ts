@@ -3,20 +3,15 @@ import { el } from '../core/dom'
 import { save } from '../save/save'
 
 export interface Line {
-  /** Names a recording, if there is one: src/narration/voice/<id>.mp3 */
+  /** Also names its recording: src/narration/voice/<id>.mp3 */
   id: string
   text: string
   level?: TruthLevel
 }
 
 /** Any recording dropped into the voice folder is used instead of the browser's voice. */
-const recordings = import.meta.glob<string>('./voice/*.{mp3,wav,m4a}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const recordingFor = (id: string): string | undefined =>
-  Object.entries(recordings).find(([path]) => path.split('/').pop()!.replace(/\.\w+$/, '') === id)?.[1]
+const files = import.meta.glob<string>('./voice/*.mp3', { eager: true, query: '?url', import: 'default' })
+const recordings = new Map(Object.entries(files).map(([path, url]) => [path.slice('./voice/'.length, -'.mp3'.length), url]))
 
 let playing: HTMLAudioElement | null = null
 
@@ -39,7 +34,7 @@ function bestVoice(): SpeechSynthesisVoice | null {
 export function speak(line: Line): void {
   hush()
   if (!save.sound) return
-  const file = recordingFor(line.id)
+  const file = recordings.get(line.id)
   if (file) {
     playing = new Audio(file)
     void playing.play().catch(() => undefined)

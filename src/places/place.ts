@@ -1,5 +1,6 @@
 import { Group, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { places, type Fact, type PlaceId } from '../content/places'
+import { factLine, placeLines } from '../content/script'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { later, newScene, type Screen } from '../core/engine'
@@ -67,11 +68,11 @@ export function placeScreen(id: PlaceId): Screen {
         TRUTH[fact.level].label,
       ),
       el('p', {}, fact.text),
-      el('button', { class: 'go', onclick: () => speak({ id: fact.id, text: fact.text, level: fact.level }) }, 'Say it again'),
+      el('button', { class: 'go', onclick: () => speak(factLine(fact)) }, 'Say it again'),
     )
     card.hidden = false
     quiet()
-    speak({ id: fact.id, text: fact.text, level: fact.level })
+    speak(factLine(fact))
   }
 
   function hide(): void {
@@ -96,7 +97,7 @@ export function placeScreen(id: PlaceId): Screen {
     ),
   )
   count()
-  later(500, () => open || say({ id: `welcome-${id}`, text: place.welcome }))
+  later(500, () => open || say(placeLines(id).welcome))
 
   const p = new Vector3()
   const out = new Vector3()
