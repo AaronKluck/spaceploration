@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { recipe } from '../builder/advice'
-import { fly, STARTING_PARTS, type Design, type PartKind } from '../builder/rules'
+import { partsIn } from '../builder/tray'
+import { fly, STARTING_PARTS } from '../builder/rules'
 import { FUEL_STOP } from '../content/place'
 import { places, type PlaceId } from '../content/places'
+import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
 import { canVisit, nextPlace, sideTrip, startFor } from './goals'
 
@@ -13,6 +14,9 @@ function finish(...ids: PlaceId[]): void {
   save.landed.push(...ids)
   save.earned.push(...ids.map((id) => places[id].dig.reward))
 }
+
+/** Pieces in the place's tray that he does not have yet. */
+const notEarned = (id: PlaceId) => partsIn(missions[id].tray).filter((part) => ![...STARTING_PARTS, ...save.earned].includes(part))
 
 beforeEach(() => void Object.assign(save, freshProgress()))
 
@@ -28,6 +32,12 @@ describe('the way through the solar system', () => {
   it('opens each world only after the one before it', () => {
     for (const [i, id] of order.entries()) {
       expect(order.filter(canVisit)).toEqual(order.slice(0, i + 1))
+      finish(id)
+    }
+  })
+  it('only gives him pieces he has already earned', () => {
+    for (const id of order) {
+      expect(notEarned(id)).toEqual([])
       finish(id)
     }
   })
@@ -64,28 +74,13 @@ describe('the side trip to Venus', () => {
     finish('venus')
     expect(nextPlace()).toBe('mars')
   })
-  it('can be reached with ice fuel and no boosters, but not with red fuel', () => {
-    const { need } = places.venus
-    const rocket = recipe([...STARTING_PARTS, 'iceFuel'], need)
-    expect([fly(rocket, need).kind, rocket.left]).toEqual(['ok', false])
-    const red = rocket.stack.map((part) => (part === 'iceFuel' ? 'fuel' : part))
-    expect(fly({ ...rocket, stack: red }, need).kind).toBe('short')
+  it('only gives him pieces he has earned on the Moon', () => {
+    finish('moon')
+    expect(notEarned('venus')).toEqual([])
   })
-})
-
-describe('Vesta and Ceres can be reached after Mars', () => {
-  const unlocked: PartKind[] = [...STARTING_PARTS, 'iceFuel', 'marsFuel']
-  const boosted = (stack: Design['stack']): Design => ({ stack, left: true, right: true, fins: true })
-  const twoStages = boosted(['engine', 'iceFuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin'])
-  const oneStage = boosted(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin'])
-
-  describe.each(['vesta', 'ceres'] as const)('%s', (id) => {
-    const { need } = places[id]
-    it('with the "Help me" rocket', () => expect(fly(recipe(unlocked, need), need).kind).toBe('ok'))
-    it('with boosters', () => expect(fly(oneStage, need).kind).toBe('ok'))
-    it('with boosters and two stages', () => expect(fly(twoStages, need).kind).toBe('ok'))
-    it('but not without boosters', () => {
-      expect(fly({ ...twoStages, left: false, right: false }, need).kind).toBe('short')
-    })
+  it('cannot be reached if red fuel takes the place of ice fuel', () => {
+    const { answer } = missions.venus
+    const red = { ...answer, stack: answer.stack.map((part) => (part === 'iceFuel' ? 'fuel' : part)) }
+    expect(fly(red, places.venus.need).kind).toBe('short')
   })
 })

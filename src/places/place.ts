@@ -1,5 +1,5 @@
 import { places, type Fact, type PlaceId } from '../content/places'
-import { HUNT_LINES } from '../content/lines'
+import { HUNT_LINES, MAP_LINES } from '../content/lines'
 import { clueLine, factLine, placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
@@ -7,6 +7,7 @@ import { go } from '../core/router'
 import { play } from '../core/sound'
 import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
+import { finished } from '../travel/goals'
 import { onSurface } from '../world/worlds'
 import { Card } from './card'
 import { Globe } from './globe'
@@ -195,7 +196,7 @@ export function placeScreen(id: PlaceId): Screen {
 
   // ---------- Buttons ----------
 
-  const canDig = save.landed.includes(id) && save.earned.includes(place.dig.reward)
+  const done = finished(id)
   const ui = el(
     'div',
     { class: 'screen place' },
@@ -207,13 +208,14 @@ export function placeScreen(id: PlaceId): Screen {
     card.root,
     el(
       'div',
-      { class: 'corner' },
-      canDig && el('button', { onclick: () => go({ name: 'dig', id }) }, 'Dig again'),
-      el('button', { class: 'big go', onclick: () => go({ name: 'land', id }) }, save.landed.includes(id) ? 'Land again' : 'Land!'),
+      { class: done ? 'corner done' : 'corner' },
+      done && el('button', { onclick: () => go({ name: 'dig', id }) }, 'Dig again'),
+      el('button', { class: done ? '' : 'big go', onclick: () => go({ name: 'land', id }) }, save.landed.includes(id) ? 'Land again' : 'Land!'),
+      done && el('button', { class: 'big go', onclick: () => go({ name: 'map' }) }, 'Where next?'),
     ),
   )
   showSpots()
-  later(500, () => !card.isOpen && !started && say(placeLines(id).welcome))
+  later(500, () => !card.isOpen && !started && say(done ? MAP_LINES.explore : placeLines(id).welcome))
 
   return {
     scene: globe.scene,

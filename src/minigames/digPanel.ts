@@ -13,9 +13,11 @@ export class DigPanel {
   private readonly battery = el('div', { class: 'panel battery', role: 'img' })
   private readonly tools = el('div', { class: 'dig-tools' }, this.found, this.battery)
 
+  private readonly leave = () => go({ name: 'place', id: this.place.id })
+
   constructor(private readonly place: Place) {
     this.found.style.setProperty('--found', place.dig.treasure.color)
-    const back = el('button', { class: 'round top-left', label: `Back to ${place.name}`, onclick: () => go({ name: 'place', id: place.id }) }, icon('back'))
+    const back = el('button', { class: 'round top-left', label: `Back to ${place.name}`, onclick: this.leave }, icon('back'))
     this.ui = el('div', { class: 'screen dig' }, back, this.tools)
   }
 
@@ -56,7 +58,7 @@ export class DigPanel {
         el('h2', {}, isNew ? `You earned: ${rewardName}!` : `You found all the ${treasure.name}!`),
         picture,
         el('ol', {}, ...lines),
-        el('button', { class: 'big go', onclick: () => go({ name: 'map' }) }, 'Where next?'),
+        el('button', { class: 'big go', onclick: this.leave }, 'Keep exploring!'),
       ),
     )
     return lines

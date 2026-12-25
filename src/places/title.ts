@@ -9,7 +9,9 @@ import { Flame, Puffs } from '../world/effects'
 import { planet } from '../world/planets'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
+import { Turn } from './turn'
 
+/** Earth with a rocket flying around it. He can drag to look from any side. */
 export function title(): Screen {
   const { scene } = sceneIn('space', 90)
   const camera = new PerspectiveCamera(36, 1, 0.1, 200)
@@ -59,6 +61,7 @@ export function title(): Screen {
   )
   const ui = el('div', { class: 'screen title' }, el('h1', {}, 'Spaceploration'), playButton, started && again)
 
+  const view = new Turn(new Vector3(0, 0, 1))
   let time = 0
   let clock = 0
   const ahead = new Vector3()
@@ -69,6 +72,8 @@ export function title(): Screen {
     scene,
     camera,
     ui,
+    hold: (down) => void (view.held = down),
+    drag: (dx, dy) => view.drag(dx, dy, true),
     update(dt) {
       time += dt
       earth.ball.rotation.y += dt * 0.12
@@ -84,8 +89,10 @@ export function title(): Screen {
       puffs.update(dt)
       const wide = camera.aspect > 1
       const distance = Math.max(12.5, 8.4 / (2 * Math.tan(MathUtils.degToRad(18)) * camera.aspect))
-      camera.position.set(0, 1.4, distance)
-      camera.lookAt(0, 0, 0)
+      view.update(dt, false)
+      // The camera goes around, so the sky and the rocket turn along with Earth.
+      camera.quaternion.copy(view.now).invert()
+      camera.position.set(0, 0, distance).applyQuaternion(camera.quaternion)
       // Leave room for the words: beside the planet when wide, under it when tall.
       if (wide) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.21, 0, innerWidth, innerHeight)
       else camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.18, innerWidth, innerHeight)

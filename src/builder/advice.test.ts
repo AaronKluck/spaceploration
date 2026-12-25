@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { places } from '../content/places'
-import { lacking, recipe } from './advice'
-import { fly, STARTING_PARTS, type Design, type PartKind, type StackPart } from './rules'
-import { addPart } from './snapping'
+import { lacking, nextStep } from './advice'
+import type { Design, PartKind, StackPart } from './rules'
+import type { Tray } from './tray'
 
-const NEED = { moon: places.moon.need, mars: places.mars.need }
-const withIce: PartKind[] = [...STARTING_PARTS, 'iceFuel']
+const NEED = 2.6
+const tray: Tray = { engine: 2, fuel: 3, oxygen: 3, separator: 1, ionEngine: 1, booster: 2, fins: 1, cabin: 1 }
 const rocket = (stack: StackPart[], extra: Partial<Design> = {}): Design => ({ stack, left: false, right: false, fins: true, ...extra })
+const pair: StackPart[] = ['engine', 'fuel', 'oxygen', 'cabin']
 
 describe('what a failed launch was lacking', () => {
-  const pair: StackPart[] = ['engine', 'fuel', 'oxygen', 'cabin']
   it.each<[string, Design, PartKind | null]>([
     ['nothing at all', rocket([], { fins: false }), 'engine'],
     ['a cabin, even if more is missing', rocket(['fuel']), 'cabin'],
@@ -18,29 +17,32 @@ describe('what a failed launch was lacking', () => {
     ['oxygen', rocket(['engine', 'fuel', 'cabin']), 'oxygen'],
     ['the other booster', rocket(pair, { left: true }), 'booster'],
     ['fins', rocket(pair, { fins: false }), 'fins'],
-    ['more push', rocket(pair), 'booster'],
-    ['a partner for its extra fuel', rocket(['engine', 'fuel', 'oxygen', 'fuel', 'cabin']), 'oxygen'],
-    ['nothing: an engine is in the wrong place', rocket(['fuel', 'engine', 'oxygen', 'cabin']), null],
-    ['nothing: it works', rocket(['engine', 'fuel', 'oxygen', 'fuel', 'oxygen', 'cabin']), null],
-  ])('%s', (_, design, part) => expect(lacking(design, STARTING_PARTS, NEED.moon)).toBe(part))
+    ['an engine under the ion engine', rocket(['ionEngine', 'cabin']), 'engine'],
+    ['a splitter under the ion engine', rocket(['engine', 'fuel', 'oxygen', 'ionEngine', 'cabin']), 'separator'],
+    ['a better idea: it falls short', rocket(pair), null],
+    ['a better idea: an engine is in the wrong place', rocket(['fuel', 'engine', 'oxygen', 'cabin']), null],
+  ])('%s', (_, design, part) => expect(lacking(design, tray, part === 'separator' ? 9 : NEED)).toBe(part))
+
+  it('nothing, if there is none left to add', () => {
+    expect(lacking(rocket(pair, { left: true }), { ...tray, booster: 1 }, NEED)).toBeNull()
+  })
 })
 
-it('following the advice leads from an empty pad to a working rocket', () => {
-  for (const [need, unlocked] of [
-    [NEED.moon, STARTING_PARTS],
-    [NEED.mars, withIce],
-  ] as const) {
-    let d = rocket([], { fins: false })
-    for (let i = 0; i < 16 && fly(d, need).kind !== 'ok'; i++) {
-      const part = lacking(d, unlocked, need)
-      expect(part, `stuck at ${JSON.stringify(d)}`).not.toBeNull()
-      d = addPart(d, part!)!
-    }
-    expect(fly(d, need).kind).toBe('ok')
-  }
-})
-
-it('recipes work', () => {
-  expect(fly(recipe(STARTING_PARTS, NEED.moon), NEED.moon).kind).toBe('ok')
-  expect(fly(recipe(withIce, NEED.mars), NEED.mars).kind).toBe('ok')
+describe('the next step', () => {
+  const answer = rocket(['engine', 'fuel', 'oxygen', 'separator', 'engine', 'fuel', 'oxygen', 'cabin'])
+  it('starts with the engine', () => {
+    expect(nextStep(rocket([]), answer)).toEqual({ do: 'add', kind: 'engine', slot: { at: 'stack', index: 0 } })
+  })
+  it('fills the lowest gap', () => {
+    expect(nextStep(rocket(pair), answer)).toEqual({ do: 'add', kind: 'separator', slot: { at: 'stack', index: 3 } })
+  })
+  it('takes off a piece that does not belong', () => {
+    const d = rocket(['engine', 'ionEngine', 'fuel', 'cabin'])
+    expect(nextStep(d, answer)).toEqual({ do: 'remove', kind: 'ionEngine', slot: { at: 'stack', index: 1 } })
+  })
+  it('sees to the sides last', () => {
+    expect(nextStep({ ...answer, fins: false }, answer)).toEqual({ do: 'add', kind: 'fins', slot: { at: 'fins' } })
+    expect(nextStep({ ...answer, left: true }, answer)).toEqual({ do: 'remove', kind: 'booster', slot: { at: 'left' } })
+    expect(nextStep(answer, answer)).toBeNull()
+  })
 })

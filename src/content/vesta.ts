@@ -1,4 +1,4 @@
-import { ION_ENGINE, type Place } from './place'
+import type { Place } from './place'
 
 export const vesta: Place = {
   id: 'vesta',
@@ -96,7 +96,7 @@ export const vesta: Place = {
     intro: 'The rocks on Vesta have iron in them. Iron is a strong metal! The orange lights show where it is hiding.',
     treasure: { name: 'iron', color: '#f0a15e', glow: '#8a3d12', clue: '#e8a468' },
     twists: ['boom'],
-    reward: ION_ENGINE,
+    reward: 'ionEngine',
     rewardName: 'Ion engine',
     steps: [
       'Get the iron out of the rocks, and build a new engine.',

@@ -20,6 +20,21 @@ describe('tapping a part', () => {
     expect(addPart(tall, 'oxygen')).toBeNull()
     expect(addPart(tall, 'cabin')!.stack).toHaveLength(MAX_STACK)
   })
+  it('puts an ion engine on top, and everything after it below', () => {
+    let d = rocket(['engine', 'fuel', 'oxygen', 'cabin'])
+    d = addPart(d, 'ionEngine')!
+    expect(d.stack).toEqual(['engine', 'fuel', 'oxygen', 'ionEngine', 'cabin'])
+    d = addPart(d, 'separator')!
+    expect(d.stack).toEqual(['engine', 'fuel', 'oxygen', 'separator', 'ionEngine', 'cabin'])
+    d = addPart(d, 'fuel')!
+    expect(d.stack).toEqual(['engine', 'fuel', 'oxygen', 'fuel', 'separator', 'ionEngine', 'cabin'])
+  })
+  it('lets him try an ion engine at the bottom, then slides a normal engine under it', () => {
+    const d = addPart(rocket(['ionEngine', 'cabin']), 'fuel')!
+    expect(d.stack).toEqual(['ionEngine', 'fuel', 'cabin'])
+    expect(addPart(d, 'engine')!.stack).toEqual(['engine', 'ionEngine', 'fuel', 'cabin'])
+    expect(addPart(rocket(['separator', 'ionEngine', 'cabin']), 'engine')!.stack).toEqual(['engine', 'separator', 'ionEngine', 'cabin'])
+  })
   it('removes parts', () => {
     expect(removePart(rocket(['engine', 'fuel', 'cabin']), { at: 'stack', index: 1 }).stack).toEqual(['engine', 'cabin'])
     expect(removePart(rocket([], { left: true }), { at: 'left' }).left).toBe(false)
