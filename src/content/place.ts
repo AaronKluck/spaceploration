@@ -45,6 +45,8 @@ export interface Place {
   need: number
   /** What must be earned before the map lets him go. */
   requires?: PartKind
+  /** Worth a visit, but not on the way to anywhere. The map never sends him here. */
+  sideTrip?: boolean
   /** The longitude to show first. */
   face: number
   welcome: string

@@ -13,8 +13,8 @@ export function canVisit(id: PlaceId): boolean {
 /** Rockets to the farthest places fill up on Ceres first, and leave from there. */
 export const startFor = ({ requires }: Pick<Place, 'requires'>): 'earth' | 'ceres' => (requires === FUEL_STOP ? 'ceres' : 'earth')
 
-/** The first open place where he has not both landed and earned the reward. */
+/** The first open place on the main path where he has not both landed and earned the reward. */
 export const nextPlace = (): PlaceId | undefined =>
-  (Object.keys(places) as PlaceId[]).find((id) => canVisit(id) && !finished(id))
+  (Object.keys(places) as PlaceId[]).find((id) => !places[id].sideTrip && canVisit(id) && !finished(id))
 
 const finished = (id: PlaceId): boolean => save.landed.includes(id) && save.earned.includes(places[id].dig.reward)

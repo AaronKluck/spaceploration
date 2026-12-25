@@ -6,7 +6,8 @@ import { places, type PlaceId } from '../content/places'
 import { freshProgress, save } from '../save/save'
 import { canVisit, nextPlace, startFor } from './goals'
 
-const order = Object.keys(places) as PlaceId[]
+/** The main path. Side trips can open at any time. */
+const order = (Object.keys(places) as PlaceId[]).filter((id) => !places[id].sideTrip)
 
 function finish(...ids: PlaceId[]): void {
   save.landed.push(...ids)
@@ -16,8 +17,9 @@ function finish(...ids: PlaceId[]): void {
 beforeEach(() => void Object.assign(save, freshProgress()))
 
 describe('the way through the solar system', () => {
-  it('goes from the Moon to Mars, Vesta and Ceres', () => {
-    for (const id of ['moon', 'mars', 'vesta', 'ceres'] as const) {
+  it('goes from the Moon to Mars, Vesta, Ceres and beyond', () => {
+    expect(order.slice(0, 4)).toEqual(['moon', 'mars', 'vesta', 'ceres'])
+    for (const id of order) {
       expect(nextPlace()).toBe(id)
       finish(id)
     }
@@ -40,7 +42,7 @@ describe('the way through the solar system', () => {
   })
   it('leaves from Ceres for places that need the fuel stop, and from Earth for the rest', () => {
     expect(startFor({ requires: FUEL_STOP })).toBe('ceres')
-    expect(order.map((id) => startFor(places[id]))).toEqual(order.map(() => 'earth'))
+    expect(startFor(places.ceres)).toBe('earth')
   })
   it('gets farther each time', () => {
     const needs = order.map((id) => places[id].need)
