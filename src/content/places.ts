@@ -1,0 +1,212 @@
+import type { FuelKind } from '../builder/rules'
+import type { TruthLevel } from './truth'
+
+/**
+ * Everything the game says about each place. Data only: add a place here, give it a
+ * world in src/world/worlds.ts, and the map, landing and digging games pick it up.
+ */
+
+export type PlaceId = 'moon' | 'mars'
+
+export interface Fact {
+  id: string
+  title: string
+  lat: number
+  lon: number
+  level: TruthLevel
+  text: string
+  /** Where it comes from. Required unless it is made up. */
+  source?: string
+}
+
+export interface Place {
+  id: PlaceId
+  name: string
+  /** How far a rocket must reach, in the same friendly units as `rangeOf`. */
+  need: number
+  /** What must be earned before the map lets him go. */
+  requires?: FuelKind
+  /** The longitude to show first. */
+  face: number
+  welcome: string
+  facts: Fact[]
+  land: {
+    gravity: number
+    parachute: boolean
+    ground: string
+    rock: string
+    sky: string
+    intro: string
+    landed: string
+    /** How floaty a jump is, from real gravity. Earth would be 1. */
+    weight: number
+  }
+  dig: {
+    intro: string
+    blocks: string[]
+    dark: string
+    reward: FuelKind
+    rewardName: string
+    steps: string[]
+  }
+}
+
+export const places: Record<PlaceId, Place> = {
+  moon: {
+    id: 'moon',
+    name: 'The Moon',
+    need: 2.6,
+    face: 0,
+    welcome: 'You made it to the Moon! Tap the spots to explore. Then land!',
+    facts: [
+      {
+        id: 'moon-craters',
+        title: 'Tycho crater',
+        lat: -43,
+        lon: -11,
+        level: 'known',
+        text: 'Crash! Space rocks smashed into the Moon and made all these craters.',
+        source: 'https://science.nasa.gov/moon/facts/',
+      },
+      {
+        id: 'moon-apollo',
+        title: 'First footprints',
+        lat: 0.7,
+        lon: 23.5,
+        level: 'known',
+        text: 'The first people landed here in 1969. Their footprints are still there! The Moon has no wind to blow them away.',
+        source: 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11_30th.html',
+      },
+      {
+        id: 'moon-lava',
+        title: 'Dark patches',
+        lat: 33,
+        lon: -16,
+        level: 'known',
+        text: 'The dark patches used to be hot lava. Long, long ago, it filled up giant holes.',
+        source: 'https://science.nasa.gov/moon/facts/',
+      },
+      {
+        id: 'moon-birth',
+        title: 'Where did it come from?',
+        lat: 5,
+        lon: 62,
+        level: 'think',
+        text: 'A world as big as Mars crashed into Earth, and the pieces became the Moon!',
+        source: 'https://science.nasa.gov/moon/formation/',
+      },
+      {
+        id: 'moon-cheese',
+        title: 'Moon snack',
+        lat: 22,
+        lon: -58,
+        level: 'madeUp',
+        text: 'This part is made of cheese. Moon mice come here for lunch!',
+      },
+    ],
+    land: {
+      gravity: 1.6,
+      parachute: false,
+      ground: '#c9c9c8',
+      rock: '#a5a8b4',
+      sky: '#0c0a24',
+      intro: 'Hold the button to fire your rocket and slow down. Land gently!',
+      landed: 'Perfect landing! Tap the astronaut to jump. On the Moon, you can jump super high!',
+      weight: 1 / 6,
+    },
+    dig: {
+      intro: 'There is real ice hiding on the Moon! Tap the blocks to dig. Frosty blue blocks mean ice is close.',
+      blocks: ['#b9bac4', '#a5a8b4', '#9498a8', '#868a9c'],
+      dark: '#17142f',
+      reward: 'iceFuel',
+      rewardName: 'Ice fuel tank',
+      steps: [
+        'Melt the ice to make water.',
+        'Zap the water. It splits into hydrogen and oxygen!',
+        'Hydrogen is great rocket fuel. It is light, so you can go farther!',
+      ],
+    },
+  },
+  mars: {
+    id: 'mars',
+    name: 'Mars',
+    need: 4.4,
+    face: -95,
+    requires: 'iceFuel',
+    welcome: 'Welcome to Mars, the red planet! Tap the spots to explore. Then land!',
+    facts: [
+      {
+        id: 'mars-olympus',
+        title: 'Olympus Mons',
+        lat: 19,
+        lon: -134,
+        level: 'known',
+        text: 'This is the biggest volcano of all the planets. It makes Mount Everest look small!',
+        source: 'https://science.nasa.gov/mars/facts/',
+      },
+      {
+        id: 'mars-canyon',
+        title: 'Giant canyon',
+        lat: -10,
+        lon: -68,
+        level: 'known',
+        text: 'This canyon is so long it would stretch from California all the way to New York!',
+        source: 'https://science.nasa.gov/mars/facts/',
+      },
+      {
+        id: 'mars-rover',
+        title: 'Perseverance rover',
+        lat: 18.4,
+        lon: 77.6,
+        level: 'known',
+        text: 'A robot named Perseverance came here to look for signs of tiny living things from long ago. This crater used to be a lake!',
+        source: 'https://science.nasa.gov/mission/mars-2020-perseverance/',
+      },
+      {
+        id: 'mars-ocean',
+        title: 'Missing ocean',
+        lat: 48,
+        lon: -30,
+        level: 'think',
+        text: 'Long ago, Mars had a big blue ocean here. Now it is all dry.',
+        source:
+          'https://www.nasa.gov/news-release/nasa-research-suggests-mars-once-had-more-water-than-earths-arctic-ocean/',
+      },
+      {
+        id: 'mars-soccer',
+        title: 'Martian soccer',
+        lat: -30,
+        lon: 15,
+        level: 'madeUp',
+        text: 'Martians play soccer here every Tuesday. The ball is a very grumpy space potato!',
+      },
+    ],
+    land: {
+      gravity: 2.6,
+      parachute: true,
+      ground: '#db7040',
+      rock: '#a04a30',
+      sky: '#e9b487',
+      intro: 'Mars has thin air. First, open your parachute when the bar is green!',
+      landed: 'You landed on Mars! Tap the astronaut to jump.',
+      weight: 0.38,
+    },
+    dig: {
+      intro: 'Mars has ice under the ground too! Find all the ice.',
+      blocks: ['#e27a45', '#cf6238', '#b95030', '#9c3f26'],
+      dark: '#2c1024',
+      reward: 'marsFuel',
+      rewardName: 'Mars fuel tank',
+      steps: [
+        'Melt the ice to make water.',
+        'Mix it with gas from the Mars air.',
+        'Now you have methane! You can make fuel for the trip home, right here on Mars.',
+      ],
+    },
+  },
+}
+
+export const DIG_SOURCES: Record<PlaceId, string> = {
+  moon: 'https://ntrs.nasa.gov/citations/20205008303',
+  mars: 'https://www.nasa.gov/directorates/stmd/space-tech-research-grants/producing-methane-and-oxygen-on-mars-using-proton-conducting-ceramics/',
+}

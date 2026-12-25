@@ -1,0 +1,57 @@
+import '@fontsource/andika/400.css'
+import '@fontsource/andika/700.css'
+import './style.css'
+import { hangar } from './builder/hangar'
+import { icon } from './core/dom'
+import { run, step } from './core/engine'
+import { go, setRoutes } from './core/router'
+import { digScreen } from './minigames/dig'
+import { landScreen } from './minigames/land'
+import { hush } from './narration/narrator'
+import { placeScreen } from './places/place'
+import { title } from './places/title'
+import { save, store } from './save/save'
+import { map } from './travel/map'
+import { preparePlanet } from './world/planets'
+import type { WorldId } from './world/worlds'
+
+setRoutes({
+  title: () => title(),
+  map: (r) => map(r.travelTo),
+  hangar: (r) => hangar(r.target),
+  place: (r) => placeScreen(r.id),
+  land: (r) => landScreen(r.id),
+  dig: (r) => digScreen(r.id),
+})
+
+setUpSoundButton()
+go({ name: 'title' })
+run()
+prepareInSpareTime(['sun', 'moon', 'mars'])
+
+function setUpSoundButton(): void {
+  const button = document.querySelector<HTMLButtonElement>('#sound')!
+  const draw = () => {
+    button.replaceChildren(icon(save.sound ? 'sound' : 'mute'))
+    button.setAttribute('aria-label', save.sound ? 'Turn sound off' : 'Turn sound on')
+  }
+  button.addEventListener('click', () => {
+    save.sound = !save.sound
+    store()
+    if (!save.sound) hush()
+    draw()
+  })
+  draw()
+}
+
+/** Paints the other planets one at a time while the title is showing. */
+function prepareInSpareTime([next, ...rest]: WorldId[]): void {
+  if (!next) return
+  setTimeout(() => {
+    preparePlanet(next)
+    prepareInSpareTime(rest)
+  }, 600)
+}
+
+// For testing: jump between screens and run the clock by hand.
+if (import.meta.env.DEV) Object.assign(window, { game: { go, step, save } })

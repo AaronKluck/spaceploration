@@ -1,0 +1,42 @@
+type Child = Node | string | null | undefined | false
+
+interface Props {
+  class?: string
+  label?: string
+  role?: string
+  onclick?: () => void
+  [data: `data-${string}`]: string
+}
+
+export function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  props: Props = {},
+  ...children: Child[]
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag)
+  for (const [key, value] of Object.entries(props)) {
+    if (value === undefined) continue
+    if (key === 'class') node.className = value as string
+    else if (key === 'label') node.setAttribute('aria-label', value as string)
+    else if (key === 'onclick') node.addEventListener('click', value as () => void)
+    else node.setAttribute(key, value as string)
+  }
+  if (node instanceof HTMLButtonElement) node.type = 'button'
+  node.append(...children.filter((c): c is Node | string => !!c))
+  return node
+}
+
+const ICONS = {
+  back: '<path d="M14.5 5 7.5 12l7 7"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  sound: '<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
+  mute: '<path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>',
+  lock: '<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',
+  check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+} as const
+
+export function icon(name: keyof typeof ICONS): Node {
+  const holder = document.createElement('template')
+  holder.innerHTML = `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`
+  return holder.content.firstChild!
+}

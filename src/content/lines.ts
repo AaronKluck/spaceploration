@@ -1,0 +1,66 @@
+import type { OutcomeKind, PartKind } from '../builder/rules'
+import type { Line } from '../narration/narrator'
+import type { PlaceId } from './places'
+
+const line = (id: string, text: string): Line => ({ id, text })
+
+/** What each part is called and what it does, said when it snaps on for the first time. */
+export const PART_INFO: Record<PartKind, { name: string; about: Line }> = {
+  engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
+  fuel: { name: 'Fuel', about: line('part-fuel', 'Fuel! This is what burns.') },
+  iceFuel: { name: 'Ice fuel', about: line('part-ice', 'Ice fuel! It is light, so you go farther.') },
+  marsFuel: { name: 'Mars fuel', about: line('part-mars', 'Mars fuel! You made it from ice and air.') },
+  oxygen: { name: 'Oxygen', about: line('part-oxygen', 'Oxygen! Fire needs it, and there is no air in space.') },
+  cabin: { name: 'Cabin', about: line('part-cabin', 'The cabin! This is where you sit.') },
+  fins: { name: 'Fins', about: line('part-fins', 'Fins! They keep you flying straight.') },
+  booster: { name: 'Booster', about: line('part-booster', 'A booster! Extra push. Do you need one on each side?') },
+  separator: {
+    name: 'Splitter',
+    about: line('part-separator', 'A splitter! It drops the empty part, so you get lighter. Put a new engine on top!'),
+  },
+}
+
+export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
+  empty: line('out-empty', 'Tap a piece to start building. Try an engine!'),
+  noCabin: line('out-nocabin', 'Wait! Where do I sit? Add a cabin!'),
+  noEngine: line('out-noengine', 'Click. Nothing happened! Put an engine at the bottom.'),
+  noFuel: line('out-nofuel', 'Puff! There is nothing to burn. Add fuel!'),
+  noOxygen: line('out-nooxygen', 'Puff! Fire needs oxygen. Add a blue tank!'),
+  hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
+  tooHeavy: line('out-heavy', 'Rrrrgh! Too heavy! Add boosters, or take something off.'),
+  lopsided: line('out-lopsided', 'Whoa! One side pushed harder. Put a booster on the other side too!'),
+  wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),
+}
+
+export const SHORT_LINES: Record<PlaceId, Line> = {
+  moon: line('short-moon', 'So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!'),
+  mars: line('short-mars', 'So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!'),
+}
+
+export const HANGAR_LINES: Record<PlaceId, Line> = {
+  moon: line('hangar-moon', 'Let’s build a rocket to the Moon! Tap a piece to snap it on.'),
+  mars: line('hangar-mars', 'Mars is far away! Take off the red tanks, and use your new ice fuel.'),
+}
+
+export const MAP_LINES = {
+  first: line('map-first', 'Where should we go? Tap the Moon!'),
+  marsLocked: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
+  marsOpen: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
+  done: line('map-done', 'You explored the Moon and Mars! Where do you want to go again?'),
+  mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
+  earth: line('map-earth', 'That’s Earth. That’s where we live!'),
+  sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
+  real: line('map-real', 'This is how far apart they really are! Space is mostly empty. The planets are too tiny to see.'),
+  zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
+} satisfies Record<string, Line>
+
+export const LAND_LINES = {
+  tooFast: line('land-fast', 'Boing! Too fast. Hold the button longer to slow down!'),
+  chuteGood: line('land-chute', 'Whoosh! Great parachute! Now hold the button to land gently.'),
+  chuteLate: line('land-chute-late', 'Phew! It opened by itself. Now hold the button to land gently.'),
+} satisfies Record<string, Line>
+
+export const DIG_LINES = {
+  buried: line('dig-buried', 'You have to dig down to that one first!'),
+  hint: line('dig-hint', 'Look for the sparkle!'),
+} satisfies Record<string, Line>

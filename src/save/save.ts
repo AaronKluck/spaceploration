@@ -1,0 +1,73 @@
+import type { Design, PartKind } from '../builder/rules'
+import type { PlaceId } from '../content/places'
+
+export interface Progress {
+  design: Design
+  /** Parts earned by exploring, on top of the starting set. */
+  earned: PartKind[]
+  visited: PlaceId[]
+  landed: PlaceId[]
+  /** Ids of facts he has opened. */
+  found: string[]
+  sound: boolean
+}
+
+const KEY = 'spaceploration.v1'
+
+export const freshProgress = (): Progress => ({
+  design: { stack: [], left: false, right: false, fins: false },
+  earned: [],
+  visited: [],
+  landed: [],
+  found: [],
+  sound: true,
+})
+
+/** Reads saved progress, filling in anything missing or damaged with defaults. */
+export function parseProgress(text: string | null): Progress {
+  const fresh = freshProgress()
+  if (!text) return fresh
+  try {
+    const data = JSON.parse(text) as Partial<Progress> | null
+    if (typeof data !== 'object' || data === null) return fresh
+    const list = <T>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : [])
+    return {
+      design: Array.isArray(data.design?.stack) ? { ...fresh.design, ...data.design } : fresh.design,
+      earned: list(data.earned),
+      visited: list(data.visited),
+      landed: list(data.landed),
+      found: list(data.found),
+      sound: data.sound !== false,
+    }
+  } catch {
+    return fresh
+  }
+}
+
+function read(): string | null {
+  try {
+    return localStorage.getItem(KEY)
+  } catch {
+    return null
+  }
+}
+
+export const save: Progress = parseProgress(read())
+
+export function store(): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(save))
+  } catch {
+    // Private browsing or full storage: the game still works, it just forgets.
+  }
+}
+
+export function remember<T>(list: T[], item: T): void {
+  if (!list.includes(item)) list.push(item)
+  store()
+}
+
+export function startOver(): void {
+  Object.assign(save, freshProgress(), { sound: save.sound })
+  store()
+}

@@ -1,0 +1,24 @@
+import type { PlaceId } from '../content/places'
+import { show, type Screen } from './engine'
+
+export type Route =
+  | { name: 'title' }
+  | { name: 'map'; travelTo?: PlaceId }
+  | { name: 'hangar'; target: PlaceId }
+  | { name: 'place'; id: PlaceId }
+  | { name: 'land'; id: PlaceId }
+  | { name: 'dig'; id: PlaceId }
+
+type Factories = { [N in Route['name']]: (route: Extract<Route, { name: N }>) => Screen }
+
+let factories: Factories
+
+/** Called once at start-up. Screens import `go`, never each other. */
+export function setRoutes(f: Factories): void {
+  factories = f
+}
+
+export function go(route: Route): void {
+  const make = factories[route.name] as (r: Route) => Screen
+  show(() => make(route))
+}
