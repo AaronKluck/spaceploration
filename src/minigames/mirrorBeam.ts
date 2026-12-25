@@ -1,4 +1,4 @@
-import { AdditiveBlending, BufferGeometry, Color, Float32BufferAttribute, Mesh, ShaderMaterial, Vector3 } from 'three'
+import { AdditiveBlending, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, ShaderMaterial, Vector3 } from 'three'
 import { clock } from '../world/shading'
 
 interface Look {
@@ -7,6 +7,44 @@ interface Look {
   bright: number
   /** Makes the light run along in short dashes. */
   dashed?: boolean
+}
+
+/** One piece of light: its corners, and how far the light has come before it starts. */
+export interface Stretch {
+  points: Vector3[]
+  start: number
+}
+
+/** Light that can split up: one beam for every stretch, all with the same look. */
+export class Beams {
+  readonly group = new Group()
+  /** How far the light goes before the last beam ends. */
+  long = 0
+  private readonly beams: Beam[] = []
+  private stretches: Stretch[] = []
+
+  constructor(private readonly look: Look) {}
+
+  follow(stretches: Stretch[], fade?: number): void {
+    this.stretches = stretches
+    while (this.beams.length < stretches.length) this.beams.push(this.add())
+    stretches.forEach(({ points }, i) => this.beams[i].follow(points, fade))
+    this.long = Math.max(...stretches.map(({ start }, i) => start + this.beams[i].long))
+  }
+
+  private add(): Beam {
+    const beam = new Beam(this.look)
+    this.group.add(beam.mesh)
+    return beam
+  }
+
+  set reach(distance: number) {
+    this.stretches.forEach(({ start }, i) => (this.beams[i].reach = distance - start))
+  }
+
+  set power(level: number) {
+    this.beams.forEach((beam, i) => (beam.power = i < this.stretches.length ? level : 0))
+  }
 }
 
 /** A beam of light along a path with corners: a flat glowing band, seen from above. */

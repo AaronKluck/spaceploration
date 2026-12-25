@@ -22,8 +22,9 @@ import { givePrize } from './prize'
 /** How long the light stays on after it gets to the end. */
 const HOLD = 1100
 
-/** Stand the mirrors so that one flash of sunlight touches all the ice, before the flashes run out. */
+/** Stand the mirrors so that one flash of sunlight touches all the ice, before the flashes run out. More `stars` are harder. */
 export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): Screen {
+  const craters = rules.levels[stars - 1]
   const { id, world } = place
   const { scene } = sceneIn(world.sky, 250)
   scene.environmentIntensity *= 0.8
@@ -41,7 +42,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   /** How many craters he has won. */
   let done = 0
   let misses = 0
-  let round = deal(rules.craters[0])
+  let round = deal(craters[0])
   let mirrors: Mirrors = new Map()
   let flashes = FLASHES
   let state: 'setting' | 'shining' | 'won' | 'lost' = 'setting'
@@ -60,7 +61,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
     beams.comeInAt(board.entry)
     effects.standBeside(beams.from.x)
     effects.mood = 'calm'
-    panel.showCraters(done, rules.craters.length)
+    panel.showCraters(done, craters.length)
     letHimSet()
   }
 
@@ -74,11 +75,11 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   /** After something changed: shows the mirrors, and how the thin light goes now. */
   function arrange(showAll = false): void {
     const { board, preview } = round
-    const path = trace(board, mirrors)
-    const seen = showAll ? path : firstPart(path, preview)
+    const light = trace(board, mirrors)
+    const seen = showAll ? light : firstPart(light, preview)
     faint = new Set(litBy(board, seen))
     stage.show(mirrors)
-    beams.showWay(board, seen, seen === path)
+    beams.showWay(board, seen)
     panel.showMirrors(board.mirrors - mirrors.size, board.mirrors)
     panel.showFlashes(flashes)
   }
@@ -97,9 +98,17 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   function refuse(spot: Spot): void {
     play('thunk')
     stage.wiggle(spot)
-    if (!canHoldMirror(round.board, spot)) return
-    panel.refuse()
-    if (!isShowing(MIRROR_LINES.none)) say(MIRROR_LINES.none)
+    const why = whyNot(spot)
+    if (why === MIRROR_LINES.none) panel.refuse()
+    if (why && !isShowing(why)) say(why)
+  }
+
+  /** Rocks and ice speak for themselves. */
+  function whyNot(spot: Spot): Line | undefined {
+    const { board } = round
+    if (board.stuck.has(spot)) return MIRROR_LINES.stuck
+    if (board.halves.has(spot)) return MIRROR_LINES.half
+    return canHoldMirror(board, spot) ? MIRROR_LINES.none : undefined
   }
 
   // ---------- A flash ----------
@@ -149,9 +158,9 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
     done++
     misses = 0
     effects.mood = 'happy'
-    panel.showCraters(done, rules.craters.length)
+    panel.showCraters(done, craters.length)
     play('fanfare')
-    if (done === rules.craters.length) return later(2600, celebrate)
+    if (done === craters.length) return later(2600, celebrate)
     say(MIRROR_LINES.next)
     later(3600, nextCrater)
   }
@@ -181,7 +190,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   }
 
   function nextCrater(): void {
-    round = deal(rules.craters[done], misses)
+    round = deal(craters[done], misses)
     begin()
   }
 
@@ -195,6 +204,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
 
   /** The welcome. The first time here, it also explains the mirrors, one thing at a time. */
   function introduce(): void {
+    if (stars > 1) return say(round.board.halves.size ? MIRROR_LINES.half : MIRROR_LINES.stuck)
     say(puzzleLines(place)!.intro)
     if (save.earned.includes(rules.reward)) return
     const { place: put, shine, flashes: few } = MIRROR_LINES

@@ -59,12 +59,17 @@ export class IceModel {
   }
 }
 
-/** A two-sided mirror on a round foot. Seen from above, its yellow top edge shows which way it stands. */
-export function mirrorModel(): Group {
+/** `stuck` is frozen into the ground, and `half` lets some of the light through. */
+export type MirrorLook = 'free' | 'stuck' | 'half'
+const FRAMES: Record<MirrorLook, string> = { free: COLORS.yellow, stuck: '#35a8ff', half: '#ff5fb0' }
+
+/** A two-sided mirror on a round foot. Seen from above, its bright top edge shows which way it stands. */
+export function mirrorModel(look: MirrorLook = 'free'): Group {
   const g = new Group()
+  if (look === 'stuck') g.add(solid(once('mirror-frozen', () => boulder(4).clone().scale(0.95, 0.5, 0.95)), frost()))
   g.add(
-    solid(once('mirror-glass', () => new RoundedBoxGeometry(0.86, 0.5, 0.05, 3, 0.015).translate(0, 0.38, 0)), shiny()),
-    solid(once('mirror-frame', () => mergeGeometries([new RoundedBoxGeometry(0.96, 0.09, 0.11, 3, 0.03).translate(0, 0.66, 0), new RoundedBoxGeometry(0.96, 0.07, 0.11, 3, 0.03).translate(0, 0.11, 0)])), frame()),
+    solid(once('mirror-glass', () => new RoundedBoxGeometry(0.86, 0.5, 0.05, 3, 0.015).translate(0, 0.38, 0)), look === 'half' ? glass() : shiny()),
+    solid(once('mirror-frame', () => mergeGeometries([new RoundedBoxGeometry(0.96, 0.09, 0.11, 3, 0.03).translate(0, 0.66, 0), new RoundedBoxGeometry(0.96, 0.07, 0.11, 3, 0.03).translate(0, 0.11, 0)])), frame(look)),
     solid(once('mirror-foot', () => drum(0.36, 0, 0.08)), COLORS.white),
   )
   return g
@@ -129,13 +134,26 @@ const rockPaint = (color: string) =>
     return stone
   })
 
-const frame = () =>
-  once('mirror-frame-paint', () => {
-    const yellow = paint(COLORS.yellow).clone()
-    yellow.emissive.set(COLORS.yellow)
-    yellow.emissiveIntensity = 0.45
-    return yellow
+const frame = (look: MirrorLook) =>
+  once(`mirror-frame-${look}`, () => {
+    const bright = paint(FRAMES[look]).clone()
+    bright.emissive.set(FRAMES[look])
+    bright.emissiveIntensity = 0.45
+    return bright
   })
+
+/** The glass of a half mirror. */
+const glass = () =>
+  once('mirror-glass-paint', () => {
+    const clear = shiny().clone()
+    clear.emissive.set('#ff9ed0')
+    clear.transparent = true
+    clear.opacity = 0.45
+    return clear
+  })
+
+/** The ice around the foot of a stuck mirror. */
+const frost = () => once('mirror-frost', () => new MeshPhysicalMaterial({ color: '#f2f7fb', emissive: '#8fa3b5', emissiveIntensity: 0.3, roughness: 0.2, clearcoat: 1, flatShading: true }))
 
 /** A few pointed crystals, standing together. */
 function crystalShape(): BufferGeometry {

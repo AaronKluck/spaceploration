@@ -1,4 +1,5 @@
-import { allSpots, canHoldMirror, isSolved, litBy, tapSpot, trace, type Board, type Mirrors, type Turn } from './mirrorBoard'
+import type { Crater } from '../content/place'
+import { allSpots, canHoldMirror, isSolved, litBy, tapSpot, trace, type Board, type Mirrors, type Spot, type Turn } from './mirrorBoard'
 import { deal, FLASHES, type Deal } from './mirrorDeal'
 import { solutions } from './mirrorThinking'
 
@@ -17,12 +18,15 @@ export const guesser: Player = (board) => {
   return mirrors
 }
 
+/** Where the next mirror can go: on any beam, after the last mirror it hits. */
+const lastPart = (board: Board, mirrors: Mirrors): Spot[] =>
+  trace(board, mirrors).flatMap(({ spots, bounces }) => spots.slice((bounces.at(-1) ?? -1) + 1).filter((s) => canHoldMirror(board, s) && !mirrors.has(s)))
+
 /** Knows that mirrors go where the light is, and uses them all, but does not look where it goes next. */
 export const follower: Player = (board) => {
   let mirrors: Mirrors = new Map()
   while (mirrors.size < board.mirrors) {
-    const { spots, bounces } = trace(board, mirrors)
-    const free = spots.slice((bounces.at(-1) ?? -1) + 1).filter((s) => canHoldMirror(board, s) && !mirrors.has(s))
+    const free = lastPart(board, mirrors)
     if (!free.length) return mirrors
     mirrors = new Map(mirrors).set(pick(free), pick<Turn>(['\\', '/']))
   }
@@ -33,8 +37,7 @@ export const follower: Player = (board) => {
 export const oneStep: Player = (board) => {
   let mirrors: Mirrors = new Map()
   while (mirrors.size < board.mirrors) {
-    const { spots, bounces } = trace(board, mirrors)
-    const free = spots.slice((bounces.at(-1) ?? -1) + 1).filter((s) => canHoldMirror(board, s) && !mirrors.has(s))
+    const free = lastPart(board, mirrors)
     const tries = free.flatMap((s) => (['\\', '/'] as const).map((turn) => new Map(mirrors).set(s, turn)))
     if (!tries.length) return mirrors
     const score = (m: Mirrors) => litBy(board, trace(board, m)).length
@@ -50,5 +53,5 @@ export function wins({ board }: Deal, player: Player): boolean {
   return false
 }
 
-export const winRate = (mirrors: number, player: Player, games: number): number =>
-  Array.from({ length: games }, () => wins(deal(mirrors), player)).filter(Boolean).length / games
+export const winRate = (crater: Crater, player: Player, games: number): number =>
+  Array.from({ length: games }, () => wins(deal(crater), player)).filter(Boolean).length / games

@@ -112,7 +112,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels`: one entry for every star.
+- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors is the first one. The others still have one way to play.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
 - The save keeps his best for each place. A prize from before there were stars counts as one star. See `src/minigames/puzzleStars.ts`.
@@ -144,17 +144,20 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 - One tap puts a mirror on a square, the next one turns it, and the next takes it away. Rocks stop the light. Ice lets it through.
 - A thin light always shows the way up to the second mirror. After that he has to work it out himself. Then he presses Shine! and the real light runs along the mirrors.
 - There are three flashes for each crater, so the ice stays cold. After a flash the thin light remembers the whole way, until he moves a mirror.
-- Mercury has three craters, with one, two and three mirrors (`craters` in the place file). Every mirror is needed.
-- Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater, and the thin light shows one more bounce for every miss. Once it shows everything, a yellow ring marks a square for a mirror.
+- Every star is three craters (`levels` in the place file), and every mirror is needed:
+  - One star: one, two and three mirrors.
+  - Two stars: two, three and four mirrors, and some mirrors that are frozen stuck, so he has to plan around them.
+  - Three stars: also a half mirror, which lets some light through and bounces the rest. Each of the two beams has its own ice at the end.
+- Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater, and the thin light shows one more bounce for every miss. After as many misses as there are mirrors, a yellow ring marks a square for a mirror.
 - The mirrors are our own idea. Never say or suggest that a real robot did this.
 - Only for worlds with real ice in craters that are always dark.
 
-| Pretend player (20,000 games) | Whole puzzle, no crater lost |
-|---|---|
-| Thinks all the way | 100% |
-| Plans one mirror at a time | 44% |
-| Puts mirrors in the light without looking ahead | 0.1% |
-| Taps at random | 0% |
+| Pretend player (4,000 games), all three craters, none lost | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks all the way (500 games) | 100% | 100% | 100% |
+| Plans one mirror at a time | 41% | 11% | 13% |
+| Puts mirrors in the light without looking ahead | 0.1% | 0% | 0% |
+| Taps at random | 0% | 0% | 0% |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 

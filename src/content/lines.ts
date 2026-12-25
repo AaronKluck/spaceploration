@@ -193,6 +193,8 @@ export const PUZZLE_STAR_LINES = {
 
 /** Bouncing sunlight into a dark crater. */
 export const MIRROR_LINES = {
+  stuck: line('mirror-stuck', 'Blue mirrors are frozen stuck! They never turn, but light still bounces off them.'),
+  half: line('mirror-half', 'The pink mirror is half window! Some light goes through it, and some bounces off.'),
   place: line('mirror-place', 'See the thin light? Tap a square on it to put down a mirror. Tap again to turn it!'),
   shine: line('mirror-shine', 'The light has to touch all the ice. When you are ready, press Shine!'),
   flashes: line('mirror-flashes', 'You only get three flashes, so the ice stays cold. Think first!'),

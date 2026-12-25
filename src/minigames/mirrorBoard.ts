@@ -21,6 +21,10 @@ export interface Board {
   rocks: ReadonlySet<Spot>
   /** Light shines on ice and keeps going. */
   ice: ReadonlySet<Spot>
+  /** Mirrors that are frozen stuck. He can't turn them or take them away. */
+  stuck: Mirrors
+  /** Half window, half mirror: some light goes straight on, and some bounces. They can't move either. */
+  halves: Mirrors
   /** How many mirrors he has. */
   mirrors: number
 }
@@ -38,43 +42,66 @@ export function nextSpot(spot: Spot, [x, y]: Way): Spot | undefined {
   return col < 0 || row < 0 || col >= SIZE || row >= SIZE ? undefined : spotAt(col, row)
 }
 
+/** One beam of light. Every half mirror starts another one. */
 export interface Path {
-  /** Every square the light crosses, in order. */
+  /** Every square the light crosses, in order. A beam from a half mirror starts on its square. */
   spots: Spot[]
-  /** Where in `spots` it bounced. */
+  /** Where in `spots` it hit a mirror. */
   bounces: number[]
   /** Which way it was going at the end. */
   way: Way
+  /** How many squares and mirrors the light had behind it when this beam started. */
+  before: { steps: number; bounces: number }
   /** The rock that stopped it, if it did not leave the crater. */
   rock?: Spot
+  /** True if this is only the start of the beam. */
+  isCut?: boolean
 }
 
-/** Follows the light through the crater. It can never go around forever, because it came in from outside. */
-export function trace(board: Board, mirrors: Mirrors): Path {
-  const path: Path = { spots: [], bounces: [], way: IN }
-  for (let spot: Spot | undefined = board.entry; spot !== undefined; spot = nextSpot(spot, path.way)) {
-    if (board.rocks.has(spot)) return { ...path, rock: spot }
-    const turn = mirrors.get(spot)
-    if (turn) {
-      path.bounces.push(path.spots.length)
-      path.way = bounce(path.way, turn)
-    }
+/** All the beams, the one from the Sun first. */
+export type Light = Path[]
+
+/** Follows the light through the crater. */
+export function trace(board: Board, mirrors: Mirrors): Light {
+  const light: Light = [{ spots: [], bounces: [], way: IN, before: { steps: 0, bounces: 0 } }]
+  /** Every way that light already left a half mirror. Without this, it could go around forever. */
+  const seen = new Set<string>()
+  const isNew = (spot: Spot, way: Way) => seen.size < seen.add(`${spot} ${way}`).size
+  // This list grows while we go through it.
+  for (const path of light) followBeam(board, mirrors, path, isNew, (half) => light.push(half))
+  return light
+}
+
+function followBeam(board: Board, mirrors: Mirrors, path: Path, isNew: (spot: Spot, way: Way) => boolean, split: (half: Path) => void): void {
+  let spot = path.spots.length ? nextSpot(path.spots[0], path.way) : board.entry
+  for (; spot !== undefined; spot = nextSpot(spot, path.way)) {
+    if (board.rocks.has(spot)) return void (path.rock = spot)
+    const [turn, half] = [mirrors.get(spot) ?? board.stuck.get(spot), board.halves.get(spot)]
+    if (turn || half) path.bounces.push(path.spots.length)
     path.spots.push(spot)
+    if (turn) path.way = bounce(path.way, turn)
+    if (!half) continue
+    const way = bounce(path.way, half)
+    const before = { steps: path.before.steps + path.spots.length - 1, bounces: path.before.bounces + path.bounces.length }
+    if (isNew(spot, way)) split({ spots: [spot], bounces: [], way, before })
+    if (!isNew(spot, path.way)) return
   }
-  return path
 }
 
-/** The start of a path, up to the first mirror after this many bounces. The faint light shows him this much. */
-export function firstPart(path: Path, bounces: number): Path {
+/** The start of the light, up to the first mirror after this many bounces. The thin light shows him this much. */
+export const firstPart = (light: Light, bounces: number): Light =>
+  light.filter(({ before }) => before.bounces <= bounces).map((path) => startOf(path, bounces - path.before.bounces))
+
+function startOf(path: Path, bounces: number): Path {
   if (path.bounces.length <= bounces) return path
-  return { spots: path.spots.slice(0, path.bounces[bounces] + 1), bounces: path.bounces.slice(0, bounces), way: path.way }
+  return { ...path, spots: path.spots.slice(0, path.bounces[bounces] + 1), bounces: path.bounces.slice(0, bounces), rock: undefined, isCut: true }
 }
 
-/** The ice that this path lights up, in order. */
-export const litBy = (board: Board, { spots }: Path): Spot[] => [...new Set(spots.filter((s) => board.ice.has(s)))]
+/** The ice that this light touches. */
+export const litBy = (board: Board, light: Light): Spot[] => [...new Set(light.flatMap(({ spots }) => spots.filter((s) => board.ice.has(s))))]
 export const isSolved = (board: Board, mirrors: Mirrors): boolean => litBy(board, trace(board, mirrors)).length === board.ice.size
 
-export const canHoldMirror = (board: Board, spot: Spot): boolean => !board.rocks.has(spot) && !board.ice.has(spot)
+export const canHoldMirror = (board: Board, spot: Spot): boolean => [board.rocks, board.ice, board.stuck, board.halves].every((taken) => !taken.has(spot))
 
 /**
  * What one tap does: put a mirror down, turn it, then take it away again.

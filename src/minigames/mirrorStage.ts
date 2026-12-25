@@ -1,7 +1,7 @@
 import { Group, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, Plane, RingGeometry, Vector3, type Raycaster, type Scene } from 'three'
 import type { World } from '../content/place'
 import { SIZE, spotAt, type Board, type Mirrors, type Spot, type Turn } from './mirrorBoard'
-import { IceModel, mirrorModel, rockModel, tiles } from './mirrorModels'
+import { IceModel, mirrorModel, rockModel, tiles, type MirrorLook } from './mirrorModels'
 import { placeOf } from './mirrorPlaces'
 
 const FLOOR = new Plane(new Vector3(0, 1, 0), 0)
@@ -13,6 +13,8 @@ export class MirrorStage {
   /** Things that shrink away, such as a mirror he took back. */
   private readonly leaving = new Group()
   private readonly mirrors = new Map<Spot, Group>()
+  /** Mirrors that he can't move. */
+  private readonly fixed = new Map<Spot, Group>()
   private readonly ice = new Map<Spot, { model: IceModel; glow: number }>()
   private readonly ring = new Mesh(new RingGeometry(0.34, 0.45, 48).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#ffd23e', transparent: true, depthWrite: false }))
   private clock = 0
@@ -31,14 +33,25 @@ export class MirrorStage {
   lay(board: Board, hint?: Spot): void {
     for (const body of [...this.all.children]) this.leaving.add(body)
     this.mirrors.clear()
+    this.fixed.clear()
     this.ice.clear()
     this.hint = hint
     this.arrive(new Group().add(tiles(board)))
     for (const spot of board.rocks) this.arrive(rockModel(spot, this.world.ground), spot)
+    this.fix(board.stuck, 'stuck')
+    this.fix(board.halves, 'half')
     for (const spot of board.ice) {
       const model = new IceModel(spot)
       this.ice.set(spot, { model, glow: 0 })
       this.arrive(model.body, spot)
+    }
+  }
+
+  private fix(mirrors: Mirrors, look: MirrorLook): void {
+    for (const [spot, turn] of mirrors) {
+      const body = this.arrive(mirrorModel(look), spot)
+      body.rotation.y = ANGLES[turn]
+      this.fixed.set(spot, body)
     }
   }
 
@@ -70,13 +83,13 @@ export class MirrorStage {
   }
 
   wiggle(spot: Spot): void {
-    const ice = this.ice.get(spot)
-    if (ice) ice.model.body.userData.wiggle = 0.35
+    const body = this.ice.get(spot)?.model.body ?? this.fixed.get(spot)
+    if (body) body.userData.wiggle = 0.35
   }
 
   /** The square a tap landed on. A mirror stands up, so it counts before the floor behind it. */
   tapped(ray: Raycaster): Spot | undefined {
-    for (const [spot, body] of this.mirrors) if (ray.intersectObject(body, true).length) return spot
+    for (const [spot, body] of [...this.mirrors, ...this.fixed]) if (ray.intersectObject(body, true).length) return spot
     const at = ray.ray.intersectPlane(FLOOR, new Vector3())
     if (!at) return undefined
     const [col, row] = [Math.floor(at.x + SIZE / 2), Math.floor(at.z + SIZE / 2)]

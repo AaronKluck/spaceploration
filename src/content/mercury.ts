@@ -111,7 +111,11 @@ export const mercury: Place = {
     // https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/
     // The mirrors are our own idea. Nobody has done this, so never say that a real robot did.
     intro: 'The Sun never shines into this crater, and there is ice inside! What if we bounce some sunlight in, with mirrors?',
-    craters: [1, 2, 3],
+    levels: [
+      [{ mirrors: 1 }, { mirrors: 2 }, { mirrors: 3 }],
+      [{ mirrors: 2, stuck: 1 }, { mirrors: 3, stuck: 2 }, { mirrors: 4, stuck: 1 }],
+      [{ mirrors: 2, halves: 1 }, { mirrors: 3, stuck: 1, halves: 1 }, { mirrors: 4, stuck: 1, halves: 1 }],
+    ],
     reward: 'solarWings',
     rewardName: 'Giant solar wings',
     steps: [
