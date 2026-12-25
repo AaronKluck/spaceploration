@@ -1,7 +1,7 @@
 /** Where pieces can go on a rocket. No 3D in here, so it can be tested on its own. */
 import { MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
 
-export type Slot = { at: 'stack'; index: number } | { at: 'left' } | { at: 'right' } | { at: 'fins' }
+export type Slot = { at: 'stack'; index: number } | { at: 'left' } | { at: 'right' } | { at: 'fins' } | { at: 'shield' } | { at: 'wings' }
 
 export const HEIGHTS: Record<PartKind, number> = {
   engine: 0.52,
@@ -14,8 +14,12 @@ export const HEIGHTS: Record<PartKind, number> = {
   cabin: 1.2,
   booster: 1.45,
   fins: 0.95,
+  sunShield: 0.3,
+  solarWings: 1.2,
 }
 const BOOSTER_X = 0.63
+/** How much of the nose sticks up into the Sun shield. */
+const NOSE_IN_SHIELD = 0.14
 /** How close to the rocket a piece must be to snap on. */
 const REACH = { side: 1.5, below: 0.6, above: 1.5 }
 
@@ -25,6 +29,9 @@ export const sameSlot = (a: Slot, b: Slot): boolean =>
 /** Where a piece goes if he just taps it, or null if there is no room for it. */
 export function openSlot(d: Design, part: PartKind): Slot | null {
   if (part === 'fins') return d.fins ? null : { at: 'fins' }
+  if (part === 'sunShield') return d.shield ? null : { at: 'shield' }
+  if (part === 'solarWings') return d.wings || d.left || d.right ? null : { at: 'wings' }
+  if (part === 'booster' && d.wings) return null
   if (part === 'booster') return !d.left ? { at: 'left' } : d.right ? null : { at: 'right' }
   const top = underCabin(d.stack)
   if (part === 'cabin') return top < d.stack.length ? null : { at: 'stack', index: top }
@@ -44,7 +51,7 @@ export function slotNear(d: Design, part: PartKind, x: number, y: number): Slot 
     const side = x < 0 ? 'left' : 'right'
     return d[side] ? usual : { at: side }
   }
-  if (part === 'fins' || part === 'cabin') return usual
+  if (usual.at !== 'stack' || part === 'cabin') return usual
   let index = 0
   while (index < underCabin(d.stack) && heightOf(d.stack.slice(0, index)) + HEIGHTS[d.stack[index]] / 2 < y) index++
   return { at: 'stack', index }
@@ -53,6 +60,8 @@ export function slotNear(d: Design, part: PartKind, x: number, y: number): Slot 
 /** The middle of the bottom of a piece in this slot. */
 export function restingPlace(d: Design, slot: Slot): { x: number; y: number } {
   if (slot.at === 'stack') return { x: 0, y: heightOf(d.stack.slice(0, slot.index)) }
+  if (slot.at === 'shield') return { x: 0, y: Math.max(0, heightOf(d.stack) - NOSE_IN_SHIELD) }
+  if (slot.at === 'wings') return { x: 0, y: heightOf(d.stack.slice(0, d.stack.lastIndexOf('separator') + 1)) }
   return { x: slot.at === 'left' ? -BOOSTER_X : slot.at === 'right' ? BOOSTER_X : 0, y: 0 }
 }
 

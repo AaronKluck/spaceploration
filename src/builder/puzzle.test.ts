@@ -18,11 +18,11 @@ import { leftOf, partsIn } from './tray'
 
 describe.each(Object.entries(missions) as [PlaceId, Mission][])('the puzzle for %s', (id, mission) => {
   const { tray, answer } = mission
-  const { need } = places[id]
-  const working = [...everyRocket(tray)].filter((d) => fly(d, need).kind === 'ok')
+  const goal = places[id]
+  const working = [...everyRocket(tray)].filter((d) => fly(d, goal).kind === 'ok')
 
   it('has an answer that fits its tray, with pieces to spare', () => {
-    expect(fly(answer, need).kind).toBe('ok')
+    expect(fly(answer, goal).kind).toBe('ok')
     const left = partsIn(tray).map((part) => leftOf(tray, answer, part))
     expect(Math.min(...left)).toBe(0)
     expect(Math.max(...left)).toBeGreaterThan(0)
@@ -49,19 +49,19 @@ describe.each(Object.entries(missions) as [PlaceId, Mission][])('the puzzle for 
     }
   })
   it('is rarely solved by tapping at random, and hardly ever neatly', () => {
-    for (const player of [tapsAnything, tapsEverything]) expect(play(player, mission, need).arrived).toBeLessThan(0.05)
-    expect(play(knowsTheBasics, mission, need).arrived).toBeLessThan(0.1)
-    for (const player of [tapsAnything, tapsEverything, knowsTheBasics]) expect(play(player, mission, need).neat).toBeLessThan(0.03)
+    for (const player of [tapsAnything, tapsEverything]) expect(play(player, mission, goal).arrived).toBeLessThan(0.05)
+    expect(play(knowsTheBasics, mission, goal).arrived).toBeLessThan(0.1)
+    for (const player of [tapsAnything, tapsEverything, knowsTheBasics]) expect(play(player, mission, goal).neat).toBeLessThan(0.03)
   })
   it('never gives three stars for only watching the distance meter', () => {
-    const { arrived, neat } = play(followsTheMeter, mission, need, 1000)
+    const { arrived, neat } = play(followsTheMeter, mission, goal, 1000)
     expect(arrived).toBeGreaterThan(0.3)
     expect(neat).toBe(0)
   })
   it('can always be finished by following the hints', () => {
     const random = sameEveryTime()
-    const starts = [EMPTY, ...Array.from({ length: 300 }, () => tapsAnything(tray, random))]
-    const steps = starts.map((start) => followsHints(start, answer, need))
+    const starts = [EMPTY, ...Array.from({ length: 300 }, () => tapsAnything(tray, random, goal))]
+    const steps = starts.map((start) => followsHints(start, answer, goal))
     expect(Math.max(...steps)).toBeLessThanOrEqual(24)
   })
 })
@@ -73,10 +73,17 @@ it('does not need the ion engine for Vesta, where it is earned, but does for the
   expect(rangeOf(without)).toBeLessThan(places.ceres.need)
 })
 
+it('needs the Sun shield for Mercury, and it can never be forgotten', () => {
+  const { tray } = missions.mercury
+  const bare = [...everyRocket(tray)].map((d) => ({ ...d, shield: false }))
+  expect(bare.some((d) => fly(d, places.mercury).kind === 'tooHot')).toBe(true)
+  expect(bare.some((d) => fly(d, places.mercury).kind === 'ok')).toBe(false)
+})
+
 it.each(['moon', 'mars', 'ceres'] as const)('gives two stars for the answer to %s with boosters it did not need, and one for more', (id) => {
   const { tray, answer } = missions[id]
   expect(neatness({ ...answer, left: true, right: true }, answer)).toBe(2)
-  const working = [...everyRocket(tray)].filter((d) => fly(d, places[id].need).kind === 'ok')
+  const working = [...everyRocket(tray)].filter((d) => fly(d, places[id]).kind === 'ok')
   expect(working.some((d) => neatness(d, answer) === 1)).toBe(true)
 })
 

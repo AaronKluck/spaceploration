@@ -1,4 +1,4 @@
-import type { PartKind } from '../builder/rules'
+import type { Goal, PartKind } from '../builder/rules'
 import type { TruthLevel } from './truth'
 
 /**
@@ -38,13 +38,11 @@ export interface Clue {
   where: { lat: number; lon: number; size: number }[]
 }
 
-export interface Place {
+export interface Place extends Goal {
   id: PlaceId
   name: string
-  /** How far a rocket must reach, in the same friendly units as `rangeOf`. */
-  need: number
-  /** What must be earned before the map lets him go. */
-  requires?: PartKind
+  /** Everything he must earn before the map lets him go. */
+  requires?: PartKind[]
   /** Worth a visit, but not on the way to anywhere. The map never sends him here. */
   sideTrip?: boolean
   /** The longitude to show first. */
@@ -113,11 +111,5 @@ export interface Treasure {
 
 /** Earned on Ceres. It is not a rocket part: rockets to places that require it fill up on Ceres and leave from there. */
 export const FUEL_STOP = 'fuelStop' as string as PartKind
-
-/** Earned on Venus. Not a rocket part either: it floats around Venus on the map. */
-export const CLOUD_BALLOON = 'cloudBalloon' as string as PartKind
-
-/** Earned on Mercury. It is not a rocket part: it stands beside Mercury on the map, and he can hear about the Sun. */
-export const SUN_SHIELD = 'sunShield' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

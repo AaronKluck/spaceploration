@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres), plus side trips to Venus and Mercury, in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury) in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -23,7 +23,8 @@ A session should feel complete in 10 to 15 minutes.
 | Stage | Places | Earns | What it rests on |
 |---|---|---|---|
 | 1 | Earth, Moon | Ice into fuel | Real: there is ice near the Moon's poles, and water can be split into hydrogen and oxygen |
-| 2 | Mars | Methane fuel | Real chemistry: Mars has carbon dioxide air and water ice |
+| 2, outward | Mars | Methane fuel | Real chemistry: Mars has carbon dioxide air and water ice |
+| 2, toward the Sun | Venus, then Mercury | Sun shield, then giant solar wings | Real: Messenger flew to Mercury behind a cloth sunshade, and Juno runs on huge solar panels at Jupiter |
 | 3 | Asteroid belt (Vesta, Ceres) | Ion engine, then a fuel stop on Ceres | Real: NASA's Dawn used one to visit both. Making fuel from the ice on Ceres is only a plan on paper |
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
@@ -33,11 +34,16 @@ A session should feel complete in 10 to 15 minutes.
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there.
 
-Mercury and Venus are optional side trips that open with stage 2. The map mentions an open side trip until he has been there.
+The way splits in two after the Moon, and he can switch between the halves whenever he likes. The map names every place he can go next. Both halves are needed for Jupiter:
 
-Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands and digs there, because no person could survive (`explorer: 'robot'` in the place file). It earns a balloon that floats around Venus on the map.
+- Moon → Mars → Vesta → Ceres (ends with the fuel stop)
+- Moon → Venus → Mercury (ends with the giant solar wings)
 
-Mercury earns a Sun shield, which stands beside Mercury on the map and unlocks a story about the Sun.
+`requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) or `dim` (an ion engine needs the solar wings). A place marked `sideTrip` is never on the way to anywhere.
+
+Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands and digs there, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
+
+Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
 
 ## Rocket builder
 
@@ -54,6 +60,8 @@ Parts snap onto a vertical stack, with side slots for boosters and fins. No free
 | Balanced left and right | Corkscrews into the sea. "One side pushed harder." |
 | Has fins or steering | Tips over |
 | An ion engine is not lifting off by itself | Glows softly and goes nowhere. "Put a big engine under it!" |
+| Has a Sun shield, if it goes close to the Sun | The Sun swings in and the rocket steams. "Ouch, hot, hot, hot!" |
+| An ion engine far from the Sun has giant solar wings | It blinks and fades. "The ion engine fell asleep!" The wings fold up where boosters go, so he must choose |
 | Enough range for the destination | Falls short and drifts home. "Almost! Drop empty tanks on the way up." |
 
 Underneath, range uses the real rocket equation with friendly numbers, so staging really helps and heavier rockets really struggle. He only sees a "how far can it go" bar with planets marked on it.
@@ -67,6 +75,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Vesta | Save the best fuel for the top (as the real Saturn V did) |
 | Ceres | Let a normal engine lift the ion engine to space |
 | Venus | Pick the best fuel, and leave the rest behind |
+| Mercury | Wear the Sun shield, and save the best fuel for a brake at the end |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.

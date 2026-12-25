@@ -5,7 +5,7 @@ import type { PlaceId } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'fuelStop' | 'sunShield', { name: string; about: Line }> = {
+export const PART_INFO: Record<PartKind | 'fuelStop', { name: string; about: Line }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
@@ -22,14 +22,18 @@ export const PART_INFO: Record<PartKind | 'fuelStop' | 'sunShield', { name: stri
     name: 'Splitter',
     about: line('part-separator', 'A splitter! It drops the empty part, so you get lighter. Put a new engine on top!'),
   },
+  sunShield: {
+    name: 'Sun shield',
+    // https://science.nasa.gov/mission/messenger/
+    about: line('part-sun-shield', 'A Sun shield! We stay cool behind it. A real robot named Messenger had one too, when it flew to Mercury.'),
+  },
+  solarWings: {
+    name: 'Solar wings',
+    about: line('part-solar-wings', 'Giant solar wings! They catch sunlight and make electricity, even where the Sun looks small.'),
+  },
   fuelStop: {
     name: 'Fuel stop',
     about: line('part-fuel-stop', 'Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?'),
-  },
-  sunShield: {
-    name: 'Sun shield',
-    // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
-    about: line('part-sun-shield', 'That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!'),
   },
 }
 
@@ -42,6 +46,8 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
   tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
   ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
+  tooHot: line('out-toohot', 'Ouch, hot, hot, hot! We got too close to the Sun. Put a Sun shield on top!'),
+  tooDim: line('out-toodim', 'The ion engine fell asleep! It needs more sunlight out here. Add giant solar wings!'),
   tooHeavy: line('out-heavy', 'Oof! Too heavy! We need more push, or fewer pieces.'),
   lopsided: line('out-lopsided', 'Whoa! One side pushed harder. Put a booster on the other side too!'),
   wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),
@@ -82,17 +88,17 @@ export const HANGAR_LINES: Record<PlaceId, Line> = {
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
   // https://science.nasa.gov/mission/messenger/
-  mercury: line('hangar-mercury', 'Mercury is tricky! The Sun pulls us in faster and faster. How can we slow down at the end?'),
+  mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
 }
 
-/** Said on the map when this is the place to go next, or a side trip he has not taken yet. */
+/** Said on the map when he can go here next. Two of these can follow each other. */
 export const NEXT_LINES: Record<PlaceId, Line> = {
   moon: line('map-first', 'Where should we go? Tap the Moon!'),
   mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
   vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
-  venus: line('map-venus-open', 'Or do you want to take a side trip? You can go to Venus now, the hottest planet!'),
-  mercury: line('map-mercury-open', 'Or do you want to see the closest planet to the Sun? Tap Mercury!'),
+  venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
+  mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
 }
 
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
@@ -101,7 +107,7 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
   ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
   venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
-  mercury: line('map-mercury-locked', 'Mercury is very hard to reach. Find better fuel on the Moon first!'),
+  mercury: line('map-mercury-locked', 'It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.'),
 }
 
 export const MAP_LINES = {
@@ -110,6 +116,8 @@ export const MAP_LINES = {
   mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
+  // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
+  parker: line('map-parker', 'That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!'),
   real: line('map-real', 'This is how far apart they really are! Space is mostly empty, even in the asteroid belt. The planets are too tiny to see.'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>

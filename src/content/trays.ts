@@ -42,8 +42,8 @@ export const missions: Record<PlaceId, Mission> = {
   },
   // The Sun's pull makes it hard to slow down at Mercury: https://science.nasa.gov/mission/messenger/
   mercury: {
-    tray: { engine: 3, fuel: 2, iceFuel: 1, oxygen: 3, separator: 1, booster: 2, fins: 1, cabin: 1 },
-    answer: rocket(['engine', 'fuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin']),
-    idea: idea('mercury', 'We need a brake at the end! Split off the bottom, and save the ice fuel for the engine on top.'),
+    tray: { engine: 3, fuel: 2, iceFuel: 1, oxygen: 3, separator: 1, sunShield: 1, booster: 2, fins: 1, cabin: 1 },
+    answer: { ...rocket(['engine', 'fuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin']), shield: true },
+    idea: idea('mercury', 'The Sun shield goes on top! Then split off the bottom, and save the ice fuel for a brake at the end.'),
   },
 }

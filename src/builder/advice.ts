@@ -1,5 +1,5 @@
 /** Help for a rocket that does not work yet. */
-import { fly, FUEL_KINDS, type Design, type PartKind, type StackPart } from './rules'
+import { fly, FUEL_KINDS, type Design, type Goal, type PartKind, type StackPart } from './rules'
 import { addPart, type Slot } from './snapping'
 import { leftOf, type Tray } from './tray'
 
@@ -7,13 +7,13 @@ import { leftOf, type Tray } from './tray'
 export type Step = { do: 'add' | 'remove'; kind: PartKind; slot: Slot }
 
 /** The part that the last launch failed for lack of. Null if it needs a better idea, not one more part. */
-export function lacking(d: Design, tray: Tray, need: number): PartKind | null {
-  const wanted = wantedParts(d, need)
+export function lacking(d: Design, tray: Tray, goal: Goal): PartKind | null {
+  const wanted = wantedParts(d, goal)
   return wanted.find((part) => leftOf(tray, d, part) > 0) ?? null
 }
 
-function wantedParts(d: Design, need: number): PartKind[] {
-  switch (fly(d, need).kind) {
+function wantedParts(d: Design, goal: Goal): PartKind[] {
+  switch (fly(d, goal).kind) {
     case 'empty':
     case 'noEngine':
       return ['engine']
@@ -30,6 +30,10 @@ function wantedParts(d: Design, need: number): PartKind[] {
       return ['fins']
     case 'ionStuck':
       return ['separator']
+    case 'tooHot':
+      return ['sunShield']
+    case 'tooDim':
+      return ['solarWings']
     case 'tooWeak':
       return addPart(d, 'engine')?.stack[0] === 'engine' ? ['engine'] : []
     default:
@@ -54,10 +58,13 @@ function stackStep(stack: StackPart[], answer: StackPart[]): Step | null {
   return gap < 0 ? null : { do: 'add', kind: answer[gap], slot: { at: 'stack', index: gap } }
 }
 
+const SIDES = { fins: 'fins', left: 'booster', right: 'booster', wings: 'solarWings', shield: 'sunShield' } as const
+
+/** Takes things off first, because boosters and solar wings need the same space. */
 function sideStep(d: Design, answer: Design): Step | null {
-  for (const at of ['fins', 'left', 'right'] as const) {
-    if (d[at] === answer[at]) continue
-    return { do: answer[at] ? 'add' : 'remove', kind: at === 'fins' ? 'fins' : 'booster', slot: { at } }
-  }
-  return null
+  const sides = Object.keys(SIDES) as (keyof typeof SIDES)[]
+  const extra = sides.find((at) => d[at] && !answer[at])
+  if (extra) return { do: 'remove', kind: SIDES[extra], slot: { at: extra } }
+  const missing = sides.find((at) => !d[at] && answer[at])
+  return missing ? { do: 'add', kind: SIDES[missing], slot: { at: missing } } : null
 }

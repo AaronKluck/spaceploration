@@ -10,7 +10,7 @@ const rocket = (stack: StackPart[], extra: Partial<Design> = {}): Design => ({
   fins: true,
   ...extra,
 })
-const kind = (d: Design, need = NEED.moon) => fly(d, need).kind
+const kind = (d: Design, need = NEED.moon) => fly(d, { need }).kind
 
 /** Every sensible stack that can be built from the given parts. */
 function* everyRocket(parts: StackPart[]): Generator<Design> {
@@ -66,7 +66,7 @@ describe('Mars is a real second step', () => {
     let best = 0
     // Tank order within a stage makes no difference, but trying them all is cheap enough.
     for (const d of everyRocket(['engine', 'fuel', 'oxygen', 'separator'])) {
-      const o = fly(d, NEED.mars)
+      const o = fly(d, { need: NEED.mars })
       if (o.kind === 'ok' || o.kind === 'short') best = Math.max(best, o.range)
     }
     console.log('best range with starting parts:', best.toFixed(2))
@@ -105,6 +105,30 @@ describe('the ion engine', () => {
   it('is only dead weight without a splitter, but a strong rocket still arrives', () => {
     expect(rangeOf(rocket([...lifter, 'ionEngine', 'cabin']))).toBeLessThan(rangeOf(rocket([...lifter, 'cabin'])))
     expect(kind(rocket([...lifter, ...lifter.slice(1), 'ionEngine', 'cabin'], { left: true, right: true }))).toBe('ok')
+  })
+})
+
+describe('close to the Sun', () => {
+  const d = rocket(['engine', 'fuel', 'oxygen', 'fuel', 'oxygen', 'cabin'])
+  it('gets too hot without a shield', () => {
+    expect(fly(d, { need: 2, sun: 'hot' }).kind).toBe('tooHot')
+    expect(fly({ ...d, shield: true }, { need: 2, sun: 'hot' }).kind).toBe('ok')
+  })
+  it('falls short first, if it cannot get that far anyway', () => {
+    expect(fly(d, { need: 9, sun: 'hot' }).kind).toBe('short')
+  })
+})
+
+describe('far from the Sun', () => {
+  const far = { need: 6, sun: 'dim' } as const
+  const d = rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'cabin'])
+  it('needs giant solar wings to run an ion engine', () => {
+    expect(fly(d, { need: 6 }).kind).toBe('ok')
+    expect(fly(d, far).kind).toBe('tooDim')
+    expect(fly({ ...d, wings: true }, far).kind).toBe('ok')
+  })
+  it('does not care about sunlight without an ion engine', () => {
+    expect(fly(rocket(['engine', 'fuel', 'oxygen', 'cabin']), far).kind).toBe('short')
   })
 })
 

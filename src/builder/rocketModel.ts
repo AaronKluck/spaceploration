@@ -20,7 +20,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { once } from '../core/once'
 import { COLORS, drum, paint, solid } from '../world/paint'
 import type { Design, PartKind } from './rules'
-import { HEIGHTS, heightOf, restingPlace, type Slot } from './snapping'
+import { HEIGHTS, restingPlace, type Slot } from './snapping'
 
 const RADIUS = 0.42
 const TANK_COLORS = { fuel: COLORS.red, iceFuel: '#4fbfd6', marsFuel: '#d9580c', oxygen: COLORS.blue }
@@ -200,7 +200,26 @@ function solarWing(side: 1 | -1): Object3D {
   return wing
 }
 
-/** Folds an ion engine's solar wings in (0) or out (1). They make its electricity, so it needs them out to run. */
+/** Wings big enough to work far from the Sun, folded up against both sides of the rocket. */
+function giantWings(): Object3D[] {
+  const TALL = 0.86
+  return ([1, -1] as const).flatMap((side) => {
+    const wing = solid(once('giant-wing', () => new BoxGeometry(3.3, TALL, 0.03).translate(1.65, 0, 0)), solarCells())
+    wing.name = WING
+    wing.position.set(side * 0.56, 0.62, 0)
+    wing.rotation.y = side < 0 ? Math.PI : 0
+    const box = solid(once('wing-box', () => mergeGeometries([
+      new BoxGeometry(0.14, TALL + 0.08, 0.36),
+      new BoxGeometry(0.16, 0.06, 0.1).translate(-0.1, 0.25, 0),
+      new BoxGeometry(0.16, 0.06, 0.1).translate(-0.1, -0.25, 0),
+    ])), metal())
+    box.position.copy(wing.position).setX(side * 0.54)
+    box.rotation.y = wing.rotation.y
+    return [box, wing]
+  })
+}
+
+/** Folds solar wings in (0) or out (1). They make an ion engine's electricity, so it needs them out to run. */
 export function openWings(model: Object3D, open: number): void {
   model.traverse((o) => {
     if (o.name === WING) o.scale.x = 0.03 + 0.97 * open
@@ -254,6 +273,15 @@ export function partModel(kind: PartKind): Group {
         solid(once('b-joint', () => mergeGeometries([drum(0.19, 0.18, 0.24, 0.014), bell(0.08, 0.15, 0.19)])), metal()),
         solid(once('b-red', () => mergeGeometries([drum(0.186, 0.44, 0.58, 0.008), nose(0.18, 1.14, 0.32)])), COLORS.red),
       )
+    case 'sunShield':
+      return g.add(
+        solid(once('shield', () => turned(0.05, 0.2, (t) => 0.62 * Math.cos((t * Math.PI) / 2) ** 0.6)), COLORS.white),
+        solid(once('shield-rim', () => mergeGeometries([hoop(0.615, 0.03, 0.05), drum(0.6, 0.03, 0.06, 0.01), drum(0.2, 0, 0.05, 0.02)])), paint('#e8a93a', 'foil')),
+      )
+    case 'solarWings':
+      g.add(...giantWings())
+      openWings(g, 0)
+      return g
     default:
       return tank(kind)
   }
@@ -289,5 +317,8 @@ export function rocketModel(d: Design): RocketModel {
   if (d.left) place({ at: 'left' }, 'booster')
   if (d.right) place({ at: 'right' }, 'booster')
   if (d.fins) place({ at: 'fins' }, 'fins')
-  return { group, parts, height: Math.max(heightOf(d.stack), d.left || d.right ? HEIGHTS.booster : 0) }
+  if (d.shield) place({ at: 'shield' }, 'sunShield')
+  if (d.wings) place({ at: 'wings' }, 'solarWings')
+  const tops = parts.filter((p) => p.kind !== 'fins').map((p) => p.y + HEIGHTS[p.kind])
+  return { group, parts, height: Math.max(0, ...tops) }
 }

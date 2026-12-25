@@ -1,12 +1,12 @@
-import { ICE, SUN_SHIELD, type Place } from './place'
+import { ICE, type Place } from './place'
 
 export const mercury: Place = {
   id: 'mercury',
   name: 'Mercury',
-  need: 4,
+  need: 3.75,
   face: -20,
-  requires: 'iceFuel',
-  sideTrip: true,
+  requires: ['sunShield'],
+  sun: 'hot',
   // https://science.nasa.gov/mercury/facts/
   welcome: 'Mercury is the closest planet to the Sun! Days are hotter than an oven, and nights are freezing!',
   facts: [
@@ -109,12 +109,13 @@ export const mercury: Place = {
     intro: 'There is real ice on Mercury, hiding under dark dirt. Dig it all up!',
     treasure: ICE,
     twists: ['tough'],
-    reward: SUN_SHIELD,
-    rewardName: 'Sun shield',
+    reward: 'solarWings',
+    rewardName: 'Giant solar wings',
     steps: [
       'The Sun never touched this ice. It stayed frozen because it was in the shade!',
-      'Shade can keep a robot cool too! Now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.',
-      'A real robot named Messenger had a shield like this, and it helped us find the ice. Tap the Sun on the map to hear about another robot!',
+      'But up here, the Sun is super bright! Solar wings catch the light and turn it into electricity.',
+      // https://science.nasa.gov/mission/juno/
+      'Far away from the Sun it gets dim, so you need giant wings! A real robot named Juno took wings like these all the way to Jupiter!',
     ],
     source: 'https://www.nasa.gov/news-release/nasa-spacecraft-achieves-unprecedented-success-studying-mercury/',
   },

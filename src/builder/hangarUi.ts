@@ -4,7 +4,7 @@ import { el, icon } from '../core/dom'
 import { followPress } from '../core/engine'
 import { go } from '../core/router'
 import { lacking } from './advice'
-import { fly, rangeOf, type Design, type PartKind } from './rules'
+import { fly, rangeOf, type Design, type Goal, type PartKind } from './rules'
 import { openSlot } from './snapping'
 import { MOST_STARS } from './stars'
 import { thumbnail } from './thumbnails'
@@ -36,14 +36,14 @@ export class HangarUi {
   private readonly counter = el('div', { class: 'countdown' })
   /** The part that made the last launch fail, until he adds it. */
   private missing: PartKind | null = null
-  private readonly need: number
+  private readonly goal: Goal
 
   constructor(
     target: PlaceId,
     private readonly tray: Tray,
     actions: Actions,
   ) {
-    this.need = places[target].need
+    this.goal = places[target]
     this.buttons = new Map(partsIn(tray).map((kind) => [kind, partButton(kind, actions)]))
     const buttons = el('div', { class: 'tray', label: 'Rocket pieces', role: 'group' }, ...this.buttons.values())
     this.helpButton = el('button', { onclick: actions.help }, 'Help me')
@@ -88,10 +88,10 @@ export class HangarUi {
 
   /** Shows what this rocket can do, and which pieces still fit. */
   refresh(design: Design): void {
-    const range = rangeOf(design)
+    const range = rangeOf(design, this.goal)
     this.fill.style.height = `${Math.min(1, range / RANGE_BAR_TOP) * 100}%`
-    this.fill.classList.toggle('enough', range >= this.need)
-    this.rangeBox.classList.toggle('heavy', fly(design, this.need).kind === 'tooHeavy')
+    this.fill.classList.toggle('enough', range >= this.goal.need)
+    this.rangeBox.classList.toggle('heavy', fly(design, this.goal).kind === 'tooHeavy')
     for (const [kind, button] of this.buttons) {
       const left = leftOf(this.tray, design, kind)
       button.classList.toggle('full', !left || !openSlot(design, kind))
@@ -130,7 +130,7 @@ export class HangarUi {
   }
 
   private lackedBy(design: Design): PartKind | null {
-    return lacking(design, this.tray, this.need)
+    return lacking(design, this.tray, this.goal)
   }
 
   private hint(missing: PartKind | null): void {

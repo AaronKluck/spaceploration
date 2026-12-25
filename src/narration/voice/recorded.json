@@ -864,7 +864,7 @@
     "pitch": 1
   },
   "part-sun-shield": {
-    "text": "That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!",
+    "text": "A Sun shield! We stay cool behind it. A real robot named Messenger had one too, when it flew to Mercury.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -876,19 +876,19 @@
     "pitch": 1
   },
   "hangar-mercury": {
-    "text": "Mercury is tricky! The Sun pulls us in faster and faster. How can we slow down at the end?",
+    "text": "Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "map-mercury-open": {
-    "text": "Or do you want to see the closest planet to the Sun? Tap Mercury!",
+    "text": "You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "map-mercury-locked": {
-    "text": "Mercury is very hard to reach. Find better fuel on the Moon first!",
+    "text": "It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -978,19 +978,19 @@
     "pitch": 1
   },
   "dig-mercury-2": {
-    "text": "Shade can keep a robot cool too! Now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.",
+    "text": "But up here, the Sun is super bright! Solar wings catch the light and turn it into electricity.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-mercury-3": {
-    "text": "A real robot named Messenger had a shield like this, and it helped us find the ice. Tap the Sun on the map to hear about another robot!",
+    "text": "Far away from the Sun it gets dim, so you need giant wings! A real robot named Juno took wings like these all the way to Jupiter!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "idea-mercury": {
-    "text": "We need a brake at the end! Split off the bottom, and save the ice fuel for the engine on top.",
+    "text": "The Sun shield goes on top! Then split off the bottom, and save the ice fuel for a brake at the end.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1014,7 +1014,7 @@
     "pitch": 1
   },
   "map-venus-open": {
-    "text": "Or do you want to take a side trip? You can go to Venus now, the hottest planet!",
+    "text": "You can fly to Venus now, the hottest planet of all! Tap Venus!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1122,19 +1122,43 @@
     "pitch": 1
   },
   "dig-venus-2": {
-    "text": "It is too hot to stay on the ground. So your robot floats up in a balloon, and takes the crystals along!",
+    "text": "Phew, it is hot here! So now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "dig-venus-3": {
-    "text": "Real balloons floated high above Venus too, where it is not so hot. Look for your balloon on the map!",
+    "text": "Your robot floats up in a balloon to bring it to you. Real balloons flew above Venus too! Look for yours on the map.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "idea-venus": {
     "text": "Ice fuel takes us farther than red fuel. Every tank is heavy, so pick only the best!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "part-solar-wings": {
+    "text": "Giant solar wings! They catch sunlight and make electricity, even where the Sun looks small.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-toohot": {
+    "text": "Ouch, hot, hot, hot! We got too close to the Sun. Put a Sun shield on top!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-toodim": {
+    "text": "The ion engine fell asleep! It needs more sunlight out here. Add giant solar wings!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-parker": {
+    "text": "That’s the Sun! A real robot named Parker flew closer to it than anything else ever has. It hides behind a shield too!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

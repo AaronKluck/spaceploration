@@ -5,7 +5,7 @@ export const mars: Place = {
   name: 'Mars',
   need: 4.4,
   face: -95,
-  requires: 'iceFuel',
+  requires: ['iceFuel'],
   // https://science.nasa.gov/mars/facts/
   welcome: 'Welcome to Mars, the red planet! It looks red because its dirt is rusty!',
   facts: [

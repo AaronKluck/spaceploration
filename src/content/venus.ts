@@ -1,12 +1,11 @@
-import { CLOUD_BALLOON, type Place } from './place'
+import type { Place } from './place'
 
 export const venus: Place = {
   id: 'venus',
   name: 'Venus',
   need: 4.2,
   face: -80,
-  requires: 'iceFuel',
-  sideTrip: true,
+  requires: ['iceFuel'],
   // https://science.nasa.gov/venus/venus-facts/
   welcome: 'Welcome to Venus! It is the hottest planet of all, even hotter than Mercury. But where is the ground? What is hiding under those clouds?',
   facts: [
@@ -103,12 +102,12 @@ export const venus: Place = {
     intro: 'There could be green crystals in the old lava here! Help your robot find them.',
     treasure: { name: 'crystals', color: '#8fe05a', glow: '#2f7a1c', clue: '#b4ec86' },
     twists: ['boom'],
-    reward: CLOUD_BALLOON,
-    rewardName: 'Cloud balloon',
+    reward: 'sunShield',
+    rewardName: 'Sun shield',
     steps: [
       'These crystals come from hot lava. If they are still green, a volcano could have erupted not long ago!',
-      'It is too hot to stay on the ground. So your robot floats up in a balloon, and takes the crystals along!',
-      'Real balloons floated high above Venus too, where it is not so hot. Look for your balloon on the map!',
+      'Phew, it is hot here! So now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.',
+      'Your robot floats up in a balloon to bring it to you. Real balloons flew above Venus too! Look for yours on the map.',
     ],
     source: 'https://www.jpl.nasa.gov/news/jpls-venus-aerial-robotic-balloon-prototype-aces-test-flights/',
   },

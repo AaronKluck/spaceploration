@@ -1,13 +1,13 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
 import { LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
-import { CLOUD_BALLOON, FUEL_STOP, SUN_SHIELD } from '../content/place'
+import { FUEL_STOP } from '../content/place'
 import { places, type PlaceId } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
-import { hush, quiet, say, type Line } from '../narration/narrator'
+import { hush, quiet, say } from '../narration/narrator'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
@@ -17,7 +17,7 @@ import { Belt } from './belt'
 import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
 import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
-import { canVisit, isPlace, nextPlace, sideTrip, startFor } from './goals'
+import { canVisit, finished, isPlace, nextPlaces, startFor } from './goals'
 import { RealScale } from './realScale'
 import { sunShield } from './sunShield'
 import { flightPath, Trip } from './trip'
@@ -63,7 +63,7 @@ export function map(travelTo?: PlaceId): Screen {
   const belt = new Belt()
   scene.add(extras.group, belt.rocks, puffs.mesh)
 
-  const goal = nextPlace()
+  const next = nextPlaces()
   // A tall screen has room above and below, so spread the worlds out that way.
   const spread = new Vector3(1, innerHeight > innerWidth ? 3 : 1, 1)
   const bodies = BODIES.map((body) => {
@@ -72,13 +72,13 @@ export function map(travelTo?: PlaceId): Screen {
     ball.rotation.y = body.turn
     scene.add(group)
     const pin = makePin(body, () => choose(body.id))
-    pin.classList.toggle('hint', body.id === goal)
+    pin.classList.toggle('hint', next.some((id) => id === body.id))
     return { ...body, easy: body.easy.clone().multiply(spread), group, ball, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
-  if (save.earned.includes(CLOUD_BALLOON)) find('venus').ball.add(cloudBalloon())
-  if (save.earned.includes(SUN_SHIELD)) find('mercury').group.add(sunShield())
+  if (finished('venus')) find('venus').ball.add(cloudBalloon())
+  if (finished('mercury')) find('mercury').group.add(sunShield())
 
   let view: View = 'easy'
   let morph = 0
@@ -120,7 +120,7 @@ export function map(travelTo?: PlaceId): Screen {
     if (choice.isOpen) choice.close()
     if (!isPlace(id)) {
       play('tap')
-      if (id === 'sun' && save.earned.includes(SUN_SHIELD)) return say(PART_INFO.sunShield.about)
+      if (id === 'sun' && save.earned.includes('sunShield')) return say(MAP_LINES.parker)
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
     }
     if (canVisit(id)) {
@@ -150,12 +150,13 @@ export function map(travelTo?: PlaceId): Screen {
   }
 
   function sayWhereNext(): void {
-    const next = goal ? NEXT_LINES[goal] : PART_INFO.fuelStop.about
-    const detour = sideTrip()
-    const suggest = (line: Line) => !choice.isOpen && say(line)
-    later(500, () => suggest(next))
-    // Let the first line finish.
-    if (detour) later(2500 + next.text.length * 75, () => suggest(NEXT_LINES[detour]))
+    const lines = next.length ? next.map((id) => NEXT_LINES[id]) : [PART_INFO.fuelStop.about]
+    let wait = 500
+    for (const line of lines) {
+      later(wait, () => !choice.isOpen && say(line))
+      // Let each line finish.
+      wait += 2000 + line.text.length * 75
+    }
   }
 
   function arrive(): void {
