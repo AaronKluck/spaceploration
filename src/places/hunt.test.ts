@@ -83,8 +83,9 @@ describe('the rules', () => {
     expect(hunt.film).toBe(FILM - 1)
   })
   it('says hot, warm or cold', () => {
-    const { lat, lon, size } = facts[0].clue.where[0]
-    const past = (degrees: number) => new Hunt(facts).snap(latLon(lat - size - degrees, lon))
+    const small = facts.find((f) => f.clue.where.length === 1)!
+    const [{ lat, lon, size }] = small.clue.where
+    const past = (degrees: number) => new Hunt([small]).snap(latLon(lat - size - degrees, lon))
     expect([past(10), past(40), past(80)]).toEqual(['hot', 'warm', 'cold'])
   })
   it('a lost round starts over with more film', () => {

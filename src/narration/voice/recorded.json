@@ -210,13 +210,13 @@
     "pitch": 1
   },
   "welcome-moon": {
-    "text": "You made it to the Moon! Tap the spots to explore. Then land!",
+    "text": "You made it to the Moon! This is the far side. We never see it from Earth!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "moon-craters": {
-    "text": "Crash! Space rocks smashed into the Moon and made all these craters.",
+    "text": "Crash! A space rock smashed into the Moon here. Bright pieces flew out and made these long lines.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -282,7 +282,7 @@
     "pitch": 1
   },
   "welcome-mars": {
-    "text": "Welcome to Mars, the red planet! Tap the spots to explore. Then land!",
+    "text": "Welcome to Mars, the red planet! It looks red because its dirt is rusty!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -300,7 +300,7 @@
     "pitch": 1
   },
   "mars-rover": {
-    "text": "A robot named Perseverance came here to look for signs of tiny living things from long ago. This crater used to be a lake!",
+    "text": "Long ago, a river ran into this crater and made a lake! A robot named Perseverance came here to look for signs of tiny living things.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -576,7 +576,7 @@
     "pitch": 1
   },
   "hunt-won": {
-    "text": "You did it! You took every picture. Look, a secret spot opened up. Tap it!",
+    "text": "You did it! You took every picture. Look, something new popped up. Tap it!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -643,6 +643,60 @@
   },
   "part-fuel-stop": {
     "text": "Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "moon-rings": {
+    "text": "A giant space rock crashed here! The broken rock may have sloshed around like water, and then stopped in rings.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-moon-lava": {
+    "text": "Find the big, dark patches! They are on the side we can see from Earth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-moon-craters": {
+    "text": "Find a crater with bright lines shooting out of it, like a firework!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-moon-rings": {
+    "text": "Find a giant bullseye! It has rings inside of rings.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-moon-ice": {
+    "text": "Find some craters that are black inside. The Sun never shines in there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mars-olympus": {
+    "text": "Mars has giant volcanoes with holes on top. Take a picture of the biggest one!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mars-canyon": {
+    "text": "Find a long, deep canyon. It looks like a giant crack!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mars-ice": {
+    "text": "Look at the very bottom of Mars. Find the white part!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mars-rover": {
+    "text": "Find a dry river that runs into a crater. A real robot landed there!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

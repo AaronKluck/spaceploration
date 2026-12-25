@@ -84,7 +84,7 @@ export const HUNT_LINES = {
   warm: line('hunt-warm', 'Warm! It is not far from here.'),
   cold: line('hunt-cold', 'Ooh, chilly! Try a different side.'),
   lost: line('hunt-lost', 'Oops! No more film. We have too many pictures of plain old rocks! Here is a bigger roll. Try again!'),
-  won: line('hunt-won', 'You did it! You took every picture. Look, a secret spot opened up. Tap it!'),
+  won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 
 export const LAND_LINES = {

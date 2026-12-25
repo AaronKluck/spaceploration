@@ -6,7 +6,8 @@ export const mars: Place = {
   need: 4.4,
   face: -95,
   requires: 'iceFuel',
-  welcome: 'Welcome to Mars, the red planet! Tap the spots to explore. Then land!',
+  // https://science.nasa.gov/mars/facts/
+  welcome: 'Welcome to Mars, the red planet! It looks red because its dirt is rusty!',
   facts: [
     {
       id: 'mars-olympus',
@@ -16,6 +17,11 @@ export const mars: Place = {
       level: 'known',
       text: 'This is the biggest volcano of all the planets. It makes Mount Everest look small!',
       source: 'https://science.nasa.gov/mars/facts/',
+      clue: {
+        text: 'Mars has giant volcanoes with holes on top. Take a picture of the biggest one!',
+        sketch: 'M4 82L36 30H64L96 82zM36 30q14 10 28 0',
+        where: [{ lat: 19, lon: -134, size: 16 }],
+      },
     },
     {
       id: 'mars-canyon',
@@ -25,6 +31,29 @@ export const mars: Place = {
       level: 'known',
       text: 'This canyon is so long it would stretch from California all the way to New York!',
       source: 'https://science.nasa.gov/mars/facts/',
+      clue: {
+        text: 'Find a long, deep canyon. It looks like a giant crack!',
+        sketch: 'M4 40Q26 30 44 44T96 46M4 54Q26 48 44 60T96 60',
+        where: [
+          { lat: -8, lon: -84, size: 12 },
+          { lat: -10, lon: -68, size: 13 },
+          { lat: -12, lon: -50, size: 12 },
+        ],
+      },
+    },
+    {
+      id: 'mars-ice',
+      title: 'Frozen air',
+      lat: -80,
+      lon: 15,
+      level: 'known',
+      text: 'It gets so cold here that some of the air freezes! It turns into dry ice.',
+      source: 'https://www.jpl.nasa.gov/images/pia21216-the-coolest-landscape-on-mars-or-earth/',
+      clue: {
+        text: 'Look at the very bottom of Mars. Find the white part!',
+        sketch: 'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M19 78q10 -10 20 -3t22 -2t20 5',
+        where: [{ lat: -86, lon: 15, size: 17 }],
+      },
     },
     {
       id: 'mars-rover',
@@ -32,8 +61,13 @@ export const mars: Place = {
       lat: 18.4,
       lon: 77.6,
       level: 'known',
-      text: 'A robot named Perseverance came here to look for signs of tiny living things from long ago. This crater used to be a lake!',
-      source: 'https://science.nasa.gov/mission/mars-2020-perseverance/',
+      text: 'Long ago, a river ran into this crater and made a lake! A robot named Perseverance came here to look for signs of tiny living things.',
+      source: 'https://www.jpl.nasa.gov/news/nasas-perseverance-rover-deciphers-ancient-history-of-martian-lake/',
+      clue: {
+        text: 'Find a dry river that runs into a crater. A real robot landed there!',
+        sketch: 'M4 34q12 -16 22 0t22 6M46 58a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M49 44L64 48M49 44L58 60',
+        where: [{ lat: 18.4, lon: 76, size: 16 }],
+      },
     },
     {
       id: 'mars-ocean',
@@ -44,15 +78,6 @@ export const mars: Place = {
       text: 'There could have been a big ocean here, long, long ago. Now it is all dry.',
       source:
         'https://www.nasa.gov/news-release/nasa-research-suggests-mars-once-had-more-water-than-earths-arctic-ocean/',
-    },
-    {
-      id: 'mars-ice',
-      title: 'Frozen air',
-      lat: -80,
-      lon: 15,
-      level: 'known',
-      text: 'It gets so cold here that some of the air freezes! It turns into dry ice.',
-      source: 'https://www.jpl.nasa.gov/images/pia21216-the-coolest-landscape-on-mars-or-earth/',
     },
   ],
   world: {
