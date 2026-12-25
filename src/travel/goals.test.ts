@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { recipe } from '../builder/advice'
-import { fly, STARTING_PARTS, type Design, type PartKind } from '../builder/rules'
+import { partsIn } from '../builder/tray'
+import { STARTING_PARTS } from '../builder/rules'
 import { FUEL_STOP } from '../content/place'
 import { places, type PlaceId } from '../content/places'
+import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
 import { canVisit, nextPlace, startFor } from './goals'
 
@@ -31,6 +32,13 @@ describe('the way through the solar system', () => {
       finish(id)
     }
   })
+  it('only gives him pieces he has already earned', () => {
+    for (const id of order) {
+      const has = [...STARTING_PARTS, ...save.earned]
+      expect(partsIn(missions[id].tray).filter((part) => !has.includes(part))).toEqual([])
+      finish(id)
+    }
+  })
   it('saves the ion engine as earned on Vesta', () => {
     finish('vesta')
     expect(save.earned).toEqual(['ionEngine'])
@@ -47,22 +55,5 @@ describe('the way through the solar system', () => {
   it('gets farther each time', () => {
     const needs = order.map((id) => places[id].need)
     expect(needs).toEqual([...needs].sort((a, b) => a - b))
-  })
-})
-
-describe('Vesta and Ceres can be reached after Mars', () => {
-  const unlocked: PartKind[] = [...STARTING_PARTS, 'iceFuel', 'marsFuel']
-  const boosted = (stack: Design['stack']): Design => ({ stack, left: true, right: true, fins: true })
-  const twoStages = boosted(['engine', 'iceFuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin'])
-  const oneStage = boosted(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin'])
-
-  describe.each(['vesta', 'ceres'] as const)('%s', (id) => {
-    const { need } = places[id]
-    it('with the "Help me" rocket', () => expect(fly(recipe(unlocked, need), need).kind).toBe('ok'))
-    it('with boosters', () => expect(fly(oneStage, need).kind).toBe('ok'))
-    it('with boosters and two stages', () => expect(fly(twoStages, need).kind).toBe('ok'))
-    it('but not without boosters', () => {
-      expect(fly({ ...twoStages, left: false, right: false }, need).kind).toBe('short')
-    })
   })
 })

@@ -151,13 +151,20 @@ export class Debris {
   }
 }
 
-/** Fire from an engine, pointing down from y = 0. */
+/** Fire from an engine, or the thin blue glow of an ion engine, pointing down from y = 0. */
 export class Flame {
   readonly group = new Group()
 
-  constructor(size = 1) {
-    // A wide orange plume with a small white-hot one inside.
-    this.group.add(plume(0.3, 1.5, '#ff5a0a', '#ffb52e', 1.1), plume(0.17, 0.85, '#ffc24a', '#fff6e0', 1.7))
+  constructor(
+    size = 1,
+    readonly kind: 'fire' | 'ion' = 'fire',
+  ) {
+    if (kind === 'fire') {
+      // A wide orange plume with a small white-hot one inside.
+      this.group.add(plume(0.3, 1.5, '#ff5a0a', '#ffb52e', 1.1), plume(0.17, 0.85, '#ffc24a', '#fff6e0', 1.7))
+    } else {
+      this.group.add(plume(0.2, 1.7, '#0a35ff', '#1f6bff', 1), plume(0.1, 1.2, '#1a5cff', '#6fb4ff', 1))
+    }
     this.group.scale.setScalar(size)
     this.power(0)
   }
@@ -165,7 +172,8 @@ export class Flame {
   /** 0 is off, 1 is full. Call every frame while burning. */
   power(level: number): void {
     this.group.visible = level > 0.02
-    for (const cone of this.group.children) cone.scale.set(1, level * (0.85 + Math.random() * 0.3), 1)
+    // Fire flickers. An ion engine is perfectly steady.
+    for (const cone of this.group.children) cone.scale.set(1, level * (this.kind === 'ion' ? 1 : 0.85 + Math.random() * 0.3), 1)
   }
 }
 

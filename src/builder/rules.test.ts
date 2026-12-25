@@ -28,6 +28,7 @@ describe('ways to fail', () => {
     ['empty', rocket([], { fins: false })],
     ['noCabin', rocket(['engine', 'fuel', 'oxygen'])],
     ['noEngine', rocket(['fuel', 'oxygen', 'cabin'])],
+    ['noEngine', rocket(['separator', 'engine', 'fuel', 'oxygen', 'cabin'], { left: true, right: true })],
     ['noFuel', rocket(['engine', 'oxygen', 'cabin'])],
     ['noOxygen', rocket(['engine', 'fuel', 'cabin'])],
     ['hotSeat', rocket(['fuel', 'oxygen', 'engine', 'cabin'])],
@@ -35,6 +36,10 @@ describe('ways to fail', () => {
     ['lopsided', rocket(['engine', 'fuel', 'oxygen', 'cabin'], { left: true })],
     ['wobbly', rocket(['engine', 'fuel', 'oxygen', 'cabin'], { fins: false })],
     ['short', rocket(['engine', 'fuel', 'oxygen', 'cabin'])],
+    ['tooWeak', rocket(['ionEngine', 'cabin'])],
+    ['tooWeak', rocket(['ionEngine', 'fuel', 'oxygen', 'cabin'])],
+    ['tooWeak', rocket(['ionEngine', 'cabin'], { left: true, right: true })],
+    ['ionStuck', rocket(['engine', 'fuel', 'oxygen', 'ionEngine', 'cabin'])],
   ])('%s', (expected, design) => expect(kind(design)).toBe(expected))
 })
 
@@ -75,6 +80,31 @@ describe('Mars is a real second step', () => {
   it('can be reached with ice fuel and two stages', () => {
     const d = rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin'])
     expect(kind(d, NEED.mars)).toBe('ok')
+  })
+})
+
+describe('the ion engine', () => {
+  const lifter: StackPart[] = ['engine', 'fuel', 'oxygen']
+  const onTop = rocket([...lifter, 'separator', 'ionEngine', 'cabin'])
+  it('goes farther than any other rocket, once a normal stage has lifted it', () => {
+    const best = rocket(['engine', ...Array<StackPart>(4).fill('iceFuel'), ...Array<StackPart>(4).fill('oxygen'), 'cabin'], {
+      left: true,
+      right: true,
+    })
+    expect(rangeOf(onTop)).toBeGreaterThan(1.2 * rangeOf(best))
+    expect(kind(onTop, NEED.mars)).toBe('ok')
+  })
+  it('gets nowhere from the pad', () => {
+    expect(rangeOf(rocket(['ionEngine', 'cabin']))).toBe(0)
+  })
+  it('gets no farther on boosters alone', () => {
+    const d = rocket(['ionEngine', 'cabin'], { left: true, right: true })
+    expect(kind(d)).toBe('tooWeak')
+    expect(rangeOf(d)).toBeLessThan(NEED.moon)
+  })
+  it('is only dead weight without a splitter, but a strong rocket still arrives', () => {
+    expect(rangeOf(rocket([...lifter, 'ionEngine', 'cabin']))).toBeLessThan(rangeOf(rocket([...lifter, 'cabin'])))
+    expect(kind(rocket([...lifter, ...lifter.slice(1), 'ionEngine', 'cabin'], { left: true, right: true }))).toBe('ok')
   })
 })
 
