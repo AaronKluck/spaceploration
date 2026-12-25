@@ -1,6 +1,6 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { ALMOST_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
-import { FUEL_STOP } from '../content/place'
+import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
+import { FUEL_STOP, MELT_PROBE } from '../content/place'
 import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
@@ -18,6 +18,7 @@ import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } 
 import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
 import { canVisit, finished, isPlace, missing, nextPlaces, startFor } from './goals'
+import { meltProbe } from './meltProbe'
 import { RealMap } from './realMap'
 import { RealScale } from './realScale'
 import { sunShield } from './sunShield'
@@ -85,6 +86,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
+  if (save.earned.includes(MELT_PROBE)) find('europa').group.add(meltProbe())
   if (finished('venus')) find('venus').ball.add(cloudBalloon())
   if (finished('mercury')) find('mercury').group.add(sunShield())
 
@@ -168,7 +170,9 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   /** Moons are a short hop from their planet, so they do not need a new rocket. */
   function setOff(id: PlaceId): void {
     const visited = save.visited.includes(id)
-    if (isMoon(id)) go(visited ? { name: 'place', id } : { name: 'map', travelTo: id })
+    // Up close to a planet with a prize to win, he goes right back to it.
+    if (id === cluster && !finished(id)) go({ name: 'place', id })
+    else if (isMoon(id)) go(visited ? { name: 'place', id } : { name: 'map', travelTo: id })
     else if (visited) offerVisit(id)
     else go({ name: 'hangar', target: id })
   }
@@ -192,13 +196,17 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   }
 
   function closeLine(): Line {
-    const goal = next.find((id) => clusterOf(id) === cluster)
+    const goal = next.find((id) => id === cluster || clusterOf(id) === cluster)
     return (goal && CLOSE_LINES[goal]) ?? (cluster === 'belt' ? MAP_LINES.belt : MAP_LINES.moons)
   }
 
   function whereNext(): Line[] {
     if (view === 'close') return [closeLine()]
-    return next.length ? next.flatMap((id) => NEXT_LINES[id] ?? []) : [PART_INFO.slingshot.about]
+    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [PART_INFO.slingshot.about]
+  }
+
+  function goalLine(id: PlaceId): Line | undefined {
+    return (save.visited.includes(id) && BACK_LINES[id]) || NEXT_LINES[id]
   }
 
   function sayWhereNext(): void {

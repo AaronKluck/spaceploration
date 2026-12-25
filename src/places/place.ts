@@ -199,6 +199,7 @@ export function placeScreen(id: PlaceId): Screen {
 
   /** He has done everything here, so the map comes first now. He can still stay and play again. */
   const done = !!place.puzzle && finished(id)
+  const exploreLine = hasGround(place) ? MAP_LINES.explore : MAP_LINES.exploreMoons
   const button = (words: string, route: Route, big = true) => el('button', { class: big ? 'big go' : '', onclick: () => go(route) }, words)
 
   function nextButtons(): (Node | false | undefined)[] {
@@ -206,7 +207,7 @@ export function placeScreen(id: PlaceId): Screen {
     if (!hasGround(place)) {
       return [
         words && button(done ? words.again : words.first, { name: 'puzzle', id }, !done),
-        membersOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id }),
+        membersOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id }, done || !words),
       ]
     }
     return [
@@ -225,10 +226,11 @@ export function placeScreen(id: PlaceId): Screen {
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: clusterOf(id) }) }, icon('back')),
     el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
     card.root,
-    el('div', { class: done ? 'corner done' : 'corner' }, ...nextButtons()),
+    // Without ground, there are two buttons from the start.
+    el('div', { class: done || !hasGround(place) ? 'corner done' : 'corner' }, ...nextButtons()),
   )
   showSpots()
-  later(500, () => !card.isOpen && !started && say(done ? MAP_LINES.explore : placeLines(id).welcome))
+  later(500, () => !card.isOpen && !started && say(done ? exploreLine : placeLines(id).welcome))
 
   return {
     scene: globe.scene,

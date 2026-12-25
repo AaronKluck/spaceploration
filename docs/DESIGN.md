@@ -100,7 +100,7 @@ Failed launches never destroy a design. He gets it back immediately.
 - Tap a destination. The camera follows the rocket there in 5 to 10 seconds, skippable.
 - At the planet: drag to spin, tap glowing hotspots. Three to five per place, chosen for wow.
 - Each place has one activity that earns something.
-- A planet with no ground, such as Jupiter, has everything except landing and digging. Its big button leads to its moons.
+- A planet with no ground, such as Jupiter, has everything except landing and digging. Its buttons lead to its puzzle and its moons.
 - Moons skip the hangar: he hops over from their planet. One moon is on the main path (Europa), and the others are side trips.
 - A visit adds a card to his collection. For real places, the card shows an actual photo.
 
@@ -131,8 +131,28 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Rover route (being built) | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
 | Mirrors (being built) | Mercury, instead of digging | Some craters there never see the Sun |
 | Balloon ride (being built) | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
-| Slingshot (being built) | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
+| Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
+
+**The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row, and each one shows one thing:
+
+| Ring | What it shows |
+|---|---|
+| 1 | Gravity bends the path a little, even far away |
+| 2 | A close pass bends it more |
+| 3 | A soft throw bends it the most. No hard throw can turn that far |
+| 4 | Two moons are in the way, and the next planet waits behind the ring |
+
+- He starts with 5 probes, and every ring gives him 3 more. When they run out, he goes back to the first ring with one more probe.
+- White dots show only the start of the path. Orange dots show his whole last throw, and an orange circle shows how far he had pulled. A lost round keeps them, so he can copy what worked (green).
+- A meter on the side fills up as he pulls, because a farther pull throws harder. A mark on it shows his last pull, orange or green like the dots.
+- After every miss at a ring, the ring grows and the white dots reach a bit farther.
+- A throw straight at a ring always misses. Each miss says why: it turned too much, or not enough.
+- The picture moves along with the planet, so a pass only bends the path. The extra speed of a real slingshot comes from the planet's trip around the Sun, and the prize story says so.
+- On a tall screen the whole board is turned, so he pulls down and throws up.
+- The levels are in `src/minigames/slingLevels.ts`, and half of them are dealt upside down. `sling.test.ts` plays them: a player who learns from the last path always wins, random throws win about 1% of rounds, and throwing straight at the rings never wins.
+
+It earns the gravity slingshot. Europa's digging earns an ice-melting robot, which then stands on Europa on the map. NASA only studies such robots so far, and the game says so.
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 
@@ -147,7 +167,7 @@ Test it with two pretend players: one that follows the clues should always be ab
 
 ### Two maps
 
-- **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own.
+- **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own. While he still has to win Jupiter's prize, Jupiter bounces up close too, and tapping it there leads straight back to it.
 - **Real map:** true sizes and distances. One button smoothly morphs between them, and the planets shrink to specks.
 
 The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling or tapping the arrows. The planets are too tiny to see there, so each gets a circle with a zoomed-in picture of it (`src/travel/closeUps.ts`) and a name with a line to it. Names move out of each other's way (`src/travel/spread.ts`). Under each name is how long a real robot took to fly there, such as 7 months to Mars. Past Pluto, Heart says that the next star is over 70,000 years away at Voyager 1's speed. That is the reason he needs a warp drive. Our Moon only shows up after zooming in on Earth.

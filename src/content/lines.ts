@@ -5,7 +5,7 @@ import type { PlaceId, RocketGoal } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
+type KeepsakeKind = 'fuelStop' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
@@ -39,6 +39,7 @@ export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Li
     name: 'Gravity slingshot',
     about: line('part-slingshot', 'You know the gravity slingshot! One day, Jupiter can throw us all the way to Saturn. Where do you want to go now?'),
   },
+  meltProbe: { name: 'Ice-melting robot' },
   sulfurBricks: { name: 'Sulfur bricks' },
   iceRadar: { name: 'Ice radar' },
   moonBase: { name: 'Moon base' },
@@ -107,15 +108,22 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap it!'),
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!'),
   jupiter: line('map-jupiter-open', 'You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!'),
-  europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. We can land there! Tap Jupiter to find it!'),
+  europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap Jupiter to find it!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
+}
+
+/** Said instead when he has been there, but still has to win its prize. */
+export const BACK_LINES: Partial<Record<PlaceId, Line>> = {
+  jupiter: line('map-jupiter-back', 'Jupiter has something new to try! Can you throw a probe with its gravity? Tap Jupiter!'),
 }
 
 /** Said up close instead, when he can go here next. */
 export const CLOSE_LINES: Partial<Record<PlaceId, Line>> = {
   vesta: line('map-vesta-close', 'Here is the asteroid belt! Tap Vesta!'),
   ceres: line('map-ceres-close', 'You have an ion engine! Now you can reach Ceres. Tap it!'),
+  // Moons are open too, while he still has to win the prize here.
+  jupiter: line('map-jupiter-close', 'Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!'),
 }
 
 const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
@@ -143,6 +151,7 @@ export const ALMOST_LINES: Partial<Record<PartKind | 'fuelStop', Line>> = {
 
 export const MAP_LINES = {
   explore: line('place-explore', 'Look around as long as you like! When you are ready to go, tap “Where next?”'),
+  exploreMoons: line('place-explore-moons', 'Look around as long as you like! When you are ready to go, tap “Visit a moon!”'),
   visited: line('map-visited', 'You have been here before! Do you want to visit, or build a rocket?'),
   mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
@@ -190,4 +199,21 @@ export const DIG_LINES = {
   gas: line('dig-gas', 'Careful! Blocks that puff gas drain your battery. Dig around those!'),
   whoosh: line('dig-whoosh', 'Whoosh! The gas drained your battery and blew dirt back in!'),
   empty: line('dig-empty', 'Uh-oh! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!'),
+} satisfies Record<string, Line>
+
+/** The slingshot puzzle. It works at any big planet, so these never say its name. */
+export const SLING_LINES = {
+  far: line('sling-far', 'Pull back anywhere, and let go! The farther you pull, the harder it throws. Get the probe through the yellow ring!'),
+  close: line('sling-close', 'You did it! The next ring needs a bigger turn. What happens if you fly closer to the planet?'),
+  soft: line('sling-soft', 'Great shot! Now the ring is way around the corner. What happens if you only pull a little?'),
+  onward: line('sling-onward', 'Wow! Last one! Slip past the moons, and fly on to the next planet!'),
+  tap: line('sling-tap', 'Hold on, and pull back like a slingshot. The farther you pull, the harder it throws!'),
+  planet: line('sling-planet', 'Sploosh! Right into the clouds! Stay a bit farther away.'),
+  moon: line('sling-moon', 'Bonk! That moon was in the way.'),
+  tooMuch: line('sling-too-much', 'Whoops, it turned too much! Try flying a bit farther from the planet.'),
+  tooLittle: line('sling-too-little', 'Whee! It didn’t turn enough. Fly closer to the planet, or pull less.'),
+  around: line('sling-around', 'Round and round it goes! Now it is a tiny moon. Try a bigger pull!'),
+  dots: line('sling-dots', 'See the orange dots? That was your last throw. Now change it just a little!'),
+  empty: line('sling-empty', 'Uh-oh, no more probes! Here is a bigger box, and bigger rings. Try again!'),
+  again: line('sling-again', 'The green dots show what worked before. Can you do it again?'),
 } satisfies Record<string, Line>
