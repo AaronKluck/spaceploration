@@ -12,7 +12,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three'
-import { AU, BELT_AU, EARTH_REAL, MARS_AU, MOON_DISTANCE, real, SUN_X } from './bodies'
+import { AU, BELT_AU, EARTH_REAL, MARS_AU, MOON_DISTANCE, real, SUN_X, VENUS_AU } from './bodies'
 
 const EARTHS = 30
 
@@ -21,7 +21,7 @@ export class RealScale {
   readonly group = new Group()
   private readonly orbitPaint = new LineBasicMaterial({ color: '#a99be0', transparent: true, opacity: 0 })
   private readonly rowPaint = new MeshBasicMaterial({ color: '#8fc4ff', transparent: true, opacity: 0 })
-  private readonly orbits = [orbit(AU, this.orbitPaint), orbit(AU * MARS_AU, this.orbitPaint)]
+  private readonly orbits = [orbit(AU, this.orbitPaint), orbit(AU * MARS_AU, this.orbitPaint), orbit(AU * VENUS_AU, this.orbitPaint)]
   // Not rocks: the real ones are far too small and far apart to see.
   private readonly beltPaint = new MeshBasicMaterial({ color: '#c9a77a', transparent: true, opacity: 0, side: DoubleSide, depthWrite: false })
   private readonly belt = new Mesh(new RingGeometry(AU * BELT_AU.from, AU * BELT_AU.to, 160).rotateX(Math.PI / 2), this.beltPaint)

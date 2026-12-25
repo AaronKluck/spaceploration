@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres), in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres), plus a side trip to Venus, in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -33,7 +33,9 @@ A session should feel complete in 10 to 15 minutes.
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there.
 
-Mercury and Venus are optional side trips that open with stage 2.
+Mercury and Venus are optional side trips that open with stage 2. The map mentions an open side trip until he has been there.
+
+Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands and digs there, because no person could survive (`explorer: 'robot'` in the place file). It earns a balloon that floats around Venus on the map.
 
 ## Rocket builder
 
@@ -77,8 +79,8 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Twist | What happens | Good for |
 |---|---|---|
 | `tough` | One layer of hard rock takes two taps | Mars, and anywhere rocky or frozen hard |
-| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids |
-| `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could |
+| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids, Venus |
+| `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
 
 | Type | Examples |
 |---|---|

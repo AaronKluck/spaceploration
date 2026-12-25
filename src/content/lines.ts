@@ -5,7 +5,7 @@ import type { PlaceId } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'ionEngine' | 'fuelStop', { name: string; about: Line }> = {
+export const PART_INFO: Record<PartKind | 'ionEngine' | 'fuelStop' | 'cloudBalloon', { name: string; about: Line }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
@@ -26,6 +26,10 @@ export const PART_INFO: Record<PartKind | 'ionEngine' | 'fuelStop', { name: stri
     name: 'Fuel stop',
     about: line('part-fuel-stop', 'Your fuel stop is ready! Soon we can fill up on Ceres, and fly even farther. Where do you want to go now?'),
   },
+  cloudBalloon: {
+    name: 'Cloud balloon',
+    about: line('part-cloud-balloon', 'Your balloon! It floats high above Venus, with your robot inside.'),
+  },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -45,6 +49,7 @@ export const SHORT_LINES: Record<PlaceId, Line> = {
   mars: line('short-mars', 'So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!'),
   vesta: line('short-vesta', 'So close! Vesta is past Mars. Use two ice fuels, two oxygens, and a booster on each side!'),
   ceres: line('short-ceres', 'So close! Ceres is even farther than Vesta. Use lots of ice fuel and oxygen, and a booster on each side!'),
+  venus: line('short-venus', 'So close! Venus is a long way from Earth. Use two ice fuels and two oxygens!'),
 }
 
 export const HANGAR_LINES: Record<PlaceId, Line> = {
@@ -52,14 +57,16 @@ export const HANGAR_LINES: Record<PlaceId, Line> = {
   mars: line('hangar-mars', 'Mars is far away! Take off the red tanks, and use your new ice fuel.'),
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! Ice fuel goes the farthest. Do you need boosters too?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Fill your rocket with ice fuel, and add boosters.'),
+  venus: line('hangar-venus', 'Let’s fly to Venus! It spins backward, and it is closer to the Sun than we are. Use your ice fuel!'),
 }
 
-/** Said on the map when this is the place to go next. */
+/** Said on the map when this is the place to go next, or a side trip he has not taken yet. */
 export const NEXT_LINES: Record<PlaceId, Line> = {
   moon: line('map-first', 'Where should we go? Tap the Moon!'),
   mars: line('map-mars-open', 'You have ice fuel! Now you can reach Mars. Tap it!'),
   vesta: line('map-vesta-open', 'Now you can fly past Mars, to the asteroid belt! Tap Vesta!'),
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap it!'),
+  venus: line('map-venus-open', 'Or do you want to take a side trip? You can go to Venus now, the hottest planet!'),
 }
 
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
@@ -67,6 +74,7 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
   vesta: line('map-vesta-locked', 'Vesta is even farther than Mars. Explore the Moon and Mars first!'),
   ceres: line('map-ceres-locked', 'Ceres is even farther than Vesta. Explore Vesta first!'),
+  venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
 }
 
 export const MAP_LINES = {
@@ -84,6 +92,8 @@ export const HUNT_LINES = {
   warm: line('hunt-warm', 'Warm! It is not far from here.'),
   cold: line('hunt-cold', 'Ooh, chilly! Try a different side.'),
   lost: line('hunt-lost', 'Oops! No more film. We have too many pictures of plain old rocks! Here is a bigger roll. Try again!'),
+  clouds: line('hunt-clouds', 'All I see is clouds! Radar can look right through them. Press the radar button!'),
+  radar: line('hunt-radar', 'Beep, beep! Radar goes through the clouds. Now we can see the ground!'),
   won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 

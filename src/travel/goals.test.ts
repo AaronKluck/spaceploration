@@ -4,7 +4,7 @@ import { fly, STARTING_PARTS, type Design, type PartKind } from '../builder/rule
 import { FUEL_STOP } from '../content/place'
 import { places, type PlaceId } from '../content/places'
 import { freshProgress, save } from '../save/save'
-import { canVisit, nextPlace, startFor } from './goals'
+import { canVisit, nextPlace, sideTrip, startFor } from './goals'
 
 /** The main path. Side trips can open at any time. */
 const order = (Object.keys(places) as PlaceId[]).filter((id) => !places[id].sideTrip)
@@ -47,6 +47,29 @@ describe('the way through the solar system', () => {
   it('gets farther each time', () => {
     const needs = order.map((id) => places[id].need)
     expect(needs).toEqual([...needs].sort((a, b) => a - b))
+  })
+})
+
+describe('the side trip to Venus', () => {
+  it('opens after the Moon, and is mentioned until he goes there', () => {
+    expect([canVisit('venus'), sideTrip()]).toEqual([false, undefined])
+    finish('moon')
+    expect([canVisit('venus'), sideTrip()]).toEqual([true, 'venus'])
+    save.visited.push('venus')
+    expect(sideTrip()).toBeUndefined()
+  })
+  it('never gets in the way', () => {
+    finish('moon')
+    expect(nextPlace()).toBe('mars')
+    finish('venus')
+    expect(nextPlace()).toBe('mars')
+  })
+  it('can be reached with ice fuel and no boosters, but not with red fuel', () => {
+    const { need } = places.venus
+    const rocket = recipe([...STARTING_PARTS, 'iceFuel'], need)
+    expect([fly(rocket, need).kind, rocket.left]).toEqual(['ok', false])
+    const red = rocket.stack.map((part) => (part === 'iceFuel' ? 'fuel' : part))
+    expect(fly({ ...rocket, stack: red }, need).kind).toBe('short')
   })
 })
 

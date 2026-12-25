@@ -1,0 +1,115 @@
+import { CLOUD_BALLOON, type Place } from './place'
+
+export const venus: Place = {
+  id: 'venus',
+  name: 'Venus',
+  need: 4.2,
+  face: -80,
+  requires: 'iceFuel',
+  sideTrip: true,
+  // https://science.nasa.gov/venus/venus-facts/
+  welcome: 'Welcome to Venus! It is the hottest planet of all, even hotter than Mercury. But where is the ground? What is hiding under those clouds?',
+  facts: [
+    {
+      id: 'venus-pancakes',
+      title: 'Pancake volcanoes',
+      lat: -30,
+      lon: 11.8,
+      level: 'think',
+      text: 'Thick, gooey lava may have oozed out of the ground here. It spread out round and flat, just like pancakes!',
+      source: 'https://science.nasa.gov/photojournal/venus-alpha-regio',
+      clue: {
+        text: 'Find a row of giant pancakes! They are round and flat.',
+        sketch:
+          'M3 40a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M26 58a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M50 42a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M72 60a13 13 0 1 0 26 0a13 13 0 1 0 -26 0',
+        where: [{ lat: -30, lon: 11.8, size: 16 }],
+      },
+    },
+    {
+      id: 'venus-volcano',
+      title: 'Maat Mons',
+      lat: 0.9,
+      lon: -165.5,
+      level: 'think',
+      text: 'This giant volcano could still erupt today! A spaceship took pictures of it twice, and a hole had grown twice as big.',
+      source: 'https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/',
+      clue: {
+        text: 'Find a giant volcano. Bright lava runs down every side of it!',
+        sketch: 'M4 84L38 28H62L96 84zM38 28q12 9 24 0M50 34V62M42 34L32 68M58 34L68 68',
+        where: [{ lat: 0.9, lon: -165.5, size: 16 }],
+      },
+    },
+    {
+      id: 'venus-spider',
+      title: 'Giant spider',
+      lat: 40,
+      lon: 18,
+      level: 'known',
+      text: 'It looks like a giant spider, but it is made of cracks in the ground! Nobody knows for sure what made it.',
+      source: 'https://science.nasa.gov/image-article/apod-1998-january-20-arachnoids-on-venus/',
+      clue: {
+        text: 'Find something that looks like a giant spider! It has a round body and long legs.',
+        sketch:
+          'M34 50a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M37 41L20 30L14 10M35 47L12 44L3 28M35 54L12 58L4 74M38 60L22 72L16 92M63 41L80 30L86 10M65 47L88 44L97 28M65 54L88 58L96 74M62 60L78 72L84 92',
+        where: [{ lat: 40, lon: 18, size: 16 }],
+      },
+    },
+    {
+      id: 'venus-metal',
+      title: 'Metal mountain',
+      lat: 65,
+      lon: 6,
+      level: 'think',
+      // Taller than Mount Everest: https://science.nasa.gov/venus/venus-facts/
+      text: 'This mountain is taller than Mount Everest! It is much too hot for snow here. The shiny stuff could be frost made of metal!',
+      source: 'https://source.washu.edu/2004/02/heavy-metal-snow-on-venus-is-lead-sulfide/',
+      clue: {
+        text: 'Find a mountain that looks like it has snow on it. How can that be, on the hottest planet?',
+        sketch: 'M3 82L34 26L52 58L66 36L97 82zM22 48L30 54L36 46L44 52M57 50L64 55L70 48L76 52',
+        where: [{ lat: 65, lon: 6, size: 16 }],
+      },
+    },
+    {
+      id: 'venus-lander',
+      title: 'Brave robot',
+      lat: -7.5,
+      lon: -56.5,
+      level: 'known',
+      text: 'A robot named Venera 13 landed here long ago. It worked for about two hours in the terrible heat. That is still the record!',
+      source: 'https://science.nasa.gov/venus/venus-facts/',
+    },
+  ],
+  world: {
+    weight: 0.9,
+    air: true,
+    ground: '#c98a45',
+    rock: '#6e4a30',
+    layers: ['#c08a4e', '#a06c3c', '#82542f', '#654026'],
+    cave: '#24130f',
+    sky: 'venus',
+    haze: '#d07c2c',
+    // People could not survive there.
+    explorer: 'robot',
+  },
+  land: {
+    // Lower than on Mars, because the thick air slows everything down.
+    gravity: 2.2,
+    intro: 'Venus is too hot for people! You stay up here, and steer your robot down. Open the parachute when the bar is green!',
+    // As hard as deep water, and clouds of acid: https://science.nasa.gov/venus/venus-facts/
+    landed: 'Your robot flew through clouds of acid! Here the air pushes as hard as water deep in the ocean. Tap the robot to make it hop!',
+  },
+  dig: {
+    // Lava with green olivine in it: https://phys.org/news/2020-01-scientists-evidence-venus-volcanoes.html
+    intro: 'There could be green crystals in the old lava here! Help your robot find them.',
+    treasure: { name: 'crystals', color: '#8fe05a', glow: '#2f7a1c', clue: '#b4ec86' },
+    twists: ['boom'],
+    reward: CLOUD_BALLOON,
+    rewardName: 'Cloud balloon',
+    steps: [
+      'These crystals come from hot lava. If they are still green, a volcano could have erupted not long ago!',
+      'It is too hot to stay on the ground. So your robot floats up in a balloon, and takes the crystals along!',
+      'Real balloons floated high above Venus too, where it is not so hot. Look for your balloon on the map!',
+    ],
+    source: 'https://www.jpl.nasa.gov/news/jpls-venus-aerial-robotic-balloon-prototype-aces-test-flights/',
+  },
+}

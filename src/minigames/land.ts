@@ -36,7 +36,7 @@ export function landScreen(id: PlaceId): Screen {
   const cliff = new Cliff(maze, world)
   const landing = new Landing(place.land.gravity, world.air, maze)
   const lander = new LanderActor()
-  const buddy = new Jumper(world.weight)
+  const buddy = new Jumper(world)
   const puffs = new Puffs(110)
   const dust = [world.ground, world.rock, '#ffffff']
   scene.add(cliff.group, lander.group, lander.chute, buddy.body, puffs.mesh)
