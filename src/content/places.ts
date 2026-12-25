@@ -24,6 +24,13 @@ export const places = {
   callisto,
 } satisfies Record<PlaceId, Sight>
 
+/** Moons he hops to from their planet. */
+type MoonId = 'europa' | 'io' | 'ganymede' | 'callisto'
+/** Places that need a rocket of their own. */
+export type RocketGoal = Exclude<PlaceId, MoonId>
+
+export const isMoon = (id: PlaceId): id is MoonId => !!(places[id] as Sight).moonOf
+
 /** False for planets made of gas: there is nothing to land on or dig in. */
 export const hasGround = (place: Sight): place is Place => 'land' in place
 

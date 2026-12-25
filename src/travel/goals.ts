@@ -26,8 +26,8 @@ export const moonsOf = (planet: PlaceId): PlaceId[] => ids.filter((id) => (place
 export const nextPlace = (): PlaceId | undefined =>
   ids.find((id) => !(places[id] as Sight).sideTrip && canVisit(id) && !finished(id))
 
-/** Landed and earned the reward. Where there is no ground, going there is enough. */
-function finished(id: PlaceId): boolean {
+/** He has landed there and earned the reward. Where there is no ground, going there is enough. He can still go back. */
+export function finished(id: PlaceId): boolean {
   const place: Sight = places[id]
   if (!hasGround(place)) return save.visited.includes(id)
   return save.landed.includes(id) && save.earned.includes(place.dig.reward)

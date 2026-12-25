@@ -1,13 +1,13 @@
 import { hasGround, places, type Fact, type PlaceId, type Sight } from '../content/places'
-import { HUNT_LINES } from '../content/lines'
+import { HUNT_LINES, MAP_LINES } from '../content/lines'
 import { clueLine, factLine, placeLines } from '../content/script'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
-import { go } from '../core/router'
+import { go, type Route } from '../core/router'
 import { play } from '../core/sound'
 import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
-import { moonsOf } from '../travel/goals'
+import { finished, moonsOf } from '../travel/goals'
 import { onSurface } from '../world/worlds'
 import { Card } from './card'
 import { Globe } from './globe'
@@ -167,17 +167,17 @@ export function placeScreen(id: PlaceId): Screen {
 
   // ---------- Buttons ----------
 
+  /** He has landed and earned the reward here. He can still stay and play again. */
+  const done = hasGround(place) && finished(id)
+  const button = (words: string, route: Route, big = true) => el('button', { class: big ? 'big go' : '', onclick: () => go(route) }, words)
+
   function nextButtons(): (Node | false)[] {
-    const big = (words: string, onclick: () => void) => el('button', { class: 'big go', onclick }, words)
-    if (hasGround(place)) {
-      const landed = save.landed.includes(id)
-      const canDig = landed && save.earned.includes(place.dig.reward)
-      return [
-        canDig && el('button', { onclick: () => go({ name: 'dig', id }) }, 'Dig again'),
-        big(landed ? 'Land again' : 'Land!', () => go({ name: 'land', id })),
-      ]
-    }
-    return [moonsOf(id).length > 0 && big('Visit a moon!', () => go({ name: 'map', around: id }))]
+    if (!hasGround(place)) return [moonsOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id })]
+    return [
+      done && button('Dig again', { name: 'dig', id }, false),
+      button(save.landed.includes(id) ? 'Land again' : 'Land!', { name: 'land', id }, !done),
+      done && button('Where next?', { name: 'map', around: place.moonOf }),
+    ]
   }
 
   const ui = el(
@@ -188,10 +188,10 @@ export function placeScreen(id: PlaceId): Screen {
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: place.moonOf }) }, icon('back')),
     el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
     card.root,
-    el('div', { class: 'corner' }, ...nextButtons()),
+    el('div', { class: done ? 'corner done' : 'corner' }, ...nextButtons()),
   )
   showSpots()
-  later(500, () => !card.isOpen && !started && say(placeLines(id).welcome))
+  later(500, () => !card.isOpen && !started && say(done ? MAP_LINES.explore : placeLines(id).welcome))
 
   return {
     scene: globe.scene,

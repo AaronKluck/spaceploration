@@ -90,7 +90,7 @@
     "pitch": 1
   },
   "out-heavy": {
-    "text": "Rrrrgh! Too heavy! Add boosters, or take something off.",
+    "text": "Oof! Too heavy! We need more push, or fewer pieces.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -108,13 +108,13 @@
     "pitch": 1
   },
   "short-moon": {
-    "text": "So close! You need more push to reach the Moon. Add more fuel and oxygen, or boosters!",
+    "text": "So close! We ran out of fuel. Can you fit a bit more?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "short-mars": {
-    "text": "So close! Mars is really far. Use ice fuel tanks, and add boosters or a splitter!",
+    "text": "So close! Those empty tanks are heavy. What could we drop on the way up?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -126,7 +126,7 @@
     "pitch": 1
   },
   "hangar-mars": {
-    "text": "Mars is far away! Take off the red tanks, and use your new ice fuel.",
+    "text": "Mars is far away, and we only have these pieces. How can we get there?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -540,7 +540,7 @@
     "pitch": 1
   },
   "part-ion": {
-    "text": "An ion engine! It has its own gas, so it needs no fuel. It pushes softly, but for a very long time.",
+    "text": "An ion engine! It carries its own gas. It pushes softly, but for a very long time.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -558,7 +558,7 @@
     "pitch": 1
   },
   "hangar-ceres": {
-    "text": "Ceres is the farthest yet! Fill your rocket with ice fuel, and add boosters.",
+    "text": "Ceres is the farthest yet! Can you find a good job for your new ion engine?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -588,13 +588,13 @@
     "pitch": 1
   },
   "short-ceres": {
-    "text": "So close! Ceres is even farther than Vesta. Use lots of ice fuel and oxygen, and a booster on each side!",
+    "text": "So close! Did you use the ion engine? It works best up in space.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "short-vesta": {
-    "text": "So close! Vesta is past Mars. Use two ice fuels, two oxygens, and a booster on each side!",
+    "text": "So close! Which fuel should burn first? And do we need more push?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -762,7 +762,7 @@
     "pitch": 1
   },
   "hangar-vesta": {
-    "text": "Vesta is even farther than Mars! Ice fuel goes the farthest. Do you need boosters too?",
+    "text": "Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -780,13 +780,13 @@
     "pitch": 1
   },
   "short-jupiter": {
-    "text": "So close! Jupiter is super far, even from Ceres. Try more fuel and oxygen, and a booster on each side!",
+    "text": "So close! Do we need more fuel, or better fuel?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "hangar-jupiter": {
-    "text": "Next stop, Jupiter! We will fill up on Ceres on the way. Build a rocket that goes really, really far!",
+    "text": "Next stop, Jupiter! We can fill up on Ceres on the way. So how much should we pack?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1261,6 +1261,108 @@
   },
   "dig-callisto-3": {
     "text": "Scientists at NASA really planned a base like this on Callisto. Nobody has built it yet. Maybe you will!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-tooweak": {
+    "text": "It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-moon": {
+    "text": "Every fuel tank needs its own oxygen tank. But with too many, we’re too heavy to fly!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hint-ready": {
+    "text": "This rocket can make it! Press Launch!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hint-remove": {
+    "text": "This piece is in the way. Tap it to take it off!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-ionstuck": {
+    "text": "The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-mars": {
+    "text": "Empty tanks are heavy! Split them off on the way, and light a new engine above.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-again": {
+    "text": "We made it, and nothing was wasted! Fly it again to win all the stars!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hint-add": {
+    "text": "Try this piece next. See where it glows?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-boosters": {
+    "text": "We made it! But boosters are heavy. Can you get here without them, for more stars?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "space-ion": {
+    "text": "We’re in space! See the blue glow? It pushes softly, but it can keep going for years!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-vesta": {
+    "text": "We need boosters this time! Burn Mars fuel first, and save the ice fuel for the top.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-tanks": {
+    "text": "We made it! But all those tanks are heavy. Can you use fewer, for more stars?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-ceres": {
+    "text": "The ion engine is weak, but it never gets tired. Let a big engine lift it to space first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-all": {
+    "text": "Wow, three stars! You didn’t waste a single piece!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "place-explore": {
+    "text": "Look around as long as you like! When you are ready to go, tap “Where next?”",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-visited": {
+    "text": "You have been here before! Do you want to visit, or build a rocket?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-jupiter": {
+    "text": "Pack light! We can fill up again on Ceres, so one tank of the very best fuel is enough.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -4,7 +4,7 @@ export const europa: Place = {
   id: 'europa',
   name: 'Europa',
   // Close to Jupiter, so the same rocket gets there.
-  need: 4.9,
+  need: 8,
   face: 5,
   requires: FUEL_STOP,
   moonOf: 'jupiter',

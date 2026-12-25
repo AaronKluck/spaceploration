@@ -1,11 +1,11 @@
-import { FUEL_STOP, ICE, ION_ENGINE, type Place } from './place'
+import { FUEL_STOP, ICE, type Place } from './place'
 
 export const ceres: Place = {
   id: 'ceres',
   name: 'Ceres',
   need: 4.9,
   face: -75,
-  requires: ION_ENGINE,
+  requires: 'ionEngine',
   welcome: 'Welcome to Ceres! It is a dwarf planet, just like Pluto. It is the biggest thing in the asteroid belt!',
   facts: [
     {

@@ -3,7 +3,7 @@ import { FUEL_STOP, ICE, MOON_BASE, type Place } from './place'
 export const callisto: Place = {
   id: 'callisto',
   name: 'Callisto',
-  need: 4.9,
+  need: 8,
   face: 90,
   requires: FUEL_STOP,
   moonOf: 'jupiter',

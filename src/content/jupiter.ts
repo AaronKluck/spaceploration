@@ -9,7 +9,7 @@ export const jupiter: Sight = {
   id: 'jupiter',
   name: 'Jupiter',
   // From the fuel stop on Ceres, with full tanks.
-  need: 4.9,
+  need: 8,
   face: 60,
   requires: FUEL_STOP,
   // https://science.nasa.gov/jupiter/jupiter-facts/

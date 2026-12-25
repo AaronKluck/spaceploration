@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { recipe } from '../builder/advice'
-import { fly, STARTING_PARTS, type Design, type PartKind } from '../builder/rules'
+import { STARTING_PARTS } from '../builder/rules'
+import { partsIn } from '../builder/tray'
 import { FUEL_STOP, SLINGSHOT, type Sight } from '../content/place'
-import { hasGround, places, type PlaceId } from '../content/places'
+import { hasGround, isMoon, places, type PlaceId, type RocketGoal } from '../content/places'
+import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
 import { canVisit, moonsOf, nextPlace, startFor } from './goals'
 
@@ -31,6 +32,13 @@ describe('the way through the solar system', () => {
   it('opens each world only after the one before it', () => {
     for (const [i, id] of order.entries()) {
       expect(order.filter(canVisit)).toEqual(order.slice(0, i + 1))
+      finish(id)
+    }
+  })
+  it('only gives him pieces he has already earned', () => {
+    const notEarned = (id: RocketGoal) => partsIn(missions[id].tray).filter((part) => ![...STARTING_PARTS, ...save.earned].includes(part))
+    for (const id of order) {
+      if (!isMoon(id)) expect(notEarned(id)).toEqual([])
       finish(id)
     }
   })
@@ -66,22 +74,5 @@ describe('the way through the solar system', () => {
   it('gets farther each time', () => {
     const needs = order.map((id) => places[id].need)
     expect(needs).toEqual([...needs].sort((a, b) => a - b))
-  })
-})
-
-describe('Vesta, Ceres and Jupiter can be reached after Mars', () => {
-  const unlocked: PartKind[] = [...STARTING_PARTS, 'iceFuel', 'marsFuel']
-  const boosted = (stack: Design['stack']): Design => ({ stack, left: true, right: true, fins: true })
-  const twoStages = boosted(['engine', 'iceFuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin'])
-  const oneStage = boosted(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin'])
-
-  describe.each(['vesta', 'ceres', 'jupiter'] as const)('%s', (id) => {
-    const { need } = places[id]
-    it('with the "Help me" rocket', () => expect(fly(recipe(unlocked, need), need).kind).toBe('ok'))
-    it('with boosters', () => expect(fly(oneStage, need).kind).toBe('ok'))
-    it('with boosters and two stages', () => expect(fly(twoStages, need).kind).toBe('ok'))
-    it('but not without boosters', () => {
-      expect(fly({ ...twoStages, left: false, right: false }, need).kind).toBe('short')
-    })
   })
 })

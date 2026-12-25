@@ -3,7 +3,7 @@ import { FUEL_STOP, ICE, ICE_RADAR, type Place } from './place'
 export const ganymede: Place = {
   id: 'ganymede',
   name: 'Ganymede',
-  need: 4.9,
+  need: 8,
   face: 90,
   requires: FUEL_STOP,
   moonOf: 'jupiter',

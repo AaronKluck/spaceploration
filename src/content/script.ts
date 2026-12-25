@@ -2,6 +2,7 @@ import type { Line } from '../narration/narrator'
 import {
   DIG_LINES,
   HANGAR_LINES,
+  HINT_LINES,
   HUNT_LINES,
   LAND_LINES,
   LOCKED_LINES,
@@ -10,8 +11,11 @@ import {
   OUTCOME_LINES,
   PART_INFO,
   SHORT_LINES,
+  SPACE_LINES,
+  STAR_LINES,
 } from './lines'
 import { hasGround, places, type Clue, type Fact, type Place, type PlaceId } from './places'
+import { missions } from './trays'
 
 /** Everything said while he looks at a globe, with the ids that recordings are named after. */
 export function placeLines(id: PlaceId) {
@@ -39,13 +43,14 @@ export const clueLine = (factId: string, { text }: Clue): Line => ({ id: `clue-$
 
 /** Every line in the game. The voice tool records these. */
 export function everyLine(): Line[] {
-  const groups = [OUTCOME_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, LOCKED_LINES, MAP_LINES, HUNT_LINES, LAND_LINES, DIG_LINES]
+  const groups = [HINT_LINES, STAR_LINES, OUTCOME_LINES, SPACE_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, LOCKED_LINES, MAP_LINES, HUNT_LINES, LAND_LINES, DIG_LINES]
   const lines = [
     ...Object.values(PART_INFO).flatMap((part) => ('about' in part ? [part.about] : [])),
+    ...Object.values(missions).map((mission) => mission.idea),
     ...groups.flatMap((group): Line[] => Object.values(group)),
     ...(Object.keys(places) as PlaceId[]).flatMap((id) => Object.values(placeLines(id)).flat()),
     ...Object.values(places).filter(hasGround).flatMap((place) => Object.values(groundLines(place)).flat()),
   ]
-  // A moon shares some of its planet's lines.
+  // Some lines are used in two places.
   return [...new Set(lines)]
 }

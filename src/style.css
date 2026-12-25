@@ -279,11 +279,28 @@ button:focus-visible {
 
 /* ---------- Hangar ---------- */
 
-.bottom {
+.hangar {
+  /* Space for the speech bubble, so it never covers anything. */
+  --bubble-room: 116px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* What is left between the speech bubble and the part buttons. */
+.workspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: var(--bubble-room) 0 14px;
+}
+
+/* The camera fits the rocket and its pad in here. */
+.rocket-room {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
+}
+
+.bottom {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -337,6 +354,109 @@ body.dragging * {
   opacity: 0.35;
 }
 
+/* How many of this piece are left. */
+.part {
+  position: relative;
+}
+
+.part .left {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  font-size: 17px;
+  line-height: 1;
+  color: #fff;
+  background: var(--text);
+  border-radius: 50%;
+}
+
+.part.full .left {
+  opacity: 0.45;
+}
+
+.stars {
+  display: flex;
+  justify-content: space-between;
+}
+
+.star .line-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  color: #c58a00;
+  fill: var(--go);
+  stroke-width: 1.8;
+  transition:
+    scale 0.4s,
+    fill 0.4s;
+}
+
+.star.empty .line-icon {
+  fill: transparent;
+}
+
+.star.out .line-icon {
+  color: #cdb98f;
+  fill: #e6dabd;
+  scale: 0.75;
+}
+
+.stack button .star {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: -6px;
+}
+
+.stack button .star .line-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.stars.won {
+  position: absolute;
+  inset: auto 0 14%;
+  justify-content: center;
+  gap: 18px;
+}
+
+.stars.won .star {
+  animation: arrive-star 0.5s backwards cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+
+.stars.won .star:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.stars.won .star:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.stars.won .line-icon {
+  width: min(120px, 24vw);
+  height: min(120px, 24vw);
+}
+
+@keyframes arrive-star {
+  from {
+    scale: 0;
+    rotate: -90deg;
+  }
+}
+
+.heavy-title,
+.heavy .range-title {
+  display: none;
+}
+
+.heavy .heavy-title {
+  display: block;
+  color: #c0210f;
+}
+
 .stack {
   display: grid;
   gap: 14px;
@@ -346,9 +466,9 @@ body.dragging * {
 
 .range-box {
   position: absolute;
-  top: 100px;
+  top: 0;
   left: var(--edge);
-  bottom: 190px;
+  height: 100%;
   max-height: 430px;
   width: 176px;
   padding: 14px 16px 20px;
@@ -390,6 +510,8 @@ body.dragging * {
   position: absolute;
   left: 30px;
   padding-left: 22px;
+  /* The same height with or without a name, so the line stays in the middle. */
+  min-height: 1.4em;
   white-space: nowrap;
   transform: translateY(50%);
 }
@@ -591,6 +713,11 @@ body.dragging * {
   gap: 14px;
 }
 
+/* One above the other, so they never cover the camera in the middle. */
+.corner.done {
+  flex-direction: column;
+}
+
 .spot {
   position: absolute;
   top: -28px;
@@ -665,6 +792,19 @@ body.dragging * {
 
 .card button:focus-visible {
   outline-color: var(--text);
+}
+
+/* On the map, it asks whether to visit or to fly there again. */
+.map .card {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.map .card .big {
+  width: 100%;
 }
 
 /* ---------- Photo mission ---------- */
@@ -1053,19 +1193,8 @@ body.dragging * {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M2 96Q50 66 98 96z' fill='%236d6768'/%3E%3Cpath d='M46 58h10' stroke='%233a3f4a' stroke-width='6'/%3E%3Crect x='14' y='22' width='34' height='62' rx='15' fill='%234fbfd6'/%3E%3Crect x='54' y='22' width='34' height='62' rx='15' fill='%232f7de1'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='31' cy='52' r='12'/%3E%3Ccircle cx='71' cy='52' r='12'/%3E%3C/g%3E%3Cpath d='M31 43v18M23 47.500l16 9M39 47.500l-16 9' stroke='%231f9fc4' stroke-width='3' stroke-linecap='round'/%3E%3Cg fill='none' stroke='%232f7de1' stroke-width='2.500'%3E%3Ccircle cx='68' cy='54' r='5'/%3E%3Ccircle cx='76' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* ---------- Until the ion engine is a real rocket part ---------- */
-/* It has no picture yet, so its address is "undefined" too. Delete these two rules when the part arrives. */
-
-.part:has(img[src='undefined']) {
-  display: none;
-}
-
-.reward:has(li:nth-child(4)) img[src='undefined'] {
-  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 52h44l14 44H14z' fill='%234fb4ff' opacity='.55'/%3E%3Cpath d='M38 52h24l5 40H33z' fill='%23d8f3ff' opacity='.8'/%3E%3Cpath d='M34 8h32l10 32H24z' fill='%23a9adb8'/%3E%3Crect x='20' y='38' width='60' height='15' rx='6' fill='%233a3f4a'/%3E%3Crect x='30' y='43' width='40' height='5' rx='2.5' fill='%234fb4ff'/%3E%3Crect x='40' y='4' width='20' height='9' rx='3' fill='%23f59a00'/%3E%3C/svg%3E");
-}
-
 /* ---------- The gravity slingshot's picture ---------- */
-/* Not a rocket part either. It has four steps, so this must beat the ion engine's rule above. */
+/* Not a rocket part either, so it needs a picture too. */
 
 .dig:has([aria-label='Back to Europa']) .reward img[src='undefined'] {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='44' cy='52' r='25' fill='%23f4e8cf'/%3E%3Cpath d='M22 41h44q2 4 3 8H19q1-4 3-8zM20 59h48q-2 5-4 8H24q-3-3-4-8z' fill='%23a54f2b'/%3E%3Cellipse cx='53' cy='63' rx='7' ry='4' fill='%23de6d43'/%3E%3Cpath d='M4 30Q2 92 46 90T90 26' fill='none' stroke='%23f59a00' stroke-width='6' stroke-linecap='round' stroke-dasharray='1 11'/%3E%3Cpath d='M91 4l9 24H78z' fill='%23d0220f'/%3E%3C/svg%3E");
@@ -1110,11 +1239,15 @@ body.dragging * {
 
 /* Small tablets held sideways. */
 @media (max-height: 680px) and (min-width: 761px) {
+  .hangar {
+    --bubble-room: 96px;
+  }
+
   .part {
-    width: 74px;
+    width: 66px;
     min-height: 70px;
     padding-top: 3px;
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .part img {
@@ -1123,7 +1256,7 @@ body.dragging * {
   }
 
   .tray {
-    gap: 7px;
+    gap: 6px;
   }
 
   .big {
@@ -1135,11 +1268,6 @@ body.dragging * {
   .bottom {
     gap: 10px;
     padding-bottom: 14px;
-  }
-
-  .range-box {
-    top: 92px;
-    bottom: 160px;
   }
 
   #bubble {
@@ -1160,22 +1288,32 @@ body.dragging * {
     padding-bottom: 60px;
   }
 
+  .hangar {
+    --bubble-room: 208px;
+  }
+
+  /* Beside the distance meter. */
+  .rocket-room {
+    left: 84px;
+  }
+
   .bottom {
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
-    padding-bottom: 16px;
+    padding: 0 12px 16px;
   }
 
   .tray {
-    justify-content: center;
-    gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
   }
 
   .part {
-    width: 72px;
+    width: auto;
     min-height: 74px;
-    font-size: 14px;
+    font-size: 13px;
     border-radius: 16px;
   }
 
@@ -1197,12 +1335,31 @@ body.dragging * {
   }
 
   .range-box {
-    bottom: auto;
-    top: 190px;
-    width: 140px;
-    height: 210px;
-    padding: 10px 12px 16px;
-    font-size: 15px;
+    left: 12px;
+    width: 114px;
+    height: 250px;
+    padding: 10px 10px 16px;
+    gap: 9px;
+    font-size: 14px;
+  }
+
+  .range-box .star .line-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .range-track {
+    width: 24px;
+  }
+
+  .range-mark {
+    left: 20px;
+    padding-left: 14px;
+  }
+
+  .range-mark::before {
+    left: -20px;
+    width: 30px;
   }
 
   #bubble {
@@ -1295,6 +1452,19 @@ body.dragging * {
 
   .camera {
     bottom: 108px;
+  }
+
+  /* The buttons for playing again take a row of their own, and make way during the photo mission. */
+  .corner.done {
+    flex-direction: row;
+  }
+
+  .place:has(.done) .hunt[data-step='ready'] .camera {
+    bottom: 182px;
+  }
+
+  .hunt[data-step='look'] ~ .done button:not(.go) {
+    display: none;
   }
 
   .clue {

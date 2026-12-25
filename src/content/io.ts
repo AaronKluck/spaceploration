@@ -3,7 +3,7 @@ import { FUEL_STOP, SULFUR_BRICKS, type Place } from './place'
 export const io: Place = {
   id: 'io',
   name: 'Io',
-  need: 4.9,
+  need: 8,
   face: -25,
   requires: FUEL_STOP,
   moonOf: 'jupiter',

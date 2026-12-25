@@ -1,13 +1,14 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
 import { LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
 import { FUEL_STOP } from '../content/place'
-import { places, type PlaceId, type Sight } from '../content/places'
+import { isMoon, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
-import { quiet, say } from '../narration/narrator'
+import { hush, quiet, say } from '../narration/narrator'
+import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
@@ -92,6 +93,10 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   let morph = 0
   let trip: Trip | null = null
   let arrived = false
+  const choice = new Card(() => {
+    quiet()
+    hush()
+  })
 
   const ui = el(
     'div',
@@ -107,10 +112,12 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
       el('button', { class: 'only-zoomed', onclick: () => setView('real') }, 'Zoom out'),
       el('button', { class: 'not-easy go', onclick: () => setView('easy') }, 'Back to the easy map'),
     ),
+    choice.root,
     el('button', { class: 'skip', onclick: arrive }, 'Skip'),
   )
 
   function setView(next: View): void {
+    choice.close()
     view = ui.dataset.view = next
     play('tap')
     if (next === 'easy') quiet()
@@ -123,8 +130,8 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   }
 
   function choose(id: BodyId): void {
-    if (trip || morph > 0) return
-    if (view === 'moons' && id === planet) return go({ name: 'place', id: planet })
+    if (trip || view === 'real' || view === 'zoomed') return
+    if (choice.isOpen) choice.close()
     if (!isPlace(id)) {
       play('tap')
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
@@ -135,11 +142,28 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
     }
     if (canVisit(id)) {
       play('tap')
-      const { moonOf }: Sight = places[id]
-      return go(moonOf ? { name: 'map', travelTo: id } : { name: 'hangar', target: id })
+      return setOff(id)
     }
     play('thunk')
     if (id !== 'moon') say(LOCKED_LINES[id])
+  }
+
+  /** Moons are a short hop from their planet, so they do not need a new rocket. */
+  function setOff(id: PlaceId): void {
+    const visited = save.visited.includes(id)
+    if (isMoon(id)) go(visited ? { name: 'place', id } : { name: 'map', travelTo: id })
+    else if (visited) offerVisit(id)
+    else go({ name: 'hangar', target: id })
+  }
+
+  /** He has been there before, so he does not have to fly again. */
+  function offerVisit(id: RocketGoal): void {
+    choice.open(
+      places[id].name,
+      el('button', { class: 'big go', onclick: () => go({ name: 'place', id }) }, 'Visit'),
+      el('button', { class: 'big go', onclick: () => go({ name: 'hangar', target: id }) }, 'Build a rocket'),
+    )
+    say(MAP_LINES.visited)
   }
 
   function startTrip(to: PlaceId): void {
@@ -159,7 +183,7 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
   }
 
   if (travelTo) startTrip(travelTo)
-  else later(500, () => say(view === 'moons' ? MAP_LINES.moons : ((goal && NEXT_LINES[goal]) ?? PART_INFO.slingshot.about)))
+  else later(500, () => !choice.isOpen && say(view === 'moons' ? MAP_LINES.moons : ((goal && NEXT_LINES[goal]) ?? PART_INFO.slingshot.about)))
 
   // ---------- Every frame ----------
 
