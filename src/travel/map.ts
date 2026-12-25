@@ -84,7 +84,7 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
 
   const next = nextPlaces()
   // A tall screen has room above and below, so spread the worlds out that way.
-  const spread = new Vector3(1, innerHeight > innerWidth ? 2.7 : 1, 1)
+  const spread = new Vector3(1, innerHeight > innerWidth ? 3.3 : 1, 1)
   const bodies = BODIES.map((body) => {
     const { group, ball } = bodyModel(body.id)
     group.userData.body = body.id
@@ -265,13 +265,16 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
       spot.copy(b.group.position).project(camera)
       const x = ((spot.x + 1) / 2) * innerWidth
       const y = ((1 - spot.y) / 2) * innerHeight
-      const offScreen = spot.z > 1 || x < -40 || x > innerWidth + 40 || y < -40 || y > innerHeight + 40
+      // A mystery world at the very edge needs no name.
+      const edge = b.secret ? -30 : 40
+      const offScreen = spot.z > 1 || x < -40 || x > innerWidth + edge || y < -40 || y > innerHeight + 40
       b.pin.classList.toggle('gone', !b.group.visible || offScreen || (b.id === 'sun' && !isReal) || (b.secret && realness > 0.2))
       b.pin.classList.toggle('tiny', isReal)
       // One label goes up, and the other one down.
       b.pin.classList.toggle('above', isReal && MOONS.includes(b.id))
       b.pin.style.transform = `translate(${x}px, ${y}px)`
       b.pin.style.setProperty('--r', `${Math.max(radius, 9)}px`)
+      b.pin.style.setProperty('--nudge', `${intoView(x, b.pin.lastElementChild as HTMLElement)}px`)
     }
   }
 
@@ -303,6 +306,12 @@ export function map(travelTo?: PlaceId, around?: PlaceId): Screen {
       quiet()
     },
   }
+}
+
+/** How far to move a name sideways so that none of it is cut off. */
+function intoView(x: number, name: HTMLElement): number {
+  const room = name.offsetWidth / 2 + 6
+  return MathUtils.clamp(x, room, innerWidth - room) - x
 }
 
 /** Blends by powers, so shrinking from huge to tiny feels even the whole way. */

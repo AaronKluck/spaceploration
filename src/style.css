@@ -583,7 +583,16 @@ body.dragging * {
   background: var(--panel);
   border-radius: 24px;
   box-shadow: var(--drop);
-  transform: translateX(-50%);
+  transform: translateX(calc(-50% + var(--nudge, 0px)));
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+  .pin .name {
+    top: calc(var(--r) + 5px);
+    min-height: 36px;
+    padding: 2px 11px 4px;
+    font-size: 15px;
+  }
 }
 
 .pin.above .name {
@@ -614,7 +623,7 @@ body.dragging * {
 
 @keyframes pin-hint {
   50% {
-    transform: translate(-50%, -9px);
+    transform: translate(calc(-50% + var(--nudge, 0px)), -9px);
   }
 }
 
@@ -1233,6 +1242,16 @@ body.dragging * {
 
 /* A phone held sideways: keep the bottom row of the dig in sight, and the radar button off the clue. */
 @media (max-height: 480px) {
+  .views {
+    bottom: 10px;
+  }
+
+  .views button {
+    min-height: 44px;
+    padding: 4px 16px 6px;
+    font-size: 16px;
+  }
+
   /* Leave the height for the distance meter. */
   .range-box {
     gap: 12px;
