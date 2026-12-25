@@ -1,6 +1,17 @@
 import type { Line } from '../narration/narrator'
-import { DIG_LINES, HANGAR_LINES, LAND_LINES, MAP_LINES, OUTCOME_LINES, PART_INFO, SHORT_LINES } from './lines'
-import { places, type Fact, type PlaceId } from './places'
+import {
+  DIG_LINES,
+  HANGAR_LINES,
+  HUNT_LINES,
+  LAND_LINES,
+  LOCKED_LINES,
+  MAP_LINES,
+  NEXT_LINES,
+  OUTCOME_LINES,
+  PART_INFO,
+  SHORT_LINES,
+} from './lines'
+import { places, type Clue, type Fact, type PlaceId } from './places'
 
 /** Everything said at one place, with the ids that recordings are named after. */
 export function placeLines(id: PlaceId) {
@@ -8,6 +19,7 @@ export function placeLines(id: PlaceId) {
   return {
     welcome: { id: `welcome-${id}`, text: welcome },
     facts: facts.map(factLine),
+    clues: facts.flatMap(({ id, clue }) => (clue ? [clueLine(id, clue)] : [])),
     land: { id: `land-${id}`, text: land.intro },
     landed: { id: `landed-${id}`, text: land.landed },
     dig: { id: `dig-${id}`, text: dig.intro },
@@ -17,9 +29,11 @@ export function placeLines(id: PlaceId) {
 
 export const factLine = ({ id, text, level }: Fact): Line => ({ id, text, level })
 
+export const clueLine = (factId: string, { text }: Clue): Line => ({ id: `clue-${factId}`, text })
+
 /** Every line in the game. The voice tool records these. */
 export function everyLine(): Line[] {
-  const groups = [OUTCOME_LINES, SHORT_LINES, HANGAR_LINES, MAP_LINES, LAND_LINES, DIG_LINES]
+  const groups = [OUTCOME_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, LOCKED_LINES, MAP_LINES, HUNT_LINES, LAND_LINES, DIG_LINES]
   return [
     ...Object.values(PART_INFO).map((part) => part.about),
     ...groups.flatMap((group): Line[] => Object.values(group)),

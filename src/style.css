@@ -516,6 +516,7 @@ body.dragging * {
 }
 
 .pin.gone,
+.miss.gone,
 .spot.gone {
   visibility: hidden;
 }
@@ -663,6 +664,139 @@ body.dragging * {
 
 .card button:focus-visible {
   outline-color: var(--text);
+}
+
+/* ---------- Photo mission ---------- */
+
+.hunt :is(.frame, .clue, .film, .snap, .start),
+.hunt[data-step='look'] .start {
+  display: none;
+}
+
+.hunt[data-step='ready'] .start,
+.hunt[data-step='look'] :is(.clue, .film, .snap) {
+  display: flex;
+}
+
+.hunt[data-step='look'] .frame {
+  display: block;
+}
+
+.frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* About 21 degrees of the globe each way, on every screen. */
+  width: calc(var(--globe) * 0.74);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.frame i {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 26%;
+  height: 26%;
+  border: solid #fff;
+  border-width: 6px 0 0 6px;
+  border-radius: 12px 0 0;
+  filter: drop-shadow(0 2px 4px rgb(27 17 71 / 80%));
+}
+
+.frame i:nth-child(2) {
+  inset: 0 0 auto auto;
+  rotate: 90deg;
+}
+
+.frame i:nth-child(3) {
+  inset: auto 0 0 auto;
+  rotate: 180deg;
+}
+
+.frame i:nth-child(4) {
+  inset: auto auto 0 0;
+  rotate: 270deg;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+
+.flash.on {
+  animation: flash 0.45s ease-out;
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.85;
+  }
+}
+
+.clue {
+  position: absolute;
+  top: 100px;
+  left: var(--edge);
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 12px 8px;
+}
+
+.clue svg:first-child {
+  width: 104px;
+  height: 104px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.camera {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  transform: translateX(-50%);
+}
+
+.camera button {
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.film {
+  padding: 7px 9px;
+  gap: 7px;
+  background: var(--text);
+  border-radius: 10px;
+}
+
+.film i {
+  width: 28px;
+  height: 24px;
+  background: var(--go);
+  border-radius: 4px;
+}
+
+.film i.used {
+  background: none;
+  box-shadow: inset 0 0 0 2px #7a6cc9;
+}
+
+.miss {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 40px;
+  font-size: 30px;
+  line-height: 40px;
+  text-align: center;
 }
 
 /* ---------- Mini-games ---------- */
@@ -911,6 +1045,24 @@ body.dragging * {
   font-weight: 700;
 }
 
+/* ---------- The fuel stop's picture ---------- */
+/* It is not a rocket part, so it has no thumbnail and its address is "undefined". */
+
+.reward img[src='undefined'] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M2 96Q50 66 98 96z' fill='%236d6768'/%3E%3Cpath d='M46 58h10' stroke='%233a3f4a' stroke-width='6'/%3E%3Crect x='14' y='22' width='34' height='62' rx='15' fill='%234fbfd6'/%3E%3Crect x='54' y='22' width='34' height='62' rx='15' fill='%232f7de1'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='31' cy='52' r='12'/%3E%3Ccircle cx='71' cy='52' r='12'/%3E%3C/g%3E%3Cpath d='M31 43v18M23 47.500l16 9M39 47.500l-16 9' stroke='%231f9fc4' stroke-width='3' stroke-linecap='round'/%3E%3Cg fill='none' stroke='%232f7de1' stroke-width='2.500'%3E%3Ccircle cx='68' cy='54' r='5'/%3E%3Ccircle cx='76' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Until the ion engine is a real rocket part ---------- */
+/* It has no picture yet, so its address is "undefined" too. Delete these two rules when the part arrives. */
+
+.part:has(img[src='undefined']) {
+  display: none;
+}
+
+.reward:has(li:nth-child(4)) img[src='undefined'] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 52h44l14 44H14z' fill='%234fb4ff' opacity='.55'/%3E%3Cpath d='M38 52h24l5 40H33z' fill='%23d8f3ff' opacity='.8'/%3E%3Cpath d='M34 8h32l10 32H24z' fill='%23a9adb8'/%3E%3Crect x='20' y='38' width='60' height='15' rx='6' fill='%233a3f4a'/%3E%3Crect x='30' y='43' width='40' height='5' rx='2.5' fill='%234fb4ff'/%3E%3Crect x='40' y='4' width='20' height='9' rx='3' fill='%23f59a00'/%3E%3C/svg%3E");
+}
+
 /* ---------- Small screens ---------- */
 
 /* A phone held sideways: keep the bottom row of the dig in sight. */
@@ -1101,7 +1253,38 @@ body.dragging * {
   .times {
     left: 16px;
     right: 16px;
-    bottom: 166px;
+    bottom: 160px;
+    gap: 6px;
+    padding: 12px 18px 14px;
+    font-size: 16px;
+  }
+
+  .times h2 {
+    font-size: 20px;
+  }
+
+  .times dl {
+    gap: 1px;
+  }
+
+  .place:has(.hunt) .heading {
+    display: none;
+  }
+
+  .camera {
+    bottom: 108px;
+  }
+
+  .clue {
+    top: auto;
+    bottom: 112px;
+    left: 16px;
+    padding: 8px 8px 4px;
+  }
+
+  .clue svg:first-child {
+    width: 62px;
+    height: 62px;
   }
 }
 

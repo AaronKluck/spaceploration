@@ -1,28 +1,35 @@
 import {
   BufferGeometry,
+  DoubleSide,
   Group,
   InstancedMesh,
   LineBasicMaterial,
   LineLoop,
   Matrix4,
+  Mesh,
   MeshBasicMaterial,
+  RingGeometry,
   SphereGeometry,
   Vector3,
 } from 'three'
-import { AU, EARTH_REAL, MARS_AU, MOON_DISTANCE, real, SUN_X } from './bodies'
+import { AU, BELT_AU, EARTH_REAL, MARS_AU, MOON_DISTANCE, real, SUN_X } from './bodies'
 
 const EARTHS = 30
 
-/** Extra drawings for the real map: paths around the Sun, and a row of Earths reaching the Moon. */
+/** Extra drawings for the real map: paths around the Sun, a haze where the asteroid belt is, and a row of Earths reaching the Moon. */
 export class RealScale {
   readonly group = new Group()
   private readonly orbitPaint = new LineBasicMaterial({ color: '#a99be0', transparent: true, opacity: 0 })
   private readonly rowPaint = new MeshBasicMaterial({ color: '#8fc4ff', transparent: true, opacity: 0 })
   private readonly orbits = [orbit(AU, this.orbitPaint), orbit(AU * MARS_AU, this.orbitPaint)]
+  // Not rocks: the real ones are far too small and far apart to see.
+  private readonly beltPaint = new MeshBasicMaterial({ color: '#c9a77a', transparent: true, opacity: 0, side: DoubleSide, depthWrite: false })
+  private readonly belt = new Mesh(new RingGeometry(AU * BELT_AU.from, AU * BELT_AU.to, 160).rotateX(Math.PI / 2), this.beltPaint)
   private readonly row = new InstancedMesh(new SphereGeometry(real(6371) * 0.94, 20, 14), this.rowPaint, EARTHS)
 
   constructor() {
-    this.group.add(...this.orbits, this.row)
+    this.belt.position.x = SUN_X
+    this.group.add(...this.orbits, this.belt, this.row)
     const m = new Matrix4()
     for (let i = 0; i < EARTHS; i++) {
       this.row.setMatrixAt(i, m.makeTranslation(EARTH_REAL.x + MOON_DISTANCE * ((i + 0.5) / EARTHS), 0, 0))
@@ -33,6 +40,8 @@ export class RealScale {
   /** `realness` is how far the map has changed; `closeness` is how far it has zoomed in on Earth. */
   show(realness: number, closeness: number): void {
     this.orbitPaint.opacity = realness * 0.6 * (1 - closeness)
+    this.beltPaint.opacity = realness * 0.13 * (1 - closeness)
+    this.belt.visible = this.beltPaint.opacity > 0
     this.rowPaint.opacity = realness * closeness * 0.4
     this.row.visible = this.rowPaint.opacity > 0
     for (const o of this.orbits) o.visible = this.orbitPaint.opacity > 0

@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: the first playable version is built, in its final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -24,7 +24,7 @@ A session should feel complete in 10 to 15 minutes.
 |---|---|---|---|
 | 1 | Earth, Moon | Ice into fuel | Real: there is ice near the Moon's poles, and water can be split into hydrogen and oxygen |
 | 2 | Mars | Methane fuel | Real chemistry: Mars has carbon dioxide air and water ice |
-| 3 | Asteroid belt (Vesta, Ceres) | Ion engine | Real: NASA's Dawn used one to visit both |
+| 3 | Asteroid belt (Vesta, Ceres) | Ion engine, then a fuel stop on Ceres | Real: NASA's Dawn used one to visit both. Making fuel from the ice on Ceres is only a plan on paper |
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins at the edge of the solar system | Warp drive | Made up |

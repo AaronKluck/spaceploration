@@ -18,7 +18,7 @@ export interface World {
   tilt: number
 }
 
-export type WorldId = 'sun' | 'earth' | 'moon' | 'mars'
+export type WorldId = 'sun' | 'earth' | 'moon' | 'mars' | 'vesta' | 'ceres'
 
 const perlin = new ImprovedNoise()
 
@@ -54,6 +54,13 @@ const spot = (lat: number, lon: number, size: number): Spot => ({ at: latLon(lat
 /** 0 in the middle of the spot, 1 at its edge. */
 const within = (d: Vector3, s: Spot): number =>
   MathUtils.radToDeg(Math.acos(MathUtils.clamp(d.dot(s.at), -1, 1))) / s.size
+
+/** True on stripes that run from the middle of a spot outward. A higher `gap` makes them thinner. */
+function stripes(d: Vector3, s: Spot, count: number, gap = 0.1): boolean {
+  const east = new Vector3(0, 1, 0).cross(s.at).normalize()
+  const north = new Vector3().crossVectors(s.at, east)
+  return Math.sin(Math.atan2(d.dot(north), d.dot(east)) * count) > gap
+}
 
 // ---------- Sun ----------
 
@@ -117,7 +124,12 @@ const SEAS = [
   spot(33, -16, 18), spot(28, 18, 11), spot(8, 31, 14), spot(17, 59, 8), spot(-8, 51, 11), spot(-15, 35, 6),
   spot(-24, -39, 7), spot(-21, -17, 11), spot(18, -57, 14), spot(0, -45, 13), spot(38, -55, 9), spot(4, -22, 9), spot(56, 0, 5), spot(57, -18, 5), spot(56, 18, 5),
 ]
-const TYCHO = spot(-43, -11, 4)
+const TYCHO = spot(-43, -11, 5)
+/** A giant bullseye: three rings around a small dark sea. */
+const ORIENTALE = spot(-19, -93, 15)
+const RINGS = [0.45, 0.7, 1]
+/** Near the south pole, the Sun never reaches the bottom of these. */
+const SHADOWS = [spot(-85, -35, 3.2), spot(-87, 60, 3.2), spot(-81, 110, 3)]
 
 function scatterCraters(count: number, smallest: number, biggest: number, seed: number): Spot[] {
   const golden = Math.PI * (3 - Math.sqrt(5))
@@ -130,7 +142,12 @@ function scatterCraters(count: number, smallest: number, biggest: number, seed: 
   })
 }
 
-const MOON_CRATERS = [TYCHO, spot(10, -20, 4), spot(8, -38, 2.5), spot(-58, -14, 6), spot(-88, 0, 5), ...scatterCraters(110, 2, 7.5, 4.2)]
+/** Also drawn on top of the seas. */
+const MAIN_CRATERS = [TYCHO, spot(10, -20, 4), spot(8, -38, 2.5), ...SHADOWS]
+const MOON_CRATERS = [
+  ...MAIN_CRATERS,
+  ...scatterCraters(110, 2, 7.5, 4.2).filter((c) => within(c.at, ORIENTALE) > 1.5 && [TYCHO, ...SHADOWS].every((s) => c.at.angleTo(s.at) > 0.25)),
+]
 
 function craterAt(d: Vector3, craters: Spot[]): number {
   let nearest = 9
@@ -147,29 +164,34 @@ const moon: World = {
   surface(d) {
     const wobble = fbm(d, 4, 2, 9.1)
     const sea = SEAS.some((s) => within(d, s) < 1 + wobble * 0.5)
-    const crater = craterAt(d, sea ? MOON_CRATERS.slice(0, 5) : MOON_CRATERS)
+    if (SHADOWS.some((s) => within(d, s) < 0.76)) return { color: '#0b0a0c', height: -0.04 }
+    const crater = craterAt(d, sea ? MAIN_CRATERS : MOON_CRATERS)
     if (crater < 0.72) return { color: sea ? '#7b7f8f' : '#a5a8b4', height: -0.02 }
     if (crater < 1) return { color: '#f1f0ea', height: 0.035 }
     // Bright splash lines from the crash that made Tycho.
-    const t = within(d, TYCHO)
-    if (t < 7) {
-      const east = latLon(0, 79)
-      const up = new Vector3().crossVectors(TYCHO.at, east)
-      const angle = Math.atan2(d.dot(up), d.dot(east))
-      if (Math.cos(angle * 9) > 0.86 + t * 0.012) return { color: '#f1f0ea', height: sea ? 0 : 0.015 }
-    }
+    const splash = within(d, TYCHO)
+    if (splash < 7 && stripes(d, TYCHO, 9, 0.55 + splash * 0.05)) return { color: '#ffffff', height: sea ? 0 : 0.015 }
+    const bullseye = within(d, ORIENTALE) + wobble * 0.08
+    if (bullseye < 0.25) return { color: '#7b7f8f', height: -0.03 }
+    if (RINGS.some((r) => Math.abs(bullseye - r) < 0.07)) return { color: '#f1f0ea', height: 0.05 }
+    if (bullseye < 1) return { color: '#a5a8b4', height: -0.02 }
     return sea ? { color: '#8b8fa0', height: 0 } : { color: wobble > 0.08 ? '#d9d8d2' : '#c9c9c8', height: 0.015 }
   },
 }
 
 // ---------- Mars ----------
 
-const VOLCANOES = [spot(19, -134, 8), spot(12, -104, 4), spot(1, -113, 3.5), spot(-8, -120, 4), spot(25, 147, 4)]
+const VOLCANOES = [spot(19, -134, 9), spot(12, -104, 4), spot(1, -113, 3.5), spot(-8, -120, 4), spot(25, 147, 4)]
 const HELLAS = spot(-42, 70, 15)
 const DARK = [spot(8, 70, 9), spot(-2, 66, 7), spot(47, -22, 13), spot(-5, 0, 6), spot(-7, 15, 6), spot(-5, -12, 5), spot(-25, 130, 11), spot(-30, 160, 12), spot(-30, -150, 13), spot(-22, 100, 9)]
-const MARS_CRATERS = scatterCraters(60, 1.8, 5, 7.7).filter((c) => c.at.y < 0.35)
 export const JEZERO = { lat: 18.4, lon: 77.6 }
-const JEZERO_CRATER = spot(JEZERO.lat, JEZERO.lon, 3.2)
+const JEZERO_CRATER = spot(JEZERO.lat, JEZERO.lon, 5)
+/** Mud and sand that the river dropped where it met the lake. */
+const DELTA = spot(19, 74.5, 1.9)
+const MARS_CRATERS = scatterCraters(60, 1.8, 5, 7.7).filter((c) => c.at.y < 0.35 && within(c.at, JEZERO_CRATER) > 4)
+
+/** The dry river that once filled the lake in Jezero crater. */
+const inRiver = (lat: number, lon: number): boolean => lon > 52 && lon < 73.5 && Math.abs(lat - 20 - Math.sin(lon * 0.42) * 1.7) < 0.8
 
 const mars: World = {
   tilt: MathUtils.degToRad(-25),
@@ -177,11 +199,11 @@ const mars: World = {
     const lat = toLat(d)
     const lon = toLon(d)
     const wobble = fbm(d, 4, 2, 5.5)
-    if (lat > 79 + wobble * 12 || lat < -81 + wobble * 12) return { color: '#fbf7f2', height: 0.04 }
+    if (lat > 79 + wobble * 12 || lat < -77 + wobble * 12) return { color: '#fbf7f2', height: 0.04 }
     for (const v of VOLCANOES) {
       const r = within(d, v)
       if (r < 0.2) return { color: '#9c3f26', height: 0.1 }
-      if (r < 1) return { color: r < 0.55 ? '#f0935a' : '#e27a45', height: 0.13 * (1 - r) + 0.03 }
+      if (r < 1) return { color: r < 0.55 ? '#f0935a' : '#e27a45', height: (0.09 + 0.012 * v.size) * (1 - r) + 0.03 }
     }
     // The giant canyon, Valles Marineris.
     if (lon > -96 && lon < -36) {
@@ -190,8 +212,10 @@ const mars: World = {
       const width = 3.4 * Math.sin(Math.PI * Math.min(1, t * 1.1)) + wobble * 3
       if (Math.abs(lat - middle) < width) return { color: '#7d2e1f', height: -0.06 }
     }
+    if (inRiver(lat, lon)) return { color: '#5f2418', height: -0.03 }
     const jezero = within(d, JEZERO_CRATER)
-    if (jezero < 0.7) return { color: '#b98a5e', height: -0.02 }
+    if (within(d, DELTA) < 1) return { color: '#f6dcae', height: 0 }
+    if (jezero < 0.75) return { color: '#8a4a30', height: -0.03 }
     if (jezero < 1) return { color: '#f0a36a', height: 0.03 }
     if (within(d, HELLAS) < 1 + wobble * 0.4) return { color: '#efb27c', height: -0.04 }
     const crater = craterAt(d, MARS_CRATERS)
@@ -202,4 +226,131 @@ const mars: World = {
   },
 }
 
-export const worlds: Record<WorldId, World> = { sun, earth, moon, mars }
+// ---------- Vesta ----------
+
+const MARCIA = spot(10, -170, 8)
+const CALPURNIA = spot(20, -161, 6)
+const MINUCIA = spot(28, -155, 3.5)
+/** Three craters in a row that look like a snowman. */
+const SNOWMAN = [MARCIA, CALPURNIA, MINUCIA]
+/** The giant crater at the south pole, with an older one half buried under it. */
+const RHEASILVIA = spot(-75, -59, 57)
+const VENENEIA = spot(-52, 170, 44)
+const CORNELIA = spot(-9, -135, 6.5)
+const VESTA_CRATERS = [
+  ...SNOWMAN,
+  CORNELIA,
+  spot(-8, -51, 4.5),
+  // The giant crater is young, so little has hit it since.
+  ...scatterCraters(150, 1.8, 7, 2.6).filter((c) => within(c.at, RHEASILVIA) > 1.1 && c.at.angleTo(CALPURNIA.at) > 0.42 && c.at.angleTo(CORNELIA.at) > 0.24),
+]
+/** Bowls and shaved-off corners that make it a lumpy rock instead of a ball. */
+const DENTS = [spot(30, 60, 42), spot(48, -80, 34), spot(5, 130, 30), spot(12, -20, 26)]
+/** Long grooves around the middle, left by the crash at the south pole. `lon` is the middle of each one. */
+const GROOVES = [
+  { lat: 1, lon: -120, reach: 130, wide: 2.2 },
+  { lat: -7, lon: -92, reach: 72, wide: 1.5 },
+  { lat: 8, lon: -50, reach: 70, wide: 1.3 },
+]
+
+const bump = (x: number): number => Math.exp(-x * x)
+
+/** Vesta's overall shape: squashed from top to bottom, dented, and with a bite out of its south end. */
+function vestaShape(d: Vector3, wobble: number): number {
+  const crash = within(d, RHEASILVIA) + wobble * 0.08
+  const dents = DENTS.reduce((sum, s) => sum + bump(1.7 * within(d, s)), 0)
+  const bite = 0.45 * (1 - MathUtils.smoothstep(crash, 0.7, 1)) + 0.1 * bump((crash - 0.6) / 0.25)
+  const rim = 0.2 * bump((crash - 1.05) / 0.12)
+  const mountain = 0.36 * bump(crash / 0.27)
+  return -0.5 * d.y * d.y - 0.2 * dents - 0.18 * bump(1.7 * within(d, VENENEIA)) - bite + rim + mountain
+}
+
+/** How deep in a groove this is, from 0 to 1. */
+function grooveAt(d: Vector3, wobble: number): number {
+  const lat = toLat(d) + wobble * 4
+  const lon = toLon(d)
+  const depths = GROOVES.map((g) => {
+    const along = Math.abs(MathUtils.euclideanModulo(lon - g.lon + 180, 360) - 180)
+    return MathUtils.smoothstep(g.reach - along, 0, 14) * bump((lat - g.lat) / g.wide)
+  })
+  return Math.max(...depths)
+}
+
+const vesta: World = {
+  tilt: MathUtils.degToRad(-27),
+  surface(d) {
+    const wobble = fbm(d, 4, 2, 13.7)
+    const shape = vestaShape(d, wobble)
+    const dark = within(d, MARCIA) < 2.4 + wobble * 3
+    // Mud slid down the sides of this one.
+    const cornelia = within(d, CORNELIA)
+    if (cornelia < 0.86) {
+      const muddy = cornelia < 0.3 || stripes(d, CORNELIA, 8)
+      return { color: muddy ? '#4a3d33' : '#e9e1d0', height: shape - 0.09 * (1 - cornelia) }
+    }
+    const crater = craterAt(d, VESTA_CRATERS)
+    if (crater < 0.72) return { color: dark ? '#6d655d' : '#8d867c', height: shape - 0.045 }
+    if (crater < 1) return { color: '#d9d2c4', height: shape + 0.03 }
+    const groove = grooveAt(d, wobble)
+    const height = shape + 0.015 - groove * 0.09
+    const crash = within(d, RHEASILVIA) + wobble * 0.08
+    if (crash < 0.94) return { color: Math.sin(crash * 26 + wobble * 9) > 0.2 ? '#b8b09d' : '#a59d8c', height }
+    if (crash < 1.1) return { color: '#ddd6c6', height }
+    if (groove > 0.45) return { color: '#8f877b', height }
+    return { color: dark ? '#857b70' : wobble > 0.08 ? '#c6bfb1' : '#aaa397', height }
+  },
+}
+
+// ---------- Ceres ----------
+
+const OCCATOR = spot(20, -121, 8)
+/** Salt, left behind where salty water dried up. */
+const SALT = [spot(20, -122, 2.5), spot(21.5, -117.4, 1.2), spot(18.4, -117, 1), spot(16.5, -119, 0.8)]
+const HAULANI = spot(6, 11, 2.6)
+const AHUNA = spot(-10.5, -44, 4.5)
+/** The biggest crater, softened until it is as flat as a pancake, with a small one in its bullseye. */
+const KERWAN = spot(-11, 124, 18)
+const INSITOR = spot(-11, 124, 3)
+const OLD_BASINS = [spot(-46, -111, 10), spot(-42, -68, 14)]
+/** Near the pole, the Sun never reaches the bottom of this one. */
+const DARKEST = spot(76, -60, 7)
+const CERES_CRATERS = [
+  OCCATOR,
+  HAULANI,
+  INSITOR,
+  DARKEST,
+  ...scatterCraters(150, 1.8, 6.5, 8.3).filter((c) => [OCCATOR, KERWAN, DARKEST, AHUNA].every((s) => within(c.at, s) > 1.3 && c.at.angleTo(s.at) > 0.25)),
+]
+
+const ceres: World = {
+  tilt: MathUtils.degToRad(-4),
+  surface(d) {
+    const wobble = fbm(d, 4, 2, 21.3)
+    // Spinning fast makes it a little flat at the poles.
+    const shape = -0.16 * d.y * d.y
+    if (SALT.some((s) => within(d, s) < 1 + wobble)) return { color: '#ffffff', height: shape - 0.02 }
+    const mountain = within(d, AHUNA)
+    if (mountain < 1) return { color: stripes(d, AHUNA, 6) ? '#e9e7e4' : '#75706e', height: shape + 0.2 * (1 - mountain ** 2.5) }
+    if (within(d, DARKEST) < 0.76) return { color: '#0b0a0c', height: shape - 0.06 }
+    const crater = craterAt(d, CERES_CRATERS)
+    if (crater < 0.72) return { color: '#4f4b4b', height: shape - 0.035 }
+    if (crater < 1) return { color: '#87827f', height: shape + 0.03 }
+    if (within(d, HAULANI) < 3.4 + wobble * 5) return { color: '#8d9099', height: shape + 0.01 }
+    const pancake = within(d, KERWAN) + wobble * 0.06
+    if (pancake < 0.93) return { color: '#807a77', height: shape - 0.03 }
+    if (pancake < 1.04) return { color: '#989290', height: shape + 0.025 }
+    if (OLD_BASINS.some((s) => within(d, s) < 1 + wobble * 0.3)) return { color: '#5b5655', height: shape - 0.04 }
+    return { color: wobble > 0.08 ? '#716b69' : '#635e5d', height: shape + 0.01 }
+  },
+}
+
+/** How far mountains, craters and dents really push the ball in and out. The shading makes them look taller. */
+export const RELIEF = 0.25
+
+export const worlds: Record<WorldId, World> = { sun, earth, moon, mars, vesta, ceres }
+
+/** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */
+export function onSurface(id: WorldId, lat: number, lon: number): Vector3 {
+  const dir = latLon(lat, lon)
+  return dir.multiplyScalar(1 + worlds[id].surface(dir).height * RELIEF)
+}
