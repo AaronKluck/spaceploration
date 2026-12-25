@@ -1,0 +1,83 @@
+import type { FuelKind } from '../builder/rules'
+import type { TruthLevel } from './truth'
+
+/**
+ * What every place must supply: how it looks, what is true about it, and what each minigame needs.
+ * Minigames read this and never ask which planet they are on, so a new place works in all of them.
+ */
+
+export type PlaceId = 'moon' | 'mars'
+
+/**
+ * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
+ * Made-up things start at the alien ruins, past the edge of what we know.
+ */
+export interface Fact {
+  id: string
+  title: string
+  lat: number
+  lon: number
+  level: TruthLevel
+  text: string
+  /** Where it comes from. Required unless it is made up. */
+  source?: string
+}
+
+export interface Place {
+  id: PlaceId
+  name: string
+  /** How far a rocket must reach, in the same friendly units as `rangeOf`. */
+  need: number
+  /** What must be earned before the map lets him go. */
+  requires?: FuelKind
+  /** The longitude to show first. */
+  face: number
+  welcome: string
+  facts: Fact[]
+  world: World
+  land: {
+    /** How hard the lander is pulled down. Tuned for fun, so it is not the real number. */
+    gravity: number
+    intro: string
+    landed: string
+  }
+  dig: {
+    intro: string
+    treasure: Treasure
+    reward: FuelKind
+    rewardName: string
+    /** How the treasure becomes the reward. */
+    steps: string[]
+    source: string
+  }
+}
+
+/** What a place is like to stand on. */
+export interface World {
+  /** How heavy he feels, from real gravity. Earth would be 1. */
+  weight: number
+  /** Enough air for a parachute. */
+  air: boolean
+  ground: string
+  rock: string
+  /** The soil from top to bottom, one color for each row of blocks. */
+  layers: [string, string, string, string]
+  /** The dark behind the blocks. */
+  cave: string
+  sky: 'space' | 'mars'
+  /** Color of the air far away. Leave it out where there is no air. */
+  haze?: string
+  earthInSky?: boolean
+}
+
+/** Something buried in the ground. */
+export interface Treasure {
+  /** Fits in "Dig for ...!" */
+  name: string
+  color: string
+  glow: string
+  /** Blocks near the treasure turn this color. */
+  clue: string
+}
+
+export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

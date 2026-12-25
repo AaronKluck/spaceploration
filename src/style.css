@@ -723,7 +723,7 @@ body.dragging * {
   box-shadow: none;
 }
 
-.ice-count {
+.found-count {
   position: absolute;
   left: 50%;
   bottom: 26px;
@@ -733,15 +733,15 @@ body.dragging * {
   transform: translateX(-50%);
 }
 
-.ice-count i {
+.found-count i {
   width: 30px;
   height: 34px;
   background: #d8cfb9;
   clip-path: polygon(50% 0, 100% 26%, 100% 74%, 50% 100%, 0 74%, 0 26%);
 }
 
-.ice-count i.got {
-  background: #35bfe0;
+.found-count i.got {
+  background: var(--found);
 }
 
 .reward {

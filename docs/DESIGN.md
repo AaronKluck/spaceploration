@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: the first playable version is built. Next: watch him play, then decide what to build.
+Status: the first playable version is built, in its final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -68,6 +68,10 @@ Failed launches never destroy a design. He gets it back immediately.
 
 Five reusable types, dressed differently per place. We do not build one-off games.
 
+**The planet supplies, the minigame plays.** Each place has one file in `src/content/` with its ground, sky, air, gravity, soil layers, buried treasure and facts. Minigames read that file and never ask which planet they are on. So a new planet works in every minigame right away, and a better minigame improves every planet.
+
+**Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses. None are built yet.
+
 | Type | Examples |
 |---|---|
 | Land | Moon (no air), Mars (parachute), Titan (thick air) |
@@ -107,7 +111,9 @@ Each *We know* and *Scientists think* fact must have a source link in its data. 
 
 One planet generator makes both real and invented worlds, so they look like they belong together. A world is described by rules (bands, oceans, craters, colors), and the style decides how to draw it. For real places the rules are matched to NASA images so key features are recognizable.
 
-The style is **Toy Box**: glossy plastic, snap-together parts, soft shadows. (Comic ink and all-cubes versions were tried and dropped.)
+The style is **Space model**: a finely made model under studio lights. Painted metal with panel lines, real-looking grass, sea and rock, planets with raised mountains and craters, and glowing nebulae behind. Colors stay bright. (Glossy toy, comic ink and all-cubes versions were tried and dropped.)
+
+Fine detail is painted once into textures when the game loads, not every frame. A **light mode** keeps the same look with less grass, no glow and a smaller picture. Android tablets start in it, and any device that cannot keep up switches by itself. Add `?light` or `?full` to the address to choose by hand.
 
 All shapes are built in code. Generated images are only for flat things: characters, collection cards, icons. They are a poor fit for planet surfaces, which need to wrap around a ball without a visible seam.
 
@@ -158,9 +164,13 @@ Not in this version: anything past Mars, the alien, generated art, accounts, sha
 
 ## How the work splits
 
-First, in one session: project structure, content format, planet generator in the chosen style.
+Each piece can be its own session, on its own branch:
 
-Then in parallel, since each touches its own folder: builder and flight rules; travel and maps; Land and Dig games; Moon and Mars content with sources; narration.
+- **Planets:** the globe, the place file, facts with sources, its spot on the map. Merge these last, since they add to shared lists.
+- **Each minigame:** its rules, feel and twists, tried out on whichever planets are already merged.
+- **Rocket building and launch.**
+
+A minigame that needs something new from every planet adds it to `src/content/place.ts`, and the type checker lists every planet that has to fill it in.
 
 ## Open questions
 

@@ -27,19 +27,18 @@ type Mode = 'chute' | 'fall' | 'bounce' | 'landed'
 /** Hold to slow down, and touch the ground gently. */
 export function landScreen(id: PlaceId): Screen {
   const place = places[id]
-  const rules = place.land
-  const { scene } = sceneIn(rules.sky, 400)
+  const { world, land: rules } = place
+  const { scene } = sceneIn(world.sky, 400)
   const camera = new PerspectiveCamera(40, 1, 0.1, 500)
   light(scene, 9)
-  if (id === 'moon') {
+  if (world.earthInSky) {
     const earth = planet('earth')
     earth.group.scale.setScalar(5)
     earth.group.position.set(17, 27, -60)
     scene.add(earth.group)
-  } else {
-    scene.fog = new Fog('#e3b48c', 30, 260)
   }
-  scene.add(ground(id, rules.ground, rules.rock))
+  if (world.haze) scene.fog = new Fog(world.haze, 30, 260)
+  scene.add(ground(id, world))
 
   const lander = new Group()
   lander.add(landerModel())
@@ -55,7 +54,7 @@ export function landScreen(id: PlaceId): Screen {
   scene.add(buddy)
   const puffs = new Puffs(110)
   scene.add(puffs.mesh)
-  const dust = [rules.ground, rules.rock, '#ffffff']
+  const dust = [world.ground, world.rock, '#ffffff']
 
   let mode: Mode = 'fall'
   let height = START_HEIGHT
@@ -75,7 +74,7 @@ export function landScreen(id: PlaceId): Screen {
   const needle = el('div', { class: 'needle' })
   const gauge = el('div', { class: 'gauge' }, el('span', { class: 'fast' }, 'Too fast'), el('span', { class: 'slow' }, 'Just right'), needle)
   const fire = el('button', { class: 'big go fire' }, 'Hold to slow down')
-  const digButton = el('button', { class: 'big go', onclick: () => go({ name: 'dig', id }) }, 'Dig for ice!')
+  const digButton = el('button', { class: 'big go', onclick: () => go({ name: 'dig', id }) }, `Dig for ${place.dig.treasure.name}!`)
   const corner = el('div', { class: 'corner' }, digButton)
   corner.hidden = true
   const ui = el(
@@ -96,13 +95,13 @@ export function landScreen(id: PlaceId): Screen {
   fire.addEventListener('contextmenu', (e) => e.preventDefault())
 
   function start(): void {
-    mode = rules.parachute ? 'chute' : 'fall'
+    mode = world.air ? 'chute' : 'fall'
     height = START_HEIGHT
-    speed = rules.parachute ? 3.2 : 1
+    speed = world.air ? 3.2 : 1
     chuteSize = 0
     lander.rotation.set(0, 0, 0)
     lander.position.x = 0
-    fire.textContent = rules.parachute ? 'Open parachute!' : 'Hold to slow down'
+    fire.textContent = world.air ? 'Open parachute!' : 'Hold to slow down'
   }
 
   function press(down: boolean): void {
@@ -190,7 +189,7 @@ export function landScreen(id: PlaceId): Screen {
         // Never shoot back up into space.
         speed = Math.max(speed, height > START_HEIGHT - 2 ? 0.4 : -1.2)
         height -= speed * dt
-        if (firing && height < 5) puffs.add(new Vector3((Math.random() - 0.5) * 2, 0.2, (Math.random() - 0.5) * 2), new Vector3((Math.random() - 0.5) * 5, 0.8, (Math.random() - 0.5) * 5), 0.5, 1, rules.ground)
+        if (firing && height < 5) puffs.add(new Vector3((Math.random() - 0.5) * 2, 0.2, (Math.random() - 0.5) * 2), new Vector3((Math.random() - 0.5) * 5, 0.8, (Math.random() - 0.5) * 5), 0.5, 1, world.ground)
         if (height <= 0) touchDown()
       } else if (mode === 'bounce') {
         speed += 4 * dt
@@ -200,7 +199,7 @@ export function landScreen(id: PlaceId): Screen {
         if (clock > 3.2) start()
       }
 
-      if (canopy.visible || chuteSize) chuteSize = rules.parachute && chuteSize ? Math.min(1, chuteSize + dt * 3) : 0
+      if (canopy.visible || chuteSize) chuteSize = world.air && chuteSize ? Math.min(1, chuteSize + dt * 3) : 0
       // The parachute lets go near the ground.
       canopy.visible = chuteSize > 0 && height > 7 && mode === 'fall'
       canopy.scale.setScalar(1.5 * Math.max(0.01, chuteSize))
@@ -210,7 +209,7 @@ export function landScreen(id: PlaceId): Screen {
 
       if (buddy.visible) {
         if (jump > 0) {
-          jumpSpeed -= 9.8 * rules.weight * dt
+          jumpSpeed -= 9.8 * world.weight * dt
           jump = Math.max(0, jump + jumpSpeed * dt)
           if (jump === 0) puffs.burst(buddy.position, 8, 1.2, 0.3, dust)
         }

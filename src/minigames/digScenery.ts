@@ -1,6 +1,6 @@
 import { BoxGeometry, BufferGeometry, Group, type Mesh } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import type { PlaceId } from '../content/places'
+import type { PlaceId, World } from '../content/places'
 import { once } from '../core/once'
 import { grainByPlace, paint, solid } from '../world/paint'
 import { bumps, roughen, stones, terrain } from '../world/terrain'
@@ -19,18 +19,18 @@ export const blockShape = (which: number): BufferGeometry =>
   })
 
 /** Solid ground around the puzzle, with a dark cave behind it. */
-export const surroundings = (id: PlaceId, colors: string[], dark: string): Group =>
-  once(`dig-around-${id}`, () => makeSurroundings(colors, dark))
+export const surroundings = (id: PlaceId, world: World): Group =>
+  once(`dig-around-${id}`, () => makeSurroundings(world))
 
-function makeSurroundings(colors: string[], dark: string): Group {
+function makeSurroundings({ layers, cave: dark }: World): Group {
   const g = new Group()
   const side = (WIDE - COLS) / 2
   for (const s of [-1, 1]) {
-    colors.forEach((color, row) => g.add(layer(side, 1, s * (COLS / 2 + side / 2), TOP - 0.5 - row, color)))
+    layers.forEach((color, row) => g.add(layer(side, 1, s * (COLS / 2 + side / 2), TOP - 0.5 - row, color)))
   }
-  g.add(layer(WIDE, 8, 0, TOP - ROWS - 4, colors[ROWS - 1]))
+  g.add(layer(WIDE, 8, 0, TOP - ROWS - 4, layers[ROWS - 1]))
   const cave = solid(new BoxGeometry(COLS + 1, ROWS + 0.4, 0.2, 40, 24).translate(0, TOP - ROWS / 2 - 0.4, -0.62), paint(dark, 'cloth'))
-  g.add(cave, plain(colors))
+  g.add(cave, plain(layers))
   return g
 }
 

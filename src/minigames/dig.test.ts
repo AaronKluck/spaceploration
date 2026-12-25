@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { frosty, ICE, newBoard, nextIce, reachable } from './digBoard'
+import { nearTreasure, TREASURES, newBoard, nextTreasure, reachable } from './digBoard'
 
 describe('dig board', () => {
-  it('always hides the right amount of ice, below the surface and spread out', () => {
+  it('always hides the right amount of treasure, below the surface and spread out', () => {
     for (let i = 0; i < 500; i++) {
       const board = newBoard()
-      expect(board.flat().filter((c) => c.ice)).toHaveLength(ICE)
-      expect(board[0].some((c) => c.ice)).toBe(false)
-      for (const row of board) row.forEach((c, x) => expect(c.ice && row[x + 1]?.ice).toBeFalsy())
+      expect(board.flat().filter((c) => c.treasure)).toHaveLength(TREASURES)
+      expect(board[0].some((c) => c.treasure)).toBe(false)
+      for (const row of board) row.forEach((c, x) => expect(c.treasure && row[x + 1]?.treasure).toBeFalsy())
     }
   })
 
@@ -20,11 +20,11 @@ describe('dig board', () => {
     expect(reachable(board, board[0][3])).toBe(false)
   })
 
-  it('shows frost beside ice, and points at ice that is left', () => {
+  it('shows frost beside treasure, and points at treasure that is left', () => {
     const board = newBoard()
-    const ice = nextIce(board)!
-    expect(frosty(board, board[ice.row - 1][ice.col])).toBe(true)
+    const treasure = nextTreasure(board)!
+    expect(nearTreasure(board, board[treasure.row - 1][treasure.col])).toBe(true)
     for (const c of board.flat()) c.open = true
-    expect(nextIce(board)).toBeUndefined()
+    expect(nextTreasure(board)).toBeUndefined()
   })
 })

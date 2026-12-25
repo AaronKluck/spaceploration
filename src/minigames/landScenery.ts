@@ -1,6 +1,6 @@
 import { BoxGeometry, CylinderGeometry, Group, MathUtils, RingGeometry, SphereGeometry, TorusGeometry, Vector3, type BufferGeometry } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import type { PlaceId } from '../content/places'
+import type { PlaceId, World } from '../content/places'
 import { once } from '../core/once'
 import { COLORS, drum, paint, solid } from '../world/paint'
 import { heightAt, stones, terrain, type Terrain } from '../world/terrain'
@@ -57,9 +57,9 @@ function leg(turn: number): Group {
 }
 
 /** Cratered ground with hills far away, and a ring to land in. Built once for each world. */
-export const ground = (id: PlaceId, soil: string, rock: string): Group => once(`ground-${id}`, () => makeGround(soil, rock))
+export const ground = (id: PlaceId, world: World): Group => once(`ground-${id}`, () => makeGround(world))
 
-function makeGround(soil: string, rock: string): Group {
+function makeGround({ ground: soil, rock }: World): Group {
   const land: Terrain = {
     soil,
     rock,

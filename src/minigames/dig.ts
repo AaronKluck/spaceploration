@@ -26,36 +26,37 @@ import { astronaut } from '../world/props'
 import { light, mix, paint, solid } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { boulder } from '../world/terrain'
-import { COLS, frosty, ICE, newBoard, nextIce, reachable, type Cell } from './digBoard'
+import { COLS, nearTreasure, newBoard, nextTreasure, reachable, TREASURES, type Cell } from './digBoard'
 import { blockShape, surroundings, TOP } from './digScenery'
 
 const HINT_AFTER = 9
 
-/** Tap blocks to dig down and find all the ice. */
+/** Tap blocks to dig down and find all the treasure. */
 export function digScreen(id: PlaceId): Screen {
   const place = places[id]
-  const rules = place.dig
-  const { scene } = sceneIn(place.land.sky, 400)
+  const { world, dig: rules } = place
+  const { treasure } = rules
+  const { scene } = sceneIn(world.sky, 400)
   const camera = new PerspectiveCamera(36, 1, 0.1, 500)
   light(scene, 8, new Vector3(-5, 9, 10))
-  if (id === 'mars') scene.fog = new Fog('#e3b48c', 30, 200)
+  if (world.haze) scene.fog = new Fog(world.haze, 30, 200)
 
   const board = newBoard()
-  const iceShape = new IcosahedronGeometry(0.36, 0)
-  const iceMaterial = new MeshPhysicalMaterial({ color: '#8fe6f2', emissive: '#1a8fb0', emissiveIntensity: 0.55, roughness: 0.1, clearcoat: 1, flatShading: true })
+  const gemShape = new IcosahedronGeometry(0.36, 0)
+  const gemMaterial = new MeshPhysicalMaterial({ color: treasure.color, emissive: treasure.glow, emissiveIntensity: 0.55, roughness: 0.1, clearcoat: 1, flatShading: true })
   const blocks = new Map<Cell, Group>()
   const gems = new Map<Cell, Mesh>()
   const at = (c: Cell) => new Vector3(c.col - (COLS - 1) / 2, TOP - 0.5 - c.row, 0)
 
   for (const cell of board.flat()) {
     const block = new Group()
-    block.add(solid(blockShape(cell.row * 3 + cell.col), paint(rules.blocks[cell.row], 'rock')))
+    block.add(solid(blockShape(cell.row * 3 + cell.col), paint(world.layers[cell.row], 'rock')))
     block.position.copy(at(cell))
     block.userData.cell = cell
     blocks.set(cell, block)
     scene.add(block)
   }
-  scene.add(surroundings(id, rules.blocks, rules.dark))
+  scene.add(surroundings(id, world))
   const buddy = astronaut()
   buddy.scale.setScalar(1.5)
   buddy.position.set(-COLS / 2 - 1.2, TOP, 0.6)
@@ -66,23 +67,24 @@ export function digScreen(id: PlaceId): Screen {
   const debris = new Debris(9, null)
   scene.add(puffs.mesh)
 
-  /** Frost only shows on blocks he can reach, so digging uncovers new clues. */
-  function showFrost(): void {
+  /** Clues only show on blocks he can reach, so digging uncovers new ones. */
+  function showClues(): void {
     for (const [cell, block] of blocks) {
-      if (!reachable(board, cell) || !frosty(board, cell)) continue
-      ;(block.children[0] as Mesh).material = paint(mix(rules.blocks[cell.row], '#9fe4f7', 0.9), 'frost')
+      if (!reachable(board, cell) || !nearTreasure(board, cell)) continue
+      ;(block.children[0] as Mesh).material = paint(mix(world.layers[cell.row], treasure.clue, 0.9), 'frost')
     }
   }
-  showFrost()
+  showClues()
 
   let found = 0
-  let digsWithoutIce = 0
+  let emptyDigs = 0
   let clock = 0
   let doneAt = Infinity
   let hintCell: Cell | undefined
 
-  const counters = Array.from({ length: ICE }, () => el('i'))
-  const counter = el('div', { class: 'panel ice-count', label: 'Ice found', role: 'img' }, ...counters)
+  const counters = Array.from({ length: TREASURES }, () => el('i'))
+  const counter = el('div', { class: 'panel found-count', label: `Found: ${treasure.name}`, role: 'img' }, ...counters)
+  counter.style.setProperty('--found', treasure.color)
   const ui = el(
     'div',
     { class: 'screen dig' },
@@ -91,7 +93,7 @@ export function digScreen(id: PlaceId): Screen {
   )
 
   function dig(cell: Cell): void {
-    if (cell.open || found === ICE) return
+    if (cell.open || found === TREASURES) return
     const block = blocks.get(cell)!
     if (!reachable(board, cell)) {
       play('thunk')
@@ -103,11 +105,11 @@ export function digScreen(id: PlaceId): Screen {
     hintCell = undefined
     play('crunch')
     shatter(block, cell)
-    showFrost()
-    if (cell.ice) return reveal(cell)
-    if (++digsWithoutIce >= HINT_AFTER) {
-      digsWithoutIce = 0
-      hintCell = nextIce(board)
+    showClues()
+    if (cell.treasure) return reveal(cell)
+    if (++emptyDigs >= HINT_AFTER) {
+      emptyDigs = 0
+      hintCell = nextTreasure(board)
       say(DIG_LINES.hint)
     }
   }
@@ -122,21 +124,21 @@ export function digScreen(id: PlaceId): Screen {
       scene.add(bit)
       debris.add(bit, new Vector3((Math.random() - 0.5) * 4, 2 + Math.random() * 2.5, 3 + Math.random() * 2), 9)
     }
-    puffs.burst(at(cell), 7, 1.6, 0.4, [rules.blocks[cell.row], '#ffffff'], 0.8)
+    puffs.burst(at(cell), 7, 1.6, 0.4, [world.layers[cell.row], '#ffffff'], 0.8)
   }
 
   function reveal(cell: Cell): void {
-    const gem = new Mesh(iceShape, iceMaterial)
+    const gem = new Mesh(gemShape, gemMaterial)
     gem.position.copy(at(cell))
     gem.userData.age = 0
     scene.add(gem)
     gems.set(cell, gem)
     counters[found].classList.add('got')
     found++
-    digsWithoutIce = 0
+    emptyDigs = 0
     play('sparkle')
-    puffs.burst(at(cell), 12, 2.4, 0.2, ['#8fe6f2', '#ffffff'], 0.9)
-    if (found === ICE) doneAt = clock + 1.1
+    puffs.burst(at(cell), 12, 2.4, 0.2, [treasure.color, '#ffffff'], 0.9)
+    if (found === TREASURES) doneAt = clock + 1.1
   }
 
   function celebrate(): void {
@@ -153,7 +155,7 @@ export function digScreen(id: PlaceId): Screen {
       el(
         'section',
         { class: 'panel reward' },
-        el('h2', {}, first ? `You earned: ${rules.rewardName}!` : 'You found all the ice!'),
+        el('h2', {}, first ? `You earned: ${rules.rewardName}!` : `You found all the ${treasure.name}!`),
         picture,
         el('ol', {}, ...steps),
         el('button', { class: 'big go', onclick: () => go({ name: 'map' }) }, 'Where next?'),
@@ -188,13 +190,13 @@ export function digScreen(id: PlaceId): Screen {
         block.rotation.z = Math.sin(w * 50) * w * 0.25
         block.scale.setScalar(cell === hintCell ? 1 + Math.sin(clock * 7) * 0.06 : 1)
       }
-      if (hintCell && Math.random() < dt * 8) puffs.burst(at(hintCell).setZ(0.7), 2, 1, 0.16, ['#8fe6f2', '#ffffff'], 0.7)
+      if (hintCell && Math.random() < dt * 8) puffs.burst(at(hintCell).setZ(0.7), 2, 1, 0.16, [treasure.color, '#ffffff'], 0.7)
       for (const gem of gems.values()) {
         gem.userData.age += dt
         gem.rotation.y += dt * 1.5
         gem.scale.setScalar(MathUtils.smoothstep(gem.userData.age, 0, 0.3) * (1 + Math.sin(gem.userData.age * 3) * 0.05))
       }
-      buddy.position.y = TOP + Math.abs(Math.sin(clock * 5)) * (found === ICE ? 0.5 : 0)
+      buddy.position.y = TOP + Math.abs(Math.sin(clock * 5)) * (found === TREASURES ? 0.5 : 0)
       if (clock > doneAt) celebrate()
       debris.update(dt)
       puffs.update(dt)
