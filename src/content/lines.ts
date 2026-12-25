@@ -48,7 +48,8 @@ export const HINT_LINES = {
 /** Said when he gets there. */
 export const STAR_LINES = {
   all: line('stars-all', 'Wow, three stars! You didn’t waste a single piece!'),
-  lighter: line('stars-lighter', 'We made it! Can you get here in a lighter rocket? That wins more stars!'),
+  boosters: line('stars-boosters', 'We made it! But boosters are heavy. Can you get here without them, for more stars?'),
+  tanks: line('stars-tanks', 'We made it! But all those tanks are heavy. Can you use fewer, for more stars?'),
   again: line('stars-again', 'We made it, and nothing was wasted! Fly it again to win all the stars!'),
 } satisfies Record<string, Line>
 

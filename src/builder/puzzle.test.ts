@@ -12,8 +12,8 @@ import {
   tapsAnything,
   tapsEverything,
 } from './pretendPlayers'
-import { fly, rangeOf, type Design } from './rules'
-import { MOST_STARS, neatness } from './stars'
+import { fly, isFuel, rangeOf, type Design } from './rules'
+import { MOST_STARS, neatness, praise } from './stars'
 import { leftOf, partsIn } from './tray'
 
 /** Vesta and Ceres are not in the game yet. Once they are, this can use the places alone. */
@@ -41,6 +41,15 @@ describe.each(Object.entries(everyMission))('the puzzle for %s', (id, mission) =
   })
   it('has several heavier rockets that get there too, for two stars', () => {
     expect(working.filter((d) => neatness(d, answer) === 2).length).toBeGreaterThan(1)
+  })
+  it('names pieces that the rocket could really do without', () => {
+    const tanks = (d: Design) => d.stack.filter((part) => isFuel(part) || part === 'oxygen').length
+    for (const d of working) {
+      const said = praise(d, answer, neatness(d, answer))
+      if (said === 'boosters') expect(d.left && !answer.left).toBe(true)
+      else if (said === 'tanks') expect(tanks(d)).toBeGreaterThan(tanks(answer))
+      else expect(said).toBe('all')
+    }
   })
   it('is rarely solved by tapping at random, and hardly ever neatly', () => {
     for (const player of [tapsAnything, tapsEverything]) expect(play(player, mission, need).arrived).toBeLessThan(0.05)

@@ -396,7 +396,7 @@
     "pitch": 1
   },
   "idea-vesta": {
-    "text": "Ice fuel takes us the farthest. Burn Mars fuel first, and save the ice fuel for the top!",
+    "text": "We need boosters this time! Burn Mars fuel first, and save the ice fuel for the top.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -437,8 +437,14 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "stars-lighter": {
-    "text": "We made it! Can you get here in a lighter rocket? That wins more stars!",
+  "stars-boosters": {
+    "text": "We made it! But boosters are heavy. Can you get here without them, for more stars?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-tanks": {
+    "text": "We made it! But all those tanks are heavy. Can you use fewer, for more stars?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

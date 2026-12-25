@@ -28,7 +28,7 @@ const MISSIONS = {
   vesta: {
     tray: { engine: 3, marsFuel: 2, iceFuel: 1, oxygen: 3, separator: 1, booster: 2, fins: 1, cabin: 1 },
     answer: rocket(['engine', 'marsFuel', 'oxygen', 'separator', 'engine', 'iceFuel', 'oxygen', 'cabin'], true),
-    idea: idea('vesta', 'Ice fuel takes us the farthest. Burn Mars fuel first, and save the ice fuel for the top!'),
+    idea: idea('vesta', 'We need boosters this time! Burn Mars fuel first, and save the ice fuel for the top.'),
   },
   ceres: {
     tray: { engine: 2, marsFuel: 2, oxygen: 2, separator: 1, ionEngine: 1, booster: 2, fins: 1, cabin: 1 },

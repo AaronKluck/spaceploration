@@ -1,3 +1,4 @@
+import type { STAR_LINES } from '../content/lines'
 import type { PlaceId } from '../content/places'
 import { save, store, type Build } from '../save/save'
 import { totalMass, type Design } from './rules'
@@ -13,6 +14,12 @@ export function neatness(d: Design, neatest: Design): number {
   const extra = totalMass(d) - totalMass(neatest)
   if (extra < 0.01) return MOST_STARS
   return extra < NEARLY ? 2 : 1
+}
+
+/** What to say when he gets there: which pieces were too heavy, or well done. */
+export function praise(d: Design, neatest: Design, won: number): keyof typeof STAR_LINES {
+  if (neatness(d, neatest) === MOST_STARS) return won === MOST_STARS ? 'all' : 'again'
+  return d.left && !neatest.left ? 'boosters' : 'tanks'
 }
 
 /** His rocket for this place, and the stars still lit. Each place keeps its own. */

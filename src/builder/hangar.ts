@@ -16,7 +16,7 @@ import { HangarUi } from './hangarUi'
 import { Launch } from './launch'
 import { launchSite, PAD_HEIGHT } from './launchSite'
 import { fly, type Design, type OutcomeKind, type PartKind } from './rules'
-import { buildFor, loseStar, MOST_STARS, neatness, winStars } from './stars'
+import { buildFor, loseStar, neatness, praise, winStars } from './stars'
 import { Workshop } from './workshop'
 
 const HAZE = new Color('#d6eaf6')
@@ -162,9 +162,8 @@ export function hangar(target: PlaceId): Screen {
     flight!.cheered = true
     ui.celebrate(starsWon)
     play('fanfare')
-    const neat = neatness(save.design, answer) === MOST_STARS
-    say(STAR_LINES[!neat ? 'lighter' : starsWon < MOST_STARS ? 'again' : 'all'])
-    later(3600, leave)
+    say(STAR_LINES[praise(save.design, answer, starsWon)])
+    later(5200, leave)
   }
 
   function explain(outcome: OutcomeKind): void {
