@@ -41,7 +41,7 @@ The way splits in two after the Moon, and he can switch between the halves whene
 
 `requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) or `dim` (an ion engine needs the solar wings). A place marked `sideTrip` is never on the way to anywhere.
 
-Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands and digs there, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
+Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands there and rides the wind in a balloon, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
 
 Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
 
@@ -119,7 +119,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Twist | What happens | Good for |
 |---|---|---|
 | `tough` | One layer of hard rock takes two taps | Anywhere rocky or frozen hard |
-| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids, Venus |
+| `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids |
 | `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
 
 **Landing gets harder with every jump from Earth.** He lands on almost every world before its puzzle, so landing has no stars or harder versions to replay. Instead, each world he has to visit first counts as a jump, and more jumps mean more ledges and more wrong turns (`src/minigames/landLevel.ts`). The Moon has one ledge and one wrong turn, and Jupiter's moons have three of each. Spare fuel stays the same, because less fuel only makes it a test of quick fingers.
@@ -144,7 +144,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
 | Rover route | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
 | Mirrors (being built) | Mercury, instead of digging | Some craters there never see the Sun |
-| Balloon ride (being built) | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
+| Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
 
@@ -167,6 +167,17 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 - The levels are in `src/minigames/slingLevels.ts`, and half of them are dealt upside down. `sling.test.ts` plays them: a player who learns from the last path always wins, random throws win about 1% of rounds, and throwing straight at the rings never wins.
 
 It earns the gravity slingshot. Europa's digging earns an ice-melting robot, which then stands on Europa on the map. NASA only studies such robots so far, and the game says so.
+
+**The balloon ride** (`balloon` in the place file) is about planning ahead. He taps a height, the balloon goes there, and the wind blows it along for one stretch. Then he picks again, with all the time he wants.
+
+- **The higher, the faster.** On Venus the wind blows 1, 2, 3 or 4 steps in a stretch (`winds`). Low down he can place the balloon exactly. High up he gets far, but flies through everything on the way. The wind blows the same way at every height, as it [really does](https://ui.adsabs.harvard.edu/abs/2017SSRv..212.1541S/abstract), so what he passes is gone.
+- **Every step up or down uses gas,** so there is not enough to fix a bad pick.
+- **The lowest height is hot.** Three stretches there without cooling off in the clouds, and the robot pops up like toast.
+- Everything he needs is in the picture: an arrow at each height ends where the wind would take him, purple balls show the gas it costs, and small dots mark the steps for counting further ahead.
+- The first part only has air to catch, in blue rings. The second adds dark acid clouds, only up high where the real clouds are, and a ship to meet at the right height.
+- After a miss he flies the same course again, so he can use what he saw, with one more gas (three at most). After two misses a yellow arrow shows the first two picks. After three it shows them all.
+
+`balloon.test.ts` works out exactly how often pretend players win. Planning ahead always does. Tapping at random wins the first part about 1 time in 30, and the second about 1 in 350. Grabbing whatever is close, without looking further, wins the second about 1 time in 7.
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 

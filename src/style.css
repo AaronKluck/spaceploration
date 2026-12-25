@@ -1333,6 +1333,91 @@ body.dragging * {
   background: var(--found);
 }
 
+/* The counters of the balloon ride: air in jars, gas, and how hot the robot is. */
+.jars {
+  display: flex;
+  gap: 9px;
+  padding: 10px 18px 12px;
+}
+
+.jars i {
+  position: relative;
+  width: 28px;
+  height: 32px;
+  margin-top: 6px;
+  background: #e6dabd;
+  border: 4px solid #0a8fb8;
+  border-radius: 6px 6px 10px 10px;
+}
+
+/* The lid. */
+.jars i::before {
+  position: absolute;
+  inset: -10px -3px auto;
+  height: 6px;
+  background: #0a8fb8;
+  border-radius: 3px;
+  content: '';
+}
+
+.jars i.got {
+  background: var(--air);
+}
+
+.gas {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 18px 12px;
+}
+
+.gas i {
+  width: 22px;
+  height: 22px;
+  box-shadow: inset 0 0 0 3px #d8cfb9;
+  border-radius: 50%;
+}
+
+.gas i.full {
+  background: radial-gradient(circle at 35% 30%, #b793ff, #7b3fe4 60%);
+  box-shadow: none;
+}
+
+.heat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 18px 12px;
+}
+
+/* A thermometer lying down, with the bulb on the left. */
+.heat::before {
+  width: 34px;
+  height: 34px;
+  margin-right: -8px;
+  background: #e8402f;
+  border-radius: 50%;
+  content: '';
+}
+
+.heat i {
+  width: 24px;
+  height: 18px;
+  background: #e6dabd;
+}
+
+.heat i:last-child {
+  border-radius: 0 9px 9px 0;
+}
+
+.heat i.on {
+  background: #e8402f;
+}
+
+.heat.hot {
+  animation: no 0.3s infinite;
+}
+
 .reward {
   position: absolute;
   top: 50%;
@@ -1878,6 +1963,16 @@ body:has(.rover .remote:not([hidden])) #bubble {
     flex: 1;
     width: auto;
     height: 22px;
+  }
+
+  /* The jars and the heat share the first row, so there are never more than two. */
+  .balloon .gas {
+    order: 1;
+  }
+
+  .gas i {
+    width: 18px;
+    height: 18px;
   }
 
   .heading {

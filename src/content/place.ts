@@ -103,8 +103,17 @@ export interface RoverRules extends Prize {
   treasure: Treasure
 }
 
+/** Ride the wind in a balloon. Only the height is his to pick, and the lowest one is too hot to stay in for long. */
+export interface BalloonRules extends Prize {
+  kind: 'balloon'
+  /** How many steps the wind blows in one stretch, at each height from the ground up. It never blows back. */
+  winds: number[]
+  /** The color of the air at each of those heights. */
+  air: string[]
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | SlingshotRules | RoverRules
+export type Puzzle = DigRules | SlingshotRules | RoverRules | BalloonRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {

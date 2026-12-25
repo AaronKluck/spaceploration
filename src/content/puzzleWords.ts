@@ -9,5 +9,7 @@ export function puzzleWords(puzzle: Puzzle): { first: string; again: string } {
       return { first: 'Slingshot!', again: 'Slingshot again' }
     case 'rover':
       return { first: 'Drive the rover!', again: 'Drive again' }
+    case 'balloon':
+      return { first: 'Ride the wind!', again: 'Fly again' }
   }
 }

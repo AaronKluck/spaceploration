@@ -1577,30 +1577,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "dig-venus": {
-    "text": "There could be green crystals in the old lava here! Help your robot find them.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-venus-1": {
-    "text": "These crystals come from hot lava. If they are still green, a volcano could have erupted not long ago!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-venus-2": {
-    "text": "Phew, it is hot here! So now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "dig-venus-3": {
-    "text": "Your robot floats up in a balloon to bring it to you. Real balloons flew above Venus too! Look for yours on the map.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "idea-venus": {
     "text": "Ice fuel takes us farther than red fuel. Every tank is heavy, so pick only the best!",
     "voice": "af_heart",
@@ -1903,6 +1879,90 @@
   },
   "rover-mars-3": {
     "text": "Now you have methane! You can make fuel for the trip home, right here on Mars.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-arrows": {
+    "text": "Tap how high you want to fly! The arrows show how far the wind will blow you. High up, it is super fast!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-gas": {
+    "text": "Going up or down uses gas. And the wind never blows back, so look ahead before you pick!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-storms": {
+    "text": "Great flying! Now stay away from the dark clouds. They are full of acid, and it could eat a hole in our balloon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-ship": {
+    "text": "See your ship? Catch all the air first, and then fly into it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-warm": {
+    "text": "Phew, it is hot down here! Fly up high to cool off.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-no-gas": {
+    "text": "We do not have enough gas to go there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-popped": {
+    "text": "Whoosh! The acid made a hole in our balloon! Stay out of the dark clouds.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-toast": {
+    "text": "Too hot! We popped up like toast! Cool off up high before you get that hot.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-missed": {
+    "text": "Oh no, we blew right past! The wind never blows back. Which way could work?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-hint": {
+    "text": "Follow the yellow arrow!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-venus": {
+    "text": "Your robot has a balloon! Long ago, two real balloons rode the wind here too. Catch the air in every blue ring!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-venus-1": {
+    "text": "You caught air from high and low! NASA wants to do that too, with a robot named DaVinci.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-venus-2": {
+    "text": "Phew, it is hot here! So now you have a Sun shield, made of special cloth. It gets super hot in front, but not behind it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-venus-3": {
+    "text": "Your balloon stays here to ride the wind. Look for it on the map!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
