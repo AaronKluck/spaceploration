@@ -56,6 +56,8 @@ prepareInSpareTime([
   () => preparePlanet('oberon'),
   () => preparePlanet('neptune'),
   () => preparePlanet('triton'),
+  () => preparePlanet('pluto'),
+  () => preparePlanet('charon'),
   launchSite,
   () => thumbnail('engine'),
   () => sceneIn('day', 1),

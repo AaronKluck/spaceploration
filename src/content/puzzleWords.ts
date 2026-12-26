@@ -19,5 +19,7 @@ export function puzzleWords(puzzle: Puzzle): { first: string; again: string } {
       return { first: 'Catch diamonds!', again: 'Catch more diamonds' }
     case 'tug':
       return { first: 'Be a detective!', again: 'Find more worlds' }
+    case 'flyby':
+      return { first: 'Fly past Pluto!', again: 'Fly past again' }
   }
 }

@@ -47,8 +47,8 @@ describe('the way through the solar system', () => {
     finish('titan', 'uranus')
     expect(nextPlaces()).toEqual(['miranda', 'neptune'])
     finish('miranda', 'neptune')
-    expect(nextPlaces()).toEqual(['triton'])
-    finish('triton')
+    expect(nextPlaces()).toEqual(['triton', 'pluto'])
+    finish('triton', 'pluto')
     expect(nextPlaces()).toEqual([])
   })
   it.each(ways)('opens each world only after the one before it, on the way $name', ({ way }) => {
@@ -113,6 +113,15 @@ describe('the way through the solar system', () => {
     // The map tells him the way back, from far away and up close.
     expect(BACK_LINES.jupiter?.text).toContain('Tap Jupiter')
     expect(CLOSE_LINES.jupiter?.text).toContain('Tap Jupiter')
+  })
+  it('swings around Jupiter to Pluto, with only pieces he has already earned', () => {
+    finish(...outward, ...inward)
+    finish('jupiter', 'saturn', 'uranus')
+    expect(canVisit('pluto')).toBe(false)
+    finish('neptune')
+    expect(canVisit('pluto')).toBe(true)
+    expect(startFor(places.pluto)).toBe('jupiter')
+    expect(notEarned('pluto')).toEqual([])
   })
   it('hops from Jupiter to its moons, but only after he has been to Jupiter', () => {
     const moons = membersOf('jupiter')
@@ -182,7 +191,7 @@ describe('the way through the solar system', () => {
     expect([mapAfter('ceres'), mapAfter('mars'), mapAfter('europa')]).toEqual([undefined, undefined, 'jupiter'])
   })
   it('gets farther each time, on the way out', () => {
-    const needs = [...outward, 'jupiter' as const, 'saturn' as const, 'uranus' as const, 'neptune' as const].map((id) => places[id].need)
+    const needs = [...outward, 'jupiter' as const, 'saturn' as const, 'uranus' as const, 'neptune' as const, 'pluto' as const].map((id) => places[id].need)
     expect(needs).toEqual([...needs].sort((a, b) => a - b))
   })
 })

@@ -33,6 +33,7 @@ export type PlaceId =
   | 'oberon'
   | 'neptune'
   | 'triton'
+  | 'pluto'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -273,8 +274,31 @@ export interface StarMap {
   ahead?: number
 }
 
+/** Plan every picture of one flight past a world and its moons, before the probe gets there. Only for Pluto so far. */
+export interface FlybyRules extends Prize {
+  kind: 'flyby'
+  /** One flight after another, for every star. */
+  levels: Flyby[][]
+}
+
+/** One flight past Pluto. */
+export interface Flyby {
+  /** How many places along the way there are to take a picture from. */
+  stops: number
+  /** How far the camera turns from one stop to the next, in degrees. */
+  turn: number
+  /** What he needs pictures of. The heart only counts when it faces the probe. */
+  wishes: ('charon' | 'styx' | 'nix' | 'kerberos' | 'hydra' | 'heart')[]
+  /** How many pictures he can take. With fewer than wishes, two of them have to fit in one. Otherwise, two never do. */
+  film: number
+  /** How often someone who never looks ahead may win, from 0 to 1. Lower is harder. */
+  luck: number
+  /** There are always at least this many plans that work. */
+  ways: number
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules | TugRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules | TugRules | FlybyRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {
@@ -370,5 +394,8 @@ export const FUSION_ENGINE: PartKind = 'fusionEngine'
 
 /** Earned on Triton. His camera shows which way to turn after a wrong picture, and one look through the telescope shows more. */
 export const COLD_CAMERA = 'coldCamera' as string as PartKind
+
+/** Earned at Pluto. It is not a rocket part: it stands on Earth, and lets him hear robots that are farther away than Pluto. */
+export const BIG_DISH = 'bigDish' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

@@ -1,0 +1,66 @@
+/** Pretend players, to test that the flyby is a fair puzzle. */
+import { aimAt, troubleWith, type Wish } from './flybyBoard'
+import { canPoint, inPicture, missingFrom, type Plan } from './flybyPlan'
+import { ROBOTS, type FlybyRound } from './flybyRules'
+import { solutions } from './flybyThinking'
+
+/** Plans one flight. */
+export type Player = (round: FlybyRound) => void
+
+/** Sends robots past the same moons until he gets every picture, or none are left. Says how many he needed. */
+export function robotsNeeded(round: FlybyRound, player: Player): number {
+  while (!round.over) {
+    player(round)
+    if (round.finish(round.launch())) return ROBOTS - round.robots
+  }
+  return Infinity
+}
+
+const use = (round: FlybyRound, plan: Plan): void => plan.forEach((wish, stop) => round.aim(stop, wish))
+
+/** Thinks it all through before he presses Go. */
+export const planner: Player = (round) => use(round, solutions(round.board, 1)[0])
+
+const pick = <T>(list: readonly T[], random: () => number): T => list[Math.floor(random() * list.length)]
+
+/** Taps any moon at any stop until the film is used up. */
+export const tapper =
+  (random: () => number): Player =>
+  (round) => {
+    const { board } = round
+    use(round, round.plan.map(() => undefined))
+    while (round.filmLeft) round.aim(pick([...round.plan.keys()].filter((stop) => !round.plan[stop]), random), pick(board.wishes, random))
+  }
+
+/** Knows the rules, but does not think ahead: goes to any stop, and plans any picture that is in the light there. Starts over for every robot. */
+export const dabbler =
+  (random: () => number): Player =>
+  (round) => {
+    const { board } = round
+    use(round, round.plan.map(() => undefined))
+    while (round.filmLeft) {
+      const left = missingFrom(board, round.plan)
+      const open = round.plan.flatMap((shot, stop) => (shot ? [] : left.filter((wish) => isLit(round, stop, wish)).map((wish) => ({ stop, wish }))))
+      if (!open.length) return
+      const { stop, wish } = pick(open, random)
+      round.aim(stop, wish)
+    }
+  }
+
+const isLit = ({ board, plan }: FlybyRound, stop: number, wish: Wish): boolean =>
+  !troubleWith(board, wish, stop) && canPoint(board, plan, stop, aimAt(board, wish, stop))
+
+/** Starts at the first stop, and takes the fullest picture that works right there. The same plan as `luckOfHurrying`. */
+export const hurrier =
+  (random: () => number): Player =>
+  (round) => {
+    const { board } = round
+    use(round, round.plan.map(() => undefined))
+    for (const stop of round.plan.keys()) {
+      const left = missingFrom(board, round.plan)
+      const news = (wish: Wish) => inPicture(board, wish, stop).filter((got) => left.includes(got)).length
+      const open = round.filmLeft ? board.wishes.filter((wish) => isLit(round, stop, wish) && news(wish)) : []
+      const most = Math.max(...open.map(news))
+      if (open.length) round.aim(stop, pick(open.filter((wish) => news(wish) === most), random))
+    }
+  }

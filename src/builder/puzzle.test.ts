@@ -51,6 +51,7 @@ describe.each(Object.entries(missions) as [RocketGoal, Mission][])('the puzzle f
       const said = praise(d, answer, neatness(d, answer))
       if (said === 'boosters') expect(d.left && !answer.left).toBe(true)
       else if (said === 'tanks') expect(tanks(d)).toBeGreaterThan(tanks(answer))
+      else if (said === 'pieces') expect(d.stack.length).toBeGreaterThan(answer.stack.length)
       else expect(said).toBe('all')
     }
   })

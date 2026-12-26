@@ -67,10 +67,11 @@ export function play(player: Player, { tray, answer }: Puzzle, goal: Goal, launc
   return { arrived: arrived / launches, neat: neat / launches }
 }
 
-/** Every rocket that can be built from a tray, with fins, a cabin, and a Sun shield or a nuclear battery if there is one. Tank order inside a stage makes no difference. */
+/** Every rocket that can be built from a tray, with fins, a cabin, and a Sun shield if there is one. Tank order inside a stage makes no difference. */
 export function* everyRocket(tray: Tray): Generator<Design> {
   const kinds = partsIn(tray).filter((part): part is StackPart => !['booster', 'fins', 'cabin', 'sunShield', 'solarWings', 'nuclearBattery'].includes(part))
-  const sides: Partial<Design>[] = [{}, ...(tray.booster === 2 ? [{ left: true, right: true }] : []), ...(tray.solarWings ? [{ wings: true }] : [])]
+  const powers: Partial<Design>[] = [{}, ...(tray.solarWings ? [{ wings: true }] : []), ...(tray.nuclearBattery ? [{ battery: true }] : [])]
+  const boosted = tray.booster === 2 ? powers.filter(({ wings }) => !wings).map((power) => ({ ...power, left: true, right: true })) : []
   function* grow(stack: StackPart[]): Generator<StackPart[]> {
     yield stack
     if (stack.length === MAX_STACK - 1) return
@@ -82,7 +83,7 @@ export function* everyRocket(tray: Tray): Generator<Design> {
     }
   }
   for (const stack of grow([])) {
-    for (const side of sides) yield { ...EMPTY, stack: [...stack, 'cabin'], fins: true, shield: !!tray.sunShield, battery: !!tray.nuclearBattery && !side.wings, ...side }
+    for (const extras of [...powers, ...boosted]) yield { ...EMPTY, stack: [...stack, 'cabin'], fins: true, shield: !!tray.sunShield, ...extras }
   }
 }
 

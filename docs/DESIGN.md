@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: every planet from Mercury to Neptune has a place to visit, and so do the Moon, Vesta, Ceres and fifteen moons of other planets, all in the final look. Next: watch him play, then decide what to build.
+Status: every world from Mercury to Pluto has a place to visit, and so do the Moon, Vesta, Ceres and fifteen moons of other planets, all in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -39,7 +39,7 @@ The way splits in two after the Moon, and he can switch between the halves whene
 - Moon → Mars → Vesta → Ceres (ends with the fuel stop)
 - Moon → Venus → Mercury (ends with the giant solar wings)
 
-After Jupiter the way is one line again. Jupiter's gravity slingshot opens Saturn, and Saturn earns the nuclear battery, which opens Uranus. The light sail from Uranus opens Neptune.
+After Jupiter the way is one line again. Jupiter's gravity slingshot opens Saturn, and Saturn earns the nuclear battery, which opens Uranus. The light sail from Uranus opens Neptune, and the fusion engine from Neptune opens Pluto.
 
 `requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) `dim` (an ion engine needs the solar wings), or `dark` (even those are not enough, so it needs the nuclear battery). A place marked `sideTrip` is never on the way to anywhere.
 
@@ -64,6 +64,8 @@ Uranus lies on its side, and so do its rings and the way its moons go around. It
 Neptune has no ground. It is pale blue, only a bit bluer than Uranus, because the deep blue in old pictures was added to show the clouds better. Its dark storm and white clouds are the ones Voyager 2 saw in 1989. It earns the fusion engine.
 
 Triton is its only moon to visit, and it is a side trip: melon-skin ground, a pink ice cap, and dark plumes that bend in the thin wind (`plumes` in `src/world/worlds.ts`). Voyager 2 saw only about 40% of it, and the game says so. Its prize is the **super-cold camera**, which helps in every photo mission: after a wrong picture, a blue arrow shows the way for a few seconds. It also makes the telescope's ring bigger in Neptune's puzzle.
+
+Pluto is the last real stop. It needs Neptune's fusion engine, and the trip swings around Jupiter, as New Horizons really did. Pluto has five moons, but none of them is a place of its own: they are around it on the map, behind it on its own screen, and all of them are in its puzzle. It earns a giant space dish, which is not a rocket part. It stands on Earth on the easy map, and on the real map he can hear the three robots past Pluto with it. "What else is out there?" is the only hint at the ruins so far.
 
 ## Rocket builder
 
@@ -101,9 +103,10 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Saturn | One ion engine runs out of gas on the way, so take two, with a splitter between them |
 | Uranus | It is too dark for solar wings, so take the nuclear battery, and use both ion engines |
 | Neptune | The light sail goes last, because it flies farther when the rocket is light |
+| Pluto | The fusion engine makes its own power, so the battery and the ion engine can stay home |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
-- **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.
+- **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, all those tanks, or a piece he did not need.
 - A crash blows a star out for this try, and so does "Show me". The last one always stays lit.
 - "Help me" says the idea, for free. Then it turns into "Show me", which points out one step at a time and always leads to a rocket that works.
 - The distance meter shows what each piece does while he builds, so he can try things before he launches. Its top is a bit past the place he is flying to.
@@ -151,7 +154,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel and the detective puzzle have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle and the flyby have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -248,6 +251,7 @@ For every star:
 | Ring crash | Saturn | Pieces of ice in the rings really do bump into each other all the time |
 | Diamond wheel | Uranus | The whole planet lies on its side, and scientists think it could rain diamonds deep inside |
 | Be a detective | Neptune | People found Neptune by working out what was tugging on Uranus |
+| Flyby | Pluto | New Horizons was too fast to stop, so people planned every picture long before |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -414,6 +418,29 @@ One board on its own is easier: looking at the lines wins the very first one 6 t
 
 One star is kind on purpose: a player who tries every place where lines cross wins about 92% of the time there. With two stars that drops below 20%.
 
+**The flyby** (`flyby` in the place file) is about planning everything before it happens. New Horizons was too fast to stop at Pluto, so [people had planned every picture](https://science.nasa.gov/blogs/new-horizons/2016/04/22/pluto-flyby-the-story-of-a-lifetime/) long before. He plans one flight past Pluto and its five moons, presses Go! and watches what the robot gets.
+
+- **He can look ahead as much as he likes.** The film under the board has one square for each stop. Going to a stop shows where all the moons will be by then. Closer moons are faster, as they [really are](https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html).
+- **One picture at each stop.** He taps a moon to plan its picture there. The light shows what the camera can see from that stop: not too far, and not behind Pluto or Charon. A tap on a photo on the film takes it out, and goes to that stop. To look at a stop and keep its photo, he slides or taps the stop on the board. The camera's yellow beam reaches over everything in the picture he planned, and each moon in it gets a thick green ring. The heart's arc turns green too. A thin pale ring only means that he could get that one from here.
+- **The camera turns slowly.** The more time since the last picture, the wider the light. A picture he has planned already makes the light narrower at the stops around it.
+- He may plan a bad picture. Then it comes out as he planned it: blurry, a tiny dot, the back of Pluto, or something big in the way.
+- He has three robots for the same moons, and his plan stays, so he can fix what went wrong. After the last one he sees a plan that works, and gets new moons. For two and three stars he also goes back one flight. Next time at that flight, small faces under the film show who is in sight from every stop. After another loss, the first picture is planned for him too.
+- The board always has all five moons. The stars (`levels` in the place file):
+  - One star, three flights: a camera that turns as fast as it wants, then the slow one, then pictures of all five moons.
+  - Two stars, five flights: also the heart. It has to look at the robot, and it is always on the side away from Charon, as on the [real Pluto](https://www.nasa.gov/solar-system/five-years-after-new-horizons-historic-flyby-here-are-10-cool-things-we-learned-about-pluto/). So one tells him where the other is.
+  - Three stars, seven flights: not enough film. Two or more moons have to be in one picture, so he has to find out when they line up. Before that, two things he wants never fit in one picture, because nobody has told him about it yet.
+- Every board is dealt at random, and checked: a few plans work, hurrying seldom does (`luck`), and nothing is so close that he could not see it.
+- **Not to scale:** the orbits are squeezed together, and the moons are bigger and much faster than they really are. The order, the speeds compared to each other, and Charon and the heart are right.
+
+How often pretend players finish a whole run without ever losing a flight (60 boards for each flight, 40 games on each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks it all through | 100% | 100% | 100% |
+| Knows what the light means, but does not look ahead | 22% | 1.8% | 0.9% |
+| Takes the best picture at every stop, from first to last | 7% | 0% | 0% |
+| Taps at random | practically never | practically never | practically never |
+
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 
 - **He has to work something out.** What to do is clear, but how to win takes looking and thinking. The clues he needs are always on the screen.
@@ -430,7 +457,7 @@ Test it with two pretend players: one that follows the clues should always be ab
 - **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own. While he still has to win Jupiter's prize, Jupiter bounces up close too, and tapping it there leads straight back to it.
 - **Real map:** true sizes and distances. One button smoothly morphs between them, and the planets shrink to specks.
 
-The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling or tapping the arrows. The planets are too tiny to see there, so each gets a circle with a zoomed-in picture of it (`src/travel/closeUps.ts`) and a name with a line to it. Names move out of each other's way (`src/travel/spread.ts`). Under each name is how long a real robot took to fly there, such as 7 months to Mars. Past Pluto, Heart says that the next star is over 70,000 years away at Voyager 1's speed. That is the reason he needs a warp drive. Our Moon only shows up after zooming in on Earth.
+The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling or tapping the arrows. The planets are too tiny to see there, so each gets a circle with a zoomed-in picture of it (`src/travel/closeUps.ts`) and a name with a line to it. Names move out of each other's way (`src/travel/spread.ts`). Under each name is how long a real robot took to fly there, such as 7 months to Mars. Past Pluto, Heart says that the next star is over 70,000 years away at Voyager 1's speed. That is the reason he needs a warp drive. With the giant dish from Pluto the map goes on, past New Horizons and Voyager 2 to Voyager 1 (`src/travel/farRobots.ts`). Tapping a robot makes it beep and say something true about itself. How far they are is from December 2026. Our Moon only shows up after zooming in on Earth.
 
 ## Real or made up
 

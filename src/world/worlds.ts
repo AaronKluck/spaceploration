@@ -20,6 +20,8 @@ import { umbriel } from './uranus/umbriel'
 import { uranus } from './uranus/uranus'
 import { neptune } from './neptune/neptune'
 import { triton } from './neptune/triton'
+import { charon } from './pluto/charon'
+import { pluto } from './pluto/pluto'
 
 export { latLon } from './features'
 export type { Storm } from './features'
@@ -86,6 +88,8 @@ export type WorldId =
   | 'oberon'
   | 'neptune'
   | 'triton'
+  | 'pluto'
+  | 'charon'
 
 // ---------- Sun ----------
 
@@ -566,6 +570,8 @@ export const worlds: Record<WorldId, World> = {
   oberon,
   neptune,
   triton,
+  pluto,
+  charon,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */

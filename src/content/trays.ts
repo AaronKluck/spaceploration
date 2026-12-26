@@ -47,6 +47,12 @@ export const missions: Record<RocketGoal, Mission> = {
     answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'separator', 'ionEngine', 'cabin']), wings: true },
     idea: idea('saturn', 'One ion engine runs out of gas on the way. So take two! Split the first one off when it is empty, and light the next one.'),
   },
+  // The ion engine and the battery would help too, but the rocket is lighter without them. Mars fuel falls just short.
+  pluto: {
+    tray: { engine: 1, marsFuel: 1, iceFuel: 1, oxygen: 2, separator: 3, ionEngine: 1, lightSail: 1, fusionEngine: 1, booster: 2, nuclearBattery: 1, fins: 1, cabin: 1 },
+    answer: rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'fusionEngine', 'separator', 'lightSail', 'cabin']),
+    idea: idea('pluto', 'The fusion engine makes its own power, even in the dark! So which heavy things can stay home? And save the light sail for last.'),
+  },
   venus: {
     tray: { engine: 2, fuel: 1, iceFuel: 2, oxygen: 3, booster: 2, fins: 1, cabin: 1 },
     answer: rocket(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin']),

@@ -4396,5 +4396,329 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "idea-pluto": {
+    "text": "The fusion engine makes its own power, even in the dark! So which heavy things can stay home? And save the light sail for last.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-pluto": {
+    "text": "So close! Which engine goes the very farthest? And did you drop all the empty parts?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-pluto": {
+    "text": "Pluto is super far away! Even a really fast robot needed more than nine years. What could take us that far? Look, you have a fusion engine now!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-pluto-open": {
+    "text": "We can fly all the way to Pluto now! It is tiny, and it has a giant heart. Tap Pluto!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-pluto-locked": {
+    "text": "Pluto is super, super far away! Solve the mystery at Neptune first, and win the fusion engine.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-how": {
+    "text": "Slide your finger to fly ahead, and see where the moons will be. Tap a moon to plan a picture of it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-stops": {
+    "text": "One picture at each stop. The moon must be in the light. Pluto can hide it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-go": {
+    "text": "Do you have a plan for every picture? Then press Go!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-turn": {
+    "text": "Now it gets tricky! The robot turns slowly. See how the light gets wider? That is how far it can turn!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-all": {
+    "text": "Now all five moons! Which one can wait, and which one is about to hide?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-heart": {
+    "text": "Now get a picture of the heart, too! Pluto turns, so the heart has to look at the robot.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-two": {
+    "text": "Uh-oh, there is not enough film! Two moons have to fit in one picture. When do they line up?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-dark": {
+    "text": "Hmm, that one is in the dark. Can the robot see it from here?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-no-film": {
+    "text": "No more film! Tap a photo on the film to take it out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-not-needed": {
+    "text": "We do not need a picture of that one this time.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-none": {
+    "text": "First, plan a picture! Tap a moon in the light.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-blurry": {
+    "text": "Whoops, blurry! The robot was still turning. Can you give it more time?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-hidden": {
+    "text": "Peekaboo! Something big was in the way. Can you catch the moon before it hides?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-far": {
+    "text": "It is only a tiny dot! That was too far away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-turned": {
+    "text": "That is the back of Pluto! Wait until the heart looks at the robot.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-missing": {
+    "text": "Nice pictures! But something is still missing. Where can you get it?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-again": {
+    "text": "Not yet! Look for the red picture.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-next": {
+    "text": "Wow, what great pictures! Here comes a trickier one!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-onward": {
+    "text": "Great pictures! On to the next one!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-last": {
+    "text": "Only one flight left, and it is the trickiest!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-lost": {
+    "text": "Oh no, that was our last robot! Look, this plan works. Now try with new moons!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-lost-short": {
+    "text": "That was our last robot! Look, this plan works.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-faces": {
+    "text": "Now the little dots show who the robot can see from each stop!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-glow": {
+    "text": "One picture is already planned for you. Can you find the others?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-pluto": {
+    "text": "Welcome to Pluto! It is a tiny, icy world, even smaller than our Moon. And it has a giant heart!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "pluto-heart": {
+    "text": "This giant heart is really there! The left half is a field of soft ice, as big as Texas and Oklahoma together.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "pluto-whale": {
+    "text": "Sunlight could have made this dark red stuff, out of gas in the air. And the white spots could be snow on top of mountains!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "pluto-volcanoes": {
+    "text": "These could be ice volcanoes! No hot lava came out, only super cold, soft ice. They are as big as the giant volcanoes in Hawaii!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "pluto-blades": {
+    "text": "These stripes are rows of ice blades, as tall as skyscrapers in New York! You would not want to land on those.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "pluto-charon": {
+    "text": "Pluto has a big moon named Charon, half as wide as Pluto! It always stays over the other side. So Charon never gets to see the heart!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "pluto-sky": {
+    "text": "Pluto has a tiny bit of air. When sunlight shines through it, it glows blue, like the sky at home!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-pluto-heart": {
+    "text": "Pluto has a heart! Find the biggest, whitest shape of all.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-pluto-whale": {
+    "text": "Find a dark red whale! It has a big head and a tail.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-pluto-volcanoes": {
+    "text": "Find two round mountains, side by side. Each one has a deep hole on top!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-pluto-blades": {
+    "text": "Find lots of stripes, right next to each other. They look like the teeth of a comb!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-pluto": {
+    "text": "Look, there is Charon, the biggest moon of Pluto! Pluto pulls very softly. Hold the button to slow down!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-pluto": {
+    "text": "You landed on Pluto! Tap the astronaut to jump. You are super light here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-pluto": {
+    "text": "A real robot named New Horizons flew past Pluto. It was much too fast to stop! So people planned every picture before it got there. Now you try!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-pluto-1": {
+    "text": "You got every picture! Now the robot sends them home by radio. From Pluto, that takes more than four hours!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-pluto-2": {
+    "text": "Out here, its radio is only a tiny whisper. So people listen with giant dishes, almost as big as a football field!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-pluto-3": {
+    "text": "Now you have a giant dish too! It can hear robots that are even farther away than Pluto. Find them on the real map!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-dish": {
+    "text": "That is your giant dish on Earth! It can hear robots far past Pluto. Tap “Show the real size”, and find them!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-robots": {
+    "text": "Your giant dish can hear three robots, way out past Pluto! Slide the map to find them, and tap them to say hello.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-farther": {
+    "text": "Nothing we ever made has gone farther than this! But your giant dish can listen even farther. Hmm, what else is out there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-back-one": {
+    "text": "That was our last robot! Look, this plan works. Now we go back one flight.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "robot-new-horizons": {
+    "text": "Beep, beep! That is New Horizons! It took the real pictures of Pluto, and then it just kept on flying.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "robot-voyager-2": {
+    "text": "Beep, beep! That is Voyager Two! It is the only robot that ever visited Uranus and Neptune.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "robot-voyager-1": {
+    "text": "Beep, beep! That is Voyager One, the farthest robot of all! Its radio whisper takes a whole day to get here.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stars-pieces": {
+    "text": "We made it! But we did not need every piece. Can you leave something out, for more stars?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

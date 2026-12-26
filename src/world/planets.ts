@@ -45,6 +45,8 @@ const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   // Blue haze high above the orange: https://science.nasa.gov/saturn/moons/titan/
   titan: { color: '#9a86ff', strength: 0.8 },
   neptune: { color: '#7cc4ff', strength: 0.55 },
+  // Very thin, but blue: https://www.nasa.gov/missions/new-horizons-finds-blue-skies-and-water-ice-on-pluto/
+  pluto: { color: '#6fb1ff', strength: 0.4 },
 }
 
 /** How bumpy the ground is, and how ragged the edges of things are, when a world is not as rocky as the rest. */
@@ -54,6 +56,7 @@ const SMOOTH: Partial<Record<WorldId, { rough: number; wander: number; grain: nu
   titan: { rough: 0.4, wander: 0.012, grain: 0.6 },
   enceladus: { rough: 0.3, wander: 0.01, grain: 0.3 },
   triton: { rough: 0.3, wander: 0.014, grain: 0.45 },
+  pluto: { rough: 0.55, wander: 0.022, grain: 0.7 },
 }
 
 interface Map2D {
