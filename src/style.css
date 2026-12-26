@@ -2591,10 +2591,6 @@ body:has(.rover .remote:not([hidden])) #bubble {
     flex-direction: row;
   }
 
-  .place:has(.print-room:not([hidden])) .progress {
-    display: none;
-  }
-
   .story .print-room:not([hidden]) {
     position: static;
     flex: 1;
@@ -2613,6 +2609,10 @@ body:has(.rover .remote:not([hidden])) #bubble {
 @media (max-width: 760px) and (max-aspect-ratio: 1/1) {
   .story:has(.print-room:not([hidden])) {
     bottom: 124px;
+  }
+
+  .place:has(.print-room:not([hidden])) .heading {
+    display: none;
   }
 
   /* The buttons for playing again need two rows. They make way while there is a next clue. */

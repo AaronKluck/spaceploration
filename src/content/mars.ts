@@ -108,6 +108,13 @@ export const mars: Place = {
       text: 'There could have been a big ocean here, long, long ago. Now it is all dry.',
       source:
         'https://www.nasa.gov/news-release/nasa-research-suggests-mars-once-had-more-water-than-earths-arctic-ocean/',
+      photo: {
+        real: 'photo',
+        note: 'Another dry plain on Mars',
+        alt: 'A dry plain on Mars, covered in red rocks all the way to the horizon, with parts of the Viking 2 robot in front.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/viking-2-image-of-mars-utopian-plain/',
+      },
     },
   ],
   world: {

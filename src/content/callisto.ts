@@ -99,6 +99,12 @@ export const callisto: Place = {
       level: 'known',
       text: 'The ground here is about 4 billion years old! No other world has ground as old as this.',
       source: 'https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/',
+      photo: {
+        real: 'photo',
+        alt: 'The whole of Callisto, dark and covered in bright spots where rocks have hit it.',
+        credit: 'NASA/JPL/DLR',
+        page: 'https://science.nasa.gov/photojournal/global-callisto-in-color/',
+      },
     },
   ],
   world: {

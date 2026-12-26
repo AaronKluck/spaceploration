@@ -101,6 +101,13 @@ export const io: Place = {
       level: 'known',
       text: 'Jupiter pulls Io one way, and two other moons pull it the other way. That tug of war is why it has so many volcanoes!',
       source: 'https://science.nasa.gov/jupiter/jupiter-moons/io/',
+      photo: {
+        real: 'photo',
+        note: 'The little ball is Io',
+        alt: 'The small moon Io in front of the huge, striped clouds of Jupiter.',
+        credit: 'NASA/JPL/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/a-new-year-for-jupiter-and-io/',
+      },
     },
   ],
   world: {

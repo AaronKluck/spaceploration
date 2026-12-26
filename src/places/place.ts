@@ -24,7 +24,7 @@ const unfinished = new Map<PlaceId, Hunt>()
 let toldRadar = false
 /** The same for the photos being real. That line takes this many milliseconds. */
 let toldReal = false
-const TELL_REAL_TIME = 2700
+const TELL_REAL_TIME = 2100
 
 /** Close to a world: spin it, find its secrets, then land, or go on to its moons if there is no ground. */
 export function placeScreen(id: PlaceId): Screen {

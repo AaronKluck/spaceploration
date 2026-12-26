@@ -100,6 +100,13 @@ export const vesta: Place = {
       level: 'known',
       text: 'Some pieces of Vesta broke off and flew all the way to Earth. People have found them on the ground!',
       source: 'https://science.nasa.gov/mission/dawn/science/vesta/',
+      photo: {
+        real: 'photo',
+        note: 'Found in Africa in 1942',
+        alt: 'A gray rock with dark and light bits in it, cut open to show the inside. It fell to Earth from Vesta.',
+        credit: 'NASA/JPL-Caltech/University of Tennessee/Smithsonian Institution',
+        page: 'https://science.nasa.gov/photojournal/rocks-from-vesta-part-2-howardites/',
+      },
     },
   ],
   world: {

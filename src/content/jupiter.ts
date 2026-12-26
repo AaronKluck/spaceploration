@@ -112,6 +112,13 @@ export const jupiter: Sight = {
       level: 'known',
       text: 'If Jupiter was empty inside, 1,000 Earths could fit in it!',
       source: 'https://science.nasa.gov/jupiter/',
+      photo: {
+        real: 'photo',
+        note: 'The dot is a whole moon!',
+        alt: 'Giant, striped Jupiter with its moon Ganymede beside it. The moon looks like a tiny dot.',
+        credit: 'NASA/JPL/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/ganymede-and-jupiter/',
+      },
     },
   ],
   puzzle: {

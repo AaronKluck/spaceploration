@@ -106,6 +106,13 @@ export const moon: Place = {
       level: 'known',
       text: 'The first people landed here in 1969. Their footprints are still there! The Moon has no wind to blow them away.',
       source: 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11_30th.html',
+      photo: {
+        real: 'photo',
+        note: 'Buzz Aldrin in 1969',
+        alt: 'An astronaut in a white spacesuit stands beside the American flag on the Moon, with footprints all around.',
+        credit: 'NASA',
+        page: 'https://images.nasa.gov/details/as11-40-5874',
+      },
     },
     {
       id: 'moon-birth',
@@ -115,6 +122,13 @@ export const moon: Place = {
       level: 'think',
       text: 'A world as big as Mars may have crashed into Earth. The pieces could have become the Moon!',
       source: 'https://science.nasa.gov/moon/formation/',
+      photo: {
+        real: 'photo',
+        note: 'The Moon in front of Earth',
+        alt: 'The gray Moon passing in front of the blue and white Earth, seen from far out in space.',
+        credit: 'NASA/NOAA',
+        page: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000670',
+      },
     },
   ],
   world: {

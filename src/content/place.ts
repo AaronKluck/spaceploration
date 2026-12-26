@@ -43,7 +43,7 @@ export interface Fact {
 export interface Photo {
   /** What it really is. `photos` are many joined into one, and `model` is a 3D view a computer made from real pictures. */
   real: 'photo' | 'photos' | 'radar' | 'heat' | 'model'
-  /** Whatever else is not the way our eyes would see it, in a few simple words. */
+  /** Whatever else is not the way our eyes would see it, or what to look at, in a few simple words. */
   note?: string
   /** Says what is in it, for someone who cannot see it. */
   alt: string
