@@ -104,6 +104,17 @@ Failed launches never destroy a design. He gets it back immediately.
 - Moons skip the hangar: he hops over from their planet. One moon is on the main path (Europa), and the others are side trips.
 - A visit adds a card to his collection. For real places, the card shows an actual photo.
 
+### Real photos
+
+Every fact in a photo mission has a real picture, which pops up with its card as if his own picture just developed. It shows again whenever he opens that fact, and a tap fills the screen with it. The first time, a voice says that it is a real photo from space.
+
+- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 4 MB.
+- Only official pictures (NASA, ESA, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
+- `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors.
+- `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
+- If there is no good picture, leave `photo` out and add the fact to `MISSING` in `src/places/photos.test.ts`, with the reason.
+- A world's photos load when he gets there, not when the game starts.
+
 ### Mini-games
 
 A few reusable types, dressed differently per place. Not every world has the same ones: each world gets the puzzle that fits something true about it, and any other world may use it later.
@@ -281,6 +292,7 @@ src/
   travel/      maps and flight animation
   minigames/   one folder per type
   narration/   speech, captions, badges
+  photos/      real pictures, one per fact
   save/        progress
 ```
 
