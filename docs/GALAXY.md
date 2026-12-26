@@ -1,0 +1,331 @@
+# The galaxy: research and proposals
+
+Where the game could go once he has the warp drive from the alien ruins.
+
+**Status: nothing here is decided.** The first half is research with sources, checked on 2026-12-26. The second half is proposals to choose from. No game code exists for any of it, and none of the puzzle ideas has been tried.
+
+## In short
+
+- **Seven main stops**, each farther than the one before (the second and third are about equally far, and he picks which comes first): Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse, the Crab pulsar, and Sagittarius A* at the end.
+- **Seven new puzzles**, one for each stop.
+- **Up to five side trips** with no new puzzle: HD 189733 b, HR 8799, the lemon planet, Wolf-Rayet 140 and Cygnus X-1.
+- **Build first:** the ruins, because they give him the warp drive. Then Alpha Centauri, complete, to find out whether the invented half works.
+
+Seven worlds is about as much work as Mercury to Pluto. If that is too much, the short version is four: Alpha Centauri, TRAPPIST-1, Kepler-16 and Sagittarius A*.
+
+---
+
+# Part 1: Research
+
+## How to read this
+
+- **We know**, **Scientists think** and **Nobody knows** match the game's levels. "Nobody knows" is the room for invention.
+- Distances come from the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) where it has them, turned from parsecs into light-years. It lists 6,488 planets today.
+- NASA pages sometimes give an older or rounder number. Where sources disagree a lot, this document says so.
+- "Real picture" means light from the thing itself, never an artist's drawing. Nearly every famous exoplanet picture is a drawing.
+
+## All fifteen, by distance
+
+| | Light-years | What it is | Real picture | Proposed as |
+|---|---|---|---|---|
+| Alpha Centauri and Proxima | 4.2 to 4.4 | Three stars, and the nearest planets | The stars only | Stop 1 |
+| TRAPPIST-1 | 40.5 | Seven rocky planets, packed close | No | Stop 2 |
+| 55 Cancri | 41 | A planet that is probably covered in lava | No | Stop 3 |
+| HD 189733 b | 64 | A deep blue planet, with glass in its wind | No | Side trip |
+| HR 8799 | 130 to 135 | Four giant planets | **Yes, of the planets** | Side trip |
+| Kepler-16 | 245 | A planet with two suns | No | Stop 4 |
+| PDS 70 | 370 | Planets being born | **Yes** | Reserve |
+| Betelgeuse | 650 to 700 | A giant star near its end | **Yes, of its surface** | Stop 5 |
+| PSR J2322-2650 b | About 750 | A planet shaped like a lemon | No | Side trip |
+| WASP-12 b | 600 to 1,400 | A star eating its planet | No | Reserve |
+| Wolf-Rayet 140 | Over 5,000 | Two stars that blow dust rings | **Yes** | Side trip |
+| Crab pulsar | 6,500 | A dead star that spins 30 times a second | **Yes, and it moves** | Stop 6 |
+| Cygnus X-1 | About 7,200 | A black hole pulling gas off a star | Only as a dot | Side trip |
+| SS 433 | About 18,000 | Jets that draw a corkscrew | **Yes, in radio** | Reserve |
+| Sagittarius A* | About 27,000 | The giant black hole in the middle | **Yes** | Stop 7 |
+
+## The seven main stops
+
+### 1. Alpha Centauri and Proxima
+
+- **We know:** it is the nearest star system. It has [three stars](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/): two like our Sun, and a small red one, Proxima. Proxima b goes around in [11 days](https://www.eso.org/public/news/eso1629/), and weighs at least a little more than Earth. Proxima d is even smaller, about a quarter of Earth's weight (Exoplanet Archive). Proxima's flares hit its planets much harder than the Sun's hit us.
+- **Scientists think:** Proxima b could have liquid water, if it has air. There may be a giant planet around Alpha Centauri A. Webb saw something once in 2024, and [not in two later tries](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/). It is a candidate, not a planet.
+- **Nobody knows:** if Proxima b has air, water or life, or what it looks like.
+- **Wow:** "This is the closest one, and Voyager would still need over 70,000 years!"
+- **To visit:** land on Proxima b. See Proxima d on the way. Two bright suns far off in the sky.
+- **Puzzle: the sunset garden.** If one side always faces the star, it is hot there and frozen on the other side. In between is a ring where the Sun always sets, and [scientists have worked out](https://www.planetary.org/articles/exoplanet-terminator-zones-search-for-life) that life could do well there. He places invented plants and animals on a strip from hot to cold, so that each one gets what it needs.
+
+### 2. TRAPPIST-1
+
+- **We know:** [seven planets](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/), all about as big as Earth, and all closer to their star than Mercury is to the Sun. A year on the nearest takes 1.5 days, and on the farthest 19 (Exoplanet Archive). Their years [fit together like beats in music](https://arxiv.org/abs/1703.04166). From one planet, the next could look [bigger than our Moon](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/).
+- **Scientists think:** one side always faces the star. The [inner planets](https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/) have little or no air.
+- **Nobody knows:** if planet e has air. After four looks, [both answers are equally likely](https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/), and Webb is looking 15 more times. **This could change soon.**
+- **Wow:** six other worlds hanging in the sky, some bigger than the Moon.
+- **To visit:** three planets, the way he visits moons now: b (hot), e (in the middle) and h (cold).
+- **Puzzle: planet drums.** People found these planets because the star gets a tiny bit darker each time one passes in front. He sees and hears the dips as drum beats: one planet every 2 beats, another every 3. From the mixed-up rhythm he works out which planets are playing.
+
+### 3. 55 Cancri
+
+- **We know:** [five planets](https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc) around a star like our Sun, and two more around a small star that travels with it. The innermost of the five, planet e, is [almost twice as wide as Earth](https://www.jpl.nasa.gov/news/nasas-webb-hints-at-possible-atmosphere-surrounding-rocky-exoplanet/), and about 1,540 °C hot on its day side. A year there takes less than 18 hours.
+- **Scientists think:** the ground is an ocean of lava, and gas from it makes the air. A [2026 study](https://arxiv.org/abs/2606.11866) saw the light of that gas change from visit to visit, and nobody is sure why. It is not published in a journal yet, and its authors ask for no news stories before that, so keep it out of the game until then.
+- **Nobody knows:** if there is any solid ground, and what the volcanoes look like.
+- **Wow:** the floor really is lava, and he has a birthday every day.
+- **To visit:** the lava planet. A robot lands there, as on Venus.
+- **Puzzle: the floor is lava.** Every stone he steps off sinks. He needs a way over all the stones, and picks things up before they are gone.
+- **Careful:** "the diamond planet" is an old idea about this one. I found no current support for it, so leave it out.
+
+### 4. Kepler-16
+
+- **We know:** the [first planet found](https://www.jpl.nasa.gov/news/nasas-kepler-discovery-confirms-first-planet-orbiting-two-stars/) that clearly goes around two stars. The stars weigh 69% and 20% of our Sun, and the small one is [reddish](https://science.nasa.gov/exoplanets/other-stars-other-worlds/kepler-16-b-almost-a-real-life-tatooine). The planet is about as big as Saturn, cold, and takes 229 days to go around. Two suns set there. It has no ground to stand on.
+- **Scientists think:** it is about half rock and half gas.
+- **Nobody knows:** if it has moons. Our own giant planets have many, so inventing one is fair.
+- **Wow:** two sunsets, and two shadows, one from each sun.
+- **To visit:** the planet from above, and an invented moon to land on.
+- **Puzzle: two shadows.** Two suns shine on a few blocks and throw one shadow on each wall. He builds one thing out of blocks whose two shadows match two pictures.
+
+### 5. Betelgeuse
+
+- **We know:** a red star about [700 times as wide as the Sun](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/). In our solar system it would reach past Jupiter's orbit. In 2019 it got 60% darker, because it burped out a cloud of dust. It will explode one day. He can see it in the winter sky, in Orion.
+- **Scientists think:** the explosion is about 100,000 years away. A small star, Siwarha, goes around it every six years. In January 2026 Hubble's team reported [firm evidence](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/) of its wake.
+- **Nobody knows:** exactly when it will explode, or how far away it is. NASA says 650 in one place and 700 in another, and a [2020 study](https://www.universetoday.com/articles/wow-betelgeuse-might-be-25-closer-than-previously-believed) said about 550.
+- **Real pictures:** [ALMA's](https://www.eso.org/public/images/potw1726a/) shows its lumpy surface, in radio light.
+- **Wow:** the biggest explosion of all is waiting inside it.
+- **To visit:** no planets are known there. He stops at an invented alien watching post.
+- **Puzzle: the star furnace.** Big stars really do squeeze [light stuff into heavier stuff](https://science.nasa.gov/universe/stars/): hydrogen into helium, then carbon, oxygen, silicon, and at last iron. Iron gives nothing back, so the star falls in and explodes. He slides pieces together to make heavier ones, and iron blocks get in the way. The end is the explosion.
+- **Careful:** the real star has not exploded. The big bang happens in an alien machine that shows the future, and Heart says so.
+
+### 6. The Crab pulsar
+
+- **We know:** people in China saw this star explode in 1054. What is left in the middle [spins 30 times a second](https://science.nasa.gov/missions/hubble/hubble-captures-the-beating-heart-of-the-crab-nebula), weighs as much as the Sun and is only a few miles wide. Its beams sweep around like a lighthouse. Bright wisps fly away from it at half the speed of light. NASA [found its way with pulsars](https://www.nasa.gov/universe/nasa-team-first-to-demonstrate-x-ray-navigation-in-space/) in 2017, though not with this one.
+- **Scientists think:** the wisps come from a shock wave.
+- **Nobody knows:** what is deep inside it.
+- **Real pictures:** many, and even [movies made from real ones](https://www.nasa.gov/image-article/crab-walks-through-time/).
+- **Wow:** as heavy as the Sun, and as small as a city.
+- **To visit:** an invented station in the cloud. Nobody could land.
+- **Puzzle: the lighthouse.** The beam turns one notch with each of his moves. He gets across by being behind something whenever it comes around.
+
+### 7. Sagittarius A*
+
+- **We know:** it weighs as much as [four million Suns](https://www.eso.org/public/news/eso2208-eht-mw/). It is dark, and the famous picture shows its shadow with glowing gas around it. The star S2 goes around it every [16 years, and got up to almost 3% of the speed of light](https://www.eso.org/public/news/eso1825/). Gas around it [flares up five or six times a day](https://science.nasa.gov/missions/webb/webb-reveals-rapid-fire-light-show-from-milky-ways-central-black-hole/). Time runs slower close to a black hole: in [NASA's calculation](https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/), someone who flies close for 6 hours comes back 36 minutes younger than her friends. Black holes [do not suck everything in](https://science.nasa.gov/universe/black-holes/).
+- **Scientists think:** the strange "G objects" near it, which look like clouds and move like stars, [could be pairs of stars](https://www.eso.org/public/news/eso2418/) that are merging.
+- **Nobody knows:** what is inside.
+- **Real picture:** from [eight telescopes](https://www.eso.org/public/news/eso2208-eht-mw/) that worked together as one as big as Earth.
+- **Wow:** time itself slows down. Also, everything in our galaxy goes around this.
+- **To visit:** an invented alien station, far enough out to be safe.
+- **Puzzle: echo helpers.** Light can [go around a black hole](https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/) before it flies on. So here (made up!) he sees himself from a moment ago. He walks a path, and then his echo walks it again while he does something else. Together they hold doors open for each other.
+
+## Side trips
+
+These reuse a puzzle the game has, or have none.
+
+### HD 189733 b, the glass storm
+
+- **We know:** it is [deep blue](https://www.nasa.gov/news-release/nasa-hubble-finds-a-true-blue-planet/), but not from water. Hubble measured the color. It smells of [rotten eggs](https://hub.jhu.edu/2024/07/08/rotten-egg-exoplanet-hydrogen-sulfide/): Webb found that gas.
+- **Scientists think:** the blue comes from tiny drops of glass, which may rain sideways in a wind of 4,500 miles per hour.
+- **Nobody knows:** what is under the clouds.
+- **Wow:** sideways glass rain. **Picture:** none.
+- **What he does:** the balloon ride from Venus, with glass gusts.
+
+### HR 8799, the real family photo
+
+- **We know:** four giant planets, each bigger than Jupiter, around a [young star](https://science.nasa.gov/missions/webb/nasas-webb-images-young-giant-exoplanets-detects-carbon-dioxide/) of about 30 million years. Webb found carbon dioxide on them.
+- **Scientists think:** they formed the way Jupiter did.
+- **Nobody knows:** if they have moons, or what their clouds look like close up.
+- **Picture:** the best there is. [Webb's](https://www.esa.int/ESA_Multimedia/Images/2025/03/HR_8799_System_NIRCam_image) shows all four (colors added), and a [short movie](https://news.northwestern.edu/stories/2023/01/watch-distant-worlds-dance-around-their-sun/) shows them move over 12 years. The computer filled in the frames between the real pictures.
+- **Wow:** those dots are real planets around another star.
+- **What he does:** covers the star so that the planets show up, as the telescope did. A small thing to try, not a puzzle.
+
+### PSR J2322-2650 b, the lemon planet
+
+- **We know:** it weighs about as much as Jupiter and goes around a tiny dead star in [7.8 hours](https://science.nasa.gov/missions/webb/nasas-webb-observes-exoplanet-whose-composition-defies-explanation/). The star's pull stretches it like a lemon. Webb found carbon in its air, which nobody expected.
+- **Scientists think:** it has clouds of soot, which may turn into diamonds deep down.
+- **Nobody knows:** how it formed. The scientists were baffled.
+- **Wow:** a lemon in space. **Picture:** none.
+- **What he does:** the diamond wheel from Uranus, inside a lemon.
+
+### Wolf-Rayet 140, the tree rings
+
+- **We know:** two huge stars pass close to each other [every eight years](https://science.nasa.gov/missions/webb/webb-watches-carbon-rich-dust-shells-form-expand-in-star-system/), and each time they puff out a shell of dust. Webb saw 17, one inside the other. They fly out at 1,600 miles per second.
+- **Scientists think:** one star will explode or turn into a black hole. Nobody can say which.
+- **Nobody knows:** how many faint shells there are farther out.
+- **Picture:** [a real one](https://science.nasa.gov/asset/webb/wolf-rayet-140-miri/), in heat light with colors added.
+- **Wow:** he can count the rings, and work out how old they are. **What he does:** exactly that.
+
+### Cygnus X-1, the hungry black hole
+
+- **We know:** a black hole that weighs [21 Suns](https://arxiv.org/abs/2102.09091) goes around a huge blue star every 5.6 days, and [pulls gas off it](https://chandra.harvard.edu/photo/2011/cygx1/). It spins almost as fast as anything can.
+- **Scientists think:** big stars must blow less stuff away over their lives than they had expected, or this hole could not be so heavy.
+- **Nobody knows:** what is inside.
+- **Picture:** only a dot, in X-rays. **Wow:** Stephen Hawking [lost a bet](https://www.astronomy.com/science/cygnus-x-1-the-black-hole-that-started-it-all/) about it.
+- **What he does:** if we want a puzzle here one day, **slow clocks**: the closer to the hole, the slower a robot's clock ticks, and three robots must arrive together.
+
+## In reserve
+
+- **PDS 70:** baby planets, still growing. One has a ring of dust with enough in it for [up to three moons](https://www.eso.org/public/news/eso2111/) like ours, and the picture is real. A third planet, PDS 70 e, was [announced in December 2026](https://www.cosmos.esa.int/web/gaia/dr4-exoplanets). An earlier claim, PDS 70 d, may only be [a clump of dust](https://arxiv.org/abs/2606.26381). Good for a "build a planet" idea. Puzzle: sweep up dust in the right order.
+- **WASP-12 b:** pulled into the [shape of a football](https://science.nasa.gov/missions/hubble/hubble-finds-star-eating-a-planet), with gas spilling onto its star. NASA said in 2010 that it had 10 million years left. A later team says [3 million](https://www.princeton.edu/news/2020/01/07/planet-wasp-12b-death-spiral-say-scientists). Its shape is too much like the lemon's. Puzzle: catch the gas before the star does.
+- **SS 433:** two jets at a [quarter of the speed of light](https://spaceflightnow.com/news/n0410/28corkscrew/). They wobble like a spinning top every 162 days and draw a corkscrew, which shows in a real radio picture. Hard to visit. Puzzle: aim a wobbling sprinkler.
+
+Looked at and left out: Sirius, Algol, Eta Carinae, Kepler-90, Kepler-51, TOI-178, HD 110067, PSR B1257+12, WASP-76, K2-141, SIMP 0136 and T Coronae Borealis. Each is good, but something above does the same thing better. Two to remember:
+
+- **T Coronae Borealis** is due to [flare up](https://science.nasa.gov/svs/t-coronae-borealis-nova-animations/) as a nova, about once every 80 years. As far as I could find, it had not by December 2026. When it does, he can see it in the real sky for a few days. That is worth a surprise in the game.
+- **SIMP 0136** is a world [without any star](https://science.nasa.gov/missions/webb/nasas-webb-exposes-complex-atmosphere-of-starless-super-jupiter/), only 20 light-years away. It may not be a planet, though.
+
+## Claims to stay away from
+
+| Claim | Why |
+|---|---|
+| A planet around Alpha Centauri A | Seen once. I found no result from the 2026 tries |
+| Proxima c | Disputed since 2022. The newest Gaia data shows [a hint](https://arxiv.org/abs/2612.03619), not proof. (One NASA page says that Proxima has three confirmed planets. The archive has two) |
+| Air or water on TRAPPIST-1 e | Not known either way |
+| Life on K2-18 b | The signal is weak, and [other teams disagree](https://arxiv.org/abs/2501.18477) |
+| Iron rain on WASP-76 b | The first team only [suspected](https://www.eso.org/public/news/eso2005/) it, and [others could not reproduce](https://arxiv.org/abs/2109.00163) it that way |
+| A diamond planet at 55 Cancri | No current support found |
+
+**Facts here go out of date faster than for our own planets.** Two planets in this list were announced in 2026 alone. Each fact needs a `checked` date in its place file, and somebody has to look again about once a year.
+
+---
+
+# Part 2: Proposals
+
+## The way through
+
+| Stop | New puzzle | He earns (all made up) | What that rests on |
+|---|---|---|---|
+| Ruins | Not planned here | Warp drive, for short jumps | |
+| 1. Alpha Centauri | Sunset garden | **Flare catcher:** fills the warp drive from a star's flares | Proxima's flares are real |
+| 2. TRAPPIST-1 | Planet drums | **Warp tuner:** keeps a long jump steady | The planets really keep time |
+| 3. 55 Cancri | The floor is lava | **Lava-proof hull** | The heat is real |
+| 4. Kepler-16 | Two shadows | **Second warp ring:** hundreds of light-years in one jump | It has two of everything |
+| 5. Betelgeuse | Star furnace | **Star-stuff fuel:** thousands of light-years | Stars really make heavier stuff |
+| 6. Crab pulsar | The lighthouse | **Pulsar compass:** finds the way through the crowded middle | NASA really found its way with pulsars |
+| 7. Sagittarius A* | Echo helpers | The end of the story, or a look at the next galaxy | |
+
+- **Always farther.** 4, 40, 41, 245, about 700, 6,500 and 27,000 light-years. The order teaches the distances by itself.
+- **It splits once.** After Alpha Centauri he can go to TRAPPIST-1 or 55 Cancri first, and needs both for Kepler-16, as with Mars and Venus.
+- **Side trips open** as soon as he can jump that far. They are never needed.
+
+**Weak spot:** the prizes at stops 2 and 3 are only keys. Prizes that also do something in another puzzle, like the super-cold camera, are better. For example, the lava-proof hull could let a robot walk on lava elsewhere, and the pulsar compass could point to things in a photo hunt.
+
+### The rocket
+
+The building puzzle needs a new tray for every world. A warp drive makes "how far does the fuel get me" pointless.
+
+- **A (recommended): one warp ship.** He builds it once, after the ruins. Every prize snaps on, so the ship grows and he sees what he has won. It saves seven trays, and he always has something that is his.
+- **B: a tray for each stop,** with new parts and new rules. More building for him, and by far the most work.
+
+A has a cost: building is one of his favorite things, and he would do less of it. Two shadows is partly there to make up for that.
+
+### Landing and digging
+
+Both get harder with every jump from Earth. Seven more jumps would make them too hard, so they should stop getting harder at Pluto's level. The new worlds bring new twists instead.
+
+## The puzzles, next to the ones there are
+
+| New puzzle | What he has to think about | Closest one now, and the difference | Borrowed from |
+|---|---|---|---|
+| Sunset garden | Which rules fit together | None. The first puzzle about rules instead of paths | Logic puzzles with clues |
+| Planet drums | Patterns in numbers, by ear and eye | Be a detective: that one is about lines and places | Mastermind |
+| The floor is lava | A way that never crosses itself | Rover route: there the ground stays, and he plans moves blind | One-line puzzles, melting-ice games |
+| Two shadows | Shapes in 3D | None. The only one where he builds | Shadow puzzles, building blocks |
+| Star furnace | Keeping space free while pieces join | Diamond wheel: things slide there too, but never join | 2048 and Threes |
+| The lighthouse | Where to be at which moment | Flyby: there he plans pictures, and nothing can catch him | Turn-based sneaking games |
+| Echo helpers | Working together with himself | None | Games with recorded helpers |
+
+What each star could add:
+
+| Puzzle | One star | Two stars, five levels | Three stars, seven levels |
+|---|---|---|---|
+| Sunset garden | What each needs: warm, wet, light | Who can't be neighbors | Things change their neighbors: a tree makes shade |
+| Planet drums | Two planets | Three, and beats that fall together | One planet starts late |
+| The floor is lava | Single stones | Stones that hold twice | Jets that push him one stone on |
+| Two shadows | Few blocks, simple pictures | Fewer blocks than he would like | One sun moves, so three pictures |
+| Star furnace | Make carbon | Make silicon, with iron in the way | Make iron at the right place, then boom |
+| The lighthouse | One beam | Two beams | Walls that he pushes |
+| Echo helpers | One echo | Two echoes | Echoes that run slower near the hole |
+
+**Risks:**
+
+- **Star furnace is the riskiest for "random clicking must fail".** Swiping at random gets surprisingly far in games like it. It needs a move limit, and the pretend players have to prove it.
+- **Planet drums** must work without sound too, so every beat is also a dot on a line. It is the most like schoolwork (it is really counting in twos and threes), so it needs the most fun around it.
+- **Echo helpers** is the hardest to explain to a child who doesn't read. Try it on him early.
+- **Two shadows** needs fingers on 3D blocks on a tablet. Try that first.
+
+## Real or made up, when most is made up
+
+Badges alone will not do it. A six-year-old remembers the picture and the story, and forgets the badge. The proposal is to make the two halves look, sound and feel different:
+
+1. **First the telescope, then the curtain.** When he arrives he sees what people really have: a dot, a dimming line or a real picture. Heart tells him what we know. Then he taps "Let's imagine!", a pink curtain opens, and the invented world is behind it. A thin pink frame stays on the screen the whole time he is there.
+2. **Drawings, not photos.** In our solar system his camera takes photos, and a real one pops up. Behind the curtain he has a **sketchbook** instead. The same hunt and the same clues, but every find turns into a crayon drawing with a pink star, and never a photo. It goes into its own book, away from the real photos.
+3. **Two halves on every card.** "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
+4. **Heart for real, the alien for made up.** One voice each, never swapped. He can hear the difference without reading.
+5. **Too silly to be mistaken.** Invent creatures, machines and alien buildings. Do not invent plain things that sound true, such as a mountain with a height, or a second moon with a name.
+6. **Real or made up?** Before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
+
+**Real pictures** exist for HR 8799, Betelgeuse, Wolf-Rayet 140, the Crab, Sagittarius A* and PDS 70. They belong before the curtain. Two things need care:
+
+- The photo rules in `DESIGN.md` allow NASA, ESA, USGS and JAXA. Betelgeuse and Sagittarius A* need ESO, which allows [use in games with a visible credit](https://www.eso.org/public/outreach/copyright/). Its page does not mention the black hole picture by name, so check that one's own credit line first.
+- Nearly all have colors that were added, so each needs a `note`.
+
+## The galaxy map
+
+**The problem:** Betelgeuse is less than 1% of the galaxy's width away from us. On a true map, the first five stops and the Sun are one single dot.
+
+**Proposal: keep the two maps, and give each a galaxy half.**
+
+- **Easy map:** a button flies out from our solar system to a new page of stars, close together, with a line showing the way. It works as the map does now: tap to go, stars and check marks under the names.
+- **Real map:** a **zoom out** button. Each press shows ten times as much, or a bit more:
+
+| Step | Shows | What he notices |
+|---|---|---|
+| 1 | The Sun to Voyager 1 | The map he knows |
+| 2 | Alpha Centauri | All our planets are now one dot |
+| 3 | TRAPPIST-1, 55 Cancri, Kepler-16 | Alpha Centauri has moved right next to us |
+| 4 | Betelgeuse to the Crab | The nearest stars are one dot |
+| 5 | The whole galaxy, 100,000 light-years | Almost everywhere he has been is one dot |
+
+- **Something he can picture:** if the solar system out to Neptune were as small as a **quarter**, the next star would be a **football field** away, and Sagittarius A* about **430 miles**. (Our own calculation: 25.5 meters for each light-year.)
+- **Light as a messenger:** "The light you see from there left 245 years ago." That is true, and more fun than a number of miles.
+- **The galaxy picture is a drawing too.** Nobody has been outside to take a photo, so scientists [draw it](https://www.jpl.nasa.gov/images/pia10748-our-milky-way-gets-a-makeover-artist-concept) from what they measure. It gets "Scientists think", and Heart says why.
+
+A single map with one long zoom from the Moon to the galaxy would be more beautiful, but it means rebuilding both maps. Not worth it now.
+
+## A reason to go
+
+The alien star map was the reason to visit every moon. The galaxy needs one too. Three ideas, and the choice is the user's:
+
+- **A. Follow the trail.** The ruins show that the aliens left. Each stop has one more clue about where they went, and they are waiting at Sagittarius A*. Simple, and gives the ending a surprise.
+- **B. Bring them home.** One lost alien is stuck at each stop. He finds it with the puzzle and it joins the ship. At the end the ship is full of friends. Best for a child who loves collecting, and each alien can come from what is true about its world.
+- **C. Relight the beacons.** Each stop has a dark alien lighthouse. He switches them on, and a line of light grows across the galaxy map. Looks great, but there is less story.
+
+**Recommended: B, with the beacons as the look of the map.** Each friend is also a voice for the made-up half.
+
+## What to build first
+
+1. **Watch him play what is there.** `DESIGN.md` plans this before anything new. Which puzzles he goes back to should decide which of these seven get built.
+2. **The ruins.** Without them there is no warp drive, no alien voice and no made-up level. The curtain and the sketchbook should be tried out there.
+3. **Two small demos for the phone: two shadows, and the floor is lava.** They fit best with what he loves, and are the quickest to test with him. If one is no fun, we find out before building a world around it.
+4. **Alpha Centauri, complete,** with the easy star map and zoom steps 1 and 2. It is the test for everything: telescope, curtain, sketchbook, two voices. Then stop and watch him again.
+5. **Then one at a time:** TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse, the Crab, Sagittarius A*. Side trips go in between, when a small one is welcome.
+
+## Weak spots in the plan as a whole
+
+- **It is big.** Each new puzzle in our solar system took a session of its own and many rounds of fixing. Seven more is as much again.
+- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are about four, and no pictures. "As much content as a planet" will mean more invention than it sounds like, unless some stops are smaller.
+- **Only three of the seven main stops have a known planet he could land on.** Kepler-16, Betelgeuse, the Crab and Sagittarius A* need an invented place to stand.
+- **He is six and a half now.** The last stops may come a year or more from now, so their puzzles can be harder than today's, and should not be designed yet.
+
+## Decisions for the user
+
+1. **How many?** The seven, the short four, or another mix?
+2. **The end:** is Sagittarius A* the finale?
+3. **The reason to go:** A, B, C, or something else?
+4. **The rocket:** one warp ship that grows, or a new building puzzle for each stop?
+5. **The sketchbook:** drawings instead of photos for everything invented?
+
+## Not checked
+
+- No puzzle has been tried, by a person or by a pretend player.
+- The pictures were found through their official pages. Nobody has looked at each one to see if it is clear enough for a photo card.
+- Some sources are news pages or preprints and not the final papers: SS 433 (a reprint of the observatory's own release), 55 Cancri in 2026, and Proxima c. Hawking's bet and the sunset-ring idea come from magazine and society pages.
+- The Johns Hopkins page about rotten eggs on HD 189733 b blocks automatic readers. Only its search summary was read.
+- Cygnus X-1's 21 Suns are from the paper's own summary. Its distance, 7,200 light-years, is that paper's 2.22 kiloparsecs turned into light-years.
