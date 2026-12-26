@@ -16,6 +16,7 @@ import { BalloonStage } from './balloonStage'
 import { plan } from './balloonThinking'
 import { BalloonView } from './balloonView'
 import { givePrize } from './prize'
+import { keepRun, runAt } from './puzzleStars'
 
 /** After this many misses the first picks are shown, and after one more, all of them. */
 const HINT_AFTER = 2
@@ -47,7 +48,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
   const panel = new BalloonPanel(place, rules, () => pick('drop'))
   const isNew = !save.earned.includes(rules.reward)
 
-  let part = 0
+  let part = runAt(place.id, stars)
   let misses = 0
   let picks = 0
   let course = deal(rules.winds, parts[part])
@@ -127,6 +128,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
   function nextPart(): void {
     play('fanfare')
     part++
+    keepRun(place.id, stars, part)
     misses = 0
     course = deal(rules.winds, parts[part], ride.row)
     begin()
