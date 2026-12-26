@@ -1,5 +1,5 @@
 import type { Flyby } from '../content/place'
-import { apart, distance, isTooClose, MOONS, moonAt, probeAt, type Board, type MoonName } from './flybyBoard'
+import { aimAt, apart, distance, HALF_PICTURE, isTooClose, MOONS, moonAt, probeAt, troubleWith, type Board, type MoonName, type Wish } from './flybyBoard'
 import type { Plan } from './flybyPlan'
 import { luckOfHurrying, optionsOf, solutions } from './flybyThinking'
 
@@ -10,8 +10,14 @@ export interface Deal {
 }
 
 const TRIES = 12_000
+/** How many places to try for one moon. */
+const SPOTS = 40
 /** With more ways to win than this, it is not worth counting them all. */
 const PLENTY = 60
+/** How much slower or faster the camera may turn than the level says, in degrees. He sees it, so it does not have to be the same every time. */
+const NUDGES = [0, 3, -3, 6, -6, 9, -9, 12, -12]
+/** In degrees. Any closer than this, and he could not tell what the camera can do. */
+const HAIR = 3.5
 
 /** Moons in random places, but only if there are enough ways to get every picture, and rushing usually does not find it. */
 export function deal(flyby: Flyby, random = Math.random): Deal {
@@ -26,14 +32,20 @@ export function deal(flyby: Flyby, random = Math.random): Deal {
   return { board: best.board, answer: pick(solutions(best.board, PLENTY), random) }
 }
 
-/** Charon comes first, because it can hide the others. */
-function shuffle({ stops, turn, film, wishes }: Flyby, random: () => number): Board {
+/** Puts one moon after another in a random place, Charon first, because it can hide the others. Gives up if there is no room left. */
+function shuffle({ stops, turn, film, wishes }: Flyby, random: () => number): Board | undefined {
   const board: Board = { start: { charon: 0, styx: 0, nix: 0, kerberos: 0, hydra: 0 }, stops, turn, film, wishes }
-  for (const moon of MOONS) {
-    do board.start[moon] = random() * 360
-    while (!isClear(board, moon))
+  return MOONS.every((moon) => findSpot(board, moon, random)) ? board : undefined
+}
+
+/** Tries random places for one moon until one is fine. */
+function findSpot(board: Board, moon: MoonName, random: () => number): boolean {
+  const mayShare = board.film < board.wishes.length
+  for (let i = 0; i < SPOTS; i++) {
+    board.start[moon] = random() * 360
+    if (isClear(board, moon) && (mayShare || isAlone(board, moon))) return true
   }
-  return board
+  return false
 }
 
 const pick = <T>(list: T[], random: () => number): T => list[Math.floor(random() * list.length)]
@@ -43,13 +55,21 @@ const stopsOf = ({ stops }: Board): number[] => Array.from({ length: stops }, (_
 const isClear = (board: Board, moon: MoonName): boolean =>
   stopsOf(board).every((stop) => !isTooClose(board, moon, stop) && (moon !== 'charon' || !isTooClose(board, 'heart', stop)) && !bumps(board, moon, stop))
 
+/**
+ * With enough film for one picture each, two of them are never close enough for one picture. Otherwise he would need a trick
+ * that nobody told him about. Only looks at the moons that have their place already.
+ */
+function isAlone(board: Board, moon: MoonName): boolean {
+  const placed: Wish[] = ['heart', ...MOONS.slice(0, MOONS.indexOf(moon))]
+  const others = board.wishes.includes(moon) ? placed.filter((wish) => board.wishes.includes(wish)) : []
+  const together = (other: Wish, stop: number) => isNear(board, moon, other, stop) && !troubleWith(board, moon, stop) && !troubleWith(board, other, stop)
+  return stopsOf(board).every((stop) => !others.some((other) => together(other, stop)))
+}
+
+const isNear = (board: Board, a: Wish, b: Wish, stop: number): boolean => apart(aimAt(board, a, stop), aimAt(board, b, stop)) < HALF_PICTURE + HAIR
+
 const bumps = (board: Board, moon: MoonName, stop: number): boolean =>
   distance(moonAt(board, moon, stop), probeAt(board, stop)) < 0.95 || distance(moonAt(board, moon, stop + 0.5), probeAt(board, stop + 0.5)) < 0.7
-
-/** How much slower or faster the camera may turn than the level says, in degrees. He sees it, so it does not have to be the same every time. */
-const NUDGES = [0, 3, -3, 6, -6, 9, -9, 12, -12]
-/** In degrees. Any closer than this, and he could not tell if the camera makes it. */
-const HAIR = 3.5
 
 /** Everything he wants can be seen from somewhere. A quick check that saves a lot of work, because it usually is not so. */
 function hasEverything(board: Board): boolean {
@@ -58,8 +78,8 @@ function hasEverything(board: Board): boolean {
 }
 
 /** Finds a speed for the camera at which it never only just makes it to a picture, or only just misses. */
-function withFairTurn(board: Board): Board | undefined {
-  if (!hasEverything(board)) return undefined
+function withFairTurn(board?: Board): Board | undefined {
+  if (!board || !hasEverything(board)) return undefined
   if (board.turn >= 180) return board
   const turns = turnsBetween(board)
   const nudge = NUDGES.find((by) => turns.every(({ apart, stops }) => Math.abs(apart - (board.turn + by) * stops) > HAIR))

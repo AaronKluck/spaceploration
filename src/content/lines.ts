@@ -364,7 +364,7 @@ export const FLYBY_LINES = {
   hidden: line('flyby-hidden', 'Peekaboo! Something big was in the way. Can you catch the moon before it hides?'),
   far: line('flyby-far', 'It is only a tiny dot! That was too far away.'),
   turned: line('flyby-turned', 'That is the back of Pluto! Wait until the heart looks at the robot.'),
-  missing: line('flyby-missing', 'Nice pictures! But something is still missing. Can you fit it in?'),
+  missing: line('flyby-missing', 'Nice pictures! But something is still missing. Where can you get it?'),
   again: line('flyby-again', 'Not yet! Look for the red picture.'),
   next: line('flyby-next', 'Wow, what great pictures! Here comes a trickier one!'),
   onward: line('flyby-onward', 'Great pictures! On to the next one!'),

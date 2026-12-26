@@ -314,7 +314,7 @@ That second player never uses the help after a loss, so a child should lose less
 - The board always has all five moons. The stars (`levels` in the place file):
   - One star, three flights: a camera that turns as fast as it wants, then the slow one, then pictures of all five moons.
   - Two stars, five flights: also the heart. It has to look at the robot, and it is always on the side away from Charon, as on the [real Pluto](https://www.nasa.gov/solar-system/five-years-after-new-horizons-historic-flyby-here-are-10-cool-things-we-learned-about-pluto/). So one tells him where the other is.
-  - Three stars, seven flights: not enough film. Two or more moons have to be in one picture, so he has to find out when they line up.
+  - Three stars, seven flights: not enough film. Two or more moons have to be in one picture, so he has to find out when they line up. Before that, two things he wants never fit in one picture, because nobody has told him about it yet.
 - Every board is dealt at random, and checked: a few plans work, hurrying seldom does (`luck`), and nothing is so close that he could not see it.
 - **Not to scale:** the orbits are squeezed together, and the moons are bigger and much faster than they really are. The order, the speeds compared to each other, and Charon and the heart are right.
 
@@ -323,9 +323,9 @@ How often pretend players finish a whole run without ever losing a flight (60 bo
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks it all through | 100% | 100% | 100% |
-| Knows what the light means, but does not look ahead | 33% | 4% | 0.9% |
-| Takes the best picture at every stop, from first to last | 4% | 0% | 0% |
-| Taps at random | 0.003% | practically never | practically never |
+| Knows what the light means, but does not look ahead | 22% | 1.8% | 0.9% |
+| Takes the best picture at every stop, from first to last | 7% | 0% | 0% |
+| Taps at random | practically never | practically never | practically never |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 

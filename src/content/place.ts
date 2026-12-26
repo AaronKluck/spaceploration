@@ -186,7 +186,7 @@ export interface Flyby {
   turn: number
   /** What he needs pictures of. The heart only counts when it faces the probe. */
   wishes: ('charon' | 'styx' | 'nix' | 'kerberos' | 'hydra' | 'heart')[]
-  /** How many pictures he can take. With fewer than wishes, two of them have to fit in one. */
+  /** How many pictures he can take. With fewer than wishes, two of them have to fit in one. Otherwise, two never do. */
   film: number
   /** How often someone who never looks ahead may win, from 0 to 1. Lower is harder. */
   luck: number

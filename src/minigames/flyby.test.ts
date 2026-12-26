@@ -76,10 +76,12 @@ describe.each(flights)('$name', ({ stars, flight }) => {
       for (const a of aims) for (const b of aims) if (b.stop > a.stop) expect(Math.abs(apart(a.aim, b.aim) - board.turn * (b.stop - a.stop))).toBeGreaterThan(3)
     }
   })
-  it(stars === 3 ? 'needs two of them in one picture' : 'has enough film for one picture each', () => {
-    expect(flight.film < flight.wishes.length).toBe(stars === 3)
-    if (stars < 3) return
+  it.runIf(stars === 3)('needs two of them in one picture', () => {
     for (const { board } of roundsOf(flight)) for (const plan of solutions(board, 5)) expect(flyPlan(board, plan).some(({ got }) => got.length > 1)).toBe(true)
+  })
+  it.runIf(stars < 3)('never has two of them in one picture, because nobody told him about that yet', () => {
+    expect(flight.film).toBe(flight.wishes.length)
+    for (const { board } of roundsOf(flight)) for (const { got } of optionsOf(board).flat()) expect(got).toHaveLength(1)
   })
 })
 
