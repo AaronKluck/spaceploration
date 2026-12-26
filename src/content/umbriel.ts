@@ -22,6 +22,13 @@ export const umbriel: Place = {
         sketch: 'M10 50a40 40 0 1 0 80 0a40 40 0 1 0 -80 0M32 50a18 18 0 1 0 36 0a18 18 0 1 0 -36 0M22 34l5 4M50 18v6M78 34l-5 4M78 66l-5 -4M50 82v-6M22 66l5 -4',
         where: [{ lat: -8, lon: -86, size: 16 }],
       },
+      photo: {
+        real: 'photo',
+        note: 'The ring is at the top',
+        alt: 'The dark moon Umbriel with a shiny white ring at its top edge, seen from the side.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/umbriel-at-closest-approach/',
+      },
     },
     {
       id: 'umbriel-dots',
@@ -36,6 +43,12 @@ export const umbriel: Place = {
         text: 'Find two craters side by side, each with a white dot in the middle. They look like eyes!',
         sketch: 'M4 52a21 21 0 1 0 42 0a21 21 0 1 0 -42 0M54 48a21 21 0 1 0 42 0a21 21 0 1 0 -42 0M19 52a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M69 48a6 6 0 1 0 12 0a6 6 0 1 0 -12 0',
         where: [{ lat: -4, lon: -39, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'Two craters at the edge of Umbriel, each with a bright mountain in the middle.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/umbriel-at-closest-approach/',
       },
     },
     {

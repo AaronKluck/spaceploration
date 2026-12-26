@@ -27,6 +27,13 @@ export const saturn: Sight = {
         sketch: 'M50 6L88 28V72L50 94L12 72V28zM50 22L74 36V64L50 78L26 64V36zM42 50a8 8 0 1 0 16 0a8 8 0 1 0 -16 0',
         where: [{ lat: 90, lon: 0, size: 18 }],
       },
+      photo: {
+        real: 'photos',
+        note: 'Not its real colors',
+        alt: 'The north pole of Saturn from above: a giant blue shape with six sides, and a small dark eye in the middle.',
+        credit: 'NASA/JPL-Caltech/SSI/Hampton University',
+        page: 'https://science.nasa.gov/photojournal/in-full-view-saturns-streaming-hexagon/',
+      },
     },
     {
       id: 'saturn-white-storm',
@@ -44,6 +51,12 @@ export const saturn: Sight = {
           { lat: 36, lon: -76, size: 16 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Saturn with a giant white storm that drags a long, bumpy tail around the planet.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/catching-its-tail/',
+      },
     },
     {
       id: 'saturn-eye',
@@ -59,6 +72,12 @@ export const saturn: Sight = {
         sketch: 'M6 50a44 44 0 1 0 88 0a44 44 0 1 0 -88 0M22 50a28 28 0 1 0 56 0a28 28 0 1 0 -56 0M39 50a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M45 50h10M50 45v10',
         where: [{ lat: -90, lon: 0, size: 18 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'A round storm on Saturn from above, with rings of clouds around a big dark eye.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/looking-saturn-in-the-eye/',
+      },
     },
     {
       id: 'saturn-dragon',
@@ -73,6 +92,13 @@ export const saturn: Sight = {
         sketch: 'M28 52q4 -16 24 -14q22 0 22 14q-4 14 -24 12q-20 0 -22 -12M32 42Q18 24 6 30Q14 38 24 48M66 40Q74 18 90 16Q86 32 74 44M72 60Q88 66 94 82Q78 80 64 64',
         where: [{ lat: -36, lon: 60, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        note: 'Not its real colors',
+        alt: 'An orange storm with curly arms in the clouds of Saturn.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/the-dragon-storm/',
+      },
     },
     {
       id: 'saturn-rings',
@@ -84,6 +110,13 @@ export const saturn: Sight = {
       text: 'The rings are super wide, but most of the way they are only as thick as a house is tall!',
       // About 10 meters thick.
       source: 'https://science.nasa.gov/saturn/facts/',
+      photo: {
+        real: 'photo',
+        note: 'The rings are the thin line',
+        alt: 'The rings of Saturn from the side: only a thin line behind a round, gray moon.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/dione-on-the-edge/',
+      },
     },
     {
       id: 'saturn-gap',
@@ -94,6 +127,12 @@ export const saturn: Sight = {
       level: 'known',
       text: 'This dark gap in the rings is almost as wide as the planet Mercury! One of Saturn’s moons keeps tugging the ice out of it.',
       source: 'https://science.nasa.gov/resource/the-great-divide/',
+      photo: {
+        real: 'photo',
+        alt: 'The rings of Saturn close up, with wide dark gaps between the bright ones.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/the-great-divide/',
+      },
     },
     {
       id: 'saturn-light',
@@ -103,6 +142,12 @@ export const saturn: Sight = {
       level: 'known',
       text: 'Saturn is huge, but it is really light for its size. It is the only planet that is lighter than water!',
       source: 'https://science.nasa.gov/saturn/facts/',
+      photo: {
+        real: 'photos',
+        alt: 'The whole planet Saturn with its wide, flat rings.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/saturn-four-years-on/',
+      },
     },
   ],
   puzzle: {

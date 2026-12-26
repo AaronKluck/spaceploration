@@ -23,6 +23,13 @@ export const enceladus: Place = {
         sketch: 'M20 26q-6 24 0 48M40 10q-7 40 0 80M60 10q-7 40 0 80M80 26q-6 24 0 48',
         where: [{ lat: -90, lon: 0, size: 18 }],
       },
+      photo: {
+        real: 'photos',
+        note: 'Colors made stronger',
+        alt: 'Long blue cracks, side by side, across the white ice of Enceladus.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/zooming-in-on-enceladus-mosaic/',
+      },
     },
     {
       id: 'enceladus-snowman',
@@ -37,6 +44,13 @@ export const enceladus: Place = {
         sketch: 'M28 72a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M34 36a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M40 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0',
         where: [{ lat: 49, lon: 160, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        note: 'Colors made stronger',
+        alt: 'Three round craters in a row on Enceladus, like the parts of a snowman.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/zooming-in-on-enceladus-mosaic/',
+      },
     },
     {
       id: 'enceladus-pair',
@@ -50,6 +64,12 @@ export const enceladus: Place = {
         text: 'Find two big craters that touch, like a pair of glasses.',
         sketch: 'M6 50a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M50 50a22 22 0 1 0 44 0a22 22 0 1 0 -44 0',
         where: [{ lat: 57, lon: -24, size: 16 }],
+      },
+      photo: {
+        real: 'photos',
+        alt: 'Two big craters on Enceladus that touch each other, with small craters all around.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/the-north-polar-region-of-enceladus/',
       },
     },
     {
@@ -73,6 +93,13 @@ export const enceladus: Place = {
           { lat: -4, lon: -94, size: 16 },
         ],
       },
+      photo: {
+        real: 'photos',
+        note: 'Colors made stronger',
+        alt: 'A long, deep, blue canyon in the ice of Enceladus.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/a-tectonic-feast/',
+      },
     },
     {
       id: 'enceladus-ocean',
@@ -82,6 +109,12 @@ export const enceladus: Place = {
       level: 'known',
       text: 'There is a whole ocean of salty water under the ice! A robot named Cassini flew right through the spray to find out.',
       source: 'https://science.nasa.gov/mission/cassini/science/enceladus/',
+      photo: {
+        real: 'photos',
+        alt: 'Bright spray that shoots up into dark space from the edge of Enceladus.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/bursting-at-the-seams-the-geyser-basin-of-enceladus/',
+      },
     },
     {
       id: 'enceladus-ring',
@@ -91,6 +124,13 @@ export const enceladus: Place = {
       level: 'known',
       text: 'Some of the spray falls down as snow. The rest flies away, and makes a whole ring around Saturn!',
       source: 'https://science.nasa.gov/mission/cassini/science/enceladus/',
+      photo: {
+        real: 'photo',
+        note: 'Enceladus is the bright dot',
+        alt: 'A wide, foggy ring of ice around Saturn, with the tiny moon Enceladus inside it.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/ghostly-fingers-of-enceladus/',
+      },
     },
   ],
   world: {

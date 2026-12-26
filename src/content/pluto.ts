@@ -24,6 +24,12 @@ export const pluto: Place = {
         sketch: 'M50 90L12 48a22 22 0 0 1 38 -26a22 22 0 0 1 38 26zM50 22V90',
         where: [{ lat: 9, lon: 183, size: 20 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'The whole of Pluto with a giant, bright heart on it.',
+        credit: 'NASA/Johns Hopkins APL/Southwest Research Institute',
+        page: 'https://science.nasa.gov/photojournal/color-image-of-pluto/',
+      },
     },
     {
       id: 'pluto-whale',
@@ -42,6 +48,13 @@ export const pluto: Place = {
           { lat: -9, lon: 126, size: 17 },
         ],
       },
+      photo: {
+        real: 'photos',
+        note: 'A flat map of Pluto',
+        alt: 'A map of Pluto with long, dark red ground, shaped like a whale, beside the bright heart.',
+        credit: 'NASA/Johns Hopkins APL/Southwest Research Institute',
+        page: 'https://science.nasa.gov/photojournal/pluto-color-map/',
+      },
     },
     {
       id: 'pluto-volcanoes',
@@ -57,6 +70,13 @@ export const pluto: Place = {
         sketch: 'M2 80L20 42q8 7 17 0L54 80M44 58L58 26q10 8 20 0L98 80M2 80H98M20 42q8 -7 17 0M58 26q10 -8 20 0',
         where: [{ lat: -36, lon: 168, size: 17 }],
       },
+      photo: {
+        real: 'photos',
+        note: 'This is one of the two',
+        alt: 'A wide mountain on Pluto with a deep hole in the middle.',
+        credit: 'NASA/Johns Hopkins APL/Southwest Research Institute',
+        page: 'https://www.nasa.gov/image-article/plutos-wright-mons-color/',
+      },
     },
     {
       id: 'pluto-blades',
@@ -71,6 +91,13 @@ export const pluto: Place = {
         sketch: 'M12 92Q4 70 14 50T12 8M27 92Q19 70 29 50T27 8M42 92Q34 70 44 50T42 8M57 92Q49 70 59 50T57 8M72 92Q64 70 74 50T72 8M87 92Q79 70 89 50T87 8',
         where: [{ lat: 17, lon: -126, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'Lots of thin, sharp ridges of ice on Pluto, side by side.',
+        credit: 'NASA/Johns Hopkins APL/Southwest Research Institute',
+        page: 'https://science.nasa.gov/photojournal/snakeskin-terrain/',
+      },
     },
     {
       id: 'pluto-charon',
@@ -82,6 +109,13 @@ export const pluto: Place = {
       // They always show each other the same face, and the heart is on the far side of Pluto from there.
       text: 'Pluto has a big moon named Charon, half as wide as Pluto! It always stays over the other side. So Charon never gets to see the heart!',
       source: 'https://science.nasa.gov/dwarf-planets/pluto/moons/charon/',
+      photo: {
+        real: 'photos',
+        note: 'Really much farther apart',
+        alt: 'Pluto and its gray moon Charon, which is half as wide and has a red top.',
+        credit: 'NASA/Johns Hopkins APL/Southwest Research Institute',
+        page: 'https://science.nasa.gov/photojournal/charon-and-pluto-strikingly-different-worlds/',
+      },
     },
     {
       id: 'pluto-sky',
@@ -91,6 +125,12 @@ export const pluto: Place = {
       level: 'known',
       text: 'Pluto has a tiny bit of air. When sunlight shines through it, it glows blue, like the sky at home!',
       source: 'https://www.nasa.gov/missions/new-horizons-finds-blue-skies-and-water-ice-on-pluto/',
+      photo: {
+        real: 'photo',
+        alt: 'A thin blue ring of light around Pluto, where the sunlight shines through its air.',
+        credit: 'NASA/Johns Hopkins APL/Southwest Research Institute',
+        page: 'https://science.nasa.gov/photojournal/plutos-blue-sky/',
+      },
     },
   ],
   world: {

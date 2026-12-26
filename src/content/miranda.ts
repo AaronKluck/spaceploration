@@ -23,6 +23,12 @@ export const miranda: Place = {
         sketch: 'M6 24L34 20L50 26L94 16M6 24L10 74L36 80L52 72L94 84V16M24 24L28 72M44 28L42 72M62 26L66 72M80 22L82 78',
         where: [{ lat: -19, lon: -12, size: 16 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'A tall, bright cliff that cuts through the bumpy ground of Miranda.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/miranda-high-resolution-of-large-fault/',
+      },
     },
     {
       id: 'miranda-tracks',
@@ -41,6 +47,12 @@ export const miranda: Place = {
           { lat: -25, lon: -103, size: 19 },
         ],
       },
+      photo: {
+        real: 'photos',
+        alt: 'Stripes on Miranda that bend around a corner, like a giant race track.',
+        credit: 'NASA/JPL/USGS',
+        page: 'https://science.nasa.gov/photojournal/south-polar-view-of-miranda/',
+      },
     },
     {
       id: 'miranda-check',
@@ -54,6 +66,12 @@ export const miranda: Place = {
         text: 'Find a giant, white check mark on the ground. Good job, Miranda!',
         sketch: 'M8 52L24 38L42 58L78 10L94 22L44 88z',
         where: [{ lat: -67, lon: -34, size: 16 }],
+      },
+      photo: {
+        real: 'photos',
+        alt: 'Bright stripes on Miranda that bend at a sharp corner, like a check mark.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/miranda-high-resolution-mosaic/',
       },
     },
     {
@@ -80,6 +98,12 @@ export const miranda: Place = {
       // A jump of half a meter on Earth takes about 80 seconds here.
       text: 'Miranda is so small that it hardly pulls on you. One big jump would last more than a minute!',
       source: 'https://en.wikipedia.org/wiki/Miranda_(moon)',
+      photo: {
+        real: 'photos',
+        alt: 'The whole little moon Miranda, covered with stripes, cliffs and craters.',
+        credit: 'NASA/JPL-Caltech',
+        page: 'https://science.nasa.gov/photojournal/mirandas-icy-face/',
+      },
     },
   ],
   world: {

@@ -39,6 +39,12 @@ export const ariel: Place = {
           { lat: -12, lon: 11, size: 14 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Wide, smooth valleys on Ariel. One has a thin line down the middle, like a road.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/ariels-transecting-valleys/',
+      },
     },
     {
       id: 'ariel-kachina',
@@ -58,6 +64,12 @@ export const ariel: Place = {
           { lat: -42, lon: -94, size: 13 },
         ],
       },
+      photo: {
+        real: 'photos',
+        alt: 'A very long canyon with bright walls across the top of Ariel.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/ariels-densely-pitted-surface/',
+      },
     },
     {
       id: 'ariel-yangoor',
@@ -71,6 +83,12 @@ export const ariel: Place = {
         text: 'Find a crater that is half gone! Wavy lines are covering one side of it.',
         sketch: 'M50 14a36 36 0 1 0 0 72M50 26a24 24 0 1 0 0 48M56 8Q64 22 56 36T56 64T56 92M70 8Q78 22 70 36T70 64T70 92M84 8Q92 22 84 36T84 64T84 92',
         where: [{ lat: -68, lon: -80, size: 16 }],
+      },
+      photo: {
+        real: 'photos',
+        alt: 'A big, squished crater on Ariel, shaped like an egg.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/ariels-densely-pitted-surface/',
       },
     },
     {

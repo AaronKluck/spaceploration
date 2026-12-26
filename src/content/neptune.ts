@@ -26,6 +26,12 @@ export const neptune: Sight = {
         sketch: 'M6 46a44 26 0 1 0 88 0a44 26 0 1 0 -88 0M22 46a28 13 0 1 0 56 0a28 13 0 1 0 -56 0M14 78q18 14 38 11t34 -13M30 88q18 8 40 -1',
         where: [{ lat: -20, lon: 30, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'A giant dark blue storm on Neptune with white clouds along its edge.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/neptune-great-dark-spot-in-high-resolution/',
+      },
     },
     {
       id: 'neptune-scooter',
@@ -39,6 +45,12 @@ export const neptune: Sight = {
         text: 'Find one small, bright white cloud, all by itself.',
         sketch: 'M24 60q-14 -2 -12 -14q4 -12 18 -8q8 -16 26 -11q16 -4 20 11q14 0 13 13q-2 10 -16 9zM4 74h30M10 86h40',
         where: [{ lat: -42, lon: 112, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'One small, bright white cloud on the blue planet Neptune.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/neptune-scooter/',
       },
     },
     {
@@ -54,6 +66,12 @@ export const neptune: Sight = {
         sketch: 'M6 50Q50 4 94 50Q50 96 6 50M34 50a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M45 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0',
         where: [{ lat: -54, lon: -70, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'A dark storm on Neptune with white clouds in the middle. It looks like an eye.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/neptunes-dark-spot-d2-at-high-resolution/',
+      },
     },
     {
       id: 'neptune-streaks',
@@ -68,6 +86,12 @@ export const neptune: Sight = {
         sketch: 'M12 20Q50 12 86 22M6 40Q46 30 94 42M12 60Q52 50 92 62M20 80Q52 72 84 82',
         where: [{ lat: 29, lon: -122, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Long, thin white clouds on Neptune, with their shadows on the blue clouds below.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/neptune-clouds-showing-vertical-relief/',
+      },
     },
     {
       id: 'neptune-wind',
@@ -78,6 +102,12 @@ export const neptune: Sight = {
       text: 'Neptune has the strongest wind of all the planets! It blows four times as fast as the strongest wind on Earth.',
       // More than 1,200 miles per hour, and about 250 on Earth.
       source: 'https://science.nasa.gov/neptune/neptune-facts/',
+      photo: {
+        real: 'photo',
+        alt: 'The whole blue planet Neptune with a dark storm and thin white clouds.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/neptune-full-disk-view/',
+      },
     },
   ],
   puzzle: {
