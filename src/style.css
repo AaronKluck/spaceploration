@@ -1530,12 +1530,10 @@ body.dragging * {
 /* ---------- Ice in the rings ---------- */
 /* The rest looks like the mirrors. */
 
-/* He holds this one down. */
-.ring-tools .peek {
-  touch-action: none;
-}
-
-.ring-tools .peek.down {
+/* Switched on: he sees the next turn until he presses it again. */
+.ring-tools .peek[aria-pressed='true'] {
+  color: #fff;
+  background: #2f7de1;
   transform: translateY(3px);
 }
 

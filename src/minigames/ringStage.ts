@@ -39,6 +39,7 @@ export class RingStage {
   private readonly probe = probeModel()
   private readonly puffs = new Puffs(260)
   private readonly picked = marker('#ffc21f', 0.52)
+  private hinted = false
   private readonly hint = marker('#ffe04a', 0.62)
   /** Rings around the chunks that the dotted lines reach: orange if they break, blue if they only crack. */
   private readonly targets = Array.from({ length: 10 }, (_, i) => marker(i < 5 ? '#ff8a1f' : '#58c8ff', 0.43))
@@ -52,7 +53,8 @@ export class RingStage {
   private readonly arrows = new WayArrows()
   private readonly bits: Mesh[] = []
   private acts: Act[] = []
-  private peeking?: { peek: RingPeek; done: () => void }
+  private readonly peek = new RingPeek()
+  private peeked?: () => void
   private clock = 0
   private readonly plane = new Plane(UP, 0)
   private readonly holder = new Object3D()
@@ -101,12 +103,12 @@ export class RingStage {
   tapped(ray: Raycaster): { spot: Spot; thing: Thing } | undefined {
     const hit = ray.ray.intersectPlane(this.plane, new Vector3())
     if (!hit) return undefined
-    const near = [...this.things].map(([spot, { thing }]) => ({ spot, thing, away: at(polar(spot)).distanceTo(hit) })).sort((a, b) => a.away - b.away)[0]
+    const near = [...this.things].map(([spot, { thing }]) => ({ spot: this.seen(spot), thing, away: at(polar(this.seen(spot))).distanceTo(hit) })).sort((a, b) => a.away - b.away)[0]
     return near && near.away < REACH ? near : undefined
   }
 
   wiggle(spot: Spot): void {
-    const model = this.things.get(spot)?.model
+    const model = [...this.things].find(([at]) => this.seen(at) === spot)?.[1].model
     if (model) this.play(0.4, (t) => void (model.rotation.z = Math.sin(t * 18) * 0.3 * (1 - t)))
   }
 
@@ -149,7 +151,7 @@ export class RingStage {
 
   /** A ring around the chunk that starts it all. */
   showHint(spot?: Spot): void {
-    this.hint.visible = spot !== undefined
+    this.hinted = spot !== undefined
     if (spot !== undefined) at(polar(spot), 0, this.hint.position)
   }
 
@@ -253,34 +255,26 @@ export class RingStage {
     )
   }
 
-  /** Shows where everything will be after the next turn, until he lets go. */
-  peek(done: () => void): void {
+  /** Turns everything to where it will be after the next turn, or back again. Until the next call, all spots are the ones he sees. */
+  look(ahead: boolean, done: () => void): void {
     this.aim()
     play('tap')
-    const hinted = this.hint.visible
-    this.hint.visible = false
-    this.peeking = {
-      peek: new RingPeek(),
-      done: () => {
-        this.hint.visible = hinted
-        done()
-      },
-    }
-  }
-
-  holdPeek(down: boolean): void {
-    if (this.peeking) this.peeking.peek.held = down
+    this.peek.isOn = ahead
+    this.peeked = done
   }
 
   private updatePeek(dt: number): void {
-    if (!this.peeking) return
-    const { peek, done } = this.peeking
-    const turned = peek.update(dt)
+    if (!this.peeked) return
+    const turned = this.peek.update(dt)
     this.lanes.forEach((lane, i) => (lane.rotation.y = turnAngle(i) * turned))
-    if (!peek.isOver) return
-    this.peeking = undefined
+    if (!this.peek.isThere) return
+    const done = this.peeked
+    this.peeked = undefined
     done()
   }
+
+  /** Where he sees a thing right now. */
+  private seen = (spot: Spot): Spot => (this.peek.isOn ? turnedSpot(spot) : spot)
 
   // ---------- Endings ----------
 
@@ -336,6 +330,8 @@ export class RingStage {
     const beat = 1 + Math.sin(this.clock * 5) * 0.06
     this.picked.scale.setScalar(beat)
     this.arrows.update(this.clock)
+    // It marks the board as it is now, not the next turn.
+    this.hint.visible = this.hinted && !this.peeked && !this.peek.isOn
     this.hint.scale.setScalar(beat * (1 + Math.abs(Math.sin(this.clock * 3)) * 0.12))
     if (!this.acts.some(({ seconds }) => seconds === 2.3)) this.probe.position.y = PROBE.y + Math.sin(this.clock * 1.3) * 0.1
     // An act that ends may start the next one.

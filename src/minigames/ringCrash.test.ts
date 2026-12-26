@@ -117,23 +117,17 @@ describe.each(levels.map((boards, i) => ({ stars: i + 1, boards })))('a whole ru
 
 it('counts moons as no work', () => expect(chunksOn(board([0, 0, 'moon']))).toEqual([]))
 
-describe('looking at the next turn', () => {
-  const after = (peek: RingPeek, seconds: number) => {
-    let turned = 0
-    for (let i = 0; i < seconds * 60; i++) turned = peek.update(1 / 60)
-    return turned
+it('turns the rings to the next turn and stays there, until he switches it off', () => {
+  const peek = new RingPeek()
+  const after = (seconds: number) => {
+    let turn = 0
+    for (let i = 0; i < seconds * 60; i++) turn = peek.update(1 / 60)
+    return [turn, peek.isThere]
   }
-  it('stays turned for as long as he holds the button, and then goes back', () => {
-    const peek = new RingPeek()
-    expect([after(peek, 2), after(peek, 20), peek.isOver]).toEqual([1, 1, false])
-    peek.held = false
-    expect([after(peek, 1.2), peek.isOver]).toEqual([0, true])
-  })
-  it('shows it for a moment after a quick tap', () => {
-    const peek = new RingPeek()
-    after(peek, 0.1)
-    peek.held = false
-    expect(after(peek, 1.6)).toBe(1)
-    expect([after(peek, 2), peek.isOver]).toEqual([0, true])
-  })
+  expect(after(1)).toEqual([0, true])
+  peek.isOn = true
+  expect(after(0.5)[1]).toBe(false)
+  expect([after(1), after(20)]).toEqual([[1, true], [1, true]])
+  peek.isOn = false
+  expect(after(2)).toEqual([0, true])
 })

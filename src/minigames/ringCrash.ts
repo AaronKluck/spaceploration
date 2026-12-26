@@ -10,7 +10,7 @@ import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
-import { afterThrow, chunksOn, hit, isClear, type Board, type Spot } from './ringBoard'
+import { afterThrow, chunksOn, hit, isClear, turned, type Board, type Spot } from './ringBoard'
 import { deal, type Deal } from './ringDeal'
 import { RingPanel } from './ringPanel'
 import { fitBoard } from './ringPlaces'
@@ -37,7 +37,9 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
   let left = 0
   let chance = 0
   let picked: Spot | undefined
-  let state: 'aiming' | 'peeking' | 'busy' | 'over' = 'busy'
+  /** He switched on "Next turn?". */
+  let ahead = false
+  let state: 'aiming' | 'turning' | 'ahead' | 'busy' | 'over' = 'busy'
   const told = new Set<Line>()
   newBoard()
 
@@ -68,35 +70,40 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
 
   function pick(spot: Spot | undefined): void {
     picked = spot
-    stage.aim(spot, spot === undefined ? [] : hit(board, spot).waves, Math.min(MOST_LOOK, 1 + lost))
+    showWays(board, spot)
     panel.state = spot === undefined ? 'picking' : 'ready'
   }
 
+  function showWays(now: Board, spot: Spot | undefined): void {
+    stage.aim(spot, spot === undefined ? [] : hit(now, spot).waves, Math.min(MOST_LOOK, 1 + lost))
+  }
+
   function tap(spot: Spot): void {
-    const thing = board.get(spot)
-    if (state !== 'aiming' || !thing) return
+    const now = state === 'ahead' ? turned(board) : board
+    const thing = now.get(spot)
+    if ((state !== 'aiming' && state !== 'ahead') || !thing) return
     if (thing === 'moon') {
       play('thunk')
       stage.wiggle(spot)
       return remind(RING_LINES.moon)
     }
     play('tap')
+    if (state === 'ahead') return showWays(now, spot)
     pick(spot)
     if (thing === 'solid') remind(RING_LINES.solid)
     else once(round.rules.crossing ? RING_LINES.ways : RING_LINES.lines)
   }
 
-  /** Turns the rings ahead of time, for as long as he holds the button. What he picked stays picked. */
-  function peek(down: boolean): void {
-    if (down && state === 'aiming') {
-      state = 'peeking'
-      panel.state = 'peeking'
-      stage.peek(() => {
-        state = 'aiming'
-        pick(picked)
-      })
-    }
-    stage.holdPeek(down)
+  /** Turns the rings ahead of time, so that he can try chunks there, or turns them back. What he picked before stays picked. */
+  function peek(): void {
+    if (state !== 'aiming' && state !== 'ahead' && state !== 'turning') return
+    ahead = !ahead
+    state = 'turning'
+    panel.state = ahead ? 'ahead' : 'picking'
+    stage.look(ahead, () => {
+      state = ahead ? 'ahead' : 'aiming'
+      if (!ahead) pick(picked)
+    })
   }
 
   /** Once in this visit. */
