@@ -68,10 +68,10 @@ it('draws the way of a piece as an unbroken line', () => {
   }
 })
 
-it('has a short run for one star, and long ones for two and three', () => expect(levels.map((boards) => boards.length)).toEqual([3, LEVELS_FOR[2], LEVELS_FOR[3]]))
+it('has a short run for one star, and long ones for two and three', () => expect(levels.map((boards) => boards.length)).toEqual([4, LEVELS_FOR[2], LEVELS_FOR[3]]))
 
 describe.each(levels.flat().map((rules) => [JSON.stringify(rules).replace(/["{}]/g, ''), rules] as const))('a board with %s', (_, rules) => {
-  const { throws, chunks, solid, moons = 0, turning = false } = rules
+  const { throws, chunks, solid, moons = 0, turning = false, crossing } = rules
   it('needs all its snowballs, and can always be cleared', () => {
     for (const { board, answer } of dealt.get(rules)!) {
       expect(board.size).toBe(chunks + moons)
@@ -85,10 +85,20 @@ describe.each(levels.flat().map((rules) => [JSON.stringify(rules).replace(/["{}]
     const rate = (player: Player) => winRate(dealt.get(rules)!, player)
     expect(rate(thinker)).toBe(1)
     expect(rate(guesser)).toBeLessThan(throws > 1 ? 0.25 : 0.45)
-    expect(rate(glancer)).toBeLessThan(0.15)
+    // The first board teaches him to look at the lines, so there it is enough.
+    if (!crossing) expect(rate(glancer)).toBeLessThan(0.15)
     // With one snowball, the biggest crash is the answer.
     if (throws > 1) expect(rate(crasher)).toBeLessThan(0.1)
   })
+})
+
+it('starts with a board that needs pieces to fly in and out to the other rings', () => {
+  for (const { board, answer } of dealt.get(levels[0][0])!) {
+    const [{ pieces }] = hit(board, answer[0]).waves
+    const other = pieces.filter(({ hits }) => hits !== undefined && laneOf(hits) !== laneOf(answer[0]))
+    expect(other.map(({ way }) => way)).toEqual(['out', 'in'])
+    expect(winners(board, 1)).toEqual(answer)
+  }
 })
 
 /** Milliseconds. Seven boards take a while on a busy computer. */

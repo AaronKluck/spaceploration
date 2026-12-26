@@ -22,7 +22,7 @@ export function deal(rules: IceBoard, random: () => number = Math.random): Deal 
     if (!board || !first) continue
     const answer = solve(board, throws, turning)!
     spare = { board, rules, answer }
-    if (luck(board, throws, turning) <= LUCK[throws - 1] && !isObvious(board, first, throws)) return spare
+    if (rules.crossing ? isCrossing(board, first) : isTricky(board, first, rules)) return spare
   }
   if (!spare) throw new Error('No board like this can be cleared')
   return spare
@@ -52,6 +52,15 @@ export function luck(board: Board, throws: number, turning = false): number {
   const chunks = chunksOn(board)
   return chunks.reduce((sum, spot) => sum + luck(afterThrow(board, spot, turning), throws - 1, turning), 0) / chunks.length
 }
+
+/** Only one chunk works, and it hits ice both closer to Saturn and farther out. He can see that from the dotted lines. */
+function isCrossing(board: Board, starts: Spot[]): boolean {
+  const ways = hit(board, starts[0]).waves[0].pieces.filter(({ hits }) => hits !== undefined).map(({ way }) => way)
+  return starts.length === 1 && ways.includes('in') && ways.includes('out')
+}
+
+const isTricky = (board: Board, starts: Spot[], { throws, turning }: IceBoard): boolean =>
+  luck(board, throws, turning) <= LUCK[throws - 1] && !isObvious(board, starts, throws)
 
 /** With several snowballs, the biggest crash right away must not be the way to win. With one, neither must the most pieces that hit something. */
 function isObvious(board: Board, starts: Spot[], throws: number): boolean {

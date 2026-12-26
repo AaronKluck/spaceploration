@@ -2854,5 +2854,11 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ring-ways": {
+    "text": "Pieces fly four ways! Around the ring both ways, and straight in and out, to the other rings.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

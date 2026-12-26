@@ -2,6 +2,7 @@ import { Group, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, Object3D, Pla
 import type { PlaceId } from '../content/places'
 import { play } from '../core/sound'
 import { Puffs } from '../world/effects'
+import { WayArrows } from './ringArrows'
 import { chunksOn, laneOf, LANES, turnedSpot, type Board, type Piece, type Spot, type Thing, type Wave } from './ringBoard'
 import { bit, laneDots, marker, middleBall, ringDisc, snowball, thingModel } from './ringModels'
 import { RingPeek } from './ringPeek'
@@ -48,6 +49,7 @@ export class RingStage {
     mesh.count = 0
     return mesh
   })
+  private readonly arrows = new WayArrows()
   private readonly bits: Mesh[] = []
   private acts: Act[] = []
   private peeking?: { peek: RingPeek; done: () => void }
@@ -64,7 +66,7 @@ export class RingStage {
     this.lanes.forEach((lane, i) => lane.add(laneDots(i)))
     this.probe.position.copy(PROBE)
     this.probe.scale.setScalar(1.25)
-    scene.add(group, ringDisc(), ...this.lanes, this.probe, this.puffs.mesh, this.picked, this.hint, ...this.targets, ...this.dots)
+    scene.add(group, ringDisc(), ...this.lanes, this.probe, this.puffs.mesh, this.picked, this.hint, ...this.targets, ...this.dots, this.arrows.group)
     this.aim()
     this.showHint()
   }
@@ -115,6 +117,7 @@ export class RingStage {
     this.picked.visible = spot !== undefined
     if (spot !== undefined) at(polar(spot), 0, this.picked.position)
     this.dots.forEach((mesh, i) => this.draw(mesh, i < look ? (waves[i]?.pieces ?? []) : []))
+    this.arrows.show(waves[0]?.pieces ?? [])
     const next = look ? waves[1] : undefined
     const mark = (spots: Spot[], from: number) =>
       this.targets.slice(from, from + 5).forEach((ring, i) => {
@@ -131,7 +134,9 @@ export class RingStage {
       const way = wayOf(piece)
       // Lines to nowhere stay short.
       const end = piece.hits === undefined ? Math.min(way.length, piece.gone ? 12 : 20) : way.length - 3
-      for (let i = 4; i < end && count < MOST_DOTS; i += 2) {
+      // There is not much room between two rings.
+      const start = way.length < 10 ? 2 : 4
+      for (let i = start; i < end && count < MOST_DOTS; i += 2) {
         at(way[i], 0.05, this.holder.position)
         this.holder.scale.setScalar(piece.hits === undefined ? 0.65 : 1)
         this.holder.updateMatrix()
@@ -330,6 +335,7 @@ export class RingStage {
     }
     const beat = 1 + Math.sin(this.clock * 5) * 0.06
     this.picked.scale.setScalar(beat)
+    this.arrows.update(this.clock)
     this.hint.scale.setScalar(beat * (1 + Math.abs(Math.sin(this.clock * 3)) * 0.12))
     if (!this.acts.some(({ seconds }) => seconds === 2.3)) this.probe.position.y = PROBE.y + Math.sin(this.clock * 1.3) * 0.1
     // An act that ends may start the next one.

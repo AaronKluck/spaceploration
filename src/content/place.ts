@@ -162,6 +162,8 @@ export interface IceBoard {
   moons?: number
   /** After every snowball, the lanes go around a bit. The ones close to the planet go farther, as in real rings. */
   turning?: boolean
+  /** For the first board of all: he has to start in the middle ring, and its pieces hit ice in the rings on both sides. */
+  crossing?: boolean
 }
 
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */

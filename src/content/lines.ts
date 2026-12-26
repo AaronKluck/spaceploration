@@ -309,6 +309,7 @@ export const BALLOON_LINES = {
 export const RING_LINES = {
   pick: line('ring-pick', 'Tap a chunk of ice! Dotted lines show where its pieces will fly.'),
   lines: line('ring-lines', 'Orange rings mean crash! Those chunks break too, and their pieces fly on. Which one starts the biggest chain?'),
+  ways: line('ring-ways', 'Pieces fly four ways! Around the ring both ways, and straight in and out, to the other rings.'),
   solid: line('ring-solid', 'Blue chunks are strong! They need two hits. The first one only cracks them.'),
   another: line('ring-another', 'You have another snowball! Can you break the rest?'),
   two: line('ring-two', 'Wow, what a crash! Now you get two snowballs. Think about both before you throw!'),

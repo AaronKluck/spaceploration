@@ -112,6 +112,7 @@ export const saturn: Sight = {
     intro: 'Pieces of ice bump into each other in the rings all the time. These ones are in our way! Can you break them all with just a few snowballs?',
     levels: [
       [
+        { throws: 1, chunks: 5, solid: 2, crossing: true },
         { throws: 1, chunks: 6, solid: 2 },
         { throws: 1, chunks: 8, solid: 4 },
         { throws: 2, chunks: 7, solid: 3 },

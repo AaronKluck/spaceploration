@@ -83,7 +83,7 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
     play('tap')
     pick(spot)
     if (thing === 'solid') remind(RING_LINES.solid)
-    else once(RING_LINES.lines)
+    else once(round.rules.crossing ? RING_LINES.ways : RING_LINES.lines)
   }
 
   /** Turns the rings ahead of time, for as long as he holds the button. What he picked stays picked. */
