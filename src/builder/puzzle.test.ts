@@ -16,6 +16,12 @@ import { fly, isFuel, rangeOf, type Design } from './rules'
 import { MOST_STARS, neatness, praise } from './stars'
 import { leftOf, partsIn } from './tray'
 
+/**
+ * How often watching the distance meter is enough to get there. For Saturn it hardly ever is: more tanks make the meter go up,
+ * but then the rocket is too heavy for the second ion engine. He has to think of that, or ask for help.
+ */
+const METER_ARRIVES: Partial<Record<RocketGoal, number>> = { saturn: 0.05 }
+
 describe.each(Object.entries(missions) as [RocketGoal, Mission][])('the puzzle for %s', (id, mission) => {
   const { tray, answer } = mission
   const goal = places[id]
@@ -55,7 +61,7 @@ describe.each(Object.entries(missions) as [RocketGoal, Mission][])('the puzzle f
   })
   it('never gives three stars for only watching the distance meter', () => {
     const { arrived, neat } = play(followsTheMeter, mission, goal, 1000)
-    expect(arrived).toBeGreaterThan(0.3)
+    expect(arrived).toBeGreaterThan(METER_ARRIVES[id] ?? 0.3)
     expect(neat).toBe(0)
   })
   it('can always be finished by following the hints', () => {
@@ -77,6 +83,14 @@ it('needs the solar wings and a better rocket for Jupiter than for Ceres', () =>
   const { answer } = missions.jupiter
   expect(fly({ ...answer, wings: false }, places.jupiter).kind).toBe('tooDim')
   expect(fly({ ...missions.ceres.answer, wings: true }, places.jupiter).kind).toBe('short')
+})
+
+it('needs a second ion engine for three stars at Saturn, and a splitter between the two', () => {
+  const { answer } = missions.saturn
+  const without = (index: number): Design => ({ ...answer, stack: answer.stack.filter((_, i) => i !== index) })
+  expect(fly(without(5), places.saturn).kind).toBe('ionStuck')
+  const fromJupiter = [...everyRocket(missions.jupiter.tray)].map((d) => fly(d, places.saturn).kind)
+  expect(fromJupiter).not.toContain('ok')
 })
 
 it('needs the Sun shield for Mercury, and it can never be forgotten', () => {

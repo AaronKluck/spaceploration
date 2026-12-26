@@ -4,10 +4,14 @@ import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
 import type { Veil } from '../world/veil'
-import { latLon } from '../world/worlds'
+import { latLon, worlds } from '../world/worlds'
 import { Turn } from './turn'
 
 const SIZE = 2.2
+/** A planet with rings is smaller, so that they fit on the screen. */
+const RINGED_SIZE = 1.4
+/** How far the rings reach, in planet sizes. */
+const RINGS_REACH = 2.27
 /** How long radar takes to look all the way across. */
 const RADAR_SECONDS = 1.4
 
@@ -29,17 +33,19 @@ export class Globe {
   private readonly pins: { node: HTMLElement; at: Vector3 }[] = []
   private readonly turn: Turn
   private room = 0
+  private readonly size: number
 
-  constructor(id: PlaceId, face: number) {
+  constructor(id: PlaceId, face: number, above?: number) {
+    this.size = worlds[id].rings ? RINGED_SIZE : SIZE
     this.scene = sceneIn('space', 90).scene
     light(this.scene, 6)
     const { ball, veil } = planet(id)
     this.ball = ball
     this.veil = veil
     this.turning.add(this.ball)
-    this.turning.scale.setScalar(SIZE)
+    this.turning.scale.setScalar(this.size)
     this.scene.add(this.turning)
-    this.turn = new Turn(latLon(0, face))
+    this.turn = new Turn(latLon(0, face), above === undefined ? undefined : MathUtils.degToRad(above))
   }
 
   /** The direction from the world's center to the spot in the middle of the picture. */
@@ -58,8 +64,8 @@ export class Globe {
 
   /** How big the globe looks, in pixels from its middle to its edge. */
   get pixels(): number {
-    const away = Math.sqrt(this.camera.position.lengthSq() - SIZE ** 2)
-    return (SIZE / away / Math.tan(MathUtils.degToRad(this.camera.fov / 2))) * (innerHeight / 2)
+    const away = Math.sqrt(this.camera.position.lengthSq() - this.size ** 2)
+    return (this.size / away / Math.tan(MathUtils.degToRad(this.camera.fov / 2))) * (innerHeight / 2)
   }
 
   /** Sticks a button or mark to the surface. */
@@ -113,18 +119,28 @@ export class Globe {
   private placeCamera(dt: number): void {
     const { camera } = this
     const wide = camera.aspect > 1
-    camera.position.set(0, 0, Math.max(9.6, 5.6 / (2 * Math.tan(MathUtils.degToRad(17)) * camera.aspect)))
+    // On a tall screen the rings may touch the edges.
+    const across = Math.max(5.6, this.size === SIZE ? 0 : this.size * RINGS_REACH * 2 * 0.98)
+    camera.position.set(0, 0, Math.max(9.6, across / (2 * Math.tan(MathUtils.degToRad(17)) * camera.aspect)))
     camera.lookAt(0, 0, 0)
     this.room = MathUtils.damp(this.room, this.aside ? 1 : 0, 5, dt)
     const [x, y] = wide ? [innerWidth * 0.12, 0] : [0, innerHeight * 0.17]
     camera.setViewOffset(innerWidth, innerHeight, x * this.room, y * this.room, innerWidth, innerHeight)
   }
 
+  /** For spots out in the rings: true if the planet is in front of them. */
+  private isBehind(p: Vector3): boolean {
+    const toward = this.camera.position.clone().sub(p).normalize()
+    const nearest = -p.dot(toward)
+    return nearest > 0 && p.clone().addScaledVector(toward, nearest).length() < this.size
+  }
+
   private placePin(node: HTMLElement, at: Vector3): void {
     const p = this.turning.localToWorld(at.clone())
     const facing = p.clone().normalize().dot(this.camera.position.clone().sub(p).normalize())
     p.project(this.camera)
-    node.classList.toggle('gone', facing < 0.12)
+    const hidden = at.length() > 1.2 ? this.isBehind(p) : facing < 0.12
+    node.classList.toggle('gone', hidden)
     node.style.transform = `translate(${((p.x + 1) / 2) * innerWidth}px, ${((1 - p.y) / 2) * innerHeight}px)`
   }
 }

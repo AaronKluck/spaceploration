@@ -40,7 +40,8 @@ export function openSlot(d: Design, part: PartKind): Slot | null {
   // Always leave a space for the cabin.
   if (top >= MAX_STACK - 1) return null
   if (part === 'ionEngine') return { at: 'stack', index: top }
-  const end = underIonStage(d.stack)
+  if (part === 'separator' && splitUnderIon(d.stack)) return { at: 'stack', index: top }
+  const end = underIonStages(d.stack)
   return { at: 'stack', index: part === 'engine' ? engineSpot(d.stack, end) : end }
 }
 
@@ -89,11 +90,24 @@ export function removePart(d: Design, slot: Slot): Design {
 
 const underCabin = (stack: StackPart[]): number => stack.length - Number(stack.at(-1) === 'cabin')
 
-/** An ion engine riding on top needs nothing else, so new pieces go below it and its splitter. */
-function underIonStage(stack: StackPart[]): number {
+/** Whether the top piece is an ion engine that already has its splitter. The next splitter is for one more engine above it. */
+function splitUnderIon(stack: StackPart[]): boolean {
+  const top = underCabin(stack)
+  return stack[top - 1] === 'ionEngine' && stack[top - 2] === 'separator'
+}
+
+/** Ion engines riding on top need nothing else, so new pieces go below them and their splitters. */
+function underIonStages(stack: StackPart[]): number {
+  let end = underCabin(stack)
   const ion = stack.lastIndexOf('ionEngine')
-  if (ion < 1 || stack.lastIndexOf('separator') > ion) return underCabin(stack)
-  return stack[ion - 1] === 'separator' ? ion - 1 : ion
+  if (ion < 1 || stack.lastIndexOf('separator') > ion) return end
+  end = ion
+  while (stack[end - 1] === 'separator') {
+    end--
+    if (stack[end - 1] !== 'ionEngine') break
+    end--
+  }
+  return end
 }
 
 /** An engine slides in under the tanks of the stage that ends here. If there already is one, it goes on top. */

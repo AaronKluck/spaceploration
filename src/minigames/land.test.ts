@@ -76,13 +76,13 @@ describe('mazes', () => {
 })
 
 describe('farther from Earth', () => {
-  const jumps: Partial<Record<PlaceId, number>> = { moon: 1, mars: 2, venus: 2, vesta: 3, mercury: 3, ceres: 4, jupiter: 5, europa: 6, io: 6, ganymede: 6, callisto: 6 }
+  const jumps: Partial<Record<PlaceId, number>> = { moon: 1, mars: 2, venus: 2, vesta: 3, mercury: 3, ceres: 4, jupiter: 5, europa: 6, io: 6, ganymede: 6, callisto: 6, saturn: 6, titan: 7, enceladus: 7 }
 
   it('counts the worlds he has to visit first', () => {
     expect(Object.fromEntries(Object.keys(places).map((id) => [id, jumpsFromEarth(id as PlaceId)]))).toEqual(jumps)
   })
 
-  it.each([1, 2, 3, 4, 5, 6])('has enough ledges and wrong turns after %i jumps', (jump) => {
+  it.each([1, 2, 3, 4, 5, 6, 7])('has enough ledges and wrong turns after %i jumps', (jump) => {
     const { ledges, wrongTurns } = levelAt(jump)
     for (let i = 0; i < 40; i++) {
       const maze = mazeAt(jump)

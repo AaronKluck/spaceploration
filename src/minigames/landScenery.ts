@@ -13,6 +13,8 @@ const HILLS = [[-24, -52, 6, 11], [-4, -84, 9, 17], [22, -70, 8, 13], [48, -54, 
 
 /** Far behind the last of the ground, so the horizon covers the bottom of a big planet. */
 const NEIGHBOR = { x: 132, xOnTallScreen: 78, y: 40, z: -550, grow: 5.5 }
+/** About where the camera is on the way down. */
+const EYE = new Vector3(0, 20, 52)
 
 /** Half of how deep the flat strip below the cliff is, from front to back. */
 const STRIP = 3
@@ -93,7 +95,17 @@ export function neighbor({ world, size }: NonNullable<World['inSky']>): Group {
   group.scale.setScalar(size * NEIGHBOR.grow)
   const x = innerWidth < innerHeight ? NEIGHBOR.xOnTallScreen : NEIGHBOR.x
   group.position.set(x, NEIGHBOR.y, NEIGHBOR.z)
+  if (world === 'saturn') edgeOn(group)
   return group
+}
+
+/** Saturn's moons go around right beside its rings, so from there the rings are just a thin line. */
+function edgeOn(group: Group): void {
+  const away = group.position.clone().sub(EYE).normalize()
+  const pole = new Vector3(0, 1, 0).applyQuaternion(group.quaternion)
+  // Not quite, or there would be nothing to see.
+  pole.addScaledVector(away, -pole.dot(away) - 0.008)
+  group.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), pole.normalize())
 }
 
 /** A painted ring with small lights around it. */

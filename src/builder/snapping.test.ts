@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_STACK, type Design, type StackPart } from './rules'
+import { MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
 import { addPart, placePart, removePart, slotNear } from './snapping'
 
 const rocket = (stack: StackPart[], extra: Partial<Design> = {}): Design => ({ stack, left: false, right: false, fins: true, ...extra })
@@ -77,4 +77,13 @@ describe('dragging a part', () => {
     expect(slotNear(d, 'booster', 0.8, 1)).toEqual({ at: 'right' })
     expect(slotNear({ ...d, right: true }, 'booster', 0.8, 1)).toEqual({ at: 'left' })
   })
+})
+
+it('puts the second splitter and ion engine on top of the first, whichever he taps first, and tanks below both', () => {
+  const first = rocket(['engine', 'separator', 'ionEngine', 'cabin'])
+  const both = ['engine', 'separator', 'ionEngine', 'separator', 'ionEngine', 'cabin']
+  const tap = (...parts: PartKind[]) => parts.reduce((d, part) => addPart(d, part)!, first).stack
+  expect(tap('separator', 'ionEngine')).toEqual(both)
+  expect(tap('ionEngine', 'separator')).toEqual(both)
+  expect(tap('separator', 'ionEngine', 'oxygen')).toEqual(['engine', 'oxygen', ...both.slice(1)])
 })

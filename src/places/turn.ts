@@ -17,10 +17,10 @@ export class Turn {
   /** How fast it is still going after a flick: sideways and up or down. */
   private readonly speed = new Vector2()
 
-  constructor(front: Vector3) {
-    // North up, seen from a little above.
+  /** North up, seen from a little above. `above` is in radians. */
+  constructor(front: Vector3, above = 0.1) {
     this.now.setFromAxisAngle(UP, Math.atan2(front.z, front.x) - Math.PI / 2)
-    this.roll(0, 0.1)
+    this.roll(0, above)
   }
 
   /** The direction from the world's center to the spot facing him. */

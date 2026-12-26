@@ -19,6 +19,9 @@ export type PlaceId =
   | 'io'
   | 'ganymede'
   | 'callisto'
+  | 'saturn'
+  | 'titan'
+  | 'enceladus'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -29,6 +32,8 @@ export interface Fact {
   title: string
   lat: number
   lon: number
+  /** For something in a planet's rings: how far from its middle, where 1 is on the surface. */
+  out?: number
   level: TruthLevel
   text: string
   /** Where it comes from. Required unless it is made up. */
@@ -64,6 +69,8 @@ export interface Sight extends Goal {
   inBelt?: boolean
   /** The longitude to show first. */
   face: number
+  /** How far north to look from at first, in degrees. Leave it out to look from just above the middle. */
+  above?: number
   welcome: string
   facts: Fact[]
   /** How he earns the prize here. */
@@ -134,8 +141,28 @@ export interface BalloonRules extends Prize {
   air: string[]
 }
 
+/** Breaking up ice in the rings of a planet, with chain reactions. Only for a planet with rings made of ice. */
+export interface RingRules extends Prize {
+  kind: 'rings'
+  /** One board after another, for every star. */
+  levels: IceBoard[][]
+}
+
+/** One board: chunks of ice in round lanes. A chunk that breaks throws pieces all four ways, and they break the next ones. */
+export interface IceBoard {
+  /** Snowballs to throw. He needs them all. */
+  throws: number
+  chunks: number
+  /** How many of the chunks need two hits. */
+  solid: number
+  /** Little moons, which pieces of ice bounce off. */
+  moons?: number
+  /** After every snowball, the lanes go around a bit. The ones close to the planet go farther, as in real rings. */
+  turning?: boolean
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {
@@ -169,7 +196,7 @@ export interface World {
   layers: [string, string, string, string]
   /** The dark behind the blocks. */
   cave: string
-  sky: 'space' | 'mars' | 'venus'
+  sky: 'space' | 'mars' | 'venus' | 'titan'
   /** Color of the air far away. Leave it out where there is no air. */
   haze?: string
   /** Another world to see from the ground, and how big it looks. Earth from the Moon is 5. */
@@ -202,5 +229,12 @@ export const MELT_PROBE = 'meltProbe' as string as PartKind
 export const SULFUR_BRICKS = 'sulfurBricks' as string as PartKind
 export const ICE_RADAR = 'iceRadar' as string as PartKind
 export const MOON_BASE = 'moonBase' as string as PartKind
+
+/** Earned on Saturn's moons, just for fun. */
+export const DRAGONFLY = 'dragonfly' as string as PartKind
+export const JET_CATCHER = 'jetCatcher' as string as PartKind
+
+/** Earned at Saturn. This one is a rocket part. */
+export const NUCLEAR_BATTERY: PartKind = 'nuclearBattery'
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

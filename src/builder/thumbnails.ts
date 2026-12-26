@@ -29,6 +29,8 @@ function photographAll(): void {
   for (const kind of kinds) {
     const part = partModel(kind)
     if (kind === 'solarWings') openWings(part, 0.45)
+    // Side by side, without the space for a rocket in between.
+    if (kind === 'nuclearBattery') part.children.forEach((can) => can.position.setX(Math.sign(can.position.x) * 0.24))
     box.setFromObject(part)
     box.getCenter(middle)
     box.getSize(size)

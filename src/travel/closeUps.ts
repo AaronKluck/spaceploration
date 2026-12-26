@@ -15,7 +15,7 @@ const SIZE = 168
 
 type Pictured = WorldId | FarWorldId
 
-const FAR_AWAY: readonly string[] = ['saturn', 'uranus', 'neptune', 'pluto'] satisfies FarWorldId[]
+const FAR_AWAY: readonly string[] = ['uranus', 'neptune', 'pluto'] satisfies FarWorldId[]
 const isFar = (id: Pictured): id is FarWorldId => FAR_AWAY.includes(id)
 
 /**

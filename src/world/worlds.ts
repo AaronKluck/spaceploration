@@ -6,6 +6,9 @@ import { europa } from './jupiter/europa'
 import { ganymede } from './jupiter/ganymede'
 import { io } from './jupiter/io'
 import { jupiter } from './jupiter/jupiter'
+import { enceladus } from './saturn/enceladus'
+import { saturn } from './saturn/saturn'
+import { titan } from './saturn/titan'
 
 export { latLon } from './features'
 export type { Storm } from './features'
@@ -26,6 +29,12 @@ export interface World {
   tilt: number
   /** Only for planets made of gas: storms that stir the clouds around them. */
   storms?: Storm[]
+  /** Its clouds have softer stripes. */
+  gentle?: boolean
+  /** Saturn's rings. */
+  rings?: boolean
+  /** Where ice shoots into space at the south pole, in degrees across and along the cracks there. */
+  jets?: { across: number; along: number }[]
   /** Thick clouds hide the ground until radar looks through them. */
   veiled?: boolean
 }
@@ -44,6 +53,9 @@ export type WorldId =
   | 'io'
   | 'ganymede'
   | 'callisto'
+  | 'saturn'
+  | 'titan'
+  | 'enceladus'
 
 // ---------- Sun ----------
 
@@ -510,6 +522,9 @@ export const worlds: Record<WorldId, World> = {
   io,
   ganymede,
   callisto,
+  saturn,
+  titan,
+  enceladus,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */
