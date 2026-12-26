@@ -466,28 +466,28 @@ Test it with two pretend players: one that follows the clues should always be ab
 **The flare shelter** (`kind: 'shelter'` in the stop's file, `src/minigames/shelter.ts`): a flare is coming, and the made-up snoozles need a shield. He drags odd-shaped pieces into a frame until no hole is left.
 
 - One little sun lights up for each piece in the frame, and goes out when he takes it off. Moving and turning are free. There are as many suns as pieces it takes, so the flare comes with the last one.
-- With a hole left, or a plant in the dark, the flare gets in and the snoozles run off. Nothing starts over: his pieces stay, and he takes one off and goes on. This can only happen when one piece is too many or there are plants. In the other frames, a wrong piece leaves no room for the rest.
+- With a hole left, or a plant in the dark, the flare gets in and the snoozles run off. Nothing starts over: his pieces stay, and he takes one off and goes on. This can only happen when there are pieces too many, or plants. In the other frames, a wrong piece leaves no room for the rest.
 - He may try as often as he likes. So this is the one puzzle where guessing does not lose. It just takes very long (see the table).
 - When he has put pieces down 15 times more than it takes, a "Help!" button comes up. The ship puts one piece in, and he does the rest. He always does the last two himself.
 - The long lines are only said once: "The shield held!" the first time ever, and what to do after a flare once each time he plays. After that the ship has six short cheers and four short oopsies.
 - "Retry" takes everything out.
 - Every star is a row of frames, three, five and seven, and each star brings something new:
   - One star: only shapes, with three to five pieces.
-  - Two stars: he also turns the pieces, and later one is too many.
-  - Three stars: some squares are clear, and one has to go behind each plant. A plant in the dark droops at once.
-- Frames are made at random. They are only used if there are few ways to fill them, no two pieces are the same, and most places for the first piece are wrong (`shelterDeal.ts`).
+  - Two stars: he also turns the pieces, and later one is too many. Some squares are clear, and one has to go behind each plant. A plant in the dark droops at once. This is a clue, not a trick: with one plant, a player who fits pieces and looks at the light wins a frame of four pieces about four times as often.
+  - Three stars: tapping also flips the pieces over, so he has to think of each one as a mirror picture, too. No frame can be done without a flip. Later there are one or two pieces too many.
+- Frames are made at random. They are only used if there are few ways to fill them, no two pieces are the same, and most places for the first piece are wrong (`shelterDeal.ts`). A hard one takes thousands of tries, so the next one is made a little at a time while he plays (`DealAhead`).
 
 `shelter.test.ts` plays them. How often each player gets through a whole run, without help, if they give up on a frame after putting down as many pieces as it takes, or five or ten times as many (20 frames for each shield, 10 games on each):
 
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks it through, at once | 100% | 100% | 100% |
-| Puts each piece where it fits best, at once | 7.5% | 0.02% | under 0.001% |
-| The same, five times as many | 13% | 0.8% | 0.03% |
-| The same, ten times as many | 16% | 1.4% | 0.08% |
-| Puts pieces anywhere they fit, at once | 0.003% | under 0.001% | 0% |
-| The same, five times as many | 5% | 0.005% | under 0.001% |
-| The same, ten times as many | 13% | 0.15% | under 0.001% |
+| Puts each piece where it fits best, at once | 7.5% | 0.02% | 0% |
+| The same, five times as many | 13% | 0.6% | under 0.001% |
+| The same, ten times as many | 16% | 0.8% | under 0.001% |
+| Puts pieces anywhere they fit, at once | 0.003% | 0% | 0% |
+| The same, five times as many | 5% | under 0.001% | under 0.001% |
+| The same, ten times as many | 13% | 0.03% | under 0.001% |
 
 The first frame on its own is easier: putting pieces anywhere wins it about 1 time in 7 at once, and 3 times in 4 with ten times as many pieces.
 

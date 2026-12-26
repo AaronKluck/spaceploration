@@ -1,5 +1,5 @@
 import type { Cover } from '../content/stops'
-import { spot, square, startOf, turned, type Board, type Piece, type Square, type State, type Turn } from './shelterBoard'
+import { spot, square, startOf, turned, type Board, type Piece, type Square, type State, type Turn, type Turns } from './shelterBoard'
 import { answers, looksLike, putsFor, turnsOf } from './shelterThinking'
 
 type Random = () => number
@@ -15,7 +15,7 @@ const FULL = 0.74
 
 export interface Deal {
   board: Board
-  mayTurn: boolean
+  turns: Turns
   /** One way to win. */
   answer: State
 }
@@ -41,8 +41,25 @@ export function deal(rules: Cover, random: Random = Math.random): Deal {
   }
 }
 
-export function tryDeal(rules: Cover, random: Random): Deal | undefined {
-  const { pieces: count, turning = false, extra = 0, plants = 0 } = rules
+/** Makes the next frame a little at a time while he plays, because a hard one can take thousands of tries. */
+export class DealAhead {
+  private made?: Deal
+
+  constructor(private readonly rules: Cover) {}
+
+  work(ms: number): void {
+    const end = performance.now() + ms
+    while (!this.made && performance.now() < end) this.made = tryDeal(this.rules, Math.random)
+  }
+
+  finish(): Deal {
+    return this.made ?? deal(this.rules)
+  }
+}
+
+function tryDeal(rules: Cover, random: Random): Deal | undefined {
+  const { pieces: count, extra = 0, plants = 0 } = rules
+  const turns = turnsFor(rules)
   const any = (n: number): number => Math.floor(random() * n)
   const { wide, tall } = rules.size
   const parts: Square[][] = []
@@ -58,11 +75,11 @@ export function tryDeal(rules: Cover, random: Random): Deal | undefined {
   const spare = Array.from({ length: extra }, () => grow(new Set(), 3 + any(3), wide, tall, any)!)
   const solved = [...parts, ...spare].map((part, i): Piece => pieceOf(part, i < count ? clear[i] : plants ? any(part.length) : undefined))
   // Two of the same would make it easier, and a spare one like that would not be a riddle at all.
-  if (solved.some((a, i) => solved.slice(i + 1).some((b) => looksLike({ squares: a.squares }, { squares: b.squares })))) return undefined
+  if (solved.some((a, i) => solved.slice(i + 1).some((b) => looksLike({ squares: a.squares }, { squares: b.squares }, turns)))) return undefined
 
   // Shuffled, and lying around any way up.
   const order = solved.map((_, i) => [random(), i]).sort(([a], [b]) => a - b).map(([, i]) => i)
-  const pieces = order.map((i) => (turning ? turned(solved[i], any(4) as Turn) : solved[i]))
+  const pieces = order.map((i) => turned(solved[i], any(turns) as Turn))
   const [left, top] = cornerOf([...used])
   const shift = (at: Square): Square => at - square(left, top)
   const frame = new Set([...used].map(shift))
@@ -73,13 +90,17 @@ export function tryDeal(rules: Cover, random: Random): Deal | undefined {
     plants: new Set(parts.slice(0, plants).map((part, i) => shift(part[clear[i]!]))),
     pieces,
   }
-  if (turning && pieces.every((piece) => turnsOf(piece).length < 3)) return undefined
-  const ways = answers(board, startOf(board), turning, rules.ways + 1)
-  if (!ways.length || ways.length > rules.ways) return undefined
-  const firsts = pieces.reduce((sum, _, i) => sum + putsFor(board, startOf(board), i, turning).length, 0)
-  if (count * ways.length > firsts * LUCKIEST) return undefined
-  return { board, mayTurn: turning, answer: ways[0] }
+  // What is new has to matter.
+  if (turns > 1 && pieces.every((piece) => turnsOf(piece, turns).length < 3)) return undefined
+  const firsts = pieces.reduce((sum, _, i) => sum + putsFor(board, startOf(board), i, turns).length, 0)
+  if (count > firsts * LUCKIEST) return undefined
+  const ways = answers(board, startOf(board), turns, rules.ways + 1)
+  if (!ways.length || ways.length > rules.ways || count * ways.length > firsts * LUCKIEST) return undefined
+  if (turns === 8 && answers(board, startOf(board), 4).length) return undefined
+  return { board, turns, answer: ways[0] }
 }
+
+const turnsFor = ({ turning, flipping }: Cover): Turns => (flipping ? 8 : turning ? 4 : 1)
 
 /** A lump of squares that touches what is there already. */
 function grow(used: Set<Square>, size: number, wide: number, tall: number, any: (n: number) => number): Square[] | undefined {

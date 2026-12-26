@@ -1,8 +1,10 @@
-import { AdditiveBlending, Color, DoubleSide, Group, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, RingGeometry, SphereGeometry, type MeshPhysicalMaterialParameters } from 'three'
+import { AdditiveBlending, Color, Group, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, SphereGeometry, type MeshPhysicalMaterialParameters } from 'three'
 import type { PaintedLook } from '../content/stops'
 import { once } from '../core/once'
 import { bakeBall } from '../world/bake'
 import { halo } from '../world/planets'
+import { floater } from './floater'
+import { tail } from './tail'
 
 /** A planet of radius 1, the way it could look. Its +x side always faces its star. */
 export interface Painted {
@@ -12,93 +14,102 @@ export interface Painted {
 }
 
 /** Each is made the first time he imagines it. The ideas behind them are in the stop's own file. */
-const MAKERS: Record<PaintedLook, () => Painted> = { ringed, lava, eyeball }
+const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball }
 
 export const paintedPlanet = (look: PaintedLook): Painted => MAKERS[look]()
 
 const ball = () => once('painted-ball', () => new SphereGeometry(1, 64, 40))
-const RING = { from: 1.35, to: 1.85 }
 
-/** A cool giant with white water clouds, narrow rings, and a moon with an ocean. */
-function ringed(): Painted {
+/** A stormy giant with white water clouds, lightning, animals like balloons, and a moon that has a moon. */
+function balloons(): Painted {
   const clouds = `
-    float up = d.y * 5.0 + (fbm(d * vec3(2.0, 5.0, 2.0)) - 0.5) * 1.1;
-    float band = 0.5 + 0.5 * sin(up * 3.1);
-    vec3 color = mix(vec3(0.56, 0.68, 0.79), vec3(0.93, 0.91, 0.85), smoothstep(0.2, 0.75, band));
-    color = mix(color, vec3(0.78, 0.66, 0.54), smoothstep(0.62, 0.95, 0.5 + 0.5 * sin(up * 1.7 + 1.0)) * 0.55);
-    color = mix(color, vec3(1.0), smoothstep(0.52, 0.72, fbm(d * vec3(5.0, 16.0, 5.0) + 4.0)) * 0.6);`
+    float wave = fbm(d * vec3(2.2, 5.0, 2.2)) - 0.5, up = d.y * 6.5 + wave * 3.4;
+    vec3 curl = vec3(d.x, d.y * 2.6, d.z) * 2.6 + vec3(fbm(d * 4.0 + 3.0), fbm(d * 4.0 + 8.0), wave) * 2.2;
+    float high = fbm(curl) + sin(up * 2.2) * 0.1;
+    vec3 color = mix(vec3(0.2, 0.05, 0.3), vec3(0.5, 0.14, 0.46), smoothstep(0.3, 0.42, high));
+    color = mix(color, vec3(0.94, 0.42, 0.42), smoothstep(0.41, 0.5, high));
+    color = mix(color, vec3(1.0, 0.73, 0.45), smoothstep(0.49, 0.58, high));
+    color = mix(color, vec3(1.0, 0.96, 0.86), smoothstep(0.57, 0.7, high));
+    color *= 0.86 + 0.28 * fbm(d * vec3(16.0, 26.0, 16.0));`
+  const bolts = `
+    float spot = smoothstep(0.62, 0.8, fbm(d * 3.2 + 7.0) + 0.06);
+    float branch = smoothstep(0.035, 0.0, abs(fbm(d * 7.0 + 2.0) - 0.5));
+    result.rgb = vec3(0.75, 0.7, 1.0) * (spot * 0.8 + branch * smoothstep(0.5, 0.62, fbm(d * 3.2 + 7.0)));`
+  const ground = new Mesh(ball(), skin('balloons', clouds))
+  const lightning = glow('lightning', bolts, 1.006)
+  const herd = Array.from({ length: 9 }, (_, i) => floater(i))
+  const moons = moonAndItsMoon()
+  let time = 0
+  return {
+    group: new Group().add(ground, halo('#ffb9a0', 0.6, 1.12, true), lightning, ...herd.map(({ at }) => at), moons.group),
+    update(dt) {
+      time += dt
+      ground.rotation.y = time * 0.12
+      // Two quick flashes, and then the next one somewhere else.
+      const beat = time % 1.7
+      if (beat < dt) lightning.rotation.set(Math.random() * 6, Math.random() * 6, 0)
+      lightning.material.opacity = beat < 0.07 || (beat > 0.16 && beat < 0.3) ? 1 : 0
+      for (const one of herd) one.float(time)
+      moons.update(time)
+    },
+  }
+}
+
+/** A big moon with an ocean, and a little lumpy one that goes around it. */
+function moonAndItsMoon(): { group: Group; update: (time: number) => void } {
   const ocean = `
     vec3 color = mix(vec3(0.03, 0.2, 0.42), vec3(0.08, 0.4, 0.55), fbm(d * 3.0));
     color = mix(color, vec3(0.96), smoothstep(0.46, 0.62, fbm(d * vec3(3.0, 5.0, 3.0) + 2.0)));
     color = mix(color, vec3(0.92, 0.96, 1.0), smoothstep(0.86, 0.9, abs(d.y) + (fbm(d * 6.0) - 0.5) * 0.15));`
   const moon = new Mesh(ball(), skin('moon', ocean))
-  moon.scale.setScalar(0.19)
-  const all = new Group().add(new Mesh(ball(), skin('ringed', clouds)), halo('#a9c8e8', 0.5, 1.12, true), hoop(), moon)
-  all.rotation.set(0.38, 0, -0.2)
-  let angle = 2.2
+  moon.scale.setScalar(0.2)
+  const moonmoon = new Mesh(once('moonmoon', () => new SphereGeometry(1, 20, 14)), once('moonmoon-paint', () => new MeshPhysicalMaterial({ color: '#e8c9a0', roughness: 0.9 })))
+  moonmoon.scale.set(0.062, 0.05, 0.055)
+  const pair = new Group().add(moon, moonmoon)
+  const group = new Group().add(pair)
+  // Tipped so far that the planet never hides it.
+  group.rotation.set(0.75, 0, -0.15)
   return {
-    group: new Group().add(all),
-    update(dt) {
-      angle -= dt * 0.09
-      moon.position.set(Math.cos(angle) * 2.15, 0, Math.sin(angle) * 2.15)
-      moon.rotation.y += dt * 0.1
+    group,
+    update(time) {
+      pair.position.set(Math.cos(2.4 - time * 0.09) * 1.95, 0, Math.sin(2.4 - time * 0.09) * 1.95)
+      moonmoon.position.set(Math.cos(time * 1.1) * 0.36, Math.sin(time * 1.1) * 0.16, Math.sin(time * 1.1) * 0.33)
     },
   }
 }
 
-/** Two thin bands of dust and ice. */
-function hoop(): Mesh {
-  const paint = once('painted-hoop', () => {
-    const material = new MeshBasicMaterial({ color: '#d9c9ae', transparent: true, side: DoubleSide, depthWrite: false })
-    material.onBeforeCompile = (shader) => {
-      shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying float far;\nvoid main() {\nfar = length(position.xz);')
-      shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'varying float far;\nvoid main() {').replace(
-        '#include <color_fragment>',
-        `float fine = 0.65 + 0.2 * sin(far * 95.0) + 0.15 * sin(far * 233.0);
-        float gap = smoothstep(0.0, 0.012, abs(far - 1.66) - 0.022);
-        diffuseColor.a = 0.8 * fine * gap * smoothstep(${RING.from}, 1.42, far) * smoothstep(${RING.to}, 1.82, far);`,
-      )
-    }
-    return material
-  })
-  const mesh = new Mesh(once('painted-hoop-shape', () => new RingGeometry(RING.from, RING.to, 128, 1).rotateX(-Math.PI / 2)), paint)
-  mesh.renderOrder = 1
-  mesh.raycast = () => undefined
-  return mesh
-}
-
-/** Holes from crashes, all over: how deep the ground is here, and how much ice lies at the bottom. */
+/** Holes from crashes, all over: how deep the ground is here. */
 const CRATERS = `
-  vec2 craters(vec3 d) {
-    float height = 0.0, ice = 0.0;
+  float craters(vec3 d) {
+    float height = 0.0;
     for (int i = 0; i < 46; i++) {
       float n = float(i), y = 1.0 - (n + 0.5) / 23.0, turn = n * 2.4 + hash(vec3(n, 3.0, 1.0)) * 1.4;
       vec3 middle = vec3(cos(turn) * sqrt(1.0 - y * y), y, sin(turn) * sqrt(1.0 - y * y));
       float size = 0.06 + 0.17 * pow(hash(vec3(n, 7.0, 2.0)), 2.2);
-      if (abs(y) > 0.8) size = max(size, 0.12);
       float far = acos(clamp(dot(d, middle), -1.0, 1.0)) / size + (fbm(d * 11.0) - 0.5) * 0.3;
       height += (smoothstep(0.7, 1.0, far) - 1.0) * 0.8 + exp(-pow((far - 1.05) * 5.0, 2.0)) * 0.6;
-      if (abs(y) > 0.8) ice = max(ice, 1.0 - smoothstep(0.5, 0.72, far + (fbm(d * 30.0) - 0.5) * 0.5));
     }
-    return vec2(height, ice);
+    return height;
   }`
 
-/** Bare black stone, in old streams of lava. There is ice in the darkest holes near its poles. */
-function lava(): Painted {
-  const stone = `
-    vec2 hole = craters(d);
-    float stream = fbm(d * vec3(3.0, 3.0, 3.0) + fbm(d * 5.0) * 1.6);
-    vec3 color = mix(vec3(0.2, 0.19, 0.21), vec3(0.55, 0.43, 0.37), smoothstep(0.34, 0.64, stream));
-    color *= 0.75 + 0.5 * fbm(d * 26.0) + hole.x * 0.22;
-    color = mix(color, vec3(0.86, 0.95, 1.0), hole.y);`
-  const bumps = `
-    float stream = fbm(d * 3.0 + fbm(d * 5.0) * 1.6);
-    result.rgb = vec3(0.5 + craters(d).x * 0.3 + stream * 0.25 + (fbm(d * 30.0) - 0.5) * 0.12);`
-  const material = skin('lava', stone, CRATERS, () => ({ bumpMap: bakeBall(bumps, { width: 1024, head: CRATERS, data: true }), bumpScale: 6, roughness: 0.85 }))
-  const group = new Group().add(new Mesh(ball(), material))
-  // Its pole leans toward us, so that he can see the ice.
-  group.rotation.x = -0.45
-  return { group: new Group().add(group), update: () => undefined }
+/** A ball of iron, with rust in its hollows and a glowing tail that points away from the star. */
+function magnet(): Painted {
+  const iron = `
+    float hole = craters(d), rust = smoothstep(0.42, 0.62, fbm(d * 3.5 + fbm(d * 6.0)) - hole * 0.08);
+    vec3 color = mix(vec3(0.62, 0.66, 0.74), vec3(0.4, 0.43, 0.52), fbm(d * 8.0));
+    color = mix(color, vec3(0.72, 0.31, 0.13), rust * 0.85);
+    color *= 0.8 + 0.35 * fbm(d * vec3(4.0, 40.0, 4.0)) + hole * 0.16;`
+  const bumps = 'result.rgb = vec3(0.5 + craters(d) * 0.3 + (fbm(d * 30.0) - 0.5) * 0.06);'
+  const extra = (): MeshPhysicalMaterialParameters => ({ bumpMap: bakeBall(bumps, { width: 1024, head: CRATERS, data: true }), bumpScale: 6, metalness: 0.35, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.3 })
+  const stream = tail()
+  let push = 0
+  return {
+    group: new Group().add(new Mesh(ball(), skin('iron', iron, CRATERS, extra)), stream),
+    update(dt, flare) {
+      push = MathUtils.damp(push, flare, 2.5, dt)
+      stream.material.uniforms.push.value = push
+    },
+  }
 }
 
 /** How far from the middle of the day side, with a ragged edge. The ocean ends at 1.05. */

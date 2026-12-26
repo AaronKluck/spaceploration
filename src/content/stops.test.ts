@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { everyLine } from './script'
 import { stops, type StarFact, type Stop } from './stops'
 
-const factsAt = ({ things, imagined }: Stop): StarFact[] => [...things.flatMap((thing) => thing.facts), ...imagined.planets.flatMap(({ guesses }) => guesses.map(({ idea }) => idea)), ...imagined.things.map((thing) => thing.real)]
+const factsAt = ({ things, imagined }: Stop): StarFact[] => [...things.flatMap((thing) => thing.facts), ...imagined.planets.flatMap(({ wonders }) => wonders.map(({ idea }) => idea)), ...imagined.things.map((thing) => thing.real)]
 const facts = Object.values(stops).flatMap(factsAt)
 
 it('has a source and a date for everything it says about other stars', () => {
@@ -42,9 +42,9 @@ it('paints every planet that nobody has seen, and leaves the stars alone', () =>
   }
 })
 
-it('only guesses about them out loud, and from something that scientists think', () => {
-  const guesses = Object.values(stops).flatMap(({ imagined }) => imagined.planets.flatMap((planet) => planet.guesses))
-  expect(guesses.filter(({ text, idea }) => !text.startsWith('What if ') || idea.level !== 'think').map(({ id }) => id)).toEqual([])
+it('tells about them as if it were so, and only from something that scientists think', () => {
+  const wonders = Object.values(stops).flatMap(({ imagined }) => imagined.planets.flatMap((planet) => planet.wonders))
+  expect(wonders.filter(({ text, idea }) => /what if|maybe|could|might/i.test(text) || idea.level !== 'think').map(({ id }) => id)).toEqual([])
 })
 
 it('asks about real and made-up things at the end', () => {

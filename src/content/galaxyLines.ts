@@ -30,6 +30,7 @@ export const SHIP_LINES = {
 export const SHELTER_LINES = {
   steps: ship('shelter-steps', 'Look at the little suns! One lights up for each piece you put in, and goes out if you take it off. When all of them are on, the flare is here!'),
   turning: ship('shelter-turning', 'Now the pieces can turn, too. Tap a piece to turn it!'),
+  flipping: ship('shelter-flipping', 'Now the pieces can flip over like pancakes! Keep tapping one. It turns around, and then it flips!'),
   extra: ship('shelter-extra', 'I was a bit silly, and I brought one piece too many. Which one don’t you need?'),
   plants: ship('shelter-plants', 'My puffletops need light! Put a clear window right behind each one.'),
   still: ship('shelter-still', 'This one can’t turn. Drag it into the frame!'),
@@ -73,7 +74,7 @@ export const seenAllLine = ({ id, seenAll }: Stop): Line => line(`stop-${id}-all
 export function imaginedLines({ id, imagined: { paint, planets, seenPlanets, hello, seenAll, things, puzzle, gift, cards } }: Stop) {
   return {
     paint: ship(`${id}-paint`, paint),
-    planets: planets.map(({ guesses }) => guesses.map((guess) => ship(`${id}-${guess.id}`, guess.text))),
+    planets: planets.map(({ wonders }) => wonders.map((wonder) => ship(`${id}-${wonder.id}`, wonder.text))),
     seenPlanets: ship(`${id}-planets`, seenPlanets),
     hello: ship(`${id}-hello`, hello),
     seenAll: ship(`${id}-all`, seenAll),
@@ -88,6 +89,6 @@ export function imaginedLines({ id, imagined: { paint, planets, seenPlanets, hel
 export function stopLines(stop: Stop): Line[] {
   const { paint, planets, seenPlanets, hello, seenAll, things, puzzle, steps, cards } = imaginedLines(stop)
   const facts = stop.things.flatMap((thing) => thing.facts.map(({ id, text, level }) => ({ id, text, level })))
-  const ideas = stop.imagined.planets.flatMap(({ guesses }) => guesses.map(({ idea: { id, text, level } }) => ({ id, text, level })))
+  const ideas = stop.imagined.planets.flatMap(({ wonders }) => wonders.map(({ idea: { id, text, level } }) => ({ id, text, level })))
   return [welcomeLine(stop), seenAllLine(stop), ...facts, ...ideas, paint, ...planets.flat(), seenPlanets, hello, seenAll, ...things.flatMap(({ real, pretend }) => [real, pretend]), puzzle, ...steps, ...cards.flatMap(({ question, answer }) => [question, answer])]
 }

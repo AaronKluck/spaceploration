@@ -1,56 +1,74 @@
-import { coveredBy, dark, fits, holes, moved, square, turned, type Board, type Piece, type Put, type State, type Turn } from './shelterBoard'
+import { cover, coveredBy, dark, holes, moved, square, turned, type Board, type Piece, type Put, type Square, type State, type Turn, type Turns } from './shelterBoard'
 
 const look = ({ squares, clear }: Piece): string => squares.map(([x, y], i) => `${x},${y}${i === clear ? '!' : ''}`).sort().join(' ')
 
-/** The turns that make a piece look different. */
-export function turnsOf(piece: Piece): Turn[] {
+/** The ways up that make a piece look different. */
+export function turnsOf(piece: Piece, turns: Turns): Turn[] {
   const seen = new Set<string>()
-  return ([0, 1, 2, 3] as Turn[]).filter((turn) => {
+  return ([0, 1, 2, 3, 4, 5, 6, 7] as Turn[]).slice(0, turns).filter((turn) => {
     const name = look(turned(piece, turn))
     return !seen.has(name) && seen.add(name)
   })
 }
 
-export const looksLike = (a: Piece, b: Piece): boolean => turnsOf(b).some((turn) => look(turned(b, turn)) === look(a))
+export const looksLike = (a: Piece, b: Piece, turns: Turns): boolean => turnsOf(b, turns).some((turn) => look(turned(b, turn)) === look(a))
 
 /** Every place where a piece fits now. */
-export function putsFor(board: Board, state: State, piece: number, mayTurn: boolean): Put[] {
+export function putsFor(board: Board, state: State, piece: number, turns: Turns): Put[] {
+  const on = cover(board, state)
+  const isOpen = (at: Square): boolean => board.frame.has(at) && (on.get(at) ?? piece) === piece
   const puts: Put[] = []
-  for (const turn of mayTurn ? turnsOf(board.pieces[piece]) : [0 as Turn]) {
+  for (const turn of turnsOf(board.pieces[piece], turns)) {
+    const { squares } = turned(board.pieces[piece], turn)
     for (let y = 0; y < board.tall; y++) {
       for (let x = 0; x < board.wide; x++) {
-        const put = { at: square(x, y), turn }
-        if (fits(board, state, piece, put)) puts.push(put)
+        if (squares.every(([a, b]) => isOpen(square(x + a, y + b)))) puts.push({ at: square(x, y), turn })
       }
     }
   }
   return puts
 }
 
+/** One place for one piece. Every square of the frame is a bit in `mask`, because dealing has to try a lot of them quickly. */
+interface Place {
+  piece: number
+  put: Put
+  mask: number
+}
+
 /** Ways to finish the cover from here without moving anything, up to `most` of them. */
-export function answers(board: Board, state: State, mayTurn: boolean, most = 1): State[] {
+export function answers(board: Board, state: State, turns: Turns, most = 1): State[] {
   const found: State[] = []
   if (dark(board, state).length) return found
-  const open = new Set(holes(board, state))
-  const frame = [...board.frame].sort((a, b) => a - b)
-  const choices = board.pieces.map((piece, i) => (state[i] ? [] : lightPuts(board, piece, putsFor(board, state, i, mayTurn))))
+  const bits = new Map([...board.frame].sort((a, b) => a - b).map((at, i) => [at, 1 << i]))
+  const maskOf = (squares: Square[]): number => squares.reduce((mask, at) => mask | bits.get(at)!, 0)
+  const places = placesByFirst(board, state, turns, maskOf)
   /** Fills the first hole in every way there is. */
-  const next = (now: State): void => {
-    const first = frame.find((at) => open.has(at))
-    if (first === undefined) return void found.push(now)
-    choices.forEach((puts, i) => {
-      if (now[i]) return
-      for (const { put, squares } of puts) {
-        if (found.length >= most) return
-        if (!squares.includes(first) || squares.some((at) => !open.has(at))) continue
-        squares.forEach((at) => open.delete(at))
-        next(moved(now, i, put))
-        squares.forEach((at) => open.add(at))
-      }
-    })
+  const next = (now: State, open: number): void => {
+    if (!open) return void found.push(now)
+    for (const { piece, put, mask } of places[firstOf(open)]) {
+      if (found.length >= most) return
+      if (!now[piece] && !(mask & ~open)) next(moved(now, piece, put), open & ~mask)
+    }
   }
-  next(state)
+  next(state, maskOf(holes(board, state)))
   return found
+}
+
+/** Which bit is the first one that is on. */
+const firstOf = (mask: number): number => 31 - Math.clz32(mask & -mask)
+
+/** Every place for the pieces that are left, sorted by the first square it covers. */
+function placesByFirst(board: Board, state: State, turns: Turns, maskOf: (squares: Square[]) => number): Place[][] {
+  const places: Place[][] = Array.from(board.frame, () => [])
+  board.pieces.forEach((shape, piece) => {
+    if (state[piece]) return
+    for (const { put, squares } of lightPuts(board, shape, putsFor(board, state, piece, turns))) {
+      const mask = maskOf(squares)
+      places[firstOf(mask)].push({ piece, put, mask })
+    }
+  })
+  return places
 }
 
 /** Only the places where this piece leaves no plant in the dark. */

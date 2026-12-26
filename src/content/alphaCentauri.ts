@@ -17,21 +17,22 @@ const SHIELDS: Cover[][] = [
     { size: BIG, pieces: 4, ways: 1 },
     { size: BIG, pieces: 5, ways: 2 },
   ],
+  // A plant shows where a clear square goes, so it helps, and comes when there are more pieces to think about.
   [
     { size: SMALL, pieces: 3, turning: true, ways: 2 },
     { size: SMALL, pieces: 3, turning: true, extra: 1, ways: 2 },
-    { size: BIG, pieces: 4, turning: true, ways: 3 },
+    { size: BIG, pieces: 4, turning: true, plants: 1, ways: 2 },
     { size: BIG, pieces: 4, turning: true, extra: 1, ways: 3 },
-    { size: BIG, pieces: 5, turning: true, ways: 4 },
+    { size: BIG, pieces: 5, turning: true, plants: 2, ways: 3 },
   ],
   [
-    { size: BIG, pieces: 4, plants: 1, ways: 1 },
-    { size: SMALL, pieces: 3, turning: true, plants: 2, ways: 1 },
-    { size: BIG, pieces: 4, turning: true, plants: 1, ways: 2 },
-    { size: BIG, pieces: 4, turning: true, plants: 2, ways: 2 },
-    { size: BIG, pieces: 4, turning: true, extra: 1, plants: 2, ways: 2 },
-    { size: BIG, pieces: 5, turning: true, plants: 2, ways: 3 },
-    { size: BIG, pieces: 5, turning: true, extra: 1, plants: 3, ways: 3 },
+    { size: SMALL, pieces: 3, flipping: true, ways: 2 },
+    { size: SMALL, pieces: 3, flipping: true, extra: 1, ways: 2 },
+    { size: BIG, pieces: 4, flipping: true, ways: 2 },
+    { size: BIG, pieces: 4, flipping: true, extra: 1, ways: 2 },
+    { size: BIG, pieces: 4, flipping: true, extra: 2, ways: 2 },
+    { size: BIG, pieces: 5, flipping: true, ways: 5 },
+    { size: BIG, pieces: 5, flipping: true, extra: 1, ways: 5 },
   ],
 ]
 
@@ -107,74 +108,80 @@ export const alphaCentauri: Stop = {
     },
   ],
   imagined: {
-    painted: 'What if?',
-    paint: 'Nobody has ever seen these planets. So let’s imagine! I painted them the way they could look. Tap a planet!',
-    seenPlanets: 'Those are my best guesses, captain! Nobody knows yet if I am right. Now come down and see my garden!',
+    painted: 'Imagined planets',
+    paint: 'Nobody has ever seen these planets. So let’s imagine! I painted them all by myself. Tap a planet!',
+    seenPlanets: 'Those are all my planets, captain! Now come down and see my garden!',
     ship: { wide: [4.6, 2.9], tall: [-1.5, 0.75] },
     planets: [
       {
         id: 'maybe',
-        look: 'ringed',
-        guesses: [
+        look: 'balloons',
+        wonders: [
           {
-            id: 'rings',
-            title: 'A giant with rings',
-            text: 'What if this giant planet has rings, like Saturn? And what if two suns shine on them, a big one and a small one?',
-            // One way to explain why it was so bright at one color of heat. The authors call their model very simple.
-            idea: fact('think', 'rings', 'Could it be?', 'Scientists think that rings could be the reason why it looked so bright. But first, they have to find out if there is a planet at all!', 'https://arxiv.org/abs/2508.03814'),
+            id: 'balloons',
+            title: 'Living balloons',
+            text: 'There is no ground here, only clouds! So the animals float around like giant balloons. Each one is as big as a town! I painted them even bigger, so that you can see them.',
+            // Carl Sagan and Edwin Salpeter, 1976. "Perhaps kilometers across" is in
+            // https://www.iflscience.com/sinkers-floaters-and-hunters-carl-sagan-once-proposed-there-could-be-gigantic-life-on-jupiter-stretching-kilometers-across-84821
+            idea: fact('think', 'balloons', 'Could it be?', 'Scientists think that animals like that could float in the clouds of Jupiter! Two of them worked it all out. But they did not really expect to find any.', 'https://ntrs.nasa.gov/citations/19770038871'),
           },
           {
-            id: 'moon',
-            title: 'A moon with an ocean',
-            text: 'What if it has a big moon, all covered with water and clouds? From there, the giant planet would look huge in the sky!',
-            // The paper works out how to find such moons. That a big one could be warm enough for water is in
-            // https://www.scientificamerican.com/article/jwst-spots-possible-alien-planet-at-alpha-centauri
-            idea: fact('think', 'moon', 'Could it be?', 'Scientists think that a giant planet here could have moons, and they know how to look for them. Maybe a big one would even be warm enough for water.', 'https://arxiv.org/abs/2509.13513'),
+            id: 'moonmoon',
+            title: 'A moon with a moon',
+            text: 'See the blue moon? It has its own tiny moon! That is the moon of a moon. I call it a moonmoon. Moonmoon, moonmoon, moonmoon!',
+            idea: fact('think', 'moonmoon', 'Could it be?', 'Scientists think that a big moon could have its own little moon, if it is far enough away from its planet. Even our Moon could have had one! But nobody has ever found one.', 'https://arxiv.org/abs/1810.03304'),
           },
         ],
       },
       {
         id: 'd',
-        look: 'lava',
-        guesses: [
+        look: 'magnet',
+        wonders: [
           {
-            id: 'lava',
-            title: 'A world of black stone',
-            text: 'What if this whole planet is covered with old, black lava? It was hot and runny once. Then it cooled down and turned into stone.',
-            // LHS 3844 b, which is much hotter and goes around in 11 hours.
-            idea: fact('think', 'lava', 'Could it be?', 'Scientists think that another planet, very close to its own red star, could look like that. It is probably bare, dark stone, without any air.', 'https://www.jpl.nasa.gov/news/nasa-gets-a-rare-look-at-a-rocky-exoplanets-surface/'),
+            id: 'iron',
+            title: 'A giant cannonball',
+            text: 'This whole planet is made of iron, like a giant cannonball! If you knock on it, it goes bong!',
+            // GJ 367 b, which goes around another small red star in eight hours.
+            idea: fact('think', 'iron', 'Could it be?', 'Scientists think that a small planet near another red star could be mostly iron. What this one is made of, nobody knows yet.', 'https://www.dlr.de/en/latest/news/2021/04/20211202_an-eight-hour-year'),
           },
           {
-            id: 'ice',
-            title: 'Ice in the shade',
-            text: 'What if there is ice on this warm little planet? It would hide at the bottom of deep holes, where the sunlight never gets in.',
-            // The paper is about the two inner planets of TRAPPIST-1, which are also close to a red star.
-            idea: fact('think', 'ice', 'Could it be?', 'Scientists think that hot planets near a red star could still hide a bit of water in the dark. Even Mercury has ice, in deep craters where the Sun never shines!', 'https://arxiv.org/abs/1707.06927'),
+            id: 'tail',
+            title: 'A planet with a tail',
+            text: 'The star blows and blows, and tiny bits of the planet fly away. They make a long, glowing tail, like a comet has!',
+            idea: fact('think', 'tail', 'Could it be?', 'Scientists think that the wind from a star could blow a tail out of a planet like this. Our own Mercury has a tail!', 'https://science.nasa.gov/photojournal/exploring-mercurys-tail/'),
+          },
+          {
+            id: 'zap',
+            title: 'It zaps its star!',
+            text: 'Zap! This planet is a giant magnet, and it zaps its own star! That makes the star so grumpy that it shoots a flare right back.',
+            show: 'zap',
+            // Flares of Proxima that seem to keep time with this planet. The first planet caught at it: https://arxiv.org/abs/2507.00791
+            idea: fact('think', 'zap', 'Could it be?', 'Scientists think that this one could really be true! They watched the flares of this star, and this little planet seems to set some of them off.', 'https://arxiv.org/abs/2605.22925'),
           },
         ],
       },
       {
         id: 'b-planet',
         look: 'eyeball',
-        guesses: [
+        wonders: [
           {
             id: 'eyeball',
             title: 'A planet like an eyeball',
-            text: 'What if there is a round ocean on the day side, and ice all around it? Then the planet would look like a giant eyeball, staring at its star!',
+            text: 'There is a round ocean on the day side, and ice all around it. So the planet looks like a giant eyeball, and it stares at its star all day long!',
             // Also https://www.astronomy.com/science/the-strange-case-of-eyeball-planets/
             idea: fact('think', 'eyeball', 'Could it be?', 'Scientists think there could be an ocean, if this planet has air and water. They built planets like this one inside a computer to find out.', 'https://arxiv.org/abs/1709.02051'),
           },
           {
             id: 'aurora',
             title: 'Green lights at night',
-            text: 'What if green lights dance over the dark side? They would be like the northern lights on Earth, but much, much brighter!',
+            text: 'Green lights dance over the dark side! They are like the northern lights on Earth, but much, much brighter.',
             idea: fact('think', 'aurora', 'Could it be?', 'Scientists think that lights like that could be a hundred times stronger here. But only if this planet has air, and a giant magnet inside, like Earth.', 'https://arxiv.org/abs/1609.09075'),
           },
           {
             id: 'glow',
             title: 'Something that glows',
-            text: 'What if something lives in the water, and it glows when a flare comes? Look! The whole edge of the ocean lights up!',
-            flare: true,
+            text: 'Something lives in the water, and it glows when a flare comes. Look! The whole edge of the ocean lights up!',
+            show: 'flare',
             idea: fact('think', 'glow', 'Could it be?', 'Scientists think that life near a star with flares might glow to keep itself safe. Some corals here on Earth do that, too! But nobody has found life out there.', 'https://news.cornell.edu/node/312791'),
           },
         ],

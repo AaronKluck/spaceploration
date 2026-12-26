@@ -36,12 +36,12 @@ describe.each(SHIELDS)('shield $number for star $star', ({ star, number, rules }
   it('is hardly ever won at once by putting pieces anywhere', () => expect(winRate(rules, guesser)).toBeLessThan(star === 1 && number === 1 ? 0.35 : 0.15), 20_000)
 
   it('is dealt fairly', () => {
-    for (const { board, answer, mayTurn } of dealt.get(rules)!) {
+    for (const { board, answer, turns } of dealt.get(rules)!) {
       expect(isWon(board, answer)).toBe(true)
-      expect([board.pieces.length, answer.filter(Boolean).length, board.plants.size, mayTurn]).toEqual([rules.pieces + (rules.extra ?? 0), rules.pieces, rules.plants ?? 0, !!rules.turning])
+      expect([board.pieces.length, answer.filter(Boolean).length, board.plants.size, turns]).toEqual([rules.pieces + (rules.extra ?? 0), rules.pieces, rules.plants ?? 0, rules.flipping ? 8 : rules.turning ? 4 : 1])
       expect(board.wide <= rules.size.wide && board.tall <= rules.size.tall).toBe(true)
-      expect(board.pieces.some((a, i) => board.pieces.slice(i + 1).some((b) => looksLike({ squares: a.squares }, { squares: b.squares })))).toBe(false)
-      if (!mayTurn) expect(answer.every((put) => !put?.turn)).toBe(true)
+      expect(board.pieces.some((a, i) => board.pieces.slice(i + 1).some((b) => looksLike({ squares: a.squares }, { squares: b.squares }, turns)))).toBe(false)
+      expect(answer.every((put) => !put || put.turn < turns)).toBe(true)
     }
   })
 })
@@ -60,9 +60,9 @@ describe('a whole run', () => {
 
   it('has more shields for more stars, and every star brings something new', () => {
     expect(levels.map((covers) => covers.length)).toEqual([3, 5, 7])
-    expect(levels[0].some((c) => c.turning || c.extra || c.plants)).toBe(false)
-    expect(levels[1].every((c) => c.turning && !c.plants)).toBe(true)
-    expect(levels[2].every((c) => c.plants)).toBe(true)
+    expect(levels[0].some((c) => c.turning || c.flipping || c.extra || c.plants)).toBe(false)
+    expect(levels[1].every((c) => c.turning && !c.flipping)).toBe(true)
+    expect(levels[2].every((c) => c.flipping && !c.plants)).toBe(true)
   })
 
   it('has a flare that comes with the last piece, and help when he has tried a lot', () => {
@@ -71,7 +71,7 @@ describe('a whole run', () => {
     expect([5, 19, 20].map((puts) => mayHelp(round, 0, puts))).toEqual([false, false, true])
     // He always does the last two himself.
     expect([1, 2, 3].map((helped) => mayHelp(round, helped, 99))).toEqual([true, true, false])
-    for (const helped of [1, 3]) expect(answers(round.board, openingOf(round, helped), round.mayTurn)).toHaveLength(1)
+    for (const helped of [1, 3]) expect(answers(round.board, openingOf(round, helped), round.turns)).toHaveLength(1)
   })
 })
 
@@ -86,6 +86,11 @@ describe('the rules', () => {
     expect(turned(corner, 1).squares).toEqual([[1, 0], [0, 0], [0, 1]])
     expect(turned(corner, 2).squares).toEqual([[1, 1], [1, 0], [0, 0]])
     expect(coveredBy(corner, { at: square(1, 0), turn: 1 })).toEqual([2, 1, 11])
+  })
+
+  it('flips a piece over first, and then turns it', () => {
+    expect(turned(corner, 4).squares).toEqual([[1, 0], [1, 1], [0, 1]])
+    expect(turned(corner, 5).squares).toEqual([[1, 1], [0, 1], [0, 0]])
   })
 
   it('takes a piece only where the frame is open', () => {

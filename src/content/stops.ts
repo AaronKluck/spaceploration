@@ -51,7 +51,9 @@ export interface Cover {
   extra?: number
   /** He also turns the pieces. */
   turning?: boolean
-  /** Plants that need light, so that a clear square has to go right above each one. */
+  /** He also turns them, and flips them over. */
+  flipping?: boolean
+  /** Plants that need light, so that a clear square has to go right behind each one. That is a clue, and makes it easier. */
   plants?: number
   /** The most ways to win it. */
   ways: number
@@ -75,26 +77,26 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'ringed' | 'lava' | 'eyeball'
+export type PaintedLook = 'balloons' | 'magnet' | 'eyeball'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {
   /** The same as the real thing's. */
   id: string
   look: PaintedLook
-  guesses: Guess[]
+  wonders: Wonder[]
 }
 
-/** It could be like this. Every guess comes from an idea that scientists really have. */
-export interface Guess {
+/** Something about an imagined planet. Every one comes from an idea that scientists really have. */
+export interface Wonder {
   id: string
   title: string
-  /** Said by the warp ship. It starts with "What if", so that it never sounds like something we know. */
+  /** Said by the warp ship, as if it were so. The pink edge and the ship's voice say that it is imagined, so the words don't have to. */
   text: string
   /** Heart tells him this if he asks "Could it be?". */
   idea: StarFact
-  /** The star flares up while he hears this one. */
-  flare?: true
+  /** What happens while he hears this one: the star flares up, or the planet zaps it and it flares back. */
+  show?: 'flare' | 'zap'
 }
 
 /** Is this real, or did we make it up? He can't lose anything here. */

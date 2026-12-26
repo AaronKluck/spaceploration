@@ -13,7 +13,7 @@ export type Player = (deal: Deal, state: State, helped: number, random: Random) 
 
 const pick = <T>(list: T[], random: Random): T => list[Math.floor(random() * list.length)]
 
-const all = ({ board, mayTurn }: Deal, state: State): Move[] => state.flatMap((put, piece) => (put ? [] : putsFor(board, state, piece, mayTurn).map((to) => ({ piece, put: to }))))
+const all = ({ board, turns }: Deal, state: State): Move[] => state.flatMap((put, piece) => (put ? [] : putsFor(board, state, piece, turns).map((to) => ({ piece, put: to }))))
 
 /** Nothing fits any more, or the flare came in, so something has to come back. */
 const takeBack = (deal: Deal, state: State, helped: number, random: Random): Move => {
@@ -23,7 +23,7 @@ const takeBack = (deal: Deal, state: State, helped: number, random: Random): Mov
 
 /** Works out the whole cover in his head before the first piece. */
 export const thinker: Player = (deal, state) => {
-  const [answer] = answers(deal.board, state, deal.mayTurn)
+  const [answer] = answers(deal.board, state, deal.turns)
   const piece = answer.findIndex((put, i) => put && !state[i])
   return { piece, put: answer[piece] }
 }

@@ -5274,46 +5274,22 @@
     "pitch": 0.88
   },
   "ship-alphaCentauri-paint": {
-    "text": "Nobody has ever seen these planets. So let’s imagine! I painted them the way they could look. Tap a planet!",
+    "text": "Nobody has ever seen these planets. So let’s imagine! I painted them all by myself. Tap a planet!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-alphaCentauri-glow": {
-    "text": "What if something lives in the water, and it glows when a flare comes? Look! The whole edge of the ocean lights up!",
+    "text": "Something lives in the water, and it glows when a flare comes. Look! The whole edge of the ocean lights up!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-alphaCentauri-planets": {
-    "text": "Those are my best guesses, captain! Nobody knows yet if I am right. Now come down and see my garden!",
+    "text": "Those are all my planets, captain! Now come down and see my garden!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
-  },
-  "alphaCentauri-rings": {
-    "text": "Scientists think that rings could be the reason why it looked so bright. But first, they have to find out if there is a planet at all!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "alphaCentauri-moon": {
-    "text": "Scientists think that a giant planet here could have moons, and they know how to look for them. Maybe a big one would even be warm enough for water.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "alphaCentauri-lava": {
-    "text": "Scientists think that another planet, very close to its own red star, could look like that. It is probably bare, dark stone, without any air.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "alphaCentauri-ice": {
-    "text": "Scientists think that hot planets near a red star could still hide a bit of water in the dark. Even Mercury has ice, in deep craters where the Sun never shines!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
   },
   "alphaCentauri-eyeball": {
     "text": "Scientists think there could be an ocean, if this planet has air and water. They built planets like this one inside a computer to find out.",
@@ -5333,38 +5309,14 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "ship-alphaCentauri-rings": {
-    "text": "What if this giant planet has rings, like Saturn? And what if two suns shine on them, a big one and a small one?",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-alphaCentauri-moon": {
-    "text": "What if it has a big moon, all covered with water and clouds? From there, the giant planet would look huge in the sky!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-alphaCentauri-lava": {
-    "text": "What if this whole planet is covered with old, black lava? It was hot and runny once. Then it cooled down and turned into stone.",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-alphaCentauri-ice": {
-    "text": "What if there is ice on this warm little planet? It would hide at the bottom of deep holes, where the sunlight never gets in.",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
   "ship-alphaCentauri-eyeball": {
-    "text": "What if there is a round ocean on the day side, and ice all around it? Then the planet would look like a giant eyeball, staring at its star!",
+    "text": "There is a round ocean on the day side, and ice all around it. So the planet looks like a giant eyeball, and it stares at its star all day long!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-alphaCentauri-aurora": {
-    "text": "What if green lights dance over the dark side? They would be like the northern lights on Earth, but much, much brighter!",
+    "text": "Green lights dance over the dark side! They are like the northern lights on Earth, but much, much brighter.",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5395,6 +5347,72 @@
   },
   "ship-shelter-oops-4": {
     "text": "Yikes! That tickles!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-balloons": {
+    "text": "Scientists think that animals like that could float in the clouds of Jupiter! Two of them worked it all out. But they did not really expect to find any.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-moonmoon": {
+    "text": "Scientists think that a big moon could have its own little moon, if it is far enough away from its planet. Even our Moon could have had one! But nobody has ever found one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-iron": {
+    "text": "Scientists think that a small planet near another red star could be mostly iron. What this one is made of, nobody knows yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-tail": {
+    "text": "Scientists think that the wind from a star could blow a tail out of a planet like this. Our own Mercury has a tail!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-zap": {
+    "text": "Scientists think that this one could really be true! They watched the flares of this star, and this little planet seems to set some of them off.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-balloons": {
+    "text": "There is no ground here, only clouds! So the animals float around like giant balloons. Each one is as big as a town! I painted them even bigger, so that you can see them.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-moonmoon": {
+    "text": "See the blue moon? It has its own tiny moon! That is the moon of a moon. I call it a moonmoon. Moonmoon, moonmoon, moonmoon!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-iron": {
+    "text": "This whole planet is made of iron, like a giant cannonball! If you knock on it, it goes bong!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-tail": {
+    "text": "The star blows and blows, and tiny bits of the planet fly away. They make a long, glowing tail, like a comet has!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-zap": {
+    "text": "Zap! This planet is a giant magnet, and it zaps its own star! That makes the star so grumpy that it shoots a flare right back.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-flipping": {
+    "text": "Now the pieces can flip over like pancakes! Keep tapping one. It turns around, and then it flips!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88

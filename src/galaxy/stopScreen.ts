@@ -76,7 +76,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   function mark(): void {
     const isFound = (thing: Thing): boolean => (isPainted ? linesOf(thing).every(hasHeard) : thing.facts.every(hasSeen))
     system.mark(isFound, at)
-    count.textContent = isPainted ? `${painted.filter(hasHeard).length} of ${painted.length} guesses` : `${facts.filter(hasSeen).length} of ${facts.length} real things`
+    count.textContent = isPainted ? `${painted.filter(hasHeard).length} of ${painted.length} things` : `${facts.filter(hasSeen).length} of ${facts.length} real things`
     // First what is real, and then what could be.
     imagine.hidden = isPainted || !sawAllReal()
     garden.classList.toggle('go', sawAllPainted())
@@ -145,19 +145,25 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   /** The same for a planet that the ship painted. He can ask if it could be true. The planet with the made-up world has a way down to it. */
   function imagineAt(thing: Thing, planet: PaintedPlanet, i: number): void {
     const line = linesOf(planet)[i]
-    const { title: name, text, idea, flare } = planet.guesses[i]
+    const { title: name, text, idea, show: happens } = planet.wonders[i]
     remember(save.told, line.id)
     play('pop')
     const down = planet.id === imagined.on && el('button', { class: 'go', onclick: visit }, imagined.visit)
-    card.open(name, badge('madeUp'), el('p', {}, text), el('div', { class: 'choices' }, askIdea(idea), i + 1 < planet.guesses.length ? more(() => imagineAt(thing, planet, i + 1)) : down))
+    card.open(name, el('p', {}, text), el('div', { class: 'choices' }, askIdea(idea), i + 1 < planet.wonders.length ? more(() => imagineAt(thing, planet, i + 1)) : down))
     quiet()
     speak(line)
     system.ship.talk(speakingTime(line.text) / 1000 - 1)
-    if (flare) {
-      play('boom')
-      system.flareAt(thing)
+    if (happens === 'zap') {
+      play('zap')
+      system.zapFrom(thing)
     }
+    if (happens) later(happens === 'zap' ? 1100 : 0, () => at === thing && flareAt(thing))
     mark()
+  }
+
+  function flareAt(thing: Thing): void {
+    play('boom')
+    system.flareAt(thing)
   }
 
   /** What scientists really think about it. Heart tells him, because this part is not made up. */

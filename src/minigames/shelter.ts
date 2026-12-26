@@ -9,9 +9,12 @@ import './shelter.css'
 import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 import { dark, holes, isWon, moved, type Put, type State } from './shelterBoard'
-import { deal, mayHelp, openingOf, stepsFor } from './shelterDeal'
+import { deal, DealAhead, mayHelp, openingOf, stepsFor } from './shelterDeal'
 import { ShelterPanel } from './shelterPanel'
 import { ShelterStage } from './shelterStage'
+
+/** Milliseconds of every picture for making the next shield. */
+const WORK = 3
 
 /** Fill a frame with odd pieces, so that no flare gets through. Each piece in the frame brings the flare closer, and taking one out sends it back. More `stars` are harder. */
 export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): Screen {
@@ -26,12 +29,17 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
   let puts = 0
   let flares = 0
   let round = deal(shields[done])
+  let ahead = nextOne()
   let state: State = openingOf(round, 0)
   let mode: 'ready' | 'flare' = 'ready'
   /** Lines he has heard since he came here. */
   const heard = new Set<Line>()
   stage.lay(round.board, state)
   begin()
+
+  function nextOne(): DealAhead | undefined {
+    return shields[done + 1] && new DealAhead(shields[done + 1])
+  }
 
   /** The same shield, the way it started. */
   function begin(): void {
@@ -63,11 +71,11 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
     if (piece === undefined || mode !== 'ready') return
     if (isFixed(piece)) return cannot(piece)
     if (state[piece]) return change(piece)
-    if (!round.mayTurn) {
+    if (round.turns === 1) {
       cannot(piece)
       return tell(SHELTER_LINES.still)
     }
-    stage.turn(piece)
+    stage.turn(piece, round.turns)
     play('snap')
   }
 
@@ -124,7 +132,8 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
     })
     if (done === shields.length) return later(3400, celebrate)
     later(1500 + speakingTime(cheer.text), () => {
-      round = deal(shields[done])
+      round = ahead!.finish()
+      ahead = nextOne()
       begin()
       stage.lay(round.board, state)
       quiet()
@@ -202,6 +211,7 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
   function newsFor(index: number): Line | undefined {
     const isNew = (has: (shield: Cover) => unknown): boolean => !!has(shields[index]) && !shields.slice(0, index).some(has)
     if (isNew((shield) => shield.plants)) return SHELTER_LINES.plants
+    if (isNew((shield) => shield.flipping)) return SHELTER_LINES.flipping
     if (isNew((shield) => shield.turning)) return SHELTER_LINES.turning
     if (isNew((shield) => shield.extra)) return SHELTER_LINES.extra
     return undefined
@@ -237,7 +247,10 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
     },
     drag: (_dx, _dy, ray) => stage.drag(ray),
     drop,
-    update: (dt) => stage.update(dt),
+    update(dt) {
+      ahead?.work(WORK)
+      stage.update(dt)
+    },
     dispose: quiet,
   }
 }

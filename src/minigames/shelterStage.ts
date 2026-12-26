@@ -3,7 +3,7 @@ import { calm } from '../core/engine'
 import { Garden } from '../galaxy/garden'
 import { distanceFor } from '../galaxy/pins'
 import { Puffletop } from '../galaxy/puffletop'
-import { cover, coveredBy, dark, fits, holes, moved, spot, square, turned, type Board, type Put, type State, type Turn } from './shelterBoard'
+import { cover, coveredBy, dark, fits, holes, moved, spot, square, turned, type Board, type Put, type State, type Turn, type Turns } from './shelterBoard'
 import { layoutFor, type Layout } from './shelterLayout'
 import { Beams, ghost, lattice, pieceModel, posts } from './shelterModels'
 
@@ -17,7 +17,7 @@ const SNOOZLES = [-1.7, 0.1, 1.8]
 
 interface Model {
   group: Group
-  /** Quarter turns so far. It only ever goes up, so the piece always turns the same way. */
+  /** Quarter turns so far. It only ever goes up, so the piece always turns the same way. Every fourth one also flips it over, if it can. */
   turns: number
   /** Slides a bit from side to side: it can't do that. */
   shake: number
@@ -62,6 +62,8 @@ export class ShelterStage {
     this.models = board.pieces.map((piece, i) => {
       const group = pieceModel(piece, i)
       this.garden.scene.add(group)
+      // First it flips over, and then it turns.
+      group.rotation.order = 'ZYX'
       return { group, turns: state[i]?.turn ?? 0, shake: 0 }
     })
     for (const at of board.plants) {
@@ -92,15 +94,16 @@ export class ShelterStage {
 
   private turnTo(piece: number, turn: Turn): void {
     const model = this.models[piece]
-    while (model.turns % 4 !== turn) model.turns++
+    while (model.turns % 8 !== turn) model.turns++
   }
 
   turnOf(piece: number): Turn {
-    return (this.models[piece].turns % 4) as Turn
+    return (this.models[piece].turns % 8) as Turn
   }
 
-  turn(piece: number): void {
-    this.models[piece].turns++
+  /** To the next way up out of this many. */
+  turn(piece: number, turns: Turns): void {
+    this.turnTo(piece, ((this.turnOf(piece) + 1) % turns) as Turn)
   }
 
   shake(piece: number): void {
@@ -216,6 +219,7 @@ export class ShelterStage {
     group.position.lerp(goal, held ? Math.max(k, 0.6) : k)
     group.scale.setScalar(MathUtils.lerp(group.scale.x, size, k))
     group.rotation.z = MathUtils.lerp(group.rotation.z, (-turns * Math.PI) / 2, k)
+    group.rotation.y = MathUtils.lerp(group.rotation.y, Math.floor(turns / 4) * Math.PI, k)
   }
 
   // ---------- The flare ----------

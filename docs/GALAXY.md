@@ -14,7 +14,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **At most one puzzle for each stop**, and a new one each time. Some planets can be visited the way he visits moons now.
 - **No aliens at the ruins**, only signs that they were there.
 - First what people really know, then the invented half. The three truth levels must look and sound different, not only have different badges.
-- **He can flip between two views of the same planets:** what people really know, and the way the warp ship imagines them. There he taps painted planets and hears how they could be. A button flips back. The puzzle can only be reached from the imagined side.
+- **He can flip between two views of the same planets:** what people really know, and the way the warp ship imagines them. There he taps painted planets and hears what is on them. A button flips back. The puzzle can only be reached from the imagined side.
 - **Made-up plants and simple animals are fine.** Always called made up.
 - **The warp ship talks.** It is a silly character and tells the made-up things. Heart only says what is real or what scientists think.
 - **Exploring is reason enough to go.** No story, trail or signs for now. A story can come later.
@@ -82,14 +82,15 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **Nobody knows:** if Proxima b has air, water or life, or what it looks like.
 - **Wow:** "This is the closest one, and Voyager would still need over 70,000 years!"
 - **To visit:** the three stars, Proxima d, and Proxima b. No landing puzzle.
-- **The painted planets** show what scientists really wonder about. (A sillier version, with jam rivers and marshmallow volcanoes, was too cheesy.)
+- **The painted planets** show strange things that scientists really wonder about. Two versions before this one did not work: jam rivers and marshmallow volcanoes were too cheesy, and a giant like Saturn and a world of black stone were boring. A planet needs something he has not seen near our Sun, and something that happens.
 
-| Planet | What if … | Where the idea comes from |
+| Planet | What the ship says | Where the idea comes from |
 |---|---|---|
-| The maybe-planet | It has rings, like Saturn | [One way to explain why it looked so bright](https://arxiv.org/abs/2508.03814). The authors call their model very simple |
-| | It has a big moon with an ocean | [How to look for moons there](https://arxiv.org/abs/2509.13513). That one could be warm enough for water is a [journalist's "just maybe"](https://www.scientificamerican.com/article/jwst-spots-possible-alien-planet-at-alpha-centauri) |
-| Proxima d | It is bare, black lava stone | [LHS 3844 b](https://www.jpl.nasa.gov/news/nasa-gets-a-rare-look-at-a-rocky-exoplanets-surface/), another planet close to a red star. It is much hotter |
-| | There is ice in holes that are always dark | [The inner planets of TRAPPIST-1](https://arxiv.org/abs/1707.06927) could keep a bit of water on the night side. Mercury has ice like that |
+| The maybe-planet | Animals like balloons float in its clouds, each as big as a town | [Sagan and Salpeter](https://ntrs.nasa.gov/citations/19770038871) worked it out for Jupiter in 1976. They could be [perhaps kilometers across](https://www.iflscience.com/sinkers-floaters-and-hunters-carl-sagan-once-proposed-there-could-be-gigantic-life-on-jupiter-stretching-kilometers-across-84821). They did not expect to find any |
+| | Its moon has a moon: a moonmoon | [Can moons have moons?](https://arxiv.org/abs/1810.03304) Yes, a small one, if the moon is big and far from its planet. Nobody has found one |
+| Proxima d | It is a ball of iron | [GJ 367 b](https://www.dlr.de/en/latest/news/2021/04/20211202_an-eight-hour-year), another small planet near a red star, is probably mostly iron |
+| | It has a long, glowing tail | [Mercury has one](https://science.nasa.gov/photojournal/exploring-mercurys-tail/), too dim to see with bare eyes |
+| | It zaps its star, and the star shoots a flare back | Proxima's flares [seem to keep time with Proxima d](https://arxiv.org/abs/2605.22925) (2026). HIP 67522 b was the [first planet caught doing it](https://arxiv.org/abs/2507.00791) |
 | Proxima b | It looks like an eyeball: a round ocean, and ice around it | [Computer models of its climate](https://arxiv.org/abs/1709.02051), and [eyeball planets](https://www.astronomy.com/science/the-strange-case-of-eyeball-planets/) |
 | | Green lights dance over its night side | [About 100 times stronger than on Earth](https://arxiv.org/abs/1609.09075), if it has air and a magnetic field like Earth's |
 | | Something in the water glows when a flare comes | [Life could glow to protect itself](https://news.cornell.edu/node/312791), as some corals do |
@@ -284,7 +285,7 @@ What each star could add:
 
 | Puzzle | One star | Two stars, five levels | Three stars, seven levels |
 |---|---|---|---|
-| Flare shelter | Fit the pieces | He turns them, and one is too many | Clear squares that must be behind a plant |
+| Flare shelter | Fit the pieces | He turns them, and one is too many | He also flips them over |
 | Star mobile | One bar | A bar that hangs from another bar | Things he has to weigh first |
 | Flare ferry | Three passengers | Bigger ones that need two seats | A guard who keeps the peace |
 | Planet drums | Two planets | Three, and beats that fall together | One planet starts late |
@@ -327,9 +328,9 @@ First meant for Alpha Centauri. The user liked it, but two suns fit it better. H
 Badges alone will not do it. A six-year-old remembers the picture and the story, and forgets the badge. The proposal is to make the two halves look, sound and feel different:
 
 1. **First the telescope, then the curtain.** When he arrives he sees what people really have: a dot, a dimming line or a real picture. Heart tells him what we know. Then he taps "Let's imagine!", a pink curtain closes and opens, and the gray planets are painted. A pink edge stays on the screen as long as he imagines. "What we know" flips back, behind a green curtain.
-2. **Two halves on every card** in the made-up world. (The painted planets only have the made-up half, because the real one is a flip away.) "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
+2. **Two halves on every card** in the made-up world. (The painted planets only have the imagined half, because the real one is a flip away.) "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
 3. **Two voices.** Heart for real, the warp ship for made up, never swapped. He can hear the difference without reading. The ship's voice is deep and jolly.
-4. **Guesses sound like guesses.** What the ship says about a planet starts with "What if", and comes from an idea that scientists really have. He can ask "Could it be?", and then Heart tells him about that idea, with the "Scientists think" badge. A test checks both. In the made-up world itself, invent plants, creatures and machines. Nowhere invent plain things that sound true, such as a mountain with a height, or a moon with a name.
+4. **Say once that it is imagined.** The curtain, the pink edge, the badge in the title and the ship's voice do that. After that, the ship just says how it is, without "what if" or "maybe", and the cards of the planets have no badge. Every one of these things comes from an idea that scientists really have. He can ask "Could it be?", and then Heart tells him about that idea, with the "Scientists think" badge. A test checks both. In the made-up world itself, invent plants, creatures and machines. Nowhere invent plain things that sound true, such as a mountain with a height, or a moon with a name.
 5. **Real or made up?** Before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
 
 **Real pictures** exist for HR 8799, Betelgeuse, Wolf-Rayet 140, the Crab, Sagittarius A* and PDS 70. They belong before the curtain. Two things need care:
@@ -402,7 +403,7 @@ He goes through the same steps at every star:
 
 1. **The page of stars** (`starsPage.ts`), and the **warp** (`warp.ts`) with both distances.
 2. **What is real** (`stopScreen.ts`). He taps every star and planet and hears one true thing after the other. Then the pink "Let's imagine!" button shows up.
-3. **The same planets, painted** (`stopScreen.ts` with `isPainted`), behind the pink curtain. Every planet that nobody has seen gets a look and two or three guesses from the ship. The stars stay as they are. "What we know" flips back. One planet has a made-up world on it, and a button that goes there.
+3. **The same planets, painted** (`stopScreen.ts` with `isPainted`), behind the pink curtain. Every planet that nobody has seen gets a look, and two or three things about it from the ship. The stars stay as they are. "What we know" flips back. One planet has a made-up world on it, and a button that goes there.
 4. **The made-up world** (`imaginedScreen.ts`). There are three things to tap. Each card starts with a real half, told by Heart, and "Let's imagine!" adds the made-up half, told by the ship.
 5. **The puzzle,** and the jar of starlight. It can only be reached from the made-up world.
 6. **Real or made up?** (`sortCards.ts`). After his first win he sorts three cards. A wrong answer only gets the right one read out. Then "Where next?" lights up, and he can come back for more stars.
@@ -412,7 +413,7 @@ To add a stop:
 1. Write `src/content/<stop>.ts` like `alphaCentauri.ts`, and add it to `StopId` and `stops` in `src/content/stops.ts`. The type checker then lists what else is missing. Every fact is `known` or `think`, with a source and the date somebody checked it. A planet that nobody has seen looks gray with lines (`unseen`). One that nobody is sure of can be seen through (`maybe`).
 2. Give its star on the page of stars its own id (`ON_THE_PAGE` in `src/galaxy/starsPage.ts`). It is a locked "???" until then.
 3. `lightYears` and `direction` say where it is (from the table under [The way through](#the-way-through)), and the warp shows both distances from them. `requires` lists the prizes he needs besides the warp drive, such as `starlight('alphaCentauri').reward`.
-4. Fill in `imagined.planets`: one painted planet for every planet that nobody has seen, with the same id. Its look is a model in `src/galaxy/paintedPlanets.ts`. Give it two or three `guesses`. Each starts with "What if", and has an `idea` with a source: what scientists really think, and what they are not sure of. Look the ideas up, do not make them up. `on` names the planet with the made-up world.
+4. Fill in `imagined.planets`: one painted planet for every planet that nobody has seen, with the same id. Its look is a model in `src/galaxy/paintedPlanets.ts`. Give it two or three `wonders`. The ship says each one as if it were so, and each has an `idea` with a source: what scientists really think, and what they are not sure of. Look the ideas up, do not make them up. `on` names the planet with the made-up world.
 5. Fill in the rest of `imagined`: the ship's words, three things with a `real` and a `pretend` half, the puzzle's rules and the three cards. Build the world for it like `gardenWorld` in `garden.ts`, and add it to `WORLDS` in `imaginedScreen.ts`. The ids of the things are the same in both.
 6. Give the puzzle a kind in `src/content/stops.ts` and a line in `stopPuzzle` (`src/minigames/puzzles.ts`). Its screen gets the stop, the rules and the number of stars. Stars, long runs and the prize panel work as they do for planets.
 7. Pick the color of its jar in `src/content/starlight.ts`.

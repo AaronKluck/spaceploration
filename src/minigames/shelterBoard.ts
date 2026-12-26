@@ -1,6 +1,9 @@
 /** Squares are numbered row by row, with room for ten in a row: 23 is the third row and the fourth column. */
 export type Square = number
-export type Turn = 0 | 1 | 2 | 3
+/** How often a piece is turned to the right. From 4 on it is flipped over first, like a pancake. */
+export type Turn = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+/** How many ways up a piece can go: only one, four by turning, or eight if it also flips. */
+export type Turns = 1 | 4 | 8
 
 export const square = (x: number, y: number): Square => y * 10 + x
 export const spot = (at: Square): [x: number, y: number] => [at % 10, Math.floor(at / 10)]
@@ -22,7 +25,7 @@ export interface Board {
   pieces: Piece[]
 }
 
-/** Where a piece is: the square of its top left corner, and how often it is turned to the right. */
+/** Where a piece is: the square of its top left corner, and which way up. */
 export interface Put {
   at: Square
   turn: Turn
@@ -33,10 +36,11 @@ export type State = readonly (Put | undefined)[]
 
 export const startOf = ({ pieces }: Board): State => pieces.map(() => undefined)
 
-/** The piece after some turns to the right. The squares keep their order. */
+/** The piece that way up. The squares keep their order. */
 export function turned({ squares, clear }: Piece, turn: Turn): Piece {
-  let now = squares
-  for (let i = 0; i < turn; i++) {
+  const wide = Math.max(...squares.map(([x]) => x))
+  let now: Piece['squares'] = turn < 4 ? squares : squares.map(([x, y]) => [wide - x, y])
+  for (let i = 0; i < turn % 4; i++) {
     const tall = Math.max(...now.map(([, y]) => y))
     now = now.map(([x, y]) => [tall - y, x])
   }

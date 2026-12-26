@@ -9,6 +9,7 @@ import { paintedPlanet, type Painted } from './paintedPlanets'
 import { distanceFor, Pins, type Pin } from './pins'
 import { thingModel } from './star'
 import { WarpShip } from './warpShip'
+import { Zap } from './zap'
 
 /** How much of a circle around a star we see: 1 is from above, and 0 is from the side. */
 const TIPPED = 0.42
@@ -37,10 +38,12 @@ export class StarSystem {
   private readonly shown: Shown[]
   private readonly orbits: { ring: Object3D; star: Group }[]
   private readonly puffs = new Puffs(110)
+  private readonly zap = new Zap()
   private isPainted = false
   /** Seconds until the flare is over. */
   private flare = 0
   private at?: Shown
+  private zapper?: Shown
   private readonly target = new Vector3()
   private distance = 0
 
@@ -59,7 +62,7 @@ export class StarSystem {
     })
     this.orbits = this.shown.flatMap(({ thing: { around } }) => (around ? [{ ring: orbitRing(around.far), star: this.find(around.id).holder }] : []))
     this.ship.group.visible = false
-    this.scene.add(...this.shown.map(({ holder }) => holder), ...this.orbits.map(({ ring }) => ring), this.puffs.mesh, this.ship.group)
+    this.scene.add(...this.shown.map(({ holder }) => holder), ...this.orbits.map(({ ring }) => ring), this.puffs.mesh, this.zap.mesh, this.ship.group)
   }
 
   /** Flips between what is real and what the ship painted. The stars stay the way they are. */
@@ -96,19 +99,27 @@ export class StarSystem {
   }
 
   /** Hot gas shoots off to one side, and everything is over in seconds, as with the real ones. */
-  flareUp({ id, size }: Thing): void {
+  flareUp({ id, size }: Thing, side = new Vector3(-0.75, 0.65, 0.5)): void {
     this.flare = FLARE_SECONDS
     const way = new Vector3()
     for (let i = 0; i < 100; i++) {
-      way.set(-0.75, 0.65, 0.5).normalize().add(new Vector3().randomDirection().multiplyScalar(0.55)).normalize()
+      way.copy(side).normalize().add(new Vector3().randomDirection().multiplyScalar(0.55)).normalize()
       const from = this.find(id).holder.position.clone().addScaledVector(way, size * 0.95)
       this.puffs.add(from, way.multiplyScalar(0.3 + Math.random() * 1.1), size * (0.25 + Math.random() * 0.5), 0.8 + Math.random() * 1.8, FLARE[i % FLARE.length])
     }
   }
 
-  /** The same, for the star that this planet goes around. */
-  flareAt({ around }: Thing): void {
-    if (around) this.flareUp(this.find(around.id).thing)
+  /** The star of this planet shoots a flare right at it. */
+  flareAt({ id, around }: Thing): void {
+    if (!around) return
+    const star = this.find(around.id)
+    this.flareUp(star.thing, this.find(id).holder.position.clone().sub(star.holder.position))
+  }
+
+  /** This planet zaps its star. */
+  zapFrom({ id }: Thing): void {
+    this.zapper = this.find(id)
+    this.zap.start()
   }
 
   update(dt: number): void {
@@ -116,6 +127,7 @@ export class StarSystem {
     this.placeThings(dt, isTall)
     this.flare = Math.max(0, this.flare - dt)
     if (this.isPainted) for (const { painted } of this.shown) painted?.update(dt, Math.min(1, this.flare))
+    if (this.zapper) this.zap.update(dt, ...this.gapOf(this.zapper))
     this.puffs.update(dt)
     this.moveCamera(dt, isTall)
     this.ship.update(dt, 0)
@@ -136,8 +148,8 @@ export class StarSystem {
       const [x, y] = isTall ? one.thing.at.tall : one.thing.at.wide
       if (one.thing.around) this.goAround(one, one.thing.around, dt)
       else one.holder.position.set(x, y, 0)
-      // Only a painted planet with a star always turns the same side to it.
-      if (!this.isPainted || !one.thing.around) one.holder.rotation.y += dt * 0.12
+      // Painted planets turn by themselves.
+      if (!this.isPainted || !one.painted) one.holder.rotation.y += dt * 0.12
     }
     for (const { ring, star } of this.orbits) ring.position.copy(star.position)
   }
@@ -154,6 +166,13 @@ export class StarSystem {
   /** The angle at which its day side turns toward us as much as it can, without the star in front of it. */
   private besideStar({ pin }: Shown, star: string, far: number): number {
     return Math.acos(Math.min(1, (this.find(star).thing.size + pin.size + 0.15) / far))
+  }
+
+  /** From the ground of a planet to the edge of its star. */
+  private gapOf({ thing, holder, pin }: Shown): [Vector3, Vector3] {
+    const star = this.find(thing.around!.id)
+    const way = star.holder.position.clone().sub(holder.position).normalize()
+    return [holder.position.clone().addScaledVector(way, pin.size * 0.95), star.holder.position.clone().addScaledVector(way, -star.pin.size * 0.95)]
   }
 
   private moveCamera(dt: number, isTall: boolean): void {
