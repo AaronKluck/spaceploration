@@ -51,6 +51,7 @@ const isMoonOfAPlanet = (id: BodyId): boolean => id in places && isMoon(id as Pl
 
 const SATURN_REAL = fromSun(SATURN_AU, -0.05)
 const URANUS_REAL = fromSun(URANUS_AU, 0.02)
+const NEPTUNE_REAL = fromSun(NEPTUNE_AU, -0.012)
 
 const beside = (planet: Vector3, km: number): Vector3 => planet.clone().setX(planet.x + real(km))
 const besideJupiter = (km: number): Vector3 => beside(JUPITER_REAL, km)
@@ -83,6 +84,8 @@ export const BODIES: Body[] = [
   { id: 'umbriel', name: places.umbriel.name, secret: false, easy: new Vector3(2.67, -3.01, -2.02), easySize: 0.32, real: besideUranus(265_986), realSize: real(585), turn: 0, spin: 0 },
   { id: 'titania', name: places.titania.name, secret: false, easy: new Vector3(3.26, -3.92, -2.02), easySize: 0.42, real: besideUranus(436_298), realSize: real(788), turn: -0.9, spin: 0 },
   { id: 'oberon', name: places.oberon.name, secret: false, easy: new Vector3(2.67, -4.87, -2.02), easySize: 0.39, real: besideUranus(583_511), realSize: real(761), turn: -2.2, spin: 0 },
+  { id: 'neptune', name: places.neptune.name, secret: false, easy: new Vector3(4, -4.35, -3), easySize: 0.82, real: NEPTUNE_REAL, realSize: real(24_622), turn: 1.1, spin: 0.08 },
+  { id: 'triton', name: places.triton.name, secret: false, easy: new Vector3(5.9, -3.65, -2), easySize: 0.42, real: beside(NEPTUNE_REAL, 354_800), realSize: real(1353), turn: -1.6, spin: 0 },
 ]
 
 /** A world on the real map, and how long a real robot took to get there (or people, for the Moon). */
@@ -105,12 +108,11 @@ const TIMES: Partial<Record<BodyId, string>> = {
   saturn: 'Almost 7 years',
   // Voyager 2: https://science.nasa.gov/mission/voyager/
   uranus: 'More than 8 years',
+  neptune: '12 years',
 }
 
-/** Too far for the easy map. Their robots were Voyager 2 and New Horizons. */
+/** Too far for the easy map. */
 const FAR_WORLDS: RealWorld[] = [
-  // https://science.nasa.gov/mission/voyager/
-  { id: 'neptune', name: 'Neptune', time: '12 years', at: fromSun(NEPTUNE_AU, -0.012) },
   // https://science.nasa.gov/mission/new-horizons/
   { id: 'pluto', name: 'Pluto', time: '9 and a half years', at: fromSun(PLUTO_AU, 0.01) },
 ]

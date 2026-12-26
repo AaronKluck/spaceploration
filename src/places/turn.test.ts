@@ -69,3 +69,11 @@ describe('spinning by itself', () => {
     expect(spinAfter(0.5)).toBeLessThan(5)
   })
 })
+
+it('knows which way to go to a spot he cannot see yet', () => {
+  const turn = new Turn(latLon(0, 40))
+  // East is on the right and north is up, also for spots around the edge.
+  expect(Math.cos(turn.wayTo(latLon(5, 100)))).toBeGreaterThan(0.95)
+  expect(Math.cos(turn.wayTo(latLon(5, -70)))).toBeLessThan(-0.95)
+  expect(Math.sin(turn.wayTo(latLon(80, 40)))).toBeGreaterThan(0.95)
+})

@@ -13,11 +13,13 @@ import { mercury } from './mercury'
 import { mimas } from './mimas'
 import { miranda } from './miranda'
 import { moon } from './moon'
+import { neptune } from './neptune'
 import { oberon } from './oberon'
 import type { Place, PlaceId, Sight } from './place'
 import { saturn } from './saturn'
 import { titan } from './titan'
 import { titania } from './titania'
+import { triton } from './triton'
 import { umbriel } from './umbriel'
 import { uranus } from './uranus'
 import { venus } from './venus'
@@ -50,10 +52,12 @@ export const places = {
   umbriel,
   titania,
   oberon,
+  neptune,
+  triton,
 } satisfies Record<PlaceId, Sight>
 
 /** Moons he hops to from their planet. */
-type MoonId = 'europa' | 'io' | 'ganymede' | 'callisto' | 'titan' | 'enceladus' | 'mimas' | 'iapetus' | 'hyperion' | 'miranda' | 'ariel' | 'umbriel' | 'titania' | 'oberon'
+type MoonId = 'europa' | 'io' | 'ganymede' | 'callisto' | 'titan' | 'enceladus' | 'mimas' | 'iapetus' | 'hyperion' | 'miranda' | 'ariel' | 'umbriel' | 'titania' | 'oberon' | 'triton'
 /** Places that need a rocket of their own. */
 export type RocketGoal = Exclude<PlaceId, MoonId>
 

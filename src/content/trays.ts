@@ -57,6 +57,11 @@ export const missions: Record<RocketGoal, Mission> = {
     answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'separator', 'ionEngine', 'cabin']), battery: true },
     idea: idea('uranus', 'Solar wings can’t help us here, because it is too dark! So take the nuclear battery. It keeps both ion engines running!'),
   },
+  neptune: {
+    tray: { engine: 1, marsFuel: 1, iceFuel: 1, oxygen: 2, separator: 3, ionEngine: 2, lightSail: 1, booster: 2, nuclearBattery: 1, fins: 1, cabin: 1 },
+    answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'separator', 'ionEngine', 'separator', 'lightSail', 'cabin']), battery: true },
+    idea: idea('neptune', 'Use both ion engines first, and save the light sail for last! It flies farther when the rocket is light.'),
+  },
   // The Sun's pull makes it hard to slow down at Mercury: https://science.nasa.gov/mission/messenger/
   mercury: {
     tray: { engine: 3, fuel: 2, iceFuel: 1, oxygen: 3, separator: 1, sunShield: 1, booster: 2, fins: 1, cabin: 1 },

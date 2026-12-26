@@ -86,6 +86,17 @@ const glass = (): Material =>
 const ionGlow = (): Material =>
   once('ion-glow', () => new MeshPhysicalMaterial({ color: '#0a2a66', emissive: '#1463ff', emissiveIntensity: 2 }))
 
+/** As hot as the Sun, so it glows. */
+const plasma = (): Material =>
+  once('plasma', () => new MeshPhysicalMaterial({ color: '#5a1470', emissive: '#ff4fd0', emissiveIntensity: 2.2, roughness: 0.3 }))
+
+/** Strong magnets all around the glowing middle, because nothing else could hold something that hot. */
+function magnets(): BufferGeometry {
+  const rings = [0.26, 0.38, 0.5, 0.62].map((y) => new TorusGeometry(0.33, 0.052, 16, 56).rotateX(Math.PI / 2).translate(0, y, 0))
+  const rods = Array.from({ length: 4 }, (_, i) => new CylinderGeometry(0.026, 0.026, 0.5, 12).translate(0.375, 0.44, 0).rotateY(Math.PI / 4 + (i * Math.PI) / 2))
+  return mergeGeometries([...rings, ...rods])
+}
+
 /** Dark blue squares with thin silver lines. */
 const solarCells = (): Material =>
   once('solar-cells', () => {
@@ -312,6 +323,13 @@ export function partModel(kind: PartKind): Group {
       )
       openWings(g, 0)
       return g
+    case 'fusionEngine':
+      return g.add(
+        solid(once('fusion-bell', () => mergeGeometries([bell(0.12, 0.3, 0.2), hoop(0.3, 0.018, 0.012)])), bellMetal()),
+        solid(once('fusion-heart', () => new CylinderGeometry(0.2, 0.2, 0.46, 40).translate(0, 0.44, 0)), plasma()),
+        solid(once('fusion-magnets', magnets), '#d98a34'),
+        solid(once('fusion-plates', () => mergeGeometries([drum(0.38, 0.17, 0.22, 0.016), drum(RADIUS, 0.68, 0.78, 0.02)])), metal()),
+      )
     case 'cabin':
       return g.add(
         solid(once('hull', () => pipe(RADIUS, 0.05, 0.6)), paint(COLORS.white, 'panels')),

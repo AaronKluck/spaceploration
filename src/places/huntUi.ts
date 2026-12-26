@@ -14,6 +14,8 @@ interface Actions {
 export class HuntUi {
   readonly root: HTMLElement
   private readonly drawing = document.createElementNS(SVG, 'path')
+  /** Around the frame. Only the super-cold camera shows it. */
+  private readonly arrow = el('div', { class: 'way' }, el('b'))
   private readonly film = el('div', { class: 'film', role: 'img' })
 
   constructor(
@@ -26,7 +28,7 @@ export class HuntUi {
     this.root = el(
       'div',
       { class: 'hunt', 'data-step': 'ready' },
-      el('div', { class: 'frame' }, el('i'), el('i'), el('i'), el('i')),
+      el('div', { class: 'frame' }, el('i'), el('i'), el('i'), el('i'), this.arrow),
       el('div', { class: 'flash' }),
       el('button', { class: 'clue', label: 'Hear the clue again', onclick: actions.repeat }, sketch, icon('sound')),
       el(
@@ -47,6 +49,12 @@ export class HuntUi {
     this.film.replaceChildren(
       ...Array.from({ length: this.hunt.roll }, (_, i) => el('i', { class: i < this.hunt.film ? '' : 'used' })),
     )
+  }
+
+  /** Points from the middle of the frame, or hides the arrow. */
+  point(way?: number): void {
+    this.arrow.classList.toggle('on', way !== undefined)
+    if (way !== undefined) this.arrow.style.rotate = `${-way}rad`
   }
 
   flash(): void {

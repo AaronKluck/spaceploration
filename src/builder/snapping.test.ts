@@ -87,3 +87,10 @@ it('puts the second splitter and ion engine on top of the first, whichever he ta
   expect(tap('ionEngine', 'separator')).toEqual(both)
   expect(tap('separator', 'ionEngine', 'oxygen')).toEqual(['engine', 'oxygen', ...both.slice(1)])
 })
+
+it('snaps a fusion engine in under the cabin, and everything else goes below it', () => {
+  const d = rocket(['engine', 'separator', 'cabin'])
+  const fusion = addPart(d, 'fusionEngine')!
+  expect(fusion.stack).toEqual(['engine', 'separator', 'fusionEngine', 'cabin'])
+  expect(addPart(fusion, 'oxygen')!.stack).toEqual(['engine', 'oxygen', 'separator', 'fusionEngine', 'cabin'])
+})

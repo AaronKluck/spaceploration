@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so do stage 4 (Jupiter and its four big moons, Saturn and five of its moons) and the first part of stage 5 (Uranus and its five big moons), in the final look. Next: watch him play, then decide what to build.
+Status: every planet from Mercury to Neptune has a place to visit, and so do the Moon, Vesta, Ceres and fifteen moons of other planets, all in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -39,7 +39,7 @@ The way splits in two after the Moon, and he can switch between the halves whene
 - Moon → Mars → Vesta → Ceres (ends with the fuel stop)
 - Moon → Venus → Mercury (ends with the giant solar wings)
 
-After Jupiter the way is one line again. Jupiter's gravity slingshot opens Saturn, and Saturn earns the nuclear battery, which opens Uranus.
+After Jupiter the way is one line again. Jupiter's gravity slingshot opens Saturn, and Saturn earns the nuclear battery, which opens Uranus. The light sail from Uranus opens Neptune.
 
 `requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) `dim` (an ion engine needs the solar wings), or `dark` (even those are not enough, so it needs the nuclear battery). A place marked `sideTrip` is never on the way to anywhere.
 
@@ -60,6 +60,10 @@ The other three are there because each one has something no other world has:
 Hyperion tumbles, so its real maps start anywhere, and its features are not at real coordinates here.
 
 Uranus lies on its side, and so do its rings and the way its moons go around. Its five big moons (Miranda, Ariel, Umbriel, Titania and Oberon) stay hidden on the map until he opens Uranus. All five are side trips with their own dig, prize and photo clues. Only Voyager 2 ever flew past, in 1986, and it saw just their southern halves. So the other half of each moon is an empty map grid, and Heart says why. It earns the giant light sail. Small ones have really flown, and a giant one is only an idea, so the game says that. Sunlight is weak out there, so the sail opens close to the Sun and does its work early.
+
+Neptune has no ground. It is pale blue, only a bit bluer than Uranus, because the deep blue in old pictures was added to show the clouds better. Its dark storm and white clouds are the ones Voyager 2 saw in 1989. It earns the fusion engine.
+
+Triton is its only moon to visit, and it is a side trip: melon-skin ground, a pink ice cap, and dark plumes that bend in the thin wind (`plumes` in `src/world/worlds.ts`). Voyager 2 saw only about 40% of it, and the game says so. Its prize is the **super-cold camera**, which helps in every photo mission: after a wrong picture, a blue arrow shows the way for a few seconds. It also makes the telescope's ring bigger in Neptune's puzzle.
 
 ## Rocket builder
 
@@ -96,6 +100,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Jupiter | Give the ion engine giant solar wings where the Sun is dim, and lift it with the best fuel |
 | Saturn | One ion engine runs out of gas on the way, so take two, with a splitter between them |
 | Uranus | It is too dark for solar wings, so take the nuclear battery, and use both ion engines |
+| Neptune | The light sail goes last, because it flies farther when the rocket is light |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.
@@ -113,6 +118,8 @@ The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goe
 - Without a splitter under it, it is only extra weight.
 
 The nuclear battery makes electricity, not push. It keeps an ion engine running without any sunlight, it is lighter than the wings, and it leaves room for boosters. The real ones, as on [Cassini](https://science.nasa.gov/mission/cassini/radioisotope-thermoelectric-generator), turn the heat of plutonium into electricity.
+
+**The fusion engine** (from Neptune) is the ion engine's big brother: it only works in space, on top of a splitter, but goes much farther, and needs no sunlight at all. It carries its own gas. Nobody has built a real one yet, and the game says so when he earns it and when it lights up. It is meant for Pluto and beyond.
 
 Failed launches never destroy a design. He gets it back immediately.
 
@@ -144,7 +151,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash and the diamond wheel have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel and the detective puzzle have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -165,7 +172,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Tool | What it does | Where |
 |---|---|---|
 | Ice radar, from Ganymede | Shows all the treasure in three columns | Everywhere, because real radar looks through ice and dry rock |
-| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede, Callisto, and Titan, Enceladus, Mimas and Hyperion at Saturn, and all five moons of Uranus. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
+| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede, Callisto, and Titan, Enceladus, Mimas and Hyperion at Saturn, all five moons of Uranus, and Triton. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
 
 They make digs he has seen before easier, which is his reward. Digs farther out are harder even with both.
 
@@ -240,6 +247,7 @@ For every star:
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ring crash | Saturn | Pieces of ice in the rings really do bump into each other all the time |
 | Diamond wheel | Uranus | The whole planet lies on its side, and scientists think it could rain diamonds deep inside |
+| Be a detective | Neptune | People found Neptune by working out what was tugging on Uranus |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -382,6 +390,29 @@ One board on its own is easier: looking at the lines wins the very first one 6 t
 | Plans ahead | 100% | 100% | 100% |
 | Looks one turn ahead | 5% | 0.04% | 0.004% |
 | Taps at random | 0.2% | 0.0001% | 0% |
+
+**Be a detective!** (`kind: 'tug'`): a star map lies on a table. Balls of ice should be in their dotted rings, but a hidden world tugs them out. He draws a line from each ring through its ice, and the hidden world is where the lines meet. Then he points the telescope there and looks. That is how Neptune [was found](https://science.nasa.gov/neptune/neptune-facts/) in 1846.
+
+- He has three looks for each map. A near miss shows a glint on the side where the world is. A loss costs only the map he is on, and he sees the answer before he tries a new one.
+- His pencil snaps to the right line when he is close, so a wobbly finger is fine.
+- After a loss, the telescope sees more, and arrows show the tugs. After two, some lines are drawn for him. After three, all of them are.
+- Each star is a list of maps in the place file (`levels`):
+  - **One star, three maps:** two lines cross. Then a big planet that he can see tugs on ice too, so that ice is no clue.
+  - **Two stars, five maps:** there is not enough ice, so he drops probes of his own and watches which way they go. A probe too close to the big planet is wasted.
+  - **Three stars, seven maps:** the hidden world moves the same step every night. Pink ice (1) shows last night, and blue ice (2) shows tonight. He finds both places, and looks where the world goes next. On the last maps it is cloudy for a night, so he goes two steps on.
+- Maps are made at random (`tugDeal.ts`), and only used if the lines cross clearly.
+
+`tug.test.ts` plays whole runs without losing a map, and checks these limits:
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Works it out | at least 97% | at least 97% | at least 97% |
+| Taps anywhere | at most 1% | at most 1% | at most 1% |
+| Looks at the ice, or between it | at most 2% | at most 2% | at most 2% |
+| Follows only one line | at most 15% | at most 15% | at most 15% |
+| Looks where the world is tonight, or forgets the clouds | | | 0% |
+
+One star is kind on purpose: a player who tries every place where lines cross wins about 92% of the time there. With two stars that drops below 20%.
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 

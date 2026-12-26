@@ -31,6 +31,8 @@ export type PlaceId =
   | 'umbriel'
   | 'titania'
   | 'oberon'
+  | 'neptune'
+  | 'triton'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -250,8 +252,29 @@ export interface Wheel {
   bubbles?: number
 }
 
+/** Find a world that nobody can see, from the way it tugs on balls of ice. Neptune was really found like that. */
+export interface TugRules extends Prize {
+  kind: 'tug'
+  /** One star map after another, for every star. */
+  levels: StarMap[][]
+}
+
+/** What is on a star map. */
+export interface StarMap {
+  /** Balls of ice that the hidden world tugged out of their rings. */
+  tugs: number
+  /** Balls of ice that were tugged by a big planet he can see. They say nothing about the hidden one. Zero still shows the planet. */
+  seen?: number
+  /** Probes he can drop himself. They get tugged too, so he has to choose good spots. */
+  probes?: number
+  /** Balls of ice that were tugged last night. The hidden world moves one step every night, so `tugs` and `probes` only show where it is tonight. */
+  before?: number
+  /** How many nights from now he has to find it, because of clouds. One night if left out. */
+  ahead?: number
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules | TugRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {
@@ -341,5 +364,11 @@ export const SODA_MAKER = 'sodaMaker' as string as PartKind
 export const TOOL_PRINTER = 'toolPrinter' as string as PartKind
 export const QUAKE_LISTENER = 'quakeListener' as string as PartKind
 export const WATER_TELESCOPE = 'waterTelescope' as string as PartKind
+
+/** Earned at Neptune. This one is a rocket part. */
+export const FUSION_ENGINE: PartKind = 'fusionEngine'
+
+/** Earned on Triton. His camera shows which way to turn after a wrong picture, and one look through the telescope shows more. */
+export const COLD_CAMERA = 'coldCamera' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

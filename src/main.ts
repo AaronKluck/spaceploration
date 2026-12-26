@@ -54,6 +54,8 @@ prepareInSpareTime([
   () => preparePlanet('umbriel'),
   () => preparePlanet('titania'),
   () => preparePlanet('oberon'),
+  () => preparePlanet('neptune'),
+  () => preparePlanet('triton'),
   launchSite,
   () => thumbnail('engine'),
   () => sceneIn('day', 1),

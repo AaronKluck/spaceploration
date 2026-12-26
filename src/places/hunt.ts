@@ -52,6 +52,12 @@ export class Hunt {
     return away < HOT ? 'hot' : away < WARM ? 'warm' : 'cold'
   }
 
+  /** The closest spot that would make a good picture. */
+  closest(middle: Vector3): Vector3 | undefined {
+    const spots = this.target?.clue.where.map(({ lat, lon }) => latLon(lat, lon)) ?? []
+    return spots.sort((a, b) => middle.angleTo(a) - middle.angleTo(b))[0]
+  }
+
   /** Starts the round over with a bigger roll of film. */
   again(): void {
     this.found.length = 0

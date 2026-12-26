@@ -13,7 +13,7 @@ const BOOSTERS_DROP_AT = 2.4
 const FIRST_STAGE_DROPS_AT = 3.6
 const STAGE_GAP = 1.2
 /** How long each climb lasts. An ion engine that starts too low gives up soon after its boosters drop. */
-const FLIGHT_ENDS_AT: Partial<Record<OutcomeKind, number>> = { ok: 6.6, short: 5.4, ionStuck: 5.4, sailStuck: 5.4, tooWeak: 3.4 }
+const FLIGHT_ENDS_AT: Partial<Record<OutcomeKind, number>> = { ok: 6.6, short: 5.4, ionStuck: 5.4, sailStuck: 5.4, fusionStuck: 5.4, tooWeak: 3.4, spaceOnly: 3.4 }
 /** High enough for a black sky. Ion engines only start here. */
 const SPACE_HEIGHT = 60
 /** Long enough to watch the glow and hear about it. */
@@ -37,6 +37,8 @@ export class Launch {
   ionInSpace = false
   /** Sunlight pushes an open sail, up in space. */
   sailInSpace = false
+  /** It is a fusion engine, and it is running up in space. */
+  fusionInSpace = false
   shake = 0
   /** How much farther back than usual the camera should stay. */
   farther = 4
@@ -69,7 +71,7 @@ export class Launch {
   ) {
     this.boostersOn = design.left || design.right
     this.flightEndsAt = FLIGHT_ENDS_AT[outcome] ?? Infinity
-    if (outcome === 'tooWeak' && !this.boostersOn) this.stayOnPad()
+    if (this.neverLifted && !this.boostersOn) this.stayOnPad()
     if (outcome === 'noEngine') this.fizzle('thunk')
     else if (outcome === 'noFuel' || outcome === 'noOxygen') this.fizzle('puff')
     else this.lightEngines()
@@ -122,6 +124,7 @@ export class Launch {
         this.strain(dt)
         break
       case 'tooWeak':
+      case 'spaceOnly':
         if (this.quietPad) this.whisper(this.quietPad, dt)
         else this.climb(dt)
         break
@@ -181,7 +184,7 @@ export class Launch {
     if (this.boostersOn && this.time > BOOSTERS_DROP_AT) this.dropBoosters()
     if (this.time > this.nextStageAt) this.dropStage()
     if (this.outcome === 'tooHot') this.meetSun(dt)
-    if (this.ionInSpace || this.sailInSpace || this.away || this.sun) this.cruise(dt)
+    if (this.ionInSpace || this.sailInSpace || this.fusionInSpace || this.away || this.sun) this.cruise(dt)
     if (this.time < this.flightEndsAt || this.gentleComesNext) return
     if (this.outcome === 'ok') this.away = true
     else this.fallShort()
@@ -211,6 +214,7 @@ export class Launch {
     if (this.lowest?.kind === 'engine') this.addFlame(0, this.bottom, 1)
     if (this.lowest?.kind === 'ionEngine' && !this.boostersOn) this.lightIon()
     if (this.lowest?.kind === 'lightSail' && this.rocket.position.y > SPACE_HEIGHT) this.setSail()
+    if (this.lowest?.kind === 'fusionEngine' && !this.boostersOn) this.lightFusion()
     if (this.boostersOn && this.design.left) this.addFlame(-0.63, 0, 0.55)
     if (this.boostersOn && this.design.right) this.addFlame(0.63, 0, 0.55)
   }
@@ -230,6 +234,17 @@ export class Launch {
     this.sailInSpace = true
     this.wingsOpen = 0
     this.farther = 6
+    this.nextStageAt = this.time + NEXT_ION_IN
+    this.flightEndsAt = this.time + ION_SECONDS
+  }
+
+  private lightFusion(): void {
+    this.addFlame(0, this.bottom, 1, 'fusion')
+    play('hum')
+    this.fusionInSpace = this.rocket.position.y > SPACE_HEIGHT
+    if (!this.fusionInSpace) return
+    this.farther = 3
+    this.nextStageAt = this.time + NEXT_ION_IN
     this.flightEndsAt = this.time + ION_SECONDS
   }
 
@@ -285,10 +300,15 @@ export class Launch {
     return this.model.parts.find((p) => p.kind === 'separator' && this.attached(p))
   }
 
-  /** The next stage has an ion engine or a sail that will work, so it is worth waiting for space. */
+  /** The rocket has an engine for space, but nothing carries it there. */
+  private get neverLifted(): boolean {
+    return this.outcome === 'tooWeak' || this.outcome === 'spaceOnly'
+  }
+
+  /** The next stage has an engine or a sail for space that will work, so it is worth waiting for space. */
   private get gentleComesNext(): boolean {
-    const { splitter, outcome, model } = this
-    if (!splitter || outcome === 'tooWeak') return false
+    const { splitter, model } = this
+    if (!splitter || this.neverLifted) return false
     return isGentle(model.parts[model.parts.indexOf(splitter) + 1]?.kind)
   }
 

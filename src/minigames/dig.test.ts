@@ -138,7 +138,7 @@ describe('dig tools', () => {
     expect(toolsFor(moon, both)).toEqual(['radar'])
     expect(toolsFor(europa, both)).toEqual(['radar', 'robot'])
     expect(toolsFor(europa, [])).toEqual([])
-    expect(digs.filter(({ rules }) => rules.icy).map(({ id }) => id)).toEqual(['europa', 'ganymede', 'callisto', 'titan', 'enceladus', 'mimas', 'hyperion', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon'])
+    expect(digs.filter(({ rules }) => rules.icy).map(({ id }) => id)).toEqual(['europa', 'ganymede', 'callisto', 'titan', 'enceladus', 'mimas', 'hyperion', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'triton'])
   })
 
   it('always gets a whole strip, even at the edge', () => {

@@ -17,5 +17,7 @@ export function puzzleWords(puzzle: Puzzle): { first: string; again: string } {
       return { first: 'Crash the ice!', again: 'Crash more ice' }
     case 'roll':
       return { first: 'Catch diamonds!', again: 'Catch more diamonds' }
+    case 'tug':
+      return { first: 'Be a detective!', again: 'Find more worlds' }
   }
 }

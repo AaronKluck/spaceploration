@@ -2,7 +2,7 @@ import { Color, Group, Mesh, MeshPhysicalMaterial, SphereGeometry } from 'three'
 import { edit, NOISE } from './shading'
 
 /** Simple models of worlds he cannot visit yet, for small pictures. Bigger ones need more detail. */
-export type FarWorldId = 'neptune' | 'pluto'
+export type FarWorldId = 'pluto'
 
 interface FarWorld {
   tilt: number
@@ -13,14 +13,6 @@ interface FarWorld {
 const glsl = (color: string): string => `vec3(${new Color(color).toArray().map((n) => n.toFixed(4)).join(', ')})`
 
 const FAR_WORLDS: Record<FarWorldId, FarWorld> = {
-  // Only a bit bluer than Uranus. The famous deep blue pictures had their colors turned up:
-  // https://www.ox.ac.uk/news/2024-01-05-new-images-reveal-what-neptune-and-uranus-really-look
-  neptune: {
-    tilt: -0.49,
-    look: `
-      c = mix(${glsl('#78b4dc')}, ${glsl('#b4dcee')}, noise(vec3(d.y * 7.0, 2.0, 4.0)));
-      c = mix(c, ${glsl('#4c86b8')}, 0.7 * (1.0 - smoothstep(0.6, 1.0, length((d.xy - vec2(-0.25, -0.3)) / vec2(0.3, 0.15)))));`,
-  },
   // The bright heart is a huge field of ice, and its left half is the brightest: https://science.nasa.gov/dwarf-planets/pluto/facts/
   pluto: {
     tilt: 0,

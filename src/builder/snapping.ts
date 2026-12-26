@@ -7,6 +7,7 @@ export const HEIGHTS: Record<PartKind, number> = {
   engine: 0.52,
   ionEngine: 0.56,
   lightSail: 0.36,
+  fusionEngine: 0.78,
   fuel: 0.6,
   iceFuel: 0.6,
   marsFuel: 0.6,
@@ -91,13 +92,13 @@ export function removePart(d: Design, slot: Slot): Design {
 
 const underCabin = (stack: StackPart[]): number => stack.length - Number(stack.at(-1) === 'cabin')
 
-/** Whether the top piece is an ion engine or a sail that already has its splitter. The next splitter is for one more above it. */
+/** Whether the top piece is an engine for space, or a sail, that already has its splitter. The next splitter is for one more above it. */
 function splitUnderGentle(stack: StackPart[]): boolean {
   const top = underCabin(stack)
   return isGentle(stack[top - 1]) && stack[top - 2] === 'separator'
 }
 
-/** Ion engines and sails riding on top need nothing else, so new pieces go below them and their splitters. */
+/** Engines for space and sails riding on top need nothing else, so new pieces go below them and their splitters. */
 function underGentleStages(stack: StackPart[]): number {
   let end = underCabin(stack)
   const gentle = stack.map(isGentle).lastIndexOf(true)

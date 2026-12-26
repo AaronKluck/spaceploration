@@ -28,6 +28,7 @@ import { once } from '../core/once'
 import { quality } from '../core/quality'
 import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
+import { plumes } from './neptune/plumes'
 import { SUN } from './paint'
 import { jets } from './saturn/enceladus'
 import { rings, ringShadow } from './saturn/rings'
@@ -43,6 +44,7 @@ const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   venus: { color: '#ffd890', strength: 0.7 },
   // Blue haze high above the orange: https://science.nasa.gov/saturn/moons/titan/
   titan: { color: '#9a86ff', strength: 0.8 },
+  neptune: { color: '#7cc4ff', strength: 0.55 },
 }
 
 /** How bumpy the ground is, and how ragged the edges of things are, when a world is not as rocky as the rest. */
@@ -51,6 +53,7 @@ const SMOOTH: Partial<Record<WorldId, { rough: number; wander: number; grain: nu
   io: { rough: 0.45, wander: 0.03, grain: 0.7 },
   titan: { rough: 0.4, wander: 0.012, grain: 0.6 },
   enceladus: { rough: 0.3, wander: 0.01, grain: 0.3 },
+  triton: { rough: 0.3, wander: 0.014, grain: 0.45 },
 }
 
 interface Map2D {
@@ -226,6 +229,7 @@ export function planet(id: WorldId): { group: Group; ball: Mesh; veil?: Veil } {
   if (world.jets) ball.add(jets(world.jets))
   const veil = world.veiled ? new Veil(id === 'titan' ? 'haze' : 'clouds') : undefined
   if (veil) ball.add(veil.mesh)
+  if (world.plumes) ball.add(plumes(world.plumes))
   const air = AIR[id]
   const airSize = veil ? VEIL_SIZE + 0.005 : id === 'earth' ? 1.022 : 1.012
   if (air) ball.add(edgeGlow(air.color, air.strength, airSize), halo(air.color, air.strength, 1.2, true))

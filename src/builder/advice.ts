@@ -30,6 +30,7 @@ function wantedParts(d: Design, goal: Goal): PartKind[] {
       return ['fins']
     case 'ionStuck':
     case 'sailStuck':
+    case 'fusionStuck':
       return ['separator']
     case 'tooHot':
       return ['sunShield']
@@ -38,6 +39,7 @@ function wantedParts(d: Design, goal: Goal): PartKind[] {
     case 'tooDark':
       return ['nuclearBattery']
     case 'tooWeak':
+    case 'spaceOnly':
       return addPart(d, 'engine')?.stack[0] === 'engine' ? ['engine'] : []
     default:
       return []

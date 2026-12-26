@@ -18,6 +18,8 @@ import { oberon } from './uranus/oberon'
 import { titania } from './uranus/titania'
 import { umbriel } from './uranus/umbriel'
 import { uranus } from './uranus/uranus'
+import { neptune } from './neptune/neptune'
+import { triton } from './neptune/triton'
 
 export { latLon } from './features'
 export type { Storm } from './features'
@@ -50,6 +52,8 @@ export interface World {
   rings?: { far: number; wide: number; color: string }[]
   /** Where ice shoots into space at the south pole, in degrees across and along the cracks there. */
   jets?: { across: number; along: number }[]
+  /** Where gas and dark dust shoot out of the ice, and the wind blows them sideways. */
+  plumes?: { lat: number; lon: number }[]
   /** Thick clouds hide the ground until radar looks through them. */
   veiled?: boolean
 }
@@ -80,6 +84,8 @@ export type WorldId =
   | 'umbriel'
   | 'titania'
   | 'oberon'
+  | 'neptune'
+  | 'triton'
 
 // ---------- Sun ----------
 
@@ -558,6 +564,8 @@ export const worlds: Record<WorldId, World> = {
   umbriel,
   titania,
   oberon,
+  neptune,
+  triton,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */

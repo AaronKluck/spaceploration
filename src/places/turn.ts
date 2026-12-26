@@ -49,6 +49,12 @@ export class Turn {
     this.aim = new Quaternion().setFromUnitVectors(seen, FRONT).multiply(this.now)
   }
 
+  /** Which way he has to go on the screen to get from the middle to this spot: 0 is right, and a quarter turn is up. */
+  wayTo(at: Vector3): number {
+    const seen = at.clone().applyQuaternion(this.now)
+    return Math.atan2(seen.y, seen.x)
+  }
+
   /** Spins like a top, for a silly ending. */
   whirl(): void {
     this.aim = null

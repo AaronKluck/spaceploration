@@ -20,7 +20,7 @@ import { leftOf, partsIn } from './tray'
  * How often watching the distance meter is enough to get there. For Saturn it hardly ever is: more tanks make the meter go up,
  * but then the rocket is too heavy for the second ion engine. He has to think of that, or ask for help.
  */
-const METER_ARRIVES: Partial<Record<RocketGoal, number>> = { saturn: 0.05 }
+const METER_ARRIVES: Partial<Record<RocketGoal, number>> = { saturn: 0.05, neptune: 0.1 }
 
 describe.each(Object.entries(missions) as [RocketGoal, Mission][])('the puzzle for %s', (id, mission) => {
   const { tray, answer } = mission

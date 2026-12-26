@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { places } from '../content/places'
-import { fly, MAX_STACK, rangeOf, stagesOf, type Design, type StackPart } from './rules'
+import { fly, MAX_STACK, rangeOf, stagesOf, totalMass, type Design, type StackPart } from './rules'
 
 const NEED = { moon: places.moon.need, mars: places.mars.need }
 const rocket = (stack: StackPart[], extra: Partial<Design> = {}): Design => ({
@@ -124,6 +124,30 @@ describe('the ion engine', () => {
   it('is only dead weight without a splitter, but a strong rocket still arrives', () => {
     expect(rangeOf(rocket([...lifter, 'ionEngine', 'cabin']))).toBeLessThan(rangeOf(rocket([...lifter, 'cabin'])))
     expect(kind(rocket([...lifter, ...lifter.slice(1), 'ionEngine', 'cabin'], { left: true, right: true }))).toBe('ok')
+  })
+})
+
+describe('the fusion engine', () => {
+  const lifter: StackPart[] = ['engine', 'iceFuel', 'oxygen', 'separator']
+  const fusion = rocket([...lifter, 'fusionEngine', 'cabin'])
+  const ion = rocket([...lifter, 'ionEngine', 'cabin'])
+  it('goes much farther than an ion engine on the same rocket, although it is heavier', () => {
+    expect(rangeOf(fusion)).toBeGreaterThan(1.5 * rangeOf(ion))
+    expect(totalMass(fusion)).toBeGreaterThan(totalMass(ion))
+  })
+  it('works in the dark without any wings', () => {
+    const far = { need: 10, sun: 'dim' } as const
+    expect(fly(fusion, far).kind).toBe('ok')
+    expect(fly(ion, far).kind).toBe('tooDim')
+  })
+  it('cannot lift a rocket off the ground, not even with boosters', () => {
+    expect(kind(rocket(['fusionEngine', 'cabin']))).toBe('spaceOnly')
+    expect(kind(rocket(['fusionEngine', 'cabin'], { left: true, right: true }))).toBe('spaceOnly')
+  })
+  it('is only dead weight without a splitter', () => {
+    const d = rocket(['engine', 'iceFuel', 'oxygen', 'fusionEngine', 'cabin'])
+    expect(rangeOf(d)).toBeLessThan(rangeOf(rocket(['engine', 'iceFuel', 'oxygen', 'cabin'])))
+    expect(kind(d, 9)).toBe('fusionStuck')
   })
 })
 

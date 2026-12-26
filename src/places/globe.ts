@@ -97,6 +97,10 @@ export class Globe {
     if (hit) this.turnTo(this.ball.worldToLocal(hit.point.clone()))
   }
 
+  wayTo(at: Vector3): number {
+    return this.turn.wayTo(at)
+  }
+
   whirl(): void {
     this.turn.whirl()
   }
