@@ -109,9 +109,23 @@ export const venus: Place = {
     levels: [
       [{ samples: 2 }, { samples: 3, storms: 3, ship: true }],
       // Sinking air pushed the real balloons down by up to 2.5 kilometers: https://authors.library.caltech.edu/38066
-      [{ samples: 3, drafts: 3 }, { samples: 3, storms: 3, drafts: 3, ship: true }],
+      [
+        { wide: 8, picks: 5, samples: 2, drafts: 2 },
+        { wide: 8, picks: 5, samples: 3, drafts: 3 },
+        { wide: 8, picks: 4, samples: 2, storms: 3, drafts: 2 },
+        { wide: 10, picks: 5, samples: 3, storms: 4, drafts: 2 },
+        { samples: 3, storms: 3, drafts: 3, ship: true },
+      ],
       // Engineers at NASA planned to drop small probes from a balloon here, but it never flew: https://ntrs.nasa.gov/citations/20000052454
-      [{ samples: 1, robot: true }, { samples: 2, storms: 3, drafts: 2, robot: true, ship: true }],
+      [
+        { wide: 8, picks: 4, samples: 1, robot: true },
+        { wide: 8, picks: 4, samples: 2, robot: true },
+        { wide: 8, picks: 4, samples: 1, storms: 3, robot: true },
+        { wide: 8, picks: 4, samples: 1, drafts: 2, robot: true },
+        { wide: 9, picks: 5, samples: 2, storms: 4, robot: true },
+        { wide: 10, picks: 5, samples: 2, drafts: 3, robot: true },
+        { samples: 2, storms: 3, drafts: 2, robot: true, ship: true },
+      ],
     ],
     reward: 'sunShield',
     rewardName: 'Sun shield',

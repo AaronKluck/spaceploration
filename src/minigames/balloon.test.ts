@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { BALLOON_LINES } from '../content/lines'
 import { venus } from '../content/venus'
 import { act, COLS, COOL, choices, fall, fly, landsAt, moves, setOff, TOO_HOT, type Course, type Ride, type Spot } from './balloonCourse'
 import { deal, MOST_HELP } from './balloonDeal'
+import { news } from './balloonNews'
 import { grabber, guesser, plan, winChance, type Player } from './balloonThinking'
+import { LEVELS_FOR } from './puzzleStars'
 
 if (venus.puzzle?.kind !== 'balloon') throw new Error('No balloon on Venus')
 const { winds: WINDS, levels } = venus.puzzle
@@ -16,20 +19,26 @@ const chance = (course: Course, player: Player, extra = 0): number => winChance(
 const dealt = levels.map((parts) => parts.map((part, p) => Array.from({ length: COURSES }, (_, i) => deal(WINDS, part, p && i % WINDS.length))))
 const allParts = dealt.flatMap((parts, level) => parts.map((courses, part) => ({ stars: level + 1, part: part + 1, courses, rules: levels[level][part] })))
 
+it('has as many parts as every puzzle with stars', () => {
+  expect(levels.map((parts) => parts.length)).toEqual([2, LEVELS_FOR[2], LEVELS_FOR[3]])
+  for (const parts of levels) expect(parts.map((p) => !!p.ship)).toEqual(parts.map((_, i) => i === parts.length - 1))
+})
+
 describe.each(allParts)('for $stars stars, part $part', ({ part, courses, rules }) => {
   it('can always be won by planning ahead', () => expect(courses.every((c) => chance(c, thinker) === 1)).toBe(true))
   it('is nearly always lost by tapping at random, also with the extra gas from trying again', () => {
-    for (const extra of [0, MOST_HELP]) expect(average(courses.map((c) => chance(c, guesser, extra)))).toBeLessThan(part > 1 ? 0.01 : 0.05)
+    for (const extra of [0, MOST_HELP]) expect(average(courses.map((c) => chance(c, guesser, extra)))).toBeLessThan(rules.wide ? 0.07 : part > 1 ? 0.01 : 0.05)
   })
 
   it('is laid out fairly', () => {
-    for (const { samples, storms, drafts, ship, target, start } of courses) {
+    for (const { samples, storms, drafts, ship, target, from, start } of courses) {
       const all = [...samples, ...storms, ...drafts, ...(ship ? [ship] : [])]
       expect(new Set(all.map((s) => `${s.col} ${s.row}`)).size).toBe(all.length)
-      expect(all.every((s) => s.col > 0 && s.col < COLS)).toBe(true)
+      expect(all.every((s) => s.col > from && s.col < COLS)).toBe(true)
       expect(storms.every((s) => s.row >= COOL)).toBe(true)
       expect(drafts.every(({ row, way }) => row + way >= 0 && row + way < WINDS.length)).toBe(true)
       expect(target !== undefined).toBe(!!rules.robot)
+      expect(from).toBe(COLS - (rules.wide ?? COLS))
       expect(start).toBeLessThan(WINDS.length)
     }
   })
@@ -43,7 +52,11 @@ describe.each(allParts)('for $stars stars, part $part', ({ part, courses, rules 
 /** How often a whole ride is won, for each star. */
 const rides = (player: Player): number[] => dealt.map((parts) => parts.reduce((all, courses) => all * average(courses.map((c) => chance(c, player))), 1))
 
-it('is won at random in fewer than 1 of 100 whole rides', () => expect(Math.max(...rides(guesser))).toBeLessThan(0.01))
+it('is won at random in fewer than 1 of 100 whole rides, and hardly ever for more stars', () => {
+  const [one, ...more] = rides(guesser)
+  expect(one).toBeLessThan(0.01)
+  expect(Math.max(...more)).toBeLessThan(0.00001)
+})
 
 it('is won much less often with every star by looking only one stretch ahead', () => {
   const [one, two, three] = rides(grabber)
@@ -52,9 +65,23 @@ it('is won much less often with every star by looking only one stretch ahead', (
   expect(three).toBeLessThan(two * 0.7)
 })
 
+it('needs few enough taps, even for seven parts', () => {
+  const taps = dealt.map((parts) => parts.reduce((sum, courses) => sum + average(courses.map((c) => plan(c, setOff(c))!.picks.length)), 0))
+  expect(taps[1]).toBeLessThan(28)
+  expect(taps[2]).toBeLessThan(36)
+})
+
+it('explains everything only once', () => {
+  const { robot, dots, planned, drafts, sinking, updrafts, storms, clouds, ship, last } = BALLOON_LINES
+  const said = levels.map((parts, i) => parts.map((_, part) => news(levels, i + 1, part)))
+  expect(said[0]).toEqual([[], [storms, ship]])
+  expect(said[1]).toEqual([[drafts, sinking], [], [clouds], [], [last]])
+  expect(said[2]).toEqual([[robot, dots, planned], [], [clouds], [updrafts], [], [], [last]])
+})
+
 describe('balloon rules', () => {
   const spot = (col: number, row: number): Spot => ({ col, row })
-  const open = (change: Partial<Course> = {}): Course => ({ winds: WINDS, samples: [], storms: [], drafts: [], start: 0, gas: 5, ...change })
+  const open = (change: Partial<Course> = {}): Course => ({ winds: WINDS, samples: [], storms: [], drafts: [], from: 0, start: 0, gas: 5, ...change })
   const at = (course: Course, change: Partial<Ride>): Ride => ({ ...setOff(course), ...change })
 
   it('blows farther the higher he is, and never back', () => {
@@ -95,6 +122,11 @@ describe('balloon rules', () => {
     expect(fly(course, warm, 0).ending).toBe('hot')
     expect(fly(course, warm, 1).after.heat).toBe(TOO_HOT - 1)
     expect(fly(course, warm, COOL).after.heat).toBe(0)
+  })
+
+  it('sets off farther along on a short course', () => {
+    const course = open({ from: 4 })
+    expect(fly(course, setOff(course), 1).after.col).toBe(6)
   })
 
   it('knows when it is too late', () => {

@@ -29,6 +29,7 @@ export class BalloonStage {
   /** Seconds of sliding left, and how far the ground has slid before. */
   private slide = 0
   private shift = 0
+  private start = 0
 
   constructor(
     scene: Scene,
@@ -50,7 +51,8 @@ export class BalloonStage {
     this.robot.lay(course, this.flyer.load)
     this.items.group.add(this.robot.group)
     this.flyer.reset()
-    Object.assign(this.flyer.spot, { col: 0, row: course.start })
+    this.start = course.from
+    Object.assign(this.flyer.spot, { col: course.from, row: course.start })
   }
 
   /** The same, but it blows in from the right while he flies on. */
@@ -95,7 +97,7 @@ export class BalloonStage {
     const slid = this.sliding
     this.slide = Math.max(0, this.slide - dt)
     const left = MathUtils.smoothstep(this.slide, 0, SLIDE)
-    if (slid) this.flyer.spot.col = left * COLS
+    if (slid) this.flyer.spot.col = MathUtils.lerp(this.start, COLS, left)
     this.items.group.position.x = left * FAR
     this.old.position.x = (left - 1) * FAR
     if (slid && !this.sliding) {

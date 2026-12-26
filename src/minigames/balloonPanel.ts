@@ -3,12 +3,13 @@ import { el, icon } from '../core/dom'
 import { go } from '../core/router'
 import { TOO_HOT, type Course, type Ride } from './balloonCourse'
 
-/** The way back, three counters (jars of air, gas, and heat), and the button that drops the little robot. */
+/** The way back, three counters (jars of air, gas, and heat), the button that drops the little robot, and how far along the ride he is. */
 export class BalloonPanel {
   readonly ui: HTMLElement
   private readonly jars = el('div', { class: 'panel jars', role: 'img' })
   private readonly gas = el('div', { class: 'panel gas', role: 'img' })
   private readonly heat = el('div', { class: 'panel heat', role: 'img' })
+  private readonly parts = el('div', { class: 'panel parts', role: 'img' })
   private readonly drop: HTMLButtonElement
   private readonly tools: HTMLElement
 
@@ -21,6 +22,13 @@ export class BalloonPanel {
     this.tools = el('div', { class: 'dig-tools' }, this.jars, this.gas, this.heat, this.drop)
     const back = el('button', { class: 'round top-left', label: `Back to ${name}`, onclick: () => go({ name: 'place', id }) }, icon('back'))
     this.ui = el('div', { class: 'screen balloon' }, back, this.tools)
+  }
+
+  /** Shows how many parts of the ride he has done, and which one he is on. */
+  showPart(done: number, total: number): void {
+    this.parts.replaceChildren(...Array.from({ length: total }, (_, i) => el('i', { class: i < done ? 'got' : i === done ? 'now' : '' })))
+    this.parts.setAttribute('aria-label', `Part ${Math.min(done + 1, total)} of ${total}`)
+    this.ui.append(this.parts)
   }
 
   show({ samples, gas }: Course, ride: Ride): void {

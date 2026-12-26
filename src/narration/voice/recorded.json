@@ -2081,12 +2081,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "balloon-onward": {
-    "text": "Great flying! Now watch out for the dark clouds, and find your ship!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "balloon-robot": {
     "text": "Now you have a little robot to drop! It has to land right on the target.",
     "voice": "af_heart",
@@ -2113,6 +2107,24 @@
   },
   "balloon-astray": {
     "text": "Oops! The little robot landed in the wrong place. Look where the dots go before you drop it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-updrafts": {
+    "text": "Look, rising and sinking air again! It saves gas.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-clouds": {
+    "text": "The dark clouds are back! Do not touch them.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "balloon-last": {
+    "text": "This is the last part! Catch the air, and find your ship!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

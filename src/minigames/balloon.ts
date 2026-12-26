@@ -8,8 +8,9 @@ import { isShowing, quiet, say, speakingTime, type Line } from '../narration/nar
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
-import { act, choices, setOff, TOO_HOT, type Course, type Ending, type Move, type Spot } from './balloonCourse'
+import { act, choices, setOff, TOO_HOT, type Ending, type Move, type Spot } from './balloonCourse'
 import { deal, MOST_HELP } from './balloonDeal'
+import { news } from './balloonNews'
 import { BalloonPanel } from './balloonPanel'
 import { BalloonStage } from './balloonStage'
 import { plan } from './balloonThinking'
@@ -58,6 +59,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
   const told = new Set<Line>()
   stage.lay(course)
   panel.show(course, ride)
+  showPart(part)
 
   function pick(move: Move): void {
     if (state !== 'ready' || stage.sliding) return
@@ -93,7 +95,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
   function wait(move: Move): void {
     state = 'ready'
     showHint()
-    if (move === 'drop') say(BALLOON_LINES.landed)
+    if (move === 'drop') sayOnce(BALLOON_LINES.landed)
     else if (ride.heat === TOO_HOT - 1) sayOnce(BALLOON_LINES.warm)
   }
 
@@ -129,7 +131,13 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
     course = deal(rules.winds, parts[part], ride.row)
     begin()
     stage.slideTo(course)
-    teach(stars > 1 ? [BALLOON_LINES.onward] : [BALLOON_LINES.storms, BALLOON_LINES.ship])
+    showPart(part)
+    teach(news(rules.levels, stars, part))
+  }
+
+  /** Marks how many parts he has done. The short ride for one star does not need that. */
+  function showPart(done: number): void {
+    if (stars > 1) panel.showPart(done, parts.length)
   }
 
   function begin(): void {
@@ -143,6 +151,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
 
   function win(): void {
     play('sparkle')
+    showPart(parts.length)
     later(1500, () => {
       panel.hideTools()
       givePrize(panel.ui, place, rules, 'You caught all the air!', stars)
@@ -162,7 +171,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
     later(speakingTime(line.text), () => now === moment && teach(rest))
   }
   later(500, () => {
-    if (!moment) teach(stars > 1 ? news(course) : [puzzleLines(place)!.intro, ...(isNew ? [BALLOON_LINES.arrows, BALLOON_LINES.gas] : [])])
+    if (!moment) teach(stars > 1 ? news(rules.levels, stars, part) : [puzzleLines(place)!.intro, ...(isNew ? [BALLOON_LINES.arrows, BALLOON_LINES.gas] : [])])
   })
 
   return {
@@ -179,7 +188,3 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
     dispose: quiet,
   }
 }
-
-/** What there is to say about the new things in the air. */
-const news = ({ target }: Course): Line[] =>
-  target === undefined ? [BALLOON_LINES.drafts, BALLOON_LINES.sinking] : [BALLOON_LINES.robot, BALLOON_LINES.dots, BALLOON_LINES.planned]

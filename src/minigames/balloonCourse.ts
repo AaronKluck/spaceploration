@@ -33,6 +33,8 @@ export interface Course {
   target?: number
   /** His ship, waiting for him. Without one, he only has to get across. */
   ship?: Spot
+  /** Where he sets off: this many steps along, at this height. A short course starts farther along. */
+  from: number
   start: number
   gas: number
 }
@@ -58,8 +60,8 @@ export interface Stretch {
   ending?: Ending
 }
 
-export const setOff = ({ start, gas, samples, target }: Course): Ride => ({
-  col: 0,
+export const setOff = ({ from, start, gas, samples, target }: Course): Ride => ({
+  col: from,
   row: start,
   gas,
   heat: 0,

@@ -138,6 +138,10 @@ export interface BalloonRules extends Prize {
 
 /** What is in the air in one part of a balloon ride. */
 export interface BalloonPart {
+  /** How many steps it is across. A short one is quicker, and a bit easier. Leave this out for a whole course, which is 12. */
+  wide?: number
+  /** The best way needs no more taps than this. Leave it out for a whole course. */
+  picks?: number
   /** Air to catch in jars. */
   samples: number
   /** Dark clouds of acid, only up high. Leave them out where the clouds are not acid. */

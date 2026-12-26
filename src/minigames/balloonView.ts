@@ -10,8 +10,8 @@ const [LOWEST, HIGHEST] = [1.3, 3.4]
 
 /** Pixels kept free for the speech bubble above, and for the counters below. */
 function margins(): { top: number; bottom: number } {
-  if (innerWidth <= 760) return { top: 205, bottom: 150 }
-  return innerHeight <= 480 ? { top: 88, bottom: 58 } : { top: 138, bottom: 118 }
+  if (innerHeight <= 480) return { top: 88, bottom: 58 }
+  return innerWidth <= 760 ? { top: 205, bottom: 150 } : { top: 138, bottom: 118 }
 }
 
 /** Fits the whole course on any screen. On a tall one, the heights are farther apart. */
