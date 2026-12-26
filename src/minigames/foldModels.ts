@@ -1,6 +1,6 @@
 import { CanvasTexture, CircleGeometry, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, type BufferGeometry, type Material } from 'three'
 import { once } from '../core/once'
-import { shining } from '../world/kuiper/ruinsBuilt'
+import { shining } from '../world/kuiper/gate'
 import type { StarColor } from './foldRules'
 
 export const STAR_COLORS: Record<StarColor, string> = { gold: '#ffb400', blue: '#22b4ff' }

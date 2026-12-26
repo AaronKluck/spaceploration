@@ -1,7 +1,6 @@
 import { CircleGeometry, CylinderGeometry, Group, InstancedMesh, MathUtils, Matrix4, Mesh, PlaneGeometry, Quaternion, ShaderMaterial, TorusGeometry, Vector3 } from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { quality } from '../core/quality'
-import { ALIEN_METAL, shining } from '../world/kuiper/ruinsBuilt'
+import { ALIEN_METAL, shining } from '../world/kuiper/gate'
 import { paint, solid } from '../world/paint'
 import { polished } from './foldModels'
 
@@ -23,7 +22,6 @@ export class FoldGate {
     const lamp = new CylinderGeometry(0.15, 0.15, 0.14, 16).rotateX(Math.PI / 2)
     this.on = new InstancedMesh(lamp, shining('#25d9f0', 0.9), LAMPS)
     this.off = new InstancedMesh(lamp, paint(DARK), LAMPS)
-    const pillars = [-1, 1].flatMap((side) => [6.4, 8.6, 11.2].map((x, i) => new CylinderGeometry(0.34, 0.62, 9 - i * 1.4, 6).rotateZ(side * (0.05 + i * 0.06)).translate(side * x, -2.4 - i * 0.7, -2 - i * 2.2)))
     const ground = solid(new PlaneGeometry(90, 60).rotateX(-Math.PI / 2), paint('#7fb2dc', 'frost'))
     ground.position.y = -6.1
     ground.receiveShadow = false
@@ -31,7 +29,6 @@ export class FoldGate {
     this.portal.visible = false
     this.body.add(
       new Mesh(new TorusGeometry(RADIUS, 0.36, quality.light ? 10 : 20, quality.light ? 60 : 120), polished(ALIEN_METAL)),
-      solid(mergeGeometries(pillars)!, paint(ALIEN_METAL, 'metal')),
       this.on,
       this.off,
       this.portal,

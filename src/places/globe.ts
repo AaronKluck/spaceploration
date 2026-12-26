@@ -1,7 +1,7 @@
 import { Group, MathUtils, Mesh, PerspectiveCamera, Raycaster, Scene, Vector3 } from 'three'
 import type { PlaceId } from '../content/places'
 import { finished } from '../travel/goals'
-import { openGate } from '../world/kuiper/ruinsBuilt'
+import { openGate } from '../world/kuiper/gate'
 import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { plutoMoonAt } from '../world/pluto/moons'

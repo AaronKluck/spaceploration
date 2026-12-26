@@ -49,7 +49,7 @@ export interface Fact {
   out?: number
   level: TruthLevel
   text: string
-  /** Where it comes from. Required unless it is made up. A made-up fact has a drawing instead of a photo: see src/places/drawings.ts. */
+  /** Where it comes from. Required unless it is made up. */
   source?: string
   /** Makes this fact part of the photo mission. Without one, it is a spot to tap. */
   clue?: Clue
@@ -373,8 +373,8 @@ export interface World {
    * `tipped` is for Saturn: from how many degrees above its rings we see it. Leave it out where they are just a thin line.
    */
   inSky?: { world: WorldId; size: number; tipped?: number }
-  /** Things that somebody left behind, on the ground beside the landing ring. */
-  leftBehind?: boolean
+  /** The giant gate stands far behind the cliff. */
+  gate?: boolean
   /** It tumbles through space, so the whole sky turns. */
   tumbles?: boolean
   /** Who climbs out after landing and helps dig. Leave it out for the astronaut. */

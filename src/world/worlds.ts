@@ -59,8 +59,8 @@ export interface World {
   plumes?: { lat: number; lon: number }[]
   /** Thick clouds hide the ground until radar looks through them. */
   veiled?: boolean
-  /** Somebody built things here, long ago. Only for the made-up ruins. */
-  built?: boolean
+  /** Somebody built a giant gate here, long ago. Only for the made-up ruins. */
+  gate?: boolean
 }
 
 export type WorldId =

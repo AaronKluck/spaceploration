@@ -5076,7 +5076,7 @@
     "pitch": 1
   },
   "welcome-ruins": {
-    "text": "Beep, beep! Here it is! We made up this icy world, and everything on it. But look! Somebody was here, long, long ago!",
+    "text": "Beep, beep! Here it is! We made up this icy world, and everything on it. But look at that giant gate! Somebody built it, long, long ago!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -5093,30 +5093,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "clue-ruins-spiral": {
-    "text": "Find a giant, glowing curl. It looks like the shell of a snail!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "clue-ruins-garden": {
-    "text": "Find a round dome that you can see through. Tiny, colorful plants are inside!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "clue-ruins-stairs": {
-    "text": "Find two staircases, side by side. One has giant steps, and one has tiny steps!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "clue-ruins-lamps": {
-    "text": "Find a road with a row of lamps beside it. Only one of them is still on!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "land-ruins": {
     "text": "It is so quiet here. Let’s land beside the giant gate! Hold the button to slow down!",
     "voice": "af_heart",
@@ -5124,7 +5100,7 @@
     "pitch": 1
   },
   "landed-ruins": {
-    "text": "You landed! Look, a table, and the cups are still on it! Where did everybody go? Tap the astronaut to jump!",
+    "text": "You landed! Hello? Nobody answers! Tap the astronaut to jump!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -5149,30 +5125,6 @@
   },
   "fold-ruins-3": {
     "text": "But somebody here knew how! Now you have a warp drive! Where could it take you one day?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ruins-spiral": {
-    "text": "Somebody drew this giant curl in the ice! You can only see all of it from up in space. So whoever made it knew how to fly!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ruins-garden": {
-    "text": "It is a garden, frozen like an ice pop! Somebody planted every one of these, and kept them warm under a dome. We don’t know what they are.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ruins-stairs": {
-    "text": "Giant stairs, right next to tiny ones! So were they big, or were they small? Maybe they were both!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ruins-lamps": {
-    "text": "Seven lamps stand beside an old road, and one is still on! It has been shining all by itself, for a very long time.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

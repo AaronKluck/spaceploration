@@ -27,7 +27,6 @@ it('says nothing made up about the solar system, except at the ruins, and has a 
 
 it('says that the ruins are made up as soon as he gets there', () => {
   expect(places.ruins.welcome).toMatch(/made up/)
-  expect(places.ruins.facts.filter((f) => f.clue && f.level !== 'madeUp')).toEqual([])
 })
 
 it('says that something is made up only twice: with the first strange piece, and at the ruins', () => {

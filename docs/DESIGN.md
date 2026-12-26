@@ -38,9 +38,10 @@ The ruins stay out past Pluto on purpose. They mark the point where the story tu
 
 The last place in the solar system, and the only one that is made up (`madeUp` in `src/content/ruins.ts`). It is a small icy world in the real Kuiper Belt.
 
-- **No aliens.** Somebody was there once, and that is all he finds out. He never meets, sees or hears them, and nothing shows what they looked like, not even a picture. Every sign says two things at once: giant stairs beside tiny ones, a giant chair and a tiny one at the same table.
-- **Signs to find:** a giant curl drawn in the ice, a frozen garden, two staircases, a road with one lamp still on, and a giant gate. A table with cups and a forgotten toy stand where he lands (`src/minigames/landLeftBehind.ts`).
-- **Never mixed up with real things:** Heart says once, when he arrives, that we made it up, and one pink "Made up" badge stays above the name. Nothing else there repeats it. Every made-up find turns into a crayon drawing (`src/places/drawings.ts`), never a photo. Two spots there tell true things about the Kuiper Belt, with the green badge and a source.
+- **No aliens.** Somebody was there once, and that is all he finds out. He never meets, sees or hears them, and nothing shows what they looked like.
+- **Only one thing is left: the giant gate.** It stands on the globe, far behind the cliff where he lands, and in the puzzle. The first version also had a giant curl, a frozen garden, staircases, lamps and a table, and that was too much. More things only make the gate less special.
+- **No photo mission**, the only place without one, because there is nothing else to find. There are three spots to tap: the gate, and two true things about the Kuiper Belt.
+- **Never mixed up with real things:** Heart says once, when he arrives, that we made it up, and one pink "Made up" badge stays above the name. Nothing else there repeats it. The two true spots have the green badge and a source.
 - **The prize** is the warp drive, for folding space until the giant gate wakes up (see the mini-games). The gate opens for a few seconds, and he sees stars that nobody knows. Then it closes again. That hints at other stars, but promises nothing, because he cannot go there yet. Heart says that scientists only have an idea like it [on paper](https://ntrs.nasa.gov/citations/20110015936). From then on the gate glows, on the map too.
 - **The secret room** (`src/places/secretRoom.ts`, from a button on the ruins' own screen) is only for fun, and nothing else depends on it. Its round door is as big as the star map, because the star map is the key: with all 15 pieces it rolls away. With fewer, he sees which ones are missing. Inside is an old model of Earth with [all the land in one piece](https://www.usgs.gov/faqs/what-was-pangea-0), as it was [when the first dinosaurs lived](https://pubs.usgs.gov/gip/dinosaurs/where.html), and little dinosaurs around it. The land has the green badge, and Heart says that this part is true. About the dinosaur toys Heart only wonders whether somebody came to Earth before there were people.
 - **On the maps:** it is "???" until he has been there, and only shows up once his dish has heard it (`secret` in the place file). It is never on the real map.
@@ -164,7 +165,7 @@ Every fact in a photo mission has a real picture, and so do other facts where on
 - Only official pictures (NASA, ESA, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
 - `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
 - `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
-- Made-up things never have a photo. They have a drawing instead, by the id of the fact, and a test checks both.
+- Made-up things never have a photo, and a test checks that.
 - Some facts cannot be photographed, such as a hidden ocean. If a photo mission fact has no good picture, leave `photo` out and add the fact to `MISSING` in `src/places/photos.test.ts`, with the reason.
 - A world's photos load when he gets there, not when the game starts.
 

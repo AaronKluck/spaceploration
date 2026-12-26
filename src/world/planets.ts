@@ -28,7 +28,7 @@ import { isMade, once } from '../core/once'
 import { quality } from '../core/quality'
 import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
-import { ruinsBuilt } from './kuiper/ruinsBuilt'
+import { gateOnGlobe } from './kuiper/gate'
 import { plumes } from './neptune/plumes'
 import { SUN } from './paint'
 import { jets } from './saturn/enceladus'
@@ -264,7 +264,7 @@ export function planet(id: WorldId, isFar = false): { group: Group; ball: Mesh; 
   const veil = world.veiled ? new Veil(id === 'titan' ? 'haze' : 'clouds') : undefined
   if (veil) ball.add(veil.mesh)
   if (world.plumes) ball.add(plumes(world.plumes))
-  if (world.built) ball.add(ruinsBuilt(isFar))
+  if (world.gate) ball.add(gateOnGlobe(isFar))
   const air = AIR[id]
   const airSize = veil ? VEIL_SIZE + 0.005 : id === 'earth' ? 1.022 : 1.012
   if (air) ball.add(edgeGlow(air.color, air.strength, airSize), halo(air.color, air.strength, 1.2, true))

@@ -1,7 +1,7 @@
 import { CanvasTexture, CatmullRomCurve3, CircleGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, Group, Mesh, MeshPhysicalMaterial, Path, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector3, type BufferGeometry } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { once } from '../core/once'
-import { ALIEN_METAL, shining } from '../world/kuiper/ruinsBuilt'
+import { ALIEN_METAL, shining } from '../world/kuiper/gate'
 import { drum, paint, solid } from '../world/paint'
 import { latLon } from '../world/worlds'
 
