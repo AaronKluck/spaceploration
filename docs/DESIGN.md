@@ -401,7 +401,7 @@ One board on its own is easier: looking at the lines wins the very first one 6 t
 - His pencil snaps to the right line when he is close, so a wobbly finger is fine.
 - After a loss, the telescope sees more, and arrows show the tugs. After two, some lines are drawn for him. After three, all of them are.
 - Each star is a list of maps in the place file (`levels`):
-  - **One star, three maps:** two lines cross. Then a big planet that he can see tugs on ice too, so that ice is no clue.
+  - **One star, three maps:** two lines cross. Then a big planet that he can see tugs on ice too, so that ice is no clue. On the last map it tugs on three of the five balls.
   - **Two stars, five maps:** there is not enough ice, so he drops probes of his own and watches which way they go. A probe too close to the big planet is wasted.
   - **Three stars, seven maps:** the hidden world moves the same step every night. Pink ice (1) shows last night, and blue ice (2) shows tonight. He finds both places, and looks where the world goes next. On the last maps it is cloudy for a night, so he goes two steps on.
 - Maps are made at random (`tugDeal.ts`), and only used if the lines cross clearly.
@@ -416,7 +416,7 @@ One board on its own is easier: looking at the lines wins the very first one 6 t
 | Follows only one line | at most 15% | at most 15% | at most 15% |
 | Looks where the world is tonight, or forgets the clouds | | | 0% |
 
-A player who draws every line right and tries every place where two of them cross wins one star about 53% of the time (92% with three looks). With two stars that drops below 20%.
+A player who draws every line right and tries every place where two of them cross wins one star about 37% of the time. With two stars that drops below 20%.
 
 **The flyby** (`flyby` in the place file) is about planning everything before it happens. New Horizons was too fast to stop at Pluto, so [people had planned every picture](https://science.nasa.gov/blogs/new-horizons/2016/04/22/pluto-flyby-the-story-of-a-lifetime/) long before. He plans one flight past Pluto and its five moons, presses Go! and watches what the robot gets.
 

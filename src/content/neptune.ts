@@ -86,7 +86,7 @@ export const neptune: Sight = {
     intro: 'Long ago, nobody could see Neptune. But something tugged on Uranus! People worked out where to look, and there it was. Can you find hidden worlds like that?',
     levels: [
       // Fewer looks once the big planet is there, so he has to think about which ice it tugged.
-      [{ tugs: 2 }, { tugs: 2, seen: 1, looks: 2 }, { tugs: 2, seen: 2, looks: 2 }],
+      [{ tugs: 2 }, { tugs: 2, seen: 1, looks: 2 }, { tugs: 2, seen: 3, looks: 2 }],
       // Now he drops probes of his own, so the spots he chooses count.
       [{ tugs: 1, probes: 2 }, { tugs: 1, seen: 1, probes: 1 }, { tugs: 0, probes: 2 }, { tugs: 0, seen: 0, probes: 3 }, { tugs: 0, seen: 2, probes: 3 }],
       // Now it moves every night, so he has to look where it will be.

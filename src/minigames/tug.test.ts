@@ -171,7 +171,7 @@ describe('pretend players', () => {
 
   it('may draw a bit crooked, as long as they think', () => expect(rate(detective(5))).toBeGreaterThan(0.98))
 
-  it('cannot count on one star by trying every place where lines cross', () => expect(rate(crossesAll, first, 1000)).toBeLessThan(0.6))
+  it('cannot count on one star by trying every place where lines cross', () => expect(rate(crossesAll, first, 1000)).toBeLessThan(0.45))
 
   it('need to choose good spots for their probes', () => expect(rate(crossesAll, second)).toBeLessThan(0.2))
 
