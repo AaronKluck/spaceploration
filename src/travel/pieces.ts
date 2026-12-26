@@ -19,6 +19,8 @@ export function hasPiece(id: PlaceId): boolean {
 
 export const piecesFound = (): number => MOONS.filter(hasPiece).length
 export const hasEnough = (): boolean => piecesFound() >= ENOUGH
+/** The star map is whole, so it opens the secret door in the ruins. */
+export const hasAll = (): boolean => piecesFound() === MOONS.length
 
 /** What he is collecting toward right now: first enough, then all of them. */
 export const piecesWanted = (): number => (hasEnough() ? MOONS.length : ENOUGH)

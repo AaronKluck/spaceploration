@@ -11,6 +11,7 @@ import { landScreen } from './minigames/land'
 import { puzzleScreen } from './minigames/puzzles'
 import { hush } from './narration/narrator'
 import { placeScreen } from './places/place'
+import { secretRoom } from './places/secretRoom'
 import { title } from './places/title'
 import { save, store } from './save/save'
 import { map } from './travel/map'
@@ -23,6 +24,7 @@ setRoutes({
   title: () => title(),
   map: (r) => map(r.travelTo, r.around),
   starMap: () => starMap(),
+  secretRoom: () => secretRoom(),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   land: (r) => landScreen(r.id),

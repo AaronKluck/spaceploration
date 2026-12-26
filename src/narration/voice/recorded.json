@@ -149,12 +149,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "map-mystery": {
-    "text": "We can’t go there yet. More worlds are coming!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "map-earth": {
     "text": "That’s Earth. That’s where we live!",
     "voice": "af_heart",
@@ -4818,7 +4812,7 @@
     "pitch": 1
   },
   "map-beep": {
-    "text": "Beep, beep! Something is calling from the Kuiper Belt, a giant ring of icy worlds. But we can’t go there yet!",
+    "text": "Beep, beep! Something is calling from the Kuiper Belt, a giant ring of icy worlds. What could it be? Tap the question marks!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4909,6 +4903,288 @@
   },
   "piece-triton": {
     "text": "One of the pieces is hiding on Triton! Let’s go and find it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-ruins": {
+    "text": "This time we need the best of everything! Ice fuel first, then one fusion engine after the other. And the light sail goes last!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "room-earth": {
+    "text": "This part is true! When the first dinosaurs lived, all the land on Earth was one giant piece. Then it broke apart, very, very slowly.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "room-dinosaurs": {
+    "text": "Look, somebody made little dinosaurs! In our story, they flew all the way to Earth, long before there were any people. And they liked dinosaurs too!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-ruins": {
+    "text": "So close! We need the very best of everything. And what should go last?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-ruins": {
+    "text": "Something is beeping out there, even farther away than Pluto! Look, now you have two fusion engines! What else will help?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-ruins-back": {
+    "text": "The giant gate in the ruins is still asleep. Can you wake it up? Tap the ruins!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hunt-drawn": {
+    "text": "We made this up, so there is no photo. Here is a drawing!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-pick": {
+    "text": "Tap a shining line. Then you can see where everything would land!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-press": {
+    "text": "A green ring means that stars touch! Then press Fold!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-two": {
+    "text": "Now you need two folds. One fold only brings the stars closer!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-three": {
+    "text": "Whoa, three folds! Plan the whole way before you start.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-holes": {
+    "text": "Watch out for black holes! If one touches a star, it gobbles it up. A red ring warns you!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-blue": {
+    "text": "Gold stars belong together, and so do blue stars. But gold and blue must never touch!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-gulp": {
+    "text": "Gulp! The black hole ate a star! Good thing that you can unfold it again.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-zap": {
+    "text": "Zap! Gold and blue touched! Good thing that you can unfold it again.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-out": {
+    "text": "No more folds, and the stars are still apart. What if you start with another line?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-again": {
+    "text": "Not yet! Try another line first.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-next": {
+    "text": "You folded space! Look, the gate is waking up! Here comes the next sheet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-onward": {
+    "text": "Yes! More lamps are on!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-last": {
+    "text": "Only one sheet left, and it is the trickiest!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-lost": {
+    "text": "Oh no, that was the last try! Watch, this way works. Now try a new sheet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-lost-short": {
+    "text": "Watch, this way works!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-back": {
+    "text": "Uh-oh, some lamps went out! Watch, this way works. Then go back one sheet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-glow": {
+    "text": "See the yellow line? Start there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-open": {
+    "text": "Whoa! The gate is open! Look at all those stars! Nobody knows where that is!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "room-closed": {
+    "text": "A round door! It is as big as your star map. Maybe the star map is the key! But it still needs more pieces.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "room-fits": {
+    "text": "Your star map has every piece, and it fits! Stand back!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "room-inside": {
+    "text": "Wow, a secret room! Is that Earth? But it looks so different! Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "star-map-all": {
+    "text": "You have every single piece! There is a round door in the ruins that is just as big as this map!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-ruins": {
+    "text": "Beep, beep! Here it is! We made up this icy world, and everything on it. But look! Somebody was here, long, long ago!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-spiral": {
+    "text": "Somebody drew this giant curl in the ice! You can only see all of it from up in space. So whoever made it knew how to fly!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-garden": {
+    "text": "It is a garden, frozen like an ice pop! Somebody planted every one of these, and kept them warm under a dome. We don’t know what they are.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-stairs": {
+    "text": "Giant stairs, right next to tiny ones! So were they big, or were they small? Maybe they were both!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-lamps": {
+    "text": "Seven lamps stand beside an old road, and one is still on! It has been shining all by itself, for a very long time.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-gate": {
+    "text": "The beeps come from this giant gate! It is made of the same strange metal as your star map. Where could it go?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-belt": {
+    "text": "The Kuiper Belt around us is real! It is a giant ring of icy worlds, way out past Neptune. Pluto is one of them!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-snowman": {
+    "text": "After Pluto, a real robot flew past this icy world in the Kuiper Belt! It is named Arrokoth, and it looks like a red snowman.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ruins-spiral": {
+    "text": "Find a giant, glowing curl. It looks like the shell of a snail!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ruins-garden": {
+    "text": "Find a round dome that you can see through. Tiny, colorful plants are inside!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ruins-stairs": {
+    "text": "Find two staircases, side by side. One has giant steps, and one has tiny steps!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ruins-lamps": {
+    "text": "Find a road with a row of lamps beside it. Only one of them is still on!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-ruins": {
+    "text": "It is so quiet here. Let’s land beside the giant gate! Hold the button to slow down!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-ruins": {
+    "text": "You landed! Look, a table, and the cups are still on it! Where did everybody go? Tap the astronaut to jump!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-ruins": {
+    "text": "This is a sheet of space! Fold it, so that the two stars touch. Then the gate wakes up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-ruins-1": {
+    "text": "You folded space, and the giant gate woke up! Far away places were right next to each other!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-ruins-2": {
+    "text": "Scientists have an idea like this on paper. But nobody knows how to build it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-ruins-3": {
+    "text": "So we made this up: now you have a warp drive! Where could it take you one day?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

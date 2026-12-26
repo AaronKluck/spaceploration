@@ -1,11 +1,14 @@
 import {
   BoxGeometry,
   CatmullRomCurve3,
+  CircleGeometry,
   ConeGeometry,
   CylinderGeometry,
+  DoubleSide,
   Group,
   MathUtils,
   Mesh,
+  MeshBasicMaterial,
   MeshPhysicalMaterial,
   Quaternion,
   SphereGeometry,
@@ -121,6 +124,15 @@ function spiral(): Mesh {
     return middle.clone().addScaledVector(east, Math.cos(a) * r).addScaledVector(north, Math.sin(a) * r).setLength(1.006)
   })
   return new Mesh(new TubeGeometry(new CatmullRomCurve3(points), quality.light ? 120 : 220, 0.0095, 6), shining(GLOW))
+}
+
+/** Once he has the warp drive, the gate stays awake: a sheet of light fills it. */
+export function openGate(): Group {
+  const sheet = new Mesh(new CircleGeometry(0.1, 48).translate(0, 0.055, 0), once('ruins-open-gate', () => new MeshBasicMaterial({ color: '#8d7bff', side: DoubleSide })))
+  const middle = new Mesh(new CircleGeometry(0.045, 32).translate(0, 0.055, 0.002), once('ruins-open-gate-middle', () => new MeshBasicMaterial({ color: '#dffcff', side: DoubleSide })))
+  const g = standing(GATE.lat, GATE.lon, 0.5, sheet, middle)
+  g.traverse((part) => (part.raycast = () => undefined))
+  return g
 }
 
 /** Far away, on the map, only what is big enough to see. Taps go through all of it to the ground. */

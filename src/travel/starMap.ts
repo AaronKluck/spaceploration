@@ -1,19 +1,19 @@
 import { MathUtils, Object3D, PerspectiveCamera } from 'three'
 import { PIECE_LINES, STAR_MAP_LINES } from '../content/lines'
 import { places, type PlaceId, type Sight } from '../content/places'
-import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
 import { hush, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { badge } from '../places/badge'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
 import { canVisit } from './goals'
-import { CROSSING_FOUND, foundCrossing, hasEnough, hasPiece, hearsRuins, LINES, piecesFound, piecesWanted } from './pieces'
+import { CROSSING_FOUND, foundCrossing, hasAll, hasEnough, hasPiece, hearsRuins, LINES, piecesFound, piecesWanted } from './pieces'
 import './starMap.css'
 import { crossing, hole, piece, stone } from './starMapModels'
 import { isCrossing, planetAt, SLOTS } from './starMapPlan'
@@ -54,7 +54,6 @@ export function starMap(): Screen {
     quiet()
     hush()
   })
-  const { icon: mark, label } = TRUTH.madeUp
   const ui = el(
     'div',
     { class: 'screen star-map' },
@@ -62,7 +61,7 @@ export function starMap(): Screen {
     el(
       'div',
       { class: 'heading' },
-      el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, mark), label),
+      badge('madeUp'),
       el('h1', {}, 'Star map'),
       el('p', {}, `${piecesFound()} of ${piecesWanted()} pieces`),
     ),
@@ -80,6 +79,7 @@ export function starMap(): Screen {
   function whatNow(): Line {
     if (!hasEnough()) return STAR_MAP_LINES.more
     if (!foundCrossing()) return STAR_MAP_LINES.cross
+    if (hasAll() && save.visited.includes('ruins')) return STAR_MAP_LINES.all
     return hearsRuins() ? STAR_MAP_LINES.beep : STAR_MAP_LINES.listen
   }
 

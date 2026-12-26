@@ -107,6 +107,8 @@ export interface Sight extends Goal {
   facts: Fact[]
   /** How he earns the prize here. */
   puzzle?: Puzzle
+  /** A door here opens only with every piece of the star map. */
+  hasDoor?: boolean
 }
 
 /** What every puzzle has: a prize at the end, and the story of how he gets it. */
@@ -150,6 +152,28 @@ export interface Crater {
   stuck?: number
   /** Half window, half mirror: they split the light into two beams, and each beam has its own ice. */
   halves?: number
+}
+
+/** Fold a sheet of space until all the stars of one color meet, without letting a black hole touch one. */
+export interface FoldRules extends Prize {
+  kind: 'fold'
+  /** One map after another, for every star. */
+  levels: SpaceMap[][]
+}
+
+/** A sheet of space, `size` squares wide and tall. */
+export interface SpaceMap {
+  size: number
+  /** He needs them all. */
+  folds: 1 | 2 | 3
+  /** Stars that have to meet. */
+  gold: number
+  /** Stars that have to meet somewhere else, because they must never touch the gold ones. */
+  blue?: number
+  /** Black holes. They must never touch a star. */
+  holes?: number
+  /** Of the first folds that look best right now, at most this many can still end well. From 0 to 1. The lower, the more he has to plan. */
+  tricky?: number
 }
 
 /** Throw a probe past the planet, so that its gravity bends the path. For big planets made of gas. */
@@ -307,7 +331,7 @@ export interface Flyby {
 }
 
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules | TugRules | FlybyRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules | TugRules | FlybyRules | FoldRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {

@@ -1,4 +1,4 @@
-import { BIG_DISH, FUSION_ENGINE, ICE, SLINGSHOT, WARP_DRIVE, type Place } from './place'
+import { BIG_DISH, FUSION_ENGINE, SLINGSHOT, WARP_DRIVE, type Place } from './place'
 import { GARDEN, GATE, LAMPS, SPIRAL, STAIRS } from '../world/kuiper/ruins'
 
 /**
@@ -10,6 +10,7 @@ export const ruins: Place = {
   name: 'Ruins',
   madeUp: true,
   secret: true,
+  hasDoor: true,
   need: 20.9,
   face: 60,
   requires: [SLINGSHOT, FUSION_ENGINE, BIG_DISH],
@@ -114,12 +115,38 @@ export const ruins: Place = {
     landed: 'You landed! Look, a table, and the cups are still on it! Where did everybody go? Tap the astronaut to jump!',
   },
   puzzle: {
-    kind: 'dig',
-    treasure: ICE,
-    intro: 'TODO',
+    kind: 'fold',
+    intro: 'This is a sheet of space! Fold it, so that the two stars touch. Then the gate wakes up!',
     reward: WARP_DRIVE,
     rewardName: 'Warp drive',
-    steps: ['TODO 1'],
+    steps: [
+      'You folded space, and the giant gate woke up! Far away places were right next to each other!',
+      'Scientists have an idea like this on paper. But nobody knows how to build it.',
+      'So we made this up: now you have a warp drive! Where could it take you one day?',
+    ],
     source: 'https://ntrs.nasa.gov/citations/20110015936',
+    levels: [
+      [
+        { size: 4, folds: 1, gold: 2 },
+        { size: 5, folds: 2, gold: 2 },
+        { size: 6, folds: 2, gold: 2, tricky: 0.25 },
+      ],
+      [
+        { size: 5, folds: 2, gold: 2, holes: 2 },
+        { size: 5, folds: 2, gold: 2, holes: 3, tricky: 0.25 },
+        { size: 6, folds: 2, gold: 2, holes: 5, tricky: 0.25 },
+        { size: 6, folds: 3, gold: 3, holes: 3 },
+        { size: 6, folds: 3, gold: 3, holes: 3, tricky: 0.25 },
+      ],
+      [
+        { size: 5, folds: 1, gold: 2, blue: 2 },
+        { size: 5, folds: 2, gold: 2, blue: 2 },
+        { size: 5, folds: 2, gold: 2, blue: 2, tricky: 0.25 },
+        { size: 6, folds: 2, gold: 2, blue: 2, holes: 2, tricky: 0.25 },
+        { size: 6, folds: 3, gold: 2, blue: 2 },
+        { size: 6, folds: 3, gold: 2, blue: 2, tricky: 0.25 },
+        { size: 6, folds: 3, gold: 2, blue: 2, holes: 2, tricky: 0.25 },
+      ],
+    ],
   },
 }

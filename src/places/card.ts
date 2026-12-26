@@ -1,6 +1,6 @@
 import type { Fact } from '../content/places'
-import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
+import { badge } from './badge'
 import { Print } from './print'
 
 /** The panel beside the globe, and the photo that comes with a fact. */
@@ -32,8 +32,7 @@ export class Card {
 
   openFact(fact: Fact, button: HTMLElement | false): void {
     const { title, level, text } = fact
-    const { icon: mark, label } = TRUTH[level]
-    this.open(title, el('p', { class: 'badge', 'data-level': level }, el('span', { class: 'icon' }, mark), label), el('p', {}, text), button)
+    this.open(title, badge(level), el('p', {}, text), button)
     this.fact = fact
     this.print.show(fact)
   }

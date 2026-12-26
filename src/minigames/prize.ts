@@ -2,12 +2,12 @@ import { thumbnail } from '../builder/thumbnails'
 import { PUZZLE_STAR_LINES, STAR_MAP_LINES } from '../content/lines'
 import type { Prize, Sight } from '../content/place'
 import { puzzleLines } from '../content/script'
-import { TRUTH } from '../content/truth'
 import { el } from '../core/dom'
 import { later } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
 import { say, speakingTime, type Line } from '../narration/narrator'
+import { badge } from '../places/badge'
 import { remember, save } from '../save/save'
 import { ENOUGH, hidesPiece, MOONS, piecesFound, piecesWanted } from '../travel/pieces'
 import { mostStarsAt, starsAfter, starsAt, winStarsAt } from './puzzleStars'
@@ -28,7 +28,7 @@ export function givePrize(ui: HTMLElement, place: Sight, prize: Prize, wonAgain:
   picture.src = thumbnail(prize.reward)
   picture.alt = ''
   const title = isNew && prize.rewardName ? `You earned: ${prize.rewardName}!` : wonAgain
-  ui.append(el('section', { class: 'panel reward', 'data-reward': prize.reward }, el('h2', {}, title), picture, el('ol', {}, ...lines), ...(isNew && hidesPiece(place.id) ? [pieceButton(ui, place)] : nextButtons(place, stars))))
+  ui.append(el('section', { class: 'panel reward', 'data-reward': prize.reward }, el('h2', {}, title), place.madeUp && badge('madeUp'), picture, el('ol', {}, ...lines), ...(isNew && hidesPiece(place.id) ? [pieceButton(ui, place)] : nextButtons(place, stars))))
   tell(place, lines, 0)
 }
 
@@ -54,14 +54,13 @@ const pieceButton = (ui: HTMLElement, place: Sight): HTMLElement => el('button',
 
 function showPiece(ui: HTMLElement, place: Sight): void {
   const line = pieceLine(piecesFound())
-  const { icon, label } = TRUTH.madeUp
   ui.querySelector('.reward')!.replaceWith(
     el(
       'section',
       { class: 'panel reward' },
       el('h2', {}, 'A strange piece!'),
       el('img', { class: 'piece-picture', alt: '' }),
-      el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, icon), label),
+      badge('madeUp'),
       el('p', {}, line.text),
       el('p', {}, el('b', {}, `${piecesFound()} of ${piecesWanted()} pieces`)),
       el('div', { class: 'next' }, el('button', { class: 'big go', onclick: () => go({ name: 'starMap' }) }, 'Star map'), el('button', { class: 'big', onclick: () => go({ name: 'place', id: place.id }) }, 'Keep exploring!')),

@@ -7,6 +7,8 @@ export type Route =
   | { name: 'map'; travelTo?: PlaceId; around?: Cluster }
   /** The strange pieces from the moons, put together. */
   | { name: 'starMap' }
+  /** Behind the round door in the ruins. */
+  | { name: 'secretRoom' }
   | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }
   | { name: 'land'; id: PlaceId }

@@ -3,7 +3,6 @@ import { clusterOf, hasGround, membersOf, places, type Fact, type PlaceId, type 
 import { HUNT_LINES, MAP_LINES, PUZZLE_STAR_LINES } from '../content/lines'
 import { puzzleWords } from '../content/puzzleWords'
 import { clueLine, factLine, placeLines } from '../content/script'
-import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
 import { go, type Route } from '../core/router'
@@ -14,6 +13,7 @@ import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { finished, mapAfter } from '../travel/goals'
 import { latLon, onSurface } from '../world/worlds'
+import { badge } from './badge'
 import { Card } from './card'
 import { Globe } from './globe'
 import { Hunt, type HuntFact } from './hunt'
@@ -277,8 +277,9 @@ export function placeScreen(id: PlaceId): Screen {
     pinRoot,
     hunting && camera.root,
     globe.hasClouds && radarButton,
+    place.hasDoor && el('button', { class: 'radar secret-door', onclick: () => go({ name: 'secretRoom' }) }, icon('piece'), 'Secret door'),
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: clusterOf(id) }) }, icon('back')),
-    el('div', { class: 'heading' }, place.madeUp && madeUpBadge(), el('h1', {}, place.name), progress),
+    el('div', { class: 'heading' }, place.madeUp && badge('madeUp'), el('h1', {}, place.name), progress),
     card.root,
     // Without ground, there are two buttons from the start.
     el('div', { class: done || !hasGround(place) ? 'corner done' : 'corner' }, ...nextButtons()),
@@ -303,10 +304,4 @@ export function placeScreen(id: PlaceId): Screen {
       hush()
     },
   }
-}
-
-/** Stays on the screen the whole time he is at a place that we made up. */
-function madeUpBadge(): HTMLElement {
-  const { icon: mark, label } = TRUTH.madeUp
-  return el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, mark), label)
 }

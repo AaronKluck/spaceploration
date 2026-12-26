@@ -21,5 +21,7 @@ export function puzzleWords(puzzle: Puzzle): { first: string; again: string } {
       return { first: 'Be a detective!', again: 'Find more worlds' }
     case 'flyby':
       return { first: 'Fly past Pluto!', again: 'Fly past again' }
+    case 'fold':
+      return { first: 'Wake up the gate!', again: 'Fold more space' }
   }
 }

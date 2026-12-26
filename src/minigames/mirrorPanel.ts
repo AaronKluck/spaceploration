@@ -1,6 +1,7 @@
 import type { Place } from '../content/place'
 import { el, icon } from '../core/dom'
 import { go } from '../core/router'
+import { marks } from './marks'
 import { FLASHES } from './mirrorDeal'
 
 const SUN = '<circle cx="12" cy="12" r="5"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M19.400 4.600l-2.100 2.100M6.700 17.300l-2.100 2.100"/>'
@@ -63,13 +64,4 @@ export class MirrorPanel {
   hideTools(): void {
     this.tools.hidden = true
   }
-}
-
-/** A row of little drawings, the first ones bright. */
-function marks(drawing: string, bright: number, total: number): Element[] {
-  return Array.from({ length: total }, (_, i) => {
-    const holder = document.createElement('template')
-    holder.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" class="${i < bright ? '' : 'used'}">${drawing}</svg>`
-    return holder.content.firstElementChild!
-  })
 }

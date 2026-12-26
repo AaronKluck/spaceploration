@@ -172,6 +172,7 @@ export const BACK_LINES: Partial<Record<PlaceId, Line>> = {
   saturn: line('map-saturn-back', 'There is still ice to crash in the rings of Saturn! Tap Saturn!'),
   uranus: line('map-uranus-back', 'There are still diamonds to catch at Uranus! Tap Uranus!'),
   neptune: line('map-neptune-back', 'There is a mystery to solve at Neptune! Can you find a hidden world? Tap Neptune!'),
+  ruins: line('map-ruins-back', 'The giant gate in the ruins is still asleep. Can you wake it up? Tap the ruins!'),
 }
 
 /** Said up close instead, when he can go here next. */
@@ -261,6 +262,7 @@ export const STAR_MAP_LINES = {
   // The belt and its icy worlds are real, and Pluto is one of them: https://science.nasa.gov/solar-system/kuiper-belt/facts/
   beep: line('star-map-beep', 'Shh, listen! Your giant dish hears a beep from that spot. It comes from the Kuiper Belt, way out past Neptune! What could it be?'),
   found: line('star-map-found', 'You found this piece already! See how its line glows?'),
+  all: line('star-map-all', 'You have every single piece! There is a round door in the ruins that is just as big as this map!'),
   far: line('star-map-far', 'A piece goes here, but that moon is still too far away. Keep exploring!'),
   go: line('map-star-map', 'You have enough strange pieces to see where the lines go! Tap the star map!'),
   hunt: line('map-more-pieces', 'There are still strange pieces hiding on the moons! Tap the star map to see where.'),
@@ -368,6 +370,35 @@ export const MIRROR_LINES = {
   warm: line('mirror-warm', 'Uh-oh, too warm! Look, this way works.'),
   more: line('mirror-more', 'Now the thin light shows you more of the way!'),
   ring: line('mirror-ring', 'See the yellow ring? A mirror goes there!'),
+} satisfies Record<string, Line>
+
+/** Folding a sheet of space, in the ruins. */
+export const FOLD_LINES = {
+  pick: line('fold-pick', 'Tap a shining line. Then you can see where everything would land!'),
+  press: line('fold-press', 'A green ring means that stars touch! Then press Fold!'),
+  two: line('fold-two', 'Now you need two folds. One fold only brings the stars closer!'),
+  three: line('fold-three', 'Whoa, three folds! Plan the whole way before you start.'),
+  holes: line('fold-holes', 'Watch out for black holes! If one touches a star, it gobbles it up. A red ring warns you!'),
+  blue: line('fold-blue', 'Gold stars belong together, and so do blue stars. But gold and blue must never touch!'),
+  gulp: line('fold-gulp', 'Gulp! The black hole ate a star! Good thing that you can unfold it again.'),
+  zap: line('fold-zap', 'Zap! Gold and blue touched! Good thing that you can unfold it again.'),
+  out: line('fold-out', 'No more folds, and the stars are still apart. What if you start with another line?'),
+  again: line('fold-again', 'Not yet! Try another line first.'),
+  next: line('fold-next', 'You folded space! Look, the gate is waking up! Here comes the next sheet!'),
+  onward: line('fold-onward', 'Yes! More lamps are on!'),
+  last: line('fold-last', 'Only one sheet left, and it is the trickiest!'),
+  lost: line('fold-lost', 'Oh no, that was the last try! Watch, this way works. Now try a new sheet!'),
+  short: line('fold-lost-short', 'Watch, this way works!'),
+  backOne: line('fold-back', 'Uh-oh, some lamps went out! Watch, this way works. Then go back one sheet!'),
+  glow: line('fold-glow', 'See the yellow line? Start there!'),
+  open: line('fold-open', 'Whoa! The gate is open! Look at all those stars! Nobody knows where that is!'),
+} satisfies Record<string, Line>
+
+/** The door in the ruins that needs every piece of the star map. */
+export const ROOM_LINES = {
+  closed: line('room-closed', 'A round door! It is as big as your star map. Maybe the star map is the key! But it still needs more pieces.'),
+  fits: line('room-fits', 'Your star map has every piece, and it fits! Stand back!'),
+  inside: line('room-inside', 'Wow, a secret room! Is that Earth? But it looks so different! Tap it!'),
 } satisfies Record<string, Line>
 
 /** The slingshot puzzle. It works at any big planet, so these never say its name. */

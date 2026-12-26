@@ -8,8 +8,8 @@ export function leftBehind(ringX: number): Group {
   const near = new Group().add(table(), toy())
   // In front of the stones, and in the picture after he lands. A tall screen has room below the lander, a wide one beside it.
   const isTall = innerHeight > innerWidth
-  near.position.set(ringX + (isTall ? 0.9 : 3.2), 0, isTall ? 4.6 : 2.3)
-  near.scale.setScalar(isTall ? 0.62 : 0.7)
+  near.position.set(ringX + (isTall ? 0.9 : 2.9), 0, isTall ? 4.6 : 2.3)
+  near.scale.setScalar(isTall ? 0.62 : 0.6)
   return new Group().add(gate(), near)
 }
 

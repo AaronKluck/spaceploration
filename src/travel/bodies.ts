@@ -88,9 +88,9 @@ export const BODIES: Body[] = [
   { id: 'oberon', name: places.oberon.name, easy: new Vector3(11.17, -1.62, -2.02), easySize: 0.39, real: besideUranus(583_511), realSize: real(761), turn: -2.2, spin: 0 },
   { id: 'neptune', name: places.neptune.name, easy: new Vector3(12.7, -3, -3), easySize: 0.82, real: NEPTUNE_REAL, realSize: real(24_622), turn: 1.1, spin: 0.08 },
   { id: 'triton', name: places.triton.name, easy: new Vector3(14.6, -2.3, -2), easySize: 0.42, real: beside(NEPTUNE_REAL, 354_800), realSize: real(1353), turn: -1.6, spin: 0 },
-  { id: 'pluto', name: places.pluto.name, easy: new Vector3(6.9, -4.7, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
+  { id: 'pluto', name: places.pluto.name, easy: new Vector3(6.9, -4.55, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
   // Made up, so it is not on the real map. One of the icy worlds in the Kuiper Belt, with something on it.
-  { id: 'ruins', name: places.ruins.name, easy: new Vector3(12.5, -4.7, 0), easySize: 0.5, real: fromSun(45), realSize: real(20), turn: 0, spin: 0.15 },
+  { id: 'ruins', name: places.ruins.name, easy: new Vector3(12.5, -4.55, 0), easySize: 0.5, real: fromSun(45), realSize: real(20), turn: 0, spin: 0.15 },
 ]
 
 /** A world on the real map, and how long a real robot took to get there (or people, for the Moon). */

@@ -1,5 +1,7 @@
 import { Group, MathUtils, Mesh, PerspectiveCamera, Raycaster, Scene, Vector3 } from 'three'
 import type { PlaceId } from '../content/places'
+import { finished } from '../travel/goals'
+import { openGate } from '../world/kuiper/ruinsBuilt'
 import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { plutoMoonAt } from '../world/pluto/moons'
@@ -59,6 +61,7 @@ export class Globe {
     this.turning.add(this.ball)
     this.turning.scale.setScalar(this.size)
     this.scene.add(this.turning)
+    if (id === 'ruins' && finished('ruins')) this.ball.add(openGate())
     if (id === 'pluto') this.scene.add(...moonsBehind())
     this.turn = firstTurn(worlds[id], face)
   }

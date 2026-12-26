@@ -11,6 +11,7 @@ import { hush, quiet, say, type Line } from '../narration/narrator'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
+import { openGate } from '../world/kuiper/ruinsBuilt'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { Belt } from './belt'
@@ -416,6 +417,7 @@ function dressedModel(id: BodyId): { group: Group; ball: Object3D } {
   if (id === 'venus' && finished('venus')) ball.add(cloudBalloon())
   if (id === 'earth' && save.earned.includes(BIG_DISH)) group.add(giantDish())
   if (id === 'mercury' && finished('mercury')) group.add(sunShield())
+  if (id === 'ruins' && finished('ruins')) ball.add(openGate())
   return model
 }
 

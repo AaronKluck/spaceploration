@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: every world from Mercury to Pluto has a place to visit, and so do the Moon, Vesta, Ceres and fifteen moons of other planets, all in the final look. Next: watch him play, then decide what to build.
+Status: every world from Mercury to Pluto has a place to visit, and so do the Moon, Vesta, Ceres and fifteen moons of other planets, all in the final look. Past Pluto are the made-up ruins, where the solar system ends. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -41,6 +41,8 @@ The last place in the solar system, and the only one that is made up (`madeUp` i
 - **No aliens.** Somebody was there once, and that is all he finds out. He never meets, sees or hears them, and nothing shows what they looked like, not even a picture. Every sign says two things at once: giant stairs beside tiny ones, a giant chair and a tiny one at the same table.
 - **Signs to find:** a giant curl drawn in the ice, a frozen garden, two staircases, a road with one lamp still on, and a giant gate. A table with cups and a forgotten toy stand where he lands (`src/minigames/landLeftBehind.ts`).
 - **Never mixed up with real things:** a pink "Made up" badge stays on the screen, Heart says that we made it up when he arrives, and every made-up find turns into a crayon drawing (`src/places/drawings.ts`), never a photo. Two spots there tell true things about the Kuiper Belt, with the green badge and a source.
+- **The prize** is the warp drive, for folding space until the giant gate wakes up (see the mini-games). The gate opens for a few seconds, and he sees stars that nobody knows. Then it closes again. That hints at other stars, but promises nothing, because he cannot go there yet. Heart says that scientists only have an idea like it [on paper](https://ntrs.nasa.gov/citations/20110015936), and that we made up the rest. From then on the gate glows, on the map too.
+- **The secret room** (`src/places/secretRoom.ts`, from a button on the ruins' own screen) is only for fun, and nothing else depends on it. Its round door is as big as the star map, because the star map is the key: with all 15 pieces it rolls away. With fewer, he sees which ones are missing. Inside is an old model of Earth with [all the land in one piece](https://www.usgs.gov/faqs/what-was-pangea-0), as it was [when the first dinosaurs lived](https://pubs.usgs.gov/gip/dinosaurs/where.html), and little dinosaurs around it. The land has the green badge. The dinosaur toys, and the story that somebody flew here long before people, have the pink one.
 - **On the maps:** it is "???" until he has been there, and only shows up once his dish has heard it (`secret` in the place file). It is never on the real map.
 
 ### The alien star map
@@ -48,7 +50,7 @@ The last place in the solar system, and the only one that is made up (`madeUp` i
 This is the reason to visit every moon. Each of the 15 moons of Jupiter, Saturn, Uranus and Neptune hides one strange metal piece, which he finds when he wins the puzzle there (`src/travel/pieces.ts`). They are the only made-up things before the ruins, so each one has the pink "Made up" badge, and Heart says it.
 
 - **The prize:** first he sees the true story of what he dug up, and then "Wait, what's that?" shows the piece. Europa, Ganymede and Triton also give a tool that he can use. On the other moons the piece is the only prize, so `rewardName` is left out. `reward` still says that he won, so moons he finished before there were pieces count too.
-- **The map** (`src/travel/starMap.ts`, from a button on the easy map): the pieces from one planet lie on one line. An empty spot tells him which moon to visit. With any 12 pieces he can see where the four lines meet, and he taps that spot. All 15 will open something extra in the ruins.
+- **The map** (`src/travel/starMap.ts`, from a button on the easy map): the pieces from one planet lie on one line. An empty spot tells him which moon to visit. With any 12 pieces he can see where the four lines meet, and he taps that spot. All 15 open the secret room in the ruins, and then the star map says so.
 - **Real:** both Voyagers carry [a map with lines to 14 spinning stars](https://science.nasa.gov/mission/voyager/frequently-asked-questions/) that shows where our Sun is.
 - **The signal:** once he has found the spot and has Pluto's giant dish, it hears a beep, and "???" appears past Pluto on the easy map, and he can fly there. It is in the [Kuiper Belt](https://science.nasa.gov/solar-system/kuiper-belt/facts/), which his rocket can reach. The Oort cloud is much too far: Voyager 1 needs about 300 more years to get there. It is not on the real map, because it is made up.
 
@@ -174,7 +176,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle and the flyby have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby and folding space have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -272,6 +274,7 @@ For every star:
 | Diamond wheel | Uranus | The whole planet lies on its side, and scientists think it could rain diamonds deep inside |
 | Be a detective | Neptune | People found Neptune by working out what was tugging on Uranus |
 | Flyby | Pluto | New Horizons was too fast to stop, so people planned every picture long before |
+| Fold space | Ruins | Made up. [Physicists have written about it](https://ntrs.nasa.gov/citations/20110015936), but nobody knows how to build it |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -472,6 +475,27 @@ How often pretend players finish a whole run without ever losing a flight (60 bo
 - **The first one teaches.** The Moon has the smallest version of each puzzle, and farther places add to it.
 
 Test it with two pretend players: one that follows the clues should always be able to win, and one that taps at random should usually lose.
+
+**Folding space** (`fold` in the place file) is about seeing a mirror image in his head. A sheet of space hangs in the giant gate. He folds it along its lines, as often as the counter says, until all the stars of one color lie on top of each other. The smaller part always flips onto the bigger one, so there is only one thing to choose: the line.
+
+- **Looking is free.** When he taps a line, the smaller part lifts a little, dots lead from everything on it to where it would land, and rings show what would touch: green for stars that meet, red for trouble. Only the Fold! button folds. Mirror images are hard at six, so the game does that part for him, and he has to find the right order.
+- He has three tries for a sheet. A try is gone when the folds run out, when something goes wrong, or when he unfolds the sheet to start over, so pressing everything does not work.
+- After three tries he sees a way that works, and gets a new sheet. In a long run, he also goes back one. Each loss brings more help: the first line glows on his last try, after the next loss on the last two, and then right away.
+- Every finished sheet lights more lamps on the gate.
+- The levels:
+  - One star, three sheets: one fold, then two, then two where the fold that looks best is mostly wrong.
+  - Two stars, five sheets: also black holes, which swallow any star they touch. The last two need three folds.
+  - Three stars, seven sheets: also blue stars. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
+
+A sheet is made backwards, from folds that work, so it can always be solved (`src/minigames/foldDeal.ts`). It never works with fewer folds than he has, and every sheet with black holes has at least one that closes a way. `tricky` says how many of the first folds that look best can still end well.
+
+With three or more stars and only two folds, always taking the fold that brings the most together wins every time. That is why most sheets have only two of each color, and need a fold that brings nothing together yet.
+
+| Pretend player, a whole run without losing a sheet | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks to the end | 100% | 100% | 100% |
+| Tries out every line, but only ever looks one fold ahead | 40% | 5% | 2% |
+| Presses anything | 0.4% | 0% | 0% |
 
 ### Two maps
 

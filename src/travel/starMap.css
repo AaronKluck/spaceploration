@@ -54,7 +54,7 @@
 /* A phone held sideways: beside the Sun, below Earth and Mars. */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   [data-view='easy'] .views {
-    left: 27vw;
+    left: 25vw;
   }
 }
 
