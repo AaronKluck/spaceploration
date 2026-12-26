@@ -46,6 +46,12 @@ export const missions: Record<RocketGoal, Mission> = {
     answer: rocket(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin']),
     idea: idea('venus', 'Ice fuel takes us farther than red fuel. Every tank is heavy, so pick only the best!'),
   },
+  // Until the nuclear battery is here, this one flies on solar wings. See the hand-over note for the tray that comes after that.
+  uranus: {
+    tray: { engine: 2, marsFuel: 2, iceFuel: 1, oxygen: 3, separator: 1, ionEngine: 1, solarWings: 1, fins: 1, cabin: 1 },
+    answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']), wings: true },
+    idea: idea('uranus', 'Jupiter throws us most of the way! So a light rocket is best. Which fuel should lift the ion engine?'),
+  },
   // The Sun's pull makes it hard to slow down at Mercury: https://science.nasa.gov/mission/messenger/
   mercury: {
     tray: { engine: 3, fuel: 2, iceFuel: 1, oxygen: 3, separator: 1, sunShield: 1, booster: 2, fins: 1, cabin: 1 },

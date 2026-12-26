@@ -2068,5 +2068,191 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "part-light-sail": {
+    "text": "A light sail! Sunlight pushes it, so it needs no fuel. But it only works up in space, and it can’t pull heavy things.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-uranus": {
+    "text": "Jupiter throws us most of the way! So a light rocket is best. Which fuel should lift the ion engine?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-sailstuck": {
+    "text": "The sail has no room to open! Put a splitter under it, so the bottom can fall away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "space-sail": {
+    "text": "Look, our giant sail! Sunlight pushes on it, very softly, and it never runs out!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-uranus": {
+    "text": "So close! Can we drop more empty parts on the way up?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-how": {
+    "text": "Tap an arrow to turn the wheel! Everything inside tumbles down. Get the diamond into the blue hole!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-battery": {
+    "text": "Every turn uses battery. So think about where things will fall, before you turn!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-peek": {
+    "text": "You can also drag the wheel a little, just to peek. Let go, and it rolls back!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-hot": {
+    "text": "Watch out for the orange hole! It is so hot that diamonds are gone in a puff!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-two": {
+    "text": "Now there are two diamonds. You need them both!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-rock": {
+    "text": "A loose rock! It is too big for the blue hole. But it can stop a diamond in just the right place!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-plug": {
+    "text": "Rocks are not afraid of the heat! Drop one into the orange hole, to close it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-bubble": {
+    "text": "Pew, a stinky bubble! It floats up when diamonds fall down. Get it out of the green hole!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-burned": {
+    "text": "Sizzle! The diamond is gone in a puff! Stay away from the orange hole.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-popped": {
+    "text": "Pop! Pew, what a stink! The bubble got too hot.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-wrong-box": {
+    "text": "Pew! Now our diamond box stinks! The bubble belongs in the green hole.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-wrong-chimney": {
+    "text": "Whoosh! The diamond fell out of the green hole! That one is only for bubbles.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-empty": {
+    "text": "Uh-oh, the battery is empty! Which turn could you change?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-more": {
+    "text": "Here is a bigger battery. Try the same wheel again!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-first": {
+    "text": "The arrow that glows is a good way to start!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-all": {
+    "text": "Follow the arrows that glow!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-next": {
+    "text": "You got it! Now try a trickier wheel!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-1": {
+    "text": "Diamonds are made of carbon. And carbon can also make poles that are super light and strong!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-2": {
+    "text": "Long poles like that can hold up a giant, shiny sail, much thinner than paper.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-3": {
+    "text": "Sunlight pushes on the sail, very softly, so it needs no fuel. Small light sails have really flown in space!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-4": {
+    "text": "Out here, sunlight is super weak. So the sail opens close to the Sun, gets really fast, and then zooms all the way out!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-5": {
+    "text": "Nobody has built a giant one yet. It is only an idea so far!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-uranus": {
+    "text": "Uranus is so far away that a real robot needed more than eight years! What could take us that far?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-uranus-locked": {
+    "text": "Uranus is super, super far away! Learn the gravity slingshot at Jupiter first.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-uranus": {
+    "text": "Welcome to Uranus! This planet lies on its side. There is no ground, but we can catch diamonds, or visit its moons!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus": {
+    "text": "Scientists think it could rain diamonds deep inside Uranus! No robot can go down there yet. So let’s imagine one, and catch some!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

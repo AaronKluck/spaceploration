@@ -1,5 +1,5 @@
 import { CatmullRomCurve3, Group, MathUtils, Quaternion, Scene, Vector3 } from 'three'
-import { openWings, rocketModel } from '../builder/rocketModel'
+import { openSail, openWings, rocketModel } from '../builder/rocketModel'
 import { stagesOf, type Design } from '../builder/rules'
 import { rumble } from '../core/sound'
 import { Flame, Puffs } from '../world/effects'
@@ -74,5 +74,6 @@ function topStage(design: Design) {
   const stack = stages[stages.length - 1] ?? ['cabin']
   const top = rocketModel({ stack, left: false, right: false, fins: stages.length < 2, shield: design.shield, wings: design.wings })
   openWings(top.group, 1)
+  openSail(top.group, 0.6)
   return top
 }

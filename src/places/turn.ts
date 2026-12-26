@@ -1,5 +1,5 @@
 /** Which way a world is turned. Nothing here is drawn, so it can be tested. */
-import { Quaternion, Vector2, Vector3 } from 'three'
+import { Euler, Quaternion, Vector2, Vector3 } from 'three'
 
 const UP = new Vector3(0, 1, 0)
 /** From the world toward him. */
@@ -17,9 +17,11 @@ export class Turn {
   /** How fast it is still going after a flick: sideways and up or down. */
   private readonly speed = new Vector2()
 
-  constructor(front: Vector3) {
+  /** A world that lies on its side has a big `tilt`, and its upper end leans toward us or away. */
+  constructor(front: Vector3, tilt = 0, lean = 0) {
     // North up, seen from a little above.
     this.now.setFromAxisAngle(UP, Math.atan2(front.z, front.x) - Math.PI / 2)
+    this.now.premultiply(new Quaternion().setFromEuler(new Euler(0, lean, tilt)))
     this.roll(0, 0.1)
   }
 

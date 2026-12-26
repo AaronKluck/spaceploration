@@ -8,6 +8,7 @@ import { mars } from './mars'
 import { mercury } from './mercury'
 import { moon } from './moon'
 import type { Place, PlaceId, Sight } from './place'
+import { uranus } from './uranus'
 import { venus } from './venus'
 import { vesta } from './vesta'
 
@@ -26,6 +27,7 @@ export const places = {
   io,
   ganymede,
   callisto,
+  uranus,
 } satisfies Record<PlaceId, Sight>
 
 /** Moons he hops to from their planet. */

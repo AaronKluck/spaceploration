@@ -19,6 +19,7 @@ export type PlaceId =
   | 'io'
   | 'ganymede'
   | 'callisto'
+  | 'uranus'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -134,8 +135,33 @@ export interface BalloonRules extends Prize {
   air: string[]
 }
 
+/** Turn a wheel full of diamonds, so that everything in it tumbles. For worlds where it could rain diamonds. */
+export interface RollRules extends Prize {
+  kind: 'roll'
+  /** One wheel after another, for every star. */
+  levels: Wheel[][]
+}
+
+/** What is in a wheel. */
+export interface Wheel {
+  /** How many squares fit across. */
+  size: number
+  /** The fewest turns that win it. */
+  turns: number
+  walls: number
+  diamonds: number
+  /** Holes so hot that diamonds are gone in a puff. */
+  hot?: number
+  /** Loose rocks, which he cannot do without. */
+  rocks?: number
+  /** A rock has to close a hot hole. */
+  plug?: boolean
+  /** Stinky bubbles. They float up when everything else falls down, and have a hole of their own. */
+  bubbles?: number
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RollRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {

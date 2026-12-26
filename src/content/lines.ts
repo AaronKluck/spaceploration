@@ -34,6 +34,11 @@ export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Li
     name: 'Solar wings',
     about: line('part-solar-wings', 'Giant solar wings! They catch sunlight and make electricity, even where the Sun looks small.'),
   },
+  lightSail: {
+    name: 'Light sail',
+    // https://www.nasa.gov/mission/acs3/
+    about: line('part-light-sail', 'A light sail! Sunlight pushes it, so it needs no fuel. But it only works up in space, and it can’t pull heavy things.'),
+  },
   fuelStop: { name: 'Fuel stop' },
   slingshot: {
     name: 'Gravity slingshot',
@@ -54,6 +59,7 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
   tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
   ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
+  sailStuck: line('out-sailstuck', 'The sail has no room to open! Put a splitter under it, so the bottom can fall away.'),
   tooHot: line('out-toohot', 'Ouch, hot, hot, hot! We got too close to the Sun. Put a Sun shield on top!'),
   tooDim: line('out-toodim', 'The ion engine fell asleep! It needs more sunlight out here. Add giant solar wings!'),
   tooHeavy: line('out-heavy', 'Oof! Too heavy! We need more push, or fewer pieces.'),
@@ -77,6 +83,7 @@ export const STAR_LINES = {
 } satisfies Record<string, Line>
 
 export const SPACE_LINES = {
+  sail: line('space-sail', 'Look, our giant sail! Sunlight pushes on it, very softly, and it never runs out!'),
   ion: line('space-ion', 'We’re in space! See the blue glow? It pushes softly, but it can keep going for years!'),
 } satisfies Record<string, Line>
 
@@ -86,6 +93,7 @@ export const SHORT_LINES: Record<RocketGoal, Line> = {
   vesta: line('short-vesta', 'So close! Which fuel should burn first? And do we need more push?'),
   ceres: line('short-ceres', 'So close! Did you use the ion engine? It works best up in space.'),
   jupiter: line('short-jupiter', 'So close! Do we need more fuel, or better fuel?'),
+  uranus: line('short-uranus', 'So close! Can we drop more empty parts on the way up?'),
   venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
   mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
@@ -96,6 +104,7 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
   jupiter: line('hangar-jupiter', 'Next stop, Jupiter! The Sun looks tiny out there, so its light is weak. How can we help our ion engine?'),
+  uranus: line('hangar-uranus', 'Uranus is so far away that a real robot needed more than eight years! What could take us that far?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
   // https://science.nasa.gov/mission/messenger/
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
@@ -139,6 +148,7 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   io: MOON_LOCKED,
   ganymede: MOON_LOCKED,
   callisto: MOON_LOCKED,
+  uranus: line('map-uranus-locked', 'Uranus is super, super far away! Learn the gravity slingshot at Jupiter first.'),
   venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
   mercury: line('map-mercury-locked', 'It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.'),
 }
@@ -275,4 +285,26 @@ export const BALLOON_LINES = {
   toast: line('balloon-toast', 'Too hot! We popped up like toast! Cool off up high before you get that hot.'),
   missed: line('balloon-missed', 'Oh no, we blew right past! The wind never blows back. Which way could work?'),
   hint: line('balloon-hint', 'Follow the yellow arrow!'),
+} satisfies Record<string, Line>
+
+/** Turning a wheel full of diamonds. */
+export const ROLL_LINES = {
+  how: line('roll-how', 'Tap an arrow to turn the wheel! Everything inside tumbles down. Get the diamond into the blue hole!'),
+  battery: line('roll-battery', 'Every turn uses battery. So think about where things will fall, before you turn!'),
+  peek: line('roll-peek', 'You can also drag the wheel a little, just to peek. Let go, and it rolls back!'),
+  hot: line('roll-hot', 'Watch out for the orange hole! It is so hot that diamonds are gone in a puff!'),
+  two: line('roll-two', 'Now there are two diamonds. You need them both!'),
+  rock: line('roll-rock', 'A loose rock! It is too big for the blue hole. But it can stop a diamond in just the right place!'),
+  plug: line('roll-plug', 'Rocks are not afraid of the heat! Drop one into the orange hole, to close it.'),
+  // https://www.jpl.nasa.gov/news/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/
+  bubble: line('roll-bubble', 'Pew, a stinky bubble! It floats up when diamonds fall down. Get it out of the green hole!'),
+  burned: line('roll-burned', 'Sizzle! The diamond is gone in a puff! Stay away from the orange hole.'),
+  popped: line('roll-popped', 'Pop! Pew, what a stink! The bubble got too hot.'),
+  wrongBox: line('roll-wrong-box', 'Pew! Now our diamond box stinks! The bubble belongs in the green hole.'),
+  wrongChimney: line('roll-wrong-chimney', 'Whoosh! The diamond fell out of the green hole! That one is only for bubbles.'),
+  empty: line('roll-empty', 'Uh-oh, the battery is empty! Which turn could you change?'),
+  more: line('roll-more', 'Here is a bigger battery. Try the same wheel again!'),
+  first: line('roll-first', 'The arrow that glows is a good way to start!'),
+  all: line('roll-all', 'Follow the arrows that glow!'),
+  next: line('roll-next', 'You got it! Now try a trickier wheel!'),
 } satisfies Record<string, Line>

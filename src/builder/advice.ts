@@ -29,6 +29,7 @@ function wantedParts(d: Design, goal: Goal): PartKind[] {
     case 'wobbly':
       return ['fins']
     case 'ionStuck':
+    case 'sailStuck':
       return ['separator']
     case 'tooHot':
       return ['sunShield']

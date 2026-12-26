@@ -4,6 +4,7 @@ import {
   Color,
   DataTexture,
   DataUtils,
+  DoubleSide,
   FrontSide,
   Group,
   HalfFloatType,
@@ -14,6 +15,7 @@ import {
   ObjectSpaceNormalMap,
   RedFormat,
   RepeatWrapping,
+  RingGeometry,
   ShaderMaterial,
   SphereGeometry,
   SRGBColorSpace,
@@ -23,6 +25,7 @@ import {
   type Texture,
 } from 'three'
 import { once } from '../core/once'
+import { quality } from '../core/quality'
 import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
 import { paint, SUN } from './paint'
@@ -183,8 +186,8 @@ function makeLooks(id: WorldId): Looks {
     return { geometry: sphere(1), material }
   }
   const map = chart(id)
-  const { storms } = worlds[id]
-  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms), roughness: 0.95 }) : groundMaterial(id, map)
+  const { storms, haze } = worlds[id]
+  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms, haze), roughness: 0.95 }) : groundMaterial(id, map)
   const geometry = reliefBall(map.heights)
   map.color.dispose()
   map.height.dispose()
@@ -215,8 +218,21 @@ export function planet(id: WorldId): { group: Group; ball: Mesh; veil?: Veil } {
   const air = AIR[id]
   const airSize = veil ? VEIL_SIZE + 0.005 : id === 'earth' ? 1.022 : 1.012
   if (air) ball.add(edgeGlow(air.color, air.strength, airSize), halo(air.color, air.strength, 1.2, true))
-  group.rotation.z = worlds[id].tilt
+  if (worlds[id].rings) ball.add(thinRings(worlds[id].rings))
+  group.rotation.set(0, worlds[id].lean ?? 0, worlds[id].tilt)
   return { group, ball, veil }
+}
+
+/** Taps go through these to the planet. */
+function thinRings(rings: { far: number; wide: number; color: string }[]): Group {
+  const group = new Group()
+  for (const { far, wide, color } of rings) {
+    const material = new MeshPhysicalMaterial({ color, roughness: 1, side: DoubleSide, transparent: true, opacity: 0.85, emissive: color, emissiveIntensity: 0.12 })
+    const ring = new Mesh(new RingGeometry(far - wide, far + wide, quality.light ? 96 : 160).rotateX(Math.PI / 2), material)
+    ring.raycast = () => undefined
+    group.add(ring)
+  }
+  return group
 }
 
 function cloudShell(): Mesh {

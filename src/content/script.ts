@@ -16,6 +16,7 @@ import {
   OUTCOME_LINES,
   PART_INFO,
   PUZZLE_STAR_LINES,
+  ROLL_LINES,
   ROVER_LINES,
   SHORT_LINES,
   SLING_LINES,
@@ -59,7 +60,7 @@ export const clueLine = (factId: string, { text }: Clue): Line => ({ id: `clue-$
 
 /** Every line in the game. The voice tool records these. */
 export function everyLine(): Line[] {
-  const groups = [HINT_LINES, STAR_LINES, OUTCOME_LINES, SPACE_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, ALMOST_LINES, MAP_LINES, HUNT_LINES, LAND_LINES, DIG_LINES, SLING_LINES, ROVER_LINES, BALLOON_LINES, MIRROR_LINES, PUZZLE_STAR_LINES]
+  const groups = [HINT_LINES, STAR_LINES, OUTCOME_LINES, SPACE_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, ALMOST_LINES, MAP_LINES, HUNT_LINES, LAND_LINES, DIG_LINES, SLING_LINES, ROVER_LINES, BALLOON_LINES, MIRROR_LINES, ROLL_LINES, PUZZLE_STAR_LINES]
   const lines = [
     ...Object.values(PART_INFO).flatMap((part) => ('about' in part ? [part.about] : [])),
     ...Object.values(missions).map((mission) => mission.idea),

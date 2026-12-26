@@ -6,6 +6,7 @@ import { europa } from './jupiter/europa'
 import { ganymede } from './jupiter/ganymede'
 import { io } from './jupiter/io'
 import { jupiter } from './jupiter/jupiter'
+import { uranus } from './uranus/uranus'
 
 export { latLon } from './features'
 export type { Storm } from './features'
@@ -24,8 +25,14 @@ export interface Surface {
 export interface World {
   surface(dir: Vector3): Surface
   tilt: number
+  /** For a world that lies on its side: how far its upper end is turned toward us. It starts like that up close too. */
+  lean?: number
   /** Only for planets made of gas: storms that stir the clouds around them. */
   storms?: Storm[]
+  /** How much of the stripes and swirls shows through the haze, from 0 to 1. */
+  haze?: number
+  /** Thin rings around the middle: how far out each one is, how wide, and its color. The world itself has a radius of 1. */
+  rings?: { far: number; wide: number; color: string }[]
   /** Thick clouds hide the ground until radar looks through them. */
   veiled?: boolean
 }
@@ -44,6 +51,7 @@ export type WorldId =
   | 'io'
   | 'ganymede'
   | 'callisto'
+  | 'uranus'
 
 // ---------- Sun ----------
 
@@ -510,6 +518,7 @@ export const worlds: Record<WorldId, World> = {
   io,
   ganymede,
   callisto,
+  uranus,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */
