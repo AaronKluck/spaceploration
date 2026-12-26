@@ -27,6 +27,13 @@ export const titan: Place = {
           { lat: 79, lon: 114, size: 16 },
         ],
       },
+      photo: {
+        real: 'radar',
+        note: 'Colors and names added',
+        alt: 'A map of a big dark sea on Titan with wiggly shores and islands.',
+        credit: 'NASA/JPL-Caltech/ASI/USGS',
+        page: 'https://science.nasa.gov/photojournal/titans-north/',
+      },
     },
     {
       id: 'titan-dunes',
@@ -46,6 +53,12 @@ export const titan: Place = {
           { lat: -8, lon: 40, size: 16 },
         ],
       },
+      photo: {
+        real: 'radar',
+        alt: 'Lots of long, dark lines of sand, side by side, on Titan.',
+        credit: 'NASA/JPL-Caltech/ASI',
+        page: 'https://science.nasa.gov/photojournal/titan-features-and-interactions/',
+      },
     },
     {
       id: 'titan-crater',
@@ -61,6 +74,13 @@ export const titan: Place = {
         sketch: 'M6 50a44 42 0 1 0 88 0a44 42 0 1 0 -88 0M18 50a32 30 0 1 0 64 0a32 30 0 1 0 -64 0M40 50q4 -8 10 -7q8 0 10 7q-3 8 -10 7q-8 0 -10 -7',
         where: [{ lat: 20, lon: -87, size: 16 }],
       },
+      photo: {
+        real: 'radar',
+        note: 'A piece of the giant crater',
+        alt: 'The curved edge of a giant crater on Titan, with rough hills in the middle.',
+        credit: 'NASA/JPL-Caltech/ASI',
+        page: 'https://science.nasa.gov/photojournal/circus-maximus/',
+      },
     },
     {
       id: 'titan-doom',
@@ -75,6 +95,13 @@ export const titan: Place = {
         sketch: 'M4 80L34 24L42 32L50 26L70 80zM30 40L38 46L46 38M72 78a11 6 0 1 0 22 0a11 6 0 1 0 -22 0',
         where: [{ lat: -14.6, lon: -38, size: 16 }],
       },
+      photo: {
+        real: 'model',
+        note: 'Drawn taller, colors added',
+        alt: 'A tall mountain on Titan with a deep hole right beside it.',
+        credit: 'NASA/JPL-Caltech/ASI/USGS/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/flyover-of-sotra-facula-titan/',
+      },
     },
     {
       id: 'titan-huygens',
@@ -84,6 +111,12 @@ export const titan: Place = {
       level: 'known',
       text: 'A robot named Huygens floated down here on a parachute. No other robot has ever landed so far from home!',
       source: 'https://science.nasa.gov/mission/cassini-huygens/',
+      photo: {
+        real: 'photo',
+        alt: 'The orange ground of Titan with round stones on it, seen by the robot Huygens after it landed.',
+        credit: 'NASA/JPL/ESA/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/first-color-view-of-titans-surface/',
+      },
     },
     {
       id: 'titan-wings',
@@ -93,6 +126,13 @@ export const titan: Place = {
       level: 'think',
       text: 'The air is so thick, and you are so light here, that you could fly like a bird! You just need wings on your arms, and a very warm suit.',
       source: 'https://science.nasa.gov/resource/scientist-for-a-day-option-2-titan/',
+      photo: {
+        real: 'photo',
+        note: 'The blue mist is Titan’s air',
+        alt: 'The edge of Titan at night, with layers of blue and yellow mist above it.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/twilight-haze/',
+      },
     },
   ],
   world: {

@@ -28,6 +28,13 @@ export const hyperion: Place = {
         sketch: 'M62 8Q96 20 92 54T48 94Q14 90 8 56Q22 62 32 52Q30 40 42 36Q42 22 56 22Q58 14 62 8Z',
         where: [{ lat: 5, lon: -90, size: 22 }],
       },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'The lumpy moon Hyperion with a giant crater that covers most of the side we see.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/odd-world/',
+      },
     },
     {
       id: 'hyperion-helios',
@@ -59,6 +66,12 @@ export const hyperion: Place = {
           { lat: 0, lon: 180, size: 18 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'The whole moon Hyperion: long and lumpy like a potato, and full of holes.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/farewell-to-hyperion/',
+      },
     },
     {
       id: 'hyperion-ridge',
@@ -82,6 +95,12 @@ export const hyperion: Place = {
       level: 'known',
       text: 'Hyperion is almost half empty inside, like a sponge! When a space rock hits it, the ground just gets squished.',
       source: 'https://science.nasa.gov/saturn/moons/hyperion/',
+      photo: {
+        real: 'photo',
+        alt: 'The ground of Hyperion close up. It is full of deep holes, like a sponge.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/spongy-surface/',
+      },
     },
     {
       id: 'hyperion-tumble',
@@ -91,6 +110,13 @@ export const hyperion: Place = {
       level: 'known',
       text: 'Other moons spin nicely. Hyperion tumbles all over the place, and nobody can say how it will turn next!',
       source: 'https://science.nasa.gov/saturn/moons/hyperion/',
+      photo: {
+        real: 'photos',
+        note: 'Hyperion six times',
+        alt: 'Six small pictures of Hyperion, turned a different way in each one.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/hyperion-hoopla/',
+      },
     },
   ],
   world: {

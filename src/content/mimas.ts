@@ -24,6 +24,12 @@ export const mimas: Place = {
         sketch: 'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M20 50a30 30 0 1 0 60 0a30 30 0 1 0 -60 0M38 60L50 38L62 60Z',
         where: [{ lat: -1.4, lon: -112, size: 18 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'A gigantic crater on Mimas with steep walls and a mountain in the middle.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/examining-herschel-crater/',
+      },
     },
     {
       id: 'mimas-cracks',
@@ -37,6 +43,12 @@ export const mimas: Place = {
         text: 'Find long, dark cracks in the ice.',
         sketch: 'M10 20L34 30L44 24L70 40L90 36M8 54L30 58L48 50L66 62L92 58M20 84L42 76L58 84L84 78',
         where: [{ lat: 2, lon: 66, size: 22 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'Long cracks between the craters on the other side of Mimas.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/polar-scars/',
       },
     },
     {
@@ -67,6 +79,12 @@ export const mimas: Place = {
         sketch: 'M20 64a30 30 0 1 0 60 0a30 30 0 1 0 -60 0M34 22a18 18 0 1 0 36 0a18 18 0 1 0 -36 0',
         where: [{ lat: -14, lon: 34, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'Two craters on Mimas that touch each other, like a number eight.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/farewell-to-mimas/',
+      },
     },
     {
       id: 'mimas-pacman',
@@ -76,6 +94,13 @@ export const mimas: Place = {
       level: 'known',
       text: 'A robot took a picture of the heat on Mimas, and it looks just like Pac-Man! The giant crater is the dot in its mouth.',
       source: 'https://www.jpl.nasa.gov/news/1980s-video-icon-glows-on-saturn-moon/',
+      photo: {
+        real: 'heat',
+        note: 'Yellow is warmer',
+        alt: 'A heat picture of Mimas: a yellow shape like Pac-Man, with the giant crater in front of its mouth.',
+        credit: 'NASA/JPL/GSFC/SWRI/SSI',
+        page: 'https://science.nasa.gov/photojournal/bizarre-temperatures-on-mimas/',
+      },
     },
     {
       id: 'mimas-gap',
@@ -85,6 +110,13 @@ export const mimas: Place = {
       level: 'think',
       text: 'Saturn’s rings have a big, dark gap. Scientists think Mimas could be the reason! Its gravity keeps tugging bits of ice out of there.',
       source: 'https://science.nasa.gov/resource/the-great-divide/',
+      photo: {
+        real: 'photo',
+        note: 'The line is Mimas’s shadow',
+        alt: 'The rings of Saturn with a big dark gap, and the thin shadow of Mimas across it.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/across-resplendent-rings/',
+      },
     },
   ],
   world: {

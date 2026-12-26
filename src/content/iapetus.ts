@@ -36,6 +36,13 @@ export const iapetus: Place = {
           { lat: -45, lon: -135, size: 16 },
         ],
       },
+      photo: {
+        real: 'photos',
+        note: 'Colors made stronger',
+        alt: 'The place on Iapetus where the bright ground turns into black ground, with spots of both.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/the-other-side-of-iapetus/',
+      },
     },
     {
       id: 'iapetus-ridge',
@@ -49,6 +56,12 @@ export const iapetus: Place = {
         text: 'Find a long, straight wall of mountains, like the line around a walnut.',
         sketch: 'M50 8a42 42 0 1 0 .1 0M8 54L16 44L24 52L32 42L42 52L50 42L60 52L68 42L76 52L84 44L92 54',
         where: [-150, -130, -110, -90, -70, -50, -30].map((lon) => ({ lat: 0, lon, size: 16 })),
+      },
+      photo: {
+        real: 'photo',
+        alt: 'Tall, pointy mountains in a long row on the dark side of Iapetus.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/the-himalayas-of-iapetus/',
       },
     },
     {
@@ -64,6 +77,13 @@ export const iapetus: Place = {
         sketch: 'M6 54a29 29 0 1 0 58 0a29 29 0 1 0 -58 0M56 32a25 25 0 1 1 4 42',
         where: [{ lat: -42, lon: 108, size: 22 }],
       },
+      photo: {
+        real: 'photos',
+        note: 'Colors made stronger',
+        alt: 'A giant round crater on Iapetus that covers a piece of an older one beside it.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/the-other-side-of-iapetus/',
+      },
     },
     {
       id: 'iapetus-stains',
@@ -78,6 +98,12 @@ export const iapetus: Place = {
         sketch: 'M10 34a18 18 0 1 0 36 0a18 18 0 1 0 -36 0M54 58a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M20 34h16M22 39h12M26 29h8M64 58h20M66 64h16M68 52h12',
         where: [{ lat: 10, lon: 42, size: 20 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'White, icy ground on Iapetus with craters that are pitch black at the bottom.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/inky-stains-on-a-frozen-moon/',
+      },
     },
     {
       id: 'iapetus-dust',
@@ -87,6 +113,13 @@ export const iapetus: Place = {
       level: 'think',
       text: 'Scientists think this dust could come from another moon, named Phoebe. Iapetus drives through it, like a car through a cloud of bugs!',
       source: 'https://science.nasa.gov/saturn/moons/iapetus/',
+      photo: {
+        real: 'photos',
+        note: 'This is Phoebe',
+        alt: 'The lumpy gray moon Phoebe, full of craters, half in the dark.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/the-face-of-phoebe/',
+      },
     },
     {
       id: 'iapetus-fallen-ring',
@@ -96,6 +129,13 @@ export const iapetus: Place = {
       level: 'think',
       text: 'How did the wall get here? Maybe Iapetus once had a ring of its own, and it fell down! Nobody knows for sure.',
       source: 'https://science.nasa.gov/saturn/moons/iapetus/',
+      photo: {
+        real: 'photos',
+        note: 'See the thin line around it?',
+        alt: 'The moon Iapetus with a white top, a dark middle, and a thin ridge that runs around it like a belt.',
+        credit: 'NASA/JPL/Space Science Institute',
+        page: 'https://science.nasa.gov/photojournal/encountering-iapetus/',
+      },
     },
   ],
   world: {

@@ -9,7 +9,23 @@ const facts = Object.values(places).flatMap((place: Sight) => place.facts)
 const withPhoto = facts.filter((f): f is Fact & { photo: Photo } => !!f.photo)
 
 /** Facts of the photo mission without a good real picture. Say why. */
-const MISSING: string[] = []
+const MISSING = [
+  // No official picture says which row of craters is Tintagil.
+  'mimas-chain',
+  // Hyperion tumbles, so it has no official map, and no official picture says where these two are.
+  'hyperion-helios',
+  'hyperion-ridge',
+  // It was dark there when Voyager 2 flew by.
+  'miranda-dark',
+  // On the very edge in every picture: a bright smudge, not a crater.
+  'ariel-laica',
+  // Voyager 2 was too far away. All three are too blurry to see.
+  'umbriel-wokolo',
+  'umbriel-pair',
+  'oberon-canyon',
+  // It was dark there when Voyager 2 flew by.
+  'oberon-dark-half',
+]
 
 it('has a photo for every fact in the photo mission, or lists it as missing', () => {
   expect(facts.filter((f) => f.clue && !f.photo).map((f) => f.id)).toEqual(MISSING)

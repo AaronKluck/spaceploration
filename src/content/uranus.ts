@@ -24,6 +24,13 @@ export const uranus: Sight = {
         sketch: 'M50 50V8M50 50L78 18M50 50L92 44M50 50L84 78M50 50V92M50 50L18 80M50 50L8 46M50 50L20 18M64 12l4 -6M88 28l7 -3M92 62l6 3M68 88l4 7M32 90l-4 6M10 64l-6 3M10 28l-6 -4M34 12l-3 -7',
         where: [{ lat: -24, lon: 42, size: 17 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'The blue planet Uranus with a white, glowing patch of light on it.',
+        credit: 'ESA/Hubble & NASA, L. Lamy/Observatoire de Paris',
+        page: 'https://science.nasa.gov/missions/hubble/hubble-spots-auroras-on-uranus/',
+        terms: 'https://esahubble.org/copyright/',
+      },
     },
     {
       id: 'uranus-dark-spot',
@@ -38,6 +45,13 @@ export const uranus: Sight = {
         text: 'Find a dark blue spot in the clouds. It looks like a giant eye!',
         sketch: 'M6 50Q50 14 94 50Q50 86 6 50zM24 50Q50 30 76 50Q50 70 24 50zM14 26Q50 -2 86 26',
         where: [{ lat: 27, lon: 118, size: 17 }],
+      },
+      photo: {
+        real: 'photo',
+        note: 'The spot is in the white box',
+        alt: 'Uranus with blue stripes, and a small dark spot inside a white box.',
+        credit: 'NASA, ESA, L. Sromovsky, P. Fry, H. Hammel, K. Rages',
+        page: 'https://science.nasa.gov/missions/hubble/hubble-discovers-dark-cloud-in-the-atmosphere-of-uranus/',
       },
     },
     {
@@ -54,6 +68,12 @@ export const uranus: Sight = {
         sketch: 'M22 62Q8 60 12 46Q16 34 30 38Q36 20 54 26Q66 16 76 32Q92 34 88 50Q86 62 70 60zM6 84Q14 76 26 84Q14 92 6 84zM66 84Q78 74 92 84Q78 94 66 84z',
         where: [{ lat: 32, lon: -20, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Uranus in 2014 with bright white storm clouds on its blue stripes.',
+        credit: 'NASA, ESA, STScI',
+        page: 'https://science.nasa.gov/missions/hubble/hubble-monitors-changing-weather-and-seasons-at-jupiter-and-uranus/',
+      },
     },
     {
       id: 'uranus-hat',
@@ -69,6 +89,12 @@ export const uranus: Sight = {
         sketch: 'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M60 9.2Q46 50 60 90.8M68 12Q56 50 68 88',
         where: [{ lat: 90, lon: 0, size: 24 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Uranus in 2022 with a big, white patch of haze over its pole, like a hat.',
+        credit: 'NASA, ESA, STScI',
+        page: 'https://science.nasa.gov/missions/hubble/hubble-monitors-changing-weather-and-seasons-at-jupiter-and-uranus/',
+      },
     },
     {
       id: 'uranus-side',
@@ -78,6 +104,13 @@ export const uranus: Sight = {
       level: 'think',
       text: 'Other planets spin like tops, but Uranus rolls like a ball! Something as big as Earth may have crashed into it and tipped it over.',
       source: 'https://science.nasa.gov/uranus/facts/',
+      photo: {
+        real: 'photo',
+        note: 'Not its real colors',
+        alt: 'Uranus with its rings standing up around it, and little moons beside them.',
+        credit: 'NASA/JPL/STScI',
+        page: 'https://science.nasa.gov/photojournal/pj-hubble-finds-many-bright-clouds-on-uranus/',
+      },
     },
     {
       id: 'uranus-smell',
@@ -96,6 +129,13 @@ export const uranus: Sight = {
       level: 'known',
       text: 'Only one robot has ever been here! Its name is Voyager 2. It flew right past in 1986, and it is still flying!',
       source: 'https://science.nasa.gov/uranus/exploration/',
+      photo: {
+        real: 'photo',
+        note: 'Voyager 2 looks back',
+        alt: 'A thin, pale blue sickle in the dark: Uranus, seen by the robot Voyager 2 as it flew away.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/uranus-final-image/',
+      },
     },
   ],
   puzzle: {

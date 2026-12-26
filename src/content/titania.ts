@@ -28,6 +28,12 @@ export const titania: Place = {
           { lat: -57, lon: 14, size: 14 },
         ],
       },
+      photo: {
+        real: 'photos',
+        alt: 'A long canyon with bright walls across Titania.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/titania-highest-resolution-voyager-picture/',
+      },
     },
     {
       id: 'titania-ursula',
@@ -41,6 +47,12 @@ export const titania: Place = {
         text: 'Find a bright splat, right beside a crack in the ground.',
         sketch: 'M44 50a18 18 0 1 0 36 0a18 18 0 1 0 -36 0M62 24V6M62 76V94M86 50H97M80 32L92 20M80 68L92 80M46 34L38 22M46 66L38 78M22 4L16 30L24 52L14 74L20 96M10 6L4 32L12 52L3 74L8 96',
         where: [{ lat: -14, lon: 50, size: 15 }],
+      },
+      photo: {
+        real: 'photos',
+        alt: 'A crater near the edge of Titania, with a deep crack right beside it.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/titania-highest-resolution-voyager-picture/',
       },
     },
     {
@@ -57,6 +69,12 @@ export const titania: Place = {
         sketch: 'M4 56a46 34 0 1 0 92 0a46 34 0 1 0 -92 0M16 58a34 23 0 1 0 68 0a34 23 0 1 0 -68 0M36 64L50 38L64 64zM46 46L51 50L55 46',
         where: [{ lat: -16, lon: -75, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'A giant round crater on Titania with a mountain in the middle.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/titania-highest-resolution-voyager-picture/',
+      },
     },
     {
       id: 'titania-cliff',
@@ -71,6 +89,12 @@ export const titania: Place = {
         text: 'Find a long, bright cliff, like one giant step in the ground.',
         sketch: 'M30 4L38 30L32 52L44 74L40 96M30 4L48 10L56 36L50 58L62 78L58 98L40 96M38 30L56 36M32 52L50 58M44 74L62 78',
         where: [{ lat: -21, lon: 21, size: 13 }],
+      },
+      photo: {
+        real: 'photos',
+        alt: 'A long, bright cliff near the edge of Titania.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/titania-highest-resolution-voyager-picture/',
       },
     },
     {

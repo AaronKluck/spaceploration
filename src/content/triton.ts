@@ -24,6 +24,12 @@ export const triton: Place = {
           'M6 50a44 44 0 1 0 88 0a44 44 0 1 0 -88 0M24 20L34 36L20 48L8 44M34 36L52 34L62 12M52 34L64 48L86 34M64 48L58 66L36 66L20 48M58 66L72 82M36 66L30 86M64 48L92 60',
         where: [{ lat: 18, lon: -28, size: 24 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Bumpy ground on Triton with round dents and ridges, like the skin of a melon.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/triton-high-resolution-view-of-northern-hemisphere/',
+      },
     },
     {
       id: 'triton-plumes',
@@ -42,6 +48,12 @@ export const triton: Place = {
           { lat: -52, lon: -36, size: 18 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Long, dark smudges on the bright ice of Triton.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/triton-south-polar-terrain/',
+      },
     },
     {
       id: 'triton-lake',
@@ -55,6 +67,12 @@ export const triton: Place = {
         text: 'Find a flat, round, white lake with steps around it.',
         sketch: 'M6 50q2 -40 44 -42q46 4 44 42q-4 42 -46 42q-40 -4 -42 -42M20 50q2 -28 30 -29q30 2 30 29q-2 28 -31 28q-27 -2 -29 -28M38 46h14M50 58h14',
         where: [{ lat: 28, lon: 24, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'A flat, round plain on Triton with steps around its edge and one small crater.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/complex-geologic-history-of-triton/',
       },
     },
     {
@@ -75,6 +93,12 @@ export const triton: Place = {
           { lat: 27, lon: 84, size: 13 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'A long valley on Triton with a thin ridge down its middle.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/triton-faults/',
+      },
     },
     {
       id: 'triton-backward',
@@ -84,6 +108,13 @@ export const triton: Place = {
       level: 'think',
       text: 'Triton goes around the wrong way! Maybe it used to fly around the Sun, all alone, until Neptune caught it.',
       source: 'https://science.nasa.gov/neptune/moons/triton/',
+      photo: {
+        real: 'photo',
+        note: 'Big Neptune and little Triton',
+        alt: 'Two thin sickles in the dark: a big one is Neptune, and a tiny one is Triton.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/crescents-of-neptune-and-triton/',
+      },
     },
     {
       id: 'triton-unseen',
@@ -93,6 +124,13 @@ export const triton: Place = {
       level: 'known',
       text: 'Nobody knows what this side looks like up close! Only one robot ever flew by, and it could not see everything.',
       source: 'https://www.jpl.nasa.gov/news/proposed-nasa-mission-would-visit-neptunes-curious-moon-triton/',
+      photo: {
+        real: 'photos',
+        note: 'The part we do know',
+        alt: 'A part of the moon Triton with pink ice and green ground. The rest is missing.',
+        credit: 'NASA/JPL/USGS',
+        page: 'https://science.nasa.gov/photojournal/global-color-mosaic-of-triton/',
+      },
     },
   ],
   world: {

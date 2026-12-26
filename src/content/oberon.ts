@@ -27,6 +27,12 @@ export const oberon: Place = {
           { lat: -58, lon: 112, size: 16 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Two craters on Oberon with dark bottoms, and bright ground splashed all around them.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/oberon-at-voyager-closest-approach/',
+      },
     },
     {
       id: 'oberon-mountain',
@@ -42,6 +48,13 @@ export const oberon: Place = {
         text: 'Find a super tall mountain with a white top, standing all alone.',
         sketch: 'M6 84L42 22L50 14L60 24L94 84zM34 38L44 44L50 36L58 44L68 38',
         where: [{ lat: -28, lon: -112, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        note: 'It sticks out at the edge',
+        alt: 'The edge of Oberon in front of black space, with one tall mountain that sticks out.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/oberon-at-voyager-closest-approach/',
       },
     },
     {
@@ -84,6 +97,12 @@ export const oberon: Place = {
       level: 'known',
       text: 'Oberon is a little bit red! It is the reddest of the big moons of Uranus.',
       source: 'https://en.wikipedia.org/wiki/Oberon_(moon)',
+      photo: {
+        real: 'photo',
+        alt: 'The whole moon Oberon, a little bit red, with bright and dark craters.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/oberon-at-voyager-closest-approach/',
+      },
     },
   ],
   world: {
