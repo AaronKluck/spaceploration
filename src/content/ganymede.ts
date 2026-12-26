@@ -104,12 +104,14 @@ export const ganymede: Place = {
     intro: 'There could be a giant ocean deep under Ganymede! Dig up some ice to find out more.',
     treasure: ICE,
     twists: ['tough'],
+    icy: true,
     reward: ICE_RADAR,
     rewardName: 'Ice radar',
     steps: [
       'The ice goes down for miles and miles. We can not dig that deep!',
       'But radar can look under the ground without digging.',
       'A real robot named Juice is on its way to Jupiter right now. It has a radar, to look under the ice!',
+      'Now you have a radar too! It can help you find things when you dig.',
     ],
     // Launched in 2023, and gets there in 2031.
     source: 'https://www.esa.int/Science_Exploration/Space_Science/Juice/Juice_factsheet',

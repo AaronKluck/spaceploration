@@ -98,6 +98,8 @@ export const callisto: Place = {
     intro: 'Callisto is made of rock and ice. Dig up the ice, and we can use it to build a base!',
     treasure: ICE,
     twists: ['boom'],
+    // The first few miles down are mostly ice: https://www.jpl.nasa.gov/news/galileo-returns-new-insights-into-callisto-and-europa/
+    icy: true,
     reward: MOON_BASE,
     rewardName: 'Moon base',
     steps: [

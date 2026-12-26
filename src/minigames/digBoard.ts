@@ -8,6 +8,8 @@ export const ROWS = 4
 export const GAS_DRAIN = 2
 /** How many holes one whoosh can fill. */
 const MOST_FILLED = 3
+/** How many columns the ice radar looks under. */
+export const RADAR_WIDTH = 3
 
 export interface Cell {
   col: number
@@ -19,6 +21,8 @@ export interface Cell {
   scanned: boolean
   /** Tough rock that was hit once. */
   cracked: boolean
+  /** The ice radar saw what is inside. */
+  looked: boolean
 }
 
 export type Board = Cell[][]
@@ -26,7 +30,7 @@ export type Board = Cell[][]
 /** Row 0 is the surface. */
 export const emptyBoard = (): Board =>
   Array.from({ length: ROWS }, (_, row) =>
-    Array.from({ length: COLS }, (_, col) => ({ col, row, treasure: false, open: false, kind: 'plain', scanned: false, cracked: false })),
+    Array.from({ length: COLS }, (_, col) => ({ col, row, treasure: false, open: false, kind: 'plain', scanned: false, cracked: false, looked: false })),
   )
 
 /** The blocks on the four sides. */
@@ -73,3 +77,12 @@ export function whoosh(board: Board, vent: Cell): Cell[] {
   for (const c of filled) Object.assign(c, { open: false, kind: 'plain' })
   return filled
 }
+
+/** The blocks in some columns side by side, from the surface down. Near an edge they shift over, so they all fit. */
+export function strip(board: Board, middle: number, width: number): Cell[] {
+  const first = Math.min(Math.max(0, middle - Math.floor(width / 2)), COLS - width)
+  return board.flatMap((row) => row.slice(first, first + width))
+}
+
+/** The robot melts through any block with one try. Gas just leaks out. Boom boxes go off instead, so use `blast` for those. */
+export const melt = (c: Cell): void => openUp(c)

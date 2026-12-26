@@ -23,8 +23,11 @@ export class DigPanel {
     this.ui = el('div', { class: 'screen dig' }, back, this.tools)
   }
 
-  showFound(found: number, total: number): void {
-    this.found.replaceChildren(...marks(found, total, 'got'))
+  /** One group of marks for each part of the dig. */
+  showFound(found: number, total: number, parts: number): void {
+    const each = total / parts
+    const groups = Array.from({ length: parts }, (_, i) => el('span', {}, ...marks(found - i * each, each, 'got')))
+    this.found.replaceChildren(...groups)
     this.found.setAttribute('aria-label', `Found ${found} of ${total}: ${this.rules.treasure.name}`)
   }
 
@@ -32,6 +35,10 @@ export class DigPanel {
     this.battery.replaceChildren(...marks(left, total, 'full'))
     this.battery.classList.toggle('low', left <= LOW)
     this.battery.setAttribute('aria-label', `Battery: ${left} of ${total}`)
+  }
+
+  addButtons(buttons: HTMLElement): void {
+    this.tools.prepend(buttons)
   }
 
   offerRetry(retry: () => void): void {

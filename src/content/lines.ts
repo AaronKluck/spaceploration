@@ -199,6 +199,14 @@ export const DIG_LINES = {
   gas: line('dig-gas', 'Careful! Blocks that puff gas drain your battery. Dig around those!'),
   whoosh: line('dig-whoosh', 'Whoosh! The gas drained your battery and blew dirt back in!'),
   empty: line('dig-empty', 'Uh-oh! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!'),
+  parts: line('dig-parts', 'This is a big dig, with two parts! First clear this one, and then the one below it.'),
+  deeper: line('dig-deeper', 'Wow, there is even more, deeper down! Keep going!'),
+  radar: line('dig-radar', 'Your ice radar can help here! Press its button, then tap a spot. It shows what is hiding under there!'),
+  robot: line('dig-robot', 'Your ice-melting robot can help here! Press its button, then tap a spot. It melts all the way down, and uses no battery!'),
+  aim: line('dig-aim', 'Now tap a spot!'),
+  radarFound: line('dig-radar-found', 'Look, it is glowing! There is treasure in there!'),
+  radarNothing: line('dig-radar-nothing', 'No treasure there! Now you know where not to dig.'),
+  robotLeft: line('dig-robot-left', 'The battery is empty! But your robot can still help!'),
 } satisfies Record<string, Line>
 
 /** For puzzles that can be won again in a harder way. */

@@ -49,6 +49,11 @@ export class DigEffects {
     this.puffs.burst(at, 12, 2.4, 0.2, [color, '#ffffff'], 0.9)
   }
 
+  /** Ice that melted away. */
+  steam(at: Vector3): void {
+    this.puffs.burst(at.setZ(0.5), 5, 1.4, 0.5, GAS, 0.9)
+  }
+
   /** The drill gives up. */
   fizzle(): void {
     this.puffs.burst(this.home, 14, 2, 0.5, ['#5a5560', '#8a8590'], 1.2)

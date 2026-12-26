@@ -1,22 +1,24 @@
 import { Fog, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { DIG_LINES } from '../content/lines'
-import type { DigRules, DigTwist, Place } from '../content/place'
+import type { DigRules, Place } from '../content/place'
 import { jumpsFromEarth } from '../content/places'
-import { puzzleLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { quality } from '../core/quality'
 import { play } from '../core/sound'
-import { isShowing, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { isShowing, quiet, say, type Line } from '../narration/narrator'
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { explorer } from '../world/props'
 import { sceneIn } from '../world/sky'
-import { blast, buried, COLS, GAS_DRAIN, hit, lights, reachable, touching, whoosh, type Cell } from './digBoard'
-import { deal } from './digDeal'
+import { blast, buried, COLS, GAS_DRAIN, hit, melt, reachable, whoosh, type Cell } from './digBoard'
+import { deal, levelAt } from './digDeal'
 import { DigEffects } from './digEffects'
+import { introduce } from './digLessons'
 import { DigPanel } from './digPanel'
 import { surroundings, TOP } from './digScenery'
 import { DigStage, placeOf } from './digStage'
+import { toolsFor, type ToolKind } from './digToolRules'
+import { DigTools } from './digTools'
 import { givePrize } from './prize'
 
 /** After this many tries, one treasure sparkles from the start. */
@@ -24,17 +26,6 @@ const HINT_AFTER = 2
 /** Seconds from tapping a boom box to the bang, and from one bang to the next box. */
 const FUSE = 0.9
 const NEXT_FUSE = 0.3
-
-interface Lesson {
-  about: 'lights' | DigTwist
-  line: Line
-}
-/** Tough rock is not here: he hears about it when he first hits it. */
-const LESSONS: Lesson[] = [
-  { about: 'lights', line: DIG_LINES.lights },
-  { about: 'boom', line: DIG_LINES.boomBoxes },
-  { about: 'gas', line: DIG_LINES.gas },
-]
 
 /** Work out where the treasure is from the lights, and dig it all up before the battery runs out. */
 export function digScreen(place: Place, rules: DigRules): Screen {
@@ -53,29 +44,35 @@ export function digScreen(place: Place, rules: DigRules): Screen {
 
   let misses = 0
   const jumps = jumpsFromEarth(id)
+  const { boards } = levelAt(jumps)
+  /** Which board of this dig he is on. */
+  let part = 0
   let round = deal(rules.twists, jumps)
   let battery = round.battery
-  let state: 'digging' | 'won' | 'lost' = 'digging'
+  let state: 'digging' | 'moving' | 'won' | 'lost' = 'digging'
   let clock = 0
-  let hintCell: Cell | undefined
   /** Boom boxes about to go off, and how many seconds they have left. */
   const fuses = new Map<Cell, number>()
   const told = new Set<Line>()
+  let toldAboutRobot = false
   /** The kinds of block he has already tapped. */
   const met = new Set<Cell['kind']>()
 
   const stage = new DigStage(scene, world, rules.treasure, round.board)
   const effects = new DigEffects(scene, buddy)
   const panel = new DigPanel(place, rules)
+  const tools = new DigTools(toolsFor(rules, save.earned), scene, { aim: () => sayOnce(DIG_LINES.aim), reach: useTool, done: tellResult })
+  if (tools.kinds.length) panel.addButtons(tools.ui)
   showCounts()
 
   function showCounts(): void {
-    panel.showFound(round.treasures - buried(round.board).length, round.treasures)
+    panel.showFound((part + 1) * round.treasures - buried(round.board).length, boards * round.treasures, boards)
     panel.showBattery(Math.max(0, battery), round.battery)
   }
 
   function dig(cell: Cell): void {
-    if (state !== 'digging' || battery <= 0 || fuses.has(cell)) return
+    if (state !== 'digging' || tools.working || fuses.has(cell)) return
+    if (battery <= 0) return remindOfRobot()
     if (!reachable(round.board, cell)) return refuse(cell)
     battery--
     met.add(cell.kind)
@@ -107,7 +104,6 @@ export function digScreen(place: Place, rules: DigRules): Screen {
   function breakBlock(cell: Cell, pieces = 7): void {
     effects.throwRocks(placeOf(cell), stage.clear(cell), pieces)
     effects.dust(placeOf(cell), pieces, world.layers[cell.row])
-    if (cell === hintCell) hintCell = undefined
     if (!cell.treasure) return
     play('sparkle')
     effects.glitter(placeOf(cell), rules.treasure.color)
@@ -147,11 +143,58 @@ export function digScreen(place: Place, rules: DigRules): Screen {
     showCounts()
   }
 
+  /** The radar shows what is in a block. The robot melts right through it. */
+  function useTool(kind: ToolKind, cell: Cell): void {
+    if (cell.open) return
+    if (kind === 'radar') return look(cell)
+    if (cell.kind === 'boom') return explode(cell)
+    melt(cell)
+    play('puff')
+    breakBlock(cell, 3)
+    effects.steam(placeOf(cell))
+    showCounts()
+  }
+
+  function look(cell: Cell): void {
+    const isNew = !cell.looked
+    cell.looked = true
+    if (!isNew || !cell.treasure) return
+    play('ping')
+    stage.glow(cell)
+  }
+
+  function tellResult(kind: ToolKind, cells: Cell[]): void {
+    if (kind === 'radar') say(cells.some((c) => c.treasure && !c.open) ? DIG_LINES.radarFound : DIG_LINES.radarNothing)
+  }
+
+  /** Without battery he can not dig, but the robot still works. */
+  function remindOfRobot(): void {
+    tools.nudge('robot')
+    if (!isShowing(DIG_LINES.robotLeft)) say(DIG_LINES.robotLeft)
+  }
+
   /** The round ends when nothing is left to find, or to dig with. */
   function checkEnd(): void {
-    if (state !== 'digging' || fuses.size) return
-    if (!buried(round.board).length) win()
-    else if (battery <= 0) lose()
+    if (state !== 'digging' || fuses.size || tools.working) return
+    if (!buried(round.board).length) finishBoard()
+    else if (battery <= 0 && !tools.has('robot')) lose()
+    else if (battery <= 0 && !toldAboutRobot) {
+      toldAboutRobot = true
+      remindOfRobot()
+    }
+  }
+
+  function finishBoard(): void {
+    if (part + 1 === boards) return win()
+    state = 'moving'
+    later(1300, goDeeper)
+  }
+
+  /** The next part of a big dig. */
+  function goDeeper(): void {
+    part++
+    nextBoard()
+    say(DIG_LINES.deeper)
   }
 
   function win(): void {
@@ -175,18 +218,24 @@ export function digScreen(place: Place, rules: DigRules): Screen {
     later(1200, () => panel.offerRetry(startOver))
   }
 
-  /** A new board, with more battery than last time. */
+  /** Back to the first part, with every tool, and more battery than last time. */
   function startOver(): void {
+    part = 0
+    effects.fainted = false
+    tools.giveBack()
+    quiet()
+    nextBoard()
+    if (misses >= HINT_AFTER) say(DIG_LINES.hint)
+  }
+
+  function nextBoard(): void {
     round = deal(rules.twists, jumps, misses)
     battery = round.battery
     state = 'digging'
-    effects.fainted = false
-    stage.lay(round.board)
+    toldAboutRobot = false
+    stage.lay(round.board, true)
+    if (misses >= HINT_AFTER) look(buried(round.board)[0])
     showCounts()
-    quiet()
-    if (misses < HINT_AFTER) return
-    hintCell = buried(round.board)[0]
-    say(DIG_LINES.hint)
   }
 
   function sayOnce(line: Line): void {
@@ -194,34 +243,7 @@ export function digScreen(place: Place, rules: DigRules): Screen {
     told.add(line)
   }
 
-  /** The welcome. The first time he digs here, it also explains the lights and the twists, one by one. */
-  function introduce(): void {
-    say(puzzleLines(place)!.intro)
-    if (save.earned.includes(rules.reward)) return
-    let wait = speakingTime(rules.intro)
-    for (const { about, line } of LESSONS) {
-      if (about !== 'lights' && !rules.twists?.includes(about)) continue
-      later(wait, () => teach(about, line))
-      wait += speakingTime(line.text)
-    }
-  }
-
-  /** Explains one thing, unless he already found out by himself. */
-  function teach(about: Lesson['about'], line: Line): void {
-    if (state !== 'digging' || (about !== 'lights' && met.has(about))) return
-    say(line)
-    if (about === 'lights') showLights()
-    else stage.wiggle(round.board.flat().filter((c) => c.kind === about), 0.8)
-  }
-
-  /** Shakes a block that has a light, then the blocks that touch it. */
-  function showLights(): void {
-    const example = round.board.flat().find((c) => c.scanned && !c.open && lights(round.board, c) === 1)
-    if (!example) return
-    stage.wiggle([example], 0.8)
-    later(2000, () => stage.wiggle(touching(round.board, example), 0.8))
-  }
-  later(500, introduce)
+  later(500, () => introduce({ place, rules, stage, tools, met, round: () => round, isDigging: () => state === 'digging' }))
 
   function puffGas(dt: number): void {
     for (const c of round.board.flat()) if (c.kind === 'gas' && !c.open && Math.random() < dt * 4) effects.wisp(placeOf(c))
@@ -232,16 +254,19 @@ export function digScreen(place: Place, rules: DigRules): Screen {
     camera,
     ui: panel.ui,
     tap(ray) {
+      const col = stage.columnAt(ray)
+      if (tools.aiming && state === 'digging' && col !== undefined) return tools.use(round.board, col)
       const cell = stage.tapped(ray)
-      if (cell) dig(cell)
+      if (cell && !tools.aiming) dig(cell)
     },
     update(dt) {
       clock += dt
       burnFuses(dt)
+      tools.update(dt)
       checkEnd()
       puffGas(dt)
-      stage.update(dt, (c) => (fuses.has(c) ? 30 : c === hintCell ? 7 : 0))
-      if (hintCell && Math.random() < dt * 8) effects.twinkle(placeOf(hintCell), rules.treasure.color)
+      stage.update(dt, (c) => (fuses.has(c) ? 30 : 0))
+      for (const c of stage.glowing) if (Math.random() < dt * 4) effects.twinkle(placeOf(c), rules.treasure.color)
       effects.update(dt, state === 'won' ? Math.abs(Math.sin(clock * 5)) * 0.5 : 0)
       if (stage.moving || effects.moving) sun.shadow.needsUpdate = true
       const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
