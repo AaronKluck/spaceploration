@@ -114,14 +114,16 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 - A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors and the balloon ride have them. The others still have one way to play.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
+- **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
+- In a long run, losing costs the level he is on, or one level more at most. It never sends him back to the start.
 - The save keeps his best for each place. A prize from before there were stars counts as one star. See `src/minigames/puzzleStars.ts`.
 
 **The planet supplies, the minigame plays.** Each place has one file in `src/content/` with its ground, sky, air, gravity, soil layers, buried treasure and facts. Minigames read that file and never ask which planet they are on. So a new planet works in every minigame right away, and a better minigame improves every planet.
 
 **Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses.
 
-In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. On top of that, digging has three twists, picked with `puzzle.twists` in the place file:
+In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. **Digging has no stars, because it is on so many worlds.** Like landing, it gets harder with every jump from Earth: more treasure, and more of it only shows up by combining the lights of two or more blocks (`LEVELS` in `src/minigames/digDeal.ts`). The spare battery stays the same. On top of that, digging has three twists, picked with `puzzle.twists` in the place file:
 
 | Twist | What happens | Good for |
 |---|---|---|

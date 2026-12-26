@@ -15,6 +15,20 @@ export function workOut(board: Board, total: number): Set<Cell> {
   return treasure
 }
 
+/** Every treasure that a single block with lights gives away, without combining it with another one. */
+export function plainToSee(board: Board): Set<Cell> {
+  const cells = board.flat()
+  const found = cells.filter((c) => c.treasure && c.open)
+  const empty = cells.filter((c) => c.scanned || c.kind === 'boom' || c.kind === 'gas')
+  return new Set(
+    cells.filter((c) => c.scanned).flatMap((clue) => {
+      const treasure = new Set(found)
+      readClue(board, clue, treasure, new Set(empty))
+      return [...treasure]
+    }),
+  )
+}
+
 /** Looks at one block with lights. Either its lights are all explained, or only the right number of places are left. */
 function readClue(board: Board, clue: Cell, treasure: Set<Cell>, empty: Set<Cell>): void {
   const sides = touching(board, clue)

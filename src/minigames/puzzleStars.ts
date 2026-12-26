@@ -3,6 +3,9 @@ import { save, store } from '../save/save'
 
 /** Every puzzle can be won again in a harder way, for more stars. One star earns the prize, and the rest are for fun. */
 
+/** How many levels he has to finish in a row for two stars and for three, in every puzzle. One star stays short: two or three. */
+export const LEVELS_FOR = { 2: 5, 3: 7 } as const
+
 /** How many stars there are to win. */
 export const mostStarsAt = (id: PlaceId): number => (places[id] as Sight).puzzle?.levels?.length ?? 1
 
