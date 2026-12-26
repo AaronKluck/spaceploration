@@ -4,13 +4,13 @@ import { creasesOf, fold, isSolved, landing, luck, sameCell, solutions, TRIES, t
 export interface Deal {
   sheet: Sheet
   /** Folds he gets for one try. It never works with fewer. */
-  folds: number
+  folds: SpaceMap['folds']
   /** One way that works. */
   answer: Crease[]
 }
 
-/** Folding at random may work this often, at most. One fold can only go so many ways. */
-const LUCK = { 1: 0.17, 2: 0.045, 3: 0.012 } as const
+/** Folding at random may work this often, at most. */
+const LUCK = { 2: 0.045, 3: 0.012 } as const
 
 type Random = () => number
 const pick = <T>(list: T[], random: Random): T => list[Math.floor(random() * list.length)]
@@ -40,7 +40,7 @@ export function draft(map: SpaceMap, random: Random = Math.random): Deal | undef
 
 /** Folds an empty sheet first. Everything that ends up in one square is a good spot for stars that belong together. */
 function scatter(map: SpaceMap, random: Random): Deal | undefined {
-  const { size, folds, gold, blue = 0, holes = 0, bothWays } = map
+  const { size, folds, gold, blue = 0, holes = 0 } = map
   const empty: Sheet = { left: 0, right: size, top: 0, bottom: size, stars: [], holes: [] }
   const answer: Crease[] = []
   let last = empty
@@ -49,7 +49,7 @@ function scatter(map: SpaceMap, random: Random): Deal | undefined {
     answer.push(crease)
     last = fold(last, crease)
   }
-  if (bothWays && goesOneWay(answer)) return undefined
+  if (goesOneWay(answer)) return undefined
   const cells = Array.from({ length: size * size }, (_, i): Cell => ({ col: i % size, row: Math.floor(i / size) }))
   const ends = cells.map((cell) => endOf(empty, answer, cell))
   const meetingAt = (end: Cell) => cells.filter((_, i) => sameCell(ends[i], end))
@@ -63,7 +63,7 @@ function scatter(map: SpaceMap, random: Random): Deal | undefined {
     if (!blueEnd) return undefined
     stars.push(...starsAt(blueEnd, blue, 'blue'))
   }
-  if (bothWays && !needsBothWays(stars)) return undefined
+  if (!needsBothWays(stars)) return undefined
   const sheet = { ...empty, stars }
   const free = shuffle(cells.filter((cell) => !stars.some((s) => sameCell(s, cell))), random)
   // Holes go where the answer stays safe.
@@ -76,6 +76,7 @@ function scatter(map: SpaceMap, random: Random): Deal | undefined {
   return { sheet, folds, answer }
 }
 
+/** Folding twice in the same direction is too easy, so he always needs both. */
 const goesOneWay = (creases: Crease[]): boolean => creases.every(({ along }) => along === creases[0].along)
 
 /** Sideways folds never change a row, and the others never change a column. So stars that belong together must be apart in both. */
@@ -98,7 +99,7 @@ function works(sheet: Sheet, creases: Crease[]): boolean {
 
 function isFair({ sheet, folds }: Deal, { holes, tricky }: SpaceMap): boolean {
   if (tricky !== undefined && temptingShare(sheet, folds) > tricky) return false
-  if (solutions(sheet, folds - 1).length || luck(sheet, folds) > LUCK[folds as 1 | 2 | 3]) return false
+  if (solutions(sheet, folds - 1).length || luck(sheet, folds) > LUCK[folds]) return false
   return !holes || holesMatter(sheet, folds)
 }
 

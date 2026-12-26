@@ -23,18 +23,17 @@ describe.each(levels.map((maps, i) => ({ stars: i + 1, maps })))('folding space,
   it('is always won by thinking', () => expect(winsRun(thinker)).toBe(1))
   it('is lost by pressing anything', () => expect(winsRun(guesser)).toBeLessThan(0.02))
   it('is often lost by only looking one fold ahead, and more often for more stars', () => {
-    expect(winsRun(oneAhead)).toBeGreaterThan(stars === 1 ? 0.15 : 0)
-    expect(winsRun(oneAhead)).toBeLessThan({ 1: 0.65, 2: 0.3, 3: 0.15 }[stars]!)
+    expect(winsRun(oneAhead)).toBeGreaterThan(stars === 1 ? 0.01 : 0)
+    expect(winsRun(oneAhead)).toBeLessThan({ 1: 0.2, 2: 0.1, 3: 0.05 }[stars]!)
   })
 
-  it('is often lost by always folding halfway between two stars', () => {
-    if (stars > 1) expect(winsRun(liner)).toBeLessThan({ 2: 0.4, 3: 0.2 }[stars]!)
-  })
-  it('can never be solved by folding in only one direction, after the first star', () => {
+  it('is often lost by always folding halfway between two stars', () => expect(winsRun(liner)).toBeLessThan({ 1: 0.8, 2: 0.4, 3: 0.2 }[stars]!))
+  it('can never be solved by folding in only one direction', () => {
     const isOneWay = (way: Crease[]) => way.every(({ along }) => along === way[0].along)
     const easy = deals.flat().filter(({ sheet, folds }) => solutions(sheet, folds).some(isOneWay))
-    if (stars > 1) expect(easy).toEqual([])
+    expect(easy).toEqual([])
   })
+  it('always has black holes after the first star', () => expect(maps.every((m) => !!m.holes)).toBe(stars > 1))
 
   it.each(maps.map((map, i): [string, SpaceMap, number] => [JSON.stringify(map), map, i]))('is dealt fairly with %s', (_, map, i) => {
     for (const { sheet, folds, answer } of deals[i]) {
@@ -51,7 +50,7 @@ describe.each(levels.map((maps, i) => ({ stars: i + 1, maps })))('folding space,
   })
 })
 
-it('starts with two stars and one fold', () => expect(levels[0][0]).toEqual({ size: 4, folds: 1, gold: 2 }))
+it('starts with two stars and two folds', () => expect(levels[0][0]).toEqual({ size: 5, folds: 2, gold: 2 }))
 
 describe('a fold', () => {
   it('can go along every line between two squares', () => expect(creasesOf(sheet())).toHaveLength(8))

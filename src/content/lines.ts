@@ -375,7 +375,7 @@ export const MIRROR_LINES = {
 export const FOLD_LINES = {
   pick: line('fold-pick', 'Tap a shining line. Then you can see where everything would land!'),
   press: line('fold-press', 'A green ring means that stars touch! Then press Fold!'),
-  two: line('fold-two', 'Now you need two folds. One fold only brings the stars closer!'),
+  two: line('fold-two', 'You need two folds! With the first one, line the stars up. Then press Fold!'),
   three: line('fold-three', 'Whoa, three folds! Plan the whole way before you start.'),
   holes: line('fold-holes', 'Watch out for black holes! If one touches a star, it gobbles it up. A red ring warns you!'),
   blue: line('fold-blue', 'Gold stars belong together, and so do blue stars. But gold and blue must never touch!'),

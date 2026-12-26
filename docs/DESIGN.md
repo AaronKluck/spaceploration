@@ -483,20 +483,20 @@ Test it with two pretend players: one that follows the clues should always be ab
 - After three tries he sees a way that works, and gets a new sheet. In a long run, he also goes back one. Each loss brings more help: the first line glows on his last try, after the next loss on the last two, and then right away.
 - Every finished sheet lights more lamps on the gate.
 - The levels:
-  - One star, three sheets: one fold, then two, then two where the fold that looks best is mostly wrong.
+  - One star, three sheets: two folds, two on a bigger sheet, and then three.
   - Two stars, five sheets: also black holes, which swallow any star they touch. The first sheet needs two folds, and the others three.
-  - Three stars, seven sheets, all with three folds: also blue stars. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
+  - Three stars, seven sheets, all with three folds: also blue stars, and still black holes. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
 
 A sheet is made backwards, from folds that work, so it can always be solved (`src/minigames/foldDeal.ts`). It never works with fewer folds than he has, and every sheet with black holes has at least one that closes a way. `tricky` says how many of the first folds that look best can still end well.
 
-**No sheet for two or three stars can be solved by folding in only one direction** (`bothWays`). The first version had many like that, and two quick folds the same way were too easy. Sideways folds never change a row, and folds up or down never change a column, so stars that belong together have to be apart in both. That also means that the order of the two directions never matters. With one fold each way, the answer is always halfway between the stars, once sideways and once up or down. So nearly every sheet needs three folds: two in one direction, which have to be planned, and one in the other.
+**No sheet can be solved by folding in only one direction.** The first version had many like that, and two quick folds the same way were too easy. Sideways folds never change a row, and folds up or down never change a column, so stars that belong together have to be apart in both. That also means that the order of the two directions never matters. With one fold each way, the answer is always halfway between the stars, once sideways and once up or down. So most sheets need three folds: two in one direction, which have to be planned, and one in the other. The three with only two folds are there to learn on: the first two for one star, and the first one with black holes.
 
 | Pretend player, a whole run without losing a sheet | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks to the end | 100% | 100% | 100% |
-| Tries out every line, but only ever looks one fold ahead | 34% | 1% | 0.7% |
-| The same, but always folds halfway between two stars when he can | 68% | 15% | 4% |
-| Presses anything | 0.4% | 0% | 0% |
+| Tries out every line, but only ever looks one fold ahead | 7% | 1% | 0.6% |
+| The same, but always folds halfway between two stars when he can | 55% | 16% | 3% |
+| Presses anything | 0.03% | 0% | 0% |
 
 ### Two maps
 

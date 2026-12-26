@@ -91,7 +91,7 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
     play('tap')
     stage.choose(crease)
     showButtons()
-    if (meets(crease) && isFirstTime()) teach(FOLD_LINES.press)
+    if (isFirstTime()) teach(meets(crease) ? FOLD_LINES.press : FOLD_LINES.two)
   }
 
   /** Does this fold finish the sheet? */
@@ -263,8 +263,7 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
 
   /** What is new on this map. */
   function explainNew(): void {
-    const need = maps[done].folds
-    if (need > (maps[done - 1]?.folds ?? 1)) later(600, () => teach(need === 2 ? FOLD_LINES.two : FOLD_LINES.three))
+    if (maps[done].folds > maps[Math.max(0, done - 1)].folds) later(600, () => teach(FOLD_LINES.three))
   }
 
   /** Explains one thing, once. */
