@@ -6,6 +6,7 @@ import { Puffletop } from '../galaxy/puffletop'
 import { cover, coveredBy, dark, fits, holes, moved, spot, square, turned, type Board, type Put, type State, type Turn, type Turns } from './shelterBoard'
 import { layoutFor, type Layout } from './shelterLayout'
 import { Beams, ghost, lattice, pieceModel, posts } from './shelterModels'
+import { nextTurn } from './shelterThinking'
 
 /** A piece snaps in from this many squares away. */
 const REACH = 0.8
@@ -17,8 +18,9 @@ const SNOOZLES = [-1.7, 0.1, 1.8]
 
 interface Model {
   group: Group
-  /** Quarter turns so far. It only ever goes up, so the piece always turns the same way. Every fourth one also flips it over, if it can. */
+  /** Quarter turns to the right so far, and how often it was flipped over. */
   turns: number
+  flips: number
   /** Slides a bit from side to side: it can't do that. */
   shake: number
 }
@@ -64,8 +66,9 @@ export class ShelterStage {
       this.garden.scene.add(group)
       // First it flips over, and then it turns.
       group.rotation.order = 'ZYX'
-      return { group, turns: state[i]?.turn ?? 0, shake: 0 }
+      return { group, turns: 0, flips: 0, shake: 0 }
     })
+    state.forEach((put, i) => put && this.turnTo(i, put.turn))
     for (const at of board.plants) {
       const plant = new Puffletop()
       plant.group.scale.setScalar(0.5)
@@ -94,16 +97,23 @@ export class ShelterStage {
 
   private turnTo(piece: number, turn: Turn): void {
     const model = this.models[piece]
-    while (model.turns % 8 !== turn) model.turns++
+    const right = (((turn - model.turns) % 4) + 4) % 4
+    // The short way around.
+    model.turns += right === 3 ? -1 : right
+    if (model.flips % 2 !== Math.floor(turn / 4)) model.flips++
   }
 
   turnOf(piece: number): Turn {
-    return (this.models[piece].turns % 8) as Turn
+    const { turns, flips } = this.models[piece]
+    return ((((turns % 4) + 4) % 4) + (flips % 2) * 4) as Turn
   }
 
-  /** To the next way up out of this many. */
-  turn(piece: number, turns: Turns): void {
-    this.turnTo(piece, ((this.turnOf(piece) + 1) % turns) as Turn)
+  /** Returns false if it looks the same every way up. */
+  turn(piece: number, turns: Turns): boolean {
+    const old = this.turnOf(piece)
+    const next = nextTurn(this.board.pieces[piece], old, turns)
+    this.turnTo(piece, next)
+    return next !== old
   }
 
   shake(piece: number): void {
@@ -212,14 +222,14 @@ export class ShelterStage {
 
   /** Moves a piece toward where it belongs. `k` is how much of the way. */
   private settle(i: number, k: number): void {
-    const { group, turns } = this.models[i]
+    const { group, turns, flips } = this.models[i]
     const [held, put] = [this.held?.piece === i ? this.held : undefined, this.state[i]]
     const goal = held?.at ?? (put ? this.middleOf(i, put) : this.layout.slots[i])
     const size = held || put ? this.layout.size : this.layout.small
     group.position.lerp(goal, held ? Math.max(k, 0.6) : k)
     group.scale.setScalar(MathUtils.lerp(group.scale.x, size, k))
     group.rotation.z = MathUtils.lerp(group.rotation.z, (-turns * Math.PI) / 2, k)
-    group.rotation.y = MathUtils.lerp(group.rotation.y, Math.floor(turns / 4) * Math.PI, k)
+    group.rotation.y = MathUtils.lerp(group.rotation.y, flips * Math.PI, k)
   }
 
   // ---------- The flare ----------

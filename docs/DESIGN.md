@@ -474,7 +474,7 @@ Test it with two pretend players: one that follows the clues should always be ab
 - Every star is a row of frames, three, five and seven, and each star brings something new:
   - One star: only shapes, with three to five pieces.
   - Two stars: he also turns the pieces, and later one is too many. Some squares are clear, and one has to go behind each plant. A plant in the dark droops at once. This is a clue, not a trick: with one plant, a player who fits pieces and looks at the light wins a frame of four pieces about four times as often.
-  - Three stars: tapping also flips the pieces over, so he has to think of each one as a mirror picture, too. No frame can be done without a flip. Later there are one or two pieces too many.
+  - Three stars: tapping also flips the pieces over, so he has to think of each one as a mirror picture, too. A tap skips every turn or flip that would look the same. No frame can be done without a flip. Later there are one or two pieces too many.
 - Frames are made at random. They are only used if there are few ways to fill them, no two pieces are the same, and most places for the first piece are wrong (`shelterDeal.ts`). A hard one takes thousands of tries, so the next one is made a little at a time while he plays (`DealAhead`).
 
 `shelter.test.ts` plays them. How often each player gets through a whole run, without help, if they give up on a frame after putting down as many pieces as it takes, or five or ten times as many (20 frames for each shield, 10 games on each):

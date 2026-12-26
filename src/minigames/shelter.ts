@@ -75,7 +75,7 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
       cannot(piece)
       return tell(SHELTER_LINES.still)
     }
-    stage.turn(piece, round.turns)
+    if (!stage.turn(piece, round.turns)) return cannot(piece)
     play('snap')
   }
 

@@ -11,6 +11,12 @@ export function turnsOf(piece: Piece, turns: Turns): Turn[] {
   })
 }
 
+/** The next way up that looks different. A square has none, so it stays as it is. */
+export function nextTurn(piece: Piece, turn: Turn, turns: Turns): Turn {
+  const ways = turnsOf(piece, turns)
+  return ways[(ways.indexOf(turn) + 1) % ways.length]
+}
+
 export const looksLike = (a: Piece, b: Piece, turns: Turns): boolean => turnsOf(b, turns).some((turn) => look(turned(b, turn)) === look(a))
 
 /** Every place where a piece fits now. */

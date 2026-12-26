@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { stops, type Cover } from '../content/stops'
-import { clearSquares, coveredBy, dark, fits, holes, isWon, moved, square, startOf, turned, type Board, type Piece, type Put, type State } from './shelterBoard'
+import { clearSquares, coveredBy, dark, fits, holes, isWon, moved, square, startOf, turned, type Board, type Piece, type Put, type State, type Turn, type Turns } from './shelterBoard'
 import { deal, mayHelp, openingOf, stepsFor, type Deal } from './shelterDeal'
 import { guesser, nestler, thinker, wins, type Player } from './shelterPlayers'
-import { answers, looksLike } from './shelterThinking'
+import { answers, looksLike, nextTurn } from './shelterThinking'
 
 const { levels } = stops.alphaCentauri.imagined.puzzle
 const SHIELDS = levels.flatMap((covers, star) => covers.map((rules, i) => ({ star: star + 1, number: i + 1, rules })))
@@ -91,6 +91,22 @@ describe('the rules', () => {
   it('flips a piece over first, and then turns it', () => {
     expect(turned(corner, 4).squares).toEqual([[1, 0], [1, 1], [0, 1]])
     expect(turned(corner, 5).squares).toEqual([[1, 1], [0, 1], [0, 0]])
+  })
+
+  it('only turns or flips a piece if that looks different', () => {
+    const square2: Piece = { squares: [[0, 0], [1, 0], [0, 1], [1, 1]] }
+    const zigzag: Piece = { squares: [[0, 0], [1, 0], [1, 1], [2, 1]] }
+    const taps = (piece: Piece, turns: Turns): number[] => {
+      const seen: Turn[] = [0]
+      for (let i = 0; i < 5; i++) seen.push(nextTurn(piece, seen[i], turns))
+      return seen
+    }
+    expect(taps(square2, 8)).toEqual([0, 0, 0, 0, 0, 0])
+    expect(taps(line, 8)).toEqual([0, 1, 0, 1, 0, 1])
+    // It looks the same flipped over, so turning is enough.
+    expect(taps({ squares: corner.squares }, 8)).toEqual([0, 1, 2, 3, 0, 1])
+    expect(taps(zigzag, 8)).toEqual([0, 1, 4, 5, 0, 1])
+    expect(taps(zigzag, 4)).toEqual([0, 1, 0, 1, 0, 1])
   })
 
   it('takes a piece only where the frame is open', () => {
