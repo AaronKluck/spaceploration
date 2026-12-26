@@ -2853,17 +2853,35 @@ body:has(.rover .remote:not([hidden])) #bubble {
 }
 
 @media (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  /* The buttons below make way, so the card can go all the way down. */
   .story:has(.print-room:not([hidden])) {
-    bottom: 124px;
+    bottom: max(12px, env(safe-area-inset-bottom));
   }
 
-  .place:has(.print-room:not([hidden])) .heading {
+  .place:has(.print-room:not([hidden])) :is(.corner, .heading) {
     display: none;
   }
 
-  /* The buttons for playing again need two rows. They make way while there is a next clue. */
-  .story:has(.print-room:not([hidden])):not(:has(.card .go)):has(~ .done) {
-    bottom: 190px;
+  /* How sure we are shares the last row with "Next clue". */
+  .story .print-room:not([hidden]) + .card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 12px 18px 16px;
+  }
+
+  .story .print-room:not([hidden]) + .card h2 {
+    font-size: 23px;
+  }
+
+  .story .print-room:not([hidden]) + .card p:not(.badge) {
+    width: 100%;
+  }
+
+  .story .print-room:not([hidden]) + .card :is(.badge, .go) {
+    order: 1;
   }
 }
 
