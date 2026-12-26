@@ -112,7 +112,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors, the balloon ride and the slingshot have them. The rover route still has one way to play.
+- A puzzle has stars if its rules have `levels`: one entry for every star. The rover route, the balloon ride, the mirrors and the slingshot have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -140,13 +140,50 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 |---|---|---|
 | 1 | Rocks, with one right behind the turn, so he has to count squares | 4 or 5 moves |
 | 2 | Soft sand, right where the shortest way would go. The real Spirit got stuck in some | 6 to 8 moves |
-| 3 | Hills, which use three bars of battery. The shortest way is over one, and the battery cannot do that | 8 or 9 moves |
+| 3 | Hills, which use three bars of battery. Half the time the best way goes over one, because the way around has too many moves for the plan. The other half it goes around, because the battery is too small | 8 or 9 moves |
 
-- Maps are made at random, and only used if they can be solved and their lesson is really in the way (`roverDeal.ts`).
+Two stars have five maps and three stars have seven, and each star brings one new thing to think about. The best plan never gets longer than 11 moves, because longer is not the same as trickier. New combinations make a map harder, not a bigger map.
+
+Two stars bring **sunny spots**, which fill up the battery:
+
+| Map | Why he has to think |
+|---|---|
+| 1 | The battery is too small without the sunny spot |
+| 2 | Going to the sunny spot first is too early |
+| 3 | There are two sunny spots, and he needs them both |
+| 4 | Going around the hills takes too long, and he needs the sunny spot to get over one |
+| 5 | Over a hill, or around? And is the sunny spot worth the trip this time? |
+
+Three stars bring **a ledge** that the rover can hop down but never climb back up, so he has to get everything up there first:
+
+| Map | Why he has to think |
+|---|---|
+| 1 | The nearest ice is down below |
+| 2 | There is more ice, and sand below some places to hop down |
+| 3 | There are hills down below: over, or around? |
+| 4 | There is a sunny spot down below, but going there first is too early |
+| 5 | He needs one sunny spot up here and another down below |
+| 6 | The sunny spot is up here, so he has to fill up just before he hops down |
+| 7 | All of it together: a ledge, hills and a sunny spot |
+
+- **Hills are a choice.** If going around were always best, a hill would only be another rock. So on every map with a choice, the best way goes over a hill about half the time. There is always a way around too, but then it has too many moves. If his plan fills up on a map like that, Heart asks if there is a shorter way over a hill.
+- **Sunny spots are out of the way.** The way he would go with a full battery never touches one, and stopping there takes at least two more moves. It is nearly always worth it. Only on the last map for two stars, half the time it is not, so he has to look at his battery first.
+- A long run shows one mark for each map, and the mark for this map fills up as he finds its ice. New things are explained once, and so is each kind of help.
+- Some maps take a while to make, so the game makes the next ones while he plans. If he comes back to a long run, he gets a fresh map at the place where he left it.
+
+- The rover for these stars has solar wings, because sunlight fills its battery. The real Spirit [parked on a slope that faces the Sun](https://science.nasa.gov/photojournal/spirit-greets-new-terrain-new-season-on-mars) for the winter. The one-star rover makes its own electricity, like Perseverance.
+- The ledge is our stand-in for a crater. Before Opportunity went down into one, its drivers [checked that it could get back out](https://science.nasa.gov/?p=943626).
+- High ground is light, low ground is dark, and white arrows show where the rover can hop down. No wall faces away from us, so nothing hides behind one.
+- `rover.test.ts` plays all of it. Planning the whole way always wins. A player who finds a safe way to one ice at a time, without looking further, wins a whole run in one go for each map about 62% of the time for one star, 7% for two and 0.2% for three. Always going around the hills loses about half of the maps with a choice, and random plans win a map for two or three stars less than 1 time in 1,000.
+- What is on each map is in `RECIPES` in `roverDeal.ts`, and what makes it a puzzle is in `roverLessons.ts`.
+
+For every star:
+
+- Maps are made at random, and only used if they can be solved and their lesson is really in the way (`roverLessons.ts`).
 - The plan has room for two extra moves, and the battery for one extra square. Turning is free.
 - Tapping a move takes it out, and the next one he picks goes in the same place. So he can swap a move, or squeeze one in.
 - After a miss his plan stays, and so do the rover's tracks. Each miss on a map adds help. First there is more room, then blue dots along a good way, then a blue rover that shows where his plan ends, and at last the next button glows.
-- On the first two maps the best way never drives toward us, because then left and right look swapped.
+- On the easiest maps of every star, the best way never drives toward us, because then left and right look swapped.
 
 | Type | Where | Why it fits |
 |---|---|---|

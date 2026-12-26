@@ -127,11 +127,18 @@ export interface SlingshotRules extends Prize {
  */
 export type SlingTwist = 'bend' | 'stop' | 'orbit'
 
+/** What is new on a small map for the rover. The maps are made in src/minigames/roverDeal.ts. */
+export type RoverMap = 'rocks' | 'sand' | 'hills' | SunMap | LedgeMap
+type SunMap = 'sun' | 'sunLater' | 'twoSuns' | 'sunClimb' | 'sunHills'
+type LedgeMap = 'ledge' | 'ledgeWay' | 'ledgeHills' | 'ledgeSun' | 'ledgeSuns' | 'ledgeTop' | 'ledgeAll'
+
 /** Plan a rover's whole way on a small map, and then watch it drive. */
 export interface RoverRules extends Prize {
   kind: 'rover'
   /** What the rover brings back. It lies on top of the ground. */
   treasure: Treasure
+  /** One map after another, for every star. */
+  levels: RoverMap[][]
 }
 
 /** Ride the wind in a balloon. Only the height is his to pick, and the lowest one is too hot to stay in for long. */

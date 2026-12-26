@@ -4,7 +4,7 @@ import { rover } from '../world/rover'
 import { RoverBody } from './roverBody'
 import { ENDINGS } from './roverEndings'
 import type { Drive, Pose, Step, Trip } from './roverRules'
-import { angleOf, HELP, pointer } from './roverStage'
+import { angleOf, HELP, isFlat, pointer } from './roverStage'
 
 /** Seconds for each move. */
 const TURN = 0.5
@@ -39,13 +39,15 @@ interface Playing extends Report {
 export class RoverActor {
   private readonly body: RoverBody
   private readonly arrow = pointer()
-  private readonly ghost = makeGhost()
+  private readonly ghost: Group
   private playing?: Playing
   /** Seconds since it came back to the start. */
   private back = 0
 
-  constructor(scene: Scene, soil: string) {
-    this.body = new RoverBody(scene, soil)
+  /** `solar` is a rover that runs on sunlight. */
+  constructor(scene: Scene, soil: string, solar: boolean) {
+    this.body = new RoverBody(scene, soil, solar)
+    this.ghost = makeGhost(solar)
     scene.add(this.arrow, this.ghost)
   }
 
@@ -68,6 +70,8 @@ export class RoverActor {
   listen = (): void => this.body.listen()
 
   glitter = (at: Vector3, color: string): void => this.body.glitter(at, color)
+
+  soakUpSun = (): void => this.body.soakUpSun()
 
   drive(drive: Drive, report: Report): void {
     this.playing = { ...report, drive, at: -1, age: 0 }
@@ -99,7 +103,8 @@ export class RoverActor {
     this.body.stand(this.body.trip.start)
     if (this.back < RETURN) return this.body.dropIn(this.back / RETURN)
     this.body.head.rotation.y = Math.sin(this.back * 1.1) * 0.3
-    this.arrow.position.copy(this.body.ahead(0.74 + Math.sin(this.back * 4) * 0.05)).setY(0.05)
+    this.arrow.position.copy(this.body.ahead(0.74 + Math.sin(this.back * 4) * 0.05))
+    this.arrow.position.y = this.body.look.position.y + 0.05
     this.arrow.rotation.y = this.body.look.rotation.y
   }
 
@@ -132,7 +137,7 @@ export class RoverActor {
 
   private secondsFor({ from, to }: Step): number {
     if (from.facing !== to.facing) return TURN
-    return this.body.height(from) || this.body.height(to) ? CLIMB : FORWARD
+    return isFlat(this.body.trip, from, to) ? FORWARD : CLIMB
   }
 
   private next(p: Playing): void {
@@ -157,8 +162,8 @@ export class RoverActor {
 }
 
 /** A see-through copy for showing where the plan leads. */
-function makeGhost(): Group {
-  const { group } = rover()
+function makeGhost(solar: boolean): Group {
+  const { group } = rover(solar)
   const glass = new MeshBasicMaterial({ color: HELP, transparent: true, opacity: 0.4, depthWrite: false })
   group.traverse((o: Object3D) => {
     if (!(o instanceof Mesh)) return

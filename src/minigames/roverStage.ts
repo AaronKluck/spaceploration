@@ -14,13 +14,14 @@ import {
   type Scene,
 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { PlaceId, Treasure, World } from '../content/place'
 import { once } from '../core/once'
 import { quality } from '../core/quality'
 import { paint, solid } from '../world/paint'
 import { boulder, stones, terrain } from '../world/terrain'
-import { HILL_TOP, iceChunk, squareOf } from './roverPieces'
-import { same, type Ground, type Pose, type Spot, type Step, type Trip } from './roverRules'
+import { HILL_TOP, hopArrows, iceChunk, LEDGE, squareOf, wall } from './roverPieces'
+import { ahead, FACINGS, inside, isHigh, same, type Facing, type Ground, type Pose, type Spot, type Step, type Trip } from './roverRules'
 
 /** How far the map stands above the land around it. */
 export const DROP = 1
@@ -30,11 +31,22 @@ const TINY = 0.001
 /** Glowing things for helping him: a color that nothing else here has. */
 export const HELP = '#2fd0ff'
 
-/** Where a square is in the scene. The top of a flat square is at y = 0. */
-export const placeOf = ({ size }: Trip, { col, row }: Spot): Vector3 => new Vector3(col - (size - 1) / 2, 0, row - (size - 1) / 2)
+/** Where the ground of a square is in the scene. It is at y = 0, or higher up on a ledge. */
+export const placeOf = (trip: Trip, spot: Spot): Vector3 => {
+  const middle = (trip.size - 1) / 2
+  return new Vector3(spot.col - middle, isHigh(trip, spot) ? LEDGE : 0, spot.row - middle)
+}
 
-/** How high the rover stands there. */
-export const heightOf = (ground: Ground | undefined): number => (ground === 'hill' ? HILL_TOP : 0)
+/** Where the rover stands on a square, on top of the hill if there is one. */
+export const standOf = (trip: Trip, spot: Spot): Vector3 => {
+  const at = placeOf(trip, spot)
+  if (trip.ground[spot.row]?.[spot.col] === 'hill') at.y += HILL_TOP
+  return at
+}
+
+/** Whether the way from one square to the next is flat. */
+export const isFlat = (trip: Trip, from: Spot, to: Spot): boolean =>
+  isHigh(trip, from) === isHigh(trip, to) && [from, to].every(({ col, row }) => trip.ground[row][col] !== 'hill')
 
 /** Which way the rover looks: its model looks along +z. */
 export const angleOf = ({ facing }: Pose): number => Math.PI - (facing * Math.PI) / 2
@@ -69,13 +81,26 @@ export class RoverStage {
     const base = new RoundedBoxGeometry(edge, DROP, edge, 3, 0.06).translate(0, -DROP / 2 - 0.27, 0)
     this.all.add(solid(base, paint(this.world.layers[3], 'rock')))
     this.squares = trip.ground.flatMap((line, row) => line.map((kind, col) => this.laySquare(trip, kind, { col, row })))
+    if (trip.ledge) this.layLedge(trip)
     this.ice = trip.ice.map((spot) => this.layIce(trip, spot))
   }
 
   private laySquare(trip: Trip, kind: Ground, spot: Spot): { o: Object3D; wait: number } {
-    const o = squareOf(kind, (spot.row + spot.col) % 2, this.world)
+    const o = squareOf(kind, (spot.row + spot.col) % 2, this.world, !!trip.ledge && !isHigh(trip, spot))
     this.putDown(trip, o, spot)
     return { o, wait: (spot.col + trip.size - spot.row) * 0.045 }
+  }
+
+  /** What the high squares stand on, and the arrows on top. They come up together. */
+  private layLedge(trip: Trip): void {
+    const high = spotsOf(trip).filter((spot) => isHigh(trip, spot))
+    const walls = wall(high.map((spot) => placeOf(trip, spot)), this.world)
+    const arrows = hopArrows(high.flatMap((spot) => hopsFrom(trip, spot).map((facing) => ({ at: placeOf(trip, spot), angle: angleOf({ ...spot, facing }) }))))
+    for (const o of [walls, arrows]) {
+      o.scale.setScalar(TINY)
+      this.all.add(o)
+    }
+    this.squares.push({ o: walls, wait: 0 }, { o: arrows, wait: 0.8 })
   }
 
   private layIce(trip: Trip, spot: Spot): Group {
@@ -92,7 +117,7 @@ export class RoverStage {
     this.all.add(o)
   }
 
-  placeOfIce = (index: number): Vector3 => this.ice[index].position.clone().setY(0.4)
+  placeOfIce = (index: number): Vector3 => this.ice[index].position.clone().add(new Vector3(0, 0.4, 0))
 
   /** The rover picked it up. */
   takeIce(index: number): void {
@@ -106,17 +131,11 @@ export class RoverStage {
 
   /** Two lines in the dust, so he can see where the rover went. */
   addTrack(trip: Trip, { from, to }: Step): void {
-    if (same(from, to)) return
-    const middle = placeOf(trip, from).lerp(placeOf(trip, to), 0.5)
-    const [a, b] = [from, to].map((s) => heightOf(trip.ground[s.row][s.col]))
-    if (a || b) return
-    for (const side of [-1, 1]) {
-      const line = new Mesh(once('rover-track', () => new PlaneGeometry(0.1, 1).rotateX(-Math.PI / 2)), once('rover-track-paint', trackPaint))
-      line.position.copy(middle).setY(0.012)
-      line.rotation.y = angleOf(to)
-      line.translateX(side * 0.28)
-      this.tracks.add(line)
-    }
+    if (same(from, to) || !isFlat(trip, from, to)) return
+    const lines = new Mesh(once('rover-tracks', trackLines), once('rover-track-paint', trackPaint))
+    lines.position.copy(placeOf(trip, from)).lerp(placeOf(trip, to), 0.5).y += 0.012
+    lines.rotation.y = angleOf(to)
+    this.tracks.add(lines)
   }
 
   clearTracks(): void {
@@ -127,8 +146,10 @@ export class RoverStage {
   showTrail(trip: Trip, steps: Step[]): void {
     this.trail.clear()
     for (const { from, to } of steps.filter((s) => !same(s.from, s.to))) {
-      const end = placeOf(trip, to).setY(heightOf(trip.ground[to.row][to.col]))
-      for (const at of [placeOf(trip, from).lerp(end, 0.5).setY(0), end]) {
+      const end = standOf(trip, to)
+      const edge = placeOf(trip, from)
+      const halfway = edge.clone().lerp(end, 0.5).setY(edge.y)
+      for (const at of [halfway, end]) {
         const dot = new Mesh(once('rover-dot', () => new CircleGeometry(0.1, 24).rotateX(-Math.PI / 2)), once('rover-help', helpPaint))
         dot.position.copy(at).y += 0.02
         this.trail.add(dot)
@@ -154,12 +175,22 @@ export class RoverStage {
   }
 }
 
+const spotsOf = ({ ground }: Trip): Spot[] => ground.flatMap((line, row) => line.map((_, col) => ({ col, row })))
+
+/** The ways to hop down from this square. */
+const hopsFrom = (trip: Trip, spot: Spot): Facing[] =>
+  FACINGS.filter((facing) => {
+    const next = ahead({ ...spot, facing })
+    return inside(trip, next) && !isHigh(trip, next)
+  })
+
 /** From nothing to full size, and a bit too big on the way. */
 const pop = (t: number): number => {
   const x = MathUtils.clamp(t, TINY, 1)
   return x + Math.sin(x * Math.PI) * 0.18
 }
 
+const trackLines = () => mergeGeometries([-1, 1].map((side) => new PlaneGeometry(0.1, 1).rotateX(-Math.PI / 2).translate(side * 0.28, 0, 0)))
 const trackPaint = () => new MeshBasicMaterial({ color: '#4a1d14', transparent: true, opacity: 0.38, depthWrite: false })
 const helpPaint = () => new MeshBasicMaterial({ color: new Color(HELP).multiplyScalar(1.1), transparent: true, opacity: 0.95, depthWrite: false })
 

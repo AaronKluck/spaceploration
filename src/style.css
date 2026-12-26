@@ -1338,6 +1338,11 @@ body.dragging * {
   background: var(--found);
 }
 
+/* The map he is on now fills up from the bottom. */
+.found-count i.now {
+  background: linear-gradient(to top, var(--found) var(--part), #9d8f70 0);
+}
+
 /* The counters of the balloon ride: air in jars, gas, and how hot the robot is. */
 .jars {
   display: flex;
@@ -1895,6 +1900,26 @@ body:has(.reward) #bubble {
 
 .remote .battery.low i.full {
   background: #ff6a55;
+}
+
+/* With many maps or a big battery, everything in this row is a bit smaller. */
+.remote .meters:has(.found-count i:nth-child(7), .battery i:nth-child(12)) {
+  .found-count {
+    gap: 3px;
+  }
+
+  .found-count i {
+    width: 17px;
+    height: 20px;
+  }
+
+  .battery {
+    gap: 2px;
+  }
+
+  .battery i {
+    width: 9px;
+  }
 }
 
 .plan {

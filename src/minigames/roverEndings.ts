@@ -31,6 +31,7 @@ export const ENDINGS: Record<Drive['ending'], Ending> = {
   crash: { seconds: 2, show: crash },
   stuck: { seconds: 2.3, show: sink },
   fell: { seconds: 2.3, show: fall },
+  steep: { seconds: 2, show: slideBack },
   empty: { seconds: 1.9, show: fallAsleep },
   early: { seconds: 1.6, show: lookAround },
   won: { seconds: 1.7, show: celebrate },
@@ -52,8 +53,8 @@ function crash({ body, step, age, now }: Moment): void {
 function bonk(body: RoverBody): void {
   play('thunk')
   play('boing')
-  body.puffs.burst(body.ahead(0.4).setY(0.5), 14, 2.6, 0.22, STARS, 0.9)
-  body.kickUpDust(body.ahead(0.4).setY(0.2), 8, 1.5, 0.4)
+  body.puffs.burst(body.above(0.4, 0.5), 14, 2.6, 0.22, STARS, 0.9)
+  body.kickUpDust(body.above(0.4, 0.2), 8, 1.5, 0.4)
 }
 
 /** It wobbles, and stars go around its head. */
@@ -78,11 +79,11 @@ function sink({ body, step, age, dt, now }: Moment): void {
   body.spin(age < 0.6 ? 11 : 32, dt)
   if (now(0.55)) play('puff')
   if (now(1.2)) play('whoops')
-  if (age > 0.5 && age < 1.8 && Math.random() < dt * 40) throwSand(body)
+  if (age > 0.5 && age < 1.8 && Math.random() < dt * 40) throwSand(body, placeOf(body.trip, step.to).y)
 }
 
-function throwSand(body: RoverBody): void {
-  const back = body.ahead(-0.3).setY(0.1)
+function throwSand(body: RoverBody, ground: number): void {
+  const back = body.ahead(-0.3).setY(ground + 0.1)
   const away = back.clone().sub(body.look.position).multiplyScalar(4).setY(2 + Math.random() * 1.5)
   body.puffs.add(back, away, 0.3, 0.8, SAND)
 }
@@ -93,7 +94,7 @@ function fall({ body, step, age, dt, now }: Moment): void {
   const t = MathUtils.clamp((age - edge) / (landed - edge), 0, 1)
   body.stand(step.from)
   body.look.position.copy(body.ahead(Math.min(1, age / edge) * 0.55 + t * 0.6))
-  body.look.position.y += (0.62 - DROP) * t * t + Math.sin(t * Math.PI) * 0.3
+  body.look.position.y += (0.62 - DROP - body.look.position.y) * t * t + Math.sin(t * Math.PI) * 0.3
   body.look.rotation.x = t * Math.PI
   body.look.rotation.z = Math.sin(Math.max(0, age - landed) * 9) * 0.12 * Math.max(0, 1 + landed - age)
   body.spin(Math.min(14, Math.max(0, 14 * (2.2 - age))), dt)
@@ -101,6 +102,19 @@ function fall({ body, step, age, dt, now }: Moment): void {
   if (!now(landed)) return
   play('thunk')
   body.kickUpDust(body.look.position.clone().setY(0.1 - DROP), 16, 2, 0.6)
+}
+
+/** It tries to climb the wall twice, slides back down, and shakes its head. */
+function slideBack({ body, step, age, dt, now }: Moment): void {
+  const push = age < 1.2 ? Math.abs(Math.sin((age / 0.6) * Math.PI)) : 0
+  body.stand(step.from)
+  body.look.position.copy(body.above(push * 0.2, push * 0.12))
+  body.look.rotation.x = -push * 0.45
+  body.head.rotation.y = age > 1.2 ? Math.sin((age - 1.2) * 16) * 0.5 : 0
+  body.spin(push * 32, dt)
+  if (now(0.3)) play('puff')
+  if (now(1.1)) play('whoops')
+  if (age < 1.1 && Math.random() < dt * 24) body.kickUpDust(body.above(-0.3, 0.1), 1, 1.4, 0.3)
 }
 
 /** It tries once more, and then the lights go out. */
@@ -114,7 +128,7 @@ function fallAsleep({ body, step, age, dt, now }: Moment): void {
   body.sag(MathUtils.smoothstep(age, 0.4, 1.1))
   if (!now(0.5)) return
   play('whoops')
-  body.puffs.burst(body.look.position.clone().setY(0.7), 12, 1, 0.4, SMOKE, 1.2)
+  body.puffs.burst(body.above(0, 0.7), 12, 1, 0.4, SMOKE, 1.2)
 }
 
 /** The plan is over, but there is ice left. */

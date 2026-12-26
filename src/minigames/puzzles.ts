@@ -17,7 +17,7 @@ export function puzzleScreen(id: PlaceId, stars = nextStarAt(id)): Screen {
     case 'slingshot':
       return slingshotScreen(place, puzzle, stars)
     case 'rover':
-      return roverScreen(withGround(id), puzzle)
+      return roverScreen(withGround(id), puzzle, stars)
     case 'balloon':
       return balloonScreen(withGround(id), puzzle, stars)
     case 'mirrors':
