@@ -1,6 +1,7 @@
 import { Fog, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { DIG_LINES } from '../content/lines'
 import type { DigRules, DigTwist, Place } from '../content/place'
+import { jumpsFromEarth } from '../content/places'
 import { puzzleLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { quality } from '../core/quality'
@@ -51,7 +52,8 @@ export function digScreen(place: Place, rules: DigRules): Screen {
   scene.add(buddy)
 
   let misses = 0
-  let round = deal(rules.twists)
+  const jumps = jumpsFromEarth(id)
+  let round = deal(rules.twists, jumps)
   let battery = round.battery
   let state: 'digging' | 'won' | 'lost' = 'digging'
   let clock = 0
@@ -175,7 +177,7 @@ export function digScreen(place: Place, rules: DigRules): Screen {
 
   /** A new board, with more battery than last time. */
   function startOver(): void {
-    round = deal(rules.twists, misses)
+    round = deal(rules.twists, jumps, misses)
     battery = round.battery
     state = 'digging'
     effects.fainted = false

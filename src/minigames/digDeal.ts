@@ -1,6 +1,6 @@
 import type { DigTwist } from '../content/place'
 import { around, buried, emptyBoard, lights, touching, type Board, type Cell } from './digBoard'
-import { planDig, workOut } from './digThinking'
+import { plainToSee, planDig, workOut } from './digThinking'
 
 /** Makes boards that can always be worked out without guessing. */
 
@@ -9,12 +9,24 @@ const TOUGH_ROW = 2
 const BOOM_BOXES = 2
 const GAS_BLOCKS = 3
 
-/** The more twists a place has, the more treasure and the fewer lights. */
-const LEVELS = [
-  { treasures: 3, scans: 13, spare: 3 },
-  { treasures: 4, scans: 12, spare: 3 },
-  { treasures: 5, scans: 11, spare: 3 },
+/** How hard it is to work out where the treasure is. The battery is always enough for the best dig, plus the same spare bars. */
+interface Level {
+  treasures: number
+  /** About this many blocks have lights. */
+  scans: number
+  /** At least this many treasures only show up by combining the lights of two or more blocks. */
+  tricky: number
+}
+
+/** One for each jump from Earth. Anything farther uses the last one. */
+const LEVELS: Level[] = [
+  { treasures: 3, scans: 13, tricky: 0 },
+  { treasures: 4, scans: 12, tricky: 1 },
+  { treasures: 4, scans: 12, tricky: 2 },
+  { treasures: 5, scans: 11, tricky: 3 },
+  { treasures: 5, scans: 10, tricky: 4 },
 ]
+const SPARE_BATTERY = 3
 /** Extra battery after each time it ran out. */
 const HELP = 2
 
@@ -24,14 +36,15 @@ export interface Deal {
   battery: number
 }
 
-export function deal(twists: DigTwist[] = [], misses = 0): Deal {
-  const { treasures, scans, spare } = LEVELS[Math.min(twists.length, LEVELS.length - 1)]
+/** `jumps` is how many worlds out from Earth he is digging. */
+export function deal(twists: DigTwist[] = [], jumps = 1, misses = 0): Deal {
+  const { treasures, scans, tricky } = LEVELS[Math.min(jumps, LEVELS.length) - 1]
   for (;;) {
     const board = bury(treasures, twists)
     scan(board, treasures, scans)
-    if (!solvable(board, treasures)) continue
+    if (!solvable(board, treasures) || treasures - plainToSee(board).size < tricky) continue
     const best = planDig(board, buried(board))
-    if (best.length) return { board, treasures, battery: best.length + spare + misses * HELP }
+    if (best.length) return { board, treasures, battery: best.length + SPARE_BATTERY + misses * HELP }
   }
 }
 

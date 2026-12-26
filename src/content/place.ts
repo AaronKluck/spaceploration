@@ -88,7 +88,7 @@ export interface Prize {
 export interface DigRules extends Prize {
   kind: 'dig'
   treasure: Treasure
-  /** What makes digging here special. More twists also mean more treasure and fewer lights. Leave it out for a plain dig. */
+  /** What makes digging here special. Leave it out for a plain dig. How hard it is depends on how far from Earth it is. */
   twists?: DigTwist[]
 }
 
