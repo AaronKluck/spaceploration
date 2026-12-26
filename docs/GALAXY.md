@@ -23,13 +23,15 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **Alpha Centauri's puzzle is the flare shelter.** It is built.
 - **The warp ship's voice is "Santa, low"** (Kokoro `am_santa`, speed 1.1, pitch 0.88).
 - **He wins a jar of starlight at each stop,** for now. It is only a stand-in, and we can change it later.
+- **The galaxy map shows our side of the disk,** with Sagittarius A* at the top and our Sun near the middle. Distances are squeezed so that every stop fits. See [The galaxy map](#the-galaxy-map).
 
 **Still open:**
 
 | Question | Where |
 |---|---|
 | What does he do with the jars of starlight? The next stops can ask for them, but there is no shelf yet | `src/content/starlight.ts` |
-| How true should the map of the galaxy look? It may cheat to fit on a screen, but the user wants to see a truer one first | [The galaxy map](#the-galaxy-map) |
+| Does the galaxy map start at its true scale and then zoom in? | [The galaxy map](#the-galaxy-map) |
+| Does the easy map, today's page of stars, use the same picture? | [The galaxy map](#the-galaxy-map) |
 | Do we want the side trips? | [Side trips](#side-trips) |
 
 ## In short
@@ -221,7 +223,7 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | Stop | New puzzle |
 |---|---|
 | Ruins | A session of its own. He earns the warp drive |
-| 1. Alpha Centauri | Open: flare shelter, star mobile or flare ferry |
+| 1. Alpha Centauri | Flare shelter. Built |
 | 2. TRAPPIST-1 | Planet drums |
 | 3. 55 Cancri | The floor is lava |
 | 4. Kepler-16 | Two shadows |
@@ -326,7 +328,9 @@ Badges alone will not do it. A six-year-old remembers the picture and the story,
 
 **The problem:** Betelgeuse is less than 1% of the galaxy's width away from us. On a true map, the first five stops and the Sun are one single dot.
 
-**Proposal: keep the two maps, and give each a galaxy half.**
+**Decided: how it looks.** The user picked a drawing of our side of the disk, with Sagittarius A* at the top and our Sun near the middle. Distances are squeezed, so the map is not to scale and has to say so. It is not built yet. The drawing, the positions and the formula for the squeezing still have to be added here.
+
+**Older proposal: keep the two maps, and give each a galaxy half.** The drawing above replaces how the whole galaxy looks here. The rest is still only a proposal.
 
 - **Easy map:** a button flies out from our solar system to a new page of stars, close together, with a line showing the way. It works as the map does now: tap to go, stars and check marks under the names.
 - **Real map:** a **zoom out** button. Each press shows ten times as much, or a bit more:
