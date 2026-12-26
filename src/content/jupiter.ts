@@ -30,6 +30,12 @@ export const jupiter: Sight = {
         sketch: 'M4 50a46 30 0 1 0 92 0a46 30 0 1 0 -92 0M20 50a30 18 0 1 0 60 0a30 18 0 1 0 -60 0M38 50a12 6 0 1 0 24 0a12 6 0 1 0 -24 0',
         where: [{ lat: -22, lon: -60, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'The Great Red Spot on Jupiter: a huge, red, oval storm with swirls inside.',
+        credit: 'NASA/JPL/Cornell University',
+        page: 'https://science.nasa.gov/photojournal/true-color-of-jupiters-great-red-spot/',
+      },
     },
     {
       id: 'jupiter-pearls',
@@ -45,6 +51,12 @@ export const jupiter: Sight = {
           'M3 34a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M23 46a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M43 50a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M63 46a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M82 34a8 8 0 1 0 16 0a8 8 0 1 0 -16 0',
         where: PEARLS.map((lon) => ({ lat: -41, lon, size: 13 })),
       },
+      photo: {
+        real: 'photos',
+        alt: 'A row of small white storms on Jupiter, like beads on a string.',
+        credit: 'NASA/ESA/GSFC/UCBerkeley/JPL-Caltech/STScI',
+        page: 'https://science.nasa.gov/photojournal/spinning-jupiter-and-global-map/',
+      },
     },
     {
       id: 'jupiter-holes',
@@ -58,6 +70,13 @@ export const jupiter: Sight = {
         text: 'Find a dark blue patch. It is a hole in the clouds!',
         sketch: 'M4 24q23 -12 46 0t46 0M4 80q23 -12 46 0t46 0M18 52q10 -16 34 -13q28 -2 31 12q-6 15 -34 13q-26 2 -31 -12zM32 48h34M36 56h28',
         where: HOLES.map((lon) => ({ lat: 7, lon, size: 14 })),
+      },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'A dark blue patch between the bright clouds of Jupiter.',
+        credit: 'NASA/JPL-Caltech',
+        page: 'https://science.nasa.gov/photojournal/e4-true-and-false-color-hot-spot-mosaic/',
       },
     },
     {
@@ -78,6 +97,12 @@ export const jupiter: Sight = {
           { lat: -90, lon: 0, size: 17 },
         ],
       },
+      photo: {
+        real: 'heat',
+        alt: 'The north pole of Jupiter: one dark, round storm in the middle, with eight more around it.',
+        credit: 'NASA/JPL-Caltech/SwRI/ASI/INAF/JIRAM',
+        page: 'https://science.nasa.gov/photojournal/cyclones-encircle-jupiters-north-pole/',
+      },
     },
     {
       id: 'jupiter-big',
@@ -87,6 +112,13 @@ export const jupiter: Sight = {
       level: 'known',
       text: 'If Jupiter was empty inside, 1,000 Earths could fit in it!',
       source: 'https://science.nasa.gov/jupiter/',
+      photo: {
+        real: 'photo',
+        note: 'The dot is a whole moon!',
+        alt: 'Giant, striped Jupiter with its moon Ganymede beside it. The moon looks like a tiny dot.',
+        credit: 'NASA/JPL/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/ganymede-and-jupiter/',
+      },
     },
   ],
   puzzle: {

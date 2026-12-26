@@ -23,6 +23,12 @@ export const venus: Place = {
           'M3 40a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M26 58a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M50 42a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M72 60a13 13 0 1 0 26 0a13 13 0 1 0 -26 0',
         where: [{ lat: -30, lon: 11.8, size: 16 }],
       },
+      photo: {
+        real: 'radar',
+        alt: 'A row of round, flat hills on Venus that look like pancakes.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/venus-alpha-regio/',
+      },
     },
     {
       id: 'venus-volcano',
@@ -36,6 +42,13 @@ export const venus: Place = {
         text: 'Find a giant volcano. Bright lava runs down every side of it!',
         sketch: 'M4 84L38 28H62L96 84zM38 28q12 9 24 0M50 34V62M42 34L32 68M58 34L68 68',
         where: [{ lat: 0.9, lon: -165.5, size: 16 }],
+      },
+      photo: {
+        real: 'model',
+        note: 'Drawn taller, colors added',
+        alt: 'The giant volcano Maat Mons on Venus, with bright lava on the ground in front of it.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-maat-mons-2/',
       },
     },
     {
@@ -52,6 +65,13 @@ export const venus: Place = {
           'M34 50a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M37 41L20 30L14 10M35 47L12 44L3 28M35 54L12 58L4 74M38 60L22 72L16 92M63 41L80 30L86 10M65 47L88 44L97 28M65 54L88 58L96 74M62 60L78 72L84 92',
         where: [{ lat: 40, lon: 18, size: 16 }],
       },
+      photo: {
+        real: 'radar',
+        note: 'Colors added',
+        alt: 'Round rings on Venus, with long cracks spreading out from them like the legs of a spider.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/image-article/apod-1998-january-20-arachnoids-on-venus/',
+      },
     },
     {
       id: 'venus-metal',
@@ -66,6 +86,12 @@ export const venus: Place = {
         text: 'Find a mountain that looks like it has snow on it. How can that be, on the hottest planet?',
         sketch: 'M3 82L34 26L52 58L66 36L97 82zM22 48L30 54L36 46L44 52M57 50L64 55L70 48L76 52',
         where: [{ lat: 65, lon: 6, size: 16 }],
+      },
+      photo: {
+        real: 'radar',
+        alt: 'Part of Maxwell Montes on Venus. The high ground is very bright, as if it had snow on it.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/venus-maxwell-montes-and-cleopatra-crater/',
       },
     },
     {

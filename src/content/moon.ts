@@ -29,6 +29,12 @@ export const moon: Place = {
           { lat: 4, lon: -22, size: 9 },
         ],
       },
+      photo: {
+        real: 'photos',
+        alt: 'The side of the Moon that we see from Earth, with big dark patches on the bright ground.',
+        credit: 'NASA/GSFC/Arizona State University',
+        page: 'https://science.nasa.gov/photojournal/nearside-spectacular/',
+      },
     },
     {
       id: 'moon-craters',
@@ -44,6 +50,12 @@ export const moon: Place = {
         sketch: 'M38 50a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M50 30V6M50 70V94M30 50H6M70 50H94M36 36L18 18M64 64L82 82M64 36L82 18M36 64L18 82',
         where: [{ lat: -43, lon: -11, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'Tycho crater on the Moon: a bright spot with long bright lines shooting out of it.',
+        credit: 'NASA/JPL/USGS',
+        page: 'https://science.nasa.gov/photojournal/nearside-of-earths-moon-as-seen-by-the-clementine-spacecraft/',
+      },
     },
     {
       id: 'moon-rings',
@@ -57,6 +69,12 @@ export const moon: Place = {
         text: 'Find a giant bullseye! It has rings inside of rings.',
         sketch: 'M6 50a44 44 0 1 0 88 0a44 44 0 1 0 -88 0M20 50a30 30 0 1 0 60 0a30 30 0 1 0 -60 0M35 50a15 15 0 1 0 30 0a15 15 0 1 0 -30 0',
         where: [{ lat: -19, lon: -93, size: 16 }],
+      },
+      photo: {
+        real: 'photos',
+        alt: 'Orientale basin on the Moon: a dark middle with big rings of mountains around it.',
+        credit: 'NASA/GSFC/Arizona State University',
+        page: 'https://science.nasa.gov/photojournal/orientale-basin/',
       },
     },
     {
@@ -73,6 +91,12 @@ export const moon: Place = {
           'M8 34a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M50 68a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M14 26H46M12 34H48M14 42H46M56 60H84M54 68H86M56 76H84',
         where: [{ lat: -86, lon: 60, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'Craters near the south pole of the Moon. They are completely black inside. The thin curved line was drawn on the map.',
+        credit: 'NASA/GSFC/Arizona State University',
+        page: 'https://science.nasa.gov/photojournal/the-lunar-south-pole/',
+      },
     },
     {
       id: 'moon-apollo',
@@ -82,6 +106,13 @@ export const moon: Place = {
       level: 'known',
       text: 'The first people landed here in 1969. Their footprints are still there! The Moon has no wind to blow them away.',
       source: 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11_30th.html',
+      photo: {
+        real: 'photo',
+        note: 'Buzz Aldrin in 1969',
+        alt: 'An astronaut in a white spacesuit stands beside the American flag on the Moon, with footprints all around.',
+        credit: 'NASA',
+        page: 'https://images.nasa.gov/details/as11-40-5874',
+      },
     },
     {
       id: 'moon-birth',
@@ -91,6 +122,13 @@ export const moon: Place = {
       level: 'think',
       text: 'A world as big as Mars may have crashed into Earth. The pieces could have become the Moon!',
       source: 'https://science.nasa.gov/moon/formation/',
+      photo: {
+        real: 'photo',
+        note: 'The Moon in front of Earth',
+        alt: 'The gray Moon passing in front of the blue and white Earth, seen from far out in space.',
+        credit: 'NASA/NOAA',
+        page: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000670',
+      },
     },
   ],
   world: {

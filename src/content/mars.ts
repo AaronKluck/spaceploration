@@ -22,14 +22,20 @@ export const mars: Place = {
         sketch: 'M4 82L36 30H64L96 82zM36 30q14 10 28 0',
         where: [{ lat: 19, lon: -134, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'Olympus Mons on Mars from above: a huge round volcano with a hole on top and a cliff all around it.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/color-mosaic-of-olympus-mons/',
+      },
     },
     {
       id: 'mars-canyon',
-      title: 'Giant canyon',
+      title: 'Mariner Valley',
       lat: -10,
       lon: -68,
       level: 'known',
-      text: 'This canyon is so long it would stretch from California all the way to New York!',
+      text: 'The Mariner Valley is a giant canyon. It would stretch from California all the way to New York!',
       source: 'https://science.nasa.gov/mars/facts/',
       clue: {
         text: 'Find a long, deep canyon. It looks like a giant crack!',
@@ -39,6 +45,13 @@ export const mars: Place = {
           { lat: -10, lon: -68, size: 13 },
           { lat: -12, lon: -50, size: 12 },
         ],
+      },
+      photo: {
+        real: 'photos',
+        note: 'Colors made stronger',
+        alt: 'The Mariner Valley on Mars: a very long canyon, like a crack across the orange ground.',
+        credit: 'NASA/JPL/USGS',
+        page: 'https://science.nasa.gov/photojournal/valles-marineris/',
       },
     },
     {
@@ -58,6 +71,12 @@ export const mars: Place = {
           { lat: -86, lon: 15, size: 17 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'The south pole of Mars: a swirl of bright white ice on brown ground.',
+        credit: 'NASA/JPL/MSSS',
+        page: 'https://science.nasa.gov/photojournal/south-polar-cap-summer-2000/',
+      },
     },
     {
       id: 'mars-rover',
@@ -72,6 +91,13 @@ export const mars: Place = {
         sketch: 'M4 34q12 -16 22 0t22 6M46 58a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M49 44L64 48M49 44L58 60',
         where: [{ lat: 18.4, lon: 76, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        note: 'Colors show different rocks',
+        alt: 'Jezero crater on Mars: a dry river runs in from the left and spreads out like a fan.',
+        credit: 'NASA/JPL-Caltech/MSSS/JHU-APL',
+        page: 'https://science.nasa.gov/photojournal/jezero-crater-mars-2020s-landing-site/',
+      },
     },
     {
       id: 'mars-ocean',
@@ -82,6 +108,13 @@ export const mars: Place = {
       text: 'There could have been a big ocean here, long, long ago. Now it is all dry.',
       source:
         'https://www.nasa.gov/news-release/nasa-research-suggests-mars-once-had-more-water-than-earths-arctic-ocean/',
+      photo: {
+        real: 'photo',
+        note: 'Another dry plain on Mars',
+        alt: 'A dry plain on Mars, covered in red rocks all the way to the horizon, with parts of the Viking 2 robot in front.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/viking-2-image-of-mars-utopian-plain/',
+      },
     },
   ],
   world: {

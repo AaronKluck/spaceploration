@@ -23,6 +23,13 @@ export const mercury: Place = {
         sketch: 'M6 50a44 44 0 1 0 88 0a44 44 0 1 0 -88 0M50 42V24M57 46L72 36M57 54L72 64M50 58V76M43 54L28 64M43 46L28 36',
         where: [{ lat: 31.5, lon: 162.7, size: 18 }],
       },
+      photo: {
+        real: 'photos',
+        note: 'Colors made stronger',
+        alt: 'Caloris basin on Mercury: a giant round area of orange ground, with blue ground around it.',
+        credit: 'NASA/Johns Hopkins APL/Carnegie Institution of Washington',
+        page: 'https://science.nasa.gov/photojournal/all-about-that-basin/',
+      },
     },
     {
       id: 'mercury-cliffs',
@@ -43,6 +50,13 @@ export const mercury: Place = {
           { lat: -7, lon: 103, size: 16 },
         ],
       },
+      photo: {
+        real: 'photos',
+        note: 'Arrows point at the cliff',
+        alt: 'A long, wiggly cliff on Mercury. White arrows point at it.',
+        credit: 'NASA/Johns Hopkins APL/Carnegie Institution of Washington',
+        page: 'https://science.nasa.gov/photojournal/enterprise-rupes/',
+      },
     },
     {
       id: 'mercury-mouse',
@@ -57,6 +71,12 @@ export const mercury: Place = {
         text: 'Find a mouse hiding on Mercury! Look for a round head, with two round ears.',
         sketch: 'M23 62a27 27 0 1 0 54 0a27 27 0 1 0 -54 0M8 24a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M60 24a16 16 0 1 0 32 0a16 16 0 1 0 -32 0',
         where: [{ lat: -65, lon: 100, size: 17 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'Three craters on Mercury that look like the head of a mouse with two round ears.',
+        credit: 'NASA/Johns Hopkins APL/Carnegie Institution of Washington',
+        page: 'https://science.nasa.gov/photojournal/mickey-mouse-spotted-on-mercury/',
       },
     },
     {
@@ -76,6 +96,13 @@ export const mercury: Place = {
           { lat: 87, lon: 60, size: 17 },
           { lat: -86, lon: -134, size: 16 },
         ],
+      },
+      photo: {
+        real: 'photos',
+        note: 'Yellow shows the ice',
+        alt: 'Craters near the north pole of Mercury. Yellow marks the ice inside the dark ones.',
+        credit: 'NASA/Johns Hopkins APL/Carnegie Institution of Washington',
+        page: 'https://science.nasa.gov/photojournal/water-ice-on-mercury/',
       },
     },
     {

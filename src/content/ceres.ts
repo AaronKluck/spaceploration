@@ -24,6 +24,12 @@ export const ceres: Place = {
           'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M28 50a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M62 38a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M62 60a5 5 0 1 0 10 0a5 5 0 1 0 -10 0',
         where: [{ lat: 20, lon: -121, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'Occator crater on Ceres, with shining white spots of salt in the middle of dark ground.',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI',
+        page: 'https://science.nasa.gov/photojournal/occator-crater-and-ceres-brightest-spots/',
+      },
     },
     {
       id: 'ceres-mountain',
@@ -39,6 +45,13 @@ export const ceres: Place = {
         sketch: 'M4 80H96M18 80L42 26Q50 18 58 26L82 80M42 40L34 66M50 36V68M58 40L66 66',
         where: [{ lat: -10.5, lon: -44, size: 16 }],
       },
+      photo: {
+        real: 'model',
+        note: 'Drawn taller, stronger colors',
+        alt: 'The lonely mountain Ahuna Mons on Ceres, with bright stripes running down its steep sides.',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+        page: 'https://science.nasa.gov/photojournal/ahuna-mons-side-view/',
+      },
     },
     {
       id: 'ceres-pancake',
@@ -53,6 +66,12 @@ export const ceres: Place = {
         sketch: 'M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0M41 50a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
         where: [{ lat: -11, lon: 124, size: 16 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Kerwan crater on Ceres: a huge, flat, round area with a small crater in the middle.',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+        page: 'https://science.nasa.gov/photojournal/kerwan-in-full/',
+      },
     },
     {
       id: 'ceres-ice',
@@ -66,6 +85,12 @@ export const ceres: Place = {
         text: 'Find the darkest crater of all. It is black inside, because the Sun never shines in there.',
         sketch: 'M10 50a40 40 0 1 0 80 0a40 40 0 1 0 -80 0M22 40H78M18 50H82M22 60H78M30 30H70M30 70H70M42 20H58M42 80H58',
         where: [{ lat: 76, lon: -60, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'A crater near the north pole of Ceres. It is completely black inside.',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+        page: 'https://science.nasa.gov/photojournal/ceres-persistent-shadow-animation/',
       },
     },
     {

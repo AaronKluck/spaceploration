@@ -167,7 +167,7 @@ const mars: World = {
       if (r < 0.2) return { color: '#9c3f26', height: 0.1 }
       if (r < 1) return { color: r < 0.55 ? '#f0935a' : '#e27a45', height: (0.09 + 0.012 * v.size) * (1 - r) + 0.03 }
     }
-    // The giant canyon, Valles Marineris.
+    // The Mariner Valley (Valles Marineris), the giant canyon.
     if (lon > -96 && lon < -36) {
       const t = (lon + 96) / 60
       const middle = -7 - t * 6 + Math.sin(t * 9) * 1.6

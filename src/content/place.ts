@@ -35,6 +35,23 @@ export interface Fact {
   source?: string
   /** Makes this fact part of the photo mission. Without one, it is a spot to tap. */
   clue?: Clue
+  /** A real picture of it, which pops up with the card. The file is src/photos/<id of the fact>.webp, four wide and three high. */
+  photo?: Photo
+}
+
+/** Everything on it must be true: a picture made from radar or on a computer never calls itself a photo. */
+export interface Photo {
+  /** What it really is. `photos` are many joined into one, and `model` is a 3D view a computer made from real pictures. */
+  real: 'photo' | 'photos' | 'radar' | 'heat' | 'model'
+  /** Whatever else is not the way our eyes would see it, or what to look at, in a few simple words. */
+  note?: string
+  /** Says what is in it, for someone who cannot see it. */
+  alt: string
+  credit: string
+  /** The official page it comes from. */
+  page: string
+  /** Where its terms are, if it is not from NASA. NASA's own are free to use with a credit: https://www.nasa.gov/nasa-brand-center/images-and-media/ */
+  terms?: string
 }
 
 /** Something he must find on the globe by looking for it. It has to be easy to recognize there. */
