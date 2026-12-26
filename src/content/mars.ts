@@ -118,19 +118,12 @@ export const mars: Place = {
     },
   ],
   world: {
-    weight: 0.38,
-    air: true,
     ground: '#db7040',
     rock: '#a04a30',
     layers: ['#e27a45', '#cf6238', '#b95030', '#9c3f26'],
     cave: '#2c1024',
     sky: 'mars',
     haze: '#e3b48c',
-  },
-  land: {
-    gravity: 2.6,
-    intro: 'Mars has thin air. First, open your parachute when the bar is green!',
-    landed: 'You landed on Mars! Tap the astronaut to jump.',
   },
   puzzle: {
     kind: 'rover',

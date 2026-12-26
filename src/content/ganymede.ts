@@ -109,20 +109,11 @@ export const ganymede: Place = {
     },
   ],
   world: {
-    // It pulls at 1.43 meters per second squared, and Earth at 9.81.
-    weight: 0.146,
-    air: false,
     ground: '#c3bbae',
     rock: '#665b51',
     layers: ['#cbc6bc', '#a59d91', '#7f776d', '#5e5850'],
     cave: '#14121f',
     sky: 'space',
-    inSky: { world: 'jupiter', size: 10.7 },
-  },
-  land: {
-    gravity: 1.6,
-    intro: 'Ganymede has old, dark ground and newer, bright ground. Hold the button to slow down, and land gently!',
-    landed: 'You landed on the biggest moon in the solar system! Tap the astronaut to jump.',
   },
   puzzle: {
     kind: 'dig',

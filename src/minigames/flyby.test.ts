@@ -7,7 +7,7 @@ import { emptyPlan, flyPlan, inPicture, missingFrom, shotsIn } from './flybyPlan
 import { dabbler, hurrier, planner, robotsNeeded, tapper, type Player } from './flybyPlayers'
 import { FlybyRound, ROBOTS } from './flybyRules'
 import { luckOfHurrying, optionsOf, solutions } from './flybyThinking'
-import { dice } from './landPlayers'
+import { dice } from './dice'
 import { LEVELS_FOR } from './puzzleStars'
 
 const { levels } = pluto.puzzle as FlybyRules

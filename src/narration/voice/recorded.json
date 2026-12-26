@@ -179,24 +179,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-fast": {
-    "text": "Boing! Too fast. Hold the button longer to slow down!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-chute": {
-    "text": "Whoosh! Great parachute! Now hold the button to land gently.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-chute-late": {
-    "text": "Phew! It opened by itself. Now hold the button to land gently.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "dig-buried": {
     "text": "You have to dig down to that one first!",
     "voice": "af_heart",
@@ -241,18 +223,6 @@
   },
   "moon-ice": {
     "text": "Some craters here never see the Sun. They are freezing cold, and there is ice inside!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-moon": {
-    "text": "Hold the button to fire your rocket and slow down. Land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-moon": {
-    "text": "Perfect landing! Tap the astronaut to jump. On the Moon, you can jump super high!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -317,18 +287,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-mars": {
-    "text": "Mars has thin air. First, open your parachute when the bar is green!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-mars": {
-    "text": "You landed on Mars! Tap the astronaut to jump.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "dig-tough": {
     "text": "Tough rock! That takes two hits.",
     "voice": "af_heart",
@@ -367,36 +325,6 @@
   },
   "dig-empty": {
     "text": "Uh-oh! The drill ran out of battery! Now you can see where the treasure was. Try a new spot!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-hint": {
-    "text": "Follow the blue lights. They show the way!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-no-fuel": {
-    "text": "Out of fuel! Boing, back to the top! Hold the button only when you need it.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-bump": {
-    "text": "Bonk! That knocked off some fuel!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-dead-end": {
-    "text": "Dead end! Boing, back to the top! Find another way down.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-look": {
-    "text": "Look first! Find a way down to the yellow ring. Slide your finger to steer. Then press Go!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -443,18 +371,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-ceres": {
-    "text": "The ground on Ceres is dark, and the salt is bright. Hold the button to slow down!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-ceres": {
-    "text": "You landed on a dwarf planet! Tap the astronaut to jump. You are super light here too!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "clue-moon-rings": {
     "text": "Find a giant bullseye! It has rings inside of rings.",
     "voice": "af_heart",
@@ -463,12 +379,6 @@
   },
   "clue-mars-rover": {
     "text": "Find a dry river that runs into a crater. A real robot landed there!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-vesta": {
-    "text": "You landed on an asteroid! Tap the astronaut to jump. You are so light here that you go way, way up!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -719,12 +629,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-vesta": {
-    "text": "Vesta is small, so it only pulls a little. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "clue-vesta-snowman": {
     "text": "Find the snowman! It is three craters in a row. One is big, one is medium, and one is small.",
     "voice": "af_heart",
@@ -883,18 +787,6 @@
   },
   "clue-europa-rings": {
     "text": "Find rings inside of rings, like when you drop a stone in a puddle.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-europa": {
-    "text": "Look, there is Jupiter! Europa is all ice. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-europa": {
-    "text": "You landed on Europa! See how big Jupiter is? Tap the astronaut to jump.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1121,18 +1013,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-io": {
-    "text": "Io is covered in yellow sulfur from its volcanoes. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-io": {
-    "text": "You landed on Io, the volcano moon! Tap the astronaut to jump.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "dig-io": {
     "text": "Dig up some yellow sulfur! But look out: on Io, gas from the volcanoes blasts out of the ground.",
     "voice": "af_heart",
@@ -1157,18 +1037,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-ganymede": {
-    "text": "Ganymede has old, dark ground and newer, bright ground. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-ganymede": {
-    "text": "You landed on the biggest moon in the solar system! Tap the astronaut to jump.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "dig-ganymede": {
     "text": "There could be a giant ocean deep under Ganymede! Dig up some ice to find out more.",
     "voice": "af_heart",
@@ -1189,18 +1057,6 @@
   },
   "dig-ganymede-3": {
     "text": "A real robot named Juice is on its way to Jupiter right now. It has a radar, to look under the ice!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-callisto": {
-    "text": "Callisto is far from Jupiter, so Jupiter looks smaller here. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-callisto": {
-    "text": "You landed on Callisto! Tap the astronaut to jump over all those craters.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1421,18 +1277,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-mercury": {
-    "text": "We are landing near the deep, dark craters. That is where the ice is hiding! Hold the button to slow down!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-mercury": {
-    "text": "You landed on Mercury! Tap the astronaut to jump. You can jump much higher than on Earth!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "idea-mercury": {
     "text": "The Sun shield goes on top! Then split off the bottom, and save the ice fuel for a brake at the end.",
     "voice": "af_heart",
@@ -1531,18 +1375,6 @@
   },
   "clue-venus-metal": {
     "text": "Find a mountain that looks like it has snow on it. How can that be, on the hottest planet?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-venus": {
-    "text": "Venus is too hot for people! You stay up here, and steer your robot down. Open the parachute when the bar is green!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-venus": {
-    "text": "Your robot flew through clouds of acid! Here the air pushes as hard as water deep in the ocean. Tap the robot to make it hop!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1914,7 +1746,7 @@
     "pitch": 1
   },
   "balloon-venus": {
-    "text": "Your robot has a balloon! Long ago, two real balloons rode the wind here too. Catch the air in every blue ring!",
+    "text": "Venus is too hot for people, so we send a robot with a balloon! Long ago, two real balloons rode the wind here too. Catch the air in every blue ring!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -2771,30 +2603,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-titan": {
-    "text": "The air here is thicker than on Earth, so a parachute works great! Open it, and land gently.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-titan": {
-    "text": "You landed on Titan! The sky is orange all day long. Tap the astronaut to jump.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-enceladus": {
-    "text": "There is Saturn! From here, its rings look as thin as a line. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-enceladus": {
-    "text": "You landed on Enceladus! You hardly weigh anything here. Tap the astronaut to jump super high!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "rings-saturn": {
     "text": "Pieces of ice bump into each other in the rings all the time. These ones are in our way! Can you break them all with just a few snowballs?",
     "voice": "af_heart",
@@ -3079,42 +2887,6 @@
   },
   "clue-hyperion-ridge": {
     "text": "Find a long, skinny hill. It looks like the back of a sleeping dinosaur!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-mimas": {
-    "text": "Wow, Saturn looks huge! None of its other big moons is this close. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-mimas": {
-    "text": "You landed on Mimas! You only weigh as much as a small apple here. Tap the astronaut to jump!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-iapetus": {
-    "text": "Look up! No other big moon has such a nice view of the rings. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-iapetus": {
-    "text": "You landed on the dark side of Iapetus! Tap the astronaut to jump super high.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-hyperion": {
-    "text": "Whoa, the whole sky is spinning! That is because Hyperion tumbles. We made it faster, so you can see it. Now land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-hyperion": {
-    "text": "You landed on Hyperion! You only weigh as much as a slice of bread here. Tap the astronaut to jump!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -3755,54 +3527,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "land-miranda": {
-    "text": "Wow, look how big Uranus is from here! Miranda hardly pulls on us at all. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-miranda": {
-    "text": "You landed on Miranda! Tap the astronaut to jump. Whee, up you go!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-ariel": {
-    "text": "Ariel is full of deep canyons. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-ariel": {
-    "text": "You landed on Ariel! Tap the astronaut to jump over the bright ice.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-umbriel": {
-    "text": "It is so dark down there! Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-umbriel": {
-    "text": "You landed on Umbriel! Tap the astronaut to jump around in the dark.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-titania": {
-    "text": "Titania is about half ice and half rock. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-titania": {
-    "text": "You landed on the biggest moon of Uranus! Tap the astronaut to jump.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "dig-miranda": {
     "text": "Miranda is made of ice and rock. Dig up some ice, and we can make a jet pack!",
     "voice": "af_heart",
@@ -3943,18 +3667,6 @@
   },
   "clue-oberon-dark-half": {
     "text": "Find the part of Oberon that is still a mystery. The map is empty there!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-oberon": {
-    "text": "Oberon is the last big moon out here. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-oberon": {
-    "text": "You landed on Oberon! Tap the astronaut to jump. Can you see Uranus?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4237,18 +3949,6 @@
   },
   "clue-triton-valley": {
     "text": "Find a long, dark crack with a thin line down its middle, like a road.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-triton": {
-    "text": "Look how blue Neptune is! Triton is covered in frozen air. Hold the button to slow down, and land gently!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-triton": {
-    "text": "You landed on Triton! You weigh almost nothing here. Tap the astronaut to jump super high!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4633,18 +4333,6 @@
   },
   "clue-pluto-blades": {
     "text": "Find lots of stripes, right next to each other. They look like the teeth of a comb!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "land-pluto": {
-    "text": "Look, there is Charon, the biggest moon of Pluto! Pluto pulls very softly. Hold the button to slow down!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "landed-pluto": {
-    "text": "You landed on Pluto! Tap the astronaut to jump. You are super light here!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

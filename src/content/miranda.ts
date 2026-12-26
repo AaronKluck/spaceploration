@@ -107,20 +107,11 @@ export const miranda: Place = {
     },
   ],
   world: {
-    // It pulls at 0.074 meters per second squared, and Earth at 9.81.
-    weight: 0.0075,
-    air: false,
     ground: '#c3c7cd',
     rock: '#5c616b',
     layers: ['#cfd3d9', '#aab0ba', '#858b97', '#636976'],
     cave: '#10131c',
     sky: 'space',
-    inSky: { world: 'uranus', size: 32 },
-  },
-  land: {
-    gravity: 1.1,
-    intro: 'Wow, look how big Uranus is from here! Miranda hardly pulls on us at all. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Miranda! Tap the astronaut to jump. Whee, up you go!',
   },
   puzzle: {
     kind: 'dig',

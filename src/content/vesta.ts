@@ -110,18 +110,11 @@ export const vesta: Place = {
     },
   ],
   world: {
-    weight: 0.025,
-    air: false,
     ground: '#b3aa9a',
     rock: '#766d62',
     layers: ['#bdb4a4', '#a2988a', '#887e73', '#70675f'],
     cave: '#1d1628',
     sky: 'space',
-  },
-  land: {
-    gravity: 1.2,
-    intro: 'Vesta is small, so it only pulls a little. Hold the button to slow down, and land gently!',
-    landed: 'You landed on an asteroid! Tap the astronaut to jump. You are so light here that you go way, way up!',
   },
   puzzle: {
     kind: 'dig',

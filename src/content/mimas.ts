@@ -120,21 +120,11 @@ export const mimas: Place = {
     },
   ],
   world: {
-    // It pulls at 0.064 meters per second squared, and Earth at 9.81.
-    weight: 0.0065,
-    air: false,
     ground: '#cfd3da',
     rock: '#858c9a',
     layers: ['#dde1e7', '#b9c0cb', '#959eae', '#727c8f'],
     cave: '#121826',
     sky: 'space',
-    // Really even wider, because it is so close. This is as big as it fits.
-    inSky: { world: 'saturn', size: 30 },
-  },
-  land: {
-    gravity: 0.9,
-    intro: 'Wow, Saturn looks huge! None of its other big moons is this close. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Mimas! You only weigh as much as a small apple here. Tap the astronaut to jump!',
   },
   puzzle: {
     kind: 'dig',

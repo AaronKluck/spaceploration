@@ -109,21 +109,11 @@ export const europa: Place = {
     },
   ],
   world: {
-    // It pulls at 1.31 meters per second squared, and Earth at 9.81.
-    weight: 0.134,
-    air: false,
     ground: '#d6eefc',
     rock: '#6a9fc4',
     layers: ['#dcf0fa', '#b3d6ea', '#88b6d4', '#5f93b8'],
     cave: '#0d1a30',
     sky: 'space',
-    // Really about 24 times as wide as our Moon looks to us.
-    inSky: { world: 'jupiter', size: 17 },
-  },
-  land: {
-    gravity: 1.5,
-    intro: 'Look, there is Jupiter! Europa is all ice. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Europa! See how big Jupiter is? Tap the astronaut to jump.',
   },
   puzzle: {
     kind: 'dig',

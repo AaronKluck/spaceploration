@@ -307,17 +307,6 @@ export const HUNT_LINES = {
   won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 
-export const LAND_LINES = {
-  tooFast: line('land-fast', 'Boing! Too fast. Hold the button longer to slow down!'),
-  look: line('land-look', 'Look first! Find a way down to the yellow ring. Slide your finger to steer. Then press Go!'),
-  bump: line('land-bump', 'Bonk! That knocked off some fuel!'),
-  noFuel: line('land-no-fuel', 'Out of fuel! Boing, back to the top! Hold the button only when you need it.'),
-  deadEnd: line('land-dead-end', 'Dead end! Boing, back to the top! Find another way down.'),
-  hint: line('land-hint', 'Follow the blue lights. They show the way!'),
-  chuteGood: line('land-chute', 'Whoosh! Great parachute! Now hold the button to land gently.'),
-  chuteLate: line('land-chute-late', 'Phew! It opened by itself. Now hold the button to land gently.'),
-} satisfies Record<string, Line>
-
 export const DIG_LINES = {
   buried: line('dig-buried', 'You have to dig down to that one first!'),
   hint: line('dig-hint', 'Look for the sparkle!'),

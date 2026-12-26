@@ -76,7 +76,7 @@ export function clusterOf(id: PlaceId): Cluster | undefined {
 /** The worlds he only sees up close. A planet itself is not one of them. */
 export const membersOf = (cluster: Cluster): PlaceId[] => (Object.keys(places) as PlaceId[]).filter((id) => clusterOf(id) === cluster)
 
-/** How many trips out from Earth he makes to get here, one world after another. Farther worlds have harder landings. */
+/** How many trips out from Earth he makes to get here, one world after another. Farther worlds have harder digs. */
 export function jumpsFromEarth(id: PlaceId): number {
   const { requires = [], moonOf }: Sight = places[id]
   const ids = Object.keys(places) as PlaceId[]
@@ -85,8 +85,8 @@ export function jumpsFromEarth(id: PlaceId): number {
   return 1 + Math.max(0, ...before.map(jumpsFromEarth))
 }
 
-/** False for planets made of gas: there is nothing to land on or dig in. */
-export const hasGround = (place: Sight): place is Place => 'land' in place
+/** False for planets made of gas: there is nothing to stand on or dig in. */
+export const hasGround = (place: Sight): place is Place => 'world' in place
 
 /** For minigames that only work on the ground. */
 export function withGround(id: PlaceId): Place {

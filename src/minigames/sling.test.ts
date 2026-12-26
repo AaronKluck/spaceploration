@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SlingTwist } from '../content/place'
-import { dice } from './landPlayers'
+import { dice } from './dice'
 import { BOARD, fly, near, nearMiss, PLANET, speedOf, STEP, whereAt, whyMissed, type Level, type Shot } from './slingGravity'
 import { dealLevels } from './slingLevels'
 import { LEVELS_FOR } from './puzzleStars'

@@ -304,15 +304,9 @@ export interface Flyby {
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
 export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules | TugRules | FlybyRules
 
-/** A place with ground, where he can land. The puzzle comes after that. */
+/** A place with ground to stand on. */
 export interface Place extends Sight {
   world: World
-  land: {
-    /** How hard the lander is pulled down. Tuned for fun, so it is not the real number. */
-    gravity: number
-    intro: string
-    landed: string
-  }
   puzzle: Puzzle
 }
 
@@ -326,10 +320,6 @@ export type DigTwist = 'tough' | 'boom' | 'gas'
 
 /** What a place is like to stand on. */
 export interface World {
-  /** How heavy he feels, from real gravity. Earth would be 1. */
-  weight: number
-  /** Enough air for a parachute. */
-  air: boolean
   ground: string
   rock: string
   /** The soil from top to bottom, one color for each row of blocks. */
@@ -339,14 +329,7 @@ export interface World {
   sky: 'space' | 'mars' | 'venus' | 'titan'
   /** Color of the air far away. Leave it out where there is no air. */
   haze?: string
-  /**
-   * Another world to see from the ground, and how big it looks. Earth from the Moon is 5.
-   * `tipped` is for Saturn: from how many degrees above its rings we see it. Leave it out where they are just a thin line.
-   */
-  inSky?: { world: WorldId; size: number; tipped?: number }
-  /** It tumbles through space, so the whole sky turns. */
-  tumbles?: boolean
-  /** Who climbs out after landing and helps dig. Leave it out for the astronaut. */
+  /** Who helps him on the ground. Leave it out for the astronaut. */
   explorer?: 'robot'
 }
 

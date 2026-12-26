@@ -136,20 +136,12 @@ export const titan: Place = {
     },
   ],
   world: {
-    // It pulls at 1.35 meters per second squared, and Earth at 9.81.
-    weight: 0.138,
-    air: true,
     ground: '#c98a45',
     rock: '#6e4320',
     layers: ['#d39a52', '#a66c33', '#7c4a24', '#523018'],
     cave: '#1d0f08',
     sky: 'titan',
     haze: '#d98f35',
-  },
-  land: {
-    gravity: 1.4,
-    intro: 'The air here is thicker than on Earth, so a parachute works great! Open it, and land gently.',
-    landed: 'You landed on Titan! The sky is orange all day long. Tap the astronaut to jump.',
   },
   puzzle: {
     kind: 'dig',

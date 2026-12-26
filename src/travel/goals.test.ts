@@ -4,7 +4,7 @@ import { HEIGHTS } from '../builder/snapping'
 import { partsIn } from '../builder/tray'
 import { BACK_LINES, CLOSE_LINES } from '../content/lines'
 import { FUEL_STOP, SLINGSHOT } from '../content/place'
-import { hasGround, membersOf, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
+import { membersOf, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
 import { canVisit, finished, mapAfter, missing, nextPlaces, startFor } from './goals'
@@ -19,7 +19,6 @@ const ways = [
 function finish(...ids: PlaceId[]): void {
   save.visited.push(...ids)
   for (const place of ids.map((id): Sight => places[id])) {
-    if (hasGround(place)) save.landed.push(place.id)
     if (place.puzzle) save.earned.push(place.puzzle.reward)
   }
 }
@@ -80,7 +79,7 @@ describe('the way through the solar system', () => {
   })
   it('is not done with Ceres until he has built the fuel stop', () => {
     finish('moon', 'mars', 'vesta')
-    save.landed.push('ceres')
+    save.visited.push('ceres')
     expect(nextPlaces()).toContain('ceres')
   })
   it('leaves from Ceres for places that need the fuel stop, and from Earth for the rest', () => {
@@ -96,7 +95,6 @@ describe('the way through the solar system', () => {
   it('keeps the slingshot in a game saved when Europa gave it, and offers the new prize there', () => {
     finish(...outward, ...inward)
     save.visited.push('jupiter', 'europa')
-    save.landed.push('europa')
     save.earned.push(SLINGSHOT)
     expect(finished('jupiter')).toBe(true)
     expect(nextPlaces()).toEqual(['europa', 'saturn'])

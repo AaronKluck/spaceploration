@@ -117,20 +117,12 @@ export const mercury: Place = {
     },
   ],
   world: {
-    // The same pull as on Mars: https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html
-    weight: 0.38,
-    air: false,
     ground: '#a89a8d',
     rock: '#6b605b',
     // Something very dark covers most of the ice.
     layers: ['#a5968a', '#84776f', '#5d5455', '#4b454b'],
     cave: '#15111f',
     sky: 'space',
-  },
-  land: {
-    gravity: 2,
-    intro: 'We are landing near the deep, dark craters. That is where the ice is hiding! Hold the button to slow down!',
-    landed: 'You landed on Mercury! Tap the astronaut to jump. You can jump much higher than on Earth!',
   },
   puzzle: {
     kind: 'mirrors',

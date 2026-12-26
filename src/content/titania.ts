@@ -108,20 +108,11 @@ export const titania: Place = {
     },
   ],
   world: {
-    // It pulls at 0.36 meters per second squared, and Earth at 9.81.
-    weight: 0.0365,
-    air: false,
     ground: '#b3a59b',
     rock: '#554a46',
     layers: ['#c4b7ac', '#a0928a', '#7d706a', '#5b504c'],
     cave: '#120f16',
     sky: 'space',
-    inSky: { world: 'uranus', size: 9.5 },
-  },
-  land: {
-    gravity: 1.4,
-    intro: 'Titania is about half ice and half rock. Hold the button to slow down, and land gently!',
-    landed: 'You landed on the biggest moon of Uranus! Tap the astronaut to jump.',
   },
   puzzle: {
     kind: 'dig',

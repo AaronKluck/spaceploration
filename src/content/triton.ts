@@ -134,22 +134,11 @@ export const triton: Place = {
     },
   ],
   world: {
-    // It pulls at 0.78 meters per second squared, and Earth at 9.81.
-    weight: 0.079,
-    // Far too thin for a parachute.
-    air: false,
     ground: '#ecd0c8',
     rock: '#a08c86',
     layers: ['#f4dcd4', '#d9c3c0', '#a9b7bd', '#75878f'],
     cave: '#191c2c',
     sky: 'space',
-    // About 17 times as wide as our Moon looks to us.
-    inSky: { world: 'neptune', size: 13 },
-  },
-  land: {
-    gravity: 1.25,
-    intro: 'Look how blue Neptune is! Triton is covered in frozen air. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Triton! You weigh almost nothing here. Tap the astronaut to jump super high!',
   },
   puzzle: {
     kind: 'dig',

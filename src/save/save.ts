@@ -19,7 +19,6 @@ export interface Progress {
   /** Parts earned by exploring, on top of the starting set. */
   earned: PartKind[]
   visited: PlaceId[]
-  landed: PlaceId[]
   /** Ids of facts he has opened. */
   found: string[]
   /** Ids of the tips he only needs to hear once. */
@@ -36,7 +35,6 @@ export const freshProgress = (): Progress => ({
   runs: {},
   earned: [],
   visited: [],
-  landed: [],
   found: [],
   told: [],
   sound: true,
@@ -58,7 +56,6 @@ export function parseProgress(text: string | null): Progress {
       runs: record(data.runs),
       earned: list(data.earned),
       visited: list(data.visited),
-      landed: list(data.landed),
       found: list(data.found),
       told: list(data.told),
       sound: data.sound !== false,

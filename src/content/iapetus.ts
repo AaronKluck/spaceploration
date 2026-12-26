@@ -139,21 +139,11 @@ export const iapetus: Place = {
     },
   ],
   world: {
-    // It pulls at 0.223 meters per second squared, and Earth at 9.81.
-    weight: 0.0227,
-    air: false,
     ground: '#4d3d33',
     rock: '#6e5a4b',
     layers: ['#6d594b', '#54443a', '#463830', '#332822'],
     cave: '#14100e',
     sky: 'space',
-    // It is far from Saturn, and its path is tilted by 15 degrees. So the rings look wide open.
-    inSky: { world: 'saturn', size: 9, tipped: 15 },
-  },
-  land: {
-    gravity: 1,
-    intro: 'Look up! No other big moon has such a nice view of the rings. Hold the button to slow down, and land gently!',
-    landed: 'You landed on the dark side of Iapetus! Tap the astronaut to jump super high.',
   },
   puzzle: {
     kind: 'rover',

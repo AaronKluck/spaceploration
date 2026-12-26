@@ -1,5 +1,5 @@
 import { COLD_CAMERA } from '../content/place'
-import { clusterOf, hasGround, membersOf, places, type Fact, type PlaceId, type Sight } from '../content/places'
+import { clusterOf, membersOf, places, type Fact, type PlaceId, type Sight } from '../content/places'
 import { HUNT_LINES, MAP_LINES, PUZZLE_STAR_LINES } from '../content/lines'
 import { puzzleWords } from '../content/puzzleWords'
 import { clueLine, factLine, placeLines } from '../content/script'
@@ -30,7 +30,7 @@ let toldArrow = false
 /** How long the super-cold camera points the way after a wrong picture. */
 const ARROW_SECONDS = 5
 
-/** Close to a world: spin it, find its secrets, then land, or go on to its moons if there is no ground. */
+/** Close to a world: spin it, find its secrets, then solve its puzzle, or go on to its moons. */
 export function placeScreen(id: PlaceId): Screen {
   const place: Sight = places[id]
   const globe = new Globe(id, place.face)
@@ -232,7 +232,8 @@ export function placeScreen(id: PlaceId): Screen {
 
   /** He has done everything here, so the map comes first now. He can still stay and play again. */
   const done = !!place.puzzle && finished(id)
-  const exploreLine = hasGround(place) ? MAP_LINES.explore : MAP_LINES.exploreMoons
+  const hasMoons = membersOf(id).length > 0
+  const exploreLine = hasMoons ? MAP_LINES.exploreMoons : MAP_LINES.explore
   const button = (words: string, route: Route, big = true) => el('button', { class: big ? 'big go' : '', onclick: () => go(route) }, words)
 
   /** If there are stars to win, he first picks how tricky it should be. */
@@ -251,16 +252,10 @@ export function placeScreen(id: PlaceId): Screen {
 
   function nextButtons(): (Node | false | undefined)[] {
     const words = place.puzzle && puzzleWords(place.puzzle)
-    if (!hasGround(place)) {
-      return [
-        words && (done ? playAgain(words.again) : button(words.first, { name: 'puzzle', id })),
-        membersOf(id).length > 0 && button('Visit a moon!', { name: 'map', around: id }, done || !words),
-      ]
-    }
     return [
-      done && playAgain(words!.again),
-      button(save.landed.includes(id) ? 'Land again' : 'Land!', { name: 'land', id }, !done),
-      done && button('Where next?', { name: 'map', around: mapAfter(id) }),
+      words && (done ? playAgain(words.again) : button(words.first, { name: 'puzzle', id })),
+      hasMoons && button('Visit a moon!', { name: 'map', around: id }, done || !words),
+      done && !hasMoons && button('Where next?', { name: 'map', around: mapAfter(id) }),
     ]
   }
 
@@ -273,8 +268,8 @@ export function placeScreen(id: PlaceId): Screen {
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: clusterOf(id) }) }, icon('back')),
     el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
     card.root,
-    // Without ground, there are two buttons from the start.
-    el('div', { class: done || !hasGround(place) ? 'corner done' : 'corner' }, ...nextButtons()),
+    // With moons, there are two buttons from the start.
+    el('div', { class: done || hasMoons ? 'corner done' : 'corner' }, ...nextButtons()),
   )
   showSpots()
   later(500, () => !card.isOpen && !started && say(done ? exploreLine : placeLines(id).welcome))

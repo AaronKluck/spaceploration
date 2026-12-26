@@ -52,11 +52,11 @@ After Jupiter the way is one line again. Jupiter's gravity slingshot opens Satur
 
 `requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) `dim` (an ion engine needs the solar wings), or `dark` (even those are not enough, so it needs the nuclear battery). A place marked `sideTrip` is never on the way to anywhere.
 
-Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which Titan has too). A small robot lands there and rides the wind in a balloon, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
+Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which Titan has too). A small robot rides the wind there in a balloon, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
 
 Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
 
-Saturn has no ground. Its rings are the star of the show: they throw a shadow on the planet, and the planet throws one on them. It has five moons to visit. Two are the main ones: Titan (orange haze, radar, seas of methane, a thick-air parachute landing) and Enceladus (ice that sprays out at the south pole, and Saturn in the sky with its rings seen from the side). After Titan's puzzle, the Dragonfly robot stands on Titan on the map. The story on Enceladus is about a spray catcher, which is only an idea so far, and the game says so.
+Saturn has no ground. Its rings are the star of the show: they throw a shadow on the planet, and the planet throws one on them. It has five moons to visit. Two are the main ones: Titan (orange haze, radar, seas of methane) and Enceladus (ice that sprays out at the south pole, and Saturn in the sky with its rings seen from the side). After Titan's puzzle, the Dragonfly robot stands on Titan on the map. The story on Enceladus is about a spray catcher, which is only an idea so far, and the game says so.
 
 The other three are there because each one has something no other world has:
 
@@ -140,7 +140,7 @@ Failed launches never destroy a design. He gets it back immediately.
 - Tap a destination. The camera follows the rocket there in 5 to 10 seconds, skippable.
 - At the planet: drag to spin, tap glowing hotspots. Three to five per place, chosen for wow.
 - Each place has one activity that earns something.
-- A planet with no ground, such as Jupiter, has everything except landing and digging. Its buttons lead to its puzzle and its moons.
+- A planet with no ground, such as Jupiter, has everything except digging. Its buttons lead to its puzzle and its moons.
 - Moons skip the hangar: he hops over from their planet. One moon is on the main path (Europa), and the others are side trips.
 - A visit adds a card to his collection. For real places, the card shows an actual photo.
 
@@ -159,7 +159,7 @@ Every fact in a photo mission has a real picture, and so do other facts where on
 
 A few reusable types, dressed differently per place. Not every world has the same ones: each world gets the puzzle that fits something true about it, and any other world may use it later.
 
-**One puzzle per place earns its prize.** It is `puzzle` in the place file, and its `kind` picks the game. A new kind needs its rules in `src/content/place.ts`, its button words in `src/content/puzzleWords.ts`, its screen in `src/minigames/puzzles.ts`, and `givePrize` from `src/minigames/prize.ts` at the end. On a world with ground, the puzzle comes after landing. A world without ground can have one too.
+**One puzzle per place earns its prize.** It is `puzzle` in the place file, and its `kind` picks the game. A new kind needs its rules in `src/content/place.ts`, its button words in `src/content/puzzleWords.ts`, its screen in `src/minigames/puzzles.ts`, and `givePrize` from `src/minigames/prize.ts` at the end. Its button is there as soon as he arrives.
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
@@ -175,7 +175,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses.
 
-In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. **Digging has no stars, because it is on so many worlds.** Like landing, it gets harder with every jump from Earth: more treasure, and more of it only shows up by combining the lights of two or more blocks (`LEVELS` in `src/minigames/digDeal.ts`). Up to Jupiter's moons, the spare battery stays the same.
+In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. **Digging has no stars, because it is on so many worlds.** Instead, it gets harder with every jump from Earth, which is each world he has to visit first: more treasure, and more of it only shows up by combining the lights of two or more blocks (`LEVELS` in `src/minigames/digDeal.ts`). Up to Jupiter's moons, the spare battery stays the same.
 
 **Past Jupiter's moons, a dig is two boards deep**, 7 and 8 jumps out. He clears one, and then there is more below it. Every treasure there needs combined lights, and the spare battery is a little smaller. If he runs out, he starts the dig over with more battery. More treasure on one board was not enough: with both tools below, someone who reads only one light at a time still won about half the time.
 
@@ -196,7 +196,7 @@ Digging also has three twists, picked with `puzzle.twists` in the place file:
 | `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids |
 | `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
 
-**Landing gets harder with every jump from Earth.** He lands on almost every world before its puzzle, so landing has no stars or harder versions to replay. Instead, each world he has to visit first counts as a jump, and more jumps mean more ledges and more wrong turns (`src/minigames/landLevel.ts`). The Moon has one ledge and one wrong turn, and Jupiter's moons have three of each. Spare fuel stays the same, because less fuel only makes it a test of quick fingers.
+**There is no landing puzzle.** There was one on every world with ground, and it got old. He goes straight from the globe to the world's own puzzle.
 
 **Rover route.** He lines up moves (drive, turn left, turn right), presses Go, and watches the rover do them one by one. Each move lights up as it happens, and the one that went wrong turns red. There are three small maps in a row, and ice from a finished map is his to keep:
 

@@ -132,19 +132,11 @@ export const moon: Place = {
     },
   ],
   world: {
-    weight: 1 / 6,
-    air: false,
     ground: '#a9a8a5',
     rock: '#737276',
     layers: ['#b9bac4', '#a5a8b4', '#9498a8', '#868a9c'],
     cave: '#17142f',
     sky: 'space',
-    inSky: { world: 'earth', size: 5 },
-  },
-  land: {
-    gravity: 1.6,
-    intro: 'Hold the button to fire your rocket and slow down. Land gently!',
-    landed: 'Perfect landing! Tap the astronaut to jump. On the Moon, you can jump super high!',
   },
   puzzle: {
     kind: 'dig',

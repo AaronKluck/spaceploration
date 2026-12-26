@@ -1,7 +1,7 @@
 /** Where he can go, and where to go next. No 3D in here, so it can be tested on its own. */
 import type { PartKind } from '../builder/rules'
 import { FUEL_STOP, SLINGSHOT, type Sight } from '../content/place'
-import { clusterOf, hasGround, places, type Cluster, type PlaceId } from '../content/places'
+import { clusterOf, places, type Cluster, type PlaceId } from '../content/places'
 import { save } from '../save/save'
 
 export const isPlace = (id: string): id is PlaceId => id in places
@@ -26,11 +26,10 @@ const ids = Object.keys(places) as PlaceId[]
 /** The open places on the main path that he has not finished. The way splits in two after the Moon. */
 export const nextPlaces = (): PlaceId[] => ids.filter((id) => !(places[id] as Sight).sideTrip && canVisit(id) && !finished(id))
 
-/** He has landed there, or just been there if it has no ground, and earned its prize if it has one. He can still go back. */
+/** He has been there, and earned its prize if it has one. He can still go back. */
 export function finished(id: PlaceId): boolean {
-  const place: Sight = places[id]
-  const been = hasGround(place) ? save.landed : save.visited
-  return been.includes(id) && (!place.puzzle || save.earned.includes(place.puzzle.reward))
+  const { puzzle }: Sight = places[id]
+  return save.visited.includes(id) && (!puzzle || save.earned.includes(puzzle.reward))
 }
 
 /** Where the map opens when he leaves a finished place. Once the asteroid belt has nothing new, he sees the whole map. */

@@ -27,7 +27,7 @@ const prize = (id: PlaceId) => (places[id] as Sight).puzzle!.reward
 
 function ahead(pieces: number) {
   const done = ids.filter((id) => !MOONS.includes(id) || MOONS.indexOf(id) < pieces)
-  return { ...freshProgress(), visited: ids, landed: ids.filter((id) => 'land' in places[id]), earned: done.map(prize) }
+  return { ...freshProgress(), visited: ids, earned: done.map(prize) }
 }
 
 function start({ key, pieces }: (typeof WAYS)[number]): void {

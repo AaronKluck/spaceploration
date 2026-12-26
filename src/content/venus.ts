@@ -105,8 +105,6 @@ export const venus: Place = {
     },
   ],
   world: {
-    weight: 0.9,
-    air: true,
     ground: '#c98a45',
     rock: '#6e4a30',
     layers: ['#c08a4e', '#a06c3c', '#82542f', '#654026'],
@@ -116,17 +114,10 @@ export const venus: Place = {
     // People could not survive there.
     explorer: 'robot',
   },
-  land: {
-    // Lower than on Mars, because the thick air slows everything down.
-    gravity: 2.2,
-    intro: 'Venus is too hot for people! You stay up here, and steer your robot down. Open the parachute when the bar is green!',
-    // As hard as deep water, and clouds of acid: https://science.nasa.gov/venus/venus-facts/
-    landed: 'Your robot flew through clouds of acid! Here the air pushes as hard as water deep in the ocean. Tap the robot to make it hop!',
-  },
   puzzle: {
     kind: 'balloon',
     // Two balloons flew here in 1985: https://ntrs.nasa.gov/citations/19860046078
-    intro: 'Your robot has a balloon! Long ago, two real balloons rode the wind here too. Catch the air in every blue ring!',
+    intro: 'Venus is too hot for people, so we send a robot with a balloon! Long ago, two real balloons rode the wind here too. Catch the air in every blue ring!',
     // The wind is about 1 to 3 meters a second near the ground, and about 100 at the tops of the clouds. It blows west
     // at every height: https://ui.adsabs.harvard.edu/abs/2017SSRv..212.1541S/abstract
     winds: [1, 2, 3, 4],

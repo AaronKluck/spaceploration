@@ -7,7 +7,6 @@ import { thumbnail } from './builder/thumbnails'
 import { icon } from './core/dom'
 import { run, step } from './core/engine'
 import { go, setRoutes } from './core/router'
-import { landScreen } from './minigames/land'
 import { puzzleScreen } from './minigames/puzzles'
 import { hush } from './narration/narrator'
 import { placeScreen } from './places/place'
@@ -25,7 +24,6 @@ setRoutes({
   starMap: () => starMap(),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
-  land: (r) => landScreen(r.id),
   puzzle: (r) => puzzleScreen(r.id, r.stars),
 })
 

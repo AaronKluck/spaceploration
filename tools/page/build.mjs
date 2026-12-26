@@ -68,7 +68,7 @@ const forPage = (index) => ({
         html,
         ['/src/main.ts', '/tools/page/start.ts'],
         [', viewport-fit=cover', ''],
-        ['</title>', '</title>\n    <meta name="claude:search" content="A 3D space game for children. Build a rocket, fly to the planets and moons, land, solve puzzles and find real photos. Spoken aloud, with a start menu that can jump ahead to every world." />'],
+        ['</title>', '</title>\n    <meta name="claude:search" content="A 3D space game for children. Build a rocket, fly to the planets and moons, solve puzzles and find real photos. Spoken aloud, with a start menu that can jump ahead to every world." />'],
       ),
   },
 })

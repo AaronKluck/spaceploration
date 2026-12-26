@@ -108,20 +108,11 @@ export const callisto: Place = {
     },
   ],
   world: {
-    // It pulls at 1.24 meters per second squared, and Earth at 9.81.
-    weight: 0.126,
-    air: false,
     ground: '#8f867b',
     rock: '#443f3b',
     layers: ['#837b72', '#68615a', '#514c48', '#3f3c3b'],
     cave: '#0f0f1a',
     sky: 'space',
-    inSky: { world: 'jupiter', size: 6.1 },
-  },
-  land: {
-    gravity: 1.5,
-    intro: 'Callisto is far from Jupiter, so Jupiter looks smaller here. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Callisto! Tap the astronaut to jump over all those craters.',
   },
   puzzle: {
     kind: 'dig',

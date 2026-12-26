@@ -134,22 +134,11 @@ export const pluto: Place = {
     },
   ],
   world: {
-    // https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html
-    weight: 0.063,
-    // A little, but much too thin for a parachute.
-    air: false,
     ground: '#e6d3b4',
     rock: '#8d6a52',
     layers: ['#f3e3c6', '#dcc09a', '#b98f6b', '#7a4f3a'],
     cave: '#160f26',
     sky: 'space',
-    // Really about seven times as wide as our Moon looks to us.
-    inSky: { world: 'charon', size: 9 },
-  },
-  land: {
-    gravity: 1.3,
-    intro: 'Look, there is Charon, the biggest moon of Pluto! Pluto pulls very softly. Hold the button to slow down!',
-    landed: 'You landed on Pluto! Tap the astronaut to jump. You are super light here!',
   },
   puzzle: {
     kind: 'flyby',

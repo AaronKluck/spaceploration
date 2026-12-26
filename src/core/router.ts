@@ -9,7 +9,6 @@ export type Route =
   | { name: 'starMap' }
   | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }
-  | { name: 'land'; id: PlaceId }
   /** Whatever earns the prize there, such as digging. Without `stars`, he plays for the next star he does not have. */
   | { name: 'puzzle'; id: PlaceId; stars?: number }
 

@@ -103,20 +103,11 @@ export const ariel: Place = {
     },
   ],
   world: {
-    // It pulls at 0.25 meters per second squared, and Earth at 9.81.
-    weight: 0.0254,
-    air: false,
     ground: '#d8d0c4',
     rock: '#6f665d',
     layers: ['#e0d9cd', '#beb5a8', '#978d81', '#6f665d'],
     cave: '#141219',
     sky: 'space',
-    inSky: { world: 'uranus', size: 22 },
-  },
-  land: {
-    gravity: 1.3,
-    intro: 'Ariel is full of deep canyons. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Ariel! Tap the astronaut to jump over the bright ice.',
   },
   puzzle: {
     kind: 'dig',

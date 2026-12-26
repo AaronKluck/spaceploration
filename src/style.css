@@ -1260,122 +1260,6 @@ body.dragging * {
 
 /* ---------- Mini-games ---------- */
 
-.gauge {
-  position: absolute;
-  left: calc(var(--edge) + 4px);
-  top: 50%;
-  height: min(46vh, 380px);
-  width: 46px;
-  transform: translateY(-50%);
-  background: linear-gradient(#e8402f 0 var(--safe), #2f9e4f var(--safe) 100%);
-  border: 6px solid var(--panel);
-  border-radius: 23px;
-}
-
-.gauge .needle {
-  position: absolute;
-  left: -14px;
-  right: -14px;
-  height: 14px;
-  margin-top: -7px;
-  background: var(--text);
-  border: 3px solid var(--panel);
-  border-radius: 7px;
-}
-
-.gauge span {
-  position: absolute;
-  left: 58px;
-  padding: 2px 12px 4px;
-  color: var(--text);
-  background: var(--panel);
-  border-radius: 14px;
-  white-space: nowrap;
-  font-weight: 700;
-}
-
-.gauge .fast {
-  top: 0;
-}
-
-.gauge .slow {
-  bottom: 0;
-}
-
-.fire {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  transform: translateX(-50%);
-  touch-action: none;
-}
-
-.fire:active,
-.fire.down {
-  transform: translate(-50%, 5px);
-  box-shadow: none;
-}
-
-/* It bounces in place, still centered. */
-.fire.hint {
-  animation-name: fire-hint;
-}
-
-@keyframes fire-hint {
-  50% {
-    transform: translate(-50%, -9px);
-  }
-}
-
-.fire {
-  white-space: nowrap;
-}
-
-.land[data-mode='fall'] .fire:not(.empty)::before {
-  content: '\2039\a0\a0';
-}
-
-.land[data-mode='fall'] .fire:not(.empty)::after {
-  content: '\a0\a0\203a';
-}
-
-.fire.empty {
-  background: #b9b2a4;
-  box-shadow: 0 5px 0 #8d8778;
-}
-
-.fuel {
-  position: absolute;
-  right: calc(var(--edge) + 4px);
-  top: 50%;
-  padding: 8px 12px 14px;
-  font-weight: 700;
-  text-align: center;
-  transform: translateY(-50%);
-}
-
-.cells {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 5px;
-}
-
-.cells i {
-  width: 42px;
-  height: min(22px, 2.6vh);
-  background: #d8cfb9;
-  border-radius: 6px;
-}
-
-.cells i.full {
-  background: #2f9e4f;
-}
-
-.cells.low i.full {
-  background: #e8402f;
-}
-
 .dig-tools {
   position: absolute;
   left: 50%;
@@ -2962,6 +2846,12 @@ body:has(.rover .remote:not([hidden])) #bubble {
     flex-direction: row;
     max-width: 300px;
   }
+
+  /* "Dig for frozen air!" has to fit beside the photo mission. */
+  .place .corner .big {
+    padding-inline: 18px;
+    font-size: 20px;
+  }
 }
 
 @media (max-width: 1240px) {
@@ -3114,44 +3004,6 @@ body:has(.rover .remote:not([hidden])) #bubble {
     width: calc(100vw - 32px);
     max-height: 44vh;
     font-size: 18px;
-  }
-
-  /* The cliff needs the whole width, so the speed bar and the fuel lie down above the button. */
-  .gauge {
-    --long: calc(100vw - 48px);
-    top: auto;
-    left: 50%;
-    bottom: calc(128px - var(--long) / 2);
-    width: 34px;
-    height: var(--long);
-    transform: translateX(-50%) rotate(90deg);
-  }
-
-  .gauge span {
-    display: none;
-  }
-
-  .fuel {
-    top: auto;
-    right: 24px;
-    bottom: 156px;
-    left: 24px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 12px 6px;
-    transform: none;
-  }
-
-  .cells {
-    flex: 1;
-    flex-direction: row;
-  }
-
-  .cells i {
-    flex: 1;
-    width: auto;
-    height: 22px;
   }
 
   /* The jars and the heat share the first row, so there are never more than two. */

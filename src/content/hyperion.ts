@@ -120,21 +120,11 @@ export const hyperion: Place = {
     },
   ],
   world: {
-    // It pulls at about 0.02 meters per second squared, and Earth at 9.81.
-    weight: 0.002,
-    air: false,
     ground: '#c9a888',
     rock: '#7d5f49',
     layers: ['#d3b496', '#b08c6e', '#8b6a51', '#694d3a'],
     cave: '#1a100b',
     sky: 'space',
-    inSky: { world: 'saturn', size: 11 },
-    tumbles: true,
-  },
-  land: {
-    gravity: 0.9,
-    intro: 'Whoa, the whole sky is spinning! That is because Hyperion tumbles. We made it faster, so you can see it. Now land gently!',
-    landed: 'You landed on Hyperion! You only weigh as much as a slice of bread here. Tap the astronaut to jump!',
   },
   puzzle: {
     kind: 'dig',

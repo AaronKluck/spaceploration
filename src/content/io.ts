@@ -111,21 +111,11 @@ export const io: Place = {
     },
   ],
   world: {
-    // It pulls at 1.80 meters per second squared, and Earth at 9.81.
-    weight: 0.183,
-    air: false,
     ground: '#e3c04a',
     rock: '#7a4326',
     layers: ['#ecd25c', '#d9a93c', '#b5702f', '#7a3f26'],
     cave: '#2a0f0a',
     sky: 'space',
-    // The closer the moon, the bigger Jupiter looks. Europa sets the size, and the other moons follow from it.
-    inSky: { world: 'jupiter', size: 27 },
-  },
-  land: {
-    gravity: 1.7,
-    intro: 'Io is covered in yellow sulfur from its volcanoes. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Io, the volcano moon! Tap the astronaut to jump.',
   },
   puzzle: {
     kind: 'dig',

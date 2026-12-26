@@ -91,20 +91,11 @@ export const umbriel: Place = {
     },
   ],
   world: {
-    // It pulls at 0.25 meters per second squared, and Earth at 9.81.
-    weight: 0.0257,
-    air: false,
     ground: '#6b6661',
     rock: '#2f2c2b',
     layers: ['#6b6661', '#57524e', '#45413e', '#353231'],
     cave: '#0b0b12',
     sky: 'space',
-    inSky: { world: 'uranus', size: 15.6 },
-  },
-  land: {
-    gravity: 1.3,
-    intro: 'It is so dark down there! Hold the button to slow down, and land gently!',
-    landed: 'You landed on Umbriel! Tap the astronaut to jump around in the dark.',
   },
   puzzle: {
     kind: 'dig',

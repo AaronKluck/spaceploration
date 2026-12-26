@@ -106,20 +106,11 @@ export const oberon: Place = {
     },
   ],
   world: {
-    // It pulls at 0.37 meters per second squared, and Earth at 9.81.
-    weight: 0.0376,
-    air: false,
     ground: '#a58475',
     rock: '#46332d',
     layers: ['#b39181', '#8f6f62', '#6d5248', '#4d3931'],
     cave: '#130d10',
     sky: 'space',
-    inSky: { world: 'uranus', size: 7.1 },
-  },
-  land: {
-    gravity: 1.4,
-    intro: 'Oberon is the last big moon out here. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Oberon! Tap the astronaut to jump. Can you see Uranus?',
   },
   puzzle: {
     kind: 'dig',

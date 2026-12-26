@@ -9,7 +9,6 @@ import {
   HANGAR_LINES,
   HINT_LINES,
   HUNT_LINES,
-  LAND_LINES,
   LOCKED_LINES,
   MAP_LINES,
   MIRROR_LINES,
@@ -30,7 +29,7 @@ import {
   STAR_MAP_LINES,
   TUG_LINES,
 } from './lines'
-import { hasGround, places, type Clue, type Fact, type Place, type PlaceId, type Sight } from './places'
+import { places, type Clue, type Fact, type PlaceId, type Sight } from './places'
 import { missions } from './trays'
 
 /** Everything said while he looks at a globe, with the ids that recordings are named after. */
@@ -40,14 +39,6 @@ export function placeLines(id: PlaceId) {
     welcome: { id: `welcome-${id}`, text: welcome },
     facts: facts.map(factLine),
     clues: facts.flatMap(({ id, clue }) => (clue ? [clueLine(id, clue)] : [])),
-  } satisfies Record<string, Line | Line[]>
-}
-
-/** Everything said on the ground. */
-export function groundLines({ id, land }: Place) {
-  return {
-    land: { id: `land-${id}`, text: land.intro },
-    landed: { id: `landed-${id}`, text: land.landed },
   } satisfies Record<string, Line | Line[]>
 }
 
@@ -67,13 +58,12 @@ export const clueLine = (factId: string, { text }: Clue): Line => ({ id: `clue-$
 
 /** Every line in the game. The voice tool records these. */
 export function everyLine(): Line[] {
-  const groups = [HINT_LINES, STAR_LINES, OUTCOME_LINES, SPACE_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, ALMOST_LINES, MAP_LINES, MOON_LINES, HUNT_LINES, LAND_LINES, DIG_LINES, SLING_LINES, ROVER_LINES, BALLOON_LINES, MIRROR_LINES, RING_LINES, ROLL_LINES, TUG_LINES, FLYBY_LINES, ROBOT_LINES, STAR_MAP_LINES, PIECE_LINES, PUZZLE_STAR_LINES]
+  const groups = [HINT_LINES, STAR_LINES, OUTCOME_LINES, SPACE_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, ALMOST_LINES, MAP_LINES, MOON_LINES, HUNT_LINES, DIG_LINES, SLING_LINES, ROVER_LINES, BALLOON_LINES, MIRROR_LINES, RING_LINES, ROLL_LINES, TUG_LINES, FLYBY_LINES, ROBOT_LINES, STAR_MAP_LINES, PIECE_LINES, PUZZLE_STAR_LINES]
   const lines = [
     ...Object.values(PART_INFO).flatMap((part) => ('about' in part ? [part.about] : [])),
     ...Object.values(missions).map((mission) => mission.idea),
     ...groups.flatMap((group): Line[] => Object.values(group)),
     ...(Object.keys(places) as PlaceId[]).flatMap((id) => Object.values(placeLines(id)).flat()),
-    ...Object.values(places).filter(hasGround).flatMap((place) => Object.values(groundLines(place)).flat()),
     ...Object.values(places).flatMap((place) => Object.values(puzzleLines(place) ?? {}).flat()),
   ]
   // Some lines are used in two places.

@@ -104,19 +104,11 @@ export const ceres: Place = {
     },
   ],
   world: {
-    // An astronaut there weighs 3% of what they weigh on Earth: https://science.nasa.gov/mission/dawn/faq/
-    weight: 0.029,
-    air: false,
     ground: '#7d7776',
     rock: '#4a4546',
     layers: ['#827b7a', '#6d6768', '#5b5659', '#4a474c'],
     cave: '#120f22',
     sky: 'space',
-  },
-  land: {
-    gravity: 1.3,
-    intro: 'The ground on Ceres is dark, and the salt is bright. Hold the button to slow down!',
-    landed: 'You landed on a dwarf planet! Tap the astronaut to jump. You are super light here too!',
   },
   puzzle: {
     kind: 'dig',

@@ -134,21 +134,11 @@ export const enceladus: Place = {
     },
   ],
   world: {
-    // It pulls at 0.113 meters per second squared, and Earth at 9.81.
-    weight: 0.0115,
-    air: false,
     ground: '#f2f9fd',
     rock: '#86b9d2',
     layers: ['#f7fcff', '#cfe8f4', '#9fcbe0', '#6da6c4'],
     cave: '#0c1d33',
     sky: 'space',
-    // Really about 55 times as wide as our Moon looks to us, and the rings are edge-on from here. A bit smaller, so that it fits.
-    inSky: { world: 'saturn', size: 24 },
-  },
-  land: {
-    gravity: 0.9,
-    intro: 'There is Saturn! From here, its rings look as thin as a line. Hold the button to slow down, and land gently!',
-    landed: 'You landed on Enceladus! You hardly weigh anything here. Tap the astronaut to jump super high!',
   },
   puzzle: {
     kind: 'dig',
