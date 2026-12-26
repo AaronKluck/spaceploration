@@ -9,7 +9,8 @@ import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
-import { bend, type End, type Flight, type Point, type Shot } from './slingGravity'
+import { keepRun, runAt } from './puzzleStars'
+import { whyMissed, type End, type Flight, type Miss, type Point, type Shot } from './slingGravity'
 import { SlingPanel } from './slingPanel'
 import { SlingRound } from './slingRules'
 import { SlingStage } from './slingStage'
@@ -26,14 +27,15 @@ const SOUNDS: Record<End, Parameters<typeof play>[0][]> = {
   around: ['thunk'],
 }
 
-/** Throw probes past a planet, so that gravity bends them through one gate after another. */
-export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
+/** Throw probes past a planet, so that gravity bends them through one gate after another. More `stars` are harder. */
+export function slingshotScreen(place: Sight, rules: SlingshotRules, stars: number): Screen {
   const { scene } = sceneIn('space', 200)
   const camera = new PerspectiveCamera(36, 1, 0.1, 500)
   light(scene, 9).castShadow = false
 
-  const round = new SlingRound()
-  const stage = new SlingStage(scene, place, rules, round.level)
+  const round = SlingRound.deal(rules.levels[stars - 1])
+  round.goOnAt(runAt(place.id, stars))
+  const stage = new SlingStage(scene, place, rules)
   const panel = new SlingPanel(place)
   let state: 'aiming' | 'flying' | 'won' | 'lost' = 'aiming'
   /** Where he started to pull, and the shot he would take if he let go now. */
@@ -41,7 +43,14 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
   /** Before his first pull, the launcher shows him how. */
   let idle = 0
   let pulled = false
+  /** The first miss explains what is left on the screen. */
   let toldDots = false
+  /** Two and three stars take many gates, so he hears each long line only once. */
+  const isLong = stars > 1
+  const heard = new Set<Line>()
+  /** Explains what is special about this whole run, so it is true at every gate. */
+  const opener = SLING_LINES[round.lessons[0].id]
+  stage.setLevel(round.level, round.at, round.lesson)
   showCounts()
 
   function showCounts(): void {
@@ -88,14 +97,14 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
     play('boing')
     play('puff')
     showCounts()
-    stage.hidePreview()
-    stage.probe.launch(flight, shot, () => arrive(flight))
+    stage.launch(flight, shot, () => play('sparkle'), () => arrive(flight))
   }
 
   // ---------- How it ended ----------
 
   function arrive(flight: Flight): void {
     round.finish(flight)
+    if (isLong && !round.won) keepRun(place.id, stars, round.kept)
     for (const sound of SOUNDS[flight.end]) play(sound)
     if (flight.end === 'gate') hit()
     else miss(flight)
@@ -107,7 +116,8 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
     if (round.won) return win()
     later(PAUSE, () => {
       nextProbe()
-      say(SLING_LINES[round.lesson.id])
+      if (isLong && round.last) remind()
+      else say(SLING_LINES[round.lesson.id])
     })
   }
 
@@ -127,25 +137,32 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
   function reason(flight: Flight): Line {
     const { end } = flight
     if (end === 'planet' || end === 'moon' || end === 'around') return SLING_LINES[end]
-    return SLING_LINES[bend(round.level, flight)]
+    const miss = whyMissed(round.level, flight)
+    const why = explain(miss)
+    if (isLong && heard.has(why)) return SLING_LINES[miss.how === 'tooMuch' ? 'againTooMuch' : 'againTooLittle']
+    heard.add(why)
+    return why
   }
 
-  /** Once, after his first miss. */
+  function explain({ ring, how }: Miss): Line {
+    if (ring === 'stop') return SLING_LINES[how === 'tooMuch' ? 'stopTooMuch' : 'stopTooLittle']
+    if (round.level.stop) return SLING_LINES[how === 'tooMuch' ? 'thenTooMuch' : 'thenTooLittle']
+    return SLING_LINES[how]
+  }
+
+  /** Explains what is left on the screen after a miss: the dots, or the orange ring where a moving gate was. */
   function tellDots(): void {
-    if (state !== 'aiming' || pulling) return
+    if (state !== 'aiming' || pulling || toldDots || !round.last) return
     toldDots = true
-    say(SLING_LINES.dots)
+    const { last, level } = round
+    const sawGate = level.orbit && whyMissed(level, last.flight).ring === 'gate'
+    say(sawGate ? SLING_LINES.flewOn : SLING_LINES.dots)
   }
 
   function nextProbe(): void {
     state = 'aiming'
-    stage.setLevel(round.level, round.at, round.lesson.id === 'onward')
+    stage.setLevel(round.level, round.at, round.lesson, round.last)
     panel.showPull()
-    showLast()
-  }
-
-  function showLast(): void {
-    stage.remember(round.last)
     panel.rememberPull(round.last)
   }
 
@@ -153,33 +170,45 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules): Screen {
     state = 'won'
     later(1900, () => {
       panel.showTools(false)
-      givePrize(panel.ui, place, rules, 'You did it again!')
+      givePrize(panel.ui, place, rules, 'You did it again!', stars)
     })
   }
 
   function lose(): void {
     state = 'lost'
     play('whoops')
-    showLast()
-    say(SLING_LINES.empty)
-    later(PAUSE, () => panel.offerRetry(startOver))
+    stage.remember(round.last)
+    say(round.goesBackOne ? SLING_LINES.backOne : SLING_LINES.empty)
+    later(PAUSE, () => panel.offerRetry(tryAgain))
   }
 
-  /** From the first gate, with more probes, bigger gates and longer previews. */
-  function startOver(): void {
+  /** With more probes, bigger gates and longer previews. */
+  function tryAgain(): void {
     round.again()
     nextProbe()
     showCounts()
-    say(round.last?.flight.end === 'gate' ? SLING_LINES.again : SLING_LINES.dots)
+    remind()
+  }
+
+  /** If he has thrown at this gate before, he still sees how. He may not have, if he came back in the middle of a run. */
+  function remind(): void {
+    if (!round.last) return say(opener)
+    say(round.last.flight.end === 'gate' ? SLING_LINES.again : SLING_LINES.dots)
   }
 
   // ---------- The start ----------
 
   function introduce(): void {
     if (pulled) return
-    const { intro } = puzzleLines(place)!
-    say(intro)
-    later(speakingTime(intro.text), () => !pulled && say(SLING_LINES.far))
+    const [first, second] = isLong ? [opener, newest()] : [puzzleLines(place)!.intro, opener]
+    say(first)
+    if (second !== first) later(speakingTime(first.text), () => !pulled && say(second))
+  }
+
+  /** The last new thing up to this gate. If he comes back in the middle, he may have forgotten it. */
+  function newest(): Line {
+    const explained = round.lessons.slice(0, round.at + 1).filter(({ id }) => id !== 'next')
+    return SLING_LINES[explained[explained.length - 1].id]
   }
   later(500, introduce)
 

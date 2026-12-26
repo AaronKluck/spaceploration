@@ -2152,5 +2152,113 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "sling-both": {
+    "text": "See the blue ring? Fly through it first, and then the yellow one opens. One throw for both!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-both-soft": {
+    "text": "Two rings with one throw! Now the path has to bend way around. How far will you pull?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-both-middle": {
+    "text": "Amazing! This one is picky. What if you pull not too hard, and not too softly?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-both-onward": {
+    "text": "Last one! Go through both rings, and fly on to the next planet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-moving": {
+    "text": "Look, this ring rides along with a moon! It starts to move when you let go. Throw to where it will be!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-moving-away": {
+    "text": "You caught it! See the moon close to the planet? It zooms around faster than the others. Watch out for it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-moving-both": {
+    "text": "Great catch! Now fly through the blue ring first, and then catch the moon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-moving-all": {
+    "text": "Last one! A blue ring, a fast moon, and a ring to catch. You can do it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-stop-too-much": {
+    "text": "You missed the blue ring! Fly a bit farther from the planet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-stop-too-little": {
+    "text": "You missed the blue ring! Fly a bit closer to the planet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-then-too-much": {
+    "text": "You got the blue ring! But then it turned too much. Fly a bit farther out, or pull harder.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-then-too-little": {
+    "text": "You got the blue ring! But then it didn’t turn enough. Try to pull less!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-flew-on": {
+    "text": "The moon kept flying! The orange ring shows where it was. Throw to where it will be!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-next": {
+    "text": "Great throw! Here comes another one!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-watch-moon": {
+    "text": "Wow, you are good at this! Now watch out for the moon. It is in the way!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-again-too-much": {
+    "text": "Too much! Try a bit farther out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-again-too-little": {
+    "text": "Not enough! Try a bit closer, or pull less.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-back-one": {
+    "text": "Uh-oh, no more probes! Let’s fill up the box, and go back just one ring.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

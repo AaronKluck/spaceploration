@@ -112,7 +112,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors and the balloon ride have them. The others still have one way to play.
+- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors, the balloon ride and the slingshot have them. The rover route still has one way to play.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -158,7 +158,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
 
-**The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row, and each one shows one thing:
+**The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
 
 | Ring | What it shows |
 |---|---|
@@ -167,14 +167,46 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | 3 | A soft throw bends it the most. No hard throw can turn that far |
 | 4 | Two moons are in the way, and the next planet waits behind the ring |
 
-- He starts with 5 probes, and every ring gives him 3 more. When they run out, he goes back to the first ring with one more probe.
+**Two stars: a blue ring first.** One throw has to go through a blue ring, and only then does the yellow one open. Plain throws can win with many different pulls. Here his aim takes him through the blue ring, and his pull decides where he goes after it. The five pairs build up: a hard pull, a soft one, one in between, a moon in the way, and at the end a soft pull past a moon to a blue ring that is far away.
+
+**Three stars: moons that move.** The ring travels around the planet with a moon, and he has to throw to where it will be. Everything waits until he lets go, and the same throw always ends the same way, so it is never about quick fingers. Pale dots show which way the ring goes. After a miss, an orange ring shows where it was when the probe came closest. The seven rings build up:
+
+| Ring | What is new |
+|---|---|
+| 1 | One moving ring, coming toward him |
+| 2 | It goes around the back of the planet, so he throws to the side where nothing is yet |
+| 3 | It flies away from him, and a fast moon is in the way |
+| 4 | A blue ring first, and then the moving one |
+| 5 | The same, but the moving one comes from behind him |
+| 6 | A blue ring, a fast moon and a moving ring |
+| 7 | The same, and only a soft pull works |
+
+
+- Moons move exactly as fast as the game's gravity makes them, so the close one is faster, as with the real Io.
+- In both, every miss points the right way: too close to the planet, or too far from it. When there is nothing left in between, he should pull less. A test checks this for each level.
+- For one star he starts with 5 probes, and every ring gives him 3 more. When they run out, he goes back to the first ring with one more probe.
+- For two and three stars, he goes back just one ring, with a new box of probes. His green path there shows what worked, and the ring where he lost is as big as it was. The box never holds more than 10, so he cannot save up a big pile. Two stars give him more probes (`BOXES` in `src/minigames/slingRules.ts`), because he has to find both his aim and his pull.
+- If he leaves in the middle and comes back, he goes on at the same ring, with a few more probes than at the start. He hears again what this run is about, and the last new thing up to that ring. Losing takes a ring away at once, so leaving does not get around it.
+- In these long runs, he hears each long line about a miss once, and after that a short one.
 - White dots show only the start of the path. Orange dots show his whole last throw, and an orange circle shows how far he had pulled. A lost round keeps them, so he can copy what worked (green).
 - A meter on the side fills up as he pulls, because a farther pull throws harder. A mark on it shows his last pull, orange or green like the dots.
 - After every miss at a ring, the ring grows and the white dots reach a bit farther.
 - A throw straight at a ring always misses. Each miss says why: it turned too much, or not enough.
 - The picture moves along with the planet, so a pass only bends the path. The extra speed of a real slingshot comes from the planet's trip around the Sun, and the prize story says so.
 - On a tall screen the whole board is turned, so he pulls down and throws up.
-- The levels are in `src/minigames/slingLevels.ts`, and half of them are dealt upside down. `sling.test.ts` plays them: a player who learns from the last path always wins, random throws win about 1% of rounds, and throwing straight at the rings never wins.
+- The levels are in `src/minigames/slingLevels.ts`, and half of them are dealt upside down. `sling.test.ts` plays them.
+
+How often pretend players get through without ever running out of probes, and how many throws a whole run takes them, also after running out (the middle of 1,000 rounds):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Learns from his last path | 100%, 9 throws | 100%, 18 throws | 100%, 21 throws |
+| The same, with a hand up to 3 degrees off | 96%, 10 throws | 95%, 19 throws | 96%, 22 throws |
+| Sees what went wrong, but forgets what he tried before | 69%, 11 throws | 12%, 45 throws | 4%, 61 throws |
+| Throws at random | 1% | 0.1% | 0% |
+| Throws straight at the rings | 0% | 0% | 0% |
+
+Even with 120 throws, random ones finish two stars 1% of the time and three stars 6%.
 
 It earns the gravity slingshot. Europa's digging earns an ice-melting robot, which then stands on Europa on the map. NASA only studies such robots so far, and the game says so.
 

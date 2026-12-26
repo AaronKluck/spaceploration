@@ -1307,6 +1307,11 @@ body.dragging * {
   clip-path: path('M2 3Q14 15 26 3Q26 14 17 16V21H22V26H6V21H11V16Q2 14 2 3z');
 }
 
+.probes.many {
+  max-width: 384px;
+  zoom: 0.6;
+}
+
 .probes.low i {
   background: #e8402f;
 }
@@ -2101,9 +2106,10 @@ body:has(.rover .remote:not([hidden])) #bubble {
 
 /* A tall screen has its room below the board. */
 @media (orientation: portrait) {
+  /* As wide as the screen, after it gets smaller. */
   .sling-tools {
-    right: 0;
-    left: 0;
+    right: -8%;
+    left: -8%;
     flex-direction: row;
     align-items: center;
     justify-content: center;
@@ -2119,9 +2125,19 @@ body:has(.rover .remote:not([hidden])) #bubble {
     transform-origin: bottom left;
   }
 
+  .rings {
+    flex: none;
+  }
+
   .rings i {
     width: 26px;
     height: 26px;
+  }
+
+  .rings.many i {
+    width: 20px;
+    height: 20px;
+    border-width: 5px;
   }
 }
 

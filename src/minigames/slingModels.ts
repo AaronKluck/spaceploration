@@ -101,18 +101,22 @@ const LAMPS = 16
 /** The ring to fly through, of radius 1, with lamps all around. */
 export class Gate {
   readonly group = new Group()
-  private readonly lamps = new MeshBasicMaterial({ color: '#fff2a8' })
-  private readonly inside = new MeshBasicMaterial({ color: '#ffd23e', transparent: true, opacity: 0.14, depthWrite: false, blending: AdditiveBlending })
+  /** A closed ring is dark, because he has to go through another one first. */
+  open = true
+  private readonly lamps = new MeshBasicMaterial()
+  private readonly inside = new MeshBasicMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending })
+  private readonly rim: MeshStandardMaterial
   private flash = 0
   private clock = 0
 
-  constructor() {
+  constructor(private readonly color: string = COLORS.yellow) {
+    this.rim = paint(color).clone()
     const lamps: BufferGeometry[] = Array.from({ length: LAMPS }, (_, i) => {
       const a = (i / LAMPS) * Math.PI * 2
       return new SphereGeometry(0.045, 12, 10).translate(Math.cos(a), Math.sin(a), 0.09)
     })
     this.group.add(
-      solid(new TorusGeometry(1, 0.085, 20, 96), COLORS.yellow),
+      solid(new TorusGeometry(1, 0.085, 20, 96), this.rim),
       new Mesh(mergeGeometries(lamps), this.lamps),
       new Mesh(new RingGeometry(0, 1, 64), this.inside),
     )
@@ -127,8 +131,10 @@ export class Gate {
     this.clock += dt
     this.flash = Math.max(0, this.flash - dt * 0.8)
     this.group.rotation.z += dt * (0.25 + this.flash * 9)
-    this.inside.opacity = 0.12 + Math.sin(this.clock * 3) * 0.05 + this.flash * 0.6
-    this.inside.color.set(this.flash ? '#7dff9a' : '#ffd23e')
+    this.inside.opacity = this.open ? 0.12 + Math.sin(this.clock * 3) * 0.05 + this.flash * 0.6 : 0
+    this.inside.color.set(this.flash ? '#7dff9a' : this.color)
+    this.lamps.color.set(this.open ? '#fff2a8' : '#5a5570')
+    this.rim.color.set(this.open ? this.color : '#7d7894')
   }
 }
 
