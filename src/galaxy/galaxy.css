@@ -290,6 +290,26 @@
   border-radius: 16px;
 }
 
+/* What scientists think about a guess, and the two buttons below it. */
+.stop .idea {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px 14px;
+  background: #fff0c2;
+  border-radius: 16px;
+}
+
+.stop .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stop .ask {
+  background: #ffe08a;
+}
+
 .stop .imagine {
   background: #ff7fc4;
   box-shadow: 0 5px 0 #c92a7b;

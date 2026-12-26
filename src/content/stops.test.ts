@@ -1,8 +1,9 @@
 import { expect, it } from 'vitest'
 import { everyLine } from './script'
-import { stops } from './stops'
+import { stops, type StarFact, type Stop } from './stops'
 
-const facts = Object.values(stops).flatMap((stop) => [...stop.things.flatMap((thing) => thing.facts), ...stop.imagined.things.map((thing) => thing.real)])
+const factsAt = ({ things, imagined }: Stop): StarFact[] => [...things.flatMap((thing) => thing.facts), ...imagined.planets.flatMap(({ guesses }) => guesses.map(({ idea }) => idea)), ...imagined.things.map((thing) => thing.real)]
+const facts = Object.values(stops).flatMap(factsAt)
 
 it('has a source and a date for everything it says about other stars', () => {
   expect(facts.filter((f) => !/^https:\/\//.test(f.source) || !/^\d{4}-\d{2}-\d{2}$/.test(f.checked)).map((f) => f.id)).toEqual([])
@@ -20,7 +21,7 @@ it('never calls a planet real if nobody is sure of it', () => {
 
 it('gives every fact its own name, and starts it with the name of its stop', () => {
   expect(new Set(facts.map((f) => f.id)).size).toBe(facts.length)
-  for (const stop of Object.values(stops)) for (const { id } of [...stop.things.flatMap((thing) => thing.facts), ...stop.imagined.things.map((thing) => thing.real)]) expect(id.startsWith(`${stop.id}-`)).toBe(true)
+  for (const stop of Object.values(stops)) for (const { id } of factsAt(stop)) expect(id.startsWith(`${stop.id}-`)).toBe(true)
 })
 
 it('lets the ship tell only silly and made-up things, and Heart never', () => {
@@ -28,7 +29,7 @@ it('lets the ship tell only silly and made-up things, and Heart never', () => {
     expect(id.startsWith('ship-')).toBe(by === 'ship')
     if (by === 'ship') expect(level).toBeUndefined()
   }
-  const invented = /snoozle|puffletop|toasty|marshmallow|mushroom/i
+  const invented = /snoozle|puffletop/i
   // She may ask about them, and say that they are made up.
   expect(everyLine().filter(({ by, text }) => !by && invented.test(text) && !/^Do snoozles|made up/.test(text)).map(({ id }) => id)).toEqual([])
 })
@@ -39,6 +40,11 @@ it('paints every planet that nobody has seen, and leaves the stars alone', () =>
     expect(imagined.planets.map(({ id }) => id).sort()).toEqual(unseen.sort())
     expect(imagined.planets.map(({ id }) => id)).toContain(imagined.on)
   }
+})
+
+it('only guesses about them out loud, and from something that scientists think', () => {
+  const guesses = Object.values(stops).flatMap(({ imagined }) => imagined.planets.flatMap((planet) => planet.guesses))
+  expect(guesses.filter(({ text, idea }) => !text.startsWith('What if ') || idea.level !== 'think').map(({ id }) => id)).toEqual([])
 })
 
 it('asks about real and made-up things at the end', () => {

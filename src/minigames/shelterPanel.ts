@@ -8,12 +8,14 @@ export class ShelterPanel {
   private readonly shields = el('div', { class: 'panel shield-count', role: 'img' })
   private readonly suns = el('div', { class: 'panel suns', role: 'img' })
   private readonly retry: HTMLButtonElement
+  private readonly help: HTMLButtonElement
   private readonly tools: HTMLElement
 
-  /** `retry` starts the same shield over, before the flare is here. */
-  constructor(stop: Stop, retry: () => void) {
+  /** `retry` takes everything out, and `help` puts one more piece in for him. */
+  constructor(stop: Stop, retry: () => void, help: () => void) {
     this.retry = el('button', { class: 'shelter-retry', onclick: retry }, 'Retry')
-    this.tools = el('div', { class: 'shelter-tools' }, this.shields, this.suns, this.retry)
+    this.help = el('button', { class: 'shelter-help', onclick: help }, 'Help!')
+    this.tools = el('div', { class: 'shelter-tools' }, this.shields, this.suns, this.retry, this.help)
     const leave = () => go({ name: 'imagined', id: stop.id })
     this.ui = el('div', { class: 'screen shelter' }, el('div', { class: 'pretend' }), el('button', { class: 'round top-left', label: 'Back to the garden', onclick: leave }, icon('back')), this.tools)
   }
@@ -23,27 +25,22 @@ export class ShelterPanel {
     this.shields.setAttribute('aria-label', `Shield ${Math.min(done + 1, total)} of ${total}`)
   }
 
-  /** One little sun lights up for every step. When all of them are on, the flare is here. */
-  showSteps(left: number, total: number): void {
-    this.suns.replaceChildren(...Array.from({ length: total }, (_, i) => el('i', { class: i < total - left ? 'on' : '' })))
-    this.suns.classList.toggle('low', left === 1)
-    this.suns.setAttribute('aria-label', `Steps left before the flare: ${left} of ${total}`)
-    this.retry.disabled = left === total
+  /** One little sun lights up for every piece in the frame. When all of them are on, the flare is here. */
+  showSuns(lit: number, total: number): void {
+    this.suns.replaceChildren(...Array.from({ length: total }, (_, i) => el('i', { class: i < lit ? 'on' : '' })))
+    this.suns.classList.toggle('low', lit === total - 1)
+    this.suns.setAttribute('aria-label', `Pieces left before the flare: ${Math.max(0, total - lit)} of ${total}`)
+    this.retry.disabled = lit === 0
   }
 
-  set busy(busy: boolean) {
-    if (busy) this.retry.disabled = true
+  /** Nothing to press while the flare is here. */
+  wait(): void {
+    this.retry.disabled = true
+    this.offerHelp(false)
   }
 
-  offerRetry(retry: () => void): void {
-    this.hideTools()
-    const button = el('button', { class: 'big go again' }, 'Try again!')
-    button.addEventListener('click', () => {
-      button.remove()
-      this.tools.hidden = false
-      retry()
-    })
-    this.ui.append(button)
+  offerHelp(isOffered: boolean): void {
+    this.help.hidden = !isOffered
   }
 
   hideTools(): void {

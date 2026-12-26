@@ -107,39 +107,76 @@ export const alphaCentauri: Stop = {
     },
   ],
   imagined: {
-    painted: 'Painted planets',
-    paint: 'Nobody has ever seen these planets. So let’s imagine! I painted them all by myself, and everything I tell you about them is made up. Tap a planet!',
-    seenPlanets: 'You met all my planets, captain! Now come down and see my garden! Somebody there needs your help.',
+    painted: 'What if?',
+    paint: 'Nobody has ever seen these planets. So let’s imagine! I painted them the way they could look. Tap a planet!',
+    seenPlanets: 'Those are my best guesses, captain! Nobody knows yet if I am right. Now come down and see my garden!',
     ship: { wide: [4.6, 2.9], tall: [-1.5, 0.75] },
     planets: [
       {
-        // The telescope saw it once, and then not again.
         id: 'maybe',
-        look: 'bubbles',
-        puffs: ['#ffffff', '#ff9ad5', '#7fe6e4', '#c3a0ff'],
-        tells: [
-          { id: 'peekaboo', title: 'Peekaboo', text: 'I call this one Peekaboo! It loves to play hide-and-seek. When a telescope looks, it holds its breath and hides!' },
-          { id: 'bath', title: 'Bubble bath clouds', text: 'All its clouds are bubble bath! Fly through them once, and you are squeaky clean. Even behind your ears!' },
+        look: 'ringed',
+        guesses: [
+          {
+            id: 'rings',
+            title: 'A giant with rings',
+            text: 'What if this giant planet has rings, like Saturn? And what if two suns shine on them, a big one and a small one?',
+            // One way to explain why it was so bright at one color of heat. The authors call their model very simple.
+            idea: fact('think', 'rings', 'Could it be?', 'Scientists think that rings could be the reason why it looked so bright. But first, they have to find out if there is a planet at all!', 'https://arxiv.org/abs/2508.03814'),
+          },
+          {
+            id: 'moon',
+            title: 'A moon with an ocean',
+            text: 'What if it has a big moon, all covered with water and clouds? From there, the giant planet would look huge in the sky!',
+            // The paper works out how to find such moons. That a big one could be warm enough for water is in
+            // https://www.scientificamerican.com/article/jwst-spots-possible-alien-planet-at-alpha-centauri
+            idea: fact('think', 'moon', 'Could it be?', 'Scientists think that a giant planet here could have moons, and they know how to look for them. Maybe a big one would even be warm enough for water.', 'https://arxiv.org/abs/2509.13513'),
+          },
         ],
       },
       {
-        // The closest one to its star.
         id: 'd',
-        look: 'toast',
-        puffs: ['#ffffff', '#fff0e4', '#ffd9a0', '#ff5a78'],
-        tells: [
-          { id: 'toasty', title: 'Toasty', text: 'This little one is Toasty! It sits so close to its star that the whole planet is toast. And the rivers are strawberry jam!' },
-          { id: 'marshmallows', title: 'Marshmallow volcanoes', text: 'Its volcanoes shoot out marshmallows! They are warm and gooey when they land. Quick, captain, open your mouth!' },
+        look: 'lava',
+        guesses: [
+          {
+            id: 'lava',
+            title: 'A world of black stone',
+            text: 'What if this whole planet is covered with old, black lava? It was hot and runny once. Then it cooled down and turned into stone.',
+            // LHS 3844 b, which is much hotter and goes around in 11 hours.
+            idea: fact('think', 'lava', 'Could it be?', 'Scientists think that another planet, very close to its own red star, could look like that. It is probably bare, dark stone, without any air.', 'https://www.jpl.nasa.gov/news/nasa-gets-a-rare-look-at-a-rocky-exoplanets-surface/'),
+          },
+          {
+            id: 'ice',
+            title: 'Ice in the shade',
+            text: 'What if there is ice on this warm little planet? It would hide at the bottom of deep holes, where the sunlight never gets in.',
+            // The paper is about the two inner planets of TRAPPIST-1, which are also close to a red star.
+            idea: fact('think', 'ice', 'Could it be?', 'Scientists think that hot planets near a red star could still hide a bit of water in the dark. Even Mercury has ice, in deep craters where the Sun never shines!', 'https://arxiv.org/abs/1707.06927'),
+          },
         ],
       },
       {
-        // One side could always face its star.
         id: 'b-planet',
-        look: 'gardens',
-        puffs: ['#e02b4c', '#ff9ad5', '#ffc24a', '#9fdcff'],
-        tells: [
-          { id: 'sides', title: 'Snoozle Land', text: 'This is my favorite! The day side is a sandbox as big as an ocean. The night side is one giant ice rink. And in between are my gardens!' },
-          { id: 'glow', title: 'Glow mushrooms', text: 'See the lights on the night side? Those are glow mushrooms! They hum a lullaby, so nobody there is afraid of the dark.' },
+        look: 'eyeball',
+        guesses: [
+          {
+            id: 'eyeball',
+            title: 'A planet like an eyeball',
+            text: 'What if there is a round ocean on the day side, and ice all around it? Then the planet would look like a giant eyeball, staring at its star!',
+            // Also https://www.astronomy.com/science/the-strange-case-of-eyeball-planets/
+            idea: fact('think', 'eyeball', 'Could it be?', 'Scientists think there could be an ocean, if this planet has air and water. They built planets like this one inside a computer to find out.', 'https://arxiv.org/abs/1709.02051'),
+          },
+          {
+            id: 'aurora',
+            title: 'Green lights at night',
+            text: 'What if green lights dance over the dark side? They would be like the northern lights on Earth, but much, much brighter!',
+            idea: fact('think', 'aurora', 'Could it be?', 'Scientists think that lights like that could be a hundred times stronger here. But only if this planet has air, and a giant magnet inside, like Earth.', 'https://arxiv.org/abs/1609.09075'),
+          },
+          {
+            id: 'glow',
+            title: 'Something that glows',
+            text: 'What if something lives in the water, and it glows when a flare comes? Look! The whole edge of the ocean lights up!',
+            flare: true,
+            idea: fact('think', 'glow', 'Could it be?', 'Scientists think that life near a star with flares might glow to keep itself safe. Some corals here on Earth do that, too! But nobody has found life out there.', 'https://news.cornell.edu/node/312791'),
+          },
         ],
       },
     ],

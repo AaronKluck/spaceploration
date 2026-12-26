@@ -58,6 +58,10 @@
   animation: beat 0.7s ease-in-out infinite;
 }
 
+.shelter-help {
+  background: #ffb3dc;
+}
+
 .shelter-retry:disabled {
   opacity: 0.45;
 }
@@ -78,7 +82,8 @@
     gap: 7px 9px;
   }
 
-  .shelter .shelter-retry {
+  .shelter .shelter-retry,
+  .shelter .shelter-help {
     min-height: 44px;
     padding: 2px 20px 6px;
   }

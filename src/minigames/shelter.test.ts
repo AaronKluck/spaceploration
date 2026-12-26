@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { stops, type Cover } from '../content/stops'
 import { clearSquares, coveredBy, dark, fits, holes, isWon, moved, square, startOf, turned, type Board, type Piece, type Put, type State } from './shelterBoard'
-import { deal, helpFor, openingOf, stepsFor, type Deal } from './shelterDeal'
+import { deal, mayHelp, openingOf, stepsFor, type Deal } from './shelterDeal'
 import { guesser, nestler, thinker, wins, type Player } from './shelterPlayers'
 import { answers, looksLike } from './shelterThinking'
 
@@ -23,16 +23,17 @@ beforeAll(() => {
   for (const { rules } of SHIELDS) dealt.set(rules, Array.from({ length: DEALS }, () => deal(rules, random)))
 }, 60_000)
 
-const winRate = (rules: Cover, player: Player, misses = 0, plays = PLAYS): number => {
+/** How often a player wins who puts pieces down `goes` times as often as it takes. */
+const winRate = (rules: Cover, player: Player, { goes = 1, helped = 0, plays = PLAYS } = {}): number => {
   const random = dice(5)
-  const games = dealt.get(rules)!.flatMap((round) => Array.from({ length: plays }, () => wins(round, player, misses, random)))
+  const games = dealt.get(rules)!.flatMap((round) => Array.from({ length: plays }, () => wins(round, player, helped, goes * stepsFor(round, helped), random)))
   return games.filter(Boolean).length / games.length
 }
 
 describe.each(SHIELDS)('shield $number for star $star', ({ star, number, rules }) => {
-  it('is always won by thinking it through', () => expect(winRate(rules, thinker, 0, 1)).toBe(1))
+  it('is always won by thinking it through, without a flare getting in', () => expect(winRate(rules, thinker, { plays: 1 })).toBe(1))
 
-  it('is hardly ever won by putting pieces anywhere', () => expect(winRate(rules, guesser)).toBeLessThan(star === 1 && number === 1 ? 0.35 : 0.15), 20_000)
+  it('is hardly ever won at once by putting pieces anywhere', () => expect(winRate(rules, guesser)).toBeLessThan(star === 1 && number === 1 ? 0.35 : 0.15), 20_000)
 
   it('is dealt fairly', () => {
     for (const { board, answer, mayTurn } of dealt.get(rules)!) {
@@ -46,11 +47,15 @@ describe.each(SHIELDS)('shield $number for star $star', ({ star, number, rules }
 })
 
 describe('a whole run', () => {
-  const run = (star: number, player: Player) => levels[star - 1].reduce((chance, rules) => chance * winRate(rules, player), 1)
+  const run = (star: number, player: Player, goes: number) => levels[star - 1].reduce((chance, rules) => chance * winRate(rules, player, { goes, plays: 8 }), 1)
 
-  it.each([1, 2, 3])('for star %i is never won by guessing, and rarely by putting each piece where it fits best', (star) => {
-    expect(run(star, guesser)).toBeLessThan(0.002)
-    expect(run(star, nestler)).toBeLessThan(0.15)
+  // He may try as often as he likes, so guessing has to take too long to be any fun.
+  it.each([1, 2, 3])('for star %i is hardly ever won by guessing, even with five times as many pieces', (star) => {
+    expect(run(star, guesser, 5)).toBeLessThan(0.1)
+  }, 30_000)
+
+  it.each([1, 2, 3])('for star %i is rarely won at once by putting each piece where it fits best', (star) => {
+    expect(run(star, nestler, 1)).toBeLessThan(0.15)
   }, 30_000)
 
   it('has more shields for more stars, and every star brings something new', () => {
@@ -60,16 +65,14 @@ describe('a whole run', () => {
     expect(levels[2].every((c) => c.plants)).toBe(true)
   })
 
-  it('gives him more steps after a flare, and later a piece, but he always does the rest himself', () => {
+  it('has a flare that comes with the last piece, and help when he has tried a lot', () => {
     const [round] = dealt.get(levels[1][4])!
-    expect([0, 1, 2, 3, 4, 9].map((misses) => helpFor(round, misses))).toEqual([0, 0, 0, 1, 2, 3])
-    expect([0, 1, 2, 3, 4, 9].map((misses) => stepsFor(round, misses))).toEqual([7, 9, 9, 8, 7, 6])
-    for (const misses of [3, 9]) expect(answers(round.board, openingOf(round, misses), round.mayTurn)).toHaveLength(1)
+    expect([0, 1, 2, 3].map((helped) => stepsFor(round, helped))).toEqual([5, 4, 3, 2])
+    expect([5, 19, 20].map((puts) => mayHelp(round, 0, puts))).toEqual([false, false, true])
+    // He always does the last two himself.
+    expect([1, 2, 3].map((helped) => mayHelp(round, helped, 99))).toEqual([true, true, false])
+    for (const helped of [1, 3]) expect(answers(round.board, openingOf(round, helped), round.mayTurn)).toHaveLength(1)
   })
-
-  it('still needs more than luck after two flares', () => {
-    for (const { rules } of SHIELDS) expect(winRate(rules, guesser, 2)).toBeLessThan(0.45)
-  }, 30_000)
 })
 
 describe('the rules', () => {

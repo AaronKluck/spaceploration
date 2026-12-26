@@ -5034,7 +5034,7 @@
     "pitch": 1
   },
   "ship-shelter-steps": {
-    "text": "Look at the little suns! One lights up each time you put a piece in, or take one out. When all of them are on, the flare is here!",
+    "text": "Look at the little suns! One lights up for each piece you put in, and goes out if you take it off. When all of them are on, the flare is here!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5070,19 +5070,13 @@
     "pitch": 0.88
   },
   "ship-shelter-burst": {
-    "text": "Whoosh! The flare came in through the holes, and the snoozles ran away! Don’t worry, they are fine.",
+    "text": "Whoosh! The flare came in through the holes, and the snoozles ran away! Take a piece off, and try it another way.",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-shelter-gloomy": {
-    "text": "Here comes the flare! The shield is closed, but the puffletops had no light. Now they are droopy!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-shelter-more": {
-    "text": "The snoozles are back! Let’s try the same shield again.",
+    "text": "Here comes the flare! The shield is closed, but the puffletops had no light. Take a piece off, and try it another way.",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5280,49 +5274,127 @@
     "pitch": 0.88
   },
   "ship-alphaCentauri-paint": {
-    "text": "Nobody has ever seen these planets. So let’s imagine! I painted them all by myself, and everything I tell you about them is made up. Tap a planet!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-alphaCentauri-peekaboo": {
-    "text": "I call this one Peekaboo! It loves to play hide-and-seek. When a telescope looks, it holds its breath and hides!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-alphaCentauri-bath": {
-    "text": "All its clouds are bubble bath! Fly through them once, and you are squeaky clean. Even behind your ears!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-alphaCentauri-toasty": {
-    "text": "This little one is Toasty! It sits so close to its star that the whole planet is toast. And the rivers are strawberry jam!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-alphaCentauri-marshmallows": {
-    "text": "Its volcanoes shoot out marshmallows! They are warm and gooey when they land. Quick, captain, open your mouth!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
-  "ship-alphaCentauri-sides": {
-    "text": "This is my favorite! The day side is a sandbox as big as an ocean. The night side is one giant ice rink. And in between are my gardens!",
+    "text": "Nobody has ever seen these planets. So let’s imagine! I painted them the way they could look. Tap a planet!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-alphaCentauri-glow": {
-    "text": "See the lights on the night side? Those are glow mushrooms! They hum a lullaby, so nobody there is afraid of the dark.",
+    "text": "What if something lives in the water, and it glows when a flare comes? Look! The whole edge of the ocean lights up!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-alphaCentauri-planets": {
-    "text": "You met all my planets, captain! Now come down and see my garden! Somebody there needs your help.",
+    "text": "Those are my best guesses, captain! Nobody knows yet if I am right. Now come down and see my garden!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-rings": {
+    "text": "Scientists think that rings could be the reason why it looked so bright. But first, they have to find out if there is a planet at all!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-moon": {
+    "text": "Scientists think that a giant planet here could have moons, and they know how to look for them. Maybe a big one would even be warm enough for water.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-lava": {
+    "text": "Scientists think that another planet, very close to its own red star, could look like that. It is probably bare, dark stone, without any air.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-ice": {
+    "text": "Scientists think that hot planets near a red star could still hide a bit of water in the dark. Even Mercury has ice, in deep craters where the Sun never shines!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-eyeball": {
+    "text": "Scientists think there could be an ocean, if this planet has air and water. They built planets like this one inside a computer to find out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-aurora": {
+    "text": "Scientists think that lights like that could be a hundred times stronger here. But only if this planet has air, and a giant magnet inside, like Earth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-glow": {
+    "text": "Scientists think that life near a star with flares might glow to keep itself safe. Some corals here on Earth do that, too! But nobody has found life out there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-rings": {
+    "text": "What if this giant planet has rings, like Saturn? And what if two suns shine on them, a big one and a small one?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-moon": {
+    "text": "What if it has a big moon, all covered with water and clouds? From there, the giant planet would look huge in the sky!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-lava": {
+    "text": "What if this whole planet is covered with old, black lava? It was hot and runny once. Then it cooled down and turned into stone.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-ice": {
+    "text": "What if there is ice on this warm little planet? It would hide at the bottom of deep holes, where the sunlight never gets in.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-eyeball": {
+    "text": "What if there is a round ocean on the day side, and ice all around it? Then the planet would look like a giant eyeball, staring at its star!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-aurora": {
+    "text": "What if green lights dance over the dark side? They would be like the northern lights on Earth, but much, much brighter!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-offer": {
+    "text": "Is this one tricky? Tap Help, and I will put a piece in for you!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-oops-1": {
+    "text": "Whoosh! Right through the hole!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-oops-2": {
+    "text": "Eek! Run, snoozles!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-oops-3": {
+    "text": "Oopsie! Still a hole!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-oops-4": {
+    "text": "Yikes! That tickles!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88

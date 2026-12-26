@@ -4,13 +4,10 @@ import { answers, looksLike, putsFor, turnsOf } from './shelterThinking'
 
 type Random = () => number
 
-/** Steps he has on top of the fewest it takes. A mistake costs two: he puts the piece down, and takes it back. */
-const SPARE = { first: 2, each: 2, most: 4 }
-/** After this many flares, a piece is put down for him, and one more after each flare after that. */
-const FIRST_HELP = 3
-/** He always does this many himself, or two if he is really stuck. */
-const HIS_OWN = 3
-const STUCK = 6
+/** When he has put pieces down this many times more than it takes, the ship can put one in for him. */
+const PATIENCE = 15
+/** He always does this many himself. */
+const HIS_OWN = 2
 /** Not more than this share of the places for the first piece may be right. */
 const LUCKIEST = 0.22
 /** At least this much of the box around the frame has to be frame, so that it looks like a shield and not like a snake. */
@@ -23,17 +20,16 @@ export interface Deal {
   answer: State
 }
 
-const needed = ({ answer }: Deal): number => answer.filter(Boolean).length
+/** How many pieces he puts in himself, after the ship helped him with some. The flare comes with the last one. */
+export const stepsFor = ({ answer }: Deal, helped: number): number => answer.filter(Boolean).length - helped
 
-/** How many pieces he gets for free. */
-export const helpFor = (deal: Deal, misses: number): number => Math.min(Math.max(0, misses - FIRST_HELP + 1), needed(deal) - (misses < STUCK ? HIS_OWN : HIS_OWN - 1))
+/** `puts` is how often he has put a piece down since the last help. */
+export const mayHelp = (deal: Deal, helped: number, puts: number): boolean => stepsFor(deal, helped) > HIS_OWN && puts >= stepsFor(deal, helped) + PATIENCE
 
-export const stepsFor = (deal: Deal, misses: number): number => needed(deal) - helpFor(deal, misses) + Math.min(SPARE.first + misses * SPARE.each, SPARE.most)
-
-/** The frame with the free pieces in it. */
-export function openingOf(deal: Deal, misses: number): State {
+/** The frame with the ship's pieces in it. */
+export function openingOf(deal: Deal, helped: number): State {
   const used = deal.answer.flatMap((put, i) => (put ? [i] : []))
-  const free = new Set(used.slice(0, helpFor(deal, misses)))
+  const free = new Set(used.slice(0, helped))
   return deal.answer.map((put, i) => (free.has(i) ? put : undefined))
 }
 

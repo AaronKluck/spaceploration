@@ -9,15 +9,15 @@ export interface Move {
   piece: number
   put?: Put
 }
-export type Player = (deal: Deal, state: State, misses: number, random: Random) => Move
+export type Player = (deal: Deal, state: State, helped: number, random: Random) => Move
 
 const pick = <T>(list: T[], random: Random): T => list[Math.floor(random() * list.length)]
 
 const all = ({ board, mayTurn }: Deal, state: State): Move[] => state.flatMap((put, piece) => (put ? [] : putsFor(board, state, piece, mayTurn).map((to) => ({ piece, put: to }))))
 
-/** Nothing fits any more, so something has to come back. */
-const takeBack = (deal: Deal, state: State, misses: number, random: Random): Move => {
-  const opening = openingOf(deal, misses)
+/** Nothing fits any more, or the flare came in, so something has to come back. */
+const takeBack = (deal: Deal, state: State, helped: number, random: Random): Move => {
+  const opening = openingOf(deal, helped)
   return { piece: pick(state.flatMap((put, i) => (put && !opening[i] ? [i] : [])), random) }
 }
 
@@ -29,7 +29,7 @@ export const thinker: Player = (deal, state) => {
 }
 
 /** Puts any piece anywhere it fits. */
-export const guesser: Player = (deal, state, misses, random) => pick(all(deal, state), random) ?? takeBack(deal, state, misses, random)
+export const guesser: Player = (deal, state, helped, random) => pick(all(deal, state), random) ?? takeBack(deal, state, helped, random)
 
 /** How many sides of the piece touch something: another piece, or the edge of the frame. */
 function snug({ pieces }: Board, open: Set<number>, { piece, put }: Move): number {
@@ -49,23 +49,25 @@ function snug({ pieces }: Board, open: Set<number>, { piece, put }: Move): numbe
 }
 
 /** Puts a piece where it fits best, one after the other, and sees at once when a plant would be in the dark. */
-export const nestler: Player = (deal, state, misses, random) => {
+export const nestler: Player = (deal, state, helped, random) => {
   const { board } = deal
   const open = new Set(holes(board, state))
   const moves = all(deal, state).filter(({ piece, put }) => coveredBy(board.pieces[piece], put!).every((at, n) => !board.plants.has(at) || n === board.pieces[piece].clear))
-  if (!moves.length) return takeBack(deal, state, misses, random)
+  if (!moves.length) return takeBack(deal, state, helped, random)
   const scores = moves.map((move) => snug(board, open, move))
   const best = Math.max(...scores)
   return pick(moves.filter((_, i) => scores[i] > best - 1e-6), random)
 }
 
-/** Plays one frame until it is covered or the flare comes. */
-export function wins(deal: Deal, player: Player, misses: number, random: Random): boolean {
-  let state = openingOf(deal, misses)
-  for (let steps = stepsFor(deal, misses); steps > 0; steps--) {
-    const { piece, put } = player(deal, state, misses, random)
-    if (piece === undefined) return false
+/** Plays one frame until it is covered, or until the player has put down `most` pieces and has had enough. */
+export function wins(deal: Deal, player: Player, helped: number, most: number, random: Random): boolean {
+  const opening = openingOf(deal, helped)
+  const isFull = (state: State): boolean => state.filter((put, i) => put && !opening[i]).length >= stepsFor(deal, helped)
+  let state = opening
+  for (let puts = 0; puts < most; ) {
+    const { piece, put } = isFull(state) ? takeBack(deal, state, helped, random) : player(deal, state, helped, random)
     state = moved(state, piece, put)
+    if (put) puts++
     if (isWon(deal.board, state)) return true
   }
   return false

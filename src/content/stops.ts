@@ -75,17 +75,26 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'toast' | 'bubbles' | 'gardens'
+export type PaintedLook = 'ringed' | 'lava' | 'eyeball'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {
   /** The same as the real thing's. */
   id: string
   look: PaintedLook
-  /** The colors of what flies off when he taps it. */
-  puffs: string[]
-  /** All made up, and too silly to be mistaken. Said by the warp ship. */
-  tells: { id: string; title: string; text: string }[]
+  guesses: Guess[]
+}
+
+/** It could be like this. Every guess comes from an idea that scientists really have. */
+export interface Guess {
+  id: string
+  title: string
+  /** Said by the warp ship. It starts with "What if", so that it never sounds like something we know. */
+  text: string
+  /** Heart tells him this if he asks "Could it be?". */
+  idea: StarFact
+  /** The star flares up while he hears this one. */
+  flare?: true
 }
 
 /** Is this real, or did we make it up? He can't lose anything here. */

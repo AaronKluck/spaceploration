@@ -28,15 +28,15 @@ export const SHIP_LINES = {
 
 /** The flare shelter is in the made-up garden, so the ship explains it. */
 export const SHELTER_LINES = {
-  steps: ship('shelter-steps', 'Look at the little suns! One lights up each time you put a piece in, or take one out. When all of them are on, the flare is here!'),
+  steps: ship('shelter-steps', 'Look at the little suns! One lights up for each piece you put in, and goes out if you take it off. When all of them are on, the flare is here!'),
   turning: ship('shelter-turning', 'Now the pieces can turn, too. Tap a piece to turn it!'),
   extra: ship('shelter-extra', 'I was a bit silly, and I brought one piece too many. Which one don’t you need?'),
   plants: ship('shelter-plants', 'My puffletops need light! Put a clear window right behind each one.'),
   still: ship('shelter-still', 'This one can’t turn. Drag it into the frame!'),
   dark: ship('shelter-dark', 'Oh no, that puffletop is in the dark! It needs a clear window.'),
-  burst: ship('shelter-burst', 'Whoosh! The flare came in through the holes, and the snoozles ran away! Don’t worry, they are fine.'),
-  gloomy: ship('shelter-gloomy', 'Here comes the flare! The shield is closed, but the puffletops had no light. Now they are droopy!'),
-  more: ship('shelter-more', 'The snoozles are back! Let’s try the same shield again.'),
+  burst: ship('shelter-burst', 'Whoosh! The flare came in through the holes, and the snoozles ran away! Take a piece off, and try it another way.'),
+  gloomy: ship('shelter-gloomy', 'Here comes the flare! The shield is closed, but the puffletops had no light. Take a piece off, and try it another way.'),
+  offer: ship('shelter-offer', 'Is this one tricky? Tap Help, and I will put a piece in for you!'),
   help: ship('shelter-help', 'I put a piece in for you! Can you do the rest?'),
   again: ship('shelter-again', 'All right, let’s take everything out and start this shield again!'),
   next: ship('shelter-next', 'The shield held! Look how happy the snoozles are! Come along, there is a trickier one!'),
@@ -52,6 +52,14 @@ export const SHELTER_CHEERS = [
   ship('shelter-cheer-6', 'Wiggle, wiggle! Happy snoozles!'),
 ]
 
+/** When a flare gets in again. */
+export const SHELTER_OOPS = [
+  ship('shelter-oops-1', 'Whoosh! Right through the hole!'),
+  ship('shelter-oops-2', 'Eek! Run, snoozles!'),
+  ship('shelter-oops-3', 'Oopsie! Still a hole!'),
+  ship('shelter-oops-4', 'Yikes! That tickles!'),
+]
+
 /** Sorting the cards at the end of a stop. */
 export const SORT_LINES = {
   intro: line('sort-intro', 'You saw real things, and made-up things. Can you tell which is which?'),
@@ -65,7 +73,7 @@ export const seenAllLine = ({ id, seenAll }: Stop): Line => line(`stop-${id}-all
 export function imaginedLines({ id, imagined: { paint, planets, seenPlanets, hello, seenAll, things, puzzle, gift, cards } }: Stop) {
   return {
     paint: ship(`${id}-paint`, paint),
-    planets: planets.map(({ tells }) => tells.map((tell) => ship(`${id}-${tell.id}`, tell.text))),
+    planets: planets.map(({ guesses }) => guesses.map((guess) => ship(`${id}-${guess.id}`, guess.text))),
     seenPlanets: ship(`${id}-planets`, seenPlanets),
     hello: ship(`${id}-hello`, hello),
     seenAll: ship(`${id}-all`, seenAll),
@@ -80,5 +88,6 @@ export function imaginedLines({ id, imagined: { paint, planets, seenPlanets, hel
 export function stopLines(stop: Stop): Line[] {
   const { paint, planets, seenPlanets, hello, seenAll, things, puzzle, steps, cards } = imaginedLines(stop)
   const facts = stop.things.flatMap((thing) => thing.facts.map(({ id, text, level }) => ({ id, text, level })))
-  return [welcomeLine(stop), seenAllLine(stop), ...facts, paint, ...planets.flat(), seenPlanets, hello, seenAll, ...things.flatMap(({ real, pretend }) => [real, pretend]), puzzle, ...steps, ...cards.flatMap(({ question, answer }) => [question, answer])]
+  const ideas = stop.imagined.planets.flatMap(({ guesses }) => guesses.map(({ idea: { id, text, level } }) => ({ id, text, level })))
+  return [welcomeLine(stop), seenAllLine(stop), ...facts, ...ideas, paint, ...planets.flat(), seenPlanets, hello, seenAll, ...things.flatMap(({ real, pretend }) => [real, pretend]), puzzle, ...steps, ...cards.flatMap(({ question, answer }) => [question, answer])]
 }

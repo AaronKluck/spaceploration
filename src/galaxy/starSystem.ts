@@ -5,13 +5,15 @@ import { calm } from '../core/engine'
 import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
-import { paintedPlanet } from './paintedPlanets'
+import { paintedPlanet, type Painted } from './paintedPlanets'
 import { distanceFor, Pins, type Pin } from './pins'
 import { thingModel } from './star'
 import { WarpShip } from './warpShip'
 
 /** How much of a circle around a star we see: 1 is from above, and 0 is from the side. */
 const TIPPED = 0.42
+/** How long painted planets feel it. */
+const FLARE_SECONDS = 5
 const FLARE = ['#fff3c4', '#ffc24a', '#ff6a2a']
 /** Painted planets are bigger, so that he can see what is on them. */
 const PAINTED_SIZE = 1.6
@@ -21,7 +23,7 @@ interface Shown {
   /** Holds the real model, and the painted one once he has imagined it. */
   holder: Group
   real: Object3D
-  painted?: Object3D
+  painted?: Painted
   pin: Pin
   angle: number
 }
@@ -36,6 +38,8 @@ export class StarSystem {
   private readonly orbits: { ring: Object3D; star: Group }[]
   private readonly puffs = new Puffs(110)
   private isPainted = false
+  /** Seconds until the flare is over. */
+  private flare = 0
   private at?: Shown
   private readonly target = new Vector3()
   private distance = 0
@@ -66,9 +70,9 @@ export class StarSystem {
       const planet = this.paintedAs(one.thing)
       one.pin.button.hidden = isPainted && !planet
       if (!planet) continue
-      if (isPainted && !one.painted) one.holder.add((one.painted = paintedPlanet(planet.look)))
+      if (isPainted && !one.painted) one.holder.add((one.painted = paintedPlanet(planet.look)).group)
       one.real.visible = !isPainted
-      if (one.painted) one.painted.visible = isPainted
+      if (one.painted) one.painted.group.visible = isPainted
       one.pin.size = one.thing.size * (isPainted ? PAINTED_SIZE : 1)
       one.holder.scale.setScalar(one.pin.size)
       one.holder.rotation.y = 0
@@ -93,6 +97,7 @@ export class StarSystem {
 
   /** Hot gas shoots off to one side, and everything is over in seconds, as with the real ones. */
   flareUp({ id, size }: Thing): void {
+    this.flare = FLARE_SECONDS
     const way = new Vector3()
     for (let i = 0; i < 100; i++) {
       way.set(-0.75, 0.65, 0.5).normalize().add(new Vector3().randomDirection().multiplyScalar(0.55)).normalize()
@@ -101,15 +106,16 @@ export class StarSystem {
     }
   }
 
-  /** The planet pops, in its own colors. */
-  pop({ id, puffs }: PaintedPlanet): void {
-    const { holder, pin } = this.find(id)
-    this.puffs.burst(holder.position, 60, pin.size * 2.6, pin.size * 0.3, puffs, 1.4)
+  /** The same, for the star that this planet goes around. */
+  flareAt({ around }: Thing): void {
+    if (around) this.flareUp(this.find(around.id).thing)
   }
 
   update(dt: number): void {
     const isTall = this.camera.aspect < 1
     this.placeThings(dt, isTall)
+    this.flare = Math.max(0, this.flare - dt)
+    if (this.isPainted) for (const { painted } of this.shown) painted?.update(dt, Math.min(1, this.flare))
     this.puffs.update(dt)
     this.moveCamera(dt, isTall)
     this.ship.update(dt, 0)
@@ -137,12 +143,17 @@ export class StarSystem {
   }
 
   private goAround(one: Shown, { id, far, seconds }: NonNullable<Thing['around']>, dt: number): void {
-    // It waits while he looks at it. A painted one comes to the right of its star first, so that its day side is on the left, where our light comes from.
+    // It waits while he looks at it. A painted one comes to the right of its star first, and a bit behind it, so that he sees its day and its night.
     if (one !== this.at) one.angle += calm.matches ? 0 : (dt / seconds) * Math.PI * 2
-    else if (this.isPainted) one.angle = MathUtils.damp(one.angle, Math.PI * 2 * Math.round(one.angle / Math.PI / 2), 3, dt)
+    else if (this.isPainted) one.angle = MathUtils.damp(one.angle, Math.PI * 2 * Math.round(one.angle / Math.PI / 2) - this.besideStar(one, id, far), 3, dt)
     const [x, z] = [Math.cos(one.angle), Math.sin(one.angle)]
     one.holder.position.set(x * far, -z * far * TIPPED, z * far * 0.9).add(this.find(id).holder.position)
     if (this.isPainted) one.holder.rotation.y = Math.atan2(z * 0.9, -x)
+  }
+
+  /** The angle at which its day side turns toward us as much as it can, without the star in front of it. */
+  private besideStar({ pin }: Shown, star: string, far: number): number {
+    return Math.acos(Math.min(1, (this.find(star).thing.size + pin.size + 0.15) / far))
   }
 
   private moveCamera(dt: number, isTall: boolean): void {

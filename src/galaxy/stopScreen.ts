@@ -76,7 +76,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   function mark(): void {
     const isFound = (thing: Thing): boolean => (isPainted ? linesOf(thing).every(hasHeard) : thing.facts.every(hasSeen))
     system.mark(isFound, at)
-    count.textContent = isPainted ? `${painted.filter(hasHeard).length} of ${painted.length} made-up things` : `${facts.filter(hasSeen).length} of ${facts.length} real things`
+    count.textContent = isPainted ? `${painted.filter(hasHeard).length} of ${painted.length} guesses` : `${facts.filter(hasSeen).length} of ${facts.length} real things`
     // First what is real, and then what could be.
     imagine.hidden = isPainted || !sawAllReal()
     garden.classList.toggle('go', sawAllPainted())
@@ -122,7 +122,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     const planet = planetOf(thing)
     if (isPainted && !planet) return
     at = thing
-    if (isPainted) imagineAt(planet!, 0)
+    if (isPainted) imagineAt(thing, planet!, 0)
     else tell(thing, 0)
   }
 
@@ -142,19 +142,37 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     mark()
   }
 
-  /** The same for a planet that the ship painted. The planet with the made-up world has a way down to it. */
-  function imagineAt(planet: PaintedPlanet, i: number): void {
+  /** The same for a planet that the ship painted. He can ask if it could be true. The planet with the made-up world has a way down to it. */
+  function imagineAt(thing: Thing, planet: PaintedPlanet, i: number): void {
     const line = linesOf(planet)[i]
-    const { title: name, text } = planet.tells[i]
+    const { title: name, text, idea, flare } = planet.guesses[i]
     remember(save.told, line.id)
     play('pop')
     const down = planet.id === imagined.on && el('button', { class: 'go', onclick: visit }, imagined.visit)
-    card.open(name, badge('madeUp'), el('p', {}, text), i + 1 < planet.tells.length ? more(() => imagineAt(planet, i + 1)) : down)
+    card.open(name, badge('madeUp'), el('p', {}, text), el('div', { class: 'choices' }, askIdea(idea), i + 1 < planet.guesses.length ? more(() => imagineAt(thing, planet, i + 1)) : down))
     quiet()
     speak(line)
     system.ship.talk(speakingTime(line.text) / 1000 - 1)
-    system.pop(planet)
+    if (flare) {
+      play('boom')
+      system.flareAt(thing)
+    }
     mark()
+  }
+
+  /** What scientists really think about it. Heart tells him, because this part is not made up. */
+  function askIdea(idea: StarFact): HTMLElement {
+    const ask = el('button', { class: 'ask', onclick: answer }, 'Could it be?')
+    function answer(): void {
+      const choices = ask.closest('.choices')!
+      choices.before(el('div', { class: 'idea' }, badge(idea.level), el('p', {}, idea.text)))
+      ask.remove()
+      choices.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      play('ping')
+      quiet()
+      speak(idea)
+    }
+    return ask
   }
 
   function praiseReal(): void {
