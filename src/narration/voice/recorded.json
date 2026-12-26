@@ -930,7 +930,7 @@
     "pitch": 1
   },
   "dig-europa-4": {
-    "text": "It is only an idea so far. Maybe you will build it!",
+    "text": "It is only an idea so far. But in this game, it can help you dig wherever the ground is icy!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -2341,6 +2341,60 @@
   },
   "rover-long": {
     "text": "Your plan is full! Is there a shorter way, over a hill?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-parts": {
+    "text": "This is a big dig, with two parts! First clear this one, and then the one below it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-deeper": {
+    "text": "Wow, there is even more, deeper down! Keep going!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-radar": {
+    "text": "Your ice radar can help here! Press its button, then tap a spot. It shows what is hiding under there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-robot": {
+    "text": "Your ice-melting robot can help here! Press its button, then tap a spot. It melts all the way down, and uses no battery!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-aim": {
+    "text": "Now tap a spot!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-radar-found": {
+    "text": "Look, it is glowing! There is treasure in there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-radar-nothing": {
+    "text": "No treasure there! Now you know where not to dig.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-robot-left": {
+    "text": "The battery is empty! But your robot can still help!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ganymede-4": {
+    "text": "Now you have a radar too! It can help you find things when you dig.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

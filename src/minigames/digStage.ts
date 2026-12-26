@@ -1,12 +1,14 @@
-import { Color, Group, IcosahedronGeometry, MathUtils, Mesh, MeshPhysicalMaterial, Object3D, Scene, Vector3, type Raycaster } from 'three'
+import { Color, Group, IcosahedronGeometry, MathUtils, Mesh, MeshPhysicalMaterial, Object3D, Plane, Scene, Vector3, type Raycaster } from 'three'
 import type { Treasure, World } from '../content/place'
-import { COLS, lights, type Board, type Cell } from './digBoard'
-import { crack, lightPanel, makeBlock } from './digBlocks'
+import { COLS, lights, ROWS, type Board, type Cell } from './digBoard'
+import { crack, lightPanel, makeBlock, peek } from './digBlocks'
 import { TOP } from './digScenery'
 
 /** Just in front of a block, and inside a hole. */
 const ON_BLOCK = 0.6
 const IN_HOLE = -0.3
+/** The front of the blocks. */
+const FRONT = new Plane(new Vector3(0, 0, 1), -0.47)
 
 /** Where a square is in the scene. */
 export const placeOf = (c: Cell): Vector3 => new Vector3(c.col - (COLS - 1) / 2, TOP - 0.5 - c.row, 0)
@@ -18,6 +20,8 @@ export class DigStage {
   private readonly inHoles = new Map<Cell, Group>()
   private readonly gemShape = new IcosahedronGeometry(0.36, 0)
   private readonly gemMaterial: MeshPhysicalMaterial
+  /** Closed blocks that show the treasure inside. */
+  private readonly peeks = new Map<Cell, Mesh>()
   private clock = 0
   /** A block came or went since the last update. */
   private changed = true
@@ -45,13 +49,14 @@ export class DigStage {
     this.all.add(gem)
   }
 
-  /** Starts over with a new board. */
-  lay(board: Board): void {
+  /** Starts over with a new board. The blocks pop up out of nothing if `grow` is true. */
+  lay(board: Board, grow = false): void {
     this.all.clear()
     this.blocks.clear()
     this.inHoles.clear()
+    this.peeks.clear()
     this.board = board
-    board.flat().forEach((c) => this.fill(c))
+    for (const c of board.flat()) this.fill(c).userData.grown = grow ? 0 : 1
   }
 
   private fill(cell: Cell): Group {
@@ -76,6 +81,7 @@ export class DigStage {
     const color = this.colorOf(cell)
     this.blocks.get(cell)!.removeFromParent()
     this.blocks.delete(cell)
+    this.peeks.delete(cell)
     const inside = new Group().add(cell.treasure ? new Mesh(this.gemShape, this.gemMaterial) : this.panel(cell, IN_HOLE))
     inside.position.copy(placeOf(cell))
     inside.userData.age = 0
@@ -100,6 +106,19 @@ export class DigStage {
     this.wiggle([cell], 0.25)
   }
 
+  /** Shows the treasure inside a block that is still closed. */
+  glow(cell: Cell): void {
+    const window = peek(this.treasure.clue)
+    window.position.z = ON_BLOCK
+    this.peeks.set(cell, window)
+    this.blocks.get(cell)!.add(window)
+  }
+
+  /** The closed blocks that show their treasure. */
+  get glowing(): Cell[] {
+    return [...this.peeks.keys()]
+  }
+
   wiggle(cells: Cell[], strength: number): void {
     for (const c of cells) {
       const block = this.blocks.get(c)
@@ -114,6 +133,14 @@ export class DigStage {
     return node?.userData.cell as Cell | undefined
   }
 
+  /** The column a tap landed in, even if it is dug out there. */
+  columnAt(ray: Raycaster): number | undefined {
+    const at = ray.ray.intersectPlane(FRONT, new Vector3())
+    if (!at || at.y > TOP || at.y < TOP - ROWS) return undefined
+    const col = Math.round(at.x + (COLS - 1) / 2)
+    return col >= 0 && col < COLS ? col : undefined
+  }
+
   /** `pulse` says how fast a block should throb. 0 is not at all. */
   update(dt: number, pulse: (c: Cell) => number): void {
     this.clock += dt
@@ -121,6 +148,7 @@ export class DigStage {
     this.changed = false
     for (const [cell, block] of this.blocks) if (this.moveBlock(block, pulse(cell), dt)) this.moving = true
     for (const [cell, inside] of this.inHoles) if (cell.treasure) this.spinGem(inside, dt)
+    for (const window of this.peeks.values()) window.scale.setScalar(1 + Math.sin(this.clock * 5) * 0.08)
   }
 
   /** Returns true if the block is moving. */

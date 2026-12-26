@@ -124,7 +124,20 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses.
 
-In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. **Digging has no stars, because it is on so many worlds.** Like landing, it gets harder with every jump from Earth: more treasure, and more of it only shows up by combining the lights of two or more blocks (`LEVELS` in `src/minigames/digDeal.ts`). The spare battery stays the same. On top of that, digging has three twists, picked with `puzzle.twists` in the place file:
+In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. **Digging has no stars, because it is on so many worlds.** Like landing, it gets harder with every jump from Earth: more treasure, and more of it only shows up by combining the lights of two or more blocks (`LEVELS` in `src/minigames/digDeal.ts`). Up to Jupiter's moons, the spare battery stays the same.
+
+**Past Jupiter's moons, a dig is two boards deep**, 7 and 8 jumps out. He clears one, and then there is more below it. Every treasure there needs combined lights, and the spare battery is a little smaller. If he runs out, he starts the dig over with more battery. More treasure on one board was not enough: with both tools below, someone who reads only one light at a time still won about half the time.
+
+**Two prizes from Jupiter's moons are tools for digging** (`src/minigames/digTools.ts`). Each works once per dig, not once per board, so on a deep dig he has to pick a good moment. Neither uses battery, and he gets them back when he starts over.
+
+| Tool | What it does | Where |
+|---|---|---|
+| Ice radar, from Ganymede | Shows all the treasure in three columns | Everywhere, because real radar looks through ice and dry rock |
+| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede and Callisto. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
+
+They make digs he has seen before easier, which is his reward. Digs farther out are harder even with both.
+
+Digging also has three twists, picked with `puzzle.twists` in the place file:
 
 | Twist | What happens | Good for |
 |---|---|---|

@@ -85,7 +85,18 @@ const toughShape = (which: number): BufferGeometry =>
 
 /** A little screen with one light for each treasure that touches the block. */
 export const lightPanel = (count: number, color: string): Mesh =>
-  new Mesh(once(`dig-panel-${count}-${color}`, () => panelShape(count, color)), once('dig-panel', () => new MeshBasicMaterial({ vertexColors: true, toneMapped: false })))
+  new Mesh(once(`dig-panel-${count}-${color}`, () => panelShape(count, color)), flatPaint())
+
+/** Shows its own colors, with no light or shadow on it. */
+const flatPaint = () => once('dig-panel', () => new MeshBasicMaterial({ vertexColors: true, toneMapped: false }))
+
+/** What the radar saw inside a block: treasure in a round, dark window, so it shows up on any ground. */
+export const peek = (color: string): Mesh =>
+  new Mesh(once(`dig-peek-${color}`, () => mergeGeometries([
+    tinted(new CircleGeometry(0.4, 40), color),
+    tinted(new CircleGeometry(0.355, 40).translate(0, 0, 0.006), DARK),
+    tinted(new CircleGeometry(0.25, 6, Math.PI / 6).translate(0, 0, 0.012), color),
+  ])), flatPaint())
 
 function panelShape(count: number, color: string): BufferGeometry {
   return mergeGeometries([

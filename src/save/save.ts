@@ -22,6 +22,8 @@ export interface Progress {
   landed: PlaceId[]
   /** Ids of facts he has opened. */
   found: string[]
+  /** Ids of the tips he only needs to hear once. */
+  told: string[]
   sound: boolean
 }
 
@@ -36,6 +38,7 @@ export const freshProgress = (): Progress => ({
   visited: [],
   landed: [],
   found: [],
+  told: [],
   sound: true,
 })
 
@@ -57,6 +60,7 @@ export function parseProgress(text: string | null): Progress {
       visited: list(data.visited),
       landed: list(data.landed),
       found: list(data.found),
+      told: list(data.told),
       sound: data.sound !== false,
     }
   } catch {

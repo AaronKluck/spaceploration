@@ -4,8 +4,7 @@ import { blast, hit, lights, reachable, touching, type Board, type Cell } from '
 
 /** Every treasure that can be worked out for certain from what is on the screen, and nothing else. */
 export function workOut(board: Board, total: number): Set<Cell> {
-  const treasure = new Set(board.flat().filter((c) => c.treasure && c.open))
-  const empty = new Set(board.flat().filter((c) => c.scanned || c.kind === 'boom' || c.kind === 'gas'))
+  const { treasure, empty } = inPlainSight(board)
   const clues = board.flat().filter((c) => c.scanned)
   // Keep going around the clues until a whole round teaches nothing new.
   for (let known = -1; known !== treasure.size + empty.size && treasure.size < total; ) {
@@ -15,18 +14,22 @@ export function workOut(board: Board, total: number): Set<Cell> {
   return treasure
 }
 
+/** What he can see without thinking: holes, blocks with lights, twists, and whatever the radar saw. */
+function inPlainSight(board: Board): { treasure: Set<Cell>; empty: Set<Cell> } {
+  const seen = board.flat().filter((c) => c.open || c.looked || c.scanned || c.kind === 'boom' || c.kind === 'gas')
+  return { treasure: new Set(seen.filter((c) => c.treasure)), empty: new Set(seen.filter((c) => !c.treasure)) }
+}
+
 /** Every treasure that a single block with lights gives away, without combining it with another one. */
 export function plainToSee(board: Board): Set<Cell> {
-  const cells = board.flat()
-  const found = cells.filter((c) => c.treasure && c.open)
-  const empty = cells.filter((c) => c.scanned || c.kind === 'boom' || c.kind === 'gas')
-  return new Set(
-    cells.filter((c) => c.scanned).flatMap((clue) => {
-      const treasure = new Set(found)
-      readClue(board, clue, treasure, new Set(empty))
-      return [...treasure]
-    }),
-  )
+  const { treasure, empty } = inPlainSight(board)
+  const clues = board.flat().filter((c) => c.scanned)
+  const readAlone = (clue: Cell) => {
+    const found = new Set(treasure)
+    readClue(board, clue, found, new Set(empty))
+    return [...found]
+  }
+  return new Set([...treasure, ...clues.flatMap(readAlone)])
 }
 
 /** Looks at one block with lights. Either its lights are all explained, or only the right number of places are left. */
