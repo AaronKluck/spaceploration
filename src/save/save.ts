@@ -14,6 +14,8 @@ export interface Progress {
   builds: Partial<Record<PlaceId, Build>>
   /** The most stars he has won in each place's puzzle. Read it with `starsAt`. */
   stars: Partial<Record<PlaceId, number>>
+  /** Levels he has finished in runs he is still in the middle of, by place and stars. Read it with `runAt`. */
+  runs: Record<string, number>
   /** Parts earned by exploring, on top of the starting set. */
   earned: PartKind[]
   visited: PlaceId[]
@@ -29,6 +31,7 @@ export const freshProgress = (): Progress => ({
   design: { stack: [], left: false, right: false, fins: false },
   builds: {},
   stars: {},
+  runs: {},
   earned: [],
   visited: [],
   landed: [],
@@ -49,6 +52,7 @@ export function parseProgress(text: string | null): Progress {
       design: Array.isArray(data.design?.stack) ? { ...fresh.design, ...data.design } : fresh.design,
       builds: record(data.builds),
       stars: record(data.stars),
+      runs: record(data.runs),
       earned: list(data.earned),
       visited: list(data.visited),
       landed: list(data.landed),

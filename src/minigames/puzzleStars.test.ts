@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import { places } from '../content/places'
 import type { Prize } from '../content/place'
 import { freshProgress, save } from '../save/save'
-import { mostStarsAt, nextStarAt, starsAt, winStarsAt } from './puzzleStars'
+import { keepRun, LEVELS_FOR, mostStarsAt, nextStarAt, runAt, starsAt, winStarsAt } from './puzzleStars'
 
 // Any place does, so this one borrows some levels.
 const id = 'moon'
@@ -37,4 +37,30 @@ it('gives one star for a prize he earned before there were stars', () => {
 it('has only one star where a puzzle has no levels', () => {
   puzzle.levels = undefined
   expect([mostStarsAt(id), nextStarAt(id)]).toEqual([1, 1])
+})
+
+it('goes on with a long run where he left it, for each number of stars', () => {
+  expect(runAt(id, 2)).toBe(0)
+  keepRun(id, 2, 3)
+  keepRun(id, 3, 6)
+  expect([runAt(id, 2), runAt(id, 3), runAt('mars', 2)]).toEqual([3, 6, 0])
+})
+
+it('starts a run from the beginning again once he has won it', () => {
+  keepRun(id, 2, 4)
+  keepRun(id, 3, 1)
+  winStarsAt(id, 2)
+  expect([runAt(id, 2), runAt(id, 3)]).toEqual([0, 1])
+})
+
+it('always starts the short run for one star from the beginning', () => {
+  keepRun(id, 1, 2)
+  expect(runAt(id, 1)).toBe(0)
+})
+
+it('starts over if the saved run makes no sense', () => {
+  for (const done of [-1, 1.5, LEVELS_FOR[2], 'x' as unknown as number]) {
+    keepRun(id, 2, done)
+    expect(runAt(id, 2)).toBe(0)
+  }
 })
