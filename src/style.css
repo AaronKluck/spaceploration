@@ -1618,9 +1618,27 @@ body.dragging * {
   }
 
   .roll-counts {
+    flex-direction: column;
+    gap: 8px;
     order: -1;
-    justify-content: center;
     width: 100%;
+  }
+
+  .roll-counts .wheel-count {
+    padding: 6px 14px 8px;
+  }
+
+  .roll-counts .wheel-count i {
+    width: 19px;
+    height: 19px;
+  }
+
+  .roll-counts .battery {
+    padding: 7px 12px 9px;
+  }
+
+  .roll-counts .battery i {
+    height: 22px;
   }
 }
 
@@ -1647,6 +1665,26 @@ body.dragging * {
     right: 14px;
     flex-direction: column;
     align-items: flex-end;
+  }
+
+  .roll-counts .wheel-count {
+    gap: 5px;
+    padding: 8px 12px 10px;
+  }
+
+  .roll-counts .wheel-count i {
+    width: 15px;
+    height: 15px;
+  }
+
+  .roll-counts .battery {
+    gap: 3px;
+    padding: 8px 10px 10px;
+  }
+
+  .roll-counts .battery i {
+    width: 8px;
+    height: 24px;
   }
 
   body:has(.roll) #bubble {

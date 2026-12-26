@@ -66,7 +66,7 @@ export class RollPanel {
 
 /** The part of the screen without buttons, in pixels from each edge. It matches the styles. */
 export function roomForWheel(): { left: number; right: number; top: number; bottom: number } {
-  if (innerWidth < innerHeight) return { left: 4, right: 4, top: 190, bottom: 190 }
-  if (innerHeight < 500) return { left: 230, right: 130, top: 6, bottom: 6 }
+  if (innerWidth < innerHeight) return { left: 4, right: 4, top: 190, bottom: 204 }
+  if (innerHeight < 500) return { left: 230, right: 190, top: 6, bottom: 6 }
   return { left: 150, right: 150, top: 138, bottom: 112 }
 }

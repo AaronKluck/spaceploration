@@ -177,7 +177,7 @@ export function thingModel(kind: Kind): Group {
     model.rotation.x = 0.3
     return new Group().add(model)
   }
-  const rock = solid(once('roll-rock', () => boulder(quality.light ? 4 : 7).clone().scale(0.46, 0.44, 0.4)), paint('#8a7466', 'rock'))
+  const rock = solid(once('roll-rock', () => boulder(quality.light ? 4 : 7).clone().scale(0.58, 0.55, 0.46)), paint('#8a7466', 'rock'))
   return new Group().add(rock)
 }
 

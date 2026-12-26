@@ -2196,31 +2196,25 @@
     "pitch": 1
   },
   "roll-uranus-1": {
-    "text": "Diamonds are made of carbon. And carbon can also make poles that are super light and strong!",
+    "text": "Diamonds are made of carbon. Carbon can also make long poles that are super light and strong!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "roll-uranus-2": {
-    "text": "Long poles like that can hold up a giant, shiny sail, much thinner than paper.",
+    "text": "Those poles can hold up a giant, shiny sail. Sunlight pushes on it, very softly, so it needs no fuel!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "roll-uranus-3": {
-    "text": "Sunlight pushes on the sail, very softly, so it needs no fuel. Small light sails have really flown in space!",
+    "text": "Small light sails have really flown in space. A giant one is still only an idea.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "roll-uranus-4": {
-    "text": "Out here, sunlight is super weak. So the sail opens close to the Sun, gets really fast, and then zooms all the way out!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "roll-uranus-5": {
-    "text": "Nobody has built a giant one yet. It is only an idea so far!",
+    "text": "Sunlight is weak out here. So the sail opens close to the Sun, gets super fast, and then zooms all the way out!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
