@@ -22,13 +22,15 @@ function photographAll(): void {
   const sun = new DirectionalLight('#fff1dc', 3.6)
   sun.position.set(-3, 5, 6)
   scene.add(sun)
-  const kinds: PartKind[] = ['engine', 'ionEngine', 'fuel', 'iceFuel', 'marsFuel', 'oxygen', 'cabin', 'fins', 'booster', 'separator', 'sunShield', 'solarWings']
+  const kinds: PartKind[] = ['engine', 'ionEngine', 'fuel', 'iceFuel', 'marsFuel', 'oxygen', 'cabin', 'fins', 'booster', 'separator', 'sunShield', 'solarWings', 'nuclearBattery']
   const box = new Box3()
   const middle = new Vector3()
   const size = new Vector3()
   for (const kind of kinds) {
     const part = partModel(kind)
     if (kind === 'solarWings') openWings(part, 0.45)
+    // Side by side, without the space for a rocket in between.
+    if (kind === 'nuclearBattery') part.children.forEach((can) => can.position.setX(Math.sign(can.position.x) * 0.24))
     box.setFromObject(part)
     box.getCenter(middle)
     box.getSize(size)

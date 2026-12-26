@@ -1813,6 +1813,52 @@ body.dragging * {
   }
 }
 
+/* ---------- Ice in the rings ---------- */
+/* The rest looks like the mirrors. */
+
+/* Switched on: he sees the next turn until he presses it again. */
+.ring-tools .peek[aria-pressed='true'] {
+  color: #fff;
+  background: #2f7de1;
+  transform: translateY(3px);
+}
+
+/* Without the other button, this one goes in the middle. */
+.ring-tools .peek[hidden] + .go {
+  grid-column: 1 / -1;
+}
+
+.ring-tools .crater-count {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 172px;
+}
+
+.snowball-count {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 12px;
+}
+
+.snowball-count i {
+  width: 38px;
+  height: 38px;
+  background: radial-gradient(circle at 35% 30%, #fff 30%, #cfe6f5);
+  border: 3px solid #8fc3e0;
+  border-radius: 50%;
+}
+
+.snowball-count i.used {
+  opacity: 0.25;
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1), (max-width: 480px) {
+  .snowball-count i {
+    width: 28px;
+    height: 28px;
+  }
+}
+
 /* ---------- Stars for playing a puzzle in a harder way ---------- */
 
 .star-row {
@@ -2280,6 +2326,28 @@ body:has(.rover .remote:not([hidden])) #bubble {
 
 .reward[data-reward='moonBase'] img {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 78h100v18H0z' fill='%236b5d50'/%3E%3Cpath d='M20 80a30 34 0 0 1 60 0z' fill='%23eef3f7'/%3E%3Cpath d='M42 80V66a8 8 0 0 1 16 0v14z' fill='%233a3f4a'/%3E%3Ccircle cx='32' cy='68' r='5' fill='%23ffd54f'/%3E%3Ccircle cx='68' cy='68' r='5' fill='%23ffd54f'/%3E%3Cpath d='M50 46V18' stroke='%233a3f4a' stroke-width='4'/%3E%3Cpath d='M50 16l22 8-22 8z' fill='%23d0220f'/%3E%3Ccircle cx='84' cy='20' r='10' fill='%23e0a878'/%3E%3C/svg%3E");
+}
+
+/* ---------- What Saturn's moons give ---------- */
+
+.reward[data-reward='dragonfly'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='%23e29a3c'/%3E%3Cpath d='M0 84q26-12 50-4t50-4v24H0z' fill='%236e4320'/%3E%3Cpath d='M18 40h64M26 40v-8M74 40v-8M38 46v-8M62 46v-8' stroke='%233a3f4a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M8 30h36M56 30h36M20 36h36M44 36h36' stroke='%23f4f3ee' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='30' y='42' width='40' height='18' rx='7' fill='%23f4f3ee'/%3E%3Ccircle cx='70' cy='51' r='7' fill='%23c4862a'/%3E%3Cpath d='M38 60l-8 16M62 60l8 16M22 76h18M60 76h18' stroke='%233a3f4a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='jetCatcher'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='%23141a44'/%3E%3Cpath d='M0 80q50-22 100 0v20H0z' fill='%23eef8fd'/%3E%3Cg stroke='%239fd8f2' stroke-width='5' stroke-linecap='round' stroke-dasharray='1 9'%3E%3Cpath d='M42 72L22 30M50 70V44M58 72L80 32'/%3E%3C/g%3E%3Crect x='36' y='10' width='28' height='18' rx='5' fill='%23c4862a'/%3E%3Cpath d='M38 28h24l8 12H30z' fill='%23f4f3ee'/%3E%3Cpath d='M36 19H12M64 19h24' stroke='%23a9adb8' stroke-width='4'/%3E%3Cpath d='M8 13h14v12H8zM78 13h14v12H78z' fill='%230f52b8'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='wobbleWatcher'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='%23141a44'/%3E%3Ccircle cx='50' cy='54' r='30' fill='%23c4c9d2'/%3E%3Ccircle cx='50' cy='54' r='21' fill='%232f7de1'/%3E%3Ccircle cx='50' cy='54' r='12' fill='%23858c9a'/%3E%3Ccircle cx='38' cy='30' r='4' fill='%23949dac'/%3E%3Cpath d='M12 38q-7 16 0 32M88 38q7 16 0 32M20 22q-4 3-6 7M80 22q4 3 6 7' fill='none' stroke='%23ffd54f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='ringCamera'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='%23141a44'/%3E%3Ccircle cx='66' cy='28' r='14' fill='%23f4e0b0'/%3E%3Cellipse cx='66' cy='28' rx='29' ry='8' fill='none' stroke='%23d8c39a' stroke-width='5' transform='rotate(-14 66 28)'/%3E%3Cpath d='M0 84q50-14 100 0v16H0z' fill='%235b4a3e'/%3E%3Cpath d='M36 62L22 90M36 62l14 28M36 62v26' stroke='%23a9adb8' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M16 46l32-10 6 18-32 10z' fill='%23f4f3ee'/%3E%3Cpath d='M46 34l10-3 8 23-10 3z' fill='%23d0220f'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='staticCatcher'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='%23141a44'/%3E%3Cpath d='M0 82q50-16 100 0v18H0z' fill='%23c9a888'/%3E%3Cg fill='%237d5f49'%3E%3Cellipse cx='18' cy='88' rx='8' ry='3'/%3E%3Cellipse cx='80' cy='90' rx='10' ry='3'/%3E%3C/g%3E%3Cpath d='M44 84V50h12v34z' fill='%23a9adb8'/%3E%3Ccircle cx='50' cy='36' r='18' fill='%23e8edf5'/%3E%3Ccircle cx='44' cy='30' r='5' fill='%23fff'/%3E%3Cpath d='M26 8l-10 16h9l-9 16M74 8l10 16h-9l9 16' fill='none' stroke='%23ffd54f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* ---------- Small screens ---------- */

@@ -67,9 +67,9 @@ export function play(player: Player, { tray, answer }: Puzzle, goal: Goal, launc
   return { arrived: arrived / launches, neat: neat / launches }
 }
 
-/** Every rocket that can be built from a tray, with fins, a cabin, and a Sun shield if there is one. Tank order inside a stage makes no difference. */
+/** Every rocket that can be built from a tray, with fins, a cabin, and a Sun shield or a nuclear battery if there is one. Tank order inside a stage makes no difference. */
 export function* everyRocket(tray: Tray): Generator<Design> {
-  const kinds = partsIn(tray).filter((part): part is StackPart => !['booster', 'fins', 'cabin', 'sunShield', 'solarWings'].includes(part))
+  const kinds = partsIn(tray).filter((part): part is StackPart => !['booster', 'fins', 'cabin', 'sunShield', 'solarWings', 'nuclearBattery'].includes(part))
   const sides: Partial<Design>[] = [{}, ...(tray.booster === 2 ? [{ left: true, right: true }] : []), ...(tray.solarWings ? [{ wings: true }] : [])]
   function* grow(stack: StackPart[]): Generator<StackPart[]> {
     yield stack
@@ -82,7 +82,7 @@ export function* everyRocket(tray: Tray): Generator<Design> {
     }
   }
   for (const stack of grow([])) {
-    for (const side of sides) yield { ...EMPTY, stack: [...stack, 'cabin'], fins: true, shield: !!tray.sunShield, ...side }
+    for (const side of sides) yield { ...EMPTY, stack: [...stack, 'cabin'], fins: true, shield: !!tray.sunShield, battery: !!tray.nuclearBattery && !side.wings, ...side }
   }
 }
 
@@ -101,7 +101,8 @@ function basicRocket(tray: Tray): { rocket: Design; rest: PartKind[] } {
   ]
   // A failed launch tells him about these.
   if (tray.sunShield) basics.push((p) => p === 'sunShield')
-  if (tray.solarWings) basics.push((p) => p === 'solarWings')
+  if (tray.nuclearBattery) basics.push((p) => p === 'nuclearBattery')
+  else if (tray.solarWings) basics.push((p) => p === 'solarWings')
   const taken = basics.map((wanted) => rest.splice(rest.findIndex(wanted), 1)[0])
   return { rocket: tapOn(EMPTY, taken), rest }
 }

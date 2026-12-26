@@ -4,6 +4,7 @@ import { balloonScreen } from './balloon'
 import { digScreen } from './dig'
 import { mirrorScreen } from './mirrors'
 import { nextStarAt } from './puzzleStars'
+import { ringScreen } from './ringCrash'
 import { roverScreen } from './rover'
 import { slingshotScreen } from './slingshot'
 
@@ -22,6 +23,8 @@ export function puzzleScreen(id: PlaceId, stars = nextStarAt(id)): Screen {
       return balloonScreen(withGround(id), puzzle, stars)
     case 'mirrors':
       return mirrorScreen(withGround(id), puzzle, stars)
+    case 'rings':
+      return ringScreen(place, puzzle, stars)
     default:
       throw new Error(`${name} has no puzzle`)
   }

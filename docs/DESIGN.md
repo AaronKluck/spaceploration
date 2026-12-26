@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does half of stage 4 (Jupiter and its four big moons), in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does stage 4 (Jupiter and its four big moons, Saturn and five of its moons), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -39,11 +39,25 @@ The way splits in two after the Moon, and he can switch between the halves whene
 - Moon → Mars → Vesta → Ceres (ends with the fuel stop)
 - Moon → Venus → Mercury (ends with the giant solar wings)
 
-`requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) or `dim` (an ion engine needs the solar wings). A place marked `sideTrip` is never on the way to anywhere.
+After Jupiter the way is one line again. Jupiter's gravity slingshot opens Saturn, and Saturn earns the nuclear battery.
 
-Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands there and rides the wind in a balloon, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
+`requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) `dim` (an ion engine needs the solar wings), or `dark` (even those are not enough, so it needs the nuclear battery). A place marked `sideTrip` is never on the way to anywhere.
+
+Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which Titan has too). A small robot lands there and rides the wind in a balloon, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
 
 Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
+
+Saturn has no ground. Its rings are the star of the show: they throw a shadow on the planet, and the planet throws one on them. It has five moons to visit. Two are the main ones: Titan (orange haze, radar, seas of methane, a thick-air parachute landing) and Enceladus (ice that sprays out at the south pole, and Saturn in the sky with its rings seen from the side). Titan earns the Dragonfly robot, which then stands on Titan on the map. Enceladus earns a spray catcher, which is only an idea so far, and the game says so.
+
+The other three are there because each one has something no other world has:
+
+| Moon | What is special | What he does | Prize |
+|---|---|---|---|
+| Mimas | One crater so big that the crash almost broke the moon, and Saturn filling the sky | Digs for ice | Wobble watcher: the wobble is how scientists found signs of a hidden ocean |
+| Iapetus | One half dark and one half bright, a wall of mountains around its middle, and a good view of the rings | Plans a rover's way to white ice that small crashes dug up from under the dark dust | Ring camera |
+| Hyperion | Looks like a sponge, is shaped like a potato, and tumbles, so the whole sky turns while he lands (`tumbles` in the place file, sped up, and Heart says so) | Digs for ice, with boom boxes | Zap catcher: static electricity from Hyperion really hit the Cassini robot |
+
+Hyperion tumbles, so its real maps start anywhere, and its features are not at real coordinates here.
 
 ## Rocket builder
 
@@ -62,6 +76,7 @@ Parts snap onto a vertical stack, with side slots for boosters and fins. No free
 | An ion engine is not lifting off by itself | Glows softly and goes nowhere. "Put a big engine under it!" |
 | Has a Sun shield, if it goes close to the Sun | The Sun swings in and the rocket steams. "Ouch, hot, hot, hot!" |
 | An ion engine far from the Sun has giant solar wings | It blinks and fades. "The ion engine fell asleep!" The wings fold up where boosters go, so he must choose |
+| An ion engine where it is dark has a nuclear battery | It falls asleep even with the wings |
 | Enough range for the destination | Falls short and drifts home. "Almost! Drop empty tanks on the way up." |
 
 Underneath, range uses the real rocket equation with friendly numbers, so staging really helps and heavier rockets really struggle. He only sees a "how far can it go" bar with planets marked on it.
@@ -77,6 +92,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Venus | Pick the best fuel, and leave the rest behind |
 | Mercury | Wear the Sun shield, and save the best fuel for a brake at the end |
 | Jupiter | Give the ion engine giant solar wings where the Sun is dim, and lift it with the best fuel |
+| Saturn | One ion engine runs out of gas on the way, so take two, with a splitter between them |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.
@@ -92,6 +108,8 @@ The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goe
 - On the pad it glows and nothing moves. A bird lands on the nose.
 - It only works after a normal engine has burned. Boosters alone burn out too low.
 - Without a splitter under it, it is only extra weight.
+
+The nuclear battery makes electricity, not push. It keeps an ion engine running without any sunlight, it is lighter than the wings, and it leaves room for boosters. The real ones, as on [Cassini](https://science.nasa.gov/mission/cassini/radioisotope-thermoelectric-generator), turn the heat of plutonium into electricity.
 
 Failed launches never destroy a design. He gets it back immediately.
 
@@ -144,7 +162,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Tool | What it does | Where |
 |---|---|---|
 | Ice radar, from Ganymede | Shows all the treasure in three columns | Everywhere, because real radar looks through ice and dry rock |
-| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede and Callisto. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
+| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede, Callisto, and Titan, Enceladus, Mimas and Hyperion at Saturn. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
 
 They make digs he has seen before easier, which is his reward. Digs farther out are harder even with both.
 
@@ -213,11 +231,12 @@ For every star:
 |---|---|---|
 | Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |
 | Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
-| Rover route | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
+| Rover route | Mars and Iapetus, instead of digging | Radio takes minutes to reach Mars, and more than an hour to reach Saturn, so drivers send the whole plan at once |
 | Mirrors | Mercury, instead of digging | Some craters there never see the Sun, and there is ice in them |
 | Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
-| Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
+| Ring crash | Saturn | Pieces of ice in the rings really do bump into each other all the time |
+| Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
 
@@ -324,6 +343,23 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 | Plans one mirror at a time, on average | 25 taps, 8 flashes, 1 lost crater | 67 taps, 19 flashes, 4 lost craters | 71 taps, 21 flashes, 4 lost craters |
 
 That second player never uses the help after a loss, so a child should lose less often than that.
+
+**Ring crash** (`rings` in the place file, `src/minigames/ringCrash.ts`): break all the ice in Saturn's rings with a few snowballs, by starting chain reactions.
+
+- A chunk that breaks throws four pieces: left and right around its ring, in, and out. Each one hits the first chunk it meets. White chunks break at the first hit, and blue ones need two.
+- He taps a chunk, and four arrows and dotted lines show where its first pieces go. What happens after that he has to work out himself. Then he presses Throw! There is no timing at all.
+- Two chances on each board. Then he sees how it could have gone and gets a new one, with dotted lines that reach one crash further. After three lost boards, a ring shows where to start. A loss never takes a finished board away.
+- One star: four boards, the last with two snowballs. The first one is small and teaches that pieces also fly between the rings: the only chunk that works is in the middle ring, and hits ice on both sides of it. When he picks a chunk there, Heart says that pieces fly four ways. Two stars: five boards with small moons, which never break and bounce the pieces back. Three stars: seven boards where the rings turn after every snowball, the inner ones faster, as the real ones do. "Next turn?" is a switch: while it is on, the rings stand where they will be after the next snowball, and he can tap chunks there to see their arrows and lines. He cannot throw until he switches it off.
+- Boards are dealt at random, and only used if they need every snowball and a guess is unlikely to work (`ringDeal.ts`).
+
+| Pretend player, all boards in a row, none lost | One star | Two stars | Three stars |
+|---|---|---|---|
+| Follows every chain to its end | 100% | 100% | 100% |
+| Finds the biggest crash, but does not think about the next snowball | 0% | 0% | 0% |
+| Only looks at the dotted lines | 0% | 0% | 0% |
+| Throws at anything | 0.2% | 0.002% | 0% |
+
+One board on its own is easier: looking at the lines wins the very first one 6 times out of 10, finding the biggest crash always wins the boards with one snowball, and throwing at anything wins about 1 in 4 of those and 1 in 14 of the others.
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 

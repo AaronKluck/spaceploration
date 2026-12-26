@@ -11,7 +11,7 @@ import { starPicker, starRow } from '../minigames/starPicker'
 import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { finished, mapAfter } from '../travel/goals'
-import { onSurface } from '../world/worlds'
+import { latLon, onSurface } from '../world/worlds'
 import { Card } from './card'
 import { Globe } from './globe'
 import { Hunt, type HuntFact } from './hunt'
@@ -29,7 +29,7 @@ const TELL_REAL_TIME = 2100
 /** Close to a world: spin it, find its secrets, then land, or go on to its moons if there is no ground. */
 export function placeScreen(id: PlaceId): Screen {
   const place: Sight = places[id]
-  const globe = new Globe(id, place.face)
+  const globe = new Globe(id, place.face, place.above)
   loadPhotos(place.facts)
   const isFound = (fact: Fact) => save.found.includes(fact.id)
   const hunt = unfinished.get(id) ?? new Hunt(place.facts.filter((f): f is HuntFact => !!f.clue && !isFound(f)))
@@ -49,11 +49,13 @@ export function placeScreen(id: PlaceId): Screen {
     globe.pin(node, at)
   }
 
+  const spotOf = ({ lat, lon, out }: Fact) => (out ? latLon(lat, lon).multiplyScalar(out) : onSurface(id, lat, lon))
+
   function addSpot(fact: Fact): void {
     const spot = el('button', { class: 'spot', label: fact.title, onclick: () => visit(fact) }, el('span', { class: 'plus' }))
     spot.classList.toggle('found', isKnown(fact))
     spots.set(fact, spot)
-    stick(spot, onSurface(id, fact.lat, fact.lon))
+    stick(spot, spotOf(fact))
   }
 
   /** Things to hunt for stay hidden until he finds them. The rest wait until the hunt is over. */
@@ -74,7 +76,8 @@ export function placeScreen(id: PlaceId): Screen {
   }
 
   function tell(fact: Fact): void {
-    globe.turnTo(onSurface(id, fact.lat, fact.lon))
+    // The rings look best from above.
+    globe.turnTo(fact.out ? latLon(38, fact.lon) : spotOf(fact))
     if (fact.clue) setRadar(true)
     globe.aside = true
     card.openFact(fact, started && hunting && closeButton(hunt.won ? 'All done!' : 'Next clue'))

@@ -108,8 +108,25 @@ const venus = (): Texture =>
     ),
   )
 
-type Where = 'day' | 'space' | 'mars' | 'venus'
-const PICTURES: Record<Where, () => Texture> = { day, space, mars, venus }
+/** Orange haze from edge to edge, darker higher up. Hardly any sunlight comes through. */
+const titan = (): Texture =>
+  once('sky-titan', () =>
+    bakeBall(
+      `
+      float h = max(d.y, 0.0);
+      vec3 c = mix(horizon, top, smoothstep(0.0, 0.7, h));
+      c *= 1.0 + (fbm(vec3(d.xz * 1.4, d.y * 8.0)) - 0.5) * 0.14;
+      float s = max(dot(d, sun), 0.0);
+      result.rgb = c + horizon * pow(s, 5.0) * 0.22;`,
+      {
+        uniforms: { horizon: color('#e29a3c'), top: color('#8a4a12'), sun: { value: SUN.clone().normalize() } },
+        head: 'uniform vec3 horizon, top, sun;',
+      },
+    ),
+  )
+
+type Where = 'day' | 'space' | 'mars' | 'venus' | 'titan'
+const PICTURES: Record<Where, () => Texture> = { day, space, mars, venus, titan }
 
 export interface Sky {
   mesh: Group
@@ -201,6 +218,7 @@ const SHINE: Record<Where, { strength: number; ground?: string }> = {
   day: { strength: 0.5, ground: '#6f8a72' },
   mars: { strength: 0.5, ground: '#a55a35' },
   venus: { strength: 0.5, ground: '#8a5426' },
+  titan: { strength: 0.45, ground: '#8a5426' },
   space: { strength: 0.34 },
 }
 

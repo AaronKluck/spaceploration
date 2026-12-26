@@ -23,9 +23,12 @@ import {
   type Texture,
 } from 'three'
 import { once } from '../core/once'
+import { quality } from '../core/quality'
 import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
-import { paint, SUN } from './paint'
+import { SUN } from './paint'
+import { jets } from './saturn/enceladus'
+import { rings, ringShadow } from './saturn/rings'
 import { edit } from './shading'
 import { Veil, VEIL_SIZE } from './veil'
 import { RELIEF, worlds, type WorldId } from './worlds'
@@ -36,12 +39,16 @@ const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   earth: { color: '#5db4ff', strength: 0.95 },
   mars: { color: '#ffb083', strength: 0.55 },
   venus: { color: '#ffd890', strength: 0.7 },
+  // Blue haze high above the orange: https://science.nasa.gov/saturn/moons/titan/
+  titan: { color: '#9a86ff', strength: 0.8 },
 }
 
 /** How bumpy the ground is, and how ragged the edges of things are, when a world is not as rocky as the rest. */
 const SMOOTH: Partial<Record<WorldId, { rough: number; wander: number; grain: number }>> = {
   europa: { rough: 0.05, wander: 0.009, grain: 0.35 },
   io: { rough: 0.45, wander: 0.03, grain: 0.7 },
+  titan: { rough: 0.4, wander: 0.012, grain: 0.6 },
+  enceladus: { rough: 0.3, wander: 0.01, grain: 0.3 },
 }
 
 interface Map2D {
@@ -153,7 +160,7 @@ const cloudCover = (): Texture =>
 
 /** A ball of radius 1, pushed in and out by the world's heights. */
 function reliefBall(heights: Float32Array): BufferGeometry {
-  const g = new SphereGeometry(1, 256, 128)
+  const g = quality.light ? new SphereGeometry(1, 160, 80) : new SphereGeometry(1, 256, 128)
   const p = g.getAttribute('position')
   const uv = g.getAttribute('uv')
   const v = new Vector3()
@@ -183,8 +190,9 @@ function makeLooks(id: WorldId): Looks {
     return { geometry: sphere(1), material }
   }
   const map = chart(id)
-  const { storms } = worlds[id]
-  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms), roughness: 0.95 }) : groundMaterial(id, map)
+  const { storms, gentle, rings } = worlds[id]
+  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms, gentle), roughness: 0.95 }) : groundMaterial(id, map)
+  if (rings) ringShadow(material as MeshPhysicalMaterial)
   const geometry = reliefBall(map.heights)
   map.color.dispose()
   map.height.dispose()
@@ -210,12 +218,15 @@ export function planet(id: WorldId): { group: Group; ball: Mesh; veil?: Veil } {
   if (id === 'earth') ball.add(cloudShell())
   // Added to the ball so that it goes wherever the ball goes. It looks the same from every side.
   if (id === 'sun') ball.add(halo('#ff8a1f', 0.6, 1.6, false))
-  const veil = worlds[id].veiled ? new Veil() : undefined
+  const world = worlds[id]
+  if (world.rings) ball.add(rings())
+  if (world.jets) ball.add(jets(world.jets))
+  const veil = world.veiled ? new Veil(id === 'titan' ? 'haze' : 'clouds') : undefined
   if (veil) ball.add(veil.mesh)
   const air = AIR[id]
   const airSize = veil ? VEIL_SIZE + 0.005 : id === 'earth' ? 1.022 : 1.012
   if (air) ball.add(edgeGlow(air.color, air.strength, airSize), halo(air.color, air.strength, 1.2, true))
-  group.rotation.z = worlds[id].tilt
+  group.rotation.z = world.tilt
   return { group, ball, veil }
 }
 
@@ -264,11 +275,4 @@ function glow(color: string, strength: number, size: number, side: typeof FrontS
   // Taps go through to the planet.
   mesh.raycast = () => undefined
   return mesh
-}
-
-/** A world we have not reached yet: a dark ball with a hint of light at its edge. */
-export function mysteryBall(): Mesh {
-  const ball = new Mesh(sphere(1), paint('#2a2458', 'cloth'))
-  ball.add(edgeGlow('#8f7bff', 0.8, 1.01), halo('#8f7bff', 0.5, 1.2, true))
-  return ball
 }

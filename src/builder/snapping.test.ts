@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_STACK, type Design, type StackPart } from './rules'
+import { MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
 import { addPart, placePart, removePart, slotNear } from './snapping'
 
 const rocket = (stack: StackPart[], extra: Partial<Design> = {}): Design => ({ stack, left: false, right: false, fins: true, ...extra })
@@ -45,6 +45,12 @@ describe('tapping a part', () => {
     expect(addPart(rocket([], { left: true }), 'solarWings')).toBeNull()
     expect(addPart(rocket([], { wings: true }), 'booster')).toBeNull()
   })
+  it('has room for boosters beside the nuclear battery, but not for solar wings', () => {
+    const d = addPart(rocket(['engine', 'cabin'], { left: true }), 'nuclearBattery')!
+    expect(d.battery).toBe(true)
+    expect(addPart(d, 'booster')?.right).toBe(true)
+    expect([addPart(d, 'nuclearBattery'), addPart(d, 'solarWings'), addPart(rocket([], { wings: true }), 'nuclearBattery')]).toEqual([null, null, null])
+  })
   it('removes parts', () => {
     expect(removePart(rocket(['engine', 'fuel', 'cabin']), { at: 'stack', index: 1 }).stack).toEqual(['engine', 'cabin'])
     expect(removePart(rocket([], { left: true }), { at: 'left' }).left).toBe(false)
@@ -71,4 +77,13 @@ describe('dragging a part', () => {
     expect(slotNear(d, 'booster', 0.8, 1)).toEqual({ at: 'right' })
     expect(slotNear({ ...d, right: true }, 'booster', 0.8, 1)).toEqual({ at: 'left' })
   })
+})
+
+it('puts the second splitter and ion engine on top of the first, whichever he taps first, and tanks below both', () => {
+  const first = rocket(['engine', 'separator', 'ionEngine', 'cabin'])
+  const both = ['engine', 'separator', 'ionEngine', 'separator', 'ionEngine', 'cabin']
+  const tap = (...parts: PartKind[]) => parts.reduce((d, part) => addPart(d, part)!, first).stack
+  expect(tap('separator', 'ionEngine')).toEqual(both)
+  expect(tap('ionEngine', 'separator')).toEqual(both)
+  expect(tap('separator', 'ionEngine', 'oxygen')).toEqual(['engine', 'oxygen', ...both.slice(1)])
 })

@@ -1,8 +1,8 @@
-import { Color, DoubleSide, Group, Mesh, MeshPhysicalMaterial, RingGeometry, ShaderMaterial, SphereGeometry } from 'three'
+import { Color, Group, Mesh, MeshPhysicalMaterial, SphereGeometry } from 'three'
 import { edit, NOISE } from './shading'
 
 /** Simple models of worlds he cannot visit yet, for small pictures. Bigger ones need more detail. */
-export type FarWorldId = 'saturn' | 'uranus' | 'neptune' | 'pluto'
+export type FarWorldId = 'uranus' | 'neptune' | 'pluto'
 
 interface FarWorld {
   tilt: number
@@ -13,12 +13,6 @@ interface FarWorld {
 const glsl = (color: string): string => `vec3(${new Color(color).toArray().map((n) => n.toFixed(4)).join(', ')})`
 
 const FAR_WORLDS: Record<FarWorldId, FarWorld> = {
-  saturn: {
-    tilt: -0.32,
-    look: `
-      float band = noise(vec3(d.y * 11.0, 3.0, 5.0)) * 0.65 + noise(vec3(d.y * 27.0, 8.0, 1.0)) * 0.35;
-      c = mix(${glsl('#b98a55')}, ${glsl('#f3dcae')}, smoothstep(0.2, 0.75, band));`,
-  },
   // It is tipped over on its side, and its clouds are almost all one color.
   uranus: {
     tilt: 1.7,
@@ -55,27 +49,6 @@ export function farWorld(id: FarWorldId): Group {
   })
   const group = new Group()
   group.add(new Mesh(new SphereGeometry(1, 64, 48), skin))
-  if (id === 'saturn') group.add(rings())
-  // Tipped toward us a little, so that the rings are not just a line.
-  group.rotation.set(id === 'saturn' ? 0.4 : 0, 0, tilt)
+  group.rotation.z = tilt
   return group
-}
-
-/** From 1.24 to 2.27 times as wide as Saturn, with the big dark gap where it really is. */
-function rings(): Mesh {
-  const material = new ShaderMaterial({
-    side: DoubleSide,
-    transparent: true,
-    vertexShader: 'varying float far; void main() { far = length(position.xy); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `varying float far;
-      ${NOISE}
-      void main() {
-        float thick = mix(0.35, 0.95, smoothstep(1.5, 1.56, far)) * (1.0 - 0.95 * smoothstep(1.94, 1.96, far) * smoothstep(2.05, 2.03, far));
-        vec3 c = mix(${glsl('#a98d68')}, ${glsl('#f0dfbd')}, noise(vec3(far * 24.0, 1.0, 2.0)));
-        gl_FragColor = vec4(c, thick);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-  })
-  return new Mesh(new RingGeometry(1.24, 2.27, 128).rotateX(Math.PI / 2), material)
 }

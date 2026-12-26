@@ -219,6 +219,24 @@ function giantWings(): Object3D[] {
   })
 }
 
+const warm = (): Material =>
+  once('warm-metal', () => new MeshPhysicalMaterial({ color: '#7a1c04', emissive: '#ff4a08', emissiveIntensity: 1.5, roughness: 0.6 }))
+
+/** A black can with cooling fins on each side of the rocket, like the ones on Cassini. The metal inside stays warm for years. */
+function batteries(): Object3D[] {
+  return [1, -1].map((side) => {
+    const can = new Group().add(
+      solid(once('battery-fins', () => mergeGeometries(Array.from({ length: 6 }, (_, i) => new BoxGeometry(0.3, 0.44, 0.014).translate(0, 0, 0).rotateY((i * Math.PI) / 6)))), paint('#33363f', 'metal')),
+      solid(once('battery-heart', () => new CylinderGeometry(0.095, 0.095, 0.4, 28)), warm()),
+      solid(once('battery-caps', () => mergeGeometries([drum(0.13, 0.2, 0.27, 0.016), drum(0.13, -0.27, -0.2, 0.016)])), paint(COLORS.white)),
+      solid(once('battery-arm', () => new BoxGeometry(0.12, 0.08, 0.1).translate(-0.15, 0, 0)), metal()),
+    )
+    can.position.set(side * 0.6, 0.31, 0)
+    can.rotation.y = side < 0 ? Math.PI : 0
+    return can
+  })
+}
+
 /** Folds solar wings in (0) or out (1). They make an ion engine's electricity, so it needs them out to run. */
 export function openWings(model: Object3D, open: number): void {
   model.traverse((o) => {
@@ -282,6 +300,8 @@ export function partModel(kind: PartKind): Group {
       g.add(...giantWings())
       openWings(g, 0)
       return g
+    case 'nuclearBattery':
+      return g.add(...batteries())
     default:
       return tank(kind)
   }
@@ -319,6 +339,7 @@ export function rocketModel(d: Design): RocketModel {
   if (d.fins) place({ at: 'fins' }, 'fins')
   if (d.shield) place({ at: 'shield' }, 'sunShield')
   if (d.wings) place({ at: 'wings' }, 'solarWings')
+  if (d.battery) place({ at: 'battery' }, 'nuclearBattery')
   const tops = parts.filter((p) => p.kind !== 'fins').map((p) => p.y + HEIGHTS[p.kind])
   return { group, parts, height: Math.max(0, ...tops) }
 }

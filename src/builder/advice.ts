@@ -34,6 +34,8 @@ function wantedParts(d: Design, goal: Goal): PartKind[] {
       return ['sunShield']
     case 'tooDim':
       return ['solarWings']
+    case 'tooDark':
+      return ['nuclearBattery']
     case 'tooWeak':
       return addPart(d, 'engine')?.stack[0] === 'engine' ? ['engine'] : []
     default:
@@ -58,7 +60,7 @@ function stackStep(stack: StackPart[], answer: StackPart[]): Step | null {
   return gap < 0 ? null : { do: 'add', kind: answer[gap], slot: { at: 'stack', index: gap } }
 }
 
-const SIDES = { fins: 'fins', left: 'booster', right: 'booster', wings: 'solarWings', shield: 'sunShield' } as const
+const SIDES = { fins: 'fins', left: 'booster', right: 'booster', wings: 'solarWings', battery: 'nuclearBattery', shield: 'sunShield' } as const
 
 /** Takes things off first, because boosters and solar wings need the same space. */
 function sideStep(d: Design, answer: Design): Step | null {

@@ -13,5 +13,7 @@ export function puzzleWords(puzzle: Puzzle): { first: string; again: string } {
       return { first: 'Drive the rover!', again: 'Drive again' }
     case 'balloon':
       return { first: 'Ride the wind!', again: 'Fly again' }
+    case 'rings':
+      return { first: 'Crash the ice!', again: 'Crash more ice' }
   }
 }

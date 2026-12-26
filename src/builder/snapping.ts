@@ -1,7 +1,7 @@
 /** Where pieces can go on a rocket. No 3D in here, so it can be tested on its own. */
 import { MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
 
-export type Slot = { at: 'stack'; index: number } | { at: 'left' } | { at: 'right' } | { at: 'fins' } | { at: 'shield' } | { at: 'wings' }
+export type Slot = { at: 'stack'; index: number } | { at: 'left' } | { at: 'right' } | { at: 'fins' } | { at: 'shield' } | { at: 'wings' } | { at: 'battery' }
 
 export const HEIGHTS: Record<PartKind, number> = {
   engine: 0.52,
@@ -16,6 +16,7 @@ export const HEIGHTS: Record<PartKind, number> = {
   fins: 0.95,
   sunShield: 0.3,
   solarWings: 1.2,
+  nuclearBattery: 0.62,
 }
 const BOOSTER_X = 0.63
 /** How much of the nose sticks up into the Sun shield. */
@@ -30,7 +31,8 @@ export const sameSlot = (a: Slot, b: Slot): boolean =>
 export function openSlot(d: Design, part: PartKind): Slot | null {
   if (part === 'fins') return d.fins ? null : { at: 'fins' }
   if (part === 'sunShield') return d.shield ? null : { at: 'shield' }
-  if (part === 'solarWings') return d.wings || d.left || d.right ? null : { at: 'wings' }
+  if (part === 'solarWings') return d.wings || d.battery || d.left || d.right ? null : { at: 'wings' }
+  if (part === 'nuclearBattery') return d.wings || d.battery ? null : { at: 'battery' }
   if (part === 'booster' && d.wings) return null
   if (part === 'booster') return !d.left ? { at: 'left' } : d.right ? null : { at: 'right' }
   const top = underCabin(d.stack)
@@ -38,7 +40,8 @@ export function openSlot(d: Design, part: PartKind): Slot | null {
   // Always leave a space for the cabin.
   if (top >= MAX_STACK - 1) return null
   if (part === 'ionEngine') return { at: 'stack', index: top }
-  const end = underIonStage(d.stack)
+  if (part === 'separator' && splitUnderIon(d.stack)) return { at: 'stack', index: top }
+  const end = underIonStages(d.stack)
   return { at: 'stack', index: part === 'engine' ? engineSpot(d.stack, end) : end }
 }
 
@@ -61,7 +64,7 @@ export function slotNear(d: Design, part: PartKind, x: number, y: number): Slot 
 export function restingPlace(d: Design, slot: Slot): { x: number; y: number } {
   if (slot.at === 'stack') return { x: 0, y: heightOf(d.stack.slice(0, slot.index)) }
   if (slot.at === 'shield') return { x: 0, y: Math.max(0, heightOf(d.stack) - NOSE_IN_SHIELD) }
-  if (slot.at === 'wings') return { x: 0, y: heightOf(d.stack.slice(0, d.stack.lastIndexOf('separator') + 1)) }
+  if (slot.at === 'wings' || slot.at === 'battery') return { x: 0, y: heightOf(d.stack.slice(0, d.stack.lastIndexOf('separator') + 1)) }
   return { x: slot.at === 'left' ? -BOOSTER_X : slot.at === 'right' ? BOOSTER_X : 0, y: 0 }
 }
 
@@ -87,11 +90,24 @@ export function removePart(d: Design, slot: Slot): Design {
 
 const underCabin = (stack: StackPart[]): number => stack.length - Number(stack.at(-1) === 'cabin')
 
-/** An ion engine riding on top needs nothing else, so new pieces go below it and its splitter. */
-function underIonStage(stack: StackPart[]): number {
+/** Whether the top piece is an ion engine that already has its splitter. The next splitter is for one more engine above it. */
+function splitUnderIon(stack: StackPart[]): boolean {
+  const top = underCabin(stack)
+  return stack[top - 1] === 'ionEngine' && stack[top - 2] === 'separator'
+}
+
+/** Ion engines riding on top need nothing else, so new pieces go below them and their splitters. */
+function underIonStages(stack: StackPart[]): number {
+  let end = underCabin(stack)
   const ion = stack.lastIndexOf('ionEngine')
-  if (ion < 1 || stack.lastIndexOf('separator') > ion) return underCabin(stack)
-  return stack[ion - 1] === 'separator' ? ion - 1 : ion
+  if (ion < 1 || stack.lastIndexOf('separator') > ion) return end
+  end = ion
+  while (stack[end - 1] === 'separator') {
+    end--
+    if (stack[end - 1] !== 'ionEngine') break
+    end--
+  }
+  return end
 }
 
 /** An engine slides in under the tanks of the stage that ends here. If there already is one, it goes on top. */

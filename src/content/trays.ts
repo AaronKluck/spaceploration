@@ -41,6 +41,12 @@ export const missions: Record<RocketGoal, Mission> = {
     answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']), wings: true },
     idea: idea('jupiter', 'It is dim out there! Giant solar wings catch enough light for the ion engine. Then lift it with the very best fuel.'),
   },
+  saturn: {
+    // Red fuel falls just short.
+    tray: { engine: 2, fuel: 1, iceFuel: 2, oxygen: 3, separator: 2, ionEngine: 2, solarWings: 1, fins: 1, cabin: 1 },
+    answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'separator', 'ionEngine', 'cabin']), wings: true },
+    idea: idea('saturn', 'One ion engine runs out of gas on the way. So take two! Split the first one off when it is empty, and light the next one.'),
+  },
   venus: {
     tray: { engine: 2, fuel: 1, iceFuel: 2, oxygen: 3, booster: 2, fins: 1, cabin: 1 },
     answer: rocket(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin']),

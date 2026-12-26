@@ -6,7 +6,7 @@ import type { Storm } from './worlds'
  * The clouds of a planet made of gas. The chart has flat stripes and storms. This stirs them: storms wind up the clouds
  * around them, and winds pull everything else into long, thin swirls.
  */
-export const cloudTops = (chart: Texture, storms: Storm[]): Texture =>
+export const cloudTops = (chart: Texture, storms: Storm[], gentle = false): Texture =>
   bakeBall(
     `
     float calm = smoothstep(0.93, 0.8, abs(d.y));
@@ -16,7 +16,7 @@ export const cloudTops = (chart: Texture, storms: Storm[]): Texture =>
     vec3 c = chartAt(w, 0.004);
     float threads = fbm(w * vec3(5.0, 46.0, 5.0)) - 0.5;
     float wisps = fbm(w * vec3(26.0, 90.0, 26.0)) - 0.5;
-    c *= 1.0 + mix(0.35, 0.8, calm) * threads + 0.4 * wisps;
+    c *= 1.0 + ${gentle ? '0.35' : '1.0'} * (mix(0.35, 0.8, calm) * threads + 0.4 * wisps);
     c = mix(c, vec3(dot(c, vec3(0.33))) * vec3(1.1, 1.0, 0.88), smoothstep(0.5, 0.7, fbm(w * vec3(3.0, 24.0, 3.0) + 4.0)) * 0.25);
     result = vec4(c, 1.0);`,
     {

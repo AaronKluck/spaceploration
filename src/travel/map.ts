@@ -1,6 +1,6 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
-import { FUEL_STOP, MELT_PROBE } from '../content/place'
+import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, MOON_LINES, NEXT_LINES } from '../content/lines'
+import { DRAGONFLY, FUEL_STOP, MELT_PROBE } from '../content/place'
 import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
@@ -17,6 +17,7 @@ import { Belt } from './belt'
 import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
 import { cloudBalloon } from './cloudBalloon'
 import { fuelStop } from './fuelStop'
+import { dragonfly } from './dragonfly'
 import { canVisit, finished, isPlace, missing, nextPlaces, startFor } from './goals'
 import { meltProbe } from './meltProbe'
 import { RealMap } from './realMap'
@@ -38,7 +39,7 @@ const MORPH_SECONDS = 3.2
 const TRIP_DISTANCE = 9
 const CLOSE_FROM = new Vector3(0, 0.1, 1)
 const SHOTS: Record<Exclude<View, 'close'>, Shot> = {
-  easy: { look: new Vector3(0.3, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 15.5, width: 18.3 },
+  easy: { look: new Vector3(1.2, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 16.2, width: 20 },
   /** Looks straight along the map. How far out is up to him. */
   real: { look: new Vector3(0, 0, 0), from: new Vector3(0, 0.62, 1), distance: 40, width: 24 },
   zoomed: {
@@ -73,20 +74,31 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   const next = nextPlaces()
   // A tall screen has room above and below, so spread the worlds out that way.
-  const spread = new Vector3(1, innerHeight > innerWidth ? 3.3 : 1, 1)
+  const isTall = innerHeight > innerWidth
+  const spread = new Vector3(1, isTall ? 3.3 : 1, 1)
+  /** Moons stay closer to their planet than that, or up close they would be off the screen. */
+  const easyPlace = ({ id, easy }: Body): Vector3 => {
+    // The belt is only seen up close, where there is enough room already.
+    if (hiddenIn(id) === 'belt') return easy.clone()
+    const home = BODIES.find((b) => b.id === hiddenIn(id))
+    if (!home) return easy.clone().multiply(spread)
+    const away = easy.clone().sub(home.easy)
+    return home.easy.clone().multiply(spread).add(away.setY(away.y * (isTall ? 2.4 : 1)))
+  }
   const bodies = BODIES.map((body) => {
     const { group, ball } = bodyModel(body.id)
     group.userData.body = body.id
     ball.rotation.y = body.turn
+    // Tipped a bit toward him, or its rings would be just a thin line.
+    if (body.id === 'saturn') group.rotation.x = 0.28
     scene.add(group)
     const pin = makePin(body, () => choose(body.id))
-    // The belt is only seen up close, where there is enough room already.
-    const easy = hiddenIn(body.id) === 'belt' ? body.easy : body.easy.clone().multiply(spread)
-    return { ...body, easy, group, ball, pin }
+    return { ...body, easy: easyPlace(body), group, ball, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
   if (save.earned.includes(MELT_PROBE)) find('europa').group.add(meltProbe())
+  if (save.earned.includes(DRAGONFLY)) find('titan').group.add(dragonfly())
   if (finished('venus')) find('venus').ball.add(cloudBalloon())
   if (finished('mercury')) find('mercury').group.add(sunShield())
 
@@ -197,12 +209,13 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function closeLine(): Line {
     const goal = next.find((id) => id === cluster || clusterOf(id) === cluster)
-    return (goal && CLOSE_LINES[goal]) ?? (cluster === 'belt' ? MAP_LINES.belt : MAP_LINES.moons)
+    const usual = cluster === 'belt' || !cluster ? undefined : MOON_LINES[cluster]
+    return (goal && CLOSE_LINES[goal]) ?? usual ?? MAP_LINES.belt
   }
 
   function whereNext(): Line[] {
     if (view === 'close') return [closeLine()]
-    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [PART_INFO.slingshot.about]
+    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [MAP_LINES.allDone]
   }
 
   function goalLine(id: PlaceId): Line | undefined {
@@ -266,7 +279,9 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (view === 'real') return realShot()
     if (view !== 'close') return SHOTS[view]
     if (cluster === 'belt') return { look: beltMiddle, from: CLOSE_FROM, distance: 7.5, width: 4.4 }
-    return { look: find(cluster!).easy, from: CLOSE_FROM, distance: 10.5, width: 8.8 }
+    // Five moons need more room than four.
+    const many = membersOf(cluster!).length > 4
+    return { look: find(cluster!).easy, from: CLOSE_FROM, distance: many ? 13 : 10.5, width: many ? 9.4 : 8.8 }
   }
 
   const look = shotNow().look.clone()

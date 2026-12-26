@@ -743,12 +743,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "part-slingshot": {
-    "text": "You know the gravity slingshot! One day, Jupiter can throw us all the way to Saturn. Where do you want to go now?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "short-jupiter": {
     "text": "So close! Do we need more fuel, or better fuel?",
     "voice": "af_heart",
@@ -2401,6 +2395,804 @@
   },
   "hunt-real": {
     "text": "Look! This is a real photo!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "part-nuclear-battery": {
+    "text": "A nuclear battery! The stuff inside stays warm for years and years, and the heat makes electricity. It works even in the dark!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-saturn": {
+    "text": "One ion engine runs out of gas on the way. So take two! Split the first one off when it is empty, and light the next one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-toodark": {
+    "text": "The ion engine fell asleep! It is too dark out here, even for solar wings. Add the nuclear battery!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-saturn": {
+    "text": "So close! The ion engine ran out of gas. What if we had another one?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-saturn": {
+    "text": "Saturn is twice as far away as Jupiter! Jupiter will give us a push, but we still have a long way to go. Look, you have two ion engines!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-saturn-open": {
+    "text": "You know the gravity slingshot! Now Jupiter can throw us all the way to Saturn. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-titan-open": {
+    "text": "Saturn has a moon with thick orange air! What is hiding under it? Tap Saturn to find Titan!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-saturn-back": {
+    "text": "There is still ice to crash in the rings of Saturn! Tap Saturn!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-saturn-close": {
+    "text": "Here are Saturn and five of its moons! Tap Saturn to crash some ice, or pick a moon to visit!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-saturn-locked": {
+    "text": "Saturn is too far for our rocket. We need a big push! Learn the gravity slingshot at Jupiter first.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-saturn-moon-locked": {
+    "text": "That is one of Saturn’s moons. Go to Saturn first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-all-done": {
+    "text": "You have been everywhere we can go so far! Where do you want to go again?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-saturn-moons": {
+    "text": "Saturn has almost 300 moons! Here are five of the best ones. Which one do you want to visit?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-pick": {
+    "text": "Tap a chunk of ice! Dotted lines show where its pieces will fly.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-lines": {
+    "text": "Orange rings mean crash! Those chunks break too, and their pieces fly on. Which one starts the biggest chain?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-solid": {
+    "text": "Blue chunks are strong! They need two hits. The first one only cracks them.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-another": {
+    "text": "You have another snowball! Can you break the rest?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-two": {
+    "text": "Wow, what a crash! Now you get two snowballs. Think about both before you throw!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-next": {
+    "text": "You broke it all! Here comes more ice!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-one": {
+    "text": "So close! Just one is left. Try that again!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-missed": {
+    "text": "Some ice is still there! Try that again. Which chunk should go first?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-lost": {
+    "text": "Uh-oh, no more snowballs! Watch, this way works. Then try some new ice!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-more": {
+    "text": "Now the dotted lines show you more. Follow the colors!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-ring": {
+    "text": "See the yellow ring? Start there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-moon": {
+    "text": "That is a tiny moon! It is too strong to break, so pieces of ice bounce off it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-turning": {
+    "text": "Now the rings turn after every snowball! The ones close to the planet go faster, just like the real ones.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-turned": {
+    "text": "See how the rings turned? Now everything lines up in a new way!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-clear": {
+    "text": "The way is clear! Dive, dive, dive!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-saturn": {
+    "text": "Welcome to Saturn! Look at those rings! They are made of countless pieces of ice. Some are tiny like dust, and some are as big as a house!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "saturn-hexagon": {
+    "text": "The wind here blows in a shape with six sides! It is a hexagon, and it is wider than two Earths. Nobody knows for sure why it keeps its shape.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "saturn-white-storm": {
+    "text": "A storm like this one grew so long that it went all the way around Saturn! It had more than ten flashes of lightning every second.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "saturn-eye": {
+    "text": "This storm has an eye in the middle, just like a hurricane on Earth! But it is wide enough to cover most of our planet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "saturn-dragon": {
+    "text": "This is the Dragon Storm! A robot heard crackling radio noise from it. That could be lightning, in a giant thunderstorm!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "saturn-rings": {
+    "text": "The rings are super wide, but most of the way they are only as thick as a house is tall!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "saturn-gap": {
+    "text": "This dark gap in the rings is almost as wide as the planet Mercury! One of Saturn’s moons keeps tugging the ice out of it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "saturn-light": {
+    "text": "Saturn is huge, but it is really light for its size. It is the only planet that is lighter than water!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-saturn-hexagon": {
+    "text": "Find a giant shape with six sides, like a honeycomb!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-saturn-white-storm": {
+    "text": "Find a giant white storm with a long, long tail.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-saturn-eye": {
+    "text": "Find a round storm with a dark eye. It looks right back at you!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-saturn-dragon": {
+    "text": "Find an orange storm with arms. It looks a bit like a dragon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-titan": {
+    "text": "Welcome to Titan, Saturn’s biggest moon! It is the only moon with thick air, and orange haze hides everything. What is down there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titan-sea": {
+    "text": "These are real seas, but not water! It is so cold here that natural gas turns into a liquid. The biggest sea is as big as the biggest lake on Earth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titan-dunes": {
+    "text": "These lines are giant hills of dark sand, and the wind made them! The sand might look like coffee grounds.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titan-crater": {
+    "text": "This is the biggest crater on Titan! It would take you about four hours to drive across it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titan-doom": {
+    "text": "This mountain is named Doom! It could be a volcano that shoots out ice instead of lava.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titan-huygens": {
+    "text": "A robot named Huygens floated down here on a parachute. No other robot has ever landed so far from home!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titan-wings": {
+    "text": "The air is so thick, and you are so light here, that you could fly like a bird! You just need wings on your arms, and a very warm suit.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-titan-sea": {
+    "text": "Find a big, dark sea with wiggly shores. But do not drink it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-titan-dunes": {
+    "text": "Find lots of dark lines, side by side, like a giant used a comb.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-titan-crater": {
+    "text": "Find a giant round hole. Something huge crashed here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-titan-doom": {
+    "text": "Find a bright mountain with a deep, dark hole right beside it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-enceladus": {
+    "text": "Welcome to Enceladus! It is a tiny moon, and the whitest world in the solar system. And look, something is spraying out of it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "enceladus-stripes": {
+    "text": "These cracks are called tiger stripes! Water sprays out of them, way up into space, and freezes into tiny bits of ice.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "enceladus-snowman": {
+    "text": "These three craters look like a snowman! They are named after people in the stories of the Arabian Nights.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "enceladus-pair": {
+    "text": "These two craters are named Ali Baba and Aladdin! They are some of the biggest ones on this little moon.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "enceladus-canyon": {
+    "text": "The ice pulled apart here and made canyons. This one is half a mile deep!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "enceladus-ocean": {
+    "text": "There is a whole ocean of salty water under the ice! A robot named Cassini flew right through the spray to find out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "enceladus-ring": {
+    "text": "Some of the spray falls down as snow. The rest flies away, and makes a whole ring around Saturn!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-enceladus-stripes": {
+    "text": "Find four blue stripes, side by side, like the stripes on a tiger.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-enceladus-snowman": {
+    "text": "Find a snowman! He is made of three round craters.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-enceladus-pair": {
+    "text": "Find two big craters that touch, like a pair of glasses.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-enceladus-canyon": {
+    "text": "Find a long, blue canyon, where the ice pulled apart.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-titan": {
+    "text": "The air here is thicker than on Earth, so a parachute works great! Open it, and land gently.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-titan": {
+    "text": "You landed on Titan! The sky is orange all day long. Tap the astronaut to jump.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-enceladus": {
+    "text": "There is Saturn! From here, its rings look as thin as a line. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-enceladus": {
+    "text": "You landed on Enceladus! You hardly weigh anything here. Tap the astronaut to jump super high!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rings-saturn": {
+    "text": "Pieces of ice bump into each other in the rings all the time. These ones are in our way! Can you break them all with just a few snowballs?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rings-saturn-1": {
+    "text": "You made it through! A real robot named Cassini flew between Saturn and its rings, 22 times.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rings-saturn-2": {
+    "text": "But the Sun is so far away here! Its light is almost a hundred times weaker than at home.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rings-saturn-3": {
+    "text": "So Cassini had nuclear batteries. The stuff inside stays warm for years and years, and the heat turns into electricity.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rings-saturn-4": {
+    "text": "It does not push the rocket. But now our ion engine can run even in the dark!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titan": {
+    "text": "It is so cold here that ice is as hard as rock! Dig up some old ice, and see what is mixed into it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titan-1": {
+    "text": "Scientists want to know what is in the ground here. It could tell us how life begins!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titan-2": {
+    "text": "So they are building a flying robot named Dragonfly. It has eight pairs of spinning blades.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titan-3": {
+    "text": "It will hop from place to place, and it has a nuclear battery, just like yours!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titan-4": {
+    "text": "It has not left Earth yet. It will take about six years to get here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-enceladus": {
+    "text": "The spray from the ocean falls down here as snow. Dig up some salty ice! But look out for blocks that spray.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-enceladus-1": {
+    "text": "Melt it, and you have real water from a hidden ocean!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-enceladus-2": {
+    "text": "Cassini flew through the spray, and found almost everything that life needs.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-enceladus-3": {
+    "text": "It could not check if anything is alive in there. Nobody knows yet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-enceladus-4": {
+    "text": "Scientists dream of a new robot that catches the spray and looks for life. So far, it is only an idea.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-mimas": {
+    "text": "Welcome to Mimas! It is a little ball of ice with holes all over. One of them is gigantic. Can you find it?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-herschel": {
+    "text": "Something huge crashed here, and Mimas almost broke apart! The mountain in the middle is over three miles tall.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-cracks": {
+    "text": "The giant crater is right on the other side! Scientists think that crash could have shaken all of Mimas, and cracked the ice here.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-chain": {
+    "text": "These little craters are lined up like beads! This row is named Tintagil, like a castle in the stories of King Arthur.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-pair": {
+    "text": "These two craters are named Gwynevere and Launcelot! They are a queen and a knight in the stories of King Arthur.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-pacman": {
+    "text": "A robot took a picture of the heat on Mimas, and it looks just like Pac-Man! The giant crater is the dot in its mouth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-gap": {
+    "text": "Saturn’s rings have a big, dark gap. Scientists think Mimas could be the reason! Its gravity keeps tugging bits of ice out of there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mimas-herschel": {
+    "text": "Find one gigantic crater with a mountain in the middle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mimas-cracks": {
+    "text": "Find long, dark cracks in the ice.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mimas-chain": {
+    "text": "Find little craters in a row, like beads on a string.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mimas-pair": {
+    "text": "Find two craters that touch, like a number eight.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-iapetus": {
+    "text": "Welcome to Iapetus! One half is dark, and the other half is bright. Turn it around and see!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-edge": {
+    "text": "Here the dark half meets the bright half! In space, the dark side always goes first, like the front of a car.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-ridge": {
+    "text": "This long wall of mountains makes Iapetus look like a walnut! It is eight miles tall. That is taller than Mount Everest!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-basins": {
+    "text": "One giant crater landed right on top of an older one! The big one is about 280 miles across.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-stains": {
+    "text": "These white craters have black bottoms! Dark dust collects down there, like leaves in a hole.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-dust": {
+    "text": "Scientists think this dust could come from another moon, named Phoebe. Iapetus drives through it, like a car through a cloud of bugs!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-fallen-ring": {
+    "text": "How did the wall get here? Maybe Iapetus once had a ring of its own, and it fell down! Nobody knows for sure.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-iapetus-edge": {
+    "text": "Find the edge, where the dark half meets the bright half.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-iapetus-ridge": {
+    "text": "Find a long, straight wall of mountains, like the line around a walnut.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-iapetus-basins": {
+    "text": "Find two giant craters, and one covers up a piece of the other.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-iapetus-stains": {
+    "text": "Find bright craters with black stuff at the bottom.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-hyperion": {
+    "text": "Welcome to Hyperion! Is it a moon, or a giant sponge? It has holes everywhere!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-bite": {
+    "text": "This crater is so big, it looks like somebody took a bite out of the moon! It is more than half as wide as all of Hyperion.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-helios": {
+    "text": "This crater has a hill in the middle! It is named Helios, like the Sun in very old stories.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-potato": {
+    "text": "This is one end of Hyperion! It is not round like a ball. It is long, like a potato. No other lumpy moon of Saturn is as big.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-ridge": {
+    "text": "This long hill is called a ridge! It is named after the people who discovered Hyperion: Bond and Lassell.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-sponge": {
+    "text": "Hyperion is almost half empty inside, like a sponge! When a space rock hits it, the ground just gets squished.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-tumble": {
+    "text": "Other moons spin nicely. Hyperion tumbles all over the place, and nobody can say how it will turn next!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-hyperion-bite": {
+    "text": "Find the biggest hole of all. It looks like a giant took a bite!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-hyperion-helios": {
+    "text": "Find a big, round hole with a little hill in the middle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-hyperion-potato": {
+    "text": "Hyperion is long, like a potato. Find one of its two ends!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-hyperion-ridge": {
+    "text": "Find a long, skinny hill. It looks like the back of a sleeping dinosaur!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-mimas": {
+    "text": "Wow, Saturn looks huge! None of its other big moons is this close. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-mimas": {
+    "text": "You landed on Mimas! You only weigh as much as a small apple here. Tap the astronaut to jump!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-iapetus": {
+    "text": "Look up! No other big moon has such a nice view of the rings. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-iapetus": {
+    "text": "You landed on the dark side of Iapetus! Tap the astronaut to jump super high.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-hyperion": {
+    "text": "Whoa, the whole sky is spinning! That is because Hyperion tumbles. We made it faster, so you can see it. Now land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-hyperion": {
+    "text": "You landed on Hyperion! You only weigh as much as a slice of bread here. Tap the astronaut to jump!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mimas": {
+    "text": "Mimas is made almost all of ice. Dig some up! Is there something hiding underneath?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mimas-1": {
+    "text": "You dug up ice! But what is under it? Nobody can dig that deep.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mimas-2": {
+    "text": "So scientists looked at lots of pictures, and saw Mimas wobble. It wobbles twice as much as they thought it would!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mimas-3": {
+    "text": "Water sloshing around inside could do that. There might be a whole hidden ocean in there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-iapetus": {
+    "text": "The dark dust is only a thin layer! Little space rocks punched through it, and white ice came out. Send a rover to get some!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-iapetus-1": {
+    "text": "Your rover brought white ice! It was hiding under all that black dust.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-iapetus-2": {
+    "text": "Melt it, and you have water to drink at your camp.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-iapetus-3": {
+    "text": "Now set up a camera, and point it at Saturn. This is the best place to take pictures of the rings!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-hyperion": {
+    "text": "Hyperion is made of ice, with lots of empty space in between. Dig for ice in the giant sponge!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-hyperion-1": {
+    "text": "You got the ice! Careful, the ground here is full of static electricity.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-hyperion-2": {
+    "text": "That is the zap you feel when you touch a doorknob after walking on a rug.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-hyperion-3": {
+    "text": "A robot named Cassini got zapped by Hyperion from more than a thousand miles away! It was not hurt.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-ways": {
+    "text": "Pieces fly four ways! Around the ring both ways, and straight in and out, to the other rings.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
