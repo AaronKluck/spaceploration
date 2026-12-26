@@ -154,7 +154,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
 
   function snap(shot: Shot): void {
     play(shot.trouble ? 'thunk' : 'sparkle')
-    stage.flash(shot.aimed, !shot.trouble)
+    stage.flash(shot.trouble ? [] : shot.got)
     panel.develop(shot, inFrontOf(round.board, shot))
   }
 

@@ -65,7 +65,9 @@ export const moonAt = (board: Board, moon: MoonName, stop: number): Spot => at(m
 /** The heart is always on the side that Charon never sees: https://www.nasa.gov/solar-system/five-years-after-new-horizons-historic-flyby-here-are-10-cool-things-we-learned-about-pluto/ */
 export const heartAngle = (board: Board, stop: number): number => moonAngle(board, 'charon', stop) + 180
 
-const spotOf = (board: Board, wish: Wish, stop: number): Spot => (wish === 'heart' ? { x: 0, y: 0 } : moonAt(board, wish, stop))
+export const spotOf = (board: Board, wish: Wish, stop: number): Spot => (wish === 'heart' ? { x: 0, y: 0 } : moonAt(board, wish, stop))
+
+export const sizeOf = (wish: Wish): number => (wish === 'heart' ? PLUTO_SIZE : ORBITS[wish].size)
 
 export const distance = (a: Spot, b: Spot): number => Math.hypot(a.x - b.x, a.y - b.y)
 

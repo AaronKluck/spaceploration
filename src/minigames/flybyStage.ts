@@ -4,10 +4,8 @@ import { planet } from '../world/planets'
 import { HEART } from '../world/pluto/pluto'
 import {
   aimAt,
-  HALF_PICTURE,
   HEART_REACH,
   heartAngle,
-  moonAt,
   MOONS,
   probeAt,
   sightAlong,
@@ -16,13 +14,15 @@ import {
   type Board,
   type Wish,
 } from './flybyBoard'
-import { beam, heartSide, Light, newHorizons, stopMark, track } from './flybyModels'
-import { FlybyMoons, onScreen, placeOf } from './flybyMoons'
-import { canPoint, neighbors, type Plan } from './flybyPlan'
+import { FlybyBeams } from './flybyBeams'
+import { CAUGHT, HEART_SIDE, heartSide, Light, newHorizons, stopMark, track } from './flybyModels'
+import { FlybyMoons, onScreen, placeOf, type InSight } from './flybyMoons'
+import { canPoint, inPicture, neighbors, type Plan } from './flybyPlan'
 
 const RAD = Math.PI / 180
 /** A tap this close to something counts, in pixels. */
 const REACH = 46
+const NOTHING: InSight = { lit: new Set(), caught: new Set() }
 
 /** Something to take a picture of, or a stop to go to. */
 type Tapped = { wish: Wish } | { stop: number }
@@ -39,21 +39,19 @@ export class FlybyStage {
   readonly labels = this.moons.labels
   private readonly robot = newHorizons()
   private readonly light = new Light(SIGHT)
-  private readonly beams = new Group()
-  /** Pictures being taken, which fade away. */
-  private flashes: ReturnType<typeof beam>[] = []
+  private readonly beams = new FlybyBeams()
   private readonly marks = new Group()
   private readonly puffs = new Puffs(60)
   private board!: Board
   private plan: Plan = []
   private now = 0
-  private lit = new Set<Wish>()
+  private inSight = NOTHING
   private power = 0
 
   constructor(scene: Scene) {
     this.pluto.add(this.ballWithHeartUp(), this.heart)
     this.robot.scale.setScalar(1.25)
-    scene.add(this.pluto, this.moons.group, this.robot, this.light.mesh, this.beams, this.marks, this.puffs.mesh)
+    scene.add(this.pluto, this.moons.group, this.robot, this.light.mesh, this.beams.group, this.marks, this.puffs.mesh)
   }
 
   /** Leans Pluto over, so that he can always see its heart from above. */
@@ -87,54 +85,30 @@ export class FlybyStage {
     this.plan = plan
     this.now = now
     this.power = 0
-    const canGet = (wish: Wish) => !troubleWith(board, wish, now) && canPoint(board, plan, now, aimAt(board, wish, now))
-    this.lit = new Set(board.wishes.filter(canGet))
+    this.inSight = inSightFrom(board, plan, now)
     this.light.shape((direction) => (canPoint(board, plan, now, direction) ? sightAlong(board, now, direction) : 0))
     this.light.mesh.position.copy(placeOf(probeAt(board, now), -0.05))
-    this.beams.clear()
-    plan.forEach((wish, stop) => wish && this.beams.add(this.beamFor(wish, stop, bad.has(stop))))
+    this.beams.show(board, plan, now, bad)
     const before = neighbors(board, plan, now).find((shot) => shot.stop < now)
     this.aim = plan[now] ? aimAt(board, plan[now], now) : (before?.aim ?? 90)
   }
 
-  /** All the way to the moon from here, and only the start of it from the other stops. */
-  private beamFor(wish: Wish, stop: number, isBad: boolean): Mesh {
-    const { board, now } = this
-    const mesh = beam(HALF_PICTURE)
-    const aim = aimAt(board, wish, stop)
-    const target = wish === 'heart' ? placeOf({ x: 0, y: 0 }) : placeOf(moonAt(board, wish, stop))
-    const from = placeOf(probeAt(board, stop), 0.02)
-    mesh.position.copy(from)
-    mesh.rotation.y = aim * RAD
-    const full = Math.min(sightAlong(board, stop, aim), from.distanceTo(target))
-    mesh.scale.setScalar(stop === now ? full : 0.95)
-    mesh.material.opacity = stop === now ? 0.42 : 0.75
-    if (isBad) mesh.material.color.set('#ff5a4a')
-    return mesh
-  }
-
   /** While the robot flies, there is nothing to plan. */
   hidePlan(): void {
-    this.lit.clear()
+    this.inSight = NOTHING
     this.light.mesh.visible = false
     this.beams.clear()
     this.plan = []
   }
 
-  /** A picture, taken right now. */
-  flash(wish: Wish, isGood: boolean): void {
-    this.beams.clear()
-    const mesh = beam(HALF_PICTURE)
-    mesh.position.copy(this.robot.position).setY(0.02)
-    mesh.rotation.y = this.aim * RAD
-    mesh.scale.setScalar(SIGHT * 0.9)
-    mesh.material.color.set(isGood ? '#ffffff' : '#ff9a8a')
-    this.flashes = [mesh]
-    this.beams.add(mesh)
-    if (!isGood) return
-    const at = wish === 'heart' ? new Vector3(0, 1, 0) : this.moons.placeFor(wish)
-    this.puffs.burst(at, 14, 1.4, 0.16, ['#ffe27a', '#ffffff', '#8dffb0'], 0.9)
-    this.hop(wish)
+  /** A picture, taken right now, with all of these in it. None if it went wrong. */
+  flash(got: readonly Wish[]): void {
+    this.beams.flash(this.robot.position.clone().setY(0.02), this.aim, got.length > 0)
+    for (const wish of got) {
+      const at = wish === 'heart' ? new Vector3(0, 1, 0) : this.moons.placeFor(wish)
+      this.puffs.burst(at, 14, 1.4, 0.16, ['#ffe27a', '#ffffff', '#8dffb0'], 0.9)
+      this.hop(wish)
+    }
   }
 
   /** A moon jumps, to show which one it is. */
@@ -167,9 +141,11 @@ export class FlybyStage {
     this.robot.position.copy(placeOf(probeAt(board, at), 0.06))
     this.robot.rotation.y = turnToward(this.robot.rotation.y, this.aim * RAD, 1 - Math.exp(-14 * dt))
     this.placeLight(dt)
-    this.moons.update(dt, board, at, this.power > 0.3 ? this.lit : new Set(), camera)
+    const inSight = this.power > 0.3 ? this.inSight : NOTHING
+    this.moons.update(dt, board, at, inSight, camera)
+    this.heart.material.color.set(inSight.caught.has('heart') ? CAUGHT : HEART_SIDE)
     this.marks.children.slice(1).forEach((mark, stop) => mark.scale.setScalar(stop === Math.round(at) ? 1.5 : 1))
-    for (const flash of this.flashes) flash.material.opacity *= Math.exp(-3.2 * dt)
+    this.beams.update(dt)
     this.puffs.update(dt)
   }
 
@@ -179,6 +155,13 @@ export class FlybyStage {
     this.power = isHere ? MathUtils.damp(this.power, 1, 9, dt) : 0
     this.light.power = this.power
   }
+}
+
+/** A picture that cannot work has nothing in it. */
+function inSightFrom(board: Board, plan: Plan, now: number): InSight {
+  const canGet = (wish: Wish) => !troubleWith(board, wish, now) && canPoint(board, plan, now, aimAt(board, wish, now))
+  const [lit, aimed] = [new Set(board.wishes.filter(canGet)), plan[now]]
+  return { lit, caught: new Set(aimed && lit.has(aimed) ? inPicture(board, aimed, now) : []) }
 }
 
 /** How big Pluto looks, in pixels from its middle to its edge. */

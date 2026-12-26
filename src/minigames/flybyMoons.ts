@@ -1,8 +1,8 @@
-import { Group, Vector3, type Mesh, type PerspectiveCamera } from 'three'
+import { Group, Vector3, type PerspectiveCamera } from 'three'
 import { el } from '../core/dom'
 import { plutoMoon } from '../world/pluto/moons'
 import { moonAt, MOONS, ORBITS, type Board, type MoonName, type Spot, type Wish } from './flybyBoard'
-import { halo, orbit } from './flybyModels'
+import { CAUGHT, halo, LIT, orbit } from './flybyModels'
 import { NAMES } from './flybyPhotos'
 
 /** The small moons look a bit bigger than their spot, so that he can see their shapes. */
@@ -17,13 +17,19 @@ export function onScreen(at: Vector3, camera: PerspectiveCamera): Vector3 {
 
 interface Moon {
   body: Group
-  ring: Mesh
+  ring: ReturnType<typeof halo>
   label: HTMLElement
   /** Counts down while it jumps. */
   hop: number
 }
 
-/** The five moons on their way around Pluto, each with its name and a ring that says he can get it from here. */
+/** What the camera can get from here, and what is in the picture he planned here. */
+export interface InSight {
+  lit: ReadonlySet<Wish>
+  caught: ReadonlySet<Wish>
+}
+
+/** The five moons on their way around Pluto, each with its name and a ring that says he can get it from here. A green one is in the picture. */
 export class FlybyMoons {
   readonly group = new Group()
   readonly labels = el('div', { class: 'moon-names' })
@@ -39,12 +45,12 @@ export class FlybyMoons {
     return this.moons[name].body.position
   }
 
-  update(dt: number, board: Board, at: number, lit: ReadonlySet<Wish>, camera: PerspectiveCamera): void {
+  update(dt: number, board: Board, at: number, { lit, caught }: InSight, camera: PerspectiveCamera): void {
     this.clock += dt
     for (const name of MOONS) {
       const spot = moonAt(board, name, at)
       this.move(name, spot, dt)
-      this.showRing(name, spot, lit.has(name))
+      this.showRing(name, spot, lit.has(name), caught.has(name))
       this.placeLabel(name, spot, board.wishes.includes(name), camera)
     }
   }
@@ -54,6 +60,8 @@ export class FlybyMoons {
     const body = plutoMoon(name)
     body.scale.setScalar(name === 'charon' ? size : size * PLUMP)
     const ring = halo(size)
+    // On top of the light, so that its color stays strong.
+    ring.renderOrder = 3
     const label = el('i', {}, NAMES[name])
     this.labels.append(label)
     this.group.add(body, ring, orbit(far))
@@ -69,11 +77,12 @@ export class FlybyMoons {
     else moon.body.rotation.set(this.clock * 0.35, this.clock * 0.5, 0)
   }
 
-  private showRing(name: MoonName, spot: Spot, isLit: boolean): void {
+  private showRing(name: MoonName, spot: Spot, isLit: boolean, isCaught: boolean): void {
     const { ring } = this.moons[name]
-    ring.visible = isLit
+    ring.visible = isLit || isCaught
+    ring.material.color.set(isCaught ? CAUGHT : LIT)
     ring.position.copy(placeOf(spot, 0.01))
-    ring.scale.setScalar(1 + Math.sin(this.clock * 4) * 0.05)
+    ring.scale.setScalar((isCaught ? 1.2 : 1) + Math.sin(this.clock * 4) * 0.05)
   }
 
   private placeLabel(name: MoonName, spot: Spot, isWanted: boolean, camera: PerspectiveCamera): void {

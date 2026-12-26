@@ -159,7 +159,7 @@ export class FlybyPanel {
   }
 
   private pictures(subjects: readonly Subject[]): HTMLElement[] {
-    return [el('span', { class: `photo of-${Math.min(3, subjects.length)}` }, ...subjects.map((subject) => this.photo(subject)))]
+    return [el('span', { class: `photo of-${Math.min(4, subjects.length)}` }, ...subjects.map((subject) => this.photo(subject)))]
   }
 
   private photo(subject: Subject): HTMLImageElement {
