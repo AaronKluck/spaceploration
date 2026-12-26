@@ -1,44 +1,50 @@
-import { choices, fly, type Course, type Ride } from './balloonCourse'
+import { act, moves, type Course, type Move, type Ride } from './balloonCourse'
 
-/** How a clever player thinks: try every height in your head, and keep the plan that needs the least gas. */
+/** How a clever player thinks: try everything in your head, and keep the plan that needs the least gas. */
 
-const key = ({ col, row, gas, heat, jars }: Ride): string => [col, row, gas, heat, ...jars].join()
+const key = ({ col, row, gas, heat, jars, loaded }: Ride): string => [col, row, gas, heat, loaded, ...jars].join()
 
-/** The heights to pick, one after another, to win with the least gas. Undefined if it is too late. */
-export function plan(course: Course, ride: Ride): number[] | undefined {
-  const known = new Map<string, { picks: number[]; left: number } | undefined>()
-  const best = (from: Ride): { picks: number[]; left: number } | undefined => {
+/** What to do, one move after another, and how much gas is left at the end. */
+export interface Plan {
+  picks: Move[]
+  left: number
+}
+
+/** How to win with the least gas. Undefined if it is too late. */
+export function plan(course: Course, ride: Ride): Plan | undefined {
+  const known = new Map<string, Plan | undefined>()
+  const best = (from: Ride): Plan | undefined => {
     const id = key(from)
     if (known.has(id)) return known.get(id)
-    let found: { picks: number[]; left: number } | undefined
-    for (const to of choices(course, from)) {
-      const { after, ending } = fly(course, from, to)
+    let found: Plan | undefined
+    for (const move of moves(course, from)) {
+      const { after, ending } = act(course, from, move)
       if (ending && ending !== 'home') continue
       const rest = ending ? { picks: [], left: after.gas } : best(after)
       if (!rest) continue
       const better = !found || rest.left > found.left || (rest.left === found.left && rest.picks.length + 1 < found.picks.length)
-      if (better) found = { picks: [to, ...rest.picks], left: rest.left }
+      if (better) found = { picks: [move, ...rest.picks], left: rest.left }
     }
     known.set(id, found)
     return found
   }
-  return best(ride)?.picks
+  return best(ride)
 }
 
-/** A pretend player: the heights they might pick next, each equally likely. */
-export type Player = (course: Course, ride: Ride) => number[]
+/** A pretend player: what they might do next, each equally likely. */
+export type Player = (course: Course, ride: Ride) => Move[]
 
 /** Taps anything. */
-export const guesser: Player = choices
+export const guesser: Player = moves
 
 /** Only looks one stretch ahead: stays out of trouble, and grabs whatever is close. */
 export const grabber: Player = (course, ride) => {
-  const all = choices(course, ride).map((to) => ({ to, ...fly(course, ride, to) }))
+  const all = moves(course, ride).map((move) => ({ move, ...act(course, ride, move) }))
   const safe = all.filter(({ ending }) => !ending || ending === 'home')
-  const count = (jars: boolean[]) => jars.filter(Boolean).length
-  const most = Math.max(0, ...safe.map(({ after }) => count(after.jars)))
-  const good = safe.filter(({ after }) => count(after.jars) === most)
-  return (good.length ? good : all).map(({ to }) => to)
+  const done = ({ jars, loaded }: Ride) => jars.filter(Boolean).length + Number(!loaded)
+  const most = Math.max(0, ...safe.map(({ after }) => done(after)))
+  const good = safe.filter(({ after }) => done(after) === most)
+  return (good.length ? good : all).map(({ move }) => move)
 }
 
 /** Exactly how often a pretend player wins this course, from 0 to 1. */
@@ -49,8 +55,8 @@ export function winChance(course: Course, ride: Ride, player: Player): number {
     const before = known.get(id)
     if (before !== undefined) return before
     const picks = player(course, from)
-    const total = picks.reduce((sum, to) => {
-      const { after, ending } = fly(course, from, to)
+    const total = picks.reduce<number>((sum, move) => {
+      const { after, ending } = act(course, from, move)
       return sum + (ending ? Number(ending === 'home') : chance(after))
     }, 0)
     known.set(id, total / picks.length)

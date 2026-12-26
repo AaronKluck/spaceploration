@@ -8,22 +8,30 @@ import { isShowing, quiet, say, speakingTime, type Line } from '../narration/nar
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
-import { choices, fly, setOff, TOO_HOT, type Ending, type Spot } from './balloonCourse'
-import { deal, LEVELS, MOST_HELP } from './balloonDeal'
+import { act, choices, setOff, TOO_HOT, type Ending, type Move, type Spot } from './balloonCourse'
+import { deal, MOST_HELP } from './balloonDeal'
+import { news } from './balloonNews'
 import { BalloonPanel } from './balloonPanel'
 import { BalloonStage } from './balloonStage'
 import { plan } from './balloonThinking'
 import { BalloonView } from './balloonView'
 import { givePrize } from './prize'
+import { keepRun, runAt } from './puzzleStars'
 
 /** After this many misses the first picks are shown, and after one more, all of them. */
 const HINT_AFTER = 2
 const FIRST_PICKS = 2
 
-const LOST: Record<Exclude<Ending, 'home'>, Line> = { storm: BALLOON_LINES.popped, hot: BALLOON_LINES.toast, missed: BALLOON_LINES.missed }
+const LOST: Record<Exclude<Ending, 'home'>, Line> = {
+  storm: BALLOON_LINES.popped,
+  hot: BALLOON_LINES.toast,
+  missed: BALLOON_LINES.missed,
+  astray: BALLOON_LINES.astray,
+}
 
-/** Pick a height, and the wind does the rest. Plan ahead: catch all the air on the way, and do not run out of gas. */
-export function balloonScreen(place: Place, rules: BalloonRules): Screen {
+/** Pick a height, and the wind does the rest. Plan ahead: catch all the air on the way, and do not run out of gas. More `stars` are harder. */
+export function balloonScreen(place: Place, rules: BalloonRules, stars: number): Screen {
+  const parts = rules.levels[stars - 1]
   const { scene, sky } = sceneIn(place.world.sky, 400)
   // The stage paints its own sky. This one is only for reflections.
   sky.mesh.visible = false
@@ -37,41 +45,46 @@ export function balloonScreen(place: Place, rules: BalloonRules): Screen {
   const view = new BalloonView(rules.winds.length)
   view.fit()
   const stage = new BalloonStage(scene, view, place, rules)
-  const panel = new BalloonPanel(place, rules)
+  const panel = new BalloonPanel(place, rules, () => pick('drop'))
   const isNew = !save.earned.includes(rules.reward)
 
-  let part = 0
+  let part = runAt(place.id, stars)
   let misses = 0
   let picks = 0
-  let course = deal(rules.winds, LEVELS[part])
+  let course = deal(rules.winds, parts[part])
   let ride = setOff(course)
-  let hint: number | undefined
+  let hint: Move | undefined
   let state: 'ready' | 'flying' | 'over' = 'ready'
   /** Counts what he has done, so that a lesson he has already moved past is not read out. */
   let moment = 0
   const told = new Set<Line>()
   stage.lay(course)
   panel.show(course, ride)
+  showPart(part)
 
-  function pick(to: number): void {
+  function pick(move: Move): void {
     if (state !== 'ready' || stage.sliding) return
-    if (!choices(course, ride).includes(to)) return refuse()
-    const { path, after, ending } = fly(course, ride, to)
+    if (move === 'drop' ? !ride.loaded : !choices(course, ride).includes(move)) return refuse()
+    const { path, after, ending } = act(course, ride, move)
     const { jars } = ride
     state = 'flying'
     moment++
     picks++
     play('tap')
+    const next = () => (ending ? finish(ending) : wait(move))
+    if (move === 'drop') stage.robot.drop(ride, next)
+    else stage.follow(path, arrive, next)
     ride = { ...after, jars }
     panel.show(course, ride)
-    const arrive = (spot: Spot) => {
-      const i = course.samples.findIndex((s, k) => !ride.jars[k] && s.col === spot.col && s.row === spot.row)
-      if (i < 0) return
-      ride = { ...ride, jars: ride.jars.map((got, k) => got || k === i) }
-      stage.collect(i)
-      panel.show(course, ride)
-    }
-    stage.follow(path, arrive, () => (ending ? finish(ending) : wait()))
+  }
+
+  /** Catches the air that is at this spot. */
+  function arrive(spot: Spot): void {
+    const i = course.samples.findIndex((s, k) => !ride.jars[k] && s.col === spot.col && s.row === spot.row)
+    if (i < 0) return
+    ride = { ...ride, jars: ride.jars.map((got, k) => got || k === i) }
+    stage.collect(i)
+    panel.show(course, ride)
   }
 
   /** Too far for the gas he has left. Trying costs nothing. */
@@ -80,21 +93,23 @@ export function balloonScreen(place: Place, rules: BalloonRules): Screen {
     if (!isShowing(BALLOON_LINES.noGas)) say(BALLOON_LINES.noGas)
   }
 
-  function wait(): void {
+  function wait(move: Move): void {
     state = 'ready'
     showHint()
-    if (ride.heat === TOO_HOT - 1) sayOnce(BALLOON_LINES.warm)
+    if (move === 'drop') sayOnce(BALLOON_LINES.landed)
+    else if (ride.heat === TOO_HOT - 1) sayOnce(BALLOON_LINES.warm)
   }
 
   function showHint(): void {
     const shows = misses > HINT_AFTER || (misses === HINT_AFTER && picks < FIRST_PICKS)
-    hint = shows ? plan(course, ride)?.[0] : undefined
+    hint = shows ? plan(course, ride)?.picks[0] : undefined
+    panel.hintDrop(hint === 'drop')
   }
 
   function finish(how: Ending): void {
     state = 'over'
     stage.finish(how)
-    if (how === 'home') return part < LEVELS.length - 1 ? nextPart() : win()
+    if (how === 'home') return part < parts.length - 1 ? nextPart() : win()
     misses++
     play('whoops')
     say(LOST[how])
@@ -113,11 +128,18 @@ export function balloonScreen(place: Place, rules: BalloonRules): Screen {
   function nextPart(): void {
     play('fanfare')
     part++
+    keepRun(place.id, stars, part)
     misses = 0
-    course = deal(rules.winds, LEVELS[part], ride.row)
+    course = deal(rules.winds, parts[part], ride.row)
     begin()
     stage.slideTo(course)
-    teach([BALLOON_LINES.storms, BALLOON_LINES.ship])
+    showPart(part)
+    teach(news(rules.levels, stars, part))
+  }
+
+  /** Marks how many parts he has done. The short ride for one star does not need that. */
+  function showPart(done: number): void {
+    if (stars > 1) panel.showPart(done, parts.length)
   }
 
   function begin(): void {
@@ -131,9 +153,10 @@ export function balloonScreen(place: Place, rules: BalloonRules): Screen {
 
   function win(): void {
     play('sparkle')
+    showPart(parts.length)
     later(1500, () => {
       panel.hideTools()
-      givePrize(panel.ui, place, rules, 'You caught all the air!')
+      givePrize(panel.ui, place, rules, 'You caught all the air!', stars)
     })
   }
 
@@ -150,7 +173,7 @@ export function balloonScreen(place: Place, rules: BalloonRules): Screen {
     later(speakingTime(line.text), () => now === moment && teach(rest))
   }
   later(500, () => {
-    if (!moment) teach([puzzleLines(place)!.intro, ...(isNew ? [BALLOON_LINES.arrows, BALLOON_LINES.gas] : [])])
+    if (!moment) teach(stars > 1 ? news(rules.levels, stars, part) : [puzzleLines(place)!.intro, ...(isNew ? [BALLOON_LINES.arrows, BALLOON_LINES.gas] : [])])
   })
 
   return {
@@ -162,7 +185,7 @@ export function balloonScreen(place: Place, rules: BalloonRules): Screen {
       view.fit()
       fog.near = view.distance + 4
       fog.far = view.distance + 80
-      stage.update(dt, course, ride, state === 'ready' && !stage.sliding, hint)
+      stage.update(dt, rules.winds, ride.heat, state === 'ready' && !stage.sliding ? { course, ride, hint } : undefined)
     },
     dispose: quiet,
   }

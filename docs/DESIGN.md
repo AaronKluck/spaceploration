@@ -112,7 +112,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors is the first one. The others still have one way to play.
+- A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors and the balloon ride have them. The others still have one way to play.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -183,11 +183,25 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 - **The higher, the faster.** On Venus the wind blows 1, 2, 3 or 4 steps in a stretch (`winds`). Low down he can place the balloon exactly. High up he gets far, but flies through everything on the way. The wind blows the same way at every height, as it [really does](https://ui.adsabs.harvard.edu/abs/2017SSRv..212.1541S/abstract), so what he passes is gone.
 - **Every step up or down uses gas,** so there is not enough to fix a bad pick.
 - **The lowest height is hot.** Three stretches there without cooling off in the clouds, and the robot pops up like toast.
-- Everything he needs is in the picture: an arrow at each height ends where the wind would take him, purple balls show the gas it costs, and small dots mark the steps for counting further ahead.
-- The first part only has air to catch, in blue rings. The second adds dark acid clouds, only up high where the real clouds are, and a ship to meet at the right height.
+- **He sees the whole way for every height:** first up or down, then along with the wind, with an arrow head where he would stop. A red cross shows where a dark cloud is in the way. Purple balls show the gas it costs, and small dots mark the steps for counting further ahead.
+- **A gap looks as safe as it is.** The balloon and everything in the air are drawn small enough to stay inside their own spot (`snug` in `balloonView.ts`), on any screen.
 - After a miss he flies the same course again, so he can use what he saw, with one more gas (three at most). After two misses a yellow arrow shows the first two picks. After three it shows them all.
+- After a loss he only flies the same part again, never the whole ride. Dots show how far along a long ride he is.
+- Every star is a ride with more parts (`levels` in the place file). His ship waits only at the end of the last one. Dark acid clouds are only up high, where the real clouds are:
+  - One star, two parts: air to catch, in blue rings. Then dark clouds and his ship.
+  - Two stars, five parts: also rising and sinking air. It carries him one height up or down for free, and he stops there. There is not enough gas without it, so he has to find out where it helps. Sinking air [really pushed](https://authors.library.caltech.edu/38066) the balloons of 1985 far down.
+  - Three stars, seven parts: also a little robot to drop on a target. It falls through every height below him, and each wind blows it as far as it would blow the balloon. Dots show where it would land from here, so he has to think backward: from where would it land on the target? Engineers at NASA [planned such probes](https://ntrs.nasa.gov/citations/20000052454), but that mission never flew, and the game says so.
+- In a long ride the new thing comes alone first. Then come more air, dark clouds, and rising and sinking air, and the last part has it all. All but the last part are short: he starts partway along (`wide`), and a good plan takes only 4 or 5 taps (`picks`).
+- Each new thing is explained once. When a harder ride brings something back, a few words are enough (`balloonNews.ts`).
 
-`balloon.test.ts` works out exactly how often pretend players win. Planning ahead always does. Tapping at random wins the first part about 1 time in 30, and the second about 1 in 350. Grabbing whatever is close, without looking further, wins the second about 1 time in 7.
+`balloon.test.ts` works out exactly how often pretend players win. These are whole rides, with 1,000 courses for each part and no misses:
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Plans ahead | 100% | 100% | 100% |
+| Looks only one stretch ahead | 7% | 0.3% | 0.002% |
+| Taps at random | 0.01% | practically never | practically never |
+| Taps with a good plan | 12 | 24 | 32 |
 
 **Mirrors** (`src/minigames/mirrors.ts`): a Sun catcher on the crater wall sends a beam onto the dark floor. He puts down a few mirrors so that one flash touches all the ice.
 

@@ -1418,6 +1418,61 @@ body.dragging * {
   animation: no 0.3s infinite;
 }
 
+/* How far along a long ride he is, just below the counters. */
+.parts {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  display: flex;
+  gap: 7px;
+  padding: 5px 9px;
+  transform: translateX(-50%);
+}
+
+.dig-tools[hidden] ~ .parts {
+  display: none;
+}
+
+.parts i {
+  width: 16px;
+  height: 16px;
+  background: #d8cfb9;
+  border-radius: 50%;
+}
+
+.parts i.now {
+  background: var(--go);
+  box-shadow: 0 0 0 3px var(--text);
+}
+
+.parts i.got {
+  background: #2f9e4f;
+}
+
+@media (min-width: 761px) and (min-height: 481px) {
+  .dig-tools:has(~ .parts) {
+    bottom: 44px;
+  }
+}
+
+.drop {
+  width: 84px;
+  height: 84px;
+  margin: -14px 0;
+  padding: 8px;
+  background: #1f5cf0;
+  border-radius: 50%;
+}
+
+.drop[hidden] {
+  display: none;
+}
+
+.drop.hint {
+  background: #ffc21f;
+  animation: no 0.5s infinite;
+}
+
 /* ---------- Mirrors ---------- */
 
 .mirror-tools {
@@ -2072,6 +2127,20 @@ body:has(.rover .remote:not([hidden])) #bubble {
 
 /* The buttons for playing again go side by side, to leave room for the radar button above them. */
 @media (max-height: 480px) and (min-width: 761px) {
+  /* In the corner, because there is no room below the counters. */
+  .parts {
+    right: 12px;
+    bottom: 14px;
+    left: auto;
+    gap: 5px;
+    transform: none;
+  }
+
+  .parts i {
+    width: 13px;
+    height: 13px;
+  }
+
   .radar ~ .corner.done {
     flex-direction: row;
     max-width: 300px;
@@ -2271,6 +2340,17 @@ body:has(.rover .remote:not([hidden])) #bubble {
   /* The jars and the heat share the first row, so there are never more than two. */
   .balloon .gas {
     order: 1;
+  }
+
+  .drop {
+    width: 76px;
+    height: 76px;
+  }
+
+  /* Between the round buttons at the top, because the counters need all the room at the bottom. */
+  .parts {
+    top: 37px;
+    bottom: auto;
   }
 
   .gas i {
