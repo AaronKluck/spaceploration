@@ -14,6 +14,8 @@ const COLD_RING = 0.15
 const GLINT = 0.9
 /** His pencil slides over to the real direction if it is this close. */
 const SNAP = 0.15
+/** Closer to a ball of ice or its ring than this, he draws a line. Anywhere else, he moves the telescope. */
+const GRAB = 0.75
 
 export type Seen = 'found' | 'close' | 'nothing'
 
@@ -89,6 +91,12 @@ export class TugRound {
     const good = right(this.sky.ice)
     return this.misses < 2 ? [] : this.misses === 2 ? good.slice(0, Math.ceil(good.length / 2)) : good
   }
+}
+
+/** The ball of ice or probe under his finger. Some maps have none until he drops a probe. */
+export function iceUnder(at: Point, ice: Ice[]): Ice | undefined {
+  const near = ({ home, now }: Ice) => Math.min(far(at, home), far(at, now))
+  return ice.filter((ball) => near(ball) < GRAB).sort((a, b) => near(a) - near(b))[0]
 }
 
 /** Straightens a line that he drew by hand, if it is nearly right. */

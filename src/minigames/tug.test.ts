@@ -4,7 +4,7 @@ import { neptune } from '../content/neptune'
 import type { TugRules } from '../content/place'
 import { dealSky } from './tugDeal'
 import { crossesAll, detective, followsOne, forgetsClouds, forgetsNights, guesser, looksAtIce, looksBetween, winRate } from './tugPlayers'
-import { LOOKS, straighten, TugRound } from './tugRound'
+import { iceUnder, LOOKS, straighten, TugRound } from './tugRound'
 import { along, angleTo, far, lineOf, meet, onMap, right, tug, tugsTonight } from './tugSky'
 import { LEVELS_FOR } from './puzzleStars'
 
@@ -105,6 +105,21 @@ describe('one run', () => {
     expect(straighten(ice, angle + 0.1).angle).toBe(angle)
     expect(straighten(ice, angle + 0.5).angle).toBe(angle + 0.5)
     expect(angleTo(ice.home, along(lineOf(ice), 3))).toBeCloseTo(angle)
+  })
+
+  it('knows which ball is under his finger', () => {
+    const [ice, other] = start().sky.ice
+    expect(iceUnder(ice.home, [other, ice])).toBe(ice)
+    expect(iceUnder(ice.now, [other, ice])).toBe(ice)
+    expect(iceUnder({ x: 99, y: 99 }, [other, ice])).toBeUndefined()
+  })
+
+  it.each(second.map((_, done) => done))('lets him point at an empty spot and drop a probe there on map %i of two stars', (done) => {
+    const round = new TugRound(second, done, sameEveryTime())
+    const at = { x: 99, y: 99 }
+    expect(iceUnder(at, round.sky.ice)).toBeUndefined()
+    const probe = round.drop(at)
+    expect(iceUnder(at, round.sky.ice)).toBe(probe)
   })
 
   it('gives him probes that are tugged like the ice, until they are gone', () => {

@@ -13,13 +13,11 @@ import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 import { frame } from './tugCamera'
 import { TugPanel } from './tugPanel'
-import { LOOKS, straighten, TugRound, type Seen } from './tugRound'
+import { iceUnder, LOOKS, straighten, TugRound, type Seen } from './tugRound'
 import { angleTo, far, lineOf, MAP, onMap, type Ice, type Point } from './tugSky'
 import { NIGHT, TugStage } from './tugStage'
 
 const LAMP = new Vector3(-6, 5, 11)
-/** Closer to a ball of ice or its ring than this, he draws a line. Anywhere else, he moves the telescope. */
-const GRAB = 0.75
 /** A line this short is only a wobbly tap. */
 const LEAST_DRAWN = 0.45
 
@@ -82,9 +80,8 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
   // ---------- Drawing and aiming ----------
 
   function press(at: Point): void {
-    const near = (ice: Ice) => Math.min(far(at, ice.home), far(at, ice.now))
-    const [closest] = [...round.sky.ice].sort((a, b) => near(a) - near(b))
-    if (near(closest) < GRAB) return void (holding = { ice: closest })
+    const ice = iceUnder(at, round.sky.ice)
+    if (ice) return void (holding = { ice })
     holding = 'telescope'
     aim(at)
   }
@@ -214,7 +211,8 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
     if (isNew((m) => m.before)) return TUG_LINES.nights
     if (isNew((m) => m.probes)) return round.map.before ? TUG_LINES.probeTonight : TUG_LINES.probes
     if (isNew((m) => m.probes && !m.tugs)) return TUG_LINES.onlyProbes
-    if (isNew((m) => m.seen !== undefined)) return round.map.seen ? TUG_LINES.planet : TUG_LINES.planetAlone
+    if (isNew((m) => m.seen === 0)) return TUG_LINES.planetAlone
+    if (isNew((m) => m.seen)) return TUG_LINES.planet
     return undefined
   }
 
@@ -244,10 +242,11 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
     tap(ray) {
       const at = stage.spot(ray)
       if (mode !== 'thinking' || !at || !onMap(at, -0.4)) return
-      press(at)
-      if (holding !== 'telescope') say(TUG_LINES.draw)
-      else play('tap')
-      holding = undefined
+      const ice = iceUnder(at, round.sky.ice)
+      if (ice && !drawn.has(ice)) return say(TUG_LINES.draw)
+      // A probe can lie right where the lines meet. Once it has its line, a tap on it points the telescope there.
+      aim(at)
+      play('tap')
     },
     grab(ray) {
       const at = stage.spot(ray)
