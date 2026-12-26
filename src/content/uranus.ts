@@ -110,23 +110,23 @@ export const uranus: Sight = {
         { size: 5, turns: 4, walls: 4, diamonds: 1, hot: 2 },
         { size: 5, turns: 5, walls: 4, diamonds: 2, hot: 2 },
       ],
-      // Two stars: loose rocks are tools. One can stand in the way, or close a hot hole.
-      [
-        { size: 5, turns: 4, walls: 3, diamonds: 1, rocks: 1 },
-        { size: 5, turns: 4, walls: 3, diamonds: 1, rocks: 1, hot: 1, plug: true },
-        { size: 6, turns: 5, walls: 5, diamonds: 2, rocks: 1, hot: 1 },
-        { size: 6, turns: 6, walls: 5, diamonds: 2, rocks: 1, hot: 2, plug: true },
-        { size: 6, turns: 7, walls: 6, diamonds: 2, rocks: 2, hot: 2 },
-      ],
-      // Three stars: bubbles float up while everything else falls down, so he has to think both ways at once.
+      // Two stars: bubbles float up while everything else falls down, so he has to think both ways at once.
       [
         { size: 5, turns: 4, walls: 3, diamonds: 1, bubbles: 1 },
         { size: 5, turns: 5, walls: 4, diamonds: 1, bubbles: 1, hot: 1 },
-        { size: 6, turns: 6, walls: 5, diamonds: 2, bubbles: 1, hot: 1 },
-        { size: 6, turns: 6, walls: 5, diamonds: 1, bubbles: 1, rocks: 1 },
-        { size: 6, turns: 7, walls: 6, diamonds: 2, bubbles: 1, rocks: 1, hot: 1, plug: true },
+        { size: 6, turns: 5, walls: 5, diamonds: 2, bubbles: 1, hot: 1 },
+        { size: 6, turns: 6, walls: 5, diamonds: 2, bubbles: 1, hot: 2 },
         { size: 6, turns: 7, walls: 7, diamonds: 2, bubbles: 2, hot: 2 },
-        { size: 6, turns: 8, walls: 7, diamonds: 2, bubbles: 2, rocks: 1, hot: 2, plug: true },
+      ],
+      // Three stars: loose rocks are tools. One can stand in the way, or close a hot hole. In the end the bubbles are back too.
+      [
+        { size: 5, turns: 4, walls: 3, diamonds: 1, rocks: 1 },
+        { size: 5, turns: 5, walls: 3, diamonds: 1, rocks: 1, hot: 1, plug: true },
+        { size: 6, turns: 6, walls: 5, diamonds: 2, rocks: 1, hot: 2, plug: true },
+        { size: 6, turns: 7, walls: 6, diamonds: 2, rocks: 2, hot: 2 },
+        { size: 6, turns: 6, walls: 5, diamonds: 1, rocks: 1, bubbles: 1 },
+        { size: 6, turns: 7, walls: 6, diamonds: 2, rocks: 1, bubbles: 1, hot: 1, plug: true },
+        { size: 6, turns: 8, walls: 7, diamonds: 2, rocks: 1, bubbles: 2, hot: 2, plug: true },
       ],
     ],
     reward: 'lightSail',

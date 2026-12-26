@@ -219,8 +219,8 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 
 - Every star is a row of wheels, three, five and seven, and each star brings something new:
   - One star: hot holes that burn a diamond. More than one diamond later on.
-  - Two stars: loose rocks. They get in the way, but a rock in a hot hole closes it. It sinks in, glows, and cools down to a flat stone lid that other things can roll over.
-  - Three stars: stinky bubbles, which float up while everything else falls down. They have to get out of their own green hole.
+  - Two stars: stinky bubbles, which float up while everything else falls down. They have to get out of their own green hole.
+  - Three stars: loose rocks. They get in the way, but a rock in a hot hole closes it. It sinks in, glows, and cools down to a flat stone lid that other things can roll over. The last three wheels have bubbles too.
 - The battery has two turns more than the shortest way. After a loss he gets the same wheel again, with one more turn (five at most). After two losses the first good turn glows, and after three they all do.
 - "Retry" starts the same wheel over at any time. Early on that costs nothing, but after half the battery it counts as a loss, so that he still gets help.
 - Wheels are made at random, and only used if there is a way, and if turning in the same direction all the time never wins (`rollDeal.ts`).
@@ -231,8 +231,8 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Plans ahead | 100% | 100% | 100% |
-| Looks one turn ahead | 5% | 0.04% | 0.004% |
-| Taps at random | 0.2% | 0.0001% | 0% |
+| Looks one turn ahead | 5% | 0.9% | 0.0004% |
+| Taps at random | 0.2% | 0.00006% | 0% |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 
