@@ -224,13 +224,15 @@ export class Landing {
 
 const PUSH_OFF = 3.1
 const LONGEST_JUMP = 8
+/** On the smallest moons he would really jump much higher than this, but then he would be only a dot. */
+const HIGHEST_JUMP = 45
 
 /**
  * He pushes off equally hard everywhere, so real gravity decides how high he goes.
  * Where the jump would last very long, he goes just as high, but faster.
  */
 export function jumpOff(weight: number): { speed: number; pull: number } {
-  const pull = 9.8 * weight
+  const pull = Math.max(9.8 * weight, PUSH_OFF ** 2 / 2 / HIGHEST_JUMP)
   const faster = Math.max(1, (2 * PUSH_OFF) / pull / LONGEST_JUMP)
   return { speed: PUSH_OFF * faster, pull: pull * faster ** 2 }
 }

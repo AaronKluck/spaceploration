@@ -70,6 +70,24 @@ export function craterAt(d: Vector3, craters: Spot[]): number {
   return nearest
 }
 
+/** A long, narrow valley between two directions. `wide` is half its width, in degrees. */
+export interface Trench {
+  axis: Vector3
+  middle: Vector3
+  reach: number
+  wide: number
+}
+export function trench(from: Vector3, to: Vector3, wide: number): Trench {
+  const middle = from.clone().add(to).normalize()
+  return { axis: new Vector3().crossVectors(from, to).normalize(), middle, reach: middle.dot(from), wide }
+}
+
+/** 0 in the middle of the nearest valley, 1 at its edge. */
+export function trenchAt(d: Vector3, trenches: Trench[], wobble: number): number {
+  const near = trenches.filter(({ middle, reach }) => d.dot(middle) >= reach)
+  return Math.min(9, ...near.map(({ axis, wide }) => Math.abs(MathUtils.radToDeg(Math.asin(d.dot(axis))) + wobble * 7) / wide))
+}
+
 export const bump = (x: number): number => Math.exp(-x * x)
 
 /** Like `within`, for an oval. */

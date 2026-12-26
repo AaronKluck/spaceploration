@@ -1,6 +1,6 @@
 import { AdditiveBlending, Color, ConeGeometry, DoubleSide, Group, MathUtils, Mesh, ShaderMaterial, Vector3 } from 'three'
 import { once } from '../../core/once'
-import { craterAt, fbm, latLon, scatterCraters, spot, within } from '../features'
+import { craterAt, fbm, latLon, scatterCraters, spot, trench, trenchAt, within } from '../features'
 import { clock, NOISE } from '../shading'
 import type { World } from '../worlds'
 
@@ -23,16 +23,12 @@ const CRATERS = scatterCraters(260, 0.9, 3.2, 9.4).filter(
 )
 /** Deep canyons, away from the craters. */
 const CANYONS = [
-  { from: latLon(-32, 75), to: latLon(22, 82), wide: 1.5 },
-  { from: latLon(-28, 100), to: latLon(12, 104), wide: 1 },
-  { from: latLon(-30, -72), to: latLon(35, -60), wide: 1.5 },
-  { from: latLon(-25, -98), to: latLon(18, -92), wide: 1.1 },
-  { from: latLon(5, -65), to: latLon(-14, -105), wide: 0.8 },
-].map(({ from, to, wide }) => {
-  const axis = new Vector3().crossVectors(from, to).normalize()
-  const middle = from.clone().add(to).normalize()
-  return { axis, middle, reach: middle.dot(from), wide }
-})
+  trench(latLon(-32, 75), latLon(22, 82), 1.5),
+  trench(latLon(-28, 100), latLon(12, 104), 1),
+  trench(latLon(-30, -72), latLon(35, -60), 1.5),
+  trench(latLon(-25, -98), latLon(18, -92), 1.1),
+  trench(latLon(5, -65), latLon(-14, -105), 0.8),
+]
 
 /** Degrees across the stripes and along them. */
 const onStripes = (d: Vector3): [number, number] => {
@@ -59,12 +55,9 @@ export const enceladus: World = {
     const crater = craterAt(d, [...SNOWMAN, ...PAIR])
     if (crater < 0.8) return { color: '#a8c9d8', height: -0.06 }
     if (crater < 1) return { color: '#ffffff', height: 0.06 }
-    for (const { axis, middle, reach, wide } of CANYONS) {
-      if (d.dot(middle) < reach) continue
-      const off = Math.abs(MathUtils.radToDeg(Math.asin(d.dot(axis))) + wobble * 7) / wide
-      if (off < 1) return { color: '#5fb2cf', height: -0.07 }
-      if (off < 1.6) return { color: '#ffffff', height: 0.03 }
-    }
+    const canyon = trenchAt(d, CANYONS, wobble)
+    if (canyon < 1) return { color: '#5fb2cf', height: -0.07 }
+    if (canyon < 1.6) return { color: '#ffffff', height: 0.03 }
     const small = craterAt(d, CRATERS)
     if (small < 0.75) return { color: '#c3dbe5', height: -0.03 }
     if (small < 1) return { color: '#ffffff', height: 0.03 }

@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does half of stage 4 (Jupiter and its four big moons), in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does stage 4 (Jupiter and its four big moons, Saturn and five of its moons), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -47,7 +47,17 @@ Venus is hidden under clouds, so he has to switch on radar before he can find an
 
 Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
 
-Saturn has no ground. Its rings are the star of the show: they throw a shadow on the planet, and the planet throws one on them. Its two moons are Titan (orange haze, radar, seas of methane, a thick-air parachute landing) and Enceladus (ice that sprays out at the south pole, and Saturn in the sky with its rings seen from the side). Titan earns the Dragonfly robot, which then stands on Titan on the map. Enceladus earns a spray catcher, which is only an idea so far, and the game says so.
+Saturn has no ground. Its rings are the star of the show: they throw a shadow on the planet, and the planet throws one on them. It has five moons to visit. Two are the main ones: Titan (orange haze, radar, seas of methane, a thick-air parachute landing) and Enceladus (ice that sprays out at the south pole, and Saturn in the sky with its rings seen from the side). Titan earns the Dragonfly robot, which then stands on Titan on the map. Enceladus earns a spray catcher, which is only an idea so far, and the game says so.
+
+The other three are there because each one has something no other world has:
+
+| Moon | What is special | What he does | Prize |
+|---|---|---|---|
+| Mimas | One crater so big that the crash almost broke the moon, and Saturn filling the sky | Digs for ice | Wobble watcher: the wobble is how scientists found signs of a hidden ocean |
+| Iapetus | One half dark and one half bright, a wall of mountains around its middle, and a good view of the rings | Plans a rover's way to white ice that small crashes dug up from under the dark dust | Ring camera |
+| Hyperion | Looks like a sponge, is shaped like a potato, and tumbles, so the whole sky turns while he lands (`tumbles` in the place file, sped up, and Heart says so) | Digs for ice, with boom boxes | Zap catcher: static electricity from Hyperion really hit the Cassini robot |
+
+Hyperion tumbles, so its real maps start anywhere, and its features are not at real coordinates here.
 
 ## Rocket builder
 
@@ -160,7 +170,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 |---|---|---|
 | Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |
 | Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
-| Rover route | Mars, instead of digging | Radio takes minutes to reach Mars, so drivers send the whole plan at once |
+| Rover route | Mars and Iapetus, instead of digging | Radio takes minutes to reach Mars, and more than an hour to reach Saturn, so drivers send the whole plan at once |
 | Mirrors | Mercury, instead of digging | Some craters there never see the Sun, and there is ice in them |
 | Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |

@@ -36,7 +36,7 @@ export interface Body {
   realSize: number
   /** Starting turn, so a familiar side shows first. */
   turn: number
-  /** Big moons always keep the same face to their planets, so they do not spin here. Venus really spins backward. */
+  /** Moons keep the same face to their planets, so they do not spin here. Only Hyperion does. Venus really spins backward. */
   spin: number
 }
 
@@ -70,8 +70,11 @@ export const BODIES: Body[] = [
   { id: 'ganymede', name: places.ganymede.name, secret: false, easy: new Vector3(9.5, 3.6, -1.6), easySize: 0.66, real: besideJupiter(1_070_400), realSize: real(2631), turn: -1.1, spin: 0 },
   { id: 'callisto', name: places.callisto.name, secret: false, easy: new Vector3(9.6, 1.2, -1.6), easySize: 0.6, real: besideJupiter(1_882_700), realSize: real(2410), turn: -0.6, spin: 0 },
   { id: 'saturn', name: places.saturn.name, secret: false, easy: new Vector3(10.2, -1, -5), easySize: 1.05, real: SATURN_REAL, realSize: real(58_232), turn: 0, spin: 0.1 },
-  { id: 'titan', name: places.titan.name, secret: false, easy: new Vector3(7.3, -2.2, -3.6), easySize: 0.62, real: beside(SATURN_REAL, 1_221_870), realSize: real(2575), turn: 0.6, spin: 0 },
-  { id: 'enceladus', name: places.enceladus.name, secret: false, easy: new Vector3(12.9, -1.3, -3.6), easySize: 0.4, real: beside(SATURN_REAL, 238_020), realSize: real(252), turn: 0.4, spin: 0 },
+  { id: 'titan', name: places.titan.name, secret: false, easy: new Vector3(7.1, -2.6, -3.6), easySize: 0.62, real: beside(SATURN_REAL, 1_221_870), realSize: real(2575), turn: 0.6, spin: 0 },
+  { id: 'enceladus', name: places.enceladus.name, secret: false, easy: new Vector3(13.3, -1.9, -3.6), easySize: 0.4, real: beside(SATURN_REAL, 238_020), realSize: real(252), turn: 0.4, spin: 0 },
+  { id: 'mimas', name: places.mimas.name, secret: false, easy: new Vector3(7, 0.4, -3.6), easySize: 0.36, real: beside(SATURN_REAL, 185_540), realSize: real(198), turn: 0.5, spin: 0 },
+  { id: 'iapetus', name: places.iapetus.name, secret: false, easy: new Vector3(13.1, 0.3, -3.6), easySize: 0.5, real: beside(SATURN_REAL, 3_561_000), realSize: real(735), turn: 1.6, spin: 0 },
+  { id: 'hyperion', name: places.hyperion.name, secret: false, easy: new Vector3(10.3, -3.5, -3.6), easySize: 0.42, real: beside(SATURN_REAL, 1_500_000), realSize: real(135), turn: 0.4, spin: 0.3 },
 ]
 
 /** A world on the real map, and how long a real robot took to get there (or people, for the Moon). */

@@ -2112,7 +2112,7 @@
     "pitch": 1
   },
   "map-saturn-close": {
-    "text": "Here are Saturn and two of its moons! Tap Saturn to crash some ice, or pick a moon to visit!",
+    "text": "Here are Saturn and five of its moons! Tap Saturn to crash some ice, or pick a moon to visit!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -2136,7 +2136,7 @@
     "pitch": 1
   },
   "map-saturn-moons": {
-    "text": "Saturn has almost 300 moons! Here are two of the best ones. Which one do you want to visit?",
+    "text": "Saturn has almost 300 moons! Here are five of the best ones. Which one do you want to visit?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -2545,6 +2545,312 @@
   },
   "dig-enceladus-4": {
     "text": "Scientists dream of a new robot that catches the spray and looks for life. So far, it is only an idea.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-mimas": {
+    "text": "Welcome to Mimas! It is a little ball of ice with holes all over. One of them is gigantic. Can you find it?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-herschel": {
+    "text": "Something huge crashed here, and Mimas almost broke apart! The mountain in the middle is over three miles tall.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-cracks": {
+    "text": "The giant crater is right on the other side! Scientists think that crash could have shaken all of Mimas, and cracked the ice here.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-chain": {
+    "text": "These little craters are lined up like beads! This row is named Tintagil, like a castle in the stories of King Arthur.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-pair": {
+    "text": "These two craters are named Gwynevere and Launcelot! They are a queen and a knight in the stories of King Arthur.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-pacman": {
+    "text": "A robot took a picture of the heat on Mimas, and it looks just like Pac-Man! The giant crater is the dot in its mouth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mimas-gap": {
+    "text": "Saturn’s rings have a big, dark gap. Scientists think Mimas could be the reason! Its gravity keeps tugging bits of ice out of there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mimas-herschel": {
+    "text": "Find one gigantic crater with a mountain in the middle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mimas-cracks": {
+    "text": "Find long, dark cracks in the ice.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mimas-chain": {
+    "text": "Find little craters in a row, like beads on a string.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-mimas-pair": {
+    "text": "Find two craters that touch, like a number eight.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-iapetus": {
+    "text": "Welcome to Iapetus! One half is dark, and the other half is bright. Turn it around and see!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-edge": {
+    "text": "Here the dark half meets the bright half! In space, the dark side always goes first, like the front of a car.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-ridge": {
+    "text": "This long wall of mountains makes Iapetus look like a walnut! It is eight miles tall. That is taller than Mount Everest!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-basins": {
+    "text": "One giant crater landed right on top of an older one! The big one is about 280 miles across.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-stains": {
+    "text": "These white craters have black bottoms! Dark dust collects down there, like leaves in a hole.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-dust": {
+    "text": "Scientists think this dust could come from another moon, named Phoebe. Iapetus drives through it, like a car through a cloud of bugs!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "iapetus-fallen-ring": {
+    "text": "How did the wall get here? Maybe Iapetus once had a ring of its own, and it fell down! Nobody knows for sure.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-iapetus-edge": {
+    "text": "Find the edge, where the dark half meets the bright half.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-iapetus-ridge": {
+    "text": "Find a long, straight wall of mountains, like the line around a walnut.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-iapetus-basins": {
+    "text": "Find two giant craters, and one covers up a piece of the other.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-iapetus-stains": {
+    "text": "Find bright craters with black stuff at the bottom.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-hyperion": {
+    "text": "Welcome to Hyperion! Is it a moon, or a giant sponge? It has holes everywhere!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-bite": {
+    "text": "This crater is so big, it looks like somebody took a bite out of the moon! It is more than half as wide as all of Hyperion.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-helios": {
+    "text": "This crater has a hill in the middle! It is named Helios, like the Sun in very old stories.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-potato": {
+    "text": "This is one end of Hyperion! It is not round like a ball. It is long, like a potato. No other lumpy moon of Saturn is as big.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-ridge": {
+    "text": "This long hill is called a ridge! It is named after the people who discovered Hyperion: Bond and Lassell.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-sponge": {
+    "text": "Hyperion is almost half empty inside, like a sponge! When a space rock hits it, the ground just gets squished.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hyperion-tumble": {
+    "text": "Other moons spin nicely. Hyperion tumbles all over the place, and nobody can say how it will turn next!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-hyperion-bite": {
+    "text": "Find the biggest hole of all. It looks like a giant took a bite!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-hyperion-helios": {
+    "text": "Find a big, round hole with a little hill in the middle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-hyperion-potato": {
+    "text": "Hyperion is long, like a potato. Find one of its two ends!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-hyperion-ridge": {
+    "text": "Find a long, skinny hill. It looks like the back of a sleeping dinosaur!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-mimas": {
+    "text": "Wow, Saturn looks huge! None of its other big moons is this close. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-mimas": {
+    "text": "You landed on Mimas! You only weigh as much as a small apple here. Tap the astronaut to jump!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-iapetus": {
+    "text": "Look up! No other big moon has such a nice view of the rings. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-iapetus": {
+    "text": "You landed on the dark side of Iapetus! Tap the astronaut to jump super high.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-hyperion": {
+    "text": "Whoa, the whole sky is spinning! That is because Hyperion tumbles. We made it faster, so you can see it. Now land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-hyperion": {
+    "text": "You landed on Hyperion! You only weigh as much as a slice of bread here. Tap the astronaut to jump!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mimas": {
+    "text": "Mimas is made almost all of ice. Dig some up! Is there something hiding underneath?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mimas-1": {
+    "text": "You dug up ice! But what is under it? Nobody can dig that deep.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mimas-2": {
+    "text": "So scientists looked at lots of pictures, and saw Mimas wobble. It wobbles twice as much as they thought it would!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-mimas-3": {
+    "text": "Water sloshing around inside could do that. There might be a whole hidden ocean in there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-iapetus": {
+    "text": "The dark dust is only a thin layer! Little space rocks punched through it, and white ice came out. Send a rover to get some!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-iapetus-1": {
+    "text": "Your rover brought white ice! It was hiding under all that black dust.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-iapetus-2": {
+    "text": "Melt it, and you have water to drink at your camp.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-iapetus-3": {
+    "text": "Now set up a camera, and point it at Saturn. This is the best place to take pictures of the rings!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-hyperion": {
+    "text": "Hyperion is made of ice, with lots of empty space in between. Dig for ice in the giant sponge!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-hyperion-1": {
+    "text": "You got the ice! Careful, the ground here is full of static electricity.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-hyperion-2": {
+    "text": "That is the zap you feel when you touch a doorknob after walking on a rug.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-hyperion-3": {
+    "text": "A robot named Cassini got zapped by Hyperion from more than a thousand miles away! It was not hurt.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -90,15 +90,18 @@ describe.each(levels.flat().map((rules) => [JSON.stringify(rules).replace(/["{}]
   })
 })
 
+/** Milliseconds. Seven boards take a while on a busy computer. */
+const SLOW = 30_000
+
 describe.each(levels.map((boards, i) => ({ stars: i + 1, boards })))('a whole run for $stars stars', ({ boards }) => {
   /** Every board has to be won, so the chances multiply. */
   const rate = (player: Player) => boards.reduce((all, rules) => all * winRate(dealt.get(rules)!, player, 20), 1)
-  it('is always won by thinking', () => expect(rate(thinker)).toBe(1))
-  it('is hardly ever won by throwing at anything', () => expect(rate(guesser)).toBeLessThan(0.03))
+  it('is always won by thinking', () => expect(rate(thinker)).toBe(1), SLOW)
+  it('is hardly ever won by throwing at anything', () => expect(rate(guesser)).toBeLessThan(0.03), SLOW)
   it('is hardly ever won by only looking at the first pieces, or at the next crash', () => {
     expect(rate(glancer)).toBeLessThan(0.02)
     expect(rate(crasher)).toBeLessThan(0.05)
-  })
+  }, SLOW)
 })
 
 it('counts moons as no work', () => expect(chunksOn(board([0, 0, 'moon']))).toEqual([]))

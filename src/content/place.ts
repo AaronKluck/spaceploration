@@ -22,6 +22,9 @@ export type PlaceId =
   | 'saturn'
   | 'titan'
   | 'enceladus'
+  | 'mimas'
+  | 'iapetus'
+  | 'hyperion'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -199,8 +202,13 @@ export interface World {
   sky: 'space' | 'mars' | 'venus' | 'titan'
   /** Color of the air far away. Leave it out where there is no air. */
   haze?: string
-  /** Another world to see from the ground, and how big it looks. Earth from the Moon is 5. */
-  inSky?: { world: WorldId; size: number }
+  /**
+   * Another world to see from the ground, and how big it looks. Earth from the Moon is 5.
+   * `tipped` is for Saturn: from how many degrees above its rings we see it. Leave it out where they are just a thin line.
+   */
+  inSky?: { world: WorldId; size: number; tipped?: number }
+  /** It tumbles through space, so the whole sky turns. */
+  tumbles?: boolean
   /** Who climbs out after landing and helps dig. Leave it out for the astronaut. */
   explorer?: 'robot'
 }
@@ -233,6 +241,9 @@ export const MOON_BASE = 'moonBase' as string as PartKind
 /** Earned on Saturn's moons, just for fun. */
 export const DRAGONFLY = 'dragonfly' as string as PartKind
 export const JET_CATCHER = 'jetCatcher' as string as PartKind
+export const WOBBLE_WATCHER = 'wobbleWatcher' as string as PartKind
+export const RING_CAMERA = 'ringCamera' as string as PartKind
+export const STATIC_CATCHER = 'staticCatcher' as string as PartKind
 
 /** Earned at Saturn. This one is a rocket part. */
 export const NUCLEAR_BATTERY: PartKind = 'nuclearBattery'

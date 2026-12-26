@@ -5,7 +5,7 @@ import type { PlaceId, RocketGoal } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'slingshot' | 'dragonfly' | 'jetCatcher' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
+type KeepsakeKind = 'fuelStop' | 'slingshot' | 'dragonfly' | 'jetCatcher' | 'wobbleWatcher' | 'ringCamera' | 'staticCatcher' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
@@ -47,6 +47,9 @@ export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record
   moonBase: { name: 'Moon base' },
   dragonfly: { name: 'Dragonfly robot' },
   jetCatcher: { name: 'Spray catcher' },
+  wobbleWatcher: { name: 'Wobble watcher' },
+  ringCamera: { name: 'Ring camera' },
+  staticCatcher: { name: 'Zap catcher' },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -134,7 +137,7 @@ export const CLOSE_LINES: Partial<Record<PlaceId, Line>> = {
   ceres: line('map-ceres-close', 'You have an ion engine! Now you can reach Ceres. Tap it!'),
   // Moons are open too, while he still has to win the prize here.
   jupiter: line('map-jupiter-close', 'Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!'),
-  saturn: line('map-saturn-close', 'Here are Saturn and two of its moons! Tap Saturn to crash some ice, or pick a moon to visit!'),
+  saturn: line('map-saturn-close', 'Here are Saturn and five of its moons! Tap Saturn to crash some ice, or pick a moon to visit!'),
 }
 
 const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
@@ -154,6 +157,9 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   saturn: line('map-saturn-locked', 'Saturn is too far for our rocket. We need a big push! Learn the gravity slingshot at Jupiter first.'),
   titan: SATURN_MOON_LOCKED,
   enceladus: SATURN_MOON_LOCKED,
+  mimas: SATURN_MOON_LOCKED,
+  iapetus: SATURN_MOON_LOCKED,
+  hyperion: SATURN_MOON_LOCKED,
   venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
   mercury: line('map-mercury-locked', 'It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.'),
 }
@@ -185,7 +191,7 @@ export const MAP_LINES = {
 export const MOON_LINES: Partial<Record<PlaceId, Line>> = {
   jupiter: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
   // 293 at the last count: https://science.nasa.gov/saturn/moons/
-  saturn: line('map-saturn-moons', 'Saturn has almost 300 moons! Here are two of the best ones. Which one do you want to visit?'),
+  saturn: line('map-saturn-moons', 'Saturn has almost 300 moons! Here are five of the best ones. Which one do you want to visit?'),
 }
 
 /** The photo mission: finding things on a globe. */

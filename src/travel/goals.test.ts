@@ -129,7 +129,7 @@ describe('the way through the solar system', () => {
   })
   it('hops from Saturn to its moons, and tells him the way back if there is still a prize to win', () => {
     const moons = membersOf('saturn')
-    expect(moons).toEqual(['titan', 'enceladus'])
+    expect(moons).toEqual(['titan', 'enceladus', 'mimas', 'iapetus', 'hyperion'])
     finish(...outward, ...inward, 'jupiter')
     expect(moons.filter(canVisit)).toEqual([])
     save.visited.push('saturn')

@@ -7,6 +7,9 @@ import { ganymede } from './jupiter/ganymede'
 import { io } from './jupiter/io'
 import { jupiter } from './jupiter/jupiter'
 import { enceladus } from './saturn/enceladus'
+import { hyperion } from './saturn/hyperion'
+import { iapetus } from './saturn/iapetus'
+import { mimas } from './saturn/mimas'
 import { saturn } from './saturn/saturn'
 import { titan } from './saturn/titan'
 
@@ -56,6 +59,9 @@ export type WorldId =
   | 'saturn'
   | 'titan'
   | 'enceladus'
+  | 'mimas'
+  | 'iapetus'
+  | 'hyperion'
 
 // ---------- Sun ----------
 
@@ -525,6 +531,9 @@ export const worlds: Record<WorldId, World> = {
   saturn,
   titan,
   enceladus,
+  mimas,
+  iapetus,
+  hyperion,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */

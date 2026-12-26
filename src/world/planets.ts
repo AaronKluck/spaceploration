@@ -23,6 +23,7 @@ import {
   type Texture,
 } from 'three'
 import { once } from '../core/once'
+import { quality } from '../core/quality'
 import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
 import { SUN } from './paint'
@@ -159,7 +160,7 @@ const cloudCover = (): Texture =>
 
 /** A ball of radius 1, pushed in and out by the world's heights. */
 function reliefBall(heights: Float32Array): BufferGeometry {
-  const g = new SphereGeometry(1, 256, 128)
+  const g = quality.light ? new SphereGeometry(1, 160, 80) : new SphereGeometry(1, 256, 128)
   const p = g.getAttribute('position')
   const uv = g.getAttribute('uv')
   const v = new Vector3()

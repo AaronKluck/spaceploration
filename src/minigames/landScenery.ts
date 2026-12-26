@@ -13,8 +13,8 @@ const HILLS = [[-24, -52, 6, 11], [-4, -84, 9, 17], [22, -70, 8, 13], [48, -54, 
 
 /** Far behind the last of the ground, so the horizon covers the bottom of a big planet. */
 const NEIGHBOR = { x: 132, xOnTallScreen: 78, y: 40, z: -550, grow: 5.5 }
-/** About where the camera is on the way down. */
-const EYE = new Vector3(0, 20, 52)
+/** Where the camera is, for the sky. The sky moves along with the camera, because it is so far away. */
+export const EYE = new Vector3(0, 20, 52)
 
 /** Half of how deep the flat strip below the cliff is, from front to back. */
 const STRIP = 3
@@ -89,22 +89,24 @@ function makeGround({ ground: soil, rock }: World): Group {
   return g
 }
 
-/** Another world in the sky. It is too far away to seem to move when the camera does. */
-export function neighbor({ world, size }: NonNullable<World['inSky']>): Group {
+/** Another world in the sky. */
+export function neighbor({ world, size, tipped = 0.5 }: NonNullable<World['inSky']>): Group {
   const { group } = planet(world)
   group.scale.setScalar(size * NEIGHBOR.grow)
   const x = innerWidth < innerHeight ? NEIGHBOR.xOnTallScreen : NEIGHBOR.x
   group.position.set(x, NEIGHBOR.y, NEIGHBOR.z)
-  if (world === 'saturn') edgeOn(group)
+  if (world === 'saturn') showRings(group, tipped)
   return group
 }
 
-/** Saturn's moons go around right beside its rings, so from there the rings are just a thin line. */
-function edgeOn(group: Group): void {
+/**
+ * Most of Saturn's moons go around right beside its rings, so from there the rings are just a thin line.
+ * At exactly 0 degrees there would be nothing to see.
+ */
+function showRings(group: Group, degrees: number): void {
   const away = group.position.clone().sub(EYE).normalize()
   const pole = new Vector3(0, 1, 0).applyQuaternion(group.quaternion)
-  // Not quite, or there would be nothing to see.
-  pole.addScaledVector(away, -pole.dot(away) - 0.008)
+  pole.addScaledVector(away, -pole.dot(away)).normalize().addScaledVector(away, -Math.tan(MathUtils.degToRad(degrees)))
   group.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), pole.normalize())
 }
 

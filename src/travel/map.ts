@@ -74,7 +74,17 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   const next = nextPlaces()
   // A tall screen has room above and below, so spread the worlds out that way.
-  const spread = new Vector3(1, innerHeight > innerWidth ? 3.3 : 1, 1)
+  const isTall = innerHeight > innerWidth
+  const spread = new Vector3(1, isTall ? 3.3 : 1, 1)
+  /** Moons stay closer to their planet than that, or up close they would be off the screen. */
+  const easyPlace = ({ id, easy }: Body): Vector3 => {
+    // The belt is only seen up close, where there is enough room already.
+    if (hiddenIn(id) === 'belt') return easy.clone()
+    const home = BODIES.find((b) => b.id === hiddenIn(id))
+    if (!home) return easy.clone().multiply(spread)
+    const away = easy.clone().sub(home.easy)
+    return home.easy.clone().multiply(spread).add(away.setY(away.y * (isTall ? 2.4 : 1)))
+  }
   const bodies = BODIES.map((body) => {
     const { group, ball } = bodyModel(body.id)
     group.userData.body = body.id
@@ -83,9 +93,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (body.id === 'saturn') group.rotation.x = 0.28
     scene.add(group)
     const pin = makePin(body, () => choose(body.id))
-    // The belt is only seen up close, where there is enough room already.
-    const easy = hiddenIn(body.id) === 'belt' ? body.easy : body.easy.clone().multiply(spread)
-    return { ...body, easy, group, ball, pin }
+    return { ...body, easy: easyPlace(body), group, ball, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
@@ -271,7 +279,9 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (view === 'real') return realShot()
     if (view !== 'close') return SHOTS[view]
     if (cluster === 'belt') return { look: beltMiddle, from: CLOSE_FROM, distance: 7.5, width: 4.4 }
-    return { look: find(cluster!).easy, from: CLOSE_FROM, distance: 10.5, width: 8.8 }
+    // Five moons need more room than four.
+    const many = membersOf(cluster!).length > 4
+    return { look: find(cluster!).easy, from: CLOSE_FROM, distance: many ? 13 : 10.5, width: many ? 9.4 : 8.8 }
   }
 
   const look = shotNow().look.clone()
