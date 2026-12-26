@@ -169,7 +169,7 @@ Three stars bring **a ledge** that the rover can hop down but never climb back u
 - **Hills are a choice.** If going around were always best, a hill would only be another rock. So on every map with a choice, the best way goes over a hill about half the time. There is always a way around too, but then it has too many moves. If his plan fills up on a map like that, Heart asks if there is a shorter way over a hill.
 - **Sunny spots are out of the way.** The way he would go with a full battery never touches one, and stopping there takes at least two more moves. It is nearly always worth it. Only on the last map for two stars, half the time it is not, so he has to look at his battery first.
 - A long run shows one mark for each map, and the mark for this map fills up as he finds its ice. New things are explained once, and so is each kind of help.
-- Some maps take a while to make, so the game makes the next ones while he plans.
+- Some maps take a while to make, so the game makes the next ones while he plans. If he comes back to a long run, he gets a fresh map at the place where he left it.
 
 - The rover for these stars has solar wings, because sunlight fills its battery. The real Spirit [parked on a slope that faces the Sun](https://science.nasa.gov/photojournal/spirit-greets-new-terrain-new-season-on-mars) for the winter. The one-star rover makes its own electricity, like Perseverance.
 - The ledge is our stand-in for a crater. Before Opportunity went down into one, its drivers [checked that it could get back out](https://science.nasa.gov/?p=943626).

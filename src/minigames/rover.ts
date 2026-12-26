@@ -10,6 +10,7 @@ import { light } from '../world/paint'
 import { explorer } from '../world/props'
 import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
+import { keepRun, runAt } from './puzzleStars'
 import { RoverActor } from './roverActor'
 import { RoverCamera } from './roverCamera'
 import { Dealer, easier, iceIn } from './roverDeal'
@@ -48,8 +49,9 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
   buddy.scale.setScalar(1.3)
   scene.add(buddy)
 
-  let number = 0
-  const dealer = new Dealer(maps)
+  /** How many maps he has finished. In a long run, he goes on where he left it. */
+  let number = runAt(id, stars)
+  const dealer = new Dealer(maps.slice(number))
   let trip = dealer.next()
   let misses = 0
   /** Ice from the maps he already finished. That is his to keep. */
@@ -237,6 +239,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
     kept += trip.ice.length
     number++
     if (number === maps.length) return finish()
+    keepRun(id, stars, number)
     misses = 0
     trip = dealer.next()
     begin()
