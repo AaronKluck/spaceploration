@@ -2068,5 +2068,29 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "mirror-again": {
+    "text": "Not yet! Look where the light went.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-onward": {
+    "text": "Sparkly! On to the next crater!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-last": {
+    "text": "Wow! Only one crater left, and it is the trickiest!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "mirror-warm": {
+    "text": "Uh-oh, too warm! Look, this way works.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

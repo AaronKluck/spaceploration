@@ -49,6 +49,8 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   /** The ice that the flash has touched, and the ice that the thin light touches. */
   const lit = new Set<Spot>()
   let faint = new Set<Spot>()
+  /** What he has already heard in full. */
+  const heard = new Set<Line>()
   begin()
 
   /** A new crater. */
@@ -150,7 +152,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
     beams.close()
     if (!flashes) return lose()
     letHimSet(true)
-    say(some ? MIRROR_LINES.almost : MIRROR_LINES.missed)
+    remind(some ? MIRROR_LINES.almost : MIRROR_LINES.missed, MIRROR_LINES.again)
   }
 
   function win(): void {
@@ -161,8 +163,13 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
     panel.showCraters(done, craters.length)
     play('fanfare')
     if (done === craters.length) return later(2600, celebrate)
-    say(MIRROR_LINES.next)
+    cheer()
     later(3600, nextCrater)
+  }
+
+  function cheer(): void {
+    if (stars > 1 && done === craters.length - 1) return say(MIRROR_LINES.last)
+    remind(MIRROR_LINES.next, MIRROR_LINES.onward)
   }
 
   function celebrate(): void {
@@ -176,7 +183,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
     misses++
     effects.mood = 'fainted'
     play('whoops')
-    say(MIRROR_LINES.lost)
+    remind(MIRROR_LINES.lost, MIRROR_LINES.warm)
     round.board.ice.forEach((spot) => effects.steam(spot))
     stage.whirl()
     later(1900, showAnswer)
@@ -198,6 +205,12 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   function startOver(): void {
     nextCrater()
     say(round.hint === undefined ? MIRROR_LINES.more : MIRROR_LINES.ring)
+  }
+
+  /** Says it in full once. After that, the short way will do, because the runs for more stars are long. */
+  function remind(line: Line, short: Line): void {
+    say(stars > 1 && heard.has(line) ? short : line)
+    heard.add(line)
   }
 
   // ---------- The first time ----------

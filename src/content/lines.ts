@@ -219,9 +219,13 @@ export const MIRROR_LINES = {
   flashes: line('mirror-flashes', 'You only get three flashes, so the ice stays cold. Think first!'),
   almost: line('mirror-almost', 'So close! Some ice is still in the dark. Where should the light go?'),
   missed: line('mirror-missed', 'Bonk! That missed the ice! Look where the light went.'),
+  again: line('mirror-again', 'Not yet! Look where the light went.'),
   none: line('mirror-none', 'No more mirrors! Tap one until it goes away. Then put it somewhere else.'),
   next: line('mirror-next', 'Wow, look at it sparkle! Now try a trickier crater!'),
+  onward: line('mirror-onward', 'Sparkly! On to the next crater!'),
+  last: line('mirror-last', 'Wow! Only one crater left, and it is the trickiest!'),
   lost: line('mirror-lost', 'Uh-oh! That was too much light, and the ice is getting warm! Look, this way works. Now try a new crater!'),
+  warm: line('mirror-warm', 'Uh-oh, too warm! Look, this way works.'),
   more: line('mirror-more', 'Now the thin light shows you more of the way!'),
   ring: line('mirror-ring', 'See the yellow ring? A mirror goes there!'),
 } satisfies Record<string, Line>

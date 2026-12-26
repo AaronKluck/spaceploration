@@ -1450,6 +1450,17 @@ body.dragging * {
   border-radius: 50%;
 }
 
+/* A long run, for more stars. */
+.crater-count:has(:nth-child(4)) {
+  gap: 6px;
+}
+
+.crater-count:has(:nth-child(4)) i {
+  width: 20px;
+  height: 20px;
+  border-width: 4px;
+}
+
 .crater-count i.now {
   border-color: var(--text);
 }
@@ -1498,6 +1509,17 @@ body.dragging * {
     justify-content: center;
     align-items: center;
     transform: none;
+  }
+
+  /* No wider than the flashes below it, so four mirrors still fit beside it. */
+  .crater-count:has(:nth-child(4)) {
+    gap: 4px;
+    padding-inline: 14px;
+  }
+
+  .crater-count:has(:nth-child(4)) i {
+    width: 16px;
+    height: 16px;
   }
 }
 

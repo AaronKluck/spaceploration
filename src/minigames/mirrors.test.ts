@@ -5,6 +5,7 @@ import { bounce, firstPart, isSolved, litBy, nextSpot, spotAt, tapSpot, trace, t
 import { deal, needsEveryBeam } from './mirrorDeal'
 import { follower, guesser, oneStep, thinker, winRate, wins, type Player } from './mirrorPlayers'
 import { solutions } from './mirrorThinking'
+import { LEVELS_FOR } from './puzzleStars'
 
 const GAMES = 400
 const { puzzle } = places.mercury
@@ -17,12 +18,14 @@ const winRateAll = (craters: Crater[], player: Player) => Array.from({ length: G
 const board = (more: Partial<Board> = {}): Board => ({ entry: 2, mirrors: 2, rocks: new Set(), ice: new Set(), stuck: new Map(), halves: new Map(), ...more })
 
 describe.each(levels.map((craters, i) => ({ stars: i + 1, craters })))('the mirrors on Mercury, for $stars stars', ({ stars, craters }) => {
-  it('adds one mirror at a time', () => expect(craters.map(({ mirrors }) => mirrors)).toEqual(stars === 1 ? [1, 2, 3] : [2, 3, 4]))
+  it('takes as many craters as in every other puzzle', () => expect(craters).toHaveLength({ 1: 3, ...LEVELS_FOR }[stars]!))
+  it('never needs fewer mirrors than in the crater before', () => expect(craters).toEqual([...craters].sort((a, b) => a.mirrors - b.mirrors)))
+  it('starts with one mirror and only the new thing', () => expect(craters[0]).toEqual({ 1: { mirrors: 1 }, 2: { mirrors: 1, stuck: 1 }, 3: { mirrors: 1, halves: 1 } }[stars]))
   it('is always won by thinking', () => expect(winRateAll(craters, thinker)).toBe(1))
   it('is lost by tapping at random', () => expect(winRateAll(craters, guesser)).toBeLessThan(0.02))
   it('is nearly always lost by putting mirrors in the light without looking where it goes next', () => expect(winRateAll(craters, follower)).toBeLessThan(0.05))
   it('is lost about half the time by only planning one mirror at a time, and more often for more stars', () => {
-    expect(winRateAll(craters, oneStep)).toBeGreaterThan(stars === 1 ? 0.25 : 0.05)
+    expect(winRateAll(craters, oneStep)).toBeGreaterThan(stars === 1 ? 0.25 : 0.01)
     expect(winRateAll(craters, oneStep)).toBeLessThan(stars === 1 ? 0.75 : 0.25)
   })
 })

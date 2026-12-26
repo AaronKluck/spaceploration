@@ -113,8 +113,18 @@ export const mercury: Place = {
     intro: 'The Sun never shines into this crater, and there is ice inside! What if we bounce some sunlight in, with mirrors?',
     levels: [
       [{ mirrors: 1 }, { mirrors: 2 }, { mirrors: 3 }],
-      [{ mirrors: 2, stuck: 1 }, { mirrors: 3, stuck: 2 }, { mirrors: 4, stuck: 1 }],
-      [{ mirrors: 2, halves: 1 }, { mirrors: 3, stuck: 1, halves: 1 }, { mirrors: 4, stuck: 1, halves: 1 }],
+      // Stuck mirrors are new.
+      [{ mirrors: 1, stuck: 1 }, { mirrors: 2, stuck: 1 }, { mirrors: 2, stuck: 2 }, { mirrors: 3, stuck: 2 }, { mirrors: 4, stuck: 1 }],
+      // Half mirrors are new.
+      [
+        { mirrors: 1, halves: 1 },
+        { mirrors: 1, halves: 2 },
+        { mirrors: 2, halves: 1 },
+        { mirrors: 2, stuck: 1, halves: 1 },
+        { mirrors: 2, stuck: 1, halves: 2 },
+        { mirrors: 3, halves: 2 },
+        { mirrors: 4, stuck: 1, halves: 1 },
+      ],
     ],
     reward: 'solarWings',
     rewardName: 'Giant solar wings',
