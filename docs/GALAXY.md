@@ -2,7 +2,7 @@
 
 Where the game could go once he has the warp drive from the alien ruins.
 
-The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri is being built first, and none of the puzzle ideas has been tried on him yet.
+The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri is built, and he has not tried it yet.
 
 ## Decided and open
 
@@ -20,14 +20,15 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **One stock warp ship,** the same for every stop. Nothing snaps onto it, and there is no building puzzle. If he loves building rockets, changing the ship can come later.
 - **Every warp jump shows two distances:** how far the star is from home, and how long this jump is.
 - **Shadows belong to Kepler-16,** where there are two suns.
+- **Alpha Centauri's puzzle is the flare shelter.** It is built.
+- **The warp ship's voice is "Santa, low"** (Kokoro `am_santa`, speed 1.1, pitch 0.88).
+- **He wins a jar of starlight at each stop,** for now. It is only a stand-in, and we can change it later.
 
 **Still open:**
 
 | Question | Where |
 |---|---|
-| Alpha Centauri's puzzle: flare shelter, star mobile or flare ferry? | [The puzzles](#the-puzzles-next-to-the-ones-there-are) |
-| Which voice does the warp ship have? | [Real or made up](#real-or-made-up-when-most-is-made-up) |
-| What does he win at a stop, now that nothing snaps onto the ship? | [The way through](#the-way-through) |
+| What does he do with the jars of starlight? The next stops can ask for them, but there is no shelf yet | `src/content/starlight.ts` |
 | How true should the map of the galaxy look? It may cheat to fit on a screen, but the user wants to see a truer one first | [The galaxy map](#the-galaxy-map) |
 | Do we want the side trips? | [Side trips](#side-trips) |
 
@@ -79,7 +80,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **Wow:** "This is the closest one, and Voyager would still need over 70,000 years!"
 - **To visit:** the three stars, Proxima d, and Proxima b. No landing puzzle.
 - **The made-up garden:** if one side always faces the star, it is hot there and frozen on the other side. In between is a ring where the star is always setting, and [scientists have worked out](https://www.planetary.org/articles/exoplanet-terminator-zones-search-for-life) that life could do well there, on a planet with [little water](https://arxiv.org/abs/2212.06185). Their model was not made for Proxima b. The invented plants and animals live there.
-- **Puzzle: open.** See [Alpha Centauri's puzzle](#alpha-centauris-puzzle).
+- **Puzzle: the flare shelter.** See [Alpha Centauri's puzzle](#alpha-centauris-puzzle).
 
 ### 2. TRAPPIST-1
 
@@ -254,12 +255,12 @@ Direction is for a map seen from above, with our Sun in the middle: 0° points a
 
 | New puzzle | What he has to think about | Closest one now, and the difference | Borrowed from |
 |---|---|---|---|
-| Flare shelter | How odd shapes fit together | None. The first one where he builds a whole thing out of pieces | Packing puzzles |
+| Flare shelter | How odd shapes fit together | None. The first one where he builds a whole thing out of pieces. **Built** | Packing puzzles |
 | Star mobile | Heavy and light, near and far | None | Seesaws and hanging mobiles |
 | Flare ferry | What to carry first, and who can't be left alone together | Rover route: he plans steps there too, but about places | River-crossing riddles |
 | Planet drums | Patterns in numbers, by ear and eye | Be a detective: that one is about lines and places | Mastermind |
 | The floor is lava | A way that never crosses itself | Rover route: there the ground stays, and he plans moves blind | One-line puzzles, melting-ice games |
-| Two shadows | Shapes in 3D | Flare shelter, if it gets built: he builds there too, but flat | Shadow puzzles, building blocks |
+| Two shadows | Shapes in 3D | Flare shelter: he builds there too, but flat | Shadow puzzles, building blocks |
 | Star furnace | Keeping space free while pieces join | Diamond wheel: things slide there too, but never join | 2048 and Threes |
 | The lighthouse | Where to be at which moment | Flyby: there he plans pictures, and nothing can catch him | Turn-based sneaking games |
 | Echo helpers | Working together with himself | None | Games with recorded helpers |
@@ -268,7 +269,7 @@ What each star could add:
 
 | Puzzle | One star | Two stars, five levels | Three stars, seven levels |
 |---|---|---|---|
-| Flare shelter | Fit the pieces | He turns them, and one is too many | Clear squares that must be above a plant |
+| Flare shelter | Fit the pieces | He turns them, and one is too many | Clear squares that must be behind a plant |
 | Star mobile | One bar | A bar that hangs from another bar | Things he has to weigh first |
 | Flare ferry | Three passengers | Bigger ones that need two seats | A guard who keeps the peace |
 | Planet drums | Two planets | Three, and beats that fall together | One planet starts late |
@@ -287,21 +288,16 @@ What each star could add:
 
 ### Alpha Centauri's puzzle
 
-Three ideas, all about things that belong to this system: its flares, and its three stars of two kinds. The sunset garden was dropped, because it is mostly sorting.
+**Flare shelter.** The snoozles, made-up animals on Proxima b, nap between him and the red star. Before the star flares up, he fills a frame with odd-shaped pieces, so that no hole is left. Every piece he puts in or takes out brings the flare closer. Its rules and numbers are in [DESIGN.md](DESIGN.md#mini-games).
 
-- **Flare shelter (recommended).** Before the star flares up, he fills a frame over the garden with odd-shaped pieces, so that no hole is left. Every piece he puts down or takes back brings the flare closer. Real: Proxima has big flares, [at least one a day](https://www.colorado.edu/today/2021/04/21/proxima-flare). Weak: it teaches less than the mobile.
-- **Star mobile.** He hangs stars and planets on a bar so that it stays level. Heavy ones go near the middle, and light ones far out. Two stars really do go around a balance point like that, and people found Proxima b because it makes its star wobble. Weak: it is close to schoolwork, and it leaves the garden with nothing to do in it.
-- **Flare ferry.** He carries animals to the dark side, which never faces the star. Some can't be left alone together. Weak: a lot to remember, and little science.
+- In the game it is called a shield, not a roof. On the edge between day and night the light comes from the side.
+- Real: Proxima has big flares. The team that watched it says its planets get hit [at least once a day](https://www.colorado.edu/today/2021/04/21/proxima-flare). That is an estimate from 40 hours, so it starts with "Scientists think".
+- Weak: it teaches less than the star mobile would.
 
-A rough simulation, not in the repo, of the harder half of the boards. How often each player wins one board:
+Two ideas were not picked, and could fit another stop. In a rough simulation, not in the repo, pretend players had three tries for each board of the mobile:
 
-| | First board | Third board | Last board for two stars |
-|---|---|---|---|
-| Flare shelter, pieces anywhere they fit | 20% | 3% | 0.1% |
-| Flare shelter, always the snuggest spot | 71% | 16% | under 0.1% |
-| Star mobile, at random, three tries | 37% | 6% | 0.5% |
-| Star mobile, learns from every tilt, three tries | 86% | 42% | 42% |
-| Flare ferry, at random but avoids every fight | 19% | 10% | 0.5% |
+- **Star mobile.** He hangs stars and planets on a bar so that it stays level. Two stars really do go around a balance point like that. It is close to schoolwork. Someone who learns from every tilt won 86% of the first boards and 42% of the last ones, and guessing won 37% and 0.5%.
+- **Flare ferry.** He carries animals to the dark side, and some can't be left alone together. A lot to remember, and little science. Guessing, but never making a mistake that he can see, won 19% of the first boards and 0.5% of the last.
 
 ### Long shadows, an idea for Kepler-16
 
@@ -317,7 +313,7 @@ Badges alone will not do it. A six-year-old remembers the picture and the story,
 
 1. **First the telescope, then the curtain.** When he arrives he sees what people really have: a dot, a dimming line or a real picture. Heart tells him what we know. Then he taps "Let's imagine!", a pink curtain opens, and the invented world is behind it. A thin pink frame stays on the screen the whole time he is there.
 2. **Two halves on every card.** "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
-3. **Two voices.** Heart for real, the warp ship for made up, never swapped. He can hear the difference without reading. Which voice the ship gets is open.
+3. **Two voices.** Heart for real, the warp ship for made up, never swapped. He can hear the difference without reading. The ship's voice is deep and jolly.
 4. **Too silly to be mistaken.** Invent plants, creatures, machines and alien buildings. Do not invent plain things that sound true, such as a mountain with a height, or a second moon with a name.
 5. **Real or made up?** Before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
 
@@ -355,21 +351,30 @@ Exploring is enough to start with. If a story comes later, these were the ideas:
 
 ## How a stop is built
 
-Built so far, for Alpha Centauri: the page of stars, the warp, and everything that is really known there. The puzzle, the made-up part and the prize are not built yet.
+He goes through the same steps at every star:
+
+1. **The page of stars** (`starsPage.ts`), and the **warp** (`warp.ts`) with both distances.
+2. **What is real** (`stopScreen.ts`). He taps every star and planet and hears one true thing after the other. Then the pink "Let's imagine!" button shows up.
+3. **What could be** (`imaginedScreen.ts`), behind the pink curtain. There are three things to tap. Each card starts with a real half, told by Heart, and "Let's imagine!" adds the made-up half, told by the ship.
+4. **The puzzle,** and the jar of starlight.
+5. **Real or made up?** (`sortCards.ts`). After his first win he sorts three cards. A wrong answer only gets the right one read out. Then "Where next?" lights up, and he can come back for more stars.
 
 To add a stop:
 
-1. Write `src/content/<stop>.ts` like `alphaCentauri.ts`, and add it to `StopId` and `stops` in `src/content/stops.ts`. Every fact is `known` or `think`, with a source and the date somebody checked it. A planet that nobody has seen looks gray with lines (`unseen`). One that nobody is sure of can be seen through (`maybe`).
+1. Write `src/content/<stop>.ts` like `alphaCentauri.ts`, and add it to `StopId` and `stops` in `src/content/stops.ts`. The type checker then lists what else is missing. Every fact is `known` or `think`, with a source and the date somebody checked it. A planet that nobody has seen looks gray with lines (`unseen`). One that nobody is sure of can be seen through (`maybe`).
 2. Give its star on the page of stars its own id (`ON_THE_PAGE` in `src/galaxy/starsPage.ts`). It is a locked "???" until then.
-3. `lightYears` and `direction` say where it is (from the table under [The way through](#the-way-through)), and the warp shows both distances from them. `requires` lists the prizes he needs besides the warp drive.
-4. Made-up lines are for the ship: `ship(...)` in `src/content/galaxyLines.ts`. Its bubble is pink. Then run `node tools/voice/record.mjs`.
+3. `lightYears` and `direction` say where it is (from the table under [The way through](#the-way-through)), and the warp shows both distances from them. `requires` lists the prizes he needs besides the warp drive, such as `starlight('alphaCentauri').reward`.
+4. Fill in `imagined`: the ship's words, three things with a `real` and a `pretend` half, the puzzle's rules and the three cards. Build the world for it like `gardenWorld` in `garden.ts`, and add it to `WORLDS` in `imaginedScreen.ts`. The ids of the things are the same in both.
+5. Give the puzzle a kind in `src/content/stops.ts` and a line in `stopPuzzle` (`src/minigames/puzzles.ts`). Its screen gets the stop, the rules and the number of stars. Stars, long runs and the prize panel work as they do for planets.
+6. Pick the color of its jar in `src/content/starlight.ts`.
+7. Run `npm run voices`. What the ship says always comes from `ship(...)` in `src/content/galaxyLines.ts`, so its bubble is pink and its voice is the right one. `stops.test.ts` checks sources, "Scientists think", and that Heart never tells anything made up.
 
-The screens (`warp.ts`, `stopScreen.ts`) read all that and need no changes. `src/galaxy/unlock.ts` has the one check for the warp drive. `realStars.ts` has the first two steps of the real distances.
+`src/galaxy/unlock.ts` has the one check for the warp drive. `realStars.ts` has the first two steps of the real distances. Try a stop without playing the whole game: `tools/page/start.ts` has a choice for it.
 
 ## What to build first
 
 1. **The ruins.** Without them there is no warp drive. In work.
-2. **Alpha Centauri, complete,** with the easy star map and zoom steps 1 and 2. It is the test for everything: telescope, curtain, two voices. In work.
+2. **Alpha Centauri, complete,** with the easy star map and zoom steps 1 and 2. It is the test for everything: telescope, curtain, two voices. Built.
 3. **Watch him play it.** Which puzzles he goes back to should decide which ones come next.
 4. **Two small demos for the phone: two shadows, and the floor is lava.** If one is no fun, we find out before building a world around it.
 5. **Then one at a time:** TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse, the Crab, Sagittarius A*.
@@ -383,7 +388,7 @@ The screens (`warp.ts`, `stopScreen.ts`) read all that and need no changes. `src
 
 ## Not checked
 
-- No puzzle has been tried by a person. Long shadows and the three ideas for Alpha Centauri have had pretend players, in rough simulations that are not in the repo.
+- No child has tried a puzzle yet. The flare shelter has pretend players in its tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
 - Webb was going to look for the planet at Alpha Centauri A [again in August 2026](https://en.wikipedia.org/wiki/Alpha_Centauri_Ab). I found no result.
 - The pictures were found through their official pages. Nobody has looked at each one to see if it is clear enough for a photo card.
 - Some sources are news pages or preprints and not the final papers: SS 433 (a reprint of the observatory's own release), 55 Cancri in 2026, and Proxima c. Hawking's bet and the sunset-ring idea come from magazine and society pages.

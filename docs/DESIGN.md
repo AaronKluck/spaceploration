@@ -29,10 +29,10 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets | Star map, alien friends | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri is built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
-The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there. Not built yet.
+The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. There are no aliens there, only signs of them. From then on the warp ship tells the made-up things. Everything past the ruins is in [GALAXY.md](GALAXY.md), with how to add a stop.
 
 ### The alien star map
 
@@ -163,7 +163,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle and the flyby have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby and the flare shelter have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -261,6 +261,7 @@ For every star:
 | Diamond wheel | Uranus | The whole planet lies on its side, and scientists think it could rain diamonds deep inside |
 | Be a detective | Neptune | People found Neptune by working out what was tugging on Uranus |
 | Flyby | Pluto | New Horizons was too fast to stop, so people planned every picture long before |
+| Flare shelter | Alpha Centauri | Its little red star has big flares, and something in between can keep living things safe |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -462,6 +463,27 @@ How often pretend players finish a whole run without ever losing a flight (60 bo
 
 Test it with two pretend players: one that follows the clues should always be able to win, and one that taps at random should usually lose.
 
+**The flare shelter** (`kind: 'shelter'` in the stop's file, `src/minigames/shelter.ts`): a flare is coming, and the made-up snoozles need a shield. He drags odd-shaped pieces into a frame until no hole is left.
+
+- Each piece he puts in or takes out lights up one little sun, and turning is free. When all of them are on, the flare is here. With a hole left, the light shoots through and the snoozles run off. He gets the same frame again.
+- There are two suns more than pieces, so he can change his mind once. After a flare it is four. From the third flare on, some pieces are put in for him, but he always does the last three himself, or the last two after six flares.
+- "Retry" takes everything out. Early on that costs nothing, but after half the suns it counts as a flare, so that help still comes.
+- Every star is a row of frames, three, five and seven, and each star brings something new:
+  - One star: only shapes, with three to five pieces.
+  - Two stars: he also turns the pieces, and later one is too many.
+  - Three stars: some squares are clear, and one has to go behind each plant. A plant in the dark droops at once.
+- Frames are made at random. They are only used if there are few ways to fill them, no two pieces are the same, and most places for the first piece are wrong (`shelterDeal.ts`).
+
+`shelter.test.ts` plays them. How often each player gets through a whole run without one flare:
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks it through | 100% | 100% | 100% |
+| Puts each piece where it fits best | 13% | 0.03% | 0.001% |
+| Puts pieces anywhere they fit | 0.03% | under 0.0001% | 0% |
+
+The first frame on its own is easier: putting pieces anywhere wins it about 1 time in 4.
+
 ### Two maps
 
 - **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own. While he still has to win Jupiter's prize, Jupiter bounces up close too, and tapping it there leads straight back to it.
@@ -476,9 +498,9 @@ The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling
 |---|---|---|
 | **We know** | Green check | Just says it |
 | **Scientists think** | Yellow question mark | Starts with "Scientists think..." |
-| **Made up** (the star map, and from the ruins onward) | Pink star | Goofy alien, and starts with "This one is made up!" |
+| **Made up** (the star map, and from the ruins onward) | Pink star | Starts with "This one is made up!" At other stars, the warp ship tells it |
 
-Never rely on color alone: the icon, the word and what is said all differ.
+Never rely on color alone: the icon, the word and what is said all differ. At other stars, where most is made up, that is not enough. There, the made-up world is behind a curtain, has a pink edge the whole time, and is told by another voice.
 
 **Where each one belongs:**
 
@@ -503,7 +525,8 @@ All shapes are built in code. Generated images are only for flat things: charact
 ## Voice and sound
 
 - **Heart** (Kokoro `af_heart`, its best-graded voice) says everything. Emma and George were tried first and had odd quirks.
-- **The alien** is Heart, pitched up. It is not heard until the ruins.
+- **The warp ship** (`am_santa`, a bit faster and lower) is a silly character. It says everything that is made up at other stars, in a pink bubble. Heart never says those things there, and the ship never tells a fact.
+- Made-up lines before that are Heart, pitched up.
 - Lines are recorded ahead of time and shipped as files, so the game costs nothing to play and works offline. `npm run voices` records whatever is new or changed. The browser's own voice fills in for anything missing.
 - To use Dad's voice for a line, replace its file in `src/narration/voice/`. The tool leaves it alone until that line's text changes.
 

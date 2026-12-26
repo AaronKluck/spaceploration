@@ -1,6 +1,6 @@
 import type { PartKind } from '../builder/rules'
 import { alphaCentauri } from './alphaCentauri'
-import type { Told } from './place'
+import type { Prize, Told } from './place'
 
 /**
  * Stops at other stars. Each one is plain data in a file of its own, like alphaCentauri.ts. The screens in src/galaxy/
@@ -42,6 +42,63 @@ export interface StarFact extends Told {
   flare?: true
 }
 
+/** A frame to cover before the flare comes. */
+export interface Cover {
+  /** The most squares across and down. */
+  size: { wide: number; tall: number }
+  /** Pieces it takes, and pieces too many. */
+  pieces: number
+  extra?: number
+  /** He also turns the pieces. */
+  turning?: boolean
+  /** Plants that need light, so that a clear square has to go right above each one. */
+  plants?: number
+  /** The most ways to win it. */
+  ways: number
+}
+
+/** Cover a frame before a flare gets through. */
+export interface ShelterRules extends Prize {
+  kind: 'shelter'
+  /** One frame after another, for every star. */
+  levels: Cover[][]
+}
+
+/** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */
+export interface MadeUp {
+  /** Also names its model in the made-up world, such as src/galaxy/garden.ts. */
+  id: string
+  name: string
+  real: StarFact
+  /** Said by the warp ship. */
+  pretend: string
+}
+
+/** Is this real, or did we make it up? He can't lose anything here. */
+export interface SortCard {
+  id: string
+  /** Heart asks, so she never claims anything made up. */
+  question: string
+  isReal: boolean
+  /** Fits after a right answer and after a wrong one. */
+  answer: string
+}
+
+/** What could be there, behind the pink curtain. */
+export interface Imagined {
+  name: string
+  /** Said by the warp ship: when the curtain opens, and when he has seen everything. */
+  hello: string
+  seenAll: string
+  things: MadeUp[]
+  /** The words on the button to the puzzle. */
+  call: string
+  puzzle: ShelterRules
+  /** What the ship says when it hands him the prize. */
+  gift: string
+  cards: SortCard[]
+}
+
 export interface Stop {
   id: StopId
   name: string
@@ -55,6 +112,7 @@ export interface Stop {
   welcome: string
   seenAll: string
   things: Thing[]
+  imagined: Imagined
 }
 
 export const stops = { alphaCentauri } satisfies Record<StopId, Stop>

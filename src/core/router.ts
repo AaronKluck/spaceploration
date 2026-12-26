@@ -13,11 +13,13 @@ export type Route =
   | { name: 'warp'; to: StopId }
   /** Another star, and what is around it. */
   | { name: 'stop'; id: StopId }
+  /** The made-up world there. */
+  | { name: 'imagined'; id: StopId }
   | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }
   | { name: 'land'; id: PlaceId }
   /** Whatever earns the prize there, such as digging. Without `stars`, he plays for the next star he does not have. */
-  | { name: 'puzzle'; id: PlaceId; stars?: number }
+  | { name: 'puzzle'; id: PlaceId | StopId; stars?: number }
 
 type Factories = { [N in Route['name']]: (route: Extract<Route, { name: N }>) => Screen }
 

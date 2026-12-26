@@ -63,13 +63,14 @@ export function stopScreen(id: StopId): Screen {
   })
   const count = el('p', { class: 'progress' })
   const next = el('button', { class: 'big', onclick: () => go({ name: 'stars' }) }, 'Where next?')
+  const imagine = el('button', { class: 'big imagine', onclick: () => go({ name: 'imagined', id }) }, 'Let’s imagine!')
   const ui = el(
     'div',
     { class: 'screen stop' },
     pins.root,
     el('button', { class: 'round top-left', label: 'Back to the stars', onclick: () => go({ name: 'stars' }) }, icon('back')),
     el('div', { class: 'heading' }, el('h1', {}, stop.name), count, el('p', { class: 'not-real-size' }, 'Not the real sizes')),
-    el('div', { class: 'corner' }, next),
+    el('div', { class: 'corner' }, next, imagine),
     card.root,
   )
 
@@ -117,7 +118,8 @@ export function stopScreen(id: StopId): Screen {
       spot.classList.toggle('open', at?.thing === thing)
     }
     count.textContent = `${facts.filter(hasSeen).length} of ${facts.length} real things`
-    next.classList.toggle('go', isDone())
+    // First what is real, and then what could be.
+    imagine.hidden = !isDone()
     ui.classList.toggle('reading', !!at)
   }
   markSpots()

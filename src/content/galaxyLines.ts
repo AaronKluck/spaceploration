@@ -18,7 +18,6 @@ export const GALAXY_LINES = {
   later: line('galaxy-later', 'That star is still too far away. More stars are coming!'),
 } satisfies Record<string, Line>
 
-/** The voice is only a stand-in until the user has picked one. */
 export const SHIP_LINES = {
   hello: ship('hello', 'Hello, captain! I am your warp ship! I am made up, but I am very, very fast. Hee hee!'),
   go: ship('go', 'Warp drive on! Hold on to your socks!'),
@@ -26,8 +25,46 @@ export const SHIP_LINES = {
   poke: ship('poke', 'Hee hee! That tickles!'),
 } satisfies Record<string, Line>
 
+/** The flare shelter is in the made-up garden, so the ship explains it. */
+export const SHELTER_LINES = {
+  steps: ship('shelter-steps', 'Look at the little suns! One lights up each time you put a piece in, or take one out. When all of them are on, the flare is here!'),
+  turning: ship('shelter-turning', 'Now the pieces can turn, too. Tap a piece to turn it!'),
+  extra: ship('shelter-extra', 'I was a bit silly, and I brought one piece too many. Which one don’t you need?'),
+  plants: ship('shelter-plants', 'My puffletops need light! Put a clear window right behind each one.'),
+  still: ship('shelter-still', 'This one can’t turn. Drag it into the frame!'),
+  dark: ship('shelter-dark', 'Oh no, that puffletop is in the dark! It needs a clear window.'),
+  burst: ship('shelter-burst', 'Whoosh! The flare came in through the holes, and the snoozles ran away! Don’t worry, they are fine.'),
+  gloomy: ship('shelter-gloomy', 'Here comes the flare! The shield is closed, but the puffletops had no light. Now they are droopy!'),
+  more: ship('shelter-more', 'The snoozles are back! Let’s try the same shield again.'),
+  help: ship('shelter-help', 'I put a piece in for you! Can you do the rest?'),
+  again: ship('shelter-again', 'All right, let’s take everything out and start this shield again!'),
+  next: ship('shelter-next', 'The shield held! Look how happy the snoozles are! Come along, there is a trickier one!'),
+} satisfies Record<string, Line>
+
+/** Sorting the cards at the end of a stop. */
+export const SORT_LINES = {
+  intro: line('sort-intro', 'You saw real things, and made-up things. Can you tell which is which?'),
+  done: ship('sort-done', 'Nobody can fool you, captain! Now I will take you anywhere you like!'),
+} satisfies Record<string, Line>
+
 export const welcomeLine = ({ id, welcome }: Stop): Line => line(`stop-${id}`, welcome)
 export const seenAllLine = ({ id, seenAll }: Stop): Line => line(`stop-${id}-all`, seenAll)
 
-/** Everything Heart says at a stop. */
-export const stopLines = (stop: Stop): Line[] => [welcomeLine(stop), seenAllLine(stop), ...stop.things.flatMap(({ facts }) => facts.map(({ id, text, level }) => ({ id, text, level })))]
+/** Everything said in the made-up world of a stop. */
+export function imaginedLines({ id, imagined: { hello, seenAll, things, puzzle, gift, cards } }: Stop) {
+  return {
+    hello: ship(`${id}-hello`, hello),
+    seenAll: ship(`${id}-all`, seenAll),
+    things: things.map(({ id: thing, real, pretend }) => ({ real: { id: real.id, text: real.text, level: real.level } as Line, pretend: ship(`${id}-${thing}`, pretend) })),
+    puzzle: ship(`${id}-puzzle`, puzzle.intro),
+    steps: [...puzzle.steps.map((text, i) => line(`${puzzle.kind}-${id}-${i + 1}`, text)), ship(`${id}-gift`, gift)],
+    cards: cards.map((card) => ({ question: line(`sort-${id}-${card.id}`, card.question), answer: line(`sort-${id}-${card.id}-answer`, card.answer) })),
+  }
+}
+
+/** Everything said at a stop. */
+export function stopLines(stop: Stop): Line[] {
+  const { hello, seenAll, things, puzzle, steps, cards } = imaginedLines(stop)
+  const facts = stop.things.flatMap((thing) => thing.facts.map(({ id, text, level }) => ({ id, text, level })))
+  return [welcomeLine(stop), seenAllLine(stop), ...facts, hello, seenAll, ...things.flatMap(({ real, pretend }) => [real, pretend]), puzzle, ...steps, ...cards.flatMap(({ question, answer }) => [question, answer])]
+}

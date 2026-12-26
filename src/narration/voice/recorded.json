@@ -4915,27 +4915,27 @@
   },
   "ship-hello": {
     "text": "Hello, captain! I am your warp ship! I am made up, but I am very, very fast. Hee hee!",
-    "voice": "am_puck",
-    "speed": 0.85,
-    "pitch": 1.35
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   },
   "ship-go": {
     "text": "Warp drive on! Hold on to your socks!",
-    "voice": "am_puck",
-    "speed": 0.85,
-    "pitch": 1.35
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   },
   "ship-there": {
     "text": "Ta-da! That tickled my engines!",
-    "voice": "am_puck",
-    "speed": 0.85,
-    "pitch": 1.35
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   },
   "ship-poke": {
     "text": "Hee hee! That tickles!",
-    "voice": "am_puck",
-    "speed": 0.85,
-    "pitch": 1.35
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   },
   "stop-alphaCentauri": {
     "text": "We made it! This is Alpha Centauri. It is not just one star. It has three! Everything here is real, but really it is much, much farther apart. Tap each thing to find out what people know!",
@@ -5035,6 +5035,204 @@
   },
   "galaxy-later": {
     "text": "That star is still too far away. More stars are coming!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-shelter-steps": {
+    "text": "Look at the little suns! One lights up each time you put a piece in, or take one out. When all of them are on, the flare is here!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-turning": {
+    "text": "Now the pieces can turn, too. Tap a piece to turn it!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-extra": {
+    "text": "I was a bit silly, and I brought one piece too many. Which one don’t you need?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-plants": {
+    "text": "My puffletops need light! Put a clear window right behind each one.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-still": {
+    "text": "This one can’t turn. Drag it into the frame!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-dark": {
+    "text": "Oh no, that puffletop is in the dark! It needs a clear window.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-burst": {
+    "text": "Whoosh! The flare came in through the holes, and the snoozles ran away! Don’t worry, they are fine.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-gloomy": {
+    "text": "Here comes the flare! The shield is closed, but the puffletops had no light. Now they are droopy!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-more": {
+    "text": "The snoozles are back! Let’s try the same shield again.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-help": {
+    "text": "I put a piece in for you! Can you do the rest?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-again": {
+    "text": "All right, let’s take everything out and start this shield again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-next": {
+    "text": "The shield held! Look how happy the snoozles are! Come along, there is a trickier one!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sort-intro": {
+    "text": "You saw real things, and made-up things. Can you tell which is which?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-sort-done": {
+    "text": "Nobody can fool you, captain! Now I will take you anywhere you like!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-hello": {
+    "text": "Nobody knows what it looks like on Proxima b. So let’s imagine something! I made this garden up, and everything inside the pink edge, too. Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-all": {
+    "text": "That is my whole garden, captain! But the snoozles still need a shield. Will you help them, before the next flare comes?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-sunset": {
+    "text": "Scientists think that one side of this planet could always face its star. Then, on the edge between day and night, it would be sunset all the time!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-sunset": {
+    "text": "So I put my garden right there! It is always bedtime here, and nobody ever has to get up. Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-plants": {
+    "text": "Scientists think that plants near other stars might not be green. Maybe they would be yellow, or even red! But nobody has ever found one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-puffletop": {
+    "text": "So I made up puffletops! They are red and fluffy, and when you tickle them, they go poof!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-hiding": {
+    "text": "Scientists think that big flares could hit this planet at least once a day! If anything lived here, it might need a good place to hide.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-snoozle": {
+    "text": "So I made up snoozles! They are fuzzy, they nap all day, and they giggle in their sleep. But they don’t have a shield yet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-puzzle": {
+    "text": "Uh-oh! A big flare is coming, and the snoozles have no shield! Drag the pieces into the frame, and don’t leave any holes!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "shelter-alphaCentauri-1": {
+    "text": "You closed every hole, so the flare could not get in!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "shelter-alphaCentauri-2": {
+    "text": "Our Sun has flares, too. Here on Earth, the air above us helps to keep us safe. So does a giant magnet inside our planet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "shelter-alphaCentauri-3": {
+    "text": "So when people look for life near other stars, they also look for something that could keep it safe.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-gift": {
+    "text": "And this is for you, captain! A jar of starlight! I made it up, but doesn’t it glow nicely?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sort-alphaCentauri-flares": {
+    "text": "Does the little red star really have big flares?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-flares-answer": {
+    "text": "That is real! People have seen its flares with telescopes.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-snoozles": {
+    "text": "Do snoozles really live there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-snoozles-answer": {
+    "text": "Snoozles are made up! So far, the only life we know about is here on Earth. But people are looking!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-planet": {
+    "text": "Is there really a planet called Proxima b?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-planet-answer": {
+    "text": "That planet is real! But nobody knows yet what it looks like there.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

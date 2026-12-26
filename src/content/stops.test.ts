@@ -1,9 +1,8 @@
 import { expect, it } from 'vitest'
-import { SHIP_LINES } from './galaxyLines'
 import { everyLine } from './script'
 import { stops } from './stops'
 
-const facts = Object.values(stops).flatMap((stop) => stop.things.flatMap((thing) => thing.facts))
+const facts = Object.values(stops).flatMap((stop) => [...stop.things.flatMap((thing) => thing.facts), ...stop.imagined.things.map((thing) => thing.real)])
 
 it('has a source and a date for everything it says about other stars', () => {
   expect(facts.filter((f) => !/^https:\/\//.test(f.source) || !/^\d{4}-\d{2}-\d{2}$/.test(f.checked)).map((f) => f.id)).toEqual([])
@@ -21,9 +20,23 @@ it('never calls a planet real if nobody is sure of it', () => {
 
 it('gives every fact its own name, and starts it with the name of its stop', () => {
   expect(new Set(facts.map((f) => f.id)).size).toBe(facts.length)
-  for (const stop of Object.values(stops)) for (const thing of stop.things) for (const { id } of thing.facts) expect(id.startsWith(`${stop.id}-`)).toBe(true)
+  for (const stop of Object.values(stops)) for (const { id } of [...stop.things.flatMap((thing) => thing.facts), ...stop.imagined.things.map((thing) => thing.real)]) expect(id.startsWith(`${stop.id}-`)).toBe(true)
 })
 
-it('lets only the ship talk with the voice of the ship', () => {
-  expect(everyLine().filter((l) => l.by === 'ship').map((l) => l.id).sort()).toEqual(Object.values(SHIP_LINES).map((l) => l.id).sort())
+it('lets the ship tell only silly and made-up things, and Heart never', () => {
+  for (const { id, by, level } of everyLine()) {
+    expect(id.startsWith('ship-')).toBe(by === 'ship')
+    if (by === 'ship') expect(level).toBeUndefined()
+  }
+  const invented = /snoozle|puffletop/i
+  // She may ask about them, and say that they are made up.
+  expect(everyLine().filter(({ by, text }) => !by && invented.test(text) && !/^Do snoozles|made up/.test(text)).map(({ id }) => id)).toEqual([])
+})
+
+it('asks about real and made-up things at the end', () => {
+  for (const { imagined } of Object.values(stops)) {
+    expect(imagined.cards).toHaveLength(3)
+    expect(new Set(imagined.cards.map((card) => card.isReal)).size).toBe(2)
+    for (const { answer, isReal } of imagined.cards) expect(/made up/.test(answer)).toBe(!isReal)
+  }
 })

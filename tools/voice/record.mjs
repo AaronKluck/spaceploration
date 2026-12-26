@@ -20,8 +20,8 @@ const VOICE = 'af_heart'
 const SPEED = 0.87
 /** Made-up things are told by the alien: the same voice, but smaller and sillier. */
 const ALIEN_PITCH = 1.4
-/** The warp ship. Only a stand-in until the user has picked one of the samples. Changing it here records its lines again. */
-const SHIP = { voice: 'am_puck', speed: 0.85, pitch: 1.35 }
+/** The warp ship: a deep, jolly voice. Changing it here records all its lines again. */
+const SHIP = { voice: 'am_santa', speed: 1.1, pitch: 0.88 }
 
 /** Words Kokoro reads wrong, spelled the way they sound. To record a line again after a change here, take it out of recorded.json. */
 const SOUNDS_LIKE = {

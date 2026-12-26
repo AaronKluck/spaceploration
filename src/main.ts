@@ -8,6 +8,7 @@ import { icon } from './core/dom'
 import { run, step } from './core/engine'
 import { go, setRoutes } from './core/router'
 import { starsPage } from './galaxy/starsPage'
+import { imaginedScreen } from './galaxy/imaginedScreen'
 import { stopScreen } from './galaxy/stopScreen'
 import { warp } from './galaxy/warp'
 import { landScreen } from './minigames/land'
@@ -29,6 +30,7 @@ setRoutes({
   stars: (r) => starsPage(r.fromHome),
   warp: (r) => warp(r.to),
   stop: (r) => stopScreen(r.id),
+  imagined: (r) => imaginedScreen(r.id),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   land: (r) => landScreen(r.id),

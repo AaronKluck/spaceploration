@@ -14,7 +14,7 @@ export interface Progress {
   design: Design
   builds: Partial<Record<PlaceId, Build>>
   /** The most stars he has won in each place's puzzle. Read it with `starsAt`. */
-  stars: Partial<Record<PlaceId, number>>
+  stars: Partial<Record<PlaceId | StopId, number>>
   /** Levels he has finished in runs he is still in the middle of, by place and stars. Read it with `runAt`. */
   runs: Record<string, number>
   /** Parts earned by exploring, on top of the starting set. */

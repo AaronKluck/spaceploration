@@ -5,6 +5,8 @@ import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
+import { starsAt } from '../minigames/puzzleStars'
+import { starRow } from '../minigames/starPicker'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { light } from '../world/paint'
@@ -76,7 +78,7 @@ export function starsPage(fromHome = false): Screen {
     if (id === 'sun') return namePin('Our Sun', tap, 'Our Sun')
     if (!isStop(id)) return withClass(namePin('A star for later', tap, el('span', { class: 'who' }, icon('lock'), '???')), 'locked')
     const { name, lightYears } = stops[id]
-    const pin = namePin(name, tap, name, el('small', {}, `${Math.round(lightYears)} light-years`))
+    const pin = namePin(name, tap, name, el('small', {}, `${Math.round(lightYears)} light-years`), starsAt(id) > 0 && starRow(id))
     return save.stops.includes(id) ? pin : withClass(pin, 'hint')
   }
 
