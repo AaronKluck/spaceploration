@@ -129,8 +129,8 @@ export function placeScreen(id: PlaceId): Screen {
     resume()
     if (!hunt.fresh) return
     say(HUNT_LINES.intro)
-    // Let the instructions finish first, unless he has already begun.
-    later(7500, () => hunt.fresh && sayClue())
+    // Let the instructions finish first, unless he has already begun or is reading a fact.
+    later(7500, () => hunt.fresh && !card.isOpen && sayClue())
   }
 
   /** Goes on with the hunt after a card closes. */
