@@ -23,6 +23,25 @@ function* everyRocket(parts: StackPart[]): Generator<Design> {
   }
 }
 
+describe('the light sail', () => {
+  const lower: StackPart[] = ['engine', 'fuel', 'oxygen', 'separator']
+  it('goes farther than no sail, without any fuel, and farther the less it pulls', () => {
+    const light = rangeOf(rocket([...lower, 'lightSail', 'cabin']))
+    expect(light).toBeGreaterThan(rangeOf(rocket([...lower, 'cabin'])) * 1.5)
+    expect(rangeOf(rocket([...lower, 'lightSail', 'fuel', 'oxygen', 'cabin']))).toBeLessThan(light)
+  })
+  it('works without sunlight for electricity', () => {
+    const sailing = rocket([...lower, 'lightSail', 'cabin'])
+    const need = rangeOf(sailing) - 0.01
+    expect(fly(sailing, { need, sun: 'dim' }).kind).toBe('ok')
+  })
+  it.each<[string, Design]>([
+    ['tooWeak', rocket(['lightSail', 'cabin'])],
+    ['tooWeak', rocket(['lightSail', 'cabin'], { left: true, right: true })],
+    ['sailStuck', rocket(['engine', 'fuel', 'oxygen', 'lightSail', 'cabin'])],
+  ])('can fail: %s', (want, design) => expect(kind(design)).toBe(want))
+})
+
 describe('ways to fail', () => {
   it.each<[string, Design]>([
     ['empty', rocket([], { fins: false })],

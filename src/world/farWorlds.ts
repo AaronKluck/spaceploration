@@ -2,7 +2,7 @@ import { Color, DoubleSide, Group, Mesh, MeshPhysicalMaterial, RingGeometry, Sha
 import { edit, NOISE } from './shading'
 
 /** Simple models of worlds he cannot visit yet, for small pictures. Bigger ones need more detail. */
-export type FarWorldId = 'saturn' | 'uranus' | 'neptune' | 'pluto'
+export type FarWorldId = 'saturn' | 'neptune' | 'pluto'
 
 interface FarWorld {
   tilt: number
@@ -18,11 +18,6 @@ const FAR_WORLDS: Record<FarWorldId, FarWorld> = {
     look: `
       float band = noise(vec3(d.y * 11.0, 3.0, 5.0)) * 0.65 + noise(vec3(d.y * 27.0, 8.0, 1.0)) * 0.35;
       c = mix(${glsl('#b98a55')}, ${glsl('#f3dcae')}, smoothstep(0.2, 0.75, band));`,
-  },
-  // It is tipped over on its side, and its clouds are almost all one color.
-  uranus: {
-    tilt: 1.7,
-    look: `c = mix(${glsl('#8fd0d8')}, ${glsl('#d3f1f0')}, smoothstep(0.1, 1.0, d.y));`,
   },
   // Only a bit bluer than Uranus. The famous deep blue pictures had their colors turned up:
   // https://www.ox.ac.uk/news/2024-01-05-new-images-reveal-what-neptune-and-uranus-really-look

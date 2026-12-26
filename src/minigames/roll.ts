@@ -12,13 +12,15 @@ import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 import { isWon, startOf, turn, type End, type Kind, type State, type Way } from './rollBoard'
-import { batteryFor, deal } from './rollDeal'
+import { batteryFor, deal, tryDeal, type Deal } from './rollDeal'
 import { RollPanel, roomForWheel } from './rollPanel'
 import { RollStage } from './rollStage'
 import { shortest } from './rollThinking'
 
 /** After this many misses, the first turn glows, and one miss later every turn does. */
 const FIRST_HINT = 2
+/** Milliseconds of each frame for making the next wheel. The biggest wheels take many tries. */
+const DEALING = 5
 
 /** From nearly behind us, so that the blocks do not hide much in their shadows. */
 const LAMP = new Vector3(-3, 5, 11)
@@ -39,6 +41,8 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
   let round = deal(wheels[done])
   let state: State = startOf(round.board)
   let battery = batteryFor(round, 0)
+  /** The next wheel, made a little at a time while he looks at the diamonds he caught. */
+  let coming: Deal | undefined
   let mode: 'ready' | 'tumbling' | 'won' | 'lost' = 'ready'
   /** Why he lost, if something went into the wrong hole. */
   let mishap: Line | undefined
@@ -113,11 +117,17 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
     const line = newsFor(done) ?? ROLL_LINES.next
     say(ROLL_LINES.next)
     later(2400, () => {
-      round = deal(wheels[done])
+      round = coming ?? deal(wheels[done])
+      coming = undefined
       stage.lay(round.board)
       begin()
       if (line !== ROLL_LINES.next) tell(line)
     })
+  }
+
+  function prepareNext(): void {
+    const enough = performance.now() + DEALING
+    while (!coming && performance.now() < enough) coming = tryDeal(wheels[done], Math.random)
   }
 
   function celebrate(): void {
@@ -186,6 +196,7 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
       if (way) go(way)
     },
     update(dt) {
+      if (mode === 'won' && done < wheels.length) prepareNext()
       stage.frame(roomForWheel())
       stage.update(dt)
     },

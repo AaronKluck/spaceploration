@@ -4,8 +4,8 @@ import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
 import type { Veil } from '../world/veil'
-import { latLon, worlds } from '../world/worlds'
-import { Turn } from './turn'
+import { worlds } from '../world/worlds'
+import { firstTurn, type Turn } from './turn'
 
 const SIZE = 2.2
 /** How long radar takes to look all the way across. */
@@ -39,8 +39,7 @@ export class Globe {
     this.turning.add(this.ball)
     this.turning.scale.setScalar(SIZE)
     this.scene.add(this.turning)
-    const { lean, tilt } = worlds[id]
-    this.turn = lean === undefined ? new Turn(latLon(0, face)) : new Turn(latLon(0, face), tilt, lean)
+    this.turn = firstTurn(worlds[id], face)
   }
 
   /** The direction from the world's center to the spot in the middle of the picture. */

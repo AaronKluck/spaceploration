@@ -1,5 +1,5 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
+import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, MOON_LINES, NEXT_LINES } from '../content/lines'
 import { FUEL_STOP, MELT_PROBE } from '../content/place'
 import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
@@ -37,6 +37,8 @@ interface Shot {
 const MORPH_SECONDS = 3.2
 const TRIP_DISTANCE = 9
 const CLOSE_FROM = new Vector3(0, 0.1, 1)
+/** Uranus and its moons are smaller on the easy map, so the camera goes closer. Five moons also need more room on the sides. */
+const UP_CLOSE: Partial<Record<Cluster, { near: number; wide: number; tall: number }>> = { uranus: { near: 0.7, wide: 1.35, tall: 2.4 } }
 const SHOTS: Record<Exclude<View, 'close'>, Shot> = {
   easy: { look: new Vector3(0.3, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 15.5, width: 18.3 },
   /** Looks straight along the map. How far out is up to him. */
@@ -73,7 +75,8 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   const next = nextPlaces()
   // A tall screen has room above and below, so spread the worlds out that way.
-  const spread = new Vector3(1, innerHeight > innerWidth ? 3.3 : 1, 1)
+  const isTall = innerHeight > innerWidth
+  const spread = new Vector3(1, isTall ? 3.3 : 1, 1)
   const bodies = BODIES.map((body) => {
     const { group, ball } = bodyModel(body.id)
     group.userData.body = body.id
@@ -81,7 +84,14 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     scene.add(group)
     const pin = makePin(body, () => choose(body.id))
     // The belt is only seen up close, where there is enough room already.
-    const easy = hiddenIn(body.id) === 'belt' ? body.easy : body.easy.clone().multiply(spread)
+    const home = hiddenIn(body.id)
+    const easy = home === 'belt' ? body.easy : body.easy.clone().multiply(spread)
+    const room = home && UP_CLOSE[home]
+    if (room) {
+      const planet = BODIES.find(({ id }) => id === home)!.easy
+      if (isTall) easy.y += (body.easy.y - planet.y) * (room.tall - spread.y)
+      else easy.x += (body.easy.x - planet.x) * (room.wide - 1)
+    }
     return { ...body, easy, group, ball, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
@@ -197,12 +207,13 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function closeLine(): Line {
     const goal = next.find((id) => id === cluster || clusterOf(id) === cluster)
-    return (goal && CLOSE_LINES[goal]) ?? (cluster === 'belt' ? MAP_LINES.belt : MAP_LINES.moons)
+    const usual = cluster === 'belt' || !cluster ? undefined : MOON_LINES[cluster]
+    return (goal && CLOSE_LINES[goal]) ?? usual ?? MAP_LINES.belt
   }
 
   function whereNext(): Line[] {
     if (view === 'close') return [closeLine()]
-    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [PART_INFO.slingshot.about]
+    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [MAP_LINES.allDone]
   }
 
   function goalLine(id: PlaceId): Line | undefined {
@@ -266,7 +277,8 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (view === 'real') return realShot()
     if (view !== 'close') return SHOTS[view]
     if (cluster === 'belt') return { look: beltMiddle, from: CLOSE_FROM, distance: 7.5, width: 4.4 }
-    return { look: find(cluster!).easy, from: CLOSE_FROM, distance: 10.5, width: 8.8 }
+    const near = UP_CLOSE[cluster!]?.near ?? 1
+    return { look: find(cluster!).easy, from: CLOSE_FROM, distance: 10.5 * near, width: 8.8 * near }
   }
 
   const look = shotNow().look.clone()

@@ -7,15 +7,15 @@ import { planet } from '../world/planets'
 import type { WorldId } from '../world/worlds'
 import { BODIES } from './bodies'
 
-/** How far back the camera is. Saturn needs room for its rings, and the Sun fills its circle. */
-const BACK: Partial<Record<Pictured, number>> = { saturn: 11.2, sun: 5 }
+/** How far back the camera is. Saturn and Uranus need room for their rings, and the Sun fills its circle. */
+const BACK: Partial<Record<Pictured, number>> = { saturn: 11.2, uranus: 10.4, sun: 5 }
 const USUAL_BACK = 5.6
 /** How wide a picture is, in pixels. It is drawn at twice that size first, so its edges look smooth. */
 const SIZE = 168
 
 type Pictured = WorldId | FarWorldId
 
-const FAR_AWAY: readonly string[] = ['saturn', 'uranus', 'neptune', 'pluto'] satisfies FarWorldId[]
+const FAR_AWAY: readonly string[] = ['saturn', 'neptune', 'pluto'] satisfies FarWorldId[]
 const isFar = (id: Pictured): id is FarWorldId => FAR_AWAY.includes(id)
 
 /**

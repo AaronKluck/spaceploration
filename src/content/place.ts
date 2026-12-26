@@ -20,6 +20,11 @@ export type PlaceId =
   | 'ganymede'
   | 'callisto'
   | 'uranus'
+  | 'miranda'
+  | 'ariel'
+  | 'umbriel'
+  | 'titania'
+  | 'oberon'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -228,5 +233,12 @@ export const MELT_PROBE = 'meltProbe' as string as PartKind
 export const SULFUR_BRICKS = 'sulfurBricks' as string as PartKind
 export const ICE_RADAR = 'iceRadar' as string as PartKind
 export const MOON_BASE = 'moonBase' as string as PartKind
+
+/** Earned on Uranus's moons, just for fun too. */
+export const JET_PACK = 'jetPack' as string as PartKind
+export const SODA_MAKER = 'sodaMaker' as string as PartKind
+export const TOOL_PRINTER = 'toolPrinter' as string as PartKind
+export const QUAKE_LISTENER = 'quakeListener' as string as PartKind
+export const WATER_TELESCOPE = 'waterTelescope' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

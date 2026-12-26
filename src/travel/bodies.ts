@@ -49,7 +49,11 @@ const JUPITER_REAL = fromSun(JUPITER_AU, 0.08)
 
 const isMoonOfAPlanet = (id: BodyId): boolean => id in places && isMoon(id as PlaceId)
 
-const besideJupiter = (km: number): Vector3 => JUPITER_REAL.clone().setX(JUPITER_REAL.x + real(km))
+const URANUS_REAL = fromSun(URANUS_AU, 0.02)
+
+const beside = (planet: Vector3, km: number): Vector3 => planet.clone().setX(planet.x + real(km))
+const besideJupiter = (km: number): Vector3 => beside(JUPITER_REAL, km)
+const besideUranus = (km: number): Vector3 => beside(URANUS_REAL, km)
 
 export const BODIES: Body[] = [
   { id: 'sun', name: 'Sun', secret: false, easy: new Vector3(-9.6, 0.2, -1), easySize: 3.4, real: fromSun(0), realSize: real(696_000), turn: 0, spin: 0.02 },
@@ -67,6 +71,12 @@ export const BODIES: Body[] = [
   { id: 'ganymede', name: places.ganymede.name, secret: false, easy: new Vector3(10.2, 3.6, -1.6), easySize: 0.66, real: besideJupiter(1_070_400), realSize: real(2631), turn: -1.1, spin: 0 },
   { id: 'callisto', name: places.callisto.name, secret: false, easy: new Vector3(10.3, 1.2, -1.6), easySize: 0.6, real: besideJupiter(1_882_700), realSize: real(2410), turn: -0.6, spin: 0 },
   { id: 'saturn', name: 'Saturn', secret: true, easy: new Vector3(10.2, -0.9, -5), easySize: 1.05, real: fromSun(SATURN_AU, -0.05), realSize: real(58_232), turn: 0, spin: 0 },
+  { id: 'uranus', name: places.uranus.name, secret: false, easy: new Vector3(1.2, -3.85, -3), easySize: 0.8, real: URANUS_REAL, realSize: real(25_362), turn: 1.9, spin: 0.06 },
+  { id: 'miranda', name: places.miranda.name, secret: false, easy: new Vector3(-0.62, -4.66, -2.02), easySize: 0.28, real: besideUranus(129_846), realSize: real(236), turn: -2.2, spin: 0 },
+  { id: 'ariel', name: places.ariel.name, secret: false, easy: new Vector3(-0.62, -3.19, -2.02), easySize: 0.32, real: besideUranus(190_929), realSize: real(579), turn: -1.2, spin: 0 },
+  { id: 'umbriel', name: places.umbriel.name, secret: false, easy: new Vector3(2.67, -3.01, -2.02), easySize: 0.32, real: besideUranus(265_986), realSize: real(585), turn: 0, spin: 0 },
+  { id: 'titania', name: places.titania.name, secret: false, easy: new Vector3(3.26, -3.92, -2.02), easySize: 0.42, real: besideUranus(436_298), realSize: real(788), turn: -0.9, spin: 0 },
+  { id: 'oberon', name: places.oberon.name, secret: false, easy: new Vector3(2.67, -4.87, -2.02), easySize: 0.39, real: besideUranus(583_511), realSize: real(761), turn: -2.2, spin: 0 },
 ]
 
 /** A world on the real map, and how long a real robot took to get there (or people, for the Moon). */
@@ -87,12 +97,13 @@ const TIMES: Partial<Record<BodyId, string>> = {
   mercury: 'More than 6 years',
   // Cassini: https://science.nasa.gov/mission/cassini/
   saturn: 'Almost 7 years',
+  // Voyager 2: https://science.nasa.gov/mission/voyager/
+  uranus: 'More than 8 years',
 }
 
 /** Too far for the easy map. Their robots were Voyager 2 and New Horizons. */
 const FAR_WORLDS: RealWorld[] = [
   // https://science.nasa.gov/mission/voyager/
-  { id: 'uranus', name: 'Uranus', time: 'More than 8 years', at: fromSun(URANUS_AU, 0.02) },
   { id: 'neptune', name: 'Neptune', time: '12 years', at: fromSun(NEPTUNE_AU, -0.012) },
   // https://science.nasa.gov/mission/new-horizons/
   { id: 'pluto', name: 'Pluto', time: '9 and a half years', at: fromSun(PLUTO_AU, 0.01) },

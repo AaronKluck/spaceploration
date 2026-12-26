@@ -4,11 +4,12 @@ import type { PlaceId, RocketGoal } from './places'
 
 const line = (id: string, text: string): Line => ({ id, text })
 
+type UranusKeepsake = 'jetPack' | 'sodaMaker' | 'toolPrinter' | 'quakeListener' | 'waterTelescope'
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
+type KeepsakeKind = 'fuelStop' | 'slingshot' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase' | UranusKeepsake
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
-export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
+export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
   engine: { name: 'Engine', about: line('part-engine', 'An engine! Fire shoots down, and the rocket goes up.') },
   ionEngine: {
     name: 'Ion engine',
@@ -40,14 +41,16 @@ export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Li
     about: line('part-light-sail', 'A light sail! Sunlight pushes it, so it needs no fuel. But it only works up in space, and it can’t pull heavy things.'),
   },
   fuelStop: { name: 'Fuel stop' },
-  slingshot: {
-    name: 'Gravity slingshot',
-    about: line('part-slingshot', 'You know the gravity slingshot! One day, Jupiter can throw us all the way to Saturn. Where do you want to go now?'),
-  },
+  slingshot: { name: 'Gravity slingshot' },
   meltProbe: { name: 'Ice-melting robot' },
   sulfurBricks: { name: 'Sulfur bricks' },
   iceRadar: { name: 'Ice radar' },
   moonBase: { name: 'Moon base' },
+  jetPack: { name: 'Jet pack' },
+  sodaMaker: { name: 'Soda machine' },
+  toolPrinter: { name: 'Tool printer' },
+  quakeListener: { name: 'Quake listener' },
+  waterTelescope: { name: 'Liquid telescope' },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -118,6 +121,8 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!'),
   jupiter: line('map-jupiter-open', 'You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!'),
   europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap Jupiter to find it!'),
+  uranus: line('map-uranus-open', 'Now we can fly super far, all the way to Uranus! It is the planet that lies on its side. Tap it!'),
+  miranda: line('map-miranda-open', 'Uranus has a little moon with a giant cliff! Tap Uranus to find Miranda!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
 }
@@ -125,6 +130,7 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
 /** Said instead when he has been there, but still has to win its prize. */
 export const BACK_LINES: Partial<Record<PlaceId, Line>> = {
   jupiter: line('map-jupiter-back', 'Jupiter has something new to try! Can you throw a probe with its gravity? Tap Jupiter!'),
+  uranus: line('map-uranus-back', 'There are still diamonds to catch at Uranus! Tap Uranus!'),
 }
 
 /** Said up close instead, when he can go here next. */
@@ -133,9 +139,11 @@ export const CLOSE_LINES: Partial<Record<PlaceId, Line>> = {
   ceres: line('map-ceres-close', 'You have an ion engine! Now you can reach Ceres. Tap it!'),
   // Moons are open too, while he still has to win the prize here.
   jupiter: line('map-jupiter-close', 'Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!'),
+  uranus: line('map-uranus-close', 'Here are Uranus and its five big moons! Tap Uranus to catch diamonds, or pick a moon to visit!'),
 }
 
 const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
+const URANUS_MOON_LOCKED = line('map-uranus-moon-locked', 'That is one of the moons of Uranus. Go to Uranus first!')
 
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
 export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
@@ -149,6 +157,11 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   ganymede: MOON_LOCKED,
   callisto: MOON_LOCKED,
   uranus: line('map-uranus-locked', 'Uranus is super, super far away! Learn the gravity slingshot at Jupiter first.'),
+  miranda: URANUS_MOON_LOCKED,
+  ariel: URANUS_MOON_LOCKED,
+  umbriel: URANUS_MOON_LOCKED,
+  titania: URANUS_MOON_LOCKED,
+  oberon: URANUS_MOON_LOCKED,
   venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
   mercury: line('map-mercury-locked', 'It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.'),
 }
@@ -171,10 +184,17 @@ export const MAP_LINES = {
   real: line('map-real', 'This is how far apart they really are! The planets are too tiny to see, so each circle is a zoomed-in picture. Slide the map to fly farther out!'),
   // At the speed of Voyager 1: https://science.nasa.gov/mission/voyager/
   nextStar: line('map-next-star', 'Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.'),
-  moons: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
+  allDone: line('map-all-done', 'You have been everywhere we can go so far! Where do you want to go again?'),
   belt: line('map-belt', 'Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
+
+/** Said up close to a planet with moons. */
+export const MOON_LINES: Partial<Record<PlaceId, Line>> = {
+  jupiter: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
+  // 29 in 2026: https://science.nasa.gov/uranus/moons/facts/
+  uranus: line('map-uranus-moons', 'Uranus has more than twenty moons, and here are the five big ones! Which one do you want to visit?'),
+}
 
 /** The photo mission: finding things on a globe. */
 export const HUNT_LINES = {

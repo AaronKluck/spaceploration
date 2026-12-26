@@ -1,5 +1,5 @@
 import type { Wheel } from '../content/place'
-import { insideOf, startOf, tumble, type Board, type Kind, type Spot, type Thing, type Way } from './rollBoard'
+import { insideOf, isWon, startOf, tumble, turn, WAYS, type Board, type Kind, type Spot, type Thing, type Way } from './rollBoard'
 import { luck, shortest } from './rollThinking'
 
 type Random = () => number
@@ -57,8 +57,19 @@ function check(wheel: Wheel, board: Board): Way[] | undefined {
   const start = startOf(board)
   const answer = shortest(board, start, turns)
   if (answer?.length !== turns || new Set(answer).size < 2) return undefined
+  if (WAYS.some((way) => canSpin(board, way, turns + SPARE.most))) return undefined
   if (luck(board, start, turns + SPARE.first) > LUCKIEST) return undefined
   return needsAll(wheel, board) ? answer : undefined
+}
+
+/** Whether it is won by turning the same way over and over. */
+function canSpin(board: Board, way: Way, most: number): boolean {
+  let state = startOf(board)
+  for (let i = 0; i < most && !state.lost; i++) {
+    state = turn(board, state, way).state
+    if (isWon(board, state)) return true
+  }
+  return false
 }
 
 /** Takes one kind of thing away at a time. If the board gets no easier or harder, that thing was only decoration. */

@@ -1,8 +1,9 @@
 import { MathUtils, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { places } from '../content/places'
-import { latLon } from '../world/worlds'
+import { latLon, worlds } from '../world/worlds'
 import { FILM, Hunt, type HuntFact } from './hunt'
+import { firstTurn } from './turn'
 
 /** Where a pretend player points the camera next. */
 type Player = (target: HuntFact, all: HuntFact[], random: () => number) => Vector3
@@ -60,7 +61,7 @@ describe.each(hunts)('the photo mission on $id', ({ id, face, facts }) => {
     expect(winRate(facts, getsMixedUp, 2)).toBeGreaterThan(winRate(facts, getsMixedUp))
   })
   it('does not open with the first answer already in the frame', () => {
-    expect(new Hunt(facts).snap(latLon(0, face))).not.toMatch(/found|hot/)
+    expect(new Hunt(facts).snap(firstTurn(worlds[id], face).middle)).not.toMatch(/found|hot/)
   })
   it('puts the marker for each fact on or beside the thing itself', () => {
     for (const fact of facts) {

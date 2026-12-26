@@ -6,6 +6,11 @@ import { europa } from './jupiter/europa'
 import { ganymede } from './jupiter/ganymede'
 import { io } from './jupiter/io'
 import { jupiter } from './jupiter/jupiter'
+import { ariel } from './uranus/ariel'
+import { miranda } from './uranus/miranda'
+import { oberon } from './uranus/oberon'
+import { titania } from './uranus/titania'
+import { umbriel } from './uranus/umbriel'
 import { uranus } from './uranus/uranus'
 
 export { latLon } from './features'
@@ -27,6 +32,8 @@ export interface World {
   tilt: number
   /** For a world that lies on its side: how far its upper end is turned toward us. It starts like that up close too. */
   lean?: number
+  /** Up close, how far above its middle he looks from, in radians. Less than zero is from below, for worlds with their best side there. */
+  above?: number
   /** Only for planets made of gas: storms that stir the clouds around them. */
   storms?: Storm[]
   /** How much of the stripes and swirls shows through the haze, from 0 to 1. */
@@ -52,6 +59,11 @@ export type WorldId =
   | 'ganymede'
   | 'callisto'
   | 'uranus'
+  | 'miranda'
+  | 'ariel'
+  | 'umbriel'
+  | 'titania'
+  | 'oberon'
 
 // ---------- Sun ----------
 
@@ -519,6 +531,11 @@ export const worlds: Record<WorldId, World> = {
   ganymede,
   callisto,
   uranus,
+  miranda,
+  ariel,
+  umbriel,
+  titania,
+  oberon,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */

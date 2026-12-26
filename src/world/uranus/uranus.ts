@@ -42,9 +42,9 @@ export const uranus: World = {
     if (lights < 1 && stripes(d, LIGHTS, 9, -0.35 + lights * 0.7)) return { color: lights < 0.65 ? '#e7a6ff' : '#b79cf5', height }
     const lat = toLat(d)
     if (lat > 57) return { color: '#f4ffff', height }
-    if (lat > 50) return { color: '#d3f1f0', height }
+    if (lat > 50) return { color: '#c4eff0', height }
     // A darker lane around the cap.
-    if (lat > 44) return { color: '#7fc3cd', height }
-    return { color: lat > 20 ? '#a5dde2' : lat > -12 ? '#97d5dd' : lat > -45 ? '#8fced8' : '#84c4d0', height }
+    if (lat > 44) return { color: '#62b9c8', height }
+    return { color: lat > 20 ? '#93dfe6' : lat > -12 ? '#82d6e1' : lat > -45 ? '#78cddc' : '#6cc2d4', height }
   },
 }
