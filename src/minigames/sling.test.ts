@@ -240,6 +240,32 @@ describe('a round', () => {
       expect(round.probes).toBeLessThanOrEqual(10)
     }
   })
+  it.each(['stop', 'orbit'] as const)('for more stars (%s) can go on in the middle, with a fair box of probes', (twist) => {
+    const later = SlingRound.deal(twist)
+    const { probes } = later
+    later.goOnAt(3)
+    expect([later.at, later.kept]).toEqual([3, 3])
+    expect(later.probes).toBeGreaterThan(probes)
+    expect(later.probes).toBeLessThanOrEqual(10)
+    expect(later.last).toBeUndefined()
+    const random = dice(5)
+    for (let done = 1; done < later.lessons.length; done++) {
+      const wins = Array.from({ length: 60 }, () => {
+        const round = SlingRound.deal(twist, random)
+        round.goOnAt(done)
+        return playRound(round, learner(random))
+      })
+      expect(wins.filter(Boolean).length).toBe(60)
+    }
+  })
+  it('counts a loss right away, so leaving is not a way around it', () => {
+    const round = SlingRound.deal('orbit')
+    round.goOnAt(4)
+    lose(round)
+    expect([round.at, round.kept]).toEqual([4, 3])
+    round.again()
+    expect([round.at, round.kept]).toEqual([3, 3])
+  })
   it('never shows the whole path to the gate, however much it helps', () => {
     const box: Box = { start: 20, bonus: 0, most: 20, help: 9, backOne: true }
     // A moving gate is somewhere else by then, so its place gives nothing away.

@@ -186,6 +186,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 - In both, every miss points the right way: too close to the planet, or too far from it. When there is nothing left in between, he should pull less. A test checks this for each level.
 - For one star he starts with 5 probes, and every ring gives him 3 more. When they run out, he goes back to the first ring with one more probe.
 - For two and three stars, he goes back just one ring, with a new box of probes. His green path there shows what worked, and the ring where he lost is as big as it was. The box never holds more than 10, so he cannot save up a big pile. Two stars give him more probes (`BOXES` in `src/minigames/slingRules.ts`), because he has to find both his aim and his pull.
+- If he leaves in the middle and comes back, he goes on at the same ring, with a few more probes than at the start. He hears again what this run is about, and the last new thing up to that ring. Losing takes a ring away at once, so leaving does not get around it.
 - In these long runs, he hears each long line about a miss once, and after that a short one.
 - White dots show only the start of the path. Orange dots show his whole last throw, and an orange circle shows how far he had pulled. A lost round keeps them, so he can copy what worked (green).
 - A meter on the side fills up as he pulls, because a farther pull throws harder. A mark on it shows his last pull, orange or green like the dots.

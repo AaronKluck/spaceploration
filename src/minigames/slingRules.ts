@@ -55,6 +55,12 @@ export class SlingRound {
     return new SlingRound(dealLevels(twist, random), BOXES[twist])
   }
 
+  /** Goes on in the middle of a long run, with a few more probes than at the start, because the gates are harder there. */
+  goOnAt(done: number): void {
+    this.at = done
+    if (done) this.probes = this.refilled(this.box.start)
+  }
+
   get lesson(): Lesson {
     return this.lessons[this.at]
   }
@@ -70,6 +76,11 @@ export class SlingRound {
   /** Losing here costs him just the gate before this one. */
   get goesBackOne(): boolean {
     return this.box.backOne && this.at > 0
+  }
+
+  /** How many gates he has for good. Losing takes one away at once, so he cannot get around that by leaving. */
+  get kept(): number {
+    return this.over && this.goesBackOne ? this.at - 1 : this.at
   }
 
   get last(): Memory | undefined {
@@ -106,7 +117,11 @@ export class SlingRound {
   finish({ end }: Flight): void {
     if (end !== 'gate') return void this.misses[this.at]++
     this.at++
-    if (!this.won) this.probes = Math.min(this.box.most, this.probes + this.box.bonus)
+    if (!this.won) this.probes = this.refilled(this.probes)
+  }
+
+  private refilled(probes: number): number {
+    return Math.min(this.box.most, probes + this.box.bonus)
   }
 
   /** A new box, with one probe more than last time. */
