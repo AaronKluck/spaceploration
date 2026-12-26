@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does half of stage 4 (Jupiter and its four big moons), in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), half of stage 4 (Jupiter and its four big moons) and part of stage 5 (Neptune and Triton), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -44,6 +44,10 @@ The way splits in two after the Moon, and he can switch between the halves whene
 Venus is hidden under clouds, so he has to switch on radar before he can find anything (`veiled` in `src/world/worlds.ts`, which would suit Titan too). A small robot lands there and rides the wind in a balloon, because no person could survive (`explorer: 'robot'` in the place file). It earns the Sun shield, and its balloon floats around Venus on the map afterwards.
 
 Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
+
+Neptune has no ground. It is pale blue, only a bit bluer than Uranus, because the deep blue in old pictures was added to show the clouds better. Its dark storm and white clouds are the ones Voyager 2 saw in 1989. It earns the fusion engine. Until the light sail from Uranus is here, only the slingshot from Jupiter opens Neptune.
+
+Triton is its only moon to visit, and it is a side trip: melon-skin ground, a pink ice cap, and dark plumes that bend in the thin wind (`plumes` in `src/world/worlds.ts`). Voyager 2 saw only about 40% of it, and the game says so. Its prize is the **super-cold camera**, which helps in every photo mission: after a wrong picture, a blue arrow shows the way for a few seconds. It also makes the telescope's ring bigger in Neptune's puzzle.
 
 ## Rocket builder
 
@@ -92,6 +96,8 @@ The ion engine is a deliberate puzzle: it cannot lift off from Earth, but it goe
 - On the pad it glows and nothing moves. A bird lands on the nose.
 - It only works after a normal engine has burned. Boosters alone burn out too low.
 - Without a splitter under it, it is only extra weight.
+
+**The fusion engine** (from Neptune) is the ion engine's big brother: it only works in space, on top of a splitter, but goes much farther, and needs no sunlight at all. It carries its own gas. Nobody has built a real one yet, and the game says so when he earns it and when it lights up. It is meant for Pluto and beyond.
 
 Failed launches never destroy a design. He gets it back immediately.
 
@@ -193,6 +199,7 @@ For every star:
 | Mirrors | Mercury, instead of digging | Some craters there never see the Sun, and there is ice in them |
 | Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
+| Be a detective | Neptune | People found Neptune by working out what was tugging on Uranus |
 | Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -300,6 +307,29 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 | Plans one mirror at a time, on average | 25 taps, 8 flashes, 1 lost crater | 67 taps, 19 flashes, 4 lost craters | 71 taps, 21 flashes, 4 lost craters |
 
 That second player never uses the help after a loss, so a child should lose less often than that.
+
+**Be a detective!** (`kind: 'tug'`): a star map lies on a table. Balls of ice should be in their dotted rings, but a hidden world tugs them out. He draws a line from each ring through its ice, and the hidden world is where the lines meet. Then he points the telescope there and looks. That is how Neptune [was found](https://science.nasa.gov/neptune/neptune-facts/) in 1846.
+
+- He has three looks for each map. A near miss shows a glint on the side where the world is. A loss costs only the map he is on, and he sees the answer before he tries a new one.
+- His pencil snaps to the right line when he is close, so a wobbly finger is fine.
+- After a loss, the telescope sees more, and arrows show the tugs. After two, some lines are drawn for him. After three, all of them are.
+- Each star is a list of maps in the place file (`levels`):
+  - **One star, three maps:** two lines cross. Then a big planet that he can see tugs on ice too, so that ice is no clue.
+  - **Two stars, five maps:** there is not enough ice, so he drops probes of his own and watches which way they go. A probe too close to the big planet is wasted.
+  - **Three stars, seven maps:** the hidden world moves the same step every night. Pink ice (1) shows last night, and blue ice (2) shows tonight. He finds both places, and looks where the world goes next. On the last maps it is cloudy for a night, so he goes two steps on.
+- Maps are made at random (`tugDeal.ts`), and only used if the lines cross clearly.
+
+`tug.test.ts` plays whole runs without losing a map, and checks these limits:
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Works it out | at least 97% | at least 97% | at least 97% |
+| Taps anywhere | at most 1% | at most 1% | at most 1% |
+| Looks at the ice, or between it | at most 2% | at most 2% | at most 2% |
+| Follows only one line | at most 15% | at most 15% | at most 15% |
+| Looks where the world is tonight, or forgets the clouds | | | 0% |
+
+One star is kind on purpose: a player who tries every place where lines cross wins about 92% of the time there. With two stars that drops below 20%.
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 
