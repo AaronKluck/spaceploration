@@ -2,7 +2,6 @@ import { MathUtils, PerspectiveCamera, Vector3, type Object3D } from 'three'
 import { imaginedLines } from '../content/galaxyLines'
 import { PUZZLE_STAR_LINES } from '../content/lines'
 import { stops, type MadeUp, type Stop, type StopId } from '../content/stops'
-import { TRUTH, type TruthLevel } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
@@ -12,6 +11,7 @@ import { starPicker, starRow } from '../minigames/starPicker'
 import { hush, quiet, say, speak, speakingTime, type Line } from '../narration/narrator'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
+import { badge } from './badge'
 import './galaxy.css'
 import { gardenWorld } from './garden'
 import type { World } from './world'
@@ -22,7 +22,7 @@ import { WarpShip } from './warpShip'
 /** Every stop has its own. */
 const WORLDS: Record<StopId, () => World> = { alphaCentauri: gardenWorld }
 
-/** What could be there. It hides behind a pink curtain, and the pink edge stays the whole time. */
+/** The made-up world on one of the painted planets, and the way to the puzzle. It has a pink edge the whole time. */
 export function imaginedScreen(id: StopId): Screen {
   const stop: Stop = stops[id]
   const { imagined } = stop
@@ -65,7 +65,7 @@ export function imaginedScreen(id: StopId): Screen {
     { class: 'screen stop imagined' },
     pins.root,
     frame,
-    el('button', { class: 'round top-left', label: `Back to ${stop.name}`, onclick: () => go({ name: 'stop', id }) }, icon('back')),
+    el('button', { class: 'round top-left', label: 'Back to the painted planets', onclick: () => go({ name: 'stop', id, isPainted: true }) }, icon('back')),
     el('div', { class: 'heading' }, badge('madeUp'), el('h1', {}, imagined.name)),
     el('div', { class: 'corner' }, hasPrize() && next, call),
     card.root,
@@ -120,18 +120,10 @@ export function imaginedScreen(id: StopId): Screen {
   if (hasPrize() && !save.told.includes(SORTED)) later(700, sort)
   else {
     const isNew = !save.told.includes(lines.hello.id)
-    if (isNew) openCurtain()
-    later(isNew ? 1300 : 600, () => at || (isNew ? shipSays(lines.hello) : hasPrize() || (sawAll() && shipSays(lines.seenAll))))
+    later(600, () => at || (isNew ? shipSays(lines.hello) : hasPrize() || (sawAll() && shipSays(lines.seenAll))))
     remember(save.told, lines.hello.id)
   }
   mark()
-
-  function openCurtain(): void {
-    const curtain = el('div', { class: 'curtain' }, el('i'), el('i'))
-    ui.append(curtain)
-    play('sparkle')
-    later(2600, () => curtain.remove())
-  }
 
   function sort(): void {
     ui.classList.add('reading')
@@ -181,8 +173,6 @@ export function imaginedScreen(id: StopId): Screen {
     dispose: quiet,
   }
 }
-
-const badge = (level: TruthLevel): HTMLElement => el('p', { class: 'badge', 'data-level': level }, el('span', { class: 'icon' }, TRUTH[level].icon), TRUTH[level].label)
 
 function isInside(part: Object3D, whole: Object3D): boolean {
   for (let node: Object3D | null = part; node; node = node.parent) if (node === whole) return true

@@ -5118,7 +5118,7 @@
     "pitch": 0.88
   },
   "ship-alphaCentauri-hello": {
-    "text": "Nobody knows what it looks like on Proxima b. So let’s imagine something! I made this garden up, and everything inside the pink edge, too. Tap around!",
+    "text": "Here we are, on my Proxima b! I made this whole garden up, and everything inside the pink edge, too. Tap around!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5236,5 +5236,95 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "galaxy-real": {
+    "text": "Back to what is real! This is what people know so far.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-shelter-cheer-1": {
+    "text": "Not one hole! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-2": {
+    "text": "Boing! The flare bounced right off!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-3": {
+    "text": "Snug as a bug!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-4": {
+    "text": "Ha! Take that, flare!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-5": {
+    "text": "Wow, captain! You are good at this!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-6": {
+    "text": "Wiggle, wiggle! Happy snoozles!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-paint": {
+    "text": "Nobody has ever seen these planets. So let’s imagine! I painted them all by myself, and everything I tell you about them is made up. Tap a planet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-peekaboo": {
+    "text": "I call this one Peekaboo! It loves to play hide-and-seek. When a telescope looks, it holds its breath and hides!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-bath": {
+    "text": "All its clouds are bubble bath! Fly through them once, and you are squeaky clean. Even behind your ears!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-toasty": {
+    "text": "This little one is Toasty! It sits so close to its star that the whole planet is toast. And the rivers are strawberry jam!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-marshmallows": {
+    "text": "Its volcanoes shoot out marshmallows! They are warm and gooey when they land. Quick, captain, open your mouth!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-sides": {
+    "text": "This is my favorite! The day side is a sandbox as big as an ocean. The night side is one giant ice rink. And in between are my gardens!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-glow": {
+    "text": "See the lights on the night side? Those are glow mushrooms! They hum a lullaby, so nobody there is afraid of the dark.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-planets": {
+    "text": "You met all my planets, captain! Now come down and see my garden! Somebody there needs your help.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

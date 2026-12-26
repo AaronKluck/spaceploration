@@ -248,30 +248,36 @@
   pointer-events: none;
 }
 
-/* Folds of cloth that open to both sides. */
+/* Folds of cloth that close from both sides, and open again. */
 .curtain i {
   position: absolute;
   top: 0;
   bottom: 0;
+  left: 0;
   width: 51%;
   background: repeating-linear-gradient(90deg, #d9509b 0, #ff8fcb 34px, #f56ab4 58px, #b93a80 74px);
-  animation: open-left 1.5s 0.7s both cubic-bezier(0.6, 0, 0.3, 1);
+  animation: curtain 1.3s both ease-in-out;
 }
 
 .curtain i:last-child {
   right: 0;
-  animation-name: open-right;
+  left: auto;
+  --side: 1;
 }
 
-@keyframes open-left {
-  to {
-    transform: translateX(-101%);
+.curtain.real i {
+  background: repeating-linear-gradient(90deg, #1f7f58 0, #4cc48e 34px, #37a876 58px, #17633f 74px);
+}
+
+@keyframes curtain {
+  0%,
+  100% {
+    transform: translateX(calc(var(--side, -1) * 101%));
   }
-}
 
-@keyframes open-right {
-  to {
-    transform: translateX(101%);
+  40%,
+  62% {
+    transform: none;
   }
 }
 
@@ -287,6 +293,11 @@
 .stop .imagine {
   background: #ff7fc4;
   box-shadow: 0 5px 0 #c92a7b;
+}
+
+.stop .really {
+  background: #9fe3b8;
+  box-shadow: 0 5px 0 #4f9c6c;
 }
 
 .imagined .corner .big {

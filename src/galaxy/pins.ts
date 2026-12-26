@@ -1,7 +1,7 @@
 import { MathUtils, Vector3, type Object3D, type PerspectiveCamera } from 'three'
 import { el } from '../core/dom'
 
-interface Pin {
+export interface Pin {
   at: Object3D
   size: number
   button: HTMLButtonElement
@@ -13,10 +13,12 @@ export class Pins {
   private readonly pins: Pin[] = []
   private readonly spot = new Vector3()
 
-  /** `size` is the radius of the thing, so that the button can stay beside it (`--r` in the styles, in pixels). */
-  add(at: Object3D, size: number, button: HTMLButtonElement): void {
-    this.pins.push({ at, size, button })
+  /** `size` is the radius of the thing, and can change later. It is there so that the button can stay beside it (`--r` in the styles, in pixels). */
+  add(at: Object3D, size: number, button: HTMLButtonElement): Pin {
+    const pin = { at, size, button }
+    this.pins.push(pin)
     this.root.append(button)
+    return pin
   }
 
   update(camera: PerspectiveCamera): void {

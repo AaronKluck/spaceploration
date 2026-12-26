@@ -1,9 +1,9 @@
-import { imaginedLines, SHELTER_LINES } from '../content/galaxyLines'
+import { imaginedLines, SHELTER_CHEERS, SHELTER_LINES } from '../content/galaxyLines'
 import type { Cover, ShelterRules, Stop } from '../content/stops'
 import { later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
-import { save } from '../save/save'
+import { remember, save } from '../save/save'
 import '../galaxy/galaxy.css'
 import './shelter.css'
 import { givePrize } from './prize'
@@ -98,6 +98,7 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
     panel.showShields(done, shields.length)
     panel.busy = true
     quiet()
+    const cheer = cheerFor(done)
     later(500, () => {
       stage.garden.flare = 1
       play('boom')
@@ -107,10 +108,10 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
       stage.garden.flare = 0
       stage.garden.snoozles.forEach((one) => one.cheer(2.2))
       play('fanfare')
-      if (done < shields.length) say(SHELTER_LINES.next)
+      if (done < shields.length) say(cheer)
     })
     if (done === shields.length) return later(3400, celebrate)
-    later(1500 + speakingTime(SHELTER_LINES.next.text), () => {
+    later(1500 + speakingTime(cheer.text), () => {
       round = deal(shields[done])
       stage.lay(round.board, openingOf(round, 0))
       begin()
@@ -162,6 +163,13 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
   }
 
   // ---------- What to say ----------
+
+  /** The long one only the first time ever, and then always a different short one. */
+  function cheerFor(finished: number): Line {
+    const isNew = !save.told.includes(SHELTER_LINES.next.id)
+    if (isNew) remember(save.told, SHELTER_LINES.next.id)
+    return isNew ? SHELTER_LINES.next : SHELTER_CHEERS[(finished + stars) % SHELTER_CHEERS.length]
+  }
 
   /** What this shield has that the ones before it in this run did not. */
   function newsFor(index: number): Line | undefined {

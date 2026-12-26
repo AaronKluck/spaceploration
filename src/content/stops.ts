@@ -74,6 +74,20 @@ export interface MadeUp {
   pretend: string
 }
 
+/** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
+export type PaintedLook = 'toast' | 'bubbles' | 'gardens'
+
+/** A planet that nobody has seen, the way the warp ship imagines it. */
+export interface PaintedPlanet {
+  /** The same as the real thing's. */
+  id: string
+  look: PaintedLook
+  /** The colors of what flies off when he taps it. */
+  puffs: string[]
+  /** All made up, and too silly to be mistaken. Said by the warp ship. */
+  tells: { id: string; title: string; text: string }[]
+}
+
 /** Is this real, or did we make it up? He can't lose anything here. */
 export interface SortCard {
   id: string
@@ -84,10 +98,21 @@ export interface SortCard {
   answer: string
 }
 
-/** What could be there, behind the pink curtain. */
+/** What could be there, behind the pink curtain: first the planets, and then a world on one of them. */
 export interface Imagined {
+  /** The name of the painted planets, and what the ship says when the curtain opens and when he has seen them all. */
+  painted: string
+  paint: string
+  seenPlanets: string
+  /** One for every planet that nobody has seen. */
+  planets: PaintedPlanet[]
+  /** Where the ship floats beside them, on a wide screen and on a tall one. */
+  ship: { wide: [number, number]; tall: [number, number] }
+  /** The planet with the world on it, and the words on the button that goes there. */
+  on: string
+  visit: string
   name: string
-  /** Said by the warp ship: when the curtain opens, and when he has seen everything. */
+  /** Said by the warp ship: when he gets to that world, and when he has seen everything. */
   hello: string
   seenAll: string
   things: MadeUp[]

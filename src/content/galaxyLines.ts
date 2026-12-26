@@ -16,6 +16,7 @@ export const GALAXY_LINES = {
   near: line('galaxy-near', 'All our planets fit inside this map. Now zoom out, and look for the next star!'),
   far: line('galaxy-far', 'Wow! Now our Sun and all its planets are just one dot. Light is the fastest thing there is, and even light takes more than four years to get from there to here!'),
   later: line('galaxy-later', 'That star is still too far away. More stars are coming!'),
+  real: line('galaxy-real', 'Back to what is real! This is what people know so far.'),
 } satisfies Record<string, Line>
 
 export const SHIP_LINES = {
@@ -41,6 +42,16 @@ export const SHELTER_LINES = {
   next: ship('shelter-next', 'The shield held! Look how happy the snoozles are! Come along, there is a trickier one!'),
 } satisfies Record<string, Line>
 
+/** After the first shield he ever finishes, only one of these. There are enough that none comes twice in a run. */
+export const SHELTER_CHEERS = [
+  ship('shelter-cheer-1', 'Not one hole! Hee hee!'),
+  ship('shelter-cheer-2', 'Boing! The flare bounced right off!'),
+  ship('shelter-cheer-3', 'Snug as a bug!'),
+  ship('shelter-cheer-4', 'Ha! Take that, flare!'),
+  ship('shelter-cheer-5', 'Wow, captain! You are good at this!'),
+  ship('shelter-cheer-6', 'Wiggle, wiggle! Happy snoozles!'),
+]
+
 /** Sorting the cards at the end of a stop. */
 export const SORT_LINES = {
   intro: line('sort-intro', 'You saw real things, and made-up things. Can you tell which is which?'),
@@ -50,9 +61,12 @@ export const SORT_LINES = {
 export const welcomeLine = ({ id, welcome }: Stop): Line => line(`stop-${id}`, welcome)
 export const seenAllLine = ({ id, seenAll }: Stop): Line => line(`stop-${id}-all`, seenAll)
 
-/** Everything said in the made-up world of a stop. */
-export function imaginedLines({ id, imagined: { hello, seenAll, things, puzzle, gift, cards } }: Stop) {
+/** Everything made up that is said at a stop, and the real things that go with it. */
+export function imaginedLines({ id, imagined: { paint, planets, seenPlanets, hello, seenAll, things, puzzle, gift, cards } }: Stop) {
   return {
+    paint: ship(`${id}-paint`, paint),
+    planets: planets.map(({ tells }) => tells.map((tell) => ship(`${id}-${tell.id}`, tell.text))),
+    seenPlanets: ship(`${id}-planets`, seenPlanets),
     hello: ship(`${id}-hello`, hello),
     seenAll: ship(`${id}-all`, seenAll),
     things: things.map(({ id: thing, real, pretend }) => ({ real: { id: real.id, text: real.text, level: real.level } as Line, pretend: ship(`${id}-${thing}`, pretend) })),
@@ -64,7 +78,7 @@ export function imaginedLines({ id, imagined: { hello, seenAll, things, puzzle, 
 
 /** Everything said at a stop. */
 export function stopLines(stop: Stop): Line[] {
-  const { hello, seenAll, things, puzzle, steps, cards } = imaginedLines(stop)
+  const { paint, planets, seenPlanets, hello, seenAll, things, puzzle, steps, cards } = imaginedLines(stop)
   const facts = stop.things.flatMap((thing) => thing.facts.map(({ id, text, level }) => ({ id, text, level })))
-  return [welcomeLine(stop), seenAllLine(stop), ...facts, hello, seenAll, ...things.flatMap(({ real, pretend }) => [real, pretend]), puzzle, ...steps, ...cards.flatMap(({ question, answer }) => [question, answer])]
+  return [welcomeLine(stop), seenAllLine(stop), ...facts, paint, ...planets.flat(), seenPlanets, hello, seenAll, ...things.flatMap(({ real, pretend }) => [real, pretend]), puzzle, ...steps, ...cards.flatMap(({ question, answer }) => [question, answer])]
 }

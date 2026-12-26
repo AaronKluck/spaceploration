@@ -11,9 +11,9 @@ export type Route =
   /** The page of stars, after he has the warp drive. */
   | { name: 'stars'; fromHome?: boolean }
   | { name: 'warp'; to: StopId }
-  /** Another star, and what is around it. */
-  | { name: 'stop'; id: StopId }
-  /** The made-up world there. */
+  /** Another star, and what is around it: what is real, or how the warp ship painted it. */
+  | { name: 'stop'; id: StopId; isPainted?: boolean }
+  /** The made-up world on one of the painted planets. */
   | { name: 'imagined'; id: StopId }
   | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }

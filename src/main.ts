@@ -29,7 +29,7 @@ setRoutes({
   starMap: () => starMap(),
   stars: (r) => starsPage(r.fromHome),
   warp: (r) => warp(r.to),
-  stop: (r) => stopScreen(r.id),
+  stop: (r) => stopScreen(r.id, r.isPainted),
   imagined: (r) => imaginedScreen(r.id),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),

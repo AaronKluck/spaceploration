@@ -14,6 +14,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **At most one puzzle for each stop**, and a new one each time. Some planets can be visited the way he visits moons now.
 - **No aliens at the ruins**, only signs that they were there.
 - First what people really know, then the invented half. The three truth levels must look and sound different, not only have different badges.
+- **He can flip between two views of the same planets:** what people really know, and the way the warp ship imagines them. There he taps painted planets and hears made-up things about them. A button flips back. The puzzle can only be reached from the imagined side.
 - **Made-up plants and simple animals are fine.** Always called made up.
 - **The warp ship talks.** It is a silly character and tells the made-up things. Heart only says what is real or what scientists think.
 - **Exploring is reason enough to go.** No story, trail or signs for now. A story can come later.
@@ -81,6 +82,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **Nobody knows:** if Proxima b has air, water or life, or what it looks like.
 - **Wow:** "This is the closest one, and Voyager would still need over 70,000 years!"
 - **To visit:** the three stars, Proxima d, and Proxima b. No landing puzzle.
+- **The painted planets:** the maybe-planet is Peekaboo, which hides from telescopes and has bubble bath clouds. Proxima d is Toasty, with jam rivers and marshmallow volcanoes. Proxima b is Snoozle Land: a sandbox on the day side, an ice rink with glow mushrooms on the night side, and gardens in between.
 - **The made-up garden:** if one side always faces the star, it is hot there and frozen on the other side. In between is a ring where the star is always setting, and [scientists have worked out](https://www.planetary.org/articles/exoplanet-terminator-zones-search-for-life) that life could do well there, on a planet with [little water](https://arxiv.org/abs/2212.06185). Their model was not made for Proxima b. The invented plants and animals live there.
 - **Puzzle: the flare shelter.** See [Alpha Centauri's puzzle](#alpha-centauris-puzzle).
 
@@ -313,8 +315,8 @@ First meant for Alpha Centauri. The user liked it, but two suns fit it better. H
 
 Badges alone will not do it. A six-year-old remembers the picture and the story, and forgets the badge. The proposal is to make the two halves look, sound and feel different:
 
-1. **First the telescope, then the curtain.** When he arrives he sees what people really have: a dot, a dimming line or a real picture. Heart tells him what we know. Then he taps "Let's imagine!", a pink curtain opens, and the invented world is behind it. A thin pink frame stays on the screen the whole time he is there.
-2. **Two halves on every card.** "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
+1. **First the telescope, then the curtain.** When he arrives he sees what people really have: a dot, a dimming line or a real picture. Heart tells him what we know. Then he taps "Let's imagine!", a pink curtain closes and opens, and the gray planets are painted. A pink edge stays on the screen as long as he imagines. "What we know" flips back, behind a green curtain.
+2. **Two halves on every card** in the made-up world. (The painted planets only have the made-up half, because the real one is a flip away.) "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
 3. **Two voices.** Heart for real, the warp ship for made up, never swapped. He can hear the difference without reading. The ship's voice is deep and jolly.
 4. **Too silly to be mistaken.** Invent plants, creatures, machines and alien buildings. Do not invent plain things that sound true, such as a mountain with a height, or a second moon with a name.
 5. **Real or made up?** Before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
@@ -389,19 +391,21 @@ He goes through the same steps at every star:
 
 1. **The page of stars** (`starsPage.ts`), and the **warp** (`warp.ts`) with both distances.
 2. **What is real** (`stopScreen.ts`). He taps every star and planet and hears one true thing after the other. Then the pink "Let's imagine!" button shows up.
-3. **What could be** (`imaginedScreen.ts`), behind the pink curtain. There are three things to tap. Each card starts with a real half, told by Heart, and "Let's imagine!" adds the made-up half, told by the ship.
-4. **The puzzle,** and the jar of starlight.
-5. **Real or made up?** (`sortCards.ts`). After his first win he sorts three cards. A wrong answer only gets the right one read out. Then "Where next?" lights up, and he can come back for more stars.
+3. **The same planets, painted** (`stopScreen.ts` with `isPainted`), behind the pink curtain. Every planet that nobody has seen gets a look and a few silly facts from the ship. The stars stay as they are. "What we know" flips back. One planet has a made-up world on it, and a button that goes there.
+4. **The made-up world** (`imaginedScreen.ts`). There are three things to tap. Each card starts with a real half, told by Heart, and "Let's imagine!" adds the made-up half, told by the ship.
+5. **The puzzle,** and the jar of starlight. It can only be reached from the made-up world.
+6. **Real or made up?** (`sortCards.ts`). After his first win he sorts three cards. A wrong answer only gets the right one read out. Then "Where next?" lights up, and he can come back for more stars.
 
 To add a stop:
 
 1. Write `src/content/<stop>.ts` like `alphaCentauri.ts`, and add it to `StopId` and `stops` in `src/content/stops.ts`. The type checker then lists what else is missing. Every fact is `known` or `think`, with a source and the date somebody checked it. A planet that nobody has seen looks gray with lines (`unseen`). One that nobody is sure of can be seen through (`maybe`).
 2. Give its star on the page of stars its own id (`ON_THE_PAGE` in `src/galaxy/starsPage.ts`). It is a locked "???" until then.
 3. `lightYears` and `direction` say where it is (from the table under [The way through](#the-way-through)), and the warp shows both distances from them. `requires` lists the prizes he needs besides the warp drive, such as `starlight('alphaCentauri').reward`.
-4. Fill in `imagined`: the ship's words, three things with a `real` and a `pretend` half, the puzzle's rules and the three cards. Build the world for it like `gardenWorld` in `garden.ts`, and add it to `WORLDS` in `imaginedScreen.ts`. The ids of the things are the same in both.
-5. Give the puzzle a kind in `src/content/stops.ts` and a line in `stopPuzzle` (`src/minigames/puzzles.ts`). Its screen gets the stop, the rules and the number of stars. Stars, long runs and the prize panel work as they do for planets.
-6. Pick the color of its jar in `src/content/starlight.ts`.
-7. Run `npm run voices`. What the ship says always comes from `ship(...)` in `src/content/galaxyLines.ts`, so its bubble is pink and its voice is the right one. `stops.test.ts` checks sources, "Scientists think", and that Heart never tells anything made up.
+4. Fill in `imagined.planets`: one painted planet for every planet that nobody has seen, with the same id. Its look is a model in `src/galaxy/paintedPlanets.ts`. What the ship tells about it must be too silly to be mistaken, and should play with something real: Toasty is toast because it is so close to its star. `on` names the planet with the made-up world.
+5. Fill in the rest of `imagined`: the ship's words, three things with a `real` and a `pretend` half, the puzzle's rules and the three cards. Build the world for it like `gardenWorld` in `garden.ts`, and add it to `WORLDS` in `imaginedScreen.ts`. The ids of the things are the same in both.
+6. Give the puzzle a kind in `src/content/stops.ts` and a line in `stopPuzzle` (`src/minigames/puzzles.ts`). Its screen gets the stop, the rules and the number of stars. Stars, long runs and the prize panel work as they do for planets.
+7. Pick the color of its jar in `src/content/starlight.ts`.
+8. Run `npm run voices`. What the ship says always comes from `ship(...)` in `src/content/galaxyLines.ts`, so its bubble is pink and its voice is the right one. `stops.test.ts` checks sources, "Scientists think", and that Heart never tells anything made up.
 
 `src/galaxy/unlock.ts` has the one check for the warp drive. `realStars.ts` has the first two steps of the real distances. Try a stop without playing the whole game: `tools/page/start.ts` has a choice for it.
 

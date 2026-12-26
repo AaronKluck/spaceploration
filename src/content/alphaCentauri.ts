@@ -66,7 +66,7 @@ export const alphaCentauri: Stop = {
       id: 'maybe',
       name: 'Maybe a planet?',
       look: { kind: 'maybe' },
-      at: { wide: [-2.5, 2.2], tall: [1.3, 4.3] },
+      at: { wide: [-1.8, 1.5], tall: [1.3, 4.3] },
       size: 0.42,
       // Seen in August 2024, and not in February or April 2025. Found no news from 2026.
       facts: [fact('think', 'maybe', 'Is something there?', 'Scientists think there might be a giant planet here. A big space telescope saw something once. Then they looked two more times, and it was gone! Is it real? Nobody is sure yet.', WEBB)],
@@ -107,8 +107,46 @@ export const alphaCentauri: Stop = {
     },
   ],
   imagined: {
+    painted: 'Painted planets',
+    paint: 'Nobody has ever seen these planets. So let’s imagine! I painted them all by myself, and everything I tell you about them is made up. Tap a planet!',
+    seenPlanets: 'You met all my planets, captain! Now come down and see my garden! Somebody there needs your help.',
+    ship: { wide: [4.6, 2.9], tall: [-1.5, 0.75] },
+    planets: [
+      {
+        // The telescope saw it once, and then not again.
+        id: 'maybe',
+        look: 'bubbles',
+        puffs: ['#ffffff', '#ff9ad5', '#7fe6e4', '#c3a0ff'],
+        tells: [
+          { id: 'peekaboo', title: 'Peekaboo', text: 'I call this one Peekaboo! It loves to play hide-and-seek. When a telescope looks, it holds its breath and hides!' },
+          { id: 'bath', title: 'Bubble bath clouds', text: 'All its clouds are bubble bath! Fly through them once, and you are squeaky clean. Even behind your ears!' },
+        ],
+      },
+      {
+        // The closest one to its star.
+        id: 'd',
+        look: 'toast',
+        puffs: ['#ffffff', '#fff0e4', '#ffd9a0', '#ff5a78'],
+        tells: [
+          { id: 'toasty', title: 'Toasty', text: 'This little one is Toasty! It sits so close to its star that the whole planet is toast. And the rivers are strawberry jam!' },
+          { id: 'marshmallows', title: 'Marshmallow volcanoes', text: 'Its volcanoes shoot out marshmallows! They are warm and gooey when they land. Quick, captain, open your mouth!' },
+        ],
+      },
+      {
+        // One side could always face its star.
+        id: 'b-planet',
+        look: 'gardens',
+        puffs: ['#e02b4c', '#ff9ad5', '#ffc24a', '#9fdcff'],
+        tells: [
+          { id: 'sides', title: 'Snoozle Land', text: 'This is my favorite! The day side is a sandbox as big as an ocean. The night side is one giant ice rink. And in between are my gardens!' },
+          { id: 'glow', title: 'Glow mushrooms', text: 'See the lights on the night side? Those are glow mushrooms! They hum a lullaby, so nobody there is afraid of the dark.' },
+        ],
+      },
+    ],
+    on: 'b-planet',
+    visit: 'See the garden!',
     name: 'A garden on Proxima b',
-    hello: 'Nobody knows what it looks like on Proxima b. So let’s imagine something! I made this garden up, and everything inside the pink edge, too. Tap around!',
+    hello: 'Here we are, on my Proxima b! I made this whole garden up, and everything inside the pink edge, too. Tap around!',
     seenAll: 'That is my whole garden, captain! But the snoozles still need a shield. Will you help them, before the next flare comes?',
     things: [
       {

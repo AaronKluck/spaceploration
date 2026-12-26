@@ -467,6 +467,7 @@ Test it with two pretend players: one that follows the clues should always be ab
 
 - Each piece he puts in or takes out lights up one little sun, and turning is free. When all of them are on, the flare is here. With a hole left, the light shoots through and the snoozles run off. He gets the same frame again.
 - There are two suns more than pieces, so he can change his mind once. After a flare it is four. From the third flare on, some pieces are put in for him, but he always does the last three himself, or the last two after six flares.
+- The long "The shield held!" is only said the first time ever. After that the ship has six short cheers, and none comes twice in a run.
 - "Retry" takes everything out. Early on that costs nothing, but after half the suns it counts as a flare, so that help still comes.
 - Every star is a row of frames, three, five and seven, and each star brings something new:
   - One star: only shapes, with three to five pieces.
@@ -500,7 +501,7 @@ The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling
 | **Scientists think** | Yellow question mark | Starts with "Scientists think..." |
 | **Made up** (the star map, and from the ruins onward) | Pink star | Starts with "This one is made up!" At other stars, the warp ship tells it |
 
-Never rely on color alone: the icon, the word and what is said all differ. At other stars, where most is made up, that is not enough. There, the made-up world is behind a curtain, has a pink edge the whole time, and is told by another voice.
+Never rely on color alone: the icon, the word and what is said all differ. At other stars, where most is made up, that is not enough. There, he flips between two views of the same planets: the real one, where a planet that nobody has seen is a gray ball with lines, and the imagined one, where the warp ship has painted it. The imagined one is behind a curtain, has a pink edge the whole time, and is told by another voice.
 
 **Where each one belongs:**
 
