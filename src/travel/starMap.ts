@@ -40,7 +40,7 @@ export function starMap(): Screen {
     board.add(shown)
   }
   for (const id of LINES) {
-    const { group } = planet(id)
+    const { group } = planet(id, true)
     const { x, y } = planetAt(id)
     group.position.set(x, y, 0.1)
     group.scale.setScalar(id === 'saturn' ? 0.36 : 0.45)

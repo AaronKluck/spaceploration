@@ -28,6 +28,7 @@ interface Label {
   circle: HTMLElement
   name: HTMLElement
   line: SVGLineElement
+  picture: HTMLImageElement
   /** How far the name is from its circle now. It slides to where it should be. */
   offset: Spot | null
 }
@@ -47,7 +48,6 @@ export class RealMap {
   private readonly worlds = [...REAL_WORLDS, ...this.robots]
   private readonly end = Math.max(...this.worlds.map(({ at }) => at.x)) + PAST_THE_END
   private readonly lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-  private readonly pictures = new Map([...closeUps(REAL_WORLDS.map(({ id }) => id)), ...(this.robots.length ? robotPictures() : [])])
   private readonly labels = this.worlds.map((world) => this.label(world))
   private readonly back = arrow('back', 'Closer to the Sun', () => this.jump(-1))
   private readonly on = arrow('on', 'Farther out', () => this.jump(1))
@@ -67,6 +67,8 @@ export class RealMap {
   }
 
   open(): void {
+    const pictures = new Map([...closeUps(REAL_WORLDS.map(({ id }) => id)), ...(this.robots.length ? robotPictures() : [])])
+    for (const { world, picture } of this.labels) picture.src = pictures.get(world.id)!
     this.x = this.to = this.start
   }
 
@@ -136,11 +138,10 @@ export class RealMap {
     this.lines.append(line)
     const name = el('div', { class: 'real-name' }, el('b', {}, world.name), world.time && el('span', {}, world.time))
     const picture = el('img')
-    picture.src = this.pictures.get(world.id)!
     picture.alt = ''
     const { hello } = world
     const circle = hello ? el('button', { class: 'real-circle robot', label: world.name, onclick: () => greet(circle, hello) }, picture) : el('i', { class: 'real-circle' }, picture)
-    return { world, circle, name, line, offset: null }
+    return { world, circle, name, line, picture, offset: null }
   }
 }
 

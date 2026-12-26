@@ -2,7 +2,7 @@ import { Group, Object3D, Vector3 } from 'three'
 import { isMoon, places, type PlaceId } from '../content/places'
 import type { Line } from '../narration/narrator'
 import { paint, solid } from '../world/paint'
-import { planet } from '../world/planets'
+import { isPrepared, planet } from '../world/planets'
 import { plutoMoonAt } from '../world/pluto/moons'
 import { HEART } from '../world/pluto/pluto'
 import { boulder } from '../world/terrain'
@@ -127,16 +127,19 @@ export const REAL_WORLDS: RealWorld[] = BODIES.filter(({ id }) => id !== 'belt' 
   ({ id, name, real }) => ({ id, name, time: TIMES[id], at: real }),
 )
 
+/** True if its model shows up without a wait. */
+export const isQuick = (id: BodyId): boolean => id === 'belt' || id === 'ruins' || isPrepared(id)
+
 /** The 3D model for a body, plus the part that spins. */
 export function bodyModel(id: BodyId): { group: Group; ball: Object3D } {
   if (id === 'belt') return clump()
   if (id === 'ruins') return iceball()
-  return id === 'pluto' ? withMoons(planet(id)) : planet(id)
+  return id === 'pluto' ? withMoons(planet(id, true)) : planet(id, true)
 }
 
 /** All five moons of Pluto, much closer than they really are. Charon turns with Pluto, over the side without the heart. */
 function withMoons({ group, ball }: { group: Group; ball: Object3D }): { group: Group; ball: Object3D } {
-  ball.add(plutoMoonAt('charon', latLon(0, HEART.lon + 180).multiplyScalar(1.95), 0.36))
+  ball.add(plutoMoonAt('charon', latLon(0, HEART.lon + 180).multiplyScalar(1.95), 0.36, true))
   group.add(
     plutoMoonAt('styx', new Vector3(-1.75, 1.15, -0.4), 0.1),
     plutoMoonAt('nix', new Vector3(-2.5, -0.75, 0.3), 0.14),

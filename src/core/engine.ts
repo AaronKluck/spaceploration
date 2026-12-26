@@ -16,6 +16,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { clock } from '../world/shading'
+import { offerRestart } from './lost'
 import { quality, tooSlow } from './quality'
 
 /** One full-screen part of the game, such as the hangar or the map. */
@@ -48,6 +49,7 @@ const veil = document.querySelector<HTMLElement>('#veil')!
 /** The canvas smooths edges itself only if the game starts with light detail. Otherwise the composer does, and doing it twice is slow. */
 const direct = quality.light
 export const renderer = new WebGLRenderer({ canvas, antialias: direct })
+offerRestart(canvas)
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = PCFShadowMap
 renderer.toneMapping = ACESFilmicToneMapping

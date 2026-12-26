@@ -1,4 +1,4 @@
-import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
+import { Group, MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
 import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, MOON_LINES, NEXT_LINES, STAR_MAP_LINES } from '../content/lines'
 import { BIG_DISH, DRAGONFLY, FUEL_STOP, MELT_PROBE } from '../content/place'
 import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
@@ -14,7 +14,7 @@ import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { Belt } from './belt'
-import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
+import { BODIES, bodyModel, EARTH_REAL, isQuick, MOON_DISTANCE, type Body, type BodyId } from './bodies'
 import { cloudBalloon } from './cloudBalloon'
 import { giantDish } from './farRobots'
 import { fuelStop } from './fuelStop'
@@ -104,23 +104,29 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     return home.easy.clone().multiply(spread).add(away.multiply(room))
   }
   const bodies = BODIES.map((body) => {
-    const { group, ball } = bodyModel(body.id)
+    const group = new Group()
     group.userData.body = body.id
-    ball.rotation.y = body.turn
-    // Tipped a bit toward him, or its rings would be just a thin line.
-    if (body.id === 'saturn') group.rotation.x = 0.28
     scene.add(group)
     const pin = makePin(body, () => choose(body.id))
-    return { ...body, easy: easyPlace(body), group, ball, pin }
+    return { ...body, easy: easyPlace(body), group, ball: undefined as Object3D | undefined, pin }
   })
   const find = (id: BodyId) => bodies.find((b) => b.id === id)!
-  if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
-  if (save.earned.includes(MELT_PROBE)) find('europa').group.add(meltProbe())
-  if (save.earned.includes(DRAGONFLY)) find('titan').group.add(dragonfly())
-  if (finished('venus')) find('venus').ball.add(cloudBalloon())
   const hasDish = save.earned.includes(BIG_DISH)
-  if (hasDish) find('earth').group.add(giantDish())
-  if (finished('mercury')) find('mercury').group.add(sunShield())
+
+  /**
+   * Making a world takes a while, so each one is made when it is first shown, and only one at a time.
+   * All of them together kept a phone busy for so long that the screen stayed empty.
+   */
+  function makeBodies(): void {
+    const missing = bodies.filter((b) => !b.ball && isShown(b.id))
+    const quick = missing.filter((b) => isQuick(b.id))
+    for (const b of quick.length ? quick : missing.slice(0, 1)) {
+      const { group, ball } = dressedModel(b.id)
+      ball.rotation.y = b.turn
+      b.group.add(group)
+      b.ball = ball
+    }
+  }
 
   /** What he is looking at up close: a planet with its moons, or the asteroid belt. */
   let cluster = travelTo ? (places[travelTo] as Sight).moonOf : around
@@ -293,7 +299,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
       b.pin.classList.toggle('hint', isNext(b.id))
       b.group.position.lerpVectors(b.easy, b.real, realness)
       b.group.scale.setScalar(powerLerp(b.easySize, b.realSize, realness))
-      b.ball.rotation.y += b.spin * dt
+      if (b.ball) b.ball.rotation.y += b.spin * dt
     }
   }
 
@@ -380,6 +386,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
       const change = calm.matches ? 1 : dt / MORPH_SECONDS
       morph = MathUtils.clamp(morph + (view === 'real' || view === 'zoomed' ? change : -change), 0, 1)
       const realness = MathUtils.smootherstep(morph, 0, 1)
+      makeBodies()
       placeBodies(dt, realness)
       trip?.update(dt)
       if (trip?.done) arrive()
@@ -396,6 +403,21 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
       quiet()
     },
   }
+}
+
+/** A world, with whatever he has built there. */
+function dressedModel(id: BodyId): { group: Group; ball: Object3D } {
+  const model = bodyModel(id)
+  const { group, ball } = model
+  // Tipped a bit toward him, or its rings would be just a thin line.
+  if (id === 'saturn') group.rotation.x = 0.28
+  if (id === 'ceres' && save.earned.includes(FUEL_STOP)) ball.add(fuelStop())
+  if (id === 'europa' && save.earned.includes(MELT_PROBE)) group.add(meltProbe())
+  if (id === 'titan' && save.earned.includes(DRAGONFLY)) group.add(dragonfly())
+  if (id === 'venus' && finished('venus')) ball.add(cloudBalloon())
+  if (id === 'earth' && save.earned.includes(BIG_DISH)) group.add(giantDish())
+  if (id === 'mercury' && finished('mercury')) group.add(sunShield())
+  return model
 }
 
 /** It stands out until he has opened it, and again when he can see where the lines cross. */

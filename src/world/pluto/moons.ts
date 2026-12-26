@@ -30,12 +30,12 @@ export function smallMoon(id: SmallMoon): Mesh {
 }
 
 /** Any of Pluto's moons, of radius 1. */
-export function plutoMoon(id: SmallMoon | 'charon'): Group {
-  return new Group().add(id === 'charon' ? planet('charon').group : smallMoon(id))
+export function plutoMoon(id: SmallMoon | 'charon', isFar = false): Group {
+  return new Group().add(id === 'charon' ? planet('charon', isFar).group : smallMoon(id))
 }
 
-export function plutoMoonAt(id: SmallMoon | 'charon', at: Vector3, size: number): Group {
-  const moon = plutoMoon(id)
+export function plutoMoonAt(id: SmallMoon | 'charon', at: Vector3, size: number, isFar = false): Group {
+  const moon = plutoMoon(id, isFar)
   moon.position.copy(at)
   moon.scale.setScalar(size)
   return moon

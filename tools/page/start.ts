@@ -13,6 +13,15 @@ const WAYS = [
   { key: '.map', name: 'Star map ready', about: 'The same, with 12 pieces. Tap “Star map”!', pieces: 12 },
 ]
 
+/** On a phone there is no other way to see what went wrong. */
+const problem = el('p', { class: 'problem' })
+function report(what: unknown): void {
+  problem.textContent = `Something broke: ${what}`
+  document.body.append(problem)
+}
+addEventListener('error', (e) => report(e.message))
+addEventListener('unhandledrejection', (e) => report(e.reason))
+
 const ids = Object.keys(places) as PlaceId[]
 const prize = (id: PlaceId) => (places[id] as Sight).puzzle!.reward
 

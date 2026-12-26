@@ -17,6 +17,7 @@ import { map } from './travel/map'
 import { starMap } from './travel/starMap'
 import { preparePlanet } from './world/planets'
 import { sceneIn } from './world/sky'
+import type { WorldId } from './world/worlds'
 
 setRoutes({
   title: () => title(),
@@ -31,39 +32,9 @@ setRoutes({
 setUpSoundButton()
 go({ name: 'title' })
 run()
-prepareInSpareTime([
-  () => preparePlanet('sun'),
-  () => preparePlanet('moon'),
-  () => preparePlanet('mars'),
-  () => preparePlanet('vesta'),
-  () => preparePlanet('ceres'),
-  () => preparePlanet('venus'),
-  () => preparePlanet('mercury'),
-  () => preparePlanet('jupiter'),
-  () => preparePlanet('europa'),
-  () => preparePlanet('io'),
-  () => preparePlanet('ganymede'),
-  () => preparePlanet('callisto'),
-  () => preparePlanet('saturn'),
-  () => preparePlanet('titan'),
-  () => preparePlanet('enceladus'),
-  () => preparePlanet('mimas'),
-  () => preparePlanet('iapetus'),
-  () => preparePlanet('hyperion'),
-  () => preparePlanet('uranus'),
-  () => preparePlanet('miranda'),
-  () => preparePlanet('ariel'),
-  () => preparePlanet('umbriel'),
-  () => preparePlanet('titania'),
-  () => preparePlanet('oberon'),
-  () => preparePlanet('neptune'),
-  () => preparePlanet('triton'),
-  () => preparePlanet('pluto'),
-  () => preparePlanet('charon'),
-  launchSite,
-  () => thumbnail('engine'),
-  () => sceneIn('day', 1),
-])
+/** The worlds on the easy map, the ones near Earth first. */
+const ON_THE_MAP: WorldId[] = ['sun', 'earth', 'moon', 'mars', 'venus', 'mercury', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto', 'charon']
+prepareInSpareTime([...ON_THE_MAP.map((id) => () => preparePlanet(id, true)), launchSite, () => thumbnail('engine'), () => sceneIn('day', 1)])
 
 function setUpSoundButton(): void {
   const button = document.querySelector<HTMLButtonElement>('#sound')!

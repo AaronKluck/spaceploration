@@ -24,7 +24,7 @@ import {
   type Material,
   type Texture,
 } from 'three'
-import { once } from '../core/once'
+import { isMade, once } from '../core/once'
 import { quality } from '../core/quality'
 import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
@@ -36,8 +36,6 @@ import { edit } from './shading'
 import { Veil, VEIL_SIZE } from './veil'
 import { RELIEF, worlds, type WorldId } from './worlds'
 
-const W = 1024
-const H = 512
 const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   earth: { color: '#5db4ff', strength: 0.95 },
   mars: { color: '#ffb083', strength: 0.55 },
@@ -59,14 +57,32 @@ const SMOOTH: Partial<Record<WorldId, { rough: number; wander: number; grain: nu
   pluto: { rough: 0.55, wander: 0.022, grain: 0.7 },
 }
 
+/** How finely a world is drawn. The numbers are how many dots wide its pictures are, and how many triangles go around it. */
+interface Detail {
+  /** The world's rules are looked up this many times. This is most of the work of making a world. */
+  chart: number
+  picture: number
+  ball: number
+}
+
+const FINE: Detail = { chart: 1024, picture: 3072, ball: 256 }
+const MEDIUM: Detail = { chart: 512, picture: 1536, ball: 160 }
+const COARSE: Detail = { chart: 256, picture: 768, ball: 96 }
+
+/** On a map a world is small, so it can be made much faster. */
+const detailFor = (isFar: boolean): Detail => (quality.light ? (isFar ? COARSE : MEDIUM) : isFar ? MEDIUM : FINE)
+
 interface Map2D {
   color: DataTexture
   height: DataTexture
   heights: Float32Array
+  detail: Detail
 }
 
 /** Writes down the world's rules as two small flat maps: color and height. */
-function chart(id: WorldId): Map2D {
+function chart(id: WorldId, detail: Detail): Map2D {
+  const W = detail.chart
+  const H = W / 2
   const colors = new Uint8Array(W * H * 4)
   const heights = new Float32Array(W * H)
   const halves = new Uint16Array(W * H)
@@ -94,7 +110,7 @@ function chart(id: WorldId): Map2D {
     t.minFilter = t.magFilter = LinearFilter
     t.needsUpdate = true
   }
-  return { color, height, heights }
+  return { color, height, heights, detail }
 }
 
 /** Shared by both pictures below: rough, natural edges instead of the chart's smooth ones. */
@@ -132,7 +148,7 @@ function skin(id: WorldId, map: Map2D): Texture {
     ${id === 'earth' ? 'c = mix(c, c * vec3(0.4, 0.6, 0.84), wet * (0.65 + grain));' : ''}
     ${id === 'mars' ? 'c = mix(c, c * vec3(1.05, 0.82, 0.68), smoothstep(0.42, 0.62, fbm(d * 3.0)));' : ''}
     result = vec4(c, 1.0 - wet);`,
-    { uniforms: { chart: { value: map.color }, heights: { value: map.height } }, head: headFor(id) },
+    { uniforms: { chart: { value: map.color }, heights: { value: map.height } }, head: headFor(id), width: map.detail.picture },
   )
 }
 
@@ -145,17 +161,20 @@ function lean(id: WorldId, map: Map2D): Texture {
     float e = 0.0025, here = ground(d);
     vec3 n = d - side * (ground(normalize(d + side * e)) - here) / e - other * (ground(normalize(d + other * e)) - here) / e;
     result = vec4(normalize(n) * 0.5 + 0.5, 1.0);`,
-    { uniforms: { chart: { value: map.color }, heights: { value: map.height } }, head: headFor(id), data: true },
+    { uniforms: { chart: { value: map.color }, heights: { value: map.height } }, head: headFor(id), width: map.detail.picture, data: true },
   )
 }
 
-const fire = (): Texture =>
-  bakeBall(`
+const fire = (width: number): Texture =>
+  bakeBall(
+    `
     vec3 swirl = d * 5.0 + (fbm(d * 4.0) - 0.5) * 2.4;
     float cells = fbm(swirl * 3.4) * 0.55 + fbm(d * 46.0) * 0.45;
     float hot = smoothstep(0.32, 0.62, cells);
     result.rgb = mix(vec3(0.85, 0.2, 0.01), vec3(1.0, 0.5, 0.06), hot);
-    result.rgb = mix(result.rgb, vec3(1.0, 0.85, 0.42), smoothstep(0.54, 0.74, cells));`)
+    result.rgb = mix(result.rgb, vec3(1.0, 0.85, 0.42), smoothstep(0.54, 0.74, cells));`,
+    { width },
+  )
 
 const cloudCover = (): Texture =>
   bakeBall(
@@ -167,42 +186,52 @@ const cloudCover = (): Texture =>
   )
 
 /** A ball of radius 1, pushed in and out by the world's heights. */
-function reliefBall(heights: Float32Array): BufferGeometry {
-  // The map shows up to ten of these at once, so light mode uses fewer triangles.
-  const g = quality.light ? new SphereGeometry(1, 160, 80) : new SphereGeometry(1, 256, 128)
+function reliefBall({ heights, detail }: Map2D): BufferGeometry {
+  const W = detail.chart
+  const H = W / 2
+  // The bumps are as smooth on a small map as on a big one.
+  const reach = Math.round(W / 512)
+  const spots = (reach * 2 + 1) ** 2
+  const g = new SphereGeometry(1, detail.ball, detail.ball / 2)
   const p = g.getAttribute('position')
   const uv = g.getAttribute('uv')
   const v = new Vector3()
   for (let i = 0; i < p.count; i++) {
     const x = Math.floor(uv.getX(i) * W)
-    const y = Math.min(H - 3, Math.max(2, Math.floor(uv.getY(i) * H)))
+    const y = Math.min(H - 1 - reach, Math.max(reach, Math.floor(uv.getY(i) * H)))
     let h = 0
-    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) h += heights[(y + b) * W + ((x + a + W) % W)]
-    v.fromBufferAttribute(p, i).multiplyScalar(1 + (h / 25) * RELIEF)
+    for (let a = -reach; a <= reach; a++) for (let b = -reach; b <= reach; b++) h += heights[(y + b) * W + ((x + a + W) % W)]
+    v.fromBufferAttribute(p, i).multiplyScalar(1 + (h / spots) * RELIEF)
     p.setXYZ(i, v.x, v.y, v.z)
   }
   return g
 }
 
+const near = (id: WorldId): string => `planet-${id}`
+const far = (id: WorldId): string => `far-planet-${id}`
+
+export const isPrepared = (id: WorldId): boolean => isMade(near(id)) || isMade(far(id))
 
 /** Makes a planet's shape and pictures ahead of time, so opening a screen does not stutter. */
-export const preparePlanet = (id: WorldId): Looks => once(`planet-${id}`, () => makeLooks(id))
+export const preparePlanet = (id: WorldId, isFar: boolean): Looks =>
+  // Once he has been there, the map can use the better one too.
+  once(isFar && !isMade(near(id)) ? far(id) : near(id), () => makeLooks(id, detailFor(isFar)))
 
 interface Looks {
   geometry: BufferGeometry
   material: Material
 }
 
-function makeLooks(id: WorldId): Looks {
+function makeLooks(id: WorldId, detail: Detail): Looks {
   if (id === 'sun') {
-    const material = new MeshBasicMaterial({ map: fire(), color: new Color(1.3, 1.2, 1.1) })
+    const material = new MeshBasicMaterial({ map: fire(detail.picture), color: new Color(1.3, 1.2, 1.1) })
     return { geometry: sphere(1), material }
   }
-  const map = chart(id)
+  const map = chart(id, detail)
   const { storms, haze, wideRings } = worlds[id]
-  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms, haze), roughness: 0.95 }) : groundMaterial(id, map)
+  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms, haze, detail.picture), roughness: 0.95 }) : groundMaterial(id, map)
   if (wideRings) ringShadow(material as MeshPhysicalMaterial)
-  const geometry = reliefBall(map.heights)
+  const geometry = reliefBall(map)
   map.color.dispose()
   map.height.dispose()
   return { geometry, material }
@@ -219,8 +248,8 @@ const groundMaterial = (id: WorldId, map: Map2D): Material =>
 const sphere = (size: number): BufferGeometry => once(`sphere-${size}`, () => new SphereGeometry(size, 96, 64))
 
 /** A planet of radius 1. The inner ball spins; the outer group holds the tilt. */
-export function planet(id: WorldId): { group: Group; ball: Mesh; veil?: Veil } {
-  const { geometry, material } = preparePlanet(id)
+export function planet(id: WorldId, isFar = false): { group: Group; ball: Mesh; veil?: Veil } {
+  const { geometry, material } = preparePlanet(id, isFar)
   const ball = new Mesh(geometry, material)
   const group = new Group()
   group.add(ball)

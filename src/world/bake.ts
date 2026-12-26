@@ -17,6 +17,8 @@ interface Extra {
   uniforms?: Record<string, { value: unknown }>
   /** Shader functions and uniforms that `body` needs. */
   head?: string
+  /** How many dots wide the picture is. */
+  width?: number
   /** The numbers are not colors, so leave them exactly as they are. */
   data?: boolean
 }
@@ -35,7 +37,7 @@ export const CHART_AT = `
 
 /** A picture that wraps around a ball. `body` gets `d`, the direction each dot faces, and must set `result`. */
 export function bakeBall(body: string, extra: Extra = {}): Texture {
-  const width = quality.light ? 1536 : 3072
+  const { width = quality.light ? 1536 : 3072 } = extra
   const direction = `
     float theta = (1.0 - at.y) * 3.14159265, phi = at.x * 6.2831853;
     vec3 d = vec3(-cos(phi) * sin(theta), cos(theta), sin(phi) * sin(theta));`

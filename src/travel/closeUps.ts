@@ -14,7 +14,7 @@ const SIZE = 168
 
 /**
  * A zoomed-in picture of every world on the real map, by id. Uses the game's own renderer, because the worlds' skins
- * only work there. Call it while the screen is dark, since it draws over whatever is showing.
+ * only work there. It draws over whatever is showing, until the next frame.
  */
 export const closeUps = (ids: string[]): Map<string, string> =>
   once('close-ups', () => portraits((ids as WorldId[]).map((id) => ({ id, model: () => modelOf(id), back: BACK[id] }))))
@@ -58,7 +58,7 @@ function picture(scene: Scene, { model: make, back = USUAL_BACK }: Subject): str
 }
 
 function modelOf(id: WorldId): Object3D {
-  const { group, ball } = planet(id)
+  const { group, ball } = planet(id, true)
   ball.rotation.y = BODIES.find((body) => body.id === id)?.turn ?? 0
   return group
 }
