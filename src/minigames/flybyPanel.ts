@@ -11,8 +11,8 @@ const ROBOT = '<path d="M3 15h15l-7.500-6z"/><path d="M5 8c0-4 11-4 11 0z"/>'
 const FILM = '<rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="12" cy="12" r="3.600"/>'
 
 interface Actions {
-  /** He tapped a stop on the film. */
-  visit(stop: number): void
+  /** He tapped a stop on the film, with or without a photo. */
+  pick(stop: number): void
   /** He tapped something on the list. */
   ask(wish: Wish): void
   go(): void
@@ -95,18 +95,11 @@ export class FlybyPanel {
     this.rolls.classList.add('no')
   }
 
-  showFilm({ plan, now, got, bad, faces, gift }: FilmView): void {
+  showFilm(view: FilmView): void {
+    const { plan, faces } = view
     this.film.style.setProperty('--stops', `${plan.length}`)
     this.film.replaceChildren(
-      ...plan.map((wish, stop) => {
-        const classes = ['frame', stop === now && 'now', wish && 'planned', bad.has(stop) && 'bad', stop === gift && 'gift']
-        const button = el(
-          'button',
-          { class: classes.filter(Boolean).join(' '), label: `Stop ${stop + 1}${wish ? `: ${NAMES[wish]}` : ''}`, onclick: () => this.actions.visit(stop) },
-          ...(wish ? this.pictures(got[stop].length ? got[stop] : [wish]) : [el('b', {}, `${stop + 1}`)]),
-        )
-        return el('div', { class: 'cell' }, button, faces && el('div', { class: 'faces' }, ...faces[stop].map((face) => this.photo(face))))
-      }),
+      ...plan.map((_, stop) => el('div', { class: 'cell' }, this.stopButton(stop, view), faces && el('div', { class: 'faces' }, ...faces[stop].map((face) => this.photo(face))))),
     )
   }
 
@@ -125,12 +118,12 @@ export class FlybyPanel {
   }
 
   passStop(stop: number): void {
-    this.film.querySelectorAll('.frame').forEach((frame, i) => frame.classList.toggle('now', i === stop))
+    this.film.querySelectorAll('.stop').forEach((frame, i) => frame.classList.toggle('now', i === stop))
   }
 
   /** The picture comes out of the camera, good or bad. */
   develop({ stop, aimed, got, trouble }: Shot, inFront: Subject): void {
-    const frame = this.film.querySelectorAll('.frame')[stop]
+    const frame = this.film.querySelectorAll('.stop')[stop]
     const shown: Subject[] = trouble === 'hidden' ? [inFront] : trouble === 'turned' ? ['back'] : trouble ? [aimed] : got
     frame.replaceChildren(...this.pictures(shown))
     frame.classList.add('planned', 'snapped', ...(trouble ? ['bad', trouble] : ['good']))
@@ -152,6 +145,17 @@ export class FlybyPanel {
 
   hideTools(): void {
     this.remote.hidden = true
+  }
+
+  /** One square of the film: its number, or a photo that he can take out. */
+  private stopButton(stop: number, { plan, now, got, bad, gift }: FilmView): HTMLElement {
+    const wish = plan[stop]
+    const classes = ['stop', stop === now && 'now', wish && 'planned', bad.has(stop) && 'bad', wish && stop === gift && 'gift']
+    const button = el('button', { class: classes.filter(Boolean).join(' '), onclick: () => this.actions.pick(stop) })
+    button.ariaLabel = `Stop ${stop + 1}${wish ? `: take out ${NAMES[wish]}` : ''}`
+    if (wish) button.append(...this.pictures(got[stop].length ? got[stop] : [wish]), el('span', { class: 'take-out' }, icon('close')))
+    else button.append(el('b', {}, `${stop + 1}`))
+    return button
   }
 
   private pictures(subjects: readonly Subject[]): HTMLElement[] {

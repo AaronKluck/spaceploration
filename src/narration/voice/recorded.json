@@ -2424,7 +2424,7 @@
     "pitch": 1
   },
   "flyby-no-film": {
-    "text": "No more film! Tap a planned picture again to take it out.",
+    "text": "No more film! Tap a photo on the film to take it out.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

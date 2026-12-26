@@ -138,7 +138,7 @@
   border-radius: 14px;
 }
 
-.flyby .frame {
+.flyby .stop {
   position: relative;
   display: grid;
   place-items: center;
@@ -153,21 +153,21 @@
   box-shadow: none;
 }
 
-.flyby .frame.now {
+.flyby .stop.now {
   color: #fff;
   background: #6a57b4;
   outline: 4px solid var(--go);
 }
 
-.flyby .frame.bad {
+.flyby .stop.bad {
   outline: 4px solid #ff5a4a;
 }
 
-.flyby .frame.gift {
+.flyby .stop.gift {
   outline: 4px dashed #8dffb0;
 }
 
-.flyby .frame.good {
+.flyby .stop.good {
   outline: 4px solid #4fce74;
 }
 
@@ -183,6 +183,31 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* A tap anywhere on the photo takes it out. This only says so. */
+.flyby .take-out {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  color: #2b1d57;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.flyby .remote .take-out .line-icon {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 4;
+}
+
+.flyby .driving .take-out {
+  display: none;
 }
 
 .flyby .photo.of-2,
@@ -223,17 +248,17 @@
 }
 
 /* The robot was still turning. */
-.flyby .frame.blurry img {
+.flyby .stop.blurry img {
   filter: blur(3px);
   transform: scaleX(2.6);
 }
 
 /* Something big stood in front. */
-.flyby .frame.hidden img {
+.flyby .stop.hidden img {
   transform: scale(2.2) translate(14%, 12%);
 }
 
-.flyby .frame.far img {
+.flyby .stop.far img {
   transform: scale(0.2);
 }
 

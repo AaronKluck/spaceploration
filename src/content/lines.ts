@@ -357,7 +357,7 @@ export const FLYBY_LINES = {
   heart: line('flyby-heart', 'Now get a picture of the heart, too! Pluto turns, so the heart has to look at the robot.'),
   two: line('flyby-two', 'Uh-oh, there is not enough film! Two moons have to fit in one picture. When do they line up?'),
   dark: line('flyby-dark', 'Hmm, that one is in the dark. Can the robot see it from here?'),
-  noFilm: line('flyby-no-film', 'No more film! Tap a planned picture again to take it out.'),
+  noFilm: line('flyby-no-film', 'No more film! Tap a photo on the film to take it out.'),
   notNeeded: line('flyby-not-needed', 'We do not need a picture of that one this time.'),
   none: line('flyby-none', 'First, plan a picture! Tap a moon in the light.'),
   blurry: line('flyby-blurry', 'Whoops, blurry! The robot was still turning. Can you give it more time?'),

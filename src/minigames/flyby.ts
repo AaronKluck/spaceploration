@@ -29,7 +29,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   light(scene, 8).castShadow = false
   const view = new FlybyCamera()
   const stage = new FlybyStage(scene)
-  const panel = new FlybyPanel(place, stage.labels, { visit, ask, go: launch })
+  const panel = new FlybyPanel(place, stage.labels, { pick, ask, go: launch })
 
   /** In a long run, he goes on where he left. */
   const start = runAt(id, stars)
@@ -83,6 +83,14 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
     arrange()
   }
 
+  /** He tapped the film. A tap on a photo takes it out, and he can plan a new one right there. */
+  function pick(stop: number): void {
+    if (state !== 'planning') return
+    now = stop
+    if (round.plan[stop]) change(undefined)
+    else visit(stop)
+  }
+
   /** A tap on the list only shows which one it is. */
   function ask(wish: Wish): void {
     play('pop')
@@ -111,7 +119,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   }
 
   function change(wish: Wish | undefined): void {
-    play(wish ? 'snap' : 'tap')
+    play(wish ? 'snap' : 'puff')
     round.aim(now, wish)
     arrange()
   }
