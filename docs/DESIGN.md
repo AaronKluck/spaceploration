@@ -198,7 +198,7 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
   - One star, three craters: one, two and three mirrors.
   - Two stars, five craters: some mirrors are frozen stuck, so he has to plan around them. It starts with one mirror of his own and one stuck, and ends with four and one.
   - Three stars, seven craters: half mirrors let some light through and bounce the rest, and every beam has its own ice at the end. First one half mirror alone, then two, then more mirrors and stuck ones around them.
-- Losing costs only the crater he is on. Leaving the crater floor starts the run over.
+- Losing costs only the crater he is on. If he leaves, he comes back to a fresh crater with as many mirrors.
 - In the long runs, Heart says each long line once, and a short one after that. The new kind of mirror is explained once, at the start.
 - Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater, and the thin light shows one more bounce for every miss. After as many misses as there are mirrors, a yellow ring marks a square for a mirror.
 - The mirrors are our own idea. Never say or suggest that a real robot did this.

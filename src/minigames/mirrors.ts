@@ -18,6 +18,7 @@ import { MirrorPanel } from './mirrorPanel'
 import { darkCrater, SUN } from './mirrorScenery'
 import { MirrorStage } from './mirrorStage'
 import { givePrize } from './prize'
+import { keepRun, runAt } from './puzzleStars'
 
 /** How long the light stays on after it gets to the end. */
 const HOLD = 1100
@@ -39,10 +40,12 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   const effects = new MirrorEffects(scene, explorer(world.explorer), world)
   const panel = new MirrorPanel(place, shine)
 
+  /** How many craters he had won when he came in. In a long run, he goes on where he left. */
+  const start = runAt(id, stars)
   /** How many craters he has won. */
-  let done = 0
+  let done = start
   let misses = 0
-  let round = deal(craters[0])
+  let round = deal(craters[done])
   let mirrors: Mirrors = new Map()
   let flashes = FLASHES
   let state: 'setting' | 'shining' | 'won' | 'lost' = 'setting'
@@ -163,14 +166,19 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
     panel.showCraters(done, craters.length)
     play('fanfare')
     if (done === craters.length) return later(2600, celebrate)
+    // Not after the last crater: if he leaves before the prize, that one is still waiting for him.
+    keepRun(id, stars, done)
     cheer()
     later(3600, nextCrater)
   }
 
   function cheer(): void {
-    if (stars > 1 && done === craters.length - 1) return say(MIRROR_LINES.last)
+    if (isLast()) return say(MIRROR_LINES.last)
     remind(MIRROR_LINES.next, MIRROR_LINES.onward)
   }
+
+  /** The hardest crater of a long run. */
+  const isLast = (): boolean => stars > 1 && done === craters.length - 1
 
   function celebrate(): void {
     panel.hideTools()
@@ -217,7 +225,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
 
   /** The welcome. The first time here, it also explains the mirrors, one thing at a time. */
   function introduce(): void {
-    if (stars > 1) return say(round.board.halves.size ? MIRROR_LINES.half : MIRROR_LINES.stuck)
+    if (stars > 1) return introduceRun()
     say(puzzleLines(place)!.intro)
     if (save.earned.includes(rules.reward)) return
     const { place: put, shine, flashes: few } = MIRROR_LINES
@@ -228,9 +236,16 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
     later(wait + speakingTime(shine.text), () => teach(few))
   }
 
+  /** The new kind of mirror. If only the last crater is left, it says that too. */
+  function introduceRun(): void {
+    const line = round.board.halves.size ? MIRROR_LINES.half : MIRROR_LINES.stuck
+    say(line)
+    if (isLast()) later(speakingTime(line.text), () => teach(MIRROR_LINES.last))
+  }
+
   /** Explains one thing, unless he already found out by himself. */
   function teach(line: Line): void {
-    if (state === 'setting' && !done && !misses && flashes === FLASHES) say(line)
+    if (state === 'setting' && done === start && !misses && flashes === FLASHES) say(line)
   }
   later(500, introduce)
 
