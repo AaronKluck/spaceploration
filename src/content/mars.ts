@@ -31,11 +31,11 @@ export const mars: Place = {
     },
     {
       id: 'mars-canyon',
-      title: 'Giant canyon',
+      title: 'Mariner Valley',
       lat: -10,
       lon: -68,
       level: 'known',
-      text: 'This canyon is so long it would stretch from California all the way to New York!',
+      text: 'The Mariner Valley is a giant canyon. It would stretch from California all the way to New York!',
       source: 'https://science.nasa.gov/mars/facts/',
       clue: {
         text: 'Find a long, deep canyon. It looks like a giant crack!',
@@ -49,7 +49,7 @@ export const mars: Place = {
       photo: {
         real: 'photos',
         note: 'Colors made stronger',
-        alt: 'Valles Marineris on Mars: a very long canyon, like a crack across the orange ground.',
+        alt: 'The Mariner Valley on Mars: a very long canyon, like a crack across the orange ground.',
         credit: 'NASA/JPL/USGS',
         page: 'https://science.nasa.gov/photojournal/valles-marineris/',
       },
