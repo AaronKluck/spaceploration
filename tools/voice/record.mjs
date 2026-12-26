@@ -37,6 +37,8 @@ const SOUNDS_LIKE = {
   Charon: 'Sharon',
   Kuiper: 'Kyper',
   Kerberos: 'Curberoce',
+  // It spells Shh out, letter by letter. Twice makes one long sound.
+  Shh: 'Schh schh',
 }
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
 

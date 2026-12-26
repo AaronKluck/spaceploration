@@ -4787,12 +4787,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "star-map-beep": {
-    "text": "Shh, listen! Your giant dish hears a beep from that spot. It comes from the Kuiper Belt, way out past Neptune! What could it be?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "star-map-found": {
     "text": "You found this piece already! See how its line glows?",
     "voice": "af_heart",
@@ -5233,6 +5227,12 @@
   },
   "sort-alphaCentauri-planet-answer": {
     "text": "That planet is real! But nobody knows yet what it looks like there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "star-map-beep": {
+    "text": "Shh, listen! Your giant dish hears a beep from that spot. It comes from the Kuiper Belt, way out past Neptune! What could it be?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
