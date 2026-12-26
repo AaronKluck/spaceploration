@@ -1,0 +1,44 @@
+import '../../src/main'
+import './start.css'
+import { places, type PlaceId, type Sight } from '../../src/content/places'
+import { el } from '../../src/core/dom'
+import { go } from '../../src/core/router'
+import { freshProgress, parseProgress, save, store } from '../../src/save/save'
+import { MOONS } from '../../src/travel/pieces'
+
+/** Three ways to start, so that far-away parts can be tried without playing for hours. Each keeps its own saved game. */
+const WAYS = [
+  { key: '', name: 'Play from the start', about: 'The real game. It remembers where you are.', pieces: 0 },
+  { key: '.open', name: 'All worlds open', about: 'Every planet reached, and 11 pieces of the star map.', pieces: 11 },
+  { key: '.map', name: 'Star map ready', about: 'The same, with 12 pieces. Tap “Star map”!', pieces: 12 },
+]
+
+const ids = Object.keys(places) as PlaceId[]
+const prize = (id: PlaceId) => (places[id] as Sight).puzzle!.reward
+
+function ahead(pieces: number) {
+  const done = ids.filter((id) => !MOONS.includes(id) || MOONS.indexOf(id) < pieces)
+  return { ...freshProgress(), visited: ids, landed: ids.filter((id) => 'land' in places[id]), earned: done.map(prize) }
+}
+
+function start({ key, pieces }: (typeof WAYS)[number]): void {
+  const name = `spaceploration.v1${key}`
+  ;(globalThis as { saveKey?: string }).saveKey = name
+  let text: string | null = null
+  try {
+    text = localStorage.getItem(name)
+  } catch {
+    // It still works, but forgets.
+  }
+  Object.assign(save, text || !pieces ? parseProgress(text) : ahead(pieces))
+  store()
+  menu.remove()
+  go({ name: 'title' })
+}
+
+const menu = el(
+  'div',
+  { class: 'ways' },
+  el('section', { class: 'panel' }, el('h2', {}, 'Which game?'), ...WAYS.map((way) => el('button', { class: way.pieces ? '' : 'go', onclick: () => start(way) }, el('b', {}, way.name), el('span', {}, way.about)))),
+)
+document.body.append(menu)
