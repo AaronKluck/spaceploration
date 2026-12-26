@@ -2,16 +2,36 @@
 
 Where the game could go once he has the warp drive from the alien ruins.
 
-**Status: nothing here is decided.** The first half is research with sources, checked on 2026-12-26. The second half is proposals to choose from. No game code exists for any of it, and none of the puzzle ideas has been tried.
+The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri is being built first, and none of the puzzle ideas has been tried on him yet.
+
+## Decided and open
+
+**Decided by the user:**
+
+- The seven main stops, listed below.
+- **No landing puzzle and no digging** at these stops. He has done those many times by now.
+- **No photo hunt and no sketchbook hunt.** What he would find there is not real. The puzzle itself carries the science.
+- **At most one puzzle for each stop**, and a new one each time. Some planets can be visited the way he visits moons now.
+- **No aliens at the ruins**, only signs that they were there.
+- First what people really know, then the invented half. The three truth levels must look and sound different, not only have different badges.
+
+**Still open:**
+
+| Question | Where |
+|---|---|
+| Can there be living things, or even aliens, out in the galaxy? | [A reason to go](#a-reason-to-go) |
+| Why does he go? | [A reason to go](#a-reason-to-go) |
+| Who says the made-up things, now that no alien is met at the ruins? | [Real or made up](#real-or-made-up-when-most-is-made-up) |
+| One warp ship that grows, or a new building puzzle for each stop? | [The rocket](#the-rocket) |
+| Alpha Centauri's puzzle: the sunset garden or the long shadows? | [The puzzles](#the-puzzles-next-to-the-ones-there-are) |
+| Do we want the side trips? | [Side trips](#side-trips) |
 
 ## In short
 
 - **Seven main stops**, each farther than the one before (the second and third are about equally far, and he picks which comes first): Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse, the Crab pulsar, and Sagittarius A* at the end.
-- **Seven new puzzles**, one for each stop.
+- **Seven new puzzles**, one for each stop. Which ones is still open.
 - **Up to five side trips** with no new puzzle: HD 189733 b, HR 8799, the lemon planet, Wolf-Rayet 140 and Cygnus X-1.
 - **Build first:** the ruins, because they give him the warp drive. Then Alpha Centauri, complete, to find out whether the invented half works.
-
-Seven worlds is about as much work as Mercury to Pluto. If that is too much, the short version is four: Alpha Centauri, TRAPPIST-1, Kepler-16 and Sagittarius A*.
 
 ---
 
@@ -48,12 +68,13 @@ Seven worlds is about as much work as Mercury to Pluto. If that is too much, the
 
 ### 1. Alpha Centauri and Proxima
 
-- **We know:** it is the nearest star system. It has [three stars](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/): two like our Sun, and a small red one, Proxima. Proxima b goes around in [11 days](https://www.eso.org/public/news/eso1629/), and weighs at least a little more than Earth. Proxima d is even smaller, about a quarter of Earth's weight (Exoplanet Archive). Proxima's flares hit its planets much harder than the Sun's hit us.
-- **Scientists think:** Proxima b could have liquid water, if it has air. There may be a giant planet around Alpha Centauri A. Webb saw something once in 2024, and [not in two later tries](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/). It is a candidate, not a planet.
+- **We know:** it is the nearest star system. It has [three stars](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/): two like our Sun, and a small red one, Proxima. Proxima b goes around in [11 days](https://www.eso.org/public/news/eso1629/), and weighs at least a little more than Earth. Proxima d is even smaller, about a quarter of Earth's weight, and goes around in 5 days ([Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/Proxima%20Cen), which lists it as confirmed). Proxima's flares hit its planets [far harder](https://www.eso.org/public/news/eso1629/) than the Sun's hit us. One in 2019 made the star [14,000 times brighter in ultraviolet light](https://arxiv.org/abs/2104.09519), for a few seconds.
+- **Scientists think:** Proxima b could have liquid water, if it has air. One side [probably](https://www.eso.org/public/news/eso1629/) always faces the star, but nobody has proven it. Plants near a red star [could be black](https://astrobiology.nasa.gov/news/the-color-of-alien-plants/), to catch more light. There may be a giant planet around Alpha Centauri A. Webb saw something once in 2024, and [not in two later tries](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/). It is a candidate, not a planet.
 - **Nobody knows:** if Proxima b has air, water or life, or what it looks like.
 - **Wow:** "This is the closest one, and Voyager would still need over 70,000 years!"
-- **To visit:** land on Proxima b. See Proxima d on the way. Two bright suns far off in the sky.
-- **Puzzle: the sunset garden.** If one side always faces the star, it is hot there and frozen on the other side. In between is a ring where the Sun always sets, and [scientists have worked out](https://www.planetary.org/articles/exoplanet-terminator-zones-search-for-life) that life could do well there. He places invented plants and animals on a strip from hot to cold, so that each one gets what it needs.
+- **To visit:** the three stars, Proxima d, and Proxima b. No landing puzzle.
+- **Puzzle: the sunset garden.** If one side always faces the star, it is hot there and frozen on the other side. In between is a ring where the Sun always sets, and [scientists have worked out](https://www.planetary.org/articles/exoplanet-terminator-zones-search-for-life) that life could do well there. He places invented plants and animals on a strip from hot to cold, so that each one gets what it needs. The scientists' ring only works on a planet with [little water](https://arxiv.org/abs/2212.06185), and their model was not made for Proxima b.
+- **Or: the long shadows.** The same ring, but he plans with shadows. The star never moves in the sky there, so shadows never move either. See [the puzzles](#the-puzzles-next-to-the-ones-there-are).
 
 ### 2. TRAPPIST-1
 
@@ -116,7 +137,7 @@ Seven worlds is about as much work as Mercury to Pluto. If that is too much, the
 
 ## Side trips
 
-These reuse a puzzle the game has, or have none.
+These reuse a puzzle the game has, or have none. Nobody has decided if we want them.
 
 ### HD 189733 b, the glass storm
 
@@ -185,14 +206,16 @@ Looked at and left out: Sirius, Algol, Eta Carinae, Kepler-90, Kepler-51, TOI-17
 
 ---
 
-# Part 2: Proposals
+# Part 2: The plan
+
+The stops and the rules at the top are decided. Everything else here is a proposal.
 
 ## The way through
 
 | Stop | New puzzle | He earns (all made up) | What that rests on |
 |---|---|---|---|
-| Ruins | Not planned here | Warp drive, for short jumps | |
-| 1. Alpha Centauri | Sunset garden | **Flare catcher:** fills the warp drive from a star's flares | Proxima's flares are real |
+| Ruins | A session of its own | Warp drive, for short jumps | |
+| 1. Alpha Centauri | Sunset garden, or long shadows | **Flare catcher:** fills the warp drive from a star's flares | Proxima's flares are real |
 | 2. TRAPPIST-1 | Planet drums | **Warp tuner:** keeps a long jump steady | The planets really keep time |
 | 3. 55 Cancri | The floor is lava | **Lava-proof hull** | The heat is real |
 | 4. Kepler-16 | Two shadows | **Second warp ring:** hundreds of light-years in one jump | It has two of everything |
@@ -204,26 +227,23 @@ Looked at and left out: Sirius, Algol, Eta Carinae, Kepler-90, Kepler-51, TOI-17
 - **It splits once.** After Alpha Centauri he can go to TRAPPIST-1 or 55 Cancri first, and needs both for Kepler-16, as with Mars and Venus.
 - **Side trips open** as soon as he can jump that far. They are never needed.
 
-**Weak spot:** the prizes at stops 2 and 3 are only keys. Prizes that also do something in another puzzle, like the super-cold camera, are better. For example, the lava-proof hull could let a robot walk on lava elsewhere, and the pulsar compass could point to things in a photo hunt.
+**Weak spot:** the prizes at stops 2 and 3 are only keys. Prizes that also do something in another puzzle, like the super-cold camera, are better. For example, the lava-proof hull could let a robot walk on lava elsewhere.
 
 ### The rocket
 
-The building puzzle needs a new tray for every world. A warp drive makes "how far does the fuel get me" pointless.
+**Open.** The building puzzle needs a new tray for every world. A warp drive makes "how far does the fuel get me" pointless.
 
 - **A (recommended): one warp ship.** He builds it once, after the ruins. Every prize snaps on, so the ship grows and he sees what he has won. It saves seven trays, and he always has something that is his.
 - **B: a tray for each stop,** with new parts and new rules. More building for him, and by far the most work.
 
 A has a cost: building is one of his favorite things, and he would do less of it. Two shadows is partly there to make up for that.
 
-### Landing and digging
-
-Both get harder with every jump from Earth. Seven more jumps would make them too hard, so they should stop getting harder at Pluto's level. The new worlds bring new twists instead.
-
 ## The puzzles, next to the ones there are
 
 | New puzzle | What he has to think about | Closest one now, and the difference | Borrowed from |
 |---|---|---|---|
 | Sunset garden | Which rules fit together | None. The first puzzle about rules instead of paths | Logic puzzles with clues |
+| Long shadows | What will be in the light, and what in the shade | Mirrors: that one leads light along a path, this one blocks it. Both put things on squares, so they are cousins | Logic puzzles with towers and views |
 | Planet drums | Patterns in numbers, by ear and eye | Be a detective: that one is about lines and places | Mastermind |
 | The floor is lava | A way that never crosses itself | Rover route: there the ground stays, and he plans moves blind | One-line puzzles, melting-ice games |
 | Two shadows | Shapes in 3D | None. The only one where he builds | Shadow puzzles, building blocks |
@@ -236,6 +256,7 @@ What each star could add:
 | Puzzle | One star | Two stars, five levels | Three stars, seven levels |
 |---|---|---|---|
 | Sunset garden | What each needs: warm, wet, light | Who can't be neighbors | Things change their neighbors: a tree makes shade |
+| Long shadows | Trees that throw shadows, and need light themselves | Ice that melts only in the light, for thirsty plants | Shadows get longer toward the frozen side |
 | Planet drums | Two planets | Three, and beats that fall together | One planet starts late |
 | The floor is lava | Single stones | Stones that hold twice | Jets that push him one stone on |
 | Two shadows | Few blocks, simple pictures | Fewer blocks than he would like | One sun moves, so three pictures |
@@ -245,6 +266,8 @@ What each star could add:
 
 **Risks:**
 
+- **Sunset garden** can turn into sorting: once he knows what each one needs, there is little left to think about.
+- **Long shadows** looks a bit like the mirrors, and Kepler-16's two shadows is about shadows too. On the harder gardens of a rough simulation, random planting won about 13% of the first gardens, 2% of the third, and 0.1% of the hardest, for each try.
 - **Star furnace is the riskiest for "random clicking must fail".** Swiping at random gets surprisingly far in games like it. It needs a move limit, and the pretend players have to prove it.
 - **Planet drums** must work without sound too, so every beat is also a dot on a line. It is the most like schoolwork (it is really counting in twos and threes), so it needs the most fun around it.
 - **Echo helpers** is the hardest to explain to a child who doesn't read. Try it on him early.
@@ -255,11 +278,10 @@ What each star could add:
 Badges alone will not do it. A six-year-old remembers the picture and the story, and forgets the badge. The proposal is to make the two halves look, sound and feel different:
 
 1. **First the telescope, then the curtain.** When he arrives he sees what people really have: a dot, a dimming line or a real picture. Heart tells him what we know. Then he taps "Let's imagine!", a pink curtain opens, and the invented world is behind it. A thin pink frame stays on the screen the whole time he is there.
-2. **Drawings, not photos.** In our solar system his camera takes photos, and a real one pops up. Behind the curtain he has a **sketchbook** instead. The same hunt and the same clues, but every find turns into a crayon drawing with a pink star, and never a photo. It goes into its own book, away from the real photos.
-3. **Two halves on every card.** "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
-4. **Heart for real, the alien for made up.** One voice each, never swapped. He can hear the difference without reading.
-5. **Too silly to be mistaken.** Invent creatures, machines and alien buildings. Do not invent plain things that sound true, such as a mountain with a height, or a second moon with a name.
-6. **Real or made up?** Before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
+2. **Two halves on every card.** "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
+3. **Two voices.** Heart for real, and another one for made up, never swapped. He can hear the difference without reading. The plan was that he meets an alien at the ruins who tells the made-up things. There is none now, so **who it is, is open.** One idea: the warp ship itself.
+4. **Too silly to be mistaken.** Invent plants, creatures, machines and alien buildings. Do not invent plain things that sound true, such as a mountain with a height, or a second moon with a name.
+5. **Real or made up?** Before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
 
 **Real pictures** exist for HR 8799, Betelgeuse, Wolf-Rayet 140, the Crab, Sagittarius A* and PDS 70. They belong before the curtain. Two things need care:
 
@@ -291,40 +313,33 @@ A single map with one long zoom from the Moon to the galaxy would be more beauti
 
 ## A reason to go
 
-The alien star map was the reason to visit every moon. The galaxy needs one too. Three ideas, and the choice is the user's:
+**Open.** The alien star map was the reason to visit every moon. The galaxy needs one too:
 
-- **A. Follow the trail.** The ruins show that the aliens left. Each stop has one more clue about where they went, and they are waiting at Sagittarius A*. Simple, and gives the ending a surprise.
-- **B. Bring them home.** One lost alien is stuck at each stop. He finds it with the puzzle and it joins the ship. At the end the ship is full of friends. Best for a child who loves collecting, and each alien can come from what is true about its world.
-- **C. Relight the beacons.** Each stop has a dark alien lighthouse. He switches them on, and a line of light grows across the galaxy map. Looks great, but there is less story.
+- **A (recommended): follow the trail.** The ruins only show that someone was there. Each stop has one more sign of them, and it points to the next stop. At Sagittarius A* he finds out where they went. It fits ruins without aliens, and gives the ending a surprise.
+- **B: bring them home.** One lost alien at each stop joins the ship. It was the first choice here, but it does not fit ruins where nobody is left.
+- **C: relight the beacons.** Each stop has a dark alien lighthouse. He switches them on, and a line of light grows across the galaxy map. It can be how A looks on the map.
 
-**Recommended: B, with the beacons as the look of the map.** Each friend is also a voice for the made-up half.
+**Also open: is anybody out there?** Recommended: plants and simple animals yes, always called made up. Nobody who talks or builds, because the trail is about where those went.
 
 ## What to build first
 
-1. **Watch him play what is there.** `DESIGN.md` plans this before anything new. Which puzzles he goes back to should decide which of these seven get built.
-2. **The ruins.** Without them there is no warp drive, no alien voice and no made-up level. The curtain and the sketchbook should be tried out there.
-3. **Two small demos for the phone: two shadows, and the floor is lava.** They fit best with what he loves, and are the quickest to test with him. If one is no fun, we find out before building a world around it.
-4. **Alpha Centauri, complete,** with the easy star map and zoom steps 1 and 2. It is the test for everything: telescope, curtain, sketchbook, two voices. Then stop and watch him again.
-5. **Then one at a time:** TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse, the Crab, Sagittarius A*. Side trips go in between, when a small one is welcome.
+1. **The ruins.** Without them there is no warp drive. In work.
+2. **Alpha Centauri, complete,** with the easy star map and zoom steps 1 and 2. It is the test for everything: telescope, curtain, two voices. In work.
+3. **Watch him play it.** Which puzzles he goes back to should decide which ones come next.
+4. **Two small demos for the phone: two shadows, and the floor is lava.** If one is no fun, we find out before building a world around it.
+5. **Then one at a time:** TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse, the Crab, Sagittarius A*.
 
 ## Weak spots in the plan as a whole
 
 - **It is big.** Each new puzzle in our solar system took a session of its own and many rounds of fixing. Seven more is as much again.
-- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are about four, and no pictures. "As much content as a planet" will mean more invention than it sounds like, unless some stops are smaller.
-- **Only three of the seven main stops have a known planet he could land on.** Kepler-16, Betelgeuse, the Crab and Sagittarius A* need an invented place to stand.
+- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are about four, and no pictures. Without the photo hunt, landing and digging, a stop is also shorter than a planet, and more depends on its one puzzle.
+- **Only three of the seven main stops have a known planet with ground.** Kepler-16, Betelgeuse, the Crab and Sagittarius A* need an invented place for the puzzle.
 - **He is six and a half now.** The last stops may come a year or more from now, so their puzzles can be harder than today's, and should not be designed yet.
-
-## Decisions for the user
-
-1. **How many?** The seven, the short four, or another mix?
-2. **The end:** is Sagittarius A* the finale?
-3. **The reason to go:** A, B, C, or something else?
-4. **The rocket:** one warp ship that grows, or a new building puzzle for each stop?
-5. **The sketchbook:** drawings instead of photos for everything invented?
 
 ## Not checked
 
-- No puzzle has been tried, by a person or by a pretend player.
+- No puzzle has been tried by a person. Only long shadows has had a pretend player, in a rough simulation that is not in the repo.
+- Webb was going to look for the planet at Alpha Centauri A [again in August 2026](https://en.wikipedia.org/wiki/Alpha_Centauri_Ab). I found no result.
 - The pictures were found through their official pages. Nobody has looked at each one to see if it is clear enough for a photo card.
 - Some sources are news pages or preprints and not the final papers: SS 433 (a reprint of the observatory's own release), 55 Cancri in 2026, and Proxima c. Hawking's bet and the sunset-ring idea come from magazine and society pages.
 - The Johns Hopkins page about rotten eggs on HD 189733 b blocks automatic readers. Only its search summary was read.
