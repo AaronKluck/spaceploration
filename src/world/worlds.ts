@@ -12,6 +12,12 @@ import { iapetus } from './saturn/iapetus'
 import { mimas } from './saturn/mimas'
 import { saturn } from './saturn/saturn'
 import { titan } from './saturn/titan'
+import { ariel } from './uranus/ariel'
+import { miranda } from './uranus/miranda'
+import { oberon } from './uranus/oberon'
+import { titania } from './uranus/titania'
+import { umbriel } from './uranus/umbriel'
+import { uranus } from './uranus/uranus'
 
 export { latLon } from './features'
 export type { Storm } from './features'
@@ -30,12 +36,18 @@ export interface Surface {
 export interface World {
   surface(dir: Vector3): Surface
   tilt: number
+  /** For a world that lies on its side: how far its upper end is turned toward us. It starts like that up close too. */
+  lean?: number
+  /** Up close, how far above its middle he looks from, in radians. Less than zero is from below, for worlds with their best side there. */
+  above?: number
   /** Only for planets made of gas: storms that stir the clouds around them. */
   storms?: Storm[]
-  /** Its clouds have softer stripes. */
-  gentle?: boolean
+  /** How much of the stripes and swirls shows through the haze, from 0 to 1. */
+  haze?: number
   /** Saturn's rings. */
-  rings?: boolean
+  wideRings?: boolean
+  /** Thin rings around the middle: how far out each one is, how wide, and its color. The world itself has a radius of 1. */
+  rings?: { far: number; wide: number; color: string }[]
   /** Where ice shoots into space at the south pole, in degrees across and along the cracks there. */
   jets?: { across: number; along: number }[]
   /** Thick clouds hide the ground until radar looks through them. */
@@ -62,6 +74,12 @@ export type WorldId =
   | 'mimas'
   | 'iapetus'
   | 'hyperion'
+  | 'uranus'
+  | 'miranda'
+  | 'ariel'
+  | 'umbriel'
+  | 'titania'
+  | 'oberon'
 
 // ---------- Sun ----------
 
@@ -534,6 +552,12 @@ export const worlds: Record<WorldId, World> = {
   mimas,
   iapetus,
   hyperion,
+  uranus,
+  miranda,
+  ariel,
+  umbriel,
+  titania,
+  oberon,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */

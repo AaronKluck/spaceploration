@@ -22,7 +22,17 @@ const SPEED = 0.87
 const ALIEN_PITCH = 1.4
 
 /** Words Kokoro reads wrong, spelled the way they sound. To record a line again after a change here, take it out of recorded.json. */
-const SOUNDS_LIKE = { Io: 'Ioh', Pele: 'Pellay', Hooray: 'Hurray', Mimas: 'Mymus', Iapetus: 'Eye-appitus', Helios: 'Heelios' }
+const SOUNDS_LIKE = {
+  Io: 'Ioh',
+  Pele: 'Pellay',
+  Hooray: 'Hurray',
+  Mimas: 'Mymus',
+  Iapetus: 'Eye-appitus',
+  Helios: 'Heelios',
+  Uranus: 'Yurunus',
+  Ariel: 'Airiel',
+  Oberon: 'Ohberon',
+}
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
 
 const work = mkdtempSync(join(tmpdir(), 'voices-'))

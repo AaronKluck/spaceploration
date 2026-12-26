@@ -4,8 +4,9 @@ import type { PlaceId, RocketGoal } from './places'
 
 const line = (id: string, text: string): Line => ({ id, text })
 
+type UranusKeepsake = 'jetPack' | 'sodaMaker' | 'toolPrinter' | 'quakeListener' | 'waterTelescope'
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'slingshot' | 'dragonfly' | 'jetCatcher' | 'wobbleWatcher' | 'ringCamera' | 'staticCatcher' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
+type KeepsakeKind = 'fuelStop' | 'slingshot' | 'dragonfly' | 'jetCatcher' | 'wobbleWatcher' | 'ringCamera' | 'staticCatcher' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase' | UranusKeepsake
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
@@ -39,6 +40,11 @@ export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record
     // https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/
     about: line('part-nuclear-battery', 'A nuclear battery! The stuff inside stays warm for years and years, and the heat makes electricity. It works even in the dark!'),
   },
+  lightSail: {
+    name: 'Light sail',
+    // https://www.nasa.gov/mission/acs3/
+    about: line('part-light-sail', 'A light sail! Sunlight pushes it, so it needs no fuel. But it only works up in space, and it can’t pull heavy things.'),
+  },
   fuelStop: { name: 'Fuel stop' },
   slingshot: { name: 'Gravity slingshot' },
   meltProbe: { name: 'Ice-melting robot' },
@@ -50,6 +56,11 @@ export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record
   wobbleWatcher: { name: 'Wobble watcher' },
   ringCamera: { name: 'Ring camera' },
   staticCatcher: { name: 'Zap catcher' },
+  jetPack: { name: 'Jet pack' },
+  sodaMaker: { name: 'Soda machine' },
+  toolPrinter: { name: 'Tool printer' },
+  quakeListener: { name: 'Quake listener' },
+  waterTelescope: { name: 'Liquid telescope' },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -61,6 +72,7 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
   tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
   ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
+  sailStuck: line('out-sailstuck', 'The sail has no room to open! Put a splitter under it, so the bottom can fall away.'),
   tooHot: line('out-toohot', 'Ouch, hot, hot, hot! We got too close to the Sun. Put a Sun shield on top!'),
   tooDim: line('out-toodim', 'The ion engine fell asleep! It needs more sunlight out here. Add giant solar wings!'),
   tooDark: line('out-toodark', 'The ion engine fell asleep! It is too dark out here, even for solar wings. Add the nuclear battery!'),
@@ -85,6 +97,7 @@ export const STAR_LINES = {
 } satisfies Record<string, Line>
 
 export const SPACE_LINES = {
+  sail: line('space-sail', 'Look, our giant sail! Sunlight pushes on it, very softly, and it never runs out!'),
   ion: line('space-ion', 'We’re in space! See the blue glow? It pushes softly, but it can keep going for years!'),
 } satisfies Record<string, Line>
 
@@ -95,6 +108,7 @@ export const SHORT_LINES: Record<RocketGoal, Line> = {
   ceres: line('short-ceres', 'So close! Did you use the ion engine? It works best up in space.'),
   jupiter: line('short-jupiter', 'So close! Do we need more fuel, or better fuel?'),
   saturn: line('short-saturn', 'So close! The ion engine ran out of gas. What if we had another one?'),
+  uranus: line('short-uranus', 'So close! Can we drop more empty parts on the way up?'),
   venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
   mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
@@ -106,6 +120,7 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
   jupiter: line('hangar-jupiter', 'Next stop, Jupiter! The Sun looks tiny out there, so its light is weak. How can we help our ion engine?'),
   saturn: line('hangar-saturn', 'Saturn is twice as far away as Jupiter! Jupiter will give us a push, but we still have a long way to go. Look, you have two ion engines!'),
+  uranus: line('hangar-uranus', 'A robot needed more than eight years to get to Uranus! What could take us there?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
   // https://science.nasa.gov/mission/messenger/
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
@@ -121,6 +136,8 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap Jupiter to find it!'),
   saturn: line('map-saturn-open', 'You know the gravity slingshot! Now Jupiter can throw us all the way to Saturn. Tap it!'),
   titan: line('map-titan-open', 'Saturn has a moon with thick orange air! What is hiding under it? Tap Saturn to find Titan!'),
+  uranus: line('map-uranus-open', 'Now we can fly super far, all the way to Uranus! It is the planet that lies on its side. Tap it!'),
+  miranda: line('map-miranda-open', 'Uranus has a little moon with a giant cliff! Tap Uranus to find Miranda!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
 }
@@ -129,6 +146,7 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
 export const BACK_LINES: Partial<Record<PlaceId, Line>> = {
   jupiter: line('map-jupiter-back', 'Jupiter has something new to try! Can you throw a probe with its gravity? Tap Jupiter!'),
   saturn: line('map-saturn-back', 'There is still ice to crash in the rings of Saturn! Tap Saturn!'),
+  uranus: line('map-uranus-back', 'There are still diamonds to catch at Uranus! Tap Uranus!'),
 }
 
 /** Said up close instead, when he can go here next. */
@@ -138,10 +156,12 @@ export const CLOSE_LINES: Partial<Record<PlaceId, Line>> = {
   // Moons are open too, while he still has to win the prize here.
   jupiter: line('map-jupiter-close', 'Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!'),
   saturn: line('map-saturn-close', 'Here are Saturn and five of its moons! Tap Saturn to crash some ice, or pick a moon to visit!'),
+  uranus: line('map-uranus-close', 'Here are Uranus and its five big moons! Tap Uranus to catch diamonds, or pick a moon to visit!'),
 }
 
 const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
 const SATURN_MOON_LOCKED = line('map-saturn-moon-locked', 'That is one of Saturn’s moons. Go to Saturn first!')
+const URANUS_MOON_LOCKED = line('map-uranus-moon-locked', 'That is one of the moons of Uranus. Go to Uranus first!')
 
 /** Said when he taps a place he cannot reach yet. The Moon is always open. */
 export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
@@ -160,6 +180,12 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   mimas: SATURN_MOON_LOCKED,
   iapetus: SATURN_MOON_LOCKED,
   hyperion: SATURN_MOON_LOCKED,
+  uranus: line('map-uranus-locked', 'Uranus is super, super far away, and it is dark out there! Get the nuclear battery at Saturn first.'),
+  miranda: URANUS_MOON_LOCKED,
+  ariel: URANUS_MOON_LOCKED,
+  umbriel: URANUS_MOON_LOCKED,
+  titania: URANUS_MOON_LOCKED,
+  oberon: URANUS_MOON_LOCKED,
   venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
   mercury: line('map-mercury-locked', 'It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.'),
 }
@@ -192,6 +218,8 @@ export const MOON_LINES: Partial<Record<PlaceId, Line>> = {
   jupiter: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
   // 293 at the last count: https://science.nasa.gov/saturn/moons/
   saturn: line('map-saturn-moons', 'Saturn has almost 300 moons! Here are five of the best ones. Which one do you want to visit?'),
+  // 29 in 2026: https://science.nasa.gov/uranus/moons/facts/
+  uranus: line('map-uranus-moons', 'Uranus has more than twenty moons, and here are the five big ones! Which one do you want to visit?'),
 }
 
 /** The photo mission: finding things on a globe. */
@@ -383,4 +411,26 @@ export const RING_LINES = {
   turning: line('ring-turning', 'Now the rings turn after every snowball! The ones close to the planet go faster, just like the real ones.'),
   turned: line('ring-turned', 'See how the rings turned? Now everything lines up in a new way!'),
   clear: line('ring-clear', 'The way is clear! Dive, dive, dive!'),
+} satisfies Record<string, Line>
+
+/** Turning a wheel full of diamonds. */
+export const ROLL_LINES = {
+  how: line('roll-how', 'Tap an arrow to turn the wheel! Everything inside tumbles down. Get the diamond into the blue hole!'),
+  battery: line('roll-battery', 'Every turn uses battery. So think about where things will fall, before you turn!'),
+  peek: line('roll-peek', 'You can also drag the wheel a little, just to peek. Let go, and it rolls back!'),
+  hot: line('roll-hot', 'Watch out for the orange hole! It is so hot that diamonds are gone in a puff!'),
+  two: line('roll-two', 'Now there are two diamonds. You need them both!'),
+  rock: line('roll-rock', 'A loose rock! It is too big for the blue hole. But it can stop a diamond in just the right place!'),
+  plug: line('roll-plug', 'Rocks are not afraid of the heat! Drop one into the orange hole, to close it.'),
+  // https://www.jpl.nasa.gov/news/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/
+  bubble: line('roll-bubble', 'Pew, a stinky bubble! It floats up when diamonds fall down. Get it out of the green hole!'),
+  burned: line('roll-burned', 'Sizzle! The diamond is gone in a puff! Stay away from the orange hole.'),
+  popped: line('roll-popped', 'Pop! Pew, what a stink! The bubble got too hot.'),
+  wrongBox: line('roll-wrong-box', 'Pew! Now our diamond box stinks! The bubble belongs in the green hole.'),
+  wrongChimney: line('roll-wrong-chimney', 'Whoosh! The diamond fell out of the green hole! That one is only for bubbles.'),
+  empty: line('roll-empty', 'Uh-oh, the battery is empty! Which turn could you change?'),
+  more: line('roll-more', 'Here is a bigger battery. Try the same wheel again!'),
+  first: line('roll-first', 'The arrow that glows is a good way to start!'),
+  all: line('roll-all', 'Follow the arrows that glow!'),
+  next: line('roll-next', 'You got it! Now try a trickier wheel!'),
 } satisfies Record<string, Line>

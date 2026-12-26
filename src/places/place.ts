@@ -29,7 +29,7 @@ const TELL_REAL_TIME = 2100
 /** Close to a world: spin it, find its secrets, then land, or go on to its moons if there is no ground. */
 export function placeScreen(id: PlaceId): Screen {
   const place: Sight = places[id]
-  const globe = new Globe(id, place.face, place.above)
+  const globe = new Globe(id, place.face)
   loadPhotos(place.facts)
   const isFound = (fact: Fact) => save.found.includes(fact.id)
   const hunt = unfinished.get(id) ?? new Hunt(place.facts.filter((f): f is HuntFact => !!f.clue && !isFound(f)))

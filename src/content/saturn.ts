@@ -8,7 +8,6 @@ export const saturn: Sight = {
   need: 9.75,
   face: 20,
   // High enough to see that the rings go all the way around.
-  above: 24,
   requires: [SLINGSHOT],
   // Only a hundredth of the light that Earth gets: https://science.nasa.gov/missions/cassini/the-moon-with-the-plume/
   sun: 'dim',

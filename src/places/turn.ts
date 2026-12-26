@@ -1,5 +1,7 @@
 /** Which way a world is turned. Nothing here is drawn, so it can be tested. */
-import { Quaternion, Vector2, Vector3 } from 'three'
+import { Euler, Quaternion, Vector2, Vector3 } from 'three'
+import { latLon } from '../world/features'
+import type { World } from '../world/worlds'
 
 const UP = new Vector3(0, 1, 0)
 /** From the world toward him. */
@@ -7,6 +9,11 @@ const FRONT = new Vector3(0, 0, 1)
 /** How far the world turns for each pixel, in radians. */
 const PER_PIXEL = 0.006
 const DRIFT = 0.06
+
+/** The way a world is turned when he first sees it up close. */
+export function firstTurn({ lean, tilt, above }: World, face: number): Turn {
+  return lean === undefined ? new Turn(latLon(0, face), 0, 0, above) : new Turn(latLon(0, face), tilt, lean, above)
+}
 
 /** Drags always turn the world the way he sees them, so he can keep going over the poles and back up the other side. */
 export class Turn {
@@ -17,9 +24,11 @@ export class Turn {
   /** How fast it is still going after a flick: sideways and up or down. */
   private readonly speed = new Vector2()
 
-  /** North up, seen from a little above. `above` is in radians. */
-  constructor(front: Vector3, above = 0.1) {
+  /** A world that lies on its side has a big `tilt`, and its upper end leans toward us or away. */
+  constructor(front: Vector3, tilt = 0, lean = 0, above = 0.1) {
+    // North up, usually seen from a little above.
     this.now.setFromAxisAngle(UP, Math.atan2(front.z, front.x) - Math.PI / 2)
+    this.now.premultiply(new Quaternion().setFromEuler(new Euler(0, lean, tilt)))
     this.roll(0, above)
   }
 

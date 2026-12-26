@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import { places } from '../content/places'
 import type { Prize } from '../content/place'
 import { freshProgress, save } from '../save/save'
-import { keepRun, LEVELS_FOR, mostStarsAt, nextStarAt, runAt, starsAt, winStarsAt } from './puzzleStars'
+import { keepRun, LEVELS_FOR, mostStarsAt, nextStarAt, runAt, starsAfter, starsAt, winStarsAt } from './puzzleStars'
 
 // Any place does, so this one borrows some levels.
 const id = 'moon'
@@ -27,6 +27,13 @@ it('keeps his best', () => {
   winStarsAt(id, 2)
   expect(winStarsAt(id, 1)).toBe(false)
   expect(starsAt(id)).toBe(2)
+})
+
+it('offers one star more than he just played for, whatever he has won before', () => {
+  for (const won of [0, 1, 2, 3]) {
+    save.stars[id] = won
+    expect([1, 2, 3].map((stars) => starsAfter(id, stars))).toEqual([2, 3, undefined])
+  }
 })
 
 it('gives one star for a prize he earned before there were stars', () => {

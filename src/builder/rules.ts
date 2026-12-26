@@ -6,7 +6,7 @@
  */
 
 export type FuelKind = 'fuel' | 'iceFuel' | 'marsFuel'
-export type StackPart = 'engine' | 'ionEngine' | FuelKind | 'oxygen' | 'separator' | 'cabin'
+export type StackPart = 'engine' | 'ionEngine' | 'lightSail' | FuelKind | 'oxygen' | 'separator' | 'cabin'
 export type PartKind = StackPart | 'booster' | 'fins' | 'sunShield' | 'solarWings' | 'nuclearBattery'
 
 export interface Design {
@@ -46,6 +46,7 @@ export type OutcomeKind =
   | 'lopsided'
   | 'wobbly'
   | 'ionStuck'
+  | 'sailStuck'
   | 'tooHot'
   | 'tooDim'
   | 'tooDark'
@@ -63,6 +64,8 @@ export const STARTING_PARTS: PartKind[] = ['engine', 'fuel', 'oxygen', 'cabin', 
 const ENGINE = { mass: 1, thrust: 12 }
 /** Carries its own xenon gas, like NASA's Dawn. Only a little, but it shoots out up to ten times faster than fire. */
 const ION = { mass: 0.8, xenon: 0.4, speed: 30 }
+/** Sunlight pushes it, without any fuel, so only weight counts: half as heavy is twice as fast. Bigger than any that has really flown. */
+const SAIL = { mass: 0.3, push: 9 }
 const TANK = { empty: 0.25, load: 1.5 }
 const CABIN_MASS = 1.5
 const SEPARATOR_MASS = 0.1
@@ -80,6 +83,7 @@ export const isFuel = (part: StackPart): part is FuelKind => part in FUEL_SPEED
 function mass(part: StackPart): number {
   if (part === 'engine') return ENGINE.mass
   if (part === 'ionEngine') return ION.mass
+  if (part === 'lightSail') return SAIL.mass
   if (part === 'cabin') return CABIN_MASS
   if (part === 'separator') return SEPARATOR_MASS
   return TANK.empty + TANK.load
@@ -98,6 +102,8 @@ export function stagesOf(stack: StackPart[]): StackPart[][] {
 interface Burn {
   propellant: number
   speed: number
+  /** From sunlight, not from fuel. */
+  push?: number
 }
 
 /** Fuel only burns with oxygen, so tanks work in pairs. The best fuel goes first. */
@@ -116,27 +122,32 @@ function burnOf(stage: StackPart[]): Burn {
 }
 
 /**
- * What each stage burns. An ion engine only works once a normal engine has carried it to space.
- * Boosters are not enough: they burn out on the way up. It also needs electricity.
+ * What each stage burns. An ion engine or a light sail only works once a normal engine has carried it to space.
+ * Boosters are not enough: they burn out on the way up. An ion engine also needs electricity.
+ * A sail opens close to the Sun, before it flies far away, so it always has enough light.
  */
 function burnsOf(stages: StackPart[][], power = true): Burn[] {
   let inSpace = false
   return stages.map((stage) => {
     if (stage[0] === 'ionEngine') return { propellant: inSpace && power ? ION.xenon : 0, speed: ION.speed }
+    if (stage[0] === 'lightSail') return { propellant: 0, speed: 0, push: inSpace ? SAIL.push : 0 }
     const burn = burnOf(stage)
     if (burn.propellant) inSpace = true
     return burn
   })
 }
 
-/** An ion engine that is never carried to space. */
-function hasWeakIon(stages: StackPart[][]): boolean {
+/** These push so softly that they only work in space. */
+export const isGentle = (part: PartKind | undefined): boolean => part === 'ionEngine' || part === 'lightSail'
+
+/** An ion engine or a sail that is never carried to space. */
+function isTooWeak(stages: StackPart[][]): boolean {
   const burns = burnsOf(stages)
-  return stages.some((stage, i) => stage[0] === 'ionEngine' && !burns[i].propellant)
+  return stages.some((stage, i) => isGentle(stage[0]) && !burns[i].propellant && !burns[i].push)
 }
 
-/** An ion engine with something other than a splitter right under it. */
-const hasStuckIon = (stages: StackPart[][]): boolean => stages.some((stage) => stage.lastIndexOf('ionEngine') > 0)
+/** An ion engine or a sail with something other than a splitter right under it. */
+const isStuck = (stages: StackPart[][], part: 'ionEngine' | 'lightSail'): boolean => stages.some((stage) => stage.lastIndexOf(part) > 0)
 
 function boosterCount(d: Design): number {
   return Number(d.left) + Number(d.right)
@@ -171,6 +182,7 @@ export function rangeOf(d: Design, goal: Pick<Goal, 'sun'> = {}): number {
   stages.forEach((stage, i) => {
     const burn = burns[i]
     if (burn.propellant) range += burn.speed * Math.log(weight / (weight - burn.propellant))
+    if (burn.push) range += burn.push / weight
     weight -= stage.reduce((sum, p) => sum + mass(p), 0)
     if (i === 0 && d.fins) weight -= FINS_MASS
   })
@@ -189,7 +201,7 @@ export function fly(d: Design, goal: Goal): Outcome {
   // A splitter with nothing below it has nothing to drop.
   if (bottom[0] === 'separator') return is('noEngine')
   if (!boosterCount(d)) {
-    if (bottom[0] === 'ionEngine') return is('tooWeak')
+    if (isGentle(bottom[0])) return is('tooWeak')
     if (bottom[0] !== 'engine') return is('noEngine')
     if (!bottom.some(isFuel)) return is('noFuel')
     if (!bottom.includes('oxygen')) return is('noOxygen')
@@ -197,9 +209,10 @@ export function fly(d: Design, goal: Goal): Outcome {
   if (!canLift(d)) return is('tooHeavy')
   if (d.left !== d.right) return is('lopsided')
   if (!d.fins) return is('wobbly')
-  if (hasWeakIon(stages)) return is('tooWeak')
+  if (isTooWeak(stages)) return is('tooWeak')
   if (range >= goal.need) return is(goal.sun === 'hot' && !d.shield ? 'tooHot' : 'ok')
-  if (hasStuckIon(stages)) return is('ionStuck')
+  if (isStuck(stages, 'ionEngine')) return is('ionStuck')
+  if (isStuck(stages, 'lightSail')) return is('sailStuck')
   if (hasPower(d, goal) || !stages.some((stage) => stage[0] === 'ionEngine')) return is('short')
   return is(goal.sun === 'dark' ? 'tooDark' : 'tooDim')
 }

@@ -18,6 +18,9 @@ export function starsAt(id: PlaceId): number {
 /** The next star to go for, or the hardest one once he has them all. */
 export const nextStarAt = (id: PlaceId): number => Math.min(starsAt(id) + 1, mostStarsAt(id))
 
+/** What to offer after winning for this many stars: one more, even if he has won that before. Nothing comes after the hardest. */
+export const starsAfter = (id: PlaceId, stars: number): number | undefined => (stars < mostStarsAt(id) ? stars + 1 : undefined)
+
 const runKey = (id: PlaceId, stars: number): string => `${id} ${stars}`
 
 /** How many levels of this run he has finished already. He goes on from there if he left in the middle of a long run. */

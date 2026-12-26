@@ -5,6 +5,7 @@ import { digScreen } from './dig'
 import { mirrorScreen } from './mirrors'
 import { nextStarAt } from './puzzleStars'
 import { ringScreen } from './ringCrash'
+import { rollScreen } from './roll'
 import { roverScreen } from './rover'
 import { slingshotScreen } from './slingshot'
 
@@ -25,6 +26,8 @@ export function puzzleScreen(id: PlaceId, stars = nextStarAt(id)): Screen {
       return mirrorScreen(withGround(id), puzzle, stars)
     case 'rings':
       return ringScreen(place, puzzle, stars)
+    case 'roll':
+      return rollScreen(place, puzzle, stars)
     default:
       throw new Error(`${name} has no puzzle`)
   }

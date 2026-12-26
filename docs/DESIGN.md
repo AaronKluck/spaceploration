@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does stage 4 (Jupiter and its four big moons, Saturn and five of its moons), in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so do stage 4 (Jupiter and its four big moons, Saturn and five of its moons) and the first part of stage 5 (Uranus and its five big moons), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -39,7 +39,7 @@ The way splits in two after the Moon, and he can switch between the halves whene
 - Moon → Mars → Vesta → Ceres (ends with the fuel stop)
 - Moon → Venus → Mercury (ends with the giant solar wings)
 
-After Jupiter the way is one line again. Jupiter's gravity slingshot opens Saturn, and Saturn earns the nuclear battery.
+After Jupiter the way is one line again. Jupiter's gravity slingshot opens Saturn, and Saturn earns the nuclear battery, which opens Uranus.
 
 `requires` in a place file lists everything he must have earned. `sun` says whether it is `hot` there (a rocket needs the Sun shield) `dim` (an ion engine needs the solar wings), or `dark` (even those are not enough, so it needs the nuclear battery). A place marked `sideTrip` is never on the way to anywhere.
 
@@ -58,6 +58,8 @@ The other three are there because each one has something no other world has:
 | Hyperion | Looks like a sponge, is shaped like a potato, and tumbles, so the whole sky turns while he lands (`tumbles` in the place file, sped up, and Heart says so) | Digs for ice, with boom boxes | Zap catcher: static electricity from Hyperion really hit the Cassini robot |
 
 Hyperion tumbles, so its real maps start anywhere, and its features are not at real coordinates here.
+
+Uranus lies on its side, and so do its rings and the way its moons go around. Its five big moons (Miranda, Ariel, Umbriel, Titania and Oberon) stay hidden on the map until he opens Uranus. All five are side trips with their own dig, prize and photo clues. Only Voyager 2 ever flew past, in 1986, and it saw just their southern halves. So the other half of each moon is an empty map grid, and Heart says why. It earns the giant light sail. Small ones have really flown, and a giant one is only an idea, so the game says that. Sunlight is weak out there, so the sail opens close to the Sun and does its work early.
 
 ## Rocket builder
 
@@ -93,6 +95,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Mercury | Wear the Sun shield, and save the best fuel for a brake at the end |
 | Jupiter | Give the ion engine giant solar wings where the Sun is dim, and lift it with the best fuel |
 | Saturn | One ion engine runs out of gas on the way, so take two, with a splitter between them |
+| Uranus | It is too dark for solar wings, so take the nuclear battery, and use both ion engines |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.
@@ -141,8 +144,8 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels`: one entry for every star. The rover route, the balloon ride, the mirrors and the slingshot have them.
-- He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash and the diamond wheel have them.
+- He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
 - In a long run, losing costs the level he is on, or one level more at most. It never sends him back to the start.
@@ -162,7 +165,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Tool | What it does | Where |
 |---|---|---|
 | Ice radar, from Ganymede | Shows all the treasure in three columns | Everywhere, because real radar looks through ice and dry rock |
-| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede, Callisto, and Titan, Enceladus, Mimas and Hyperion at Saturn. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
+| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede, Callisto, and Titan, Enceladus, Mimas and Hyperion at Saturn, and all five moons of Uranus. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
 
 They make digs he has seen before easier, which is his reward. Digs farther out are harder even with both.
 
@@ -236,6 +239,7 @@ For every star:
 | Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ring crash | Saturn | Pieces of ice in the rings really do bump into each other all the time |
+| Diamond wheel | Uranus | The whole planet lies on its side, and scientists think it could rain diamonds deep inside |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -360,6 +364,24 @@ That second player never uses the help after a loss, so a child should lose less
 | Throws at anything | 0.2% | 0.002% | 0% |
 
 One board on its own is easier: looking at the lines wins the very first one 6 times out of 10, finding the biggest crash always wins the boards with one snowball, and throwing at anything wins about 1 in 4 of those and 1 in 14 of the others.
+
+**The diamond wheel** (`roll` in the place file, `src/minigames/roll.ts`): he turns a round maze a quarter turn at a time, left or right. Everything loose falls until something stops it. The diamond has to land in its hole before the battery is empty.
+
+- Every star is a row of wheels, three, five and seven, and each star brings something new:
+  - One star: hot holes that burn a diamond. More than one diamond later on.
+  - Two stars: loose rocks. They get in the way, but a rock in a hot hole closes it.
+  - Three stars: stinky bubbles, which float up while everything else falls down. They have to get out of their own green hole.
+- The battery has two turns more than the shortest way. After a loss he gets the same wheel again, with one more turn (five at most). After two losses the first good turn glows, and after three they all do.
+- Wheels are made at random, and only used if there is a way, and if turning in the same direction all the time never wins (`rollDeal.ts`).
+- Scientists think that diamonds could rain there, and nobody has seen it. So Heart says "could". The wheel is our own idea.
+
+`roll.test.ts` plays them, one try for each wheel, none lost:
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Plans ahead | 100% | 100% | 100% |
+| Looks one turn ahead | 5% | 0.04% | 0.004% |
+| Taps at random | 0.2% | 0.0001% | 0% |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 

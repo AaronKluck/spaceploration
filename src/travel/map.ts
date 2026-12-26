@@ -38,6 +38,18 @@ interface Shot {
 const MORPH_SECONDS = 3.2
 const TRIP_DISTANCE = 9
 const CLOSE_FROM = new Vector3(0, 0.1, 1)
+interface CloseUp {
+  distance: number
+  width: number
+  /** On a wide screen, how much farther out its moons go to the sides. */
+  wide?: number
+}
+/** Saturn's five moons need more room. Uranus and its moons are smaller on the easy map, so the camera goes closer. */
+const CLOSE_UPS: Partial<Record<Cluster, CloseUp>> = {
+  saturn: { distance: 13, width: 9.4 },
+  uranus: { distance: 7.35, width: 6.16, wide: 1.35 },
+}
+const closeUp = (cluster: Cluster): CloseUp => CLOSE_UPS[cluster] ?? { distance: 10.5, width: 8.8 }
 const SHOTS: Record<Exclude<View, 'close'>, Shot> = {
   easy: { look: new Vector3(1.2, 0.2, 0), from: new Vector3(0, 0.1, 1), distance: 16.2, width: 20 },
   /** Looks straight along the map. How far out is up to him. */
@@ -79,11 +91,13 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   /** Moons stay closer to their planet than that, or up close they would be off the screen. */
   const easyPlace = ({ id, easy }: Body): Vector3 => {
     // The belt is only seen up close, where there is enough room already.
-    if (hiddenIn(id) === 'belt') return easy.clone()
-    const home = BODIES.find((b) => b.id === hiddenIn(id))
+    const around = hiddenIn(id)
+    if (around === 'belt') return easy.clone()
+    const home = BODIES.find((b) => b.id === around)
     if (!home) return easy.clone().multiply(spread)
     const away = easy.clone().sub(home.easy)
-    return home.easy.clone().multiply(spread).add(away.setY(away.y * (isTall ? 2.4 : 1)))
+    const room = isTall ? new Vector3(1, 2.4, 1) : new Vector3(closeUp(around!).wide ?? 1, 1, 1)
+    return home.easy.clone().multiply(spread).add(away.multiply(room))
   }
   const bodies = BODIES.map((body) => {
     const { group, ball } = bodyModel(body.id)
@@ -279,9 +293,8 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (view === 'real') return realShot()
     if (view !== 'close') return SHOTS[view]
     if (cluster === 'belt') return { look: beltMiddle, from: CLOSE_FROM, distance: 7.5, width: 4.4 }
-    // Five moons need more room than four.
-    const many = membersOf(cluster!).length > 4
-    return { look: find(cluster!).easy, from: CLOSE_FROM, distance: many ? 13 : 10.5, width: many ? 9.4 : 8.8 }
+    const { distance, width } = closeUp(cluster!)
+    return { look: find(cluster!).easy, from: CLOSE_FROM, distance, width }
   }
 
   const look = shotNow().look.clone()

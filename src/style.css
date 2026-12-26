@@ -1859,6 +1859,177 @@ body.dragging * {
   }
 }
 
+/* ---------- The diamond wheel ---------- */
+
+.roll-tools {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  left: 0;
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  justify-content: center;
+}
+
+.roll-counts {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.wheel-count {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 12px;
+}
+
+.wheel-count i {
+  width: 24px;
+  height: 24px;
+  background: #d8cfb9;
+  clip-path: polygon(22% 8%, 78% 8%, 100% 38%, 50% 100%, 0 38%);
+}
+
+.wheel-count i.now {
+  background: #f08a1c;
+}
+
+.wheel-count i.got {
+  background: #1e8fd0;
+}
+
+.roll-tools button {
+  display: grid;
+  width: 112px;
+  height: 78px;
+  padding: 0;
+  place-items: center;
+}
+
+.roll-tools button svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.roll-tools button .tip {
+  fill: currentColor;
+  stroke-width: 2;
+}
+
+.roll-left svg {
+  transform: scaleX(-1);
+}
+
+.roll-tools button:disabled {
+  opacity: 0.8;
+}
+
+.roll-tools button.hint {
+  outline: 7px solid #ffd23e;
+  outline-offset: 4px;
+  animation: roll-hint 0.8s infinite alternate;
+}
+
+@keyframes roll-hint {
+  to {
+    outline-offset: 10px;
+  }
+}
+
+/* A tall screen: the counters go above the buttons. */
+@media (max-aspect-ratio: 1/1) {
+  .roll-tools {
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    padding: 0 10px;
+  }
+
+  .roll-counts {
+    flex-direction: column;
+    gap: 8px;
+    order: -1;
+    width: 100%;
+  }
+
+  .roll-counts .wheel-count {
+    padding: 6px 14px 8px;
+  }
+
+  .roll-counts .wheel-count i {
+    width: 19px;
+    height: 19px;
+  }
+
+  .roll-counts .battery {
+    padding: 7px 12px 9px;
+  }
+
+  .roll-counts .battery i {
+    height: 22px;
+  }
+}
+
+/* A phone held sideways: one button on each side, and the speech bubble stays off the wheel. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .roll-tools {
+    top: 0;
+    bottom: 0;
+    gap: 0;
+    justify-content: space-between;
+    padding: 0 14px;
+    pointer-events: none;
+  }
+
+  .roll-tools button {
+    align-self: flex-end;
+    margin-bottom: 16px;
+    pointer-events: auto;
+  }
+
+  .roll-counts {
+    position: absolute;
+    top: 92px;
+    right: 14px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .roll-counts .wheel-count {
+    gap: 5px;
+    padding: 8px 12px 10px;
+  }
+
+  .roll-counts .wheel-count i {
+    width: 15px;
+    height: 15px;
+  }
+
+  .roll-counts .battery {
+    gap: 3px;
+    padding: 8px 10px 10px;
+  }
+
+  .roll-counts .battery i {
+    width: 8px;
+    height: 24px;
+  }
+
+  body:has(.roll) #bubble {
+    top: 84px;
+    left: var(--edge);
+    width: 190px;
+    padding: 10px 14px 12px;
+    font-size: 16px;
+    line-height: 1.3;
+    transform: none;
+  }
+}
+
 /* ---------- Stars for playing a puzzle in a harder way ---------- */
 
 .star-row {
@@ -1889,7 +2060,8 @@ body.dragging * {
 }
 
 /* White would not stand out on the card. */
-.star-picker button:not(.go) {
+.star-picker button:not(.go),
+.reward .next button:not(.go) {
   background: #d9e9ff;
   box-shadow: 0 5px 0 #9dbbe6;
 }
@@ -2348,6 +2520,28 @@ body:has(.rover .remote:not([hidden])) #bubble {
 
 .reward[data-reward='staticCatcher'] img {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='%23141a44'/%3E%3Cpath d='M0 82q50-16 100 0v18H0z' fill='%23c9a888'/%3E%3Cg fill='%237d5f49'%3E%3Cellipse cx='18' cy='88' rx='8' ry='3'/%3E%3Cellipse cx='80' cy='90' rx='10' ry='3'/%3E%3C/g%3E%3Cpath d='M44 84V50h12v34z' fill='%23a9adb8'/%3E%3Ccircle cx='50' cy='36' r='18' fill='%23e8edf5'/%3E%3Ccircle cx='44' cy='30' r='5' fill='%23fff'/%3E%3Cpath d='M26 8l-10 16h9l-9 16M74 8l10 16h-9l9 16' fill='none' stroke='%23ffd54f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- What Uranus's moons give ---------- */
+
+.reward[data-reward='jetPack'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='12' cy='16' r='2' fill='%23fff'/%3E%3Ccircle cx='90' cy='34' r='2' fill='%23fff'/%3E%3Ccircle cx='80' cy='10' r='2' fill='%23fff'/%3E%3Cpath d='M26 66l-10 28 14-8 6 10 4-30zM74 66l10 28-14-8-6 10-4-30z' fill='%23dff3fb'/%3E%3Crect x='18' y='18' width='22' height='50' rx='10' fill='%23f59a00'/%3E%3Crect x='60' y='18' width='22' height='50' rx='10' fill='%23f59a00'/%3E%3Crect x='34' y='24' width='32' height='40' rx='8' fill='%23f4f3ee'/%3E%3Cpath d='M34 38h32v8H34z' fill='%23d0220f'/%3E%3Cpath d='M22 66h14l3 8H19zM64 66h14l3 8H61z' fill='%233a3f4a'/%3E%3Cpath d='M24 26v18M66 26v18' stroke='%23fff' stroke-width='4' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='sodaMaker'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='8' width='48' height='22' rx='8' fill='%23d0220f'/%3E%3Crect x='14' y='8' width='16' height='84' rx='6' fill='%23a81a0c'/%3E%3Cpath d='M10 84h74v10H10z' fill='%233a3f4a'/%3E%3Cpath d='M44 30h8v10h-8z' fill='%238a93a3'/%3E%3Cpath d='M34 46h42l-5 38H39z' fill='%23dff3fb'/%3E%3Cpath d='M36 56h38l-3 28H39z' fill='%23ff9a3c'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='46' cy='74' r='3.4'/%3E%3Ccircle cx='56' cy='66' r='3'/%3E%3Ccircle cx='63' cy='76' r='3.4'/%3E%3Ccircle cx='50' cy='60' r='2.4'/%3E%3Ccircle cx='66' cy='61' r='2.4'/%3E%3Ccircle cx='58' cy='42' r='2.6'/%3E%3Ccircle cx='68' cy='36' r='2'/%3E%3C/g%3E%3Cpath d='M60 58L74 22l8 2' fill='none' stroke='%232f7de1' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='toolPrinter'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 10h80v80H10z' fill='none' stroke='%235b6474' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M12 26h76' stroke='%238a93a3' stroke-width='6'/%3E%3Cpath d='M44 20h20v14l-7 8h-6l-7-8z' fill='%23f59a00'/%3E%3Cpath d='M54 42v10' stroke='%238d7bff' stroke-width='3'/%3E%3Cpath d='M22 78h56' stroke='%233a3f4a' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M24 60a10 10 0 0 1 15-5l-7 7 6 6 7-7q1 1 1 3h24a7 7 0 0 1 0 11H44a11 11 0 0 1-20-3z' fill='%238d7bff'/%3E%3Cpath d='M46 69h28' stroke='%23c9c0ff' stroke-width='2.5'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='quakeListener'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 66q50-12 100 0v34H0z' fill='%23a0928a'/%3E%3Cpath d='M18 96a32 14 0 0 1 64 0M30 98a20 9 0 0 1 40 0' fill='none' stroke='%23fff' stroke-width='3.5' opacity='.7'/%3E%3Cpath d='M22 66a28 30 0 0 1 56 0z' fill='%23f4f3ee'/%3E%3Cpath d='M20 62h60v8H20z' fill='%23f59a00'/%3E%3Cpath d='M50 36V16' stroke='%233a3f4a' stroke-width='4'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23d0220f'/%3E%3Cpath d='M30 54h8l4-10 7 17 6-22 5 15h10' fill='none' stroke='%232f7de1' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='waterTelescope'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='14' cy='14' r='2.4'/%3E%3Ccircle cx='34' cy='8' r='1.8'/%3E%3Ccircle cx='88' cy='20' r='2.4'/%3E%3Ccircle cx='72' cy='8' r='1.8'/%3E%3Ccircle cx='8' cy='44' r='1.8'/%3E%3C/g%3E%3Cpath d='M14 52L50 16M86 52L50 16M50 16v44' stroke='%238a93a3' stroke-width='3'/%3E%3Crect x='41' y='8' width='18' height='12' rx='4' fill='%23f59a00'/%3E%3Cpath d='M8 52a42 30 0 0 0 84 0z' fill='%233a3f4a'/%3E%3Cellipse cx='50' cy='52' rx='42' ry='13' fill='%238fe6f2'/%3E%3Cellipse cx='50' cy='53' rx='33' ry='8.5' fill='%23d9fbff'/%3E%3Cpath d='M28 50q10-5 20-4' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* ---------- Small screens ---------- */

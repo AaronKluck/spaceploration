@@ -5,6 +5,7 @@ import { once } from '../core/once'
 import { COLORS, drum, paint, solid } from '../world/paint'
 import { planet } from '../world/planets'
 import { heightAt, stones, terrain, type Terrain } from '../world/terrain'
+import { worlds } from '../world/worlds'
 
 const GOLD = '#c4862a'
 export const RING = 2.3
@@ -93,6 +94,8 @@ function makeGround({ ground: soil, rock }: World): Group {
 export function neighbor({ world, size, tipped = 0.5 }: NonNullable<World['inSky']>): Group {
   const { group } = planet(world)
   group.scale.setScalar(size * NEIGHBOR.grow)
+  // Moons go around in the same flat circle as the rings, so from there the rings are only a thin line.
+  if (worlds[world].lean) group.rotation.y *= 0.06
   const x = innerWidth < innerHeight ? NEIGHBOR.xOnTallScreen : NEIGHBOR.x
   group.position.set(x, NEIGHBOR.y, NEIGHBOR.z)
   if (world === 'saturn') showRings(group, tipped)

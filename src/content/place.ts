@@ -25,6 +25,12 @@ export type PlaceId =
   | 'mimas'
   | 'iapetus'
   | 'hyperion'
+  | 'uranus'
+  | 'miranda'
+  | 'ariel'
+  | 'umbriel'
+  | 'titania'
+  | 'oberon'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
@@ -89,8 +95,6 @@ export interface Sight extends Goal {
   inBelt?: boolean
   /** The longitude to show first. */
   face: number
-  /** How far north to look from at first, in degrees. Leave it out to look from just above the middle. */
-  above?: number
   welcome: string
   facts: Fact[]
   /** How he earns the prize here. */
@@ -221,8 +225,33 @@ export interface IceBoard {
   crossing?: boolean
 }
 
+/** Turn a wheel full of diamonds, so that everything in it tumbles. For worlds where it could rain diamonds. */
+export interface RollRules extends Prize {
+  kind: 'roll'
+  /** One wheel after another, for every star. */
+  levels: Wheel[][]
+}
+
+/** What is in a wheel. */
+export interface Wheel {
+  /** How many squares fit across. */
+  size: number
+  /** The fewest turns that win it. */
+  turns: number
+  walls: number
+  diamonds: number
+  /** Holes so hot that diamonds are gone in a puff. */
+  hot?: number
+  /** Loose rocks, which he cannot do without. */
+  rocks?: number
+  /** A rock has to close a hot hole. */
+  plug?: boolean
+  /** Stinky bubbles. They float up when everything else falls down, and have a hole of their own. */
+  bubbles?: number
+}
+
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules
 
 /** A place with ground, where he can land. The puzzle comes after that. */
 export interface Place extends Sight {
@@ -305,5 +334,12 @@ export const STATIC_CATCHER = 'staticCatcher' as string as PartKind
 
 /** Earned at Saturn. This one is a rocket part. */
 export const NUCLEAR_BATTERY: PartKind = 'nuclearBattery'
+
+/** Earned on Uranus's moons, just for fun too. */
+export const JET_PACK = 'jetPack' as string as PartKind
+export const SODA_MAKER = 'sodaMaker' as string as PartKind
+export const TOOL_PRINTER = 'toolPrinter' as string as PartKind
+export const QUAKE_LISTENER = 'quakeListener' as string as PartKind
+export const WATER_TELESCOPE = 'waterTelescope' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

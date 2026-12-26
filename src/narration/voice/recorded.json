@@ -3196,5 +3196,767 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "part-light-sail": {
+    "text": "A light sail! Sunlight pushes it, so it needs no fuel. But it only works up in space, and it can’t pull heavy things.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "idea-uranus": {
+    "text": "Solar wings can’t help us here, because it is too dark! So take the nuclear battery. It keeps both ion engines running!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "out-sailstuck": {
+    "text": "The sail has no room to open! Put a splitter under it, so the bottom can fall away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "space-sail": {
+    "text": "Look, our giant sail! Sunlight pushes on it, very softly, and it never runs out!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "short-uranus": {
+    "text": "So close! Can we drop more empty parts on the way up?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-how": {
+    "text": "Tap an arrow to turn the wheel! Everything inside tumbles down. Get the diamond into the blue hole!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-battery": {
+    "text": "Every turn uses battery. So think about where things will fall, before you turn!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-peek": {
+    "text": "You can also drag the wheel a little, just to peek. Let go, and it rolls back!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-hot": {
+    "text": "Watch out for the orange hole! It is so hot that diamonds are gone in a puff!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-two": {
+    "text": "Now there are two diamonds. You need them both!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-rock": {
+    "text": "A loose rock! It is too big for the blue hole. But it can stop a diamond in just the right place!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-plug": {
+    "text": "Rocks are not afraid of the heat! Drop one into the orange hole, to close it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-bubble": {
+    "text": "Pew, a stinky bubble! It floats up when diamonds fall down. Get it out of the green hole!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-burned": {
+    "text": "Sizzle! The diamond is gone in a puff! Stay away from the orange hole.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-popped": {
+    "text": "Pop! Pew, what a stink! The bubble got too hot.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-wrong-box": {
+    "text": "Pew! Now our diamond box stinks! The bubble belongs in the green hole.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-wrong-chimney": {
+    "text": "Whoosh! The diamond fell out of the green hole! That one is only for bubbles.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-empty": {
+    "text": "Uh-oh, the battery is empty! Which turn could you change?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-more": {
+    "text": "Here is a bigger battery. Try the same wheel again!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-first": {
+    "text": "The arrow that glows is a good way to start!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-all": {
+    "text": "Follow the arrows that glow!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-next": {
+    "text": "You got it! Now try a trickier wheel!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-1": {
+    "text": "Diamonds are made of carbon. Carbon can also make long poles that are super light and strong!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-2": {
+    "text": "Those poles can hold up a giant, shiny sail. Sunlight pushes on it, very softly, so it needs no fuel!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-3": {
+    "text": "Small light sails have really flown in space. A giant one is still only an idea.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus-4": {
+    "text": "Sunlight is weak out here. So the sail opens close to the Sun, gets super fast, and then zooms all the way out!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "hangar-uranus": {
+    "text": "A robot needed more than eight years to get to Uranus! What could take us there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-uranus-locked": {
+    "text": "Uranus is super, super far away, and it is dark out there! Get the nuclear battery at Saturn first.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-uranus": {
+    "text": "Welcome to Uranus! This planet lies on its side. There is no ground, but we can catch diamonds, or visit its moons!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "roll-uranus": {
+    "text": "Scientists think it could rain diamonds deep inside Uranus! No robot can go down there yet. So let’s imagine one, and catch some!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-uranus-open": {
+    "text": "Now we can fly super far, all the way to Uranus! It is the planet that lies on its side. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-miranda-open": {
+    "text": "Uranus has a little moon with a giant cliff! Tap Uranus to find Miranda!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-uranus-back": {
+    "text": "There are still diamonds to catch at Uranus! Tap Uranus!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-uranus-close": {
+    "text": "Here are Uranus and its five big moons! Tap Uranus to catch diamonds, or pick a moon to visit!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-uranus-moon-locked": {
+    "text": "That is one of the moons of Uranus. Go to Uranus first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-uranus-moons": {
+    "text": "Uranus has more than twenty moons, and here are the five big ones! Which one do you want to visit?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "uranus-aurora": {
+    "text": "Uranus has lights that glow in the sky! They are called auroras. Earth has them too, close to the North Pole and the South Pole.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "uranus-dark-spot": {
+    "text": "A space telescope named Hubble saw a dark spot like this in 2006. It was a giant, spinning storm, bigger than all of Alaska!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "uranus-storm": {
+    "text": "In 2014, big storms popped up on Uranus. One was so bright that people could see it from their own backyards, with telescopes!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "uranus-hat": {
+    "text": "When it is summer at this end, Uranus gets a white hat made of haze. One summer here lasts 21 years!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "uranus-side": {
+    "text": "Other planets spin like tops, but Uranus rolls like a ball! Something as big as Earth may have crashed into it and tipped it over.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "uranus-smell": {
+    "text": "Pew! The clouds here have the same gas in them that makes rotten eggs stink. Good thing you have a space helmet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "uranus-robot": {
+    "text": "Only one robot has ever been here! Its name is Voyager 2. It flew right past in 1986, and it is still flying!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-uranus-aurora": {
+    "text": "Find purple lights that glow, like fireworks in the sky!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-uranus-dark-spot": {
+    "text": "Find a dark blue spot in the clouds. It looks like a giant eye!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-uranus-storm": {
+    "text": "Find a big, bright, white cloud, with two little ones close by.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-uranus-hat": {
+    "text": "Find the white hat that Uranus is wearing. Remember, Uranus lies on its side!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-miranda": {
+    "text": "Welcome to Miranda! This little moon of Uranus looks like a patchwork blanket. Look at all the different pieces!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "miranda-cliff": {
+    "text": "This cliff is super tall! If you dropped a rock from the top, it would fall for ten whole minutes!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "miranda-tracks": {
+    "text": "Nobody knows for sure how these stripes got here! Warm, slushy ice may have pushed up from inside.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "miranda-check": {
+    "text": "This patch is called Inverness. Its bright stripes bend at a sharp corner, so they make a check mark!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "miranda-dark": {
+    "text": "Nobody has ever seen this half! Only one robot flew by, and it was dark here. What do you think is there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "miranda-small": {
+    "text": "Miranda is so small that it hardly pulls on you. One big jump would last more than a minute!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-miranda-cliff": {
+    "text": "Find a giant, shiny cliff. It looks like something cut the ground with a knife!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-miranda-tracks": {
+    "text": "Find stripes that go around and around, like a giant race track.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-miranda-check": {
+    "text": "Find a giant, white check mark on the ground. Good job, Miranda!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-miranda-dark": {
+    "text": "Find the half of Miranda that nobody has ever seen. It looks like an empty map!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-ariel": {
+    "text": "Welcome to Ariel! It is the brightest of the big moons of Uranus. Look at all those canyons!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ariel-laica": {
+    "text": "Why is this little crater so bright? The crash could have splashed out clean ice from under the ground!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ariel-road": {
+    "text": "Something filled up these valleys and made them smooth. It could have been slushy ice, like a super cold smoothie!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ariel-kachina": {
+    "text": "This is the longest canyon on Ariel. A car on the highway would need more than five hours to drive from end to end!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ariel-yangoor": {
+    "text": "This is the biggest crater we have found on Ariel. After the crash, the icy ground moved and squished it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ariel-dry-ice": {
+    "text": "The giant Webb telescope found dry ice on this side! It is so cold that it can freeze your skin. Never touch it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ariel-laica": {
+    "text": "Find a small crater that shines bright white, like a star!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ariel-road": {
+    "text": "Find a wide, smooth valley with a dark line down the middle. It looks like a road!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ariel-kachina": {
+    "text": "Find the longest, darkest canyon of all! It is far away from the other ones.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-ariel-yangoor": {
+    "text": "Find a crater that is half gone! Wavy lines are covering one side of it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-umbriel": {
+    "text": "Welcome to Umbriel! It is the darkest of the big moons of Uranus. But something here is shiny!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "umbriel-ring": {
+    "text": "What is this shiny ring? Scientists are not sure! It could be frost at the bottom of a crater.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "umbriel-dots": {
+    "text": "When a really big space rock hits, the ground in the middle rises up again. That makes a mountain inside the crater!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "umbriel-wokolo": {
+    "text": "This is the biggest crater we have found on Umbriel. Five of them in a row would almost reach across the whole moon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "umbriel-pair": {
+    "text": "Two space rocks crashed right beside each other here! These craters are named after spooky spirits from old stories.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "umbriel-name": {
+    "text": "Umbriel is named after a grumpy little spirit in an old poem. A good name for such a dark moon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-umbriel-ring": {
+    "text": "Find a bright, white ring on the dark ground. It looks like a donut!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-umbriel-dots": {
+    "text": "Find two craters side by side, each with a white dot in the middle. They look like eyes!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-umbriel-wokolo": {
+    "text": "Find the biggest crater of all! Some little craters are sitting inside it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-umbriel-pair": {
+    "text": "Find two craters that touch each other, like the number eight!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-titania": {
+    "text": "Welcome to Titania, the biggest moon of Uranus! It is named after a fairy queen. Look at that giant canyon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titania-messina": {
+    "text": "This canyon is more than three times as long as the Grand Canyon! Titania got a little bigger, and the ground cracked open.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titania-ursula": {
+    "text": "A space rock crashed here and splashed bright stuff all around. Splat, like a snowball on a wall!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titania-gertrude": {
+    "text": "This is the biggest crater we have found on Titania. It would take a car about three hours to drive across it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titania-cliff": {
+    "text": "This cliff is 250 miles long! The ground cracked, and one side slid down, like a giant step.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "titania-ocean": {
+    "text": "There may be salty water deep under all this ice, warm enough to stay wet. Nobody has checked yet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-titania-messina": {
+    "text": "Find a giant canyon with bright walls. It goes on, and on, and on!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-titania-ursula": {
+    "text": "Find a bright splat, right beside a crack in the ground.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-titania-gertrude": {
+    "text": "Find a giant crater with a mountain in the middle.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-titania-cliff": {
+    "text": "Find a long, bright cliff, like one giant step in the ground.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "oberon-dark": {
+    "text": "What is that dark stuff inside? Maybe dirty, icy water came up from below and froze there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "oberon-mountain": {
+    "text": "This mountain is almost four miles tall! That is about as high as the tallest mountain in the United States.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "oberon-dark-half": {
+    "text": "We have no pictures of this part at all! No robot has been back since 1986. Maybe you will go there one day!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-oberon-dark": {
+    "text": "Find a crater with a black floor, and bright lines all around it. It looks like spilled ink!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-oberon-mountain": {
+    "text": "Find a super tall mountain with a white top, standing all alone.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-oberon-canyon": {
+    "text": "Find a long crack in the ground, like the crack in an egg.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-miranda": {
+    "text": "Wow, look how big Uranus is from here! Miranda hardly pulls on us at all. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-miranda": {
+    "text": "You landed on Miranda! Tap the astronaut to jump. Whee, up you go!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-ariel": {
+    "text": "Ariel is full of deep canyons. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-ariel": {
+    "text": "You landed on Ariel! Tap the astronaut to jump over the bright ice.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-umbriel": {
+    "text": "It is so dark down there! Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-umbriel": {
+    "text": "You landed on Umbriel! Tap the astronaut to jump around in the dark.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-titania": {
+    "text": "Titania is about half ice and half rock. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-titania": {
+    "text": "You landed on the biggest moon of Uranus! Tap the astronaut to jump.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-miranda": {
+    "text": "Miranda is made of ice and rock. Dig up some ice, and we can make a jet pack!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-miranda-1": {
+    "text": "Heat up the ice until it turns into steam. Now squirt the steam out of a little hole!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-miranda-2": {
+    "text": "The steam shoots one way, and you zoom the other way!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-miranda-3": {
+    "text": "Real astronauts have flown in space with jet packs! Theirs squirted out a gas named nitrogen.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ariel": {
+    "text": "There is a special kind of ice on Ariel, named dry ice. Dig some up, and we can make fizzy drinks!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ariel-1": {
+    "text": "Dry ice is not made of water. When it warms up, it skips the puddle and turns right into gas!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ariel-2": {
+    "text": "Squeeze that gas into cold water, and the water gets full of bubbles.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ariel-3": {
+    "text": "It is the same gas that makes real soda fizzy. Burp!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-umbriel": {
+    "text": "There could be lots of carbon in the ground here. Pencils have it too! Let’s dig, and see what we can make.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-umbriel-1": {
+    "text": "Plastic is made mostly of carbon. So carbon is great for making things!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-umbriel-2": {
+    "text": "A 3D printer melts plastic and draws with it, one thin layer on top of another.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-umbriel-3": {
+    "text": "It works in space, too! Astronauts really printed a wrench on the space station.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titania": {
+    "text": "What is deep inside Titania? We can find out by listening! Dig up rocks with metal in them, to build a listening machine.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titania-1": {
+    "text": "Melt the metal, and build a machine that feels the ground shake, even a tiny bit.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titania-2": {
+    "text": "A shake goes fast through some things, and slowly through others. That tells us what is down there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-titania-3": {
+    "text": "A real robot named InSight listened to Mars this way. It felt lots of quakes!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-oberon": {
+    "text": "It is super dark out here, so we can see faraway stars! Dig up clear ice, and we can make a giant telescope.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-oberon-1": {
+    "text": "Melt the ice. In space, water does not spill! It floats, and pulls itself into a smooth, round shape.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-oberon-2": {
+    "text": "A smooth, shiny shape like that can be the mirror of a telescope.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-oberon-3": {
+    "text": "Scientists at NASA are really working on telescopes made with liquid. Nobody has built a giant one yet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "welcome-oberon": {
+    "text": "Welcome to Oberon! It is the farthest big moon of Uranus, and it is named after a fairy king.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "oberon-canyon": {
+    "text": "Oberon got a tiny bit bigger, long ago. Its icy ground could not stretch, so it cracked!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "oberon-red": {
+    "text": "Oberon is a little bit red! It is the reddest of the big moons of Uranus.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "clue-oberon-dark-half": {
+    "text": "Find the part of Oberon that is still a mystery. The map is empty there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "land-oberon": {
+    "text": "Oberon is the last big moon out here. Hold the button to slow down, and land gently!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "landed-oberon": {
+    "text": "You landed on Oberon! Tap the astronaut to jump. Can you see Uranus?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

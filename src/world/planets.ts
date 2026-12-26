@@ -4,6 +4,7 @@ import {
   Color,
   DataTexture,
   DataUtils,
+  DoubleSide,
   FrontSide,
   Group,
   HalfFloatType,
@@ -14,6 +15,7 @@ import {
   ObjectSpaceNormalMap,
   RedFormat,
   RepeatWrapping,
+  RingGeometry,
   ShaderMaterial,
   SphereGeometry,
   SRGBColorSpace,
@@ -160,6 +162,7 @@ const cloudCover = (): Texture =>
 
 /** A ball of radius 1, pushed in and out by the world's heights. */
 function reliefBall(heights: Float32Array): BufferGeometry {
+  // The map shows up to ten of these at once, so light mode uses fewer triangles.
   const g = quality.light ? new SphereGeometry(1, 160, 80) : new SphereGeometry(1, 256, 128)
   const p = g.getAttribute('position')
   const uv = g.getAttribute('uv')
@@ -190,9 +193,9 @@ function makeLooks(id: WorldId): Looks {
     return { geometry: sphere(1), material }
   }
   const map = chart(id)
-  const { storms, gentle, rings } = worlds[id]
-  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms, gentle), roughness: 0.95 }) : groundMaterial(id, map)
-  if (rings) ringShadow(material as MeshPhysicalMaterial)
+  const { storms, haze, wideRings } = worlds[id]
+  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms, haze), roughness: 0.95 }) : groundMaterial(id, map)
+  if (wideRings) ringShadow(material as MeshPhysicalMaterial)
   const geometry = reliefBall(map.heights)
   map.color.dispose()
   map.height.dispose()
@@ -219,15 +222,28 @@ export function planet(id: WorldId): { group: Group; ball: Mesh; veil?: Veil } {
   // Added to the ball so that it goes wherever the ball goes. It looks the same from every side.
   if (id === 'sun') ball.add(halo('#ff8a1f', 0.6, 1.6, false))
   const world = worlds[id]
-  if (world.rings) ball.add(rings())
+  if (world.wideRings) ball.add(rings())
   if (world.jets) ball.add(jets(world.jets))
   const veil = world.veiled ? new Veil(id === 'titan' ? 'haze' : 'clouds') : undefined
   if (veil) ball.add(veil.mesh)
   const air = AIR[id]
   const airSize = veil ? VEIL_SIZE + 0.005 : id === 'earth' ? 1.022 : 1.012
   if (air) ball.add(edgeGlow(air.color, air.strength, airSize), halo(air.color, air.strength, 1.2, true))
-  group.rotation.z = world.tilt
+  if (world.rings) ball.add(thinRings(world.rings))
+  group.rotation.set(0, world.lean ?? 0, world.tilt)
   return { group, ball, veil }
+}
+
+/** Taps go through these to the planet. */
+function thinRings(rings: { far: number; wide: number; color: string }[]): Group {
+  const group = new Group()
+  for (const { far, wide, color } of rings) {
+    const material = new MeshPhysicalMaterial({ color, roughness: 1, side: DoubleSide, transparent: true, opacity: 0.85, emissive: color, emissiveIntensity: 0.12 })
+    const ring = new Mesh(new RingGeometry(far - wide, far + wide, quality.light ? 96 : 160).rotateX(Math.PI / 2), material)
+    ring.raycast = () => undefined
+    group.add(ring)
+  }
+  return group
 }
 
 function cloudShell(): Mesh {

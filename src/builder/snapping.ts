@@ -1,11 +1,12 @@
 /** Where pieces can go on a rocket. No 3D in here, so it can be tested on its own. */
-import { MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
+import { isGentle, MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
 
 export type Slot = { at: 'stack'; index: number } | { at: 'left' } | { at: 'right' } | { at: 'fins' } | { at: 'shield' } | { at: 'wings' } | { at: 'battery' }
 
 export const HEIGHTS: Record<PartKind, number> = {
   engine: 0.52,
   ionEngine: 0.56,
+  lightSail: 0.36,
   fuel: 0.6,
   iceFuel: 0.6,
   marsFuel: 0.6,
@@ -39,9 +40,9 @@ export function openSlot(d: Design, part: PartKind): Slot | null {
   if (part === 'cabin') return top < d.stack.length ? null : { at: 'stack', index: top }
   // Always leave a space for the cabin.
   if (top >= MAX_STACK - 1) return null
-  if (part === 'ionEngine') return { at: 'stack', index: top }
-  if (part === 'separator' && splitUnderIon(d.stack)) return { at: 'stack', index: top }
-  const end = underIonStages(d.stack)
+  if (isGentle(part)) return { at: 'stack', index: top }
+  if (part === 'separator' && splitUnderGentle(d.stack)) return { at: 'stack', index: top }
+  const end = underGentleStages(d.stack)
   return { at: 'stack', index: part === 'engine' ? engineSpot(d.stack, end) : end }
 }
 
@@ -90,21 +91,21 @@ export function removePart(d: Design, slot: Slot): Design {
 
 const underCabin = (stack: StackPart[]): number => stack.length - Number(stack.at(-1) === 'cabin')
 
-/** Whether the top piece is an ion engine that already has its splitter. The next splitter is for one more engine above it. */
-function splitUnderIon(stack: StackPart[]): boolean {
+/** Whether the top piece is an ion engine or a sail that already has its splitter. The next splitter is for one more above it. */
+function splitUnderGentle(stack: StackPart[]): boolean {
   const top = underCabin(stack)
-  return stack[top - 1] === 'ionEngine' && stack[top - 2] === 'separator'
+  return isGentle(stack[top - 1]) && stack[top - 2] === 'separator'
 }
 
-/** Ion engines riding on top need nothing else, so new pieces go below them and their splitters. */
-function underIonStages(stack: StackPart[]): number {
+/** Ion engines and sails riding on top need nothing else, so new pieces go below them and their splitters. */
+function underGentleStages(stack: StackPart[]): number {
   let end = underCabin(stack)
-  const ion = stack.lastIndexOf('ionEngine')
-  if (ion < 1 || stack.lastIndexOf('separator') > ion) return end
-  end = ion
+  const gentle = stack.map(isGentle).lastIndexOf(true)
+  if (gentle < 1 || stack.lastIndexOf('separator') > gentle) return end
+  end = gentle
   while (stack[end - 1] === 'separator') {
     end--
-    if (stack[end - 1] !== 'ionEngine') break
+    if (!isGentle(stack[end - 1])) break
     end--
   }
   return end

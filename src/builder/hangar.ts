@@ -151,6 +151,10 @@ export function hangar(target: RocketGoal): Screen {
       flight.ionSeen = true
       say(SPACE_LINES.ion)
     }
+    if (launchShow.sailInSpace && !flight.ionSeen) {
+      flight.ionSeen = true
+      say(SPACE_LINES.sail)
+    }
     if (launchShow.failed && !flight.told) {
       flight.told = true
       explain(outcome)

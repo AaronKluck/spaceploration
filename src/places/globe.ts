@@ -4,11 +4,11 @@ import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
 import type { Veil } from '../world/veil'
-import { latLon, worlds } from '../world/worlds'
-import { Turn } from './turn'
+import { worlds } from '../world/worlds'
+import { firstTurn, type Turn } from './turn'
 
 const SIZE = 2.2
-/** A planet with rings is smaller, so that they fit on the screen. */
+/** A planet with wide rings is smaller, so that they fit on the screen. */
 const RINGED_SIZE = 1.4
 /** How far the rings reach, in planet sizes. */
 const RINGS_REACH = 2.27
@@ -35,8 +35,8 @@ export class Globe {
   private room = 0
   private readonly size: number
 
-  constructor(id: PlaceId, face: number, above?: number) {
-    this.size = worlds[id].rings ? RINGED_SIZE : SIZE
+  constructor(id: PlaceId, face: number) {
+    this.size = worlds[id].wideRings ? RINGED_SIZE : SIZE
     this.scene = sceneIn('space', 90).scene
     light(this.scene, 6)
     const { ball, veil } = planet(id)
@@ -45,7 +45,7 @@ export class Globe {
     this.turning.add(this.ball)
     this.turning.scale.setScalar(this.size)
     this.scene.add(this.turning)
-    this.turn = new Turn(latLon(0, face), above === undefined ? undefined : MathUtils.degToRad(above))
+    this.turn = firstTurn(worlds[id], face)
   }
 
   /** The direction from the world's center to the spot in the middle of the picture. */

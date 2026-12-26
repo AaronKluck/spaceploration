@@ -6,6 +6,7 @@ import {
   DoubleSide,
   ExtrudeGeometry,
   Group,
+  Float32BufferAttribute,
   LatheGeometry,
   MeshPhysicalMaterial,
   Object3D,
@@ -244,6 +245,49 @@ export function openWings(model: Object3D, open: number): void {
   })
 }
 
+const SAIL = 'light-sail'
+/** From the middle of the sail to each corner. */
+const SAIL_REACH = 4.6
+
+/** Shiny foil on both sides, thinner than paper. */
+const sailFoil = (): Material =>
+  once('sail-foil', () => new MeshPhysicalMaterial({ color: '#f3f6ff', metalness: 0.85, roughness: 0.26, emissive: '#c4d2ee', emissiveIntensity: 0.5, side: DoubleSide }))
+
+/** Four triangles of foil between four long poles. Each one sags a little, so that the light plays on it. */
+function sailShape(): BufferGeometry {
+  const points: number[] = []
+  const corner = (i: number) => [Math.cos((i * Math.PI) / 2) * SAIL_REACH, Math.sin((i * Math.PI) / 2) * SAIL_REACH]
+  for (let i = 0; i < 4; i++) {
+    const [[ax, ay], [bx, by]] = [corner(i + 0.02), corner(i + 0.98)]
+    const [mx, my] = [((ax + bx) / 2) * 0.93, ((ay + by) / 2) * 0.93]
+    const middle = [mx * 0.62, my * 0.62, -0.16]
+    const around = [[0.05 * ax, 0.05 * ay, 0], [ax, ay, 0], [mx, my, -0.06], [bx, by, 0], [0.05 * bx, 0.05 * by, 0]]
+    around.forEach((p, j) => points.push(...middle, ...p, ...around[(j + 1) % around.length]))
+  }
+  const shape = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(points, 3))
+  shape.computeVertexNormals()
+  return shape
+}
+
+/** Folded away inside its box. It opens tipped toward us, so that he can see how big it is. */
+function sail(): Group {
+  const poles = [0, 1].map((i) => new CylinderGeometry(0.022, 0.022, SAIL_REACH * 2, 8).rotateZ((i * Math.PI) / 2))
+  const g = new Group().add(solid(once('sail', sailShape), sailFoil()), solid(once('sail-poles', () => mergeGeometries(poles)), COLORS.dark))
+  g.name = SAIL
+  g.position.set(0, 0.18, -0.5)
+  g.rotation.set(-0.75, 0, 0)
+  return g
+}
+
+/** Opens a light sail, from folded away (0) to all the way out (1). */
+export function openSail(model: Object3D, open: number): void {
+  model.traverse((o) => {
+    if (o.name !== SAIL) return
+    o.visible = open > 0.02
+    o.scale.setScalar(Math.max(0.01, open))
+  })
+}
+
 /** One part on its own, standing on y = 0. */
 export function partModel(kind: PartKind): Group {
   const g = new Group()
@@ -296,6 +340,15 @@ export function partModel(kind: PartKind): Group {
         solid(once('shield', () => turned(0.05, 0.2, (t) => 0.62 * Math.cos((t * Math.PI) / 2) ** 0.6)), COLORS.white),
         solid(once('shield-rim', () => mergeGeometries([hoop(0.615, 0.03, 0.05), drum(0.6, 0.03, 0.06, 0.01), drum(0.2, 0, 0.05, 0.02)])), paint('#e8a93a', 'foil')),
       )
+    case 'lightSail':
+      g.add(
+        solid(once('sail-box', () => pipe(RADIUS - 0.03, 0.05, 0.31)), paint('#e9edf5', 'foil')),
+        solid(once('sail-lids', () => mergeGeometries([drum(RADIUS + 0.014, 0, 0.055, 0.016), drum(RADIUS + 0.004, 0.305, 0.36, 0.016)])), metal()),
+        solid(once('sail-rolls', () => mergeGeometries([0, 1, 2, 3].map((i) => new CylinderGeometry(0.075, 0.075, 0.25, 16).translate(0.36, 0.18, 0).rotateY(Math.PI / 4 + (i * Math.PI) / 2)))), COLORS.yellow),
+        sail(),
+      )
+      openSail(g, 0)
+      return g
     case 'solarWings':
       g.add(...giantWings())
       openWings(g, 0)

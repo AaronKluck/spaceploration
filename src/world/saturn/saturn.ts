@@ -57,8 +57,9 @@ function dragon(d: Vector3): string | undefined {
 export const saturn: World = {
   tilt: MathUtils.degToRad(-20),
   storms: [ROSE, SOUTH_EYE, WHITE, DRAGON],
-  gentle: true,
-  rings: true,
+  haze: 0.35,
+  above: 0.42,
+  wideRings: true,
   surface(d) {
     // Spinning fast makes it the flattest planet of all: a tenth shorter than it is wide.
     const height = -0.39 * d.y * d.y
