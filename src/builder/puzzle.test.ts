@@ -18,9 +18,10 @@ import { leftOf, partsIn } from './tray'
 
 /**
  * How often watching the distance meter is enough to get there. For Saturn it hardly ever is: more tanks make the meter go up,
- * but then the rocket is too heavy for the second ion engine. He has to think of that, or ask for help.
+ * but then the rocket is too heavy for the second ion engine. He has to think of that, or ask for help. The ruins need every
+ * lesson at once.
  */
-const METER_ARRIVES: Partial<Record<RocketGoal, number>> = { saturn: 0.05, neptune: 0.1 }
+const METER_ARRIVES: Partial<Record<RocketGoal, number>> = { saturn: 0.05, neptune: 0.1, ruins: 0.05 }
 
 describe.each(Object.entries(missions) as [RocketGoal, Mission][])('the puzzle for %s', (id, mission) => {
   const { tray, answer } = mission
@@ -92,6 +93,15 @@ it('needs a second ion engine for three stars at Saturn, and a splitter between 
   expect(fly(without(5), places.saturn).kind).toBe('ionStuck')
   const fromJupiter = [...everyRocket(missions.jupiter.tray)].map((d) => fly(d, places.saturn).kind)
   expect(fromJupiter).not.toContain('ok')
+})
+
+it('needs both fusion engines and the light sail on top for the ruins, and boosters without the best fuel', () => {
+  const { answer, tray } = missions.ruins
+  const working = [...everyRocket(tray)].filter((d) => fly(d, places.ruins).kind === 'ok')
+  expect(working.filter((d) => (!d.stack.includes('iceFuel') && !d.left) || d.stack.at(-2) !== 'lightSail')).toEqual([])
+  const oneFusion = { ...answer, stack: answer.stack.filter((_, i) => i !== 4 && i !== 5) }
+  expect(fly(oneFusion, places.ruins).kind).toBe('short')
+  expect([...everyRocket(missions.pluto.tray)].filter((d) => fly(d, places.ruins).kind === 'ok')).toEqual([])
 })
 
 it('needs the Sun shield for Mercury, and it can never be forgotten', () => {

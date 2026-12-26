@@ -1017,6 +1017,39 @@ body.dragging * {
   }
 }
 
+/* Something made up: crayons on paper, so that nobody takes it for a photo. */
+.print svg.drawing {
+  display: block;
+  margin-bottom: 5px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.drawn .print {
+  background: #fff6dc;
+  border: 4px solid #c92a7b;
+}
+
+.drawn .print b,
+.big-print.drawn b {
+  color: #c92a7b;
+}
+
+.big-print.drawn {
+  color: #2b1d5c;
+  background: #fff6dc;
+}
+
+.big-print svg.drawing {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.heading .badge {
+  margin-bottom: 4px;
+}
+
 /* Comes up out of white, like an instant picture. */
 @keyframes develop {
   from {

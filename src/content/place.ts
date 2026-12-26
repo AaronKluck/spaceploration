@@ -34,10 +34,11 @@ export type PlaceId =
   | 'neptune'
   | 'triton'
   | 'pluto'
+  | 'ruins'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
- * Made-up things start at the alien ruins, past the edge of what we know.
+ * The alien ruins are the one made-up place: see `madeUp` below.
  */
 export interface Fact {
   id: string
@@ -48,7 +49,7 @@ export interface Fact {
   out?: number
   level: TruthLevel
   text: string
-  /** Where it comes from. Required unless it is made up. */
+  /** Where it comes from. Required unless it is made up. A made-up fact has a drawing instead of a photo: see src/places/drawings.ts. */
   source?: string
   /** Makes this fact part of the photo mission. Without one, it is a spot to tap. */
   clue?: Clue
@@ -90,6 +91,10 @@ export interface Sight extends Goal {
   name: string
   /** Everything he must earn before the map lets him go. */
   requires?: PartKind[]
+  /** Nobody ever found this place, because we made it up. Only its facts may be made up, and a badge says so all the time. */
+  madeUp?: boolean
+  /** The map only shows it once his giant dish has heard it. */
+  secret?: boolean
   /** Worth a visit, but not on the way to anywhere. The map never sends him here. */
   sideTrip?: boolean
   /** For a moon: its planet. He goes there first, and then hops over without building another rocket. */
@@ -344,6 +349,8 @@ export interface World {
    * `tipped` is for Saturn: from how many degrees above its rings we see it. Leave it out where they are just a thin line.
    */
   inSky?: { world: WorldId; size: number; tipped?: number }
+  /** Things that somebody left behind, on the ground beside the landing ring. */
+  leftBehind?: boolean
   /** It tumbles through space, so the whole sky turns. */
   tumbles?: boolean
   /** Who climbs out after landing and helps dig. Leave it out for the astronaut. */
@@ -399,5 +406,8 @@ export const COLD_CAMERA = 'coldCamera' as string as PartKind
 
 /** Earned at Pluto. It is not a rocket part: it stands on Earth, and lets him hear robots that are farther away than Pluto. */
 export const BIG_DISH = 'bigDish' as string as PartKind
+
+/** Earned at the ruins. Made up: it will take him to other stars. It is not in any tray. */
+export const WARP_DRIVE = 'warpDrive' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

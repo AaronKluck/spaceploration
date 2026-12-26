@@ -17,6 +17,7 @@ import { neptune } from './neptune'
 import { oberon } from './oberon'
 import type { Place, PlaceId, Sight } from './place'
 import { pluto } from './pluto'
+import { ruins } from './ruins'
 import { saturn } from './saturn'
 import { titan } from './titan'
 import { titania } from './titania'
@@ -56,6 +57,7 @@ export const places = {
   neptune,
   triton,
   pluto,
+  ruins,
 } satisfies Record<PlaceId, Sight>
 
 /** Moons he hops to from their planet. */

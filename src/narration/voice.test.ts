@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { places } from '../content/places'
+import { places, type Sight } from '../content/places'
 import { everyLine } from '../content/script'
 import recorded from './voice/recorded.json'
 
@@ -16,10 +16,18 @@ it('has an up-to-date recording of every line (if not, run: npm run voices)', ()
   expect(stale.map((l) => l.id)).toEqual([])
 })
 
-const facts = Object.values(places).flatMap((p) => p.facts)
+const facts = Object.values(places).flatMap((p: Sight) => p.facts)
 
-it('says nothing made up about the solar system, and has a source for everything', () => {
-  expect(facts.filter((f) => f.level === 'madeUp' || !f.source)).toEqual([])
+it('says nothing made up about the solar system, except at the ruins, and has a source for everything else', () => {
+  const madeUpPlaces = Object.values(places).filter((p: Sight) => p.madeUp)
+  expect(madeUpPlaces.map((p) => p.id)).toEqual(['ruins'])
+  expect(facts.filter((f) => f.level === 'madeUp' && !places.ruins.facts.includes(f))).toEqual([])
+  expect(facts.filter((f) => f.level !== 'madeUp' && !f.source)).toEqual([])
+})
+
+it('says that the ruins are made up as soon as he gets there', () => {
+  expect(places.ruins.welcome).toMatch(/made up/)
+  expect(places.ruins.facts.filter((f) => f.clue && f.level !== 'madeUp')).toEqual([])
 })
 
 it('hedges out loud when scientists are not sure', () => {

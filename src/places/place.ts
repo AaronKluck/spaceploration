@@ -3,6 +3,7 @@ import { clusterOf, hasGround, membersOf, places, type Fact, type PlaceId, type 
 import { HUNT_LINES, MAP_LINES, PUZZLE_STAR_LINES } from '../content/lines'
 import { puzzleWords } from '../content/puzzleWords'
 import { clueLine, factLine, placeLines } from '../content/script'
+import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
 import { go, type Route } from '../core/router'
@@ -26,6 +27,9 @@ let toldRadar = false
 /** The same for the photos being real. That line takes this many milliseconds. */
 let toldReal = false
 const TELL_REAL_TIME = 2100
+/** And for the first drawing of something made up. */
+let toldDrawn = false
+const TELL_DRAWN_TIME = 4600
 let toldArrow = false
 /** How long the super-cold camera points the way after a wrong picture. */
 const ARROW_SECONDS = 5
@@ -91,12 +95,15 @@ export function placeScreen(id: PlaceId): Screen {
     readOut(fact)
   }
 
-  /** Before the first real photo, he hears that it is real. */
+  /** Before the first real photo, he hears that it is real. Before the first drawing, he hears why it is not a photo. */
   function readOut(fact: Fact): void {
-    if (toldReal || !fact.photo?.real.startsWith('photo')) return speak(factLine(fact))
-    toldReal = true
-    speak(HUNT_LINES.real)
-    later(TELL_REAL_TIME, () => card.isShowing(fact) && speak(factLine(fact)))
+    const isReal = !!fact.photo?.real.startsWith('photo')
+    const isDrawn = fact.level === 'madeUp'
+    if (isReal ? toldReal : !isDrawn || toldDrawn) return speak(factLine(fact))
+    if (isReal) toldReal = true
+    else toldDrawn = true
+    speak(isReal ? HUNT_LINES.real : HUNT_LINES.drawn)
+    later(isReal ? TELL_REAL_TIME : TELL_DRAWN_TIME, () => card.isShowing(fact) && speak(factLine(fact)))
   }
 
   const card = new Card(() => {
@@ -271,7 +278,7 @@ export function placeScreen(id: PlaceId): Screen {
     hunting && camera.root,
     globe.hasClouds && radarButton,
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: clusterOf(id) }) }, icon('back')),
-    el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
+    el('div', { class: 'heading' }, place.madeUp && madeUpBadge(), el('h1', {}, place.name), progress),
     card.root,
     // Without ground, there are two buttons from the start.
     el('div', { class: done || !hasGround(place) ? 'corner done' : 'corner' }, ...nextButtons()),
@@ -296,4 +303,10 @@ export function placeScreen(id: PlaceId): Screen {
       hush()
     },
   }
+}
+
+/** Stays on the screen the whole time he is at a place that we made up. */
+function madeUpBadge(): HTMLElement {
+  const { icon: mark, label } = TRUTH.madeUp
+  return el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, mark), label)
 }

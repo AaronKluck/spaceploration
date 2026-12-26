@@ -7,7 +7,8 @@ import { FUEL_STOP, SLINGSHOT } from '../content/place'
 import { hasGround, membersOf, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
-import { canVisit, finished, mapAfter, missing, nextPlaces, startFor } from './goals'
+import { canVisit, finished, isOnRealMap, mapAfter, missing, nextPlaces, startFor } from './goals'
+import { CROSSING_FOUND, MOONS } from './pieces'
 
 const outward: RocketGoal[] = ['moon', 'mars', 'vesta', 'ceres']
 const inward: RocketGoal[] = ['moon', 'venus', 'mercury']
@@ -123,6 +124,18 @@ describe('the way through the solar system', () => {
     expect(startFor(places.pluto)).toBe('jupiter')
     expect(notEarned('pluto')).toEqual([])
   })
+  it('opens the ruins only when he can hear them, and never says before that something is missing there', () => {
+    const planets = Object.keys(places).filter((id) => id !== 'ruins' && !MOONS.includes(id as PlaceId)) as PlaceId[]
+    finish(...planets, ...MOONS.slice(0, 12))
+    expect(missing('ruins')).toEqual([])
+    expect(canVisit('ruins')).toBe(false)
+    expect(nextPlaces()).not.toContain('ruins')
+    save.told.push(CROSSING_FOUND)
+    expect(canVisit('ruins')).toBe(true)
+    expect(nextPlaces()).toContain('ruins')
+    expect(notEarned('ruins')).toEqual([])
+    expect(startFor(places.ruins)).toBe('jupiter')
+  })
   it('hops from Jupiter to its moons, but only after he has been to Jupiter', () => {
     const moons = membersOf('jupiter')
     expect(moons).toEqual(['europa', 'io', 'ganymede', 'callisto'])
@@ -191,9 +204,14 @@ describe('the way through the solar system', () => {
     expect([mapAfter('ceres'), mapAfter('mars'), mapAfter('europa')]).toEqual([undefined, undefined, 'jupiter'])
   })
   it('gets farther each time, on the way out', () => {
-    const needs = [...outward, 'jupiter' as const, 'saturn' as const, 'uranus' as const, 'neptune' as const, 'pluto' as const].map((id) => places[id].need)
+    const needs = [...outward, 'jupiter' as const, 'saturn' as const, 'uranus' as const, 'neptune' as const, 'pluto' as const, 'ruins' as const].map((id) => places[id].need)
     expect(needs).toEqual([...needs].sort((a, b) => a - b))
   })
+})
+
+it('shows our Moon and the real planets on the real map, but no moons of other planets, and nothing made up', () => {
+  const shown = (Object.keys(places) as PlaceId[]).filter(isOnRealMap)
+  expect(shown).toEqual(['moon', 'mars', 'vesta', 'ceres', 'venus', 'mercury', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'])
 })
 
 it('cannot reach Venus if red fuel takes the place of ice fuel', () => {

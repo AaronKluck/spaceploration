@@ -6,7 +6,7 @@ const line = (id: string, text: string): Line => ({ id, text })
 
 type UranusKeepsake = 'jetPack' | 'sodaMaker' | 'toolPrinter' | 'quakeListener' | 'waterTelescope'
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'slingshot' | 'dragonfly' | 'jetCatcher' | 'wobbleWatcher' | 'ringCamera' | 'staticCatcher' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase' | 'coldCamera' | 'bigDish' | UranusKeepsake
+type KeepsakeKind = 'fuelStop' | 'slingshot' | 'dragonfly' | 'jetCatcher' | 'wobbleWatcher' | 'ringCamera' | 'staticCatcher' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase' | 'coldCamera' | 'bigDish' | 'warpDrive' | UranusKeepsake
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
@@ -68,6 +68,7 @@ export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record
   waterTelescope: { name: 'Liquid telescope' },
   coldCamera: { name: 'Super-cold camera' },
   bigDish: { name: 'Giant space dish' },
+  warpDrive: { name: 'Warp drive' },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -122,6 +123,7 @@ export const SHORT_LINES: Record<RocketGoal, Line> = {
   uranus: line('short-uranus', 'So close! Can we drop more empty parts on the way up?'),
   neptune: line('short-neptune', 'So close! A light sail flies best when the rocket is light. When should we open it?'),
   pluto: line('short-pluto', 'So close! Which engine goes the very farthest? And did you drop all the empty parts?'),
+  ruins: line('short-ruins', 'So close! We need the very best of everything. And what should go last?'),
   venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
   mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
@@ -138,6 +140,7 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   neptune: line('hangar-neptune', 'Neptune is the farthest planet of all! A real robot needed twelve years to get there. What could take us that far?'),
   // https://science.nasa.gov/mission/new-horizons/
   pluto: line('hangar-pluto', 'Pluto is super far away! Even a really fast robot needed more than nine years. What could take us that far? Look, you have a fusion engine now!'),
+  ruins: line('hangar-ruins', 'Something is beeping out there, even farther away than Pluto! Look, now you have two fusion engines! What else will help?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
   // https://science.nasa.gov/mission/messenger/
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
@@ -158,6 +161,7 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   neptune: line('map-neptune-open', 'Now we can fly to Neptune, the farthest planet of all! Tap it!'),
   triton: line('map-triton-open', 'Neptune has a moon that shoots smoke into the sky! Tap Neptune to find Triton!'),
   pluto: line('map-pluto-open', 'We can fly all the way to Pluto now! It is tiny, and it has a giant heart. Tap Pluto!'),
+  ruins: line('map-beep', 'Beep, beep! Something is calling from the Kuiper Belt, a giant ring of icy worlds. What could it be? Tap the question marks!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
 }
@@ -185,8 +189,8 @@ const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. G
 const SATURN_MOON_LOCKED = line('map-saturn-moon-locked', 'That is one of Saturn’s moons. Go to Saturn first!')
 const URANUS_MOON_LOCKED = line('map-uranus-moon-locked', 'That is one of the moons of Uranus. Go to Uranus first!')
 
-/** Said when he taps a place he cannot reach yet. The Moon is always open. */
-export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
+/** Said when he taps a place he cannot reach yet. The Moon is always open, and the ruins only show up once he can go. */
+export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon' | 'ruins'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
   // He hears this when he taps the whole belt, because Vesta comes first there.
   vesta: line('map-vesta-locked', 'The asteroid belt is even farther than Mars. Explore the Moon and Mars first!'),
@@ -225,7 +229,6 @@ export const MAP_LINES = {
   explore: line('place-explore', 'Look around as long as you like! When you are ready to go, tap “Where next?”'),
   exploreMoons: line('place-explore-moons', 'Look around as long as you like! When you are ready to go, tap “Visit a moon!”'),
   visited: line('map-visited', 'You have been here before! Do you want to visit, or build a rocket?'),
-  mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
   // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
@@ -261,7 +264,6 @@ export const STAR_MAP_LINES = {
   far: line('star-map-far', 'A piece goes here, but that moon is still too far away. Keep exploring!'),
   go: line('map-star-map', 'You have enough strange pieces to see where the lines go! Tap the star map!'),
   hunt: line('map-more-pieces', 'There are still strange pieces hiding on the moons! Tap the star map to see where.'),
-  ruins: line('map-beep', 'Beep, beep! Something is calling from the Kuiper Belt, a giant ring of icy worlds. But we can’t go there yet!'),
 } satisfies Record<string, Line>
 
 /** Said when he taps the empty spot of a piece that he can go and get. */
@@ -304,6 +306,7 @@ export const HUNT_LINES = {
   clouds: line('hunt-clouds', 'All I see is clouds! Radar can look right through them. Press the radar button!'),
   radar: line('hunt-radar', 'Beep, beep! Radar goes through the clouds. Now we can see the ground!'),
   real: line('hunt-real', 'Look! This is a real photo!'),
+  drawn: line('hunt-drawn', 'We made this up, so there is no photo. Here is a drawing!'),
   won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 

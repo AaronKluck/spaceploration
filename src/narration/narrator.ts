@@ -30,7 +30,7 @@ function bestVoice(): SpeechSynthesisVoice | null {
   return english.find((v) => v.lang === 'en-US') ?? null
 }
 
-/** Speaks a line. Made-up things get a sillier voice. */
+/** Speaks a line. Heart says everything, also what is made up: there is no alien to hear. */
 export function speak(line: Line): void {
   hush()
   if (!save.sound) return
@@ -46,7 +46,7 @@ export function speak(line: Line): void {
   u.lang = 'en-US'
   u.voice = bestVoice()
   u.rate = 0.95
-  u.pitch = line.level === 'madeUp' ? 1.8 : 1.05
+  u.pitch = 1.05
   speechSynthesis.speak(u)
 }
 

@@ -1,5 +1,7 @@
 import type { Fact, Photo } from '../content/places'
+import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
+import { drawingOf } from './drawings'
 
 const files = import.meta.glob<string>('../photos/*.webp', { eager: true, query: '?url', import: 'default' })
 const pictures = new Map<string, HTMLImageElement>()
@@ -45,12 +47,27 @@ export class Print {
     this.hide()
   }
 
-  show({ id, photo }: Fact): void {
+  show(fact: Fact): void {
+    if (fact.level === 'madeUp') return this.showDrawing(fact)
+    const { id, photo } = fact
     const img = pictures.get(id)
     if (!photo || !img) return
+    this.root.classList.remove('drawn')
+    this.big.classList.remove('drawn')
     this.small.replaceChildren(img, ...words(photo))
     this.small.setAttribute('aria-label', `Make the photo big: ${photo.alt}`)
     this.big.replaceChildren(picture(img.src, photo.alt), el('span', { class: 'print-words' }, ...words(photo)), icon('close'))
+    this.root.hidden = false
+  }
+
+  /** Made-up things never look like a photo: crayons on paper, and a pink star. */
+  private showDrawing({ id, title }: Fact): void {
+    const label = () => el('b', {}, `${TRUTH.madeUp.icon} A drawing. Made up!`)
+    this.small.replaceChildren(drawingOf(id, title), label())
+    this.small.setAttribute('aria-label', `Make the drawing big: ${title}`)
+    this.big.replaceChildren(drawingOf(id, title), el('span', { class: 'print-words' }, label()), icon('close'))
+    this.root.classList.add('drawn')
+    this.big.classList.add('drawn')
     this.root.hidden = false
   }
 

@@ -13,6 +13,7 @@ import { Jumper, LanderActor } from './landActors'
 import { LandCamera } from './landCamera'
 import { Cliff } from './landCliff'
 import { LandControls } from './landControls'
+import { leftBehind } from './landLeftBehind'
 import { mazeAt } from './landLevel'
 import { COLUMNS, newMaze, ROW, type Maze } from './landMaze'
 import { BUMP_CELLS, Landing, type News } from './landRules'
@@ -155,5 +156,6 @@ function landingSite({ id, world }: Place, { rows, ring }: Maze): { scene: Scene
   const target = landingRing()
   target.position.x = COLUMNS[ring]
   scene.add(ground(id, world), target)
+  if (world.leftBehind) scene.add(leftBehind(COLUMNS[ring]))
   return { scene, far: sky.mesh }
 }

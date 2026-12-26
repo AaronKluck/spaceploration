@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { places, type Fact, type Photo, type Sight } from '../content/places'
+import { drawnFacts } from './drawings'
 
 const KB = 1024
 const fileOf = ({ id }: Fact) => `../photos/${id}.webp`
@@ -28,7 +29,13 @@ const MISSING = [
 ]
 
 it('has a photo for every fact in the photo mission, or lists it as missing', () => {
-  expect(facts.filter((f) => f.clue && !f.photo).map((f) => f.id)).toEqual(MISSING)
+  expect(facts.filter((f) => f.level !== 'madeUp' && f.clue && !f.photo).map((f) => f.id)).toEqual(MISSING)
+})
+
+it('has a drawing and never a photo for everything made up, and no drawing of anything real', () => {
+  const madeUp = facts.filter((f) => f.level === 'madeUp')
+  expect(madeUp.filter((f) => f.photo)).toEqual([])
+  expect(drawnFacts().sort()).toEqual(madeUp.map((f) => f.id).sort())
 })
 
 it('has a file for every photo, and a photo for every file', () => {
