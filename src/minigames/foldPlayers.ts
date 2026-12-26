@@ -13,15 +13,25 @@ export const thinker: Player = (sheet, folds) => pick(solutions(sheet, folds))[0
 /** Presses anything. */
 export const guesser: Player = (sheet) => pick(creasesOf(sheet))
 
-/** Tries out every line, because the ghost stars show what one fold does, but never plans further. Does not start the same way twice. */
-export const oneAhead: Player = (sheet, _, before) => {
+/** Tries out every line, because the ghost stars show what one fold does, but never plans further. */
+export const oneAhead: Player = (sheet, _, before) => best(sheet, temptations(sheet), before)
+
+/** The same, but also likes to bring stars into line: fold halfway between them one way, and then the other way. */
+export const liner: Player = (sheet, _, before) => {
+  const safe = creasesOf(sheet).filter((crease) => !trouble(fold(sheet, crease)).length)
+  const spread = (crease: Crease) => new Set(fold(sheet, crease).stars.flatMap(({ color, col, row }) => [`${color} col ${col}`, `${color} row ${row}`])).size
+  const least = Math.min(...safe.map(spread))
+  return best(sheet, safe.filter((crease) => spread(crease) === least), before)
+}
+
+/** Wins right away if one fold can do that. Otherwise takes one of the lines he likes, but does not start the same way twice. */
+function best(sheet: Sheet, liked: Crease[], before: Crease[]): Crease {
   const all = creasesOf(sheet)
   const wins = all.find((crease) => isSolved(fold(sheet, crease)))
   if (wins) return wins
   const isNew = (crease: Crease) => !before.some((b) => sameCrease(b, crease))
   const safe = all.filter((crease) => !trouble(fold(sheet, crease)).length)
-  const tempting = temptations(sheet).filter(isNew)
-  return pick([tempting, safe.filter(isNew), safe, all].find((list) => list.length)!)
+  return pick([liked.filter(isNew), safe.filter(isNew), safe, all].find((list) => list.length)!)
 }
 
 /** True if one of his tries works. */

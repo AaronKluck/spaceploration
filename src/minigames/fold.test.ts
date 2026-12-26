@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { SpaceMap } from '../content/place'
 import { places } from '../content/places'
-import { deal, showsHint, temptingShare } from './foldDeal'
-import { guesser, oneAhead, thinker, wins } from './foldPlayers'
-import { creasesOf, flips, fold, isCovered, isSolved, landing, luck, meetings, solutions, trouble, type Sheet, type Star } from './foldRules'
+import { deal, holesMatter, showsHint, temptingShare } from './foldDeal'
+import { guesser, liner, oneAhead, thinker, wins } from './foldPlayers'
+import { creasesOf, flips, fold, isCovered, isSolved, landing, meetings, solutions, trouble, type Crease, type Sheet, type Star } from './foldRules'
 import { LEVELS_FOR } from './puzzleStars'
 
 const GAMES = 60
@@ -27,6 +27,15 @@ describe.each(levels.map((maps, i) => ({ stars: i + 1, maps })))('folding space,
     expect(winsRun(oneAhead)).toBeLessThan({ 1: 0.65, 2: 0.3, 3: 0.15 }[stars]!)
   })
 
+  it('is often lost by always folding halfway between two stars', () => {
+    if (stars > 1) expect(winsRun(liner)).toBeLessThan({ 2: 0.4, 3: 0.2 }[stars]!)
+  })
+  it('can never be solved by folding in only one direction, after the first star', () => {
+    const isOneWay = (way: Crease[]) => way.every(({ along }) => along === way[0].along)
+    const easy = deals.flat().filter(({ sheet, folds }) => solutions(sheet, folds).some(isOneWay))
+    if (stars > 1) expect(easy).toEqual([])
+  })
+
   it.each(maps.map((map, i): [string, SpaceMap, number] => [JSON.stringify(map), map, i]))('is dealt fairly with %s', (_, map, i) => {
     for (const { sheet, folds, answer } of deals[i]) {
       expect(folds).toBe(map.folds)
@@ -37,7 +46,7 @@ describe.each(levels.map((maps, i) => ({ stars: i + 1, maps })))('folding space,
       const spots = [...sheet.stars, ...sheet.holes].map(({ col, row }) => `${col} ${row}`)
       expect(new Set(spots).size).toBe(spots.length)
       if (map.tricky) expect(temptingShare(sheet, folds)).toBeLessThanOrEqual(map.tricky)
-      if (map.holes) expect(luck({ ...sheet, holes: [] }, folds)).toBeGreaterThan(luck(sheet, folds))
+      if (map.holes) expect(holesMatter(sheet, folds)).toBe(true)
     }
   })
 })

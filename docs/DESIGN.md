@@ -484,17 +484,18 @@ Test it with two pretend players: one that follows the clues should always be ab
 - Every finished sheet lights more lamps on the gate.
 - The levels:
   - One star, three sheets: one fold, then two, then two where the fold that looks best is mostly wrong.
-  - Two stars, five sheets: also black holes, which swallow any star they touch. The last two need three folds.
-  - Three stars, seven sheets: also blue stars. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
+  - Two stars, five sheets: also black holes, which swallow any star they touch. The first sheet needs two folds, and the others three.
+  - Three stars, seven sheets, all with three folds: also blue stars. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
 
 A sheet is made backwards, from folds that work, so it can always be solved (`src/minigames/foldDeal.ts`). It never works with fewer folds than he has, and every sheet with black holes has at least one that closes a way. `tricky` says how many of the first folds that look best can still end well.
 
-With three or more stars and only two folds, always taking the fold that brings the most together wins every time. That is why most sheets have only two of each color, and need a fold that brings nothing together yet.
+**No sheet for two or three stars can be solved by folding in only one direction** (`bothWays`). The first version had many like that, and two quick folds the same way were too easy. Sideways folds never change a row, and folds up or down never change a column, so stars that belong together have to be apart in both. That also means that the order of the two directions never matters. With one fold each way, the answer is always halfway between the stars, once sideways and once up or down. So nearly every sheet needs three folds: two in one direction, which have to be planned, and one in the other.
 
 | Pretend player, a whole run without losing a sheet | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks to the end | 100% | 100% | 100% |
-| Tries out every line, but only ever looks one fold ahead | 40% | 5% | 2% |
+| Tries out every line, but only ever looks one fold ahead | 34% | 1% | 0.7% |
+| The same, but always folds halfway between two stars when he can | 68% | 15% | 4% |
 | Presses anything | 0.4% | 0% | 0% |
 
 ### Two maps

@@ -172,6 +172,8 @@ export interface SpaceMap {
   blue?: number
   /** Black holes. They must never touch a star. */
   holes?: number
+  /** He has to fold both sideways and up or down. Folding twice in the same direction is too easy. */
+  bothWays?: boolean
   /** Of the first folds that look best right now, at most this many can still end well. From 0 to 1. The lower, the more he has to plan. */
   tricky?: number
 }

@@ -40,7 +40,7 @@ export function draft(map: SpaceMap, random: Random = Math.random): Deal | undef
 
 /** Folds an empty sheet first. Everything that ends up in one square is a good spot for stars that belong together. */
 function scatter(map: SpaceMap, random: Random): Deal | undefined {
-  const { size, folds, gold, blue = 0, holes = 0 } = map
+  const { size, folds, gold, blue = 0, holes = 0, bothWays } = map
   const empty: Sheet = { left: 0, right: size, top: 0, bottom: size, stars: [], holes: [] }
   const answer: Crease[] = []
   let last = empty
@@ -49,6 +49,7 @@ function scatter(map: SpaceMap, random: Random): Deal | undefined {
     answer.push(crease)
     last = fold(last, crease)
   }
+  if (bothWays && goesOneWay(answer)) return undefined
   const cells = Array.from({ length: size * size }, (_, i): Cell => ({ col: i % size, row: Math.floor(i / size) }))
   const ends = cells.map((cell) => endOf(empty, answer, cell))
   const meetingAt = (end: Cell) => cells.filter((_, i) => sameCell(ends[i], end))
@@ -62,6 +63,7 @@ function scatter(map: SpaceMap, random: Random): Deal | undefined {
     if (!blueEnd) return undefined
     stars.push(...starsAt(blueEnd, blue, 'blue'))
   }
+  if (bothWays && !needsBothWays(stars)) return undefined
   const sheet = { ...empty, stars }
   const free = shuffle(cells.filter((cell) => !stars.some((s) => sameCell(s, cell))), random)
   // Holes go where the answer stays safe.
@@ -72,6 +74,14 @@ function scatter(map: SpaceMap, random: Random): Deal | undefined {
     if (works(tried, answer)) sheet.holes = tried.holes
   }
   return { sheet, folds, answer }
+}
+
+const goesOneWay = (creases: Crease[]): boolean => creases.every(({ along }) => along === creases[0].along)
+
+/** Sideways folds never change a row, and the others never change a column. So stars that belong together must be apart in both. */
+function needsBothWays(stars: Star[]): boolean {
+  const isApart = (along: Crease['along']) => stars.some((a) => stars.some((b) => a.color === b.color && a[along] !== b[along]))
+  return isApart('col') && isApart('row')
 }
 
 const endOf = (sheet: Sheet, creases: Crease[], cell: Cell): Cell => {
@@ -86,11 +96,17 @@ function works(sheet: Sheet, creases: Crease[]): boolean {
   return isSolved(now)
 }
 
-function isFair({ sheet, folds }: Deal, { holes = 0, tricky }: SpaceMap): boolean {
+function isFair({ sheet, folds }: Deal, { holes, tricky }: SpaceMap): boolean {
   if (tricky !== undefined && temptingShare(sheet, folds) > tricky) return false
   if (solutions(sheet, folds - 1).length || luck(sheet, folds) > LUCK[folds as 1 | 2 | 3]) return false
-  // Black holes are not only there to look at: they close at least one way that would work without them.
-  return !holes || luck({ ...sheet, holes: [] }, folds) > luck(sheet, folds)
+  return !holes || holesMatter(sheet, folds)
+}
+
+/** Black holes are not only there to look at: they close at least one way that would work without them. */
+export function holesMatter(sheet: Sheet, folds: number): boolean {
+  if (folds > 2) return luck({ ...sheet, holes: [] }, folds) > luck(sheet, folds)
+  // With one fold each way there is only one pair of lines, so no other way to close. But some line shows a red ring.
+  return creasesOf(sheet).some((crease) => trouble(fold(sheet, crease)).length)
 }
 
 /** How many of the tempting first folds can still end well, from 0 to 1. */
