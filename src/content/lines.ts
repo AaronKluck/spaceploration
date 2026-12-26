@@ -107,7 +107,7 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
   jupiter: line('hangar-jupiter', 'Next stop, Jupiter! The Sun looks tiny out there, so its light is weak. How can we help our ion engine?'),
-  uranus: line('hangar-uranus', 'Uranus is so far away that a real robot needed more than eight years! What could take us that far?'),
+  uranus: line('hangar-uranus', 'A robot needed more than eight years to get to Uranus! What could take us there?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
   // https://science.nasa.gov/mission/messenger/
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
