@@ -1,6 +1,6 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
 import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
-import { FUEL_STOP, MELT_PROBE } from '../content/place'
+import { BIG_DISH, FUEL_STOP, MELT_PROBE } from '../content/place'
 import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
@@ -16,6 +16,7 @@ import { sceneIn } from '../world/sky'
 import { Belt } from './belt'
 import { BODIES, bodyModel, EARTH_REAL, MOON_DISTANCE, type Body, type BodyId } from './bodies'
 import { cloudBalloon } from './cloudBalloon'
+import { giantDish } from './farRobots'
 import { fuelStop } from './fuelStop'
 import { canVisit, finished, isPlace, missing, nextPlaces, startFor } from './goals'
 import { meltProbe } from './meltProbe'
@@ -88,6 +89,8 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   if (save.earned.includes(FUEL_STOP)) find('ceres').ball.add(fuelStop())
   if (save.earned.includes(MELT_PROBE)) find('europa').group.add(meltProbe())
   if (finished('venus')) find('venus').ball.add(cloudBalloon())
+  const hasDish = save.earned.includes(BIG_DISH)
+  if (hasDish) find('earth').group.add(giantDish())
   if (finished('mercury')) find('mercury').group.add(sunShield())
 
   /** What he is looking at up close: a planet with its moons, or the asteroid belt. */
@@ -131,7 +134,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     view = ui.dataset.view = next
     play('tap')
     if (next === 'easy') quiet()
-    else say(next === 'close' ? closeLine() : MAP_LINES[next])
+    else say(next === 'close' ? closeLine() : next === 'real' && hasDish ? MAP_LINES.robots : MAP_LINES[next])
   }
 
   function lookCloser(at: Cluster): void {
@@ -156,6 +159,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (!isPlace(id)) {
       play('tap')
       if (id === 'sun' && save.earned.includes('sunShield')) return say(MAP_LINES.parker)
+      if (id === 'earth' && hasDish) return say(MAP_LINES.dish)
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
     }
     if (view === 'easy' && save.visited.includes(id) && membersOf(id).length) return lookCloser(id)
@@ -202,7 +206,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function whereNext(): Line[] {
     if (view === 'close') return [closeLine()]
-    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [PART_INFO.slingshot.about]
+    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [hasDish ? MAP_LINES.dish : PART_INFO.slingshot.about]
   }
 
   function goalLine(id: PlaceId): Line | undefined {
@@ -303,7 +307,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     realMap.place(camera, distance < 1, dt)
     if (view !== 'real' || !realMap.atEnd || toldEnd) return
     toldEnd = true
-    say(MAP_LINES.nextStar)
+    say(hasDish ? MAP_LINES.farther : MAP_LINES.nextStar)
   }
 
   function placePins(isReal: boolean): void {

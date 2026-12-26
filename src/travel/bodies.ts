@@ -1,8 +1,12 @@
 import { DoubleSide, Group, MeshStandardMaterial, Object3D, RingGeometry, Vector3 } from 'three'
 import { isMoon, places, type PlaceId } from '../content/places'
+import type { Line } from '../narration/narrator'
 import { paint, solid } from '../world/paint'
 import { mysteryBall, planet } from '../world/planets'
+import { plutoMoonAt } from '../world/pluto/moons'
+import { HEART } from '../world/pluto/pluto'
 import { boulder } from '../world/terrain'
+import { latLon } from '../world/worlds'
 
 export type BodyId = 'sun' | 'earth' | 'belt' | PlaceId | 'saturn'
 
@@ -41,7 +45,7 @@ export interface Body {
 }
 
 /** Planets go around the Sun, so any `angle` is right at some time. Zero is straight across the screen. */
-const fromSun = (au: number, angle = 0): Vector3 =>
+export const fromSun = (au: number, angle = 0): Vector3 =>
   new Vector3(SUN_X + AU * au * Math.cos(angle), 0, -AU * au * Math.sin(angle))
 
 /** The far planets are all near the middle of the picture, so that he can slide straight out to them. */
@@ -66,6 +70,7 @@ export const BODIES: Body[] = [
   { id: 'io', name: places.io.name, secret: false, easy: new Vector3(5.2, 1.3, -1.6), easySize: 0.47, real: besideJupiter(421_800), realSize: real(1822), turn: 2.4, spin: 0 },
   { id: 'ganymede', name: places.ganymede.name, secret: false, easy: new Vector3(10.2, 3.6, -1.6), easySize: 0.66, real: besideJupiter(1_070_400), realSize: real(2631), turn: -1.1, spin: 0 },
   { id: 'callisto', name: places.callisto.name, secret: false, easy: new Vector3(10.3, 1.2, -1.6), easySize: 0.6, real: besideJupiter(1_882_700), realSize: real(2410), turn: -0.6, spin: 0 },
+  { id: 'pluto', name: places.pluto.name, secret: false, easy: new Vector3(8.5, -2.4, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
   { id: 'saturn', name: 'Saturn', secret: true, easy: new Vector3(10.2, -0.9, -5), easySize: 1.05, real: fromSun(SATURN_AU, -0.05), realSize: real(58_232), turn: 0, spin: 0 },
 ]
 
@@ -75,6 +80,8 @@ export interface RealWorld {
   name: string
   time?: string
   at: Vector3
+  /** What he hears when he taps it. */
+  hello?: Line
 }
 
 const TIMES: Partial<Record<BodyId, string>> = {
@@ -87,15 +94,15 @@ const TIMES: Partial<Record<BodyId, string>> = {
   mercury: 'More than 6 years',
   // Cassini: https://science.nasa.gov/mission/cassini/
   saturn: 'Almost 7 years',
+  // https://science.nasa.gov/mission/new-horizons/
+  pluto: '9 and a half years',
 }
 
-/** Too far for the easy map. Their robots were Voyager 2 and New Horizons. */
+/** Too far for the easy map. Their robot was Voyager 2. */
 const FAR_WORLDS: RealWorld[] = [
   // https://science.nasa.gov/mission/voyager/
   { id: 'uranus', name: 'Uranus', time: 'More than 8 years', at: fromSun(URANUS_AU, 0.02) },
   { id: 'neptune', name: 'Neptune', time: '12 years', at: fromSun(NEPTUNE_AU, -0.012) },
-  // https://science.nasa.gov/mission/new-horizons/
-  { id: 'pluto', name: 'Pluto', time: '9 and a half years', at: fromSun(PLUTO_AU, 0.01) },
 ]
 
 /** Moons are left out, because they are too close to their planets. Ours shows up when he zooms in on Earth. */
@@ -107,7 +114,20 @@ export const REAL_WORLDS: RealWorld[] = [
 /** The 3D model for a body, plus the part that spins. */
 export function bodyModel(id: BodyId): { group: Group; ball: Object3D } {
   if (id === 'belt') return clump()
+  if (id === 'pluto') return withMoons(planet(id))
   return id === 'saturn' ? mystery() : planet(id)
+}
+
+/** All five moons of Pluto, much closer than they really are. Charon turns with Pluto, over the side without the heart. */
+function withMoons({ group, ball }: { group: Group; ball: Object3D }): { group: Group; ball: Object3D } {
+  ball.add(plutoMoonAt('charon', latLon(0, HEART.lon + 180).multiplyScalar(1.95), 0.36))
+  group.add(
+    plutoMoonAt('styx', new Vector3(-1.75, 1.15, -0.4), 0.1),
+    plutoMoonAt('nix', new Vector3(-2.5, -0.75, 0.3), 0.14),
+    plutoMoonAt('kerberos', new Vector3(-3.1, 0.7, -0.3), 0.1),
+    plutoMoonAt('hydra', new Vector3(-0.6, 1.95, -0.5), 0.14),
+  )
+  return { group, ball }
 }
 
 /** A few asteroids close together, to stand for the whole belt. `x, y, z, size` for each. */

@@ -2,6 +2,7 @@ import { places, withGround, type PlaceId, type Sight } from '../content/places'
 import type { Screen } from '../core/engine'
 import { balloonScreen } from './balloon'
 import { digScreen } from './dig'
+import { flybyScreen } from './flyby'
 import { mirrorScreen } from './mirrors'
 import { nextStarAt } from './puzzleStars'
 import { roverScreen } from './rover'
@@ -22,6 +23,8 @@ export function puzzleScreen(id: PlaceId, stars = nextStarAt(id)): Screen {
       return balloonScreen(withGround(id), puzzle, stars)
     case 'mirrors':
       return mirrorScreen(withGround(id), puzzle, stars)
+    case 'flyby':
+      return flybyScreen(withGround(id), puzzle, stars)
     default:
       throw new Error(`${name} has no puzzle`)
   }

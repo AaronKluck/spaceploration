@@ -1,7 +1,7 @@
 import type { STAR_LINES } from '../content/lines'
 import type { PlaceId } from '../content/places'
 import { save, store, type Build } from '../save/save'
-import { totalMass, type Design } from './rules'
+import { isFuel, totalMass, type Design } from './rules'
 
 export const MOST_STARS = 3
 const EMPTY: Design = { stack: [], left: false, right: false, fins: false }
@@ -19,8 +19,11 @@ export function neatness(d: Design, neatest: Design): number {
 /** What to say when he gets there: which pieces were too heavy, or well done. */
 export function praise(d: Design, neatest: Design, won: number): keyof typeof STAR_LINES {
   if (neatness(d, neatest) === MOST_STARS) return won === MOST_STARS ? 'all' : 'again'
-  return d.left && !neatest.left ? 'boosters' : 'tanks'
+  if (d.left && !neatest.left) return 'boosters'
+  return tanksIn(d) > tanksIn(neatest) ? 'tanks' : 'pieces'
 }
+
+const tanksIn = ({ stack }: Design): number => stack.filter((part) => isFuel(part) || part === 'oxygen').length
 
 /** His rocket for this place, and the stars still lit. Each place keeps its own. */
 export function buildFor(id: PlaceId): Build {

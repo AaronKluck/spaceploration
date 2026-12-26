@@ -41,8 +41,10 @@ describe('the way through the solar system', () => {
     finish('vesta', 'ceres', 'mercury')
     expect(nextPlaces()).toEqual(['jupiter'])
     finish('jupiter')
-    expect(nextPlaces()).toEqual(['europa'])
+    expect(nextPlaces()).toEqual(['europa', 'pluto'])
     finish('europa')
+    expect(nextPlaces()).toEqual(['pluto'])
+    finish('pluto')
     expect(nextPlaces()).toEqual([])
   })
   it.each(ways)('opens each world only after the one before it, on the way $name', ({ way }) => {
@@ -93,8 +95,8 @@ describe('the way through the solar system', () => {
     save.landed.push('europa')
     save.earned.push(SLINGSHOT)
     expect(finished('jupiter')).toBe(true)
-    expect(nextPlaces()).toEqual(['europa'])
-    finish('europa')
+    expect(nextPlaces()).toEqual(['europa', 'pluto'])
+    finish('europa', 'pluto')
     expect(nextPlaces()).toEqual([])
   })
   it('still sends him to the slingshot if he goes to the moons first', () => {
@@ -107,6 +109,14 @@ describe('the way through the solar system', () => {
     // The map tells him the way back, from far away and up close.
     expect(BACK_LINES.jupiter?.text).toContain('Tap Jupiter')
     expect(CLOSE_LINES.jupiter?.text).toContain('Tap Jupiter')
+  })
+  it('swings around Jupiter to Pluto, with only pieces he has already earned', () => {
+    finish(...outward, ...inward)
+    expect(canVisit('pluto')).toBe(false)
+    finish('jupiter')
+    expect(canVisit('pluto')).toBe(true)
+    expect(startFor(places.pluto)).toBe('jupiter')
+    expect(notEarned('pluto')).toEqual([])
   })
   it('hops from Jupiter to its moons, but only after he has been to Jupiter', () => {
     const moons = membersOf('jupiter')
@@ -125,7 +135,7 @@ describe('the way through the solar system', () => {
     expect([mapAfter('ceres'), mapAfter('mars'), mapAfter('europa')]).toEqual([undefined, undefined, 'jupiter'])
   })
   it('gets farther each time, on the way out', () => {
-    const needs = [...outward, 'jupiter' as const].map((id) => places[id].need)
+    const needs = [...outward, 'jupiter' as const, 'pluto' as const].map((id) => places[id].need)
     expect(needs).toEqual([...needs].sort((a, b) => a - b))
   })
 })

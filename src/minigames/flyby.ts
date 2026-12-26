@@ -1,0 +1,269 @@
+import { MathUtils } from 'three'
+import { FLYBY_LINES } from '../content/lines'
+import type { FlybyRules, Place } from '../content/place'
+import { puzzleLines } from '../content/script'
+import { calm, later, type Screen } from '../core/engine'
+import { play } from '../core/sound'
+import { isShowing, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { save } from '../save/save'
+import { light } from '../world/paint'
+import { sceneIn } from '../world/sky'
+import { aimAt, troubleWith, type Wish } from './flybyBoard'
+import { FlybyCamera } from './flybyCamera'
+import { FlybyFlight, inFrontOf } from './flybyFlight'
+import { FlybyPanel } from './flybyPanel'
+import { canPoint, inPicture, shotsIn, type Shot } from './flybyPlan'
+import { FlybyRound, ROBOTS } from './flybyRules'
+import { FlybyStage } from './flybyStage'
+import { givePrize } from './prize'
+import { keepRun, runAt } from './puzzleStars'
+
+/** How far he slides his finger from one stop to the next, in pixels. */
+const SLIDE = 70
+
+/** Plan every picture of one flight past Pluto, and then watch the robot take them. More `stars` are harder. */
+export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Screen {
+  const flights = rules.levels[stars - 1]
+  const { id } = place
+  const { scene } = sceneIn('space', 180)
+  light(scene, 8).castShadow = false
+  const view = new FlybyCamera()
+  const stage = new FlybyStage(scene)
+  const panel = new FlybyPanel(place, stage.labels, { visit, ask, go: launch })
+
+  /** In a long run, he goes on where he left. */
+  const start = runAt(id, stars)
+  const round = new FlybyRound(flights, start, stars > 1)
+  /** The stop he looks at, and where the robot is shown. He can also slide it along. */
+  let now = 0
+  let shown = 0
+  let slide: number | undefined
+  let state: 'planning' | 'flying' | 'over' = 'planning'
+  let flight: FlybyFlight | undefined
+  /** What he has already heard in full. */
+  const heard = new Set<Line>()
+  begin()
+
+  /** New moons. */
+  function begin(): void {
+    now = shown = 0
+    stage.lay(round.board)
+    panel.showFlights(round.at, flights.length)
+    panel.showRobots(round.robots)
+    letHimPlan()
+  }
+
+  function letHimPlan(): void {
+    state = 'planning'
+    panel.lock(false)
+    arrange()
+  }
+
+  /** After something changed: shows the plan, and what the camera can see from here. */
+  function arrange(): void {
+    const { board, plan, bad, gift } = round
+    const got = plan.map((wish, stop) => (wish ? inPicture(board, wish, stop) : []))
+    // After a flight, what went wrong is missing again.
+    const planned = new Set(plan.flatMap((wish, stop) => (wish && !bad.has(stop) ? [wish, ...got[stop]] : [])))
+    stage.show(plan, now, bad)
+    panel.showWishes(board.wishes, planned)
+    panel.showRolls(round.filmLeft, board.film, board.stops)
+    panel.showFilm({ plan, now, got, bad, gift, faces: round.showsFaces ? facesFrom() : undefined })
+    panel.readyToGo(shotsIn(plan) > 0, planned.size === board.wishes.length)
+  }
+
+  const facesFrom = (): Wish[][] => round.plan.map((_, stop) => round.board.wishes.filter((wish) => !troubleWith(round.board, wish, stop)))
+
+  // ---------- Planning ----------
+
+  function visit(stop: number): void {
+    if (state !== 'planning') return
+    play('tap')
+    now = stop
+    arrange()
+  }
+
+  /** A tap on the list only shows which one it is. */
+  function ask(wish: Wish): void {
+    play('pop')
+    stage.hop(wish)
+  }
+
+  function aimAtWish(wish: Wish): void {
+    const { board, plan } = round
+    if (!board.wishes.includes(wish)) return refuse(FLYBY_LINES.notNeeded, wish)
+    if (plan[now] === wish) return change(undefined)
+    if (!plan[now] && !round.filmLeft) {
+      panel.refuseFilm()
+      return refuse(FLYBY_LINES.noFilm, wish)
+    }
+    change(wish)
+    // He may still try it. The flight shows what happens.
+    if (stars === 1 && !isLit(wish) && !isShowing(FLYBY_LINES.dark)) say(FLYBY_LINES.dark)
+  }
+
+  const isLit = (wish: Wish): boolean => !troubleWith(round.board, wish, now) && canPoint(round.board, round.plan, now, aimAt(round.board, wish, now))
+
+  function refuse(line: Line, wish: Wish): void {
+    play('thunk')
+    stage.hop(wish)
+    if (!isShowing(line)) say(line)
+  }
+
+  function change(wish: Wish | undefined): void {
+    play(wish ? 'snap' : 'tap')
+    round.aim(now, wish)
+    arrange()
+  }
+
+  // ---------- The flight ----------
+
+  function launch(): void {
+    if (state !== 'planning') return
+    if (!shotsIn(round.plan)) return refuseGo()
+    state = 'flying'
+    quiet()
+    play('go')
+    flight = new FlybyFlight(round.board, round.launch())
+    panel.showRobots(round.robots)
+    panel.startFlight(round.plan)
+    stage.hidePlan()
+  }
+
+  function refuseGo(): void {
+    play('thunk')
+    if (!isShowing(FLYBY_LINES.none)) say(FLYBY_LINES.none)
+  }
+
+  function fly(dt: number, robot: FlybyFlight): void {
+    const shot = robot.update(dt)
+    stage.aim = robot.aim
+    shown = robot.at
+    panel.passStop(Math.floor(shown + 0.02))
+    if (shot) snap(shot)
+    if (robot.over) land(robot.shots)
+  }
+
+  function snap(shot: Shot): void {
+    play(shot.trouble ? 'thunk' : 'sparkle')
+    stage.flash(shot.aimed, !shot.trouble)
+    panel.develop(shot, inFrontOf(round.board, shot))
+  }
+
+  function land(shots: Shot[]): void {
+    flight = undefined
+    if (round.finish(shots)) return win()
+    if (round.over) return lose()
+    const wrong = shots.find((shot) => shot.trouble)
+    now = wrong?.stop ?? now
+    letHimPlan()
+    remind(wrong?.trouble ? FLYBY_LINES[wrong.trouble] : FLYBY_LINES.missing, wrong ? FLYBY_LINES.again : FLYBY_LINES.missing)
+  }
+
+  function win(): void {
+    state = 'over'
+    stage.cheer()
+    play('fanfare')
+    panel.showFlights(round.at, flights.length)
+    if (round.won) return later(2200, celebrate)
+    // Not after the last one: if he leaves before the prize, that one is still waiting for him.
+    keepRun(id, stars, round.kept)
+    if (stars > 1 && round.at === flights.length - 1) say(FLYBY_LINES.last)
+    else remind(FLYBY_LINES.next, FLYBY_LINES.onward)
+    later(3000, () => {
+      round.next()
+      begin()
+      later(900, teachLevel)
+    })
+  }
+
+  function celebrate(): void {
+    panel.hideTools()
+    givePrize(panel.ui, place, rules, 'You got every picture!', stars)
+  }
+
+  /** He sees a plan that works, and then gets new moons. In a long run, he also goes back one flight. */
+  function lose(): void {
+    state = 'over'
+    keepRun(id, stars, round.kept)
+    play('whoops')
+    if (round.goesBackOne) say(FLYBY_LINES.backOne)
+    else remind(FLYBY_LINES.lost, FLYBY_LINES.lostShort)
+    later(1500, () => {
+      round.answer.forEach((wish, stop) => round.aim(stop, wish))
+      now = round.answer.findIndex(Boolean)
+      arrange()
+      panel.lock(true)
+    })
+    later(4200, () => panel.offerRetry(startOver))
+  }
+
+  function startOver(): void {
+    round.again()
+    begin()
+    if (round.gift !== undefined) say(FLYBY_LINES.glow)
+    else if (round.showsFaces) say(FLYBY_LINES.faces)
+  }
+
+  /** Says it in full once. After that, the short way will do. */
+  function remind(line: Line, short: Line): void {
+    say(heard.has(line) ? short : line)
+    heard.add(line)
+  }
+
+  // ---------- The first time ----------
+
+  function introduce(): void {
+    if (stars > 1) return say(stars === 2 ? FLYBY_LINES.heart : FLYBY_LINES.two)
+    say(puzzleLines(place)!.intro)
+    if (save.earned.includes(rules.reward)) return
+    const { how, stops, go: press } = FLYBY_LINES
+    let wait = speakingTime(rules.intro)
+    later(wait, () => teach(how))
+    later((wait += speakingTime(how.text) + 1500), () => teach(stops))
+    later(wait + speakingTime(stops.text) + 1500, () => teach(press))
+  }
+
+  /** Explains one thing, unless he already found out by himself. */
+  function teach(line: Line): void {
+    if (state === 'planning' && round.at === start && !round.showsFaces && round.robots === ROBOTS) say(line)
+  }
+
+  /** What is new in the next flights for one star. */
+  function teachLevel(): void {
+    if (stars === 1 && state === 'planning') say(round.at === 1 ? FLYBY_LINES.turn : FLYBY_LINES.all)
+  }
+  later(500, introduce)
+
+  return {
+    scene,
+    camera: view.camera,
+    ui: panel.ui,
+    tap(ray) {
+      if (state !== 'planning') return
+      const hit = stage.tapped(ray, view.camera)
+      if (!hit) return
+      if ('stop' in hit) visit(hit.stop)
+      else aimAtWish(hit.wish)
+    },
+    drag(dx) {
+      if (state !== 'planning') return
+      slide = MathUtils.clamp((slide ?? shown) + dx / SLIDE, 0, round.board.stops - 1)
+    },
+    drop() {
+      if (slide === undefined) return
+      now = Math.round(slide)
+      slide = undefined
+      arrange()
+    },
+    update(dt) {
+      if (flight) fly(dt, flight)
+      else if (slide !== undefined) shown = slide
+      else shown = calm.matches ? now : MathUtils.damp(shown, now, 9, dt)
+      stage.at = Math.abs(shown - now) < 0.003 && !flight ? now : shown
+      stage.update(dt, view.camera)
+    },
+    resize: () => view.fit(panel.room.getBoundingClientRect()),
+    dispose: quiet,
+  }
+}

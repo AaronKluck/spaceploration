@@ -6,6 +6,8 @@ import { europa } from './jupiter/europa'
 import { ganymede } from './jupiter/ganymede'
 import { io } from './jupiter/io'
 import { jupiter } from './jupiter/jupiter'
+import { charon } from './pluto/charon'
+import { pluto } from './pluto/pluto'
 
 export { latLon } from './features'
 export type { Storm } from './features'
@@ -44,6 +46,8 @@ export type WorldId =
   | 'io'
   | 'ganymede'
   | 'callisto'
+  | 'pluto'
+  | 'charon'
 
 // ---------- Sun ----------
 
@@ -510,6 +514,8 @@ export const worlds: Record<WorldId, World> = {
   io,
   ganymede,
   callisto,
+  pluto,
+  charon,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */

@@ -679,6 +679,14 @@ body.dragging * {
   height: 100%;
 }
 
+/* He can tap the robots past Pluto. */
+.real-circle.robot {
+  min-height: 0;
+  padding: 0;
+  border-color: #ffd23e;
+  pointer-events: auto;
+}
+
 /* Up close, Earth and the Moon are really there. The circles only point at them. */
 .near-earth .real-circle {
   width: 26px;
@@ -2069,6 +2077,10 @@ body:has(.rover .remote:not([hidden])) #bubble {
 
 .reward[data-reward='iceRadar'] img {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 54h100v42H0z' fill='%23b9d9ea'/%3E%3Cpath d='M0 78h100v18H0z' fill='%232f7de1'/%3E%3Crect x='32' y='16' width='36' height='22' rx='5' fill='%23f59a00'/%3E%3Cpath d='M50 38v10M32 27H8M68 27h24' stroke='%233a3f4a' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M38 56q12 10 24 0M31 63q19 16 38 0M24 70q26 22 52 0' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.reward[data-reward='bigDish'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 88q50-12 100 0v12H0z' fill='%2349905a'/%3E%3Cpath d='M36 90l10-34h12l10 34z' fill='%239aa3b5'/%3E%3Cpath d='M14 26a40 40 0 0 0 58 42z' fill='%23d3dae6'/%3E%3Cellipse cx='43' cy='47' rx='36' ry='11' transform='rotate(36 43 47)' fill='%23fff'/%3E%3Cpath d='M22 32l40-10M66 62l-4-40M43 47l19-25' stroke='%239aa3b5' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='62' cy='22' r='6' fill='%23d0220f'/%3E%3Cpath d='M74 10q8 4 9 14M80 2q14 7 15 23' fill='none' stroke='%23ffd54f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .reward[data-reward='moonBase'] img {

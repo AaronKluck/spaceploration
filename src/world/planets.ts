@@ -36,12 +36,15 @@ const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   earth: { color: '#5db4ff', strength: 0.95 },
   mars: { color: '#ffb083', strength: 0.55 },
   venus: { color: '#ffd890', strength: 0.7 },
+  // Very thin, but blue: https://www.nasa.gov/missions/new-horizons-finds-blue-skies-and-water-ice-on-pluto/
+  pluto: { color: '#6fb1ff', strength: 0.4 },
 }
 
 /** How bumpy the ground is, and how ragged the edges of things are, when a world is not as rocky as the rest. */
 const SMOOTH: Partial<Record<WorldId, { rough: number; wander: number; grain: number }>> = {
   europa: { rough: 0.05, wander: 0.009, grain: 0.35 },
   io: { rough: 0.45, wander: 0.03, grain: 0.7 },
+  pluto: { rough: 0.55, wander: 0.022, grain: 0.7 },
 }
 
 interface Map2D {

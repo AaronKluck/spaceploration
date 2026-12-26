@@ -1,7 +1,12 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
+import { BIG_DISH } from '../content/place'
 import { el, icon } from '../core/dom'
+import { play } from '../core/sound'
+import { say, type Line } from '../narration/narrator'
+import { save } from '../save/save'
 import { AU, REAL_WORLDS, SUN_X, type RealWorld } from './bodies'
 import { closeUps } from './closeUps'
+import { FAR_ROBOTS, robotPictures } from './farRobots'
 import { spread, type Box, type Spot } from './spread'
 
 /** Space on the left of the Sun when the map opens, and how far past the last world it goes. */
@@ -27,7 +32,7 @@ interface Label {
   offset: Spot | null
 }
 
-/** The part of the real map he can slide along, from the Sun to past Pluto, with a name and a line for every world. */
+/** The part of the real map he can slide along, from the Sun to past Pluto, or to the farthest robot his dish can hear, with a name and a line for every world. */
 export class RealMap {
   readonly ui: HTMLElement
   /** The middle of the screen, along the map. */
@@ -38,10 +43,12 @@ export class RealMap {
   private movedAt = 0
   /** How much of the map fits across the screen. */
   private width = 1
-  private readonly end = Math.max(...REAL_WORLDS.map(({ at }) => at.x)) + PAST_THE_END
+  private readonly robots = save.earned.includes(BIG_DISH) ? FAR_ROBOTS : []
+  private readonly worlds = [...REAL_WORLDS, ...this.robots]
+  private readonly end = Math.max(...this.worlds.map(({ at }) => at.x)) + PAST_THE_END
   private readonly lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-  private readonly pictures = closeUps(REAL_WORLDS.map(({ id }) => id))
-  private readonly labels = REAL_WORLDS.map((world) => this.label(world))
+  private readonly pictures = new Map([...closeUps(REAL_WORLDS.map(({ id }) => id)), ...(this.robots.length ? robotPictures() : [])])
+  private readonly labels = this.worlds.map((world) => this.label(world))
   private readonly back = arrow('back', 'Closer to the Sun', () => this.jump(-1))
   private readonly on = arrow('on', 'Farther out', () => this.jump(1))
   private readonly spot = new Vector3()
@@ -80,7 +87,7 @@ export class RealMap {
 
   /** Goes to the next world, or to the one before. */
   private jump(way: 1 | -1): void {
-    const stops = [this.start, ...REAL_WORLDS.map(({ at }) => at.x), this.end].map((x) => this.keepOn(x))
+    const stops = [this.start, ...this.worlds.map(({ at }) => at.x), this.end].map((x) => this.keepOn(x))
     const ahead = stops.filter((x) => (x - this.to) * way > this.width / 8).sort((a, b) => (a - b) * way)
     this.to = ahead[0] ?? this.to
   }
@@ -131,9 +138,17 @@ export class RealMap {
     const picture = el('img')
     picture.src = this.pictures.get(world.id)!
     picture.alt = ''
-    const circle = el('i', { class: 'real-circle' }, picture)
+    const { hello } = world
+    const circle = hello ? el('button', { class: 'real-circle robot', label: world.name, onclick: () => greet(circle, hello) }, picture) : el('i', { class: 'real-circle' }, picture)
     return { world, circle, name, line, offset: null }
   }
+}
+
+/** A robot answers him. */
+function greet(circle: HTMLElement, hello: Line): void {
+  play('robot')
+  say(hello)
+  circle.animate([{ boxShadow: '0 0 0 0 #ffd23e' }, { boxShadow: '0 0 0 34px #ffd23e00' }], { duration: 700, iterations: 2 })
 }
 
 function connect(label: Label, circle: Spot, name: Spot, dt: number): void {

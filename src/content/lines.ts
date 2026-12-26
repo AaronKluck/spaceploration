@@ -5,7 +5,7 @@ import type { PlaceId, RocketGoal } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
+type KeepsakeKind = 'fuelStop' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase' | 'bigDish'
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
@@ -43,6 +43,7 @@ export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Li
   sulfurBricks: { name: 'Sulfur bricks' },
   iceRadar: { name: 'Ice radar' },
   moonBase: { name: 'Moon base' },
+  bigDish: { name: 'Giant space dish' },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -73,6 +74,7 @@ export const STAR_LINES = {
   all: line('stars-all', 'Wow, three stars! You didn’t waste a single piece!'),
   boosters: line('stars-boosters', 'We made it! But boosters are heavy. Can you get here without them, for more stars?'),
   tanks: line('stars-tanks', 'We made it! But all those tanks are heavy. Can you use fewer, for more stars?'),
+  pieces: line('stars-pieces', 'We made it! But we did not need every piece. Can you leave something out, for more stars?'),
   again: line('stars-again', 'We made it, and nothing was wasted! Fly it again to win all the stars!'),
 } satisfies Record<string, Line>
 
@@ -86,6 +88,7 @@ export const SHORT_LINES: Record<RocketGoal, Line> = {
   vesta: line('short-vesta', 'So close! Which fuel should burn first? And do we need more push?'),
   ceres: line('short-ceres', 'So close! Did you use the ion engine? It works best up in space.'),
   jupiter: line('short-jupiter', 'So close! Do we need more fuel, or better fuel?'),
+  pluto: line('short-pluto', 'So close! The ion engine ran out of gas. What could keep us going?'),
   venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
   mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
@@ -96,6 +99,8 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
   jupiter: line('hangar-jupiter', 'Next stop, Jupiter! The Sun looks tiny out there, so its light is weak. How can we help our ion engine?'),
+  // https://science.nasa.gov/mission/new-horizons/
+  pluto: line('hangar-pluto', 'Pluto is super far away! Even a really fast robot needed more than nine years. How can we keep going for so long?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
   // https://science.nasa.gov/mission/messenger/
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
@@ -109,6 +114,7 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!'),
   jupiter: line('map-jupiter-open', 'You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!'),
   europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap Jupiter to find it!'),
+  pluto: line('map-pluto-open', 'We can fly all the way to Pluto now! It is tiny, and it has a giant heart. Tap Pluto!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
 }
@@ -139,6 +145,7 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   io: MOON_LOCKED,
   ganymede: MOON_LOCKED,
   callisto: MOON_LOCKED,
+  pluto: line('map-pluto-locked', 'Pluto is super, super far away! Learn the gravity slingshot at Jupiter first.'),
   venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
   mercury: line('map-mercury-locked', 'It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.'),
 }
@@ -163,7 +170,20 @@ export const MAP_LINES = {
   nextStar: line('map-next-star', 'Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.'),
   moons: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
   belt: line('map-belt', 'Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?'),
+  dish: line('map-dish', 'That is your giant dish on Earth! It can hear robots far past Pluto. Tap “Show the real size”, and find them!'),
+  robots: line('map-robots', 'Your giant dish can hear three robots, way out past Pluto! Slide the map to find them, and tap them to say hello.'),
+  farther: line('map-farther', 'Nothing we ever made has gone farther than this! But your giant dish can listen even farther. Hmm, what else is out there?'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
+} satisfies Record<string, Line>
+
+/** What the robots past Pluto say when he taps them. */
+export const ROBOT_LINES = {
+  // https://science.nasa.gov/missions/new-horizons/nasas-new-horizons-spacecraft-wakes-from-hibernation-in-good-health/
+  newHorizons: line('robot-new-horizons', 'Beep, beep! That is New Horizons! It took the real pictures of Pluto, and then it just kept on flying.'),
+  // https://science.nasa.gov/mission/voyager/
+  voyager2: line('robot-voyager-2', 'Beep, beep! That is Voyager Two! It is the only robot that ever visited Uranus and Neptune.'),
+  // https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/
+  voyager1: line('robot-voyager-1', 'Beep, beep! That is Voyager One, the farthest robot of all! Its radio whisper takes a whole day to get here.'),
 } satisfies Record<string, Line>
 
 /** The photo mission: finding things on a globe. */
@@ -325,4 +345,33 @@ export const BALLOON_LINES = {
   planned: line('balloon-planned', 'Engineers once had a plan to drop little robots from a balloon here. Nobody has done it yet!'),
   landed: line('balloon-landed', 'What a perfect landing!'),
   astray: line('balloon-astray', 'Oops! The little robot landed in the wrong place. Look where the dots go before you drop it!'),
+} satisfies Record<string, Line>
+
+/** Planning the pictures of one flight past Pluto. New Horizons really had to turn its whole body to aim its cameras. */
+export const FLYBY_LINES = {
+  how: line('flyby-how', 'Slide your finger to fly ahead, and see where the moons will be. Tap a moon to plan a picture of it!'),
+  stops: line('flyby-stops', 'One picture at each stop. The moon must be in the light. Pluto can hide it!'),
+  go: line('flyby-go', 'Do you have a plan for every picture? Then press Go!'),
+  turn: line('flyby-turn', 'Now it gets tricky! The robot turns slowly. See how the light gets wider? That is how far it can turn!'),
+  all: line('flyby-all', 'Now all five moons! Which one can wait, and which one is about to hide?'),
+  heart: line('flyby-heart', 'Now get a picture of the heart, too! Pluto turns, so the heart has to look at the robot.'),
+  two: line('flyby-two', 'Uh-oh, there is not enough film! Two moons have to fit in one picture. When do they line up?'),
+  dark: line('flyby-dark', 'Hmm, that one is in the dark. Can the robot see it from here?'),
+  noFilm: line('flyby-no-film', 'No more film! Tap a planned picture again to take it out.'),
+  notNeeded: line('flyby-not-needed', 'We do not need a picture of that one this time.'),
+  none: line('flyby-none', 'First, plan a picture! Tap a moon in the light.'),
+  blurry: line('flyby-blurry', 'Whoops, blurry! The robot was still turning. Can you give it more time?'),
+  hidden: line('flyby-hidden', 'Peekaboo! Something big was in the way. Can you catch the moon before it hides?'),
+  far: line('flyby-far', 'It is only a tiny dot! That was too far away.'),
+  turned: line('flyby-turned', 'That is the back of Pluto! Wait until the heart looks at the robot.'),
+  missing: line('flyby-missing', 'Nice pictures! But something is still missing. Can you fit it in?'),
+  again: line('flyby-again', 'Not yet! Look for the red picture.'),
+  next: line('flyby-next', 'Wow, what great pictures! Here comes a trickier one!'),
+  onward: line('flyby-onward', 'Great pictures! On to the next one!'),
+  last: line('flyby-last', 'Only one flight left, and it is the trickiest!'),
+  lost: line('flyby-lost', 'Oh no, that was our last robot! Look, this plan works. Now try with new moons!'),
+  lostShort: line('flyby-lost-short', 'That was our last robot! Look, this plan works.'),
+  backOne: line('flyby-back-one', 'That was our last robot! Look, this plan works. Now we go back one flight.'),
+  faces: line('flyby-faces', 'Now the little dots show who the robot can see from each stop!'),
+  glow: line('flyby-glow', 'One picture is already planned for you. Can you find the others?'),
 } satisfies Record<string, Line>

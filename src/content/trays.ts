@@ -41,6 +41,12 @@ export const missions: Record<RocketGoal, Mission> = {
     answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'cabin']), wings: true },
     idea: idea('jupiter', 'It is dim out there! Giant solar wings catch enough light for the ion engine. Then lift it with the very best fuel.'),
   },
+  // Only until the merge, because the fusion engine is not here yet. See the hand-over note for the tray that comes after that.
+  pluto: {
+    tray: { engine: 1, iceFuel: 1, oxygen: 1, separator: 3, ionEngine: 3, solarWings: 1, fins: 1, cabin: 1 },
+    answer: { ...rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'ionEngine', 'separator', 'ionEngine', 'cabin']), wings: true },
+    idea: idea('pluto', 'When one ion engine runs out of gas, drop it, and light the next one! But do we need all of them?'),
+  },
   venus: {
     tray: { engine: 2, fuel: 1, iceFuel: 2, oxygen: 3, booster: 2, fins: 1, cabin: 1 },
     answer: rocket(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin']),

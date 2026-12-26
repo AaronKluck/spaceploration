@@ -42,6 +42,8 @@ prepareInSpareTime([
   () => preparePlanet('io'),
   () => preparePlanet('ganymede'),
   () => preparePlanet('callisto'),
+  () => preparePlanet('pluto'),
+  () => preparePlanet('charon'),
   launchSite,
   () => thumbnail('engine'),
   () => sceneIn('day', 1),

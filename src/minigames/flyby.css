@@ -1,0 +1,372 @@
+/* The flyby puzzle at Pluto. The panel has the same frame as the rover's remote control. */
+
+.flyby {
+  --remote: 396px;
+  --found: #ff8fbd;
+}
+
+.flyby-room {
+  position: absolute;
+  inset: 96px calc(var(--remote) + 1.5 * var(--edge)) 16px 10px;
+  pointer-events: none;
+}
+
+.flyby .moon-names i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+  color: #cfc6f2;
+  text-shadow:
+    0 1px 3px #120a30,
+    0 0 6px #120a30;
+  opacity: 0.45;
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.flyby .moon-names i.wanted {
+  color: #fff;
+  opacity: 1;
+}
+
+.flyby .robots,
+.flyby .rolls {
+  display: flex;
+  gap: 5px;
+}
+
+.flyby .robots svg,
+.flyby .rolls svg {
+  width: 32px;
+  height: 32px;
+  fill: #f0a92e;
+  stroke: #7a5208;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.flyby .robots path + path {
+  fill: #fff;
+}
+
+.flyby .rolls svg {
+  width: 30px;
+  height: 30px;
+  fill: #5b4d86;
+  stroke: none;
+}
+
+.flyby .rolls circle {
+  fill: #fff;
+}
+
+.flyby svg.used {
+  opacity: 0.22;
+  filter: grayscale(1);
+}
+
+.flyby .rolls.no {
+  animation: no 0.3s 3;
+}
+
+.flyby .meters .found-count i.now {
+  --part: 0%;
+}
+
+/* ---------- The pictures he needs ---------- */
+
+.flyby .wishes {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.flyby .wish {
+  position: relative;
+  display: grid;
+  flex: 0 1 62px;
+  gap: 1px;
+  justify-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0 2px;
+  font-size: 13px;
+  line-height: 1.2;
+  background: none;
+  box-shadow: none;
+  border-radius: 14px;
+}
+
+.flyby .wish img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #b3a78c;
+}
+
+.flyby .wish.got img {
+  border-color: #1c8a49;
+}
+
+.flyby .remote .wish .line-icon {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  background: #1c8a49;
+  border-radius: 50%;
+  stroke-width: 4;
+}
+
+/* ---------- The film: one picture for each stop ---------- */
+
+.flyby .film {
+  display: grid;
+  grid-template-columns: repeat(var(--stops), minmax(0, 62px));
+  gap: 5px;
+  justify-content: center;
+  padding: 10px 8px;
+  background: #2b1d57;
+  border-radius: 14px;
+}
+
+.flyby .frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 1;
+  color: #b9add9;
+  background: #47387f;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.flyby .frame.now {
+  color: #fff;
+  background: #6a57b4;
+  outline: 4px solid var(--go);
+}
+
+.flyby .frame.bad {
+  outline: 4px solid #ff5a4a;
+}
+
+.flyby .frame.gift {
+  outline: 4px dashed #8dffb0;
+}
+
+.flyby .frame.good {
+  outline: 4px solid #4fce74;
+}
+
+.flyby .photo {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #140c36;
+}
+
+.flyby .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flyby .photo.of-2,
+.flyby .photo.of-3 {
+  position: relative;
+  display: block;
+}
+
+.flyby .photo.of-2 img,
+.flyby .photo.of-3 img {
+  position: absolute;
+  width: 62%;
+  height: 62%;
+  mix-blend-mode: lighten;
+}
+
+.flyby .photo.of-2 img:nth-child(2),
+.flyby .photo.of-3 img:nth-child(2) {
+  right: 0;
+  bottom: 0;
+}
+
+.flyby .photo.of-3 img:nth-child(3) {
+  right: 0;
+  top: 0;
+}
+
+.flyby .snapped {
+  animation: develop 0.5s ease-out;
+}
+
+@keyframes develop {
+  from {
+    background: #fff;
+    filter: brightness(6);
+    transform: scale(1.5);
+  }
+}
+
+/* The robot was still turning. */
+.flyby .frame.blurry img {
+  filter: blur(3px);
+  transform: scaleX(2.6);
+}
+
+/* Something big stood in front. */
+.flyby .frame.hidden img {
+  transform: scale(2.2) translate(14%, 12%);
+}
+
+.flyby .frame.far img {
+  transform: scale(0.2);
+}
+
+.flyby .faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.flyby .faces img {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+
+.flyby .last-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.flyby .last-row .send {
+  flex: 1;
+  min-height: 66px;
+  font-size: 28px;
+}
+
+.flyby .last-row .send.wait {
+  opacity: 0.5;
+}
+
+.flyby .last-row .send.glow {
+  outline: 6px solid #fff;
+  animation: glow-go 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes glow-go {
+  to {
+    outline-color: var(--go);
+    transform: scale(1.03);
+  }
+}
+
+.flyby .driving .send,
+.flyby .driving .wishes {
+  opacity: 0.4;
+}
+
+body:has(.flyby .remote:not([hidden])) #bubble {
+  left: calc((100vw - 396px - var(--edge)) / 2);
+  max-width: calc(100vw - 396px - 200px);
+}
+
+/* A phone held sideways: the panel stands beside the sound button. */
+@media (max-height: 560px) {
+  .flyby {
+    --remote: 330px;
+  }
+
+  .flyby-room {
+    inset: 62px calc(var(--remote) + 84px + var(--edge)) 2px 6px;
+  }
+
+  .flyby .remote {
+    gap: 8px;
+    padding: 10px 12px 14px;
+  }
+
+  .flyby .film {
+    padding: 7px 6px;
+  }
+
+  .flyby .wish {
+    flex-basis: 50px;
+    font-size: 12px;
+  }
+
+  .flyby .last-row .send {
+    min-height: 52px;
+    padding: 4px 20px 7px;
+    font-size: 23px;
+  }
+
+  .flyby .faces {
+    display: none;
+  }
+
+  .flyby .moon-names i {
+    font-size: 12px;
+  }
+
+  body:has(.flyby .remote:not([hidden])) #bubble {
+    top: 12px;
+    left: calc((100vw - 400px - var(--edge)) / 2 + 36px);
+    width: calc(100vw - 400px - var(--edge) - 100px);
+    max-width: none;
+    padding: 7px 14px 9px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+
+/* A phone held upright: the panel goes below the moons. */
+@media (max-aspect-ratio: 1) {
+  .flyby {
+    --remote: calc(100vw - 20px);
+  }
+
+  .flyby-room {
+    inset: 168px 4px 318px;
+  }
+
+  .flyby .remote {
+    right: 10px;
+    bottom: 12px;
+    gap: 11px;
+    padding: 13px 13px 19px;
+  }
+
+  .flyby .moon-names i {
+    font-size: 13px;
+  }
+
+  .flyby .last-row .send {
+    min-height: 56px;
+    padding-block: 5px 9px;
+  }
+
+  body:has(.flyby .remote:not([hidden])) #bubble {
+    left: 50%;
+    max-width: calc(100vw - 32px);
+  }
+}

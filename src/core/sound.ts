@@ -61,6 +61,7 @@ const effects = {
   pop: () => tone(300, 700, 0, 0.1, 'sine', 0.5),
   tap: () => tone(520, 640, 0, 0.07, 'sine', 0.35),
   beep: () => tone(440, 440, 0, 0.18, 'triangle', 0.5),
+  robot: () => [660, 990, 660, 1320].forEach((f, i) => tone(f, f, i * 0.13, 0.1, 'square', 0.12)),
   go: () => tone(880, 880, 0, 0.4, 'triangle', 0.5),
   boom: () => {
     hiss(1.3, 1800, 60, 1)

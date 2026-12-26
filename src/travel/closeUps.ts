@@ -15,16 +15,25 @@ const SIZE = 168
 
 type Pictured = WorldId | FarWorldId
 
-const FAR_AWAY: readonly string[] = ['saturn', 'uranus', 'neptune', 'pluto'] satisfies FarWorldId[]
+const FAR_AWAY: readonly string[] = ['saturn', 'uranus', 'neptune'] satisfies FarWorldId[]
 const isFar = (id: Pictured): id is FarWorldId => FAR_AWAY.includes(id)
 
 /**
  * A zoomed-in picture of every world on the real map, by id. Uses the game's own renderer, because the worlds' skins
  * only work there. Call it while the screen is dark, since it draws over whatever is showing.
  */
-export const closeUps = (ids: string[]): Map<string, string> => once('close-ups', () => photograph(ids as Pictured[]))
+export const closeUps = (ids: string[]): Map<string, string> =>
+  once('close-ups', () => portraits((ids as Pictured[]).map((id) => ({ id, model: () => modelOf(id), back: BACK[id] }))))
 
-function photograph(ids: Pictured[]): Map<string, string> {
+interface Subject {
+  id: string
+  model: () => Object3D
+  /** How far back the camera is. */
+  back?: number
+}
+
+/** Takes one picture of each model. `closeUps` says when it is safe to call this. */
+export function portraits(subjects: Subject[]): Map<string, string> {
   const before = { size: renderer.getSize(new Vector2()), ratio: renderer.getPixelRatio() }
   renderer.setPixelRatio(1)
   renderer.setSize(SIZE * 2, SIZE * 2, false)
@@ -35,16 +44,16 @@ function photograph(ids: Pictured[]): Map<string, string> {
   const shade = new DirectionalLight('#8f86e0', 0.5)
   shade.position.set(5, -2, 6)
   scene.add(sun, shade)
-  const pictures = new Map(ids.map((id) => [id as string, picture(scene, id)]))
+  const pictures = new Map(subjects.map((subject) => [subject.id, picture(scene, subject)]))
   renderer.setPixelRatio(before.ratio)
   renderer.setSize(before.size.x, before.size.y, false)
   return pictures
 }
 
-function picture(scene: Scene, id: Pictured): string {
-  const model = modelOf(id)
+function picture(scene: Scene, { model: make, back = USUAL_BACK }: Subject): string {
+  const model = make()
   const camera = new PerspectiveCamera(24, 1, 0.1, 50)
-  camera.position.z = BACK[id] ?? USUAL_BACK
+  camera.position.z = back
   scene.add(model)
   renderer.render(scene, camera)
   model.removeFromParent()

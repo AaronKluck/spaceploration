@@ -2,7 +2,7 @@ import { Color, DoubleSide, Group, Mesh, MeshPhysicalMaterial, RingGeometry, Sha
 import { edit, NOISE } from './shading'
 
 /** Simple models of worlds he cannot visit yet, for small pictures. Bigger ones need more detail. */
-export type FarWorldId = 'saturn' | 'uranus' | 'neptune' | 'pluto'
+export type FarWorldId = 'saturn' | 'uranus' | 'neptune'
 
 interface FarWorld {
   tilt: number
@@ -31,17 +31,6 @@ const FAR_WORLDS: Record<FarWorldId, FarWorld> = {
     look: `
       c = mix(${glsl('#78b4dc')}, ${glsl('#b4dcee')}, noise(vec3(d.y * 7.0, 2.0, 4.0)));
       c = mix(c, ${glsl('#4c86b8')}, 0.7 * (1.0 - smoothstep(0.6, 1.0, length((d.xy - vec2(-0.25, -0.3)) / vec2(0.3, 0.15)))));`,
-  },
-  // The bright heart is a huge field of ice, and its left half is the brightest: https://science.nasa.gov/dwarf-planets/pluto/facts/
-  pluto: {
-    tilt: 0,
-    look: `
-      float rough = fbm(d * 6.0) - 0.5;
-      c = mix(${glsl('#a5835f')}, ${glsl('#dcc6a5')}, smoothstep(-0.25, 0.45, d.y + rough));
-      c = mix(c, ${glsl('#4b2e20')}, (1.0 - smoothstep(0.1, 0.3, abs(d.y + 0.2 + rough * 0.4))) * smoothstep(0.1, -0.35, d.x));
-      vec2 h = (d.xy - vec2(0.16, -0.06) + (vec2(fbm(d * 9.0), fbm(d * 9.0 + 7.0)) - 0.5) * 0.3) / 0.42;
-      float heart = pow(dot(h, h) - 1.0, 3.0) - h.x * h.x * h.y * h.y * h.y;
-      if (d.z > 0.0) c = mix(c, ${glsl('#fff4e2')}, (1.0 - smoothstep(-0.05, 0.08, heart)) * mix(0.95, 0.6, smoothstep(0.1, 0.35, d.x)));`,
   },
 }
 
