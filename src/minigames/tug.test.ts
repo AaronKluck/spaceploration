@@ -80,6 +80,16 @@ describe('one run', () => {
     expect(round.ring).toBeGreaterThan(ring)
   })
 
+  it('gives fewer looks on some maps, again after a loss', () => {
+    const round = new TugRound([{ tugs: 2, looks: 2 }], 0, sameEveryTime())
+    round.look(nowhere(round))
+    expect(round.lost).toBe(false)
+    round.look(nowhere(round))
+    expect(round.lost).toBe(true)
+    round.again()
+    expect(round.looks).toBe(2)
+  })
+
   it('says when a look was nearly right', () => {
     const round = start()
     const { hidden } = round.sky
@@ -160,6 +170,8 @@ describe('pretend players', () => {
   })
 
   it('may draw a bit crooked, as long as they think', () => expect(rate(detective(5))).toBeGreaterThan(0.98))
+
+  it('cannot count on one star by trying every place where lines cross', () => expect(rate(crossesAll, first, 1000)).toBeLessThan(0.6))
 
   it('need to choose good spots for their probes', () => expect(rate(crossesAll, second)).toBeLessThan(0.2))
 

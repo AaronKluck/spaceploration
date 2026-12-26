@@ -21,7 +21,7 @@ export type Seen = 'found' | 'close' | 'nothing'
 
 export class TugRound {
   sky: Sky
-  looks = LOOKS
+  looks: number
   probes: number
   /** Lost tries at this map. Each one brings more help. */
   misses = 0
@@ -34,11 +34,17 @@ export class TugRound {
     private readonly hasColdCamera = false,
   ) {
     this.sky = dealSky(this.map, random)
+    this.looks = this.allLooks
     this.probes = this.map.probes ?? 0
   }
 
   get map(): StarMap {
     return this.maps[this.done]
+  }
+
+  /** How many looks this map gives him. */
+  get allLooks(): number {
+    return this.map.looks ?? LOOKS
   }
 
   get ring(): number {
@@ -81,7 +87,7 @@ export class TugRound {
   }
 
   private deal(): void {
-    this.looks = LOOKS
+    this.looks = this.allLooks
     this.probes = this.map.probes ?? 0
     this.sky = dealSky(this.map, this.random)
   }

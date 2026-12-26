@@ -397,7 +397,7 @@ One board on its own is easier: looking at the lines wins the very first one 6 t
 
 **Be a detective!** (`kind: 'tug'`): a star map lies on a table. Balls of ice should be in their dotted rings, but a hidden world tugs them out. He draws a line from each ring through its ice, and the hidden world is where the lines meet. Then he points the telescope there and looks. That is how Neptune [was found](https://science.nasa.gov/neptune/neptune-facts/) in 1846.
 
-- He has three looks for each map. A near miss shows a glint on the side where the world is. A loss costs only the map he is on, and he sees the answer before he tries a new one.
+- He has three looks for each map, or two on one star once the big planet is there (`looks`). A near miss shows a glint on the side where the world is. A loss costs only the map he is on, and he sees the answer before he tries a new one.
 - His pencil snaps to the right line when he is close, so a wobbly finger is fine.
 - After a loss, the telescope sees more, and arrows show the tugs. After two, some lines are drawn for him. After three, all of them are.
 - Each star is a list of maps in the place file (`levels`):
@@ -416,7 +416,7 @@ One board on its own is easier: looking at the lines wins the very first one 6 t
 | Follows only one line | at most 15% | at most 15% | at most 15% |
 | Looks where the world is tonight, or forgets the clouds | | | 0% |
 
-One star is kind on purpose: a player who tries every place where lines cross wins about 92% of the time there. With two stars that drops below 20%.
+A player who draws every line right and tries every place where two of them cross wins one star about 53% of the time (92% with three looks). With two stars that drops below 20%.
 
 **The flyby** (`flyby` in the place file) is about planning everything before it happens. New Horizons was too fast to stop at Pluto, so [people had planned every picture](https://science.nasa.gov/blogs/new-horizons/2016/04/22/pluto-flyby-the-story-of-a-lifetime/) long before. He plans one flight past Pluto and its five moons, presses Go! and watches what the robot gets.
 

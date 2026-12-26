@@ -138,7 +138,7 @@ export function winRate(player: Player, maps: StarMap[], random: Random, runs = 
 
 function wins(player: Player, round: TugRound, random: Random): boolean {
   for (;;) {
-    if (!player(round, random).some((at) => round.look(at) === 'found')) return false
+    if (!player(round, random).slice(0, round.allLooks).some((at) => round.look(at) === 'found')) return false
     if (!round.next()) return true
   }
 }
