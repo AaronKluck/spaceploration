@@ -328,9 +328,39 @@ Badges alone will not do it. A six-year-old remembers the picture and the story,
 
 **The problem:** Betelgeuse is less than 1% of the galaxy's width away from us. On a true map, the first five stops and the Sun are one single dot.
 
-**Decided: how it looks.** The user picked a drawing of our side of the disk, with Sagittarius A* at the top and our Sun near the middle. Distances are squeezed, so the map is not to scale and has to say so. It is not built yet. The drawing, the positions and the formula for the squeezing still have to be added here.
+### Decided: how it looks
 
-**Older proposal: keep the two maps, and give each a galaxy half.** The drawing above replaces how the whole galaxy looks here. The rest is still only a proposal.
+![The chosen map, with Sagittarius A* at the top and our Sun near the middle](galaxy-map.svg)
+
+The user picked this drawing. It shows our side of the disk from above. The way winds around our Sun, goes out to the Crab, and then comes back past the Sun to Sagittarius A*. Every jump shows both distances, as the warp does. No game code draws it yet.
+
+The picture is 390 wide and 590 tall, and y goes down:
+
+| Stop | x, y |
+|---|---|
+| Our Sun | 195, 338 |
+| 1. Alpha Centauri | 212, 321 |
+| 2. TRAPPIST-1 | 138, 317 |
+| 3. 55 Cancri | 213, 397 |
+| 4. Kepler-16 | 104, 326 |
+| 5. Betelgeuse | 232, 442 |
+| 6. Crab pulsar | 208, 506 |
+| 7. Sagittarius A* | 195, 70 |
+
+- **Where they come from:** a star that is d light-years from home is `38 * log10(d) + 0.0037 * d` away from our Sun on the picture. Its direction is the one in the table under [The way through](#the-way-through), counted counterclockwise from straight up. So stars close to us are spread out, and far ones are nearly to scale.
+- **The way bends** because each jump is a straight line in space, put through the same formula.
+- **Real:** the directions, which stop is nearer or farther, and the arms. Stops 1 to 5 are in our own Orion Arm, and the [Crab](https://en.wikipedia.org/wiki/Crab_Nebula) is in the next one out, the Perseus Arm.
+- **Not real:** the spacing, and the shapes and widths of the arms, which are drawn by hand. Height above or below the disk is left out, and TRAPPIST-1 is mostly below it.
+- **"Scientists think":** nobody has seen the galaxy from outside. The map also has to say that it is not to scale.
+
+Not decided yet:
+
+- **Start at the true scale, then zoom in?** There, the Sun and stops 1 to 5 are one dot. Without that, he may think the first five stops cover half the galaxy.
+- **Only on the real map, or on the easy one too?** One suggestion: only on the real map, and the easy map stays a simple page of stops.
+
+### How the two maps could work
+
+**Older proposal: keep the two maps, and give each a galaxy half.** The drawing above replaces step 5 here. The rest is still only a proposal.
 
 - **Easy map:** a button flies out from our solar system to a new page of stars, close together, with a line showing the way. It works as the map does now: tap to go, stars and check marks under the names.
 - **Real map:** a **zoom out** button. Each press shows ten times as much, or a bit more:
