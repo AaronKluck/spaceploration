@@ -13,16 +13,21 @@ export class RollPanel {
   private readonly battery = el('div', { class: 'panel battery', role: 'img' })
   private readonly buttons: Record<Way, HTMLButtonElement>
   private readonly counts = el('div', { class: 'roll-counts' }, this.wheels, this.battery)
+  private readonly retry: HTMLButtonElement
   private readonly tools: HTMLElement
+  /** Whether he has used any battery on this wheel. */
+  private hasTurned = false
 
-  constructor(place: Sight, turn: (way: Way) => void) {
+  /** `retry` starts the same wheel over, before the battery is empty. */
+  constructor(place: Sight, turn: (way: Way) => void, retry: () => void) {
     const button = (way: Way) => {
       const node = el('button', { class: `big go roll-${way}`, label: `Turn ${way}`, onclick: () => turn(way) })
       node.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 29A16 16 0 1 1 36 34"/><path class="tip" d="M43 27 39.500 41.500 27.500 32.500z"/></svg>'
       return node
     }
     this.buttons = { left: button('left'), right: button('right') }
-    this.tools = el('div', { class: 'roll-tools' }, this.buttons.left, this.counts, this.buttons.right)
+    this.retry = el('button', { class: 'roll-retry', onclick: retry }, 'Retry')
+    this.tools = el('div', { class: 'roll-tools' }, this.buttons.left, this.counts, this.retry, this.buttons.right)
     const leave = () => go({ name: 'place', id: place.id })
     this.ui = el('div', { class: 'screen roll' }, el('button', { class: 'round top-left', label: `Back to ${place.name}`, onclick: leave }, icon('back')), this.tools)
   }
@@ -34,6 +39,7 @@ export class RollPanel {
 
   showBattery(left: number, total: number): void {
     this.battery.replaceChildren(...Array.from({ length: total }, (_, i) => el('i', { class: i < left ? 'full' : '' })))
+    this.hasTurned = left < total
     this.battery.classList.toggle('low', left <= LOW)
     this.battery.setAttribute('aria-label', `Turns left: ${left} of ${total}`)
   }
@@ -43,9 +49,10 @@ export class RollPanel {
     for (const [name, button] of Object.entries(this.buttons)) button.classList.toggle('hint', name === way)
   }
 
-  /** The buttons are asleep while things tumble. */
+  /** The buttons are asleep while things tumble. There is nothing to retry before the first turn. */
   set busy(busy: boolean) {
     for (const button of Object.values(this.buttons)) button.disabled = busy
+    this.retry.disabled = busy || !this.hasTurned
   }
 
   offerRetry(retry: () => void): void {

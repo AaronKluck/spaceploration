@@ -381,9 +381,10 @@ One board on its own is easier: looking at the lines wins the very first one 6 t
 
 - Every star is a row of wheels, three, five and seven, and each star brings something new:
   - One star: hot holes that burn a diamond. More than one diamond later on.
-  - Two stars: loose rocks. They get in the way, but a rock in a hot hole closes it.
-  - Three stars: stinky bubbles, which float up while everything else falls down. They have to get out of their own green hole.
+  - Two stars: stinky bubbles, which float up while everything else falls down. They have to get out of their own green hole.
+  - Three stars: loose rocks. They get in the way, but a rock in a hot hole closes it. It sinks in, glows, and cools down to a flat stone lid that other things can roll over. The last three wheels have bubbles too.
 - The battery has two turns more than the shortest way. After a loss he gets the same wheel again, with one more turn (five at most). After two losses the first good turn glows, and after three they all do.
+- "Retry" starts the same wheel over at any time. Early on that costs nothing, but after half the battery it counts as a loss, so that he still gets help.
 - Wheels are made at random, and only used if there is a way, and if turning in the same direction all the time never wins (`rollDeal.ts`).
 - Scientists think that diamonds could rain there, and nobody has seen it. So Heart says "could". The wheel is our own idea.
 
@@ -392,8 +393,8 @@ One board on its own is easier: looking at the lines wins the very first one 6 t
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Plans ahead | 100% | 100% | 100% |
-| Looks one turn ahead | 5% | 0.04% | 0.004% |
-| Taps at random | 0.2% | 0.0001% | 0% |
+| Looks one turn ahead | 5% | 0.9% | 0.0004% |
+| Taps at random | 0.2% | 0.00006% | 0% |
 
 **Be a detective!** (`kind: 'tug'`): a star map lies on a table. Balls of ice should be in their dotted rings, but a hidden world tugs them out. He draws a line from each ring through its ice, and the hidden world is where the lines meet. Then he points the telescope there and looks. That is how Neptune [was found](https://science.nasa.gov/neptune/neptune-facts/) in 1846.
 

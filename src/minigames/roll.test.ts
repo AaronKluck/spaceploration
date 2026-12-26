@@ -77,8 +77,8 @@ describe('a whole run', () => {
   it('has more wheels for more stars, and every star brings something new', () => {
     expect(levels.map((wheels) => wheels.length)).toEqual([3, 5, 7])
     expect(levels[0].some((w) => w.rocks || w.bubbles)).toBe(false)
-    expect(levels[1].every((w) => w.rocks && !w.bubbles)).toBe(true)
-    expect(levels[2].every((w) => w.bubbles)).toBe(true)
+    expect(levels[1].every((w) => w.bubbles && !w.rocks)).toBe(true)
+    expect(levels[2].every((w) => w.rocks)).toBe(true)
   })
 
   it('gets a bigger battery after a miss, but luck is still not enough', () => {
