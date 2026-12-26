@@ -1,6 +1,8 @@
 import { act, drive, same, type Move, type Pose, type Trip } from './roverRules'
 
 const MOVES: Move[] = ['forward', 'left', 'right']
+/** A battery this big never runs out. */
+export const PLENTY = 99
 
 interface Stand {
   pose: Pose
@@ -30,10 +32,11 @@ export function solve(trip: Trip, done: readonly Move[] = []): Move[] | undefine
         const got = move === 'forward' ? before.got | iceAt(trip, pose) : before.got
         const stand: Stand = { pose, battery, got, before, move }
         if (got === all) return movesTo(stand)
-        // Being here again only helps with more battery than last time.
+        // Being here again only helps with more battery than last time, if the battery matters at all.
+        const bars = trip.battery < PLENTY ? battery : 0
         const key = (((pose.row * trip.size + pose.col) * 4 + pose.facing) << trip.ice.length) | got
-        if (most[key] >= battery) continue
-        most[key] = battery
+        if (most[key] >= bars) continue
+        most[key] = bars
         next.push(stand)
       }
     }
@@ -56,7 +59,7 @@ function movesTo(stand: Stand): Move[] {
 
 /** Goes for whatever ice is nearest, then the next, and never thinks about the battery or how to get back. */
 export function nearestFirst(trip: Trip): Move[] {
-  const easy = { ...trip, battery: 99 }
+  const easy = { ...trip, battery: PLENTY }
   const plan: Move[] = []
   for (;;) {
     const { steps } = drive(easy, plan)

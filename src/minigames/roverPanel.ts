@@ -65,6 +65,15 @@ export class RoverPanel {
     this.found.setAttribute('aria-label', `Found ${found} of ${total}`)
   }
 
+  /** One mark for each map. The one for this map fills up as he finds its ice: `part` goes from 0 to 1. */
+  showMaps(done: number, total: number, part: number): void {
+    const all = marks(done, total, 'got')
+    all[done].classList.add('now')
+    all[done].style.setProperty('--part', `${part * 100}%`)
+    this.found.replaceChildren(...all)
+    this.found.setAttribute('aria-label', `Map ${done + 1} of ${total}`)
+  }
+
   showBattery(left: number, total: number): void {
     this.battery.replaceChildren(...marks(left, total, 'full'))
     this.battery.classList.toggle('low', left <= LOW)

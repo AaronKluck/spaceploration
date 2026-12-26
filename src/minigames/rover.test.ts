@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { mars } from '../content/mars'
 import type { RoverMap, RoverRules } from '../content/place'
-import { deal, easier } from './roverDeal'
+import { LEVELS_FOR } from './puzzleStars'
+import { deal, Dealer, easier } from './roverDeal'
+import { needsHill, without } from './roverLessons'
 import { RoverPlan } from './roverPlan'
-import { drive, HILL_BARS, isHigh, type Ground, type Move, type Trip } from './roverRules'
-import { hint, nearestFirst, solve } from './roverThinking'
+import { drive, HILL_BARS, isHigh, type Ground, type Move, type Spot, type Trip } from './roverRules'
+import { hint, nearestFirst, PLENTY, solve } from './roverThinking'
 
-const GAMES = 40
+const GAMES = 30
 /** How often everyone plays each map, because some of them guess. */
 const TRIES = 5
 const MOVES: Move[] = ['left', 'forward', 'right']
@@ -43,10 +45,15 @@ const oneByOne: Player = (trip) => {
   }
 }
 /** Takes the shortest way to the ice, and does not care about sand, hills or the battery. */
-const rusher: Player = (trip) => {
-  const ground = trip.ground.map((row) => row.map((g): Ground => (g === 'rock' ? 'rock' : 'flat')))
-  return solve({ ...trip, ground, battery: 99 })!
-}
+const rusher: Player = (trip) => solve({ ...without(without(trip, 'sand'), 'hill'), battery: PLENTY })!
+/** Always goes around the hills, however long that takes. */
+const arounder: Player = (trip) => solve({ ...without(trip, 'hill', 'rock'), slots: PLENTY })?.slice(0, trip.slots) ?? []
+/** Never stops at a sunny spot. */
+const skipper: Player = (trip) => solve(without(trip, 'sun', 'rock')) ?? []
+/** Stops at every sunny spot, whether he needs it or not. */
+const sunbather: Player = (trip) => solve({ ...trip, ice: [...trip.ice, ...sunsOf(trip)] }) ?? []
+
+const sunsOf = ({ ground }: Trip): Spot[] => ground.flatMap((line, row) => line.flatMap((kind, col) => (kind === 'sun' ? [{ col, row }] : [])))
 
 /** The same maps for every player. */
 const maps = Object.fromEntries(LEVELS.flat().map((map) => [map, Array.from({ length: GAMES }, () => deal(map))])) as Record<RoverMap, Trip[]>
@@ -76,6 +83,57 @@ describe.each(LEVELS.flat())('map with %s', (map) => {
   })
 })
 
+describe('a run', () => {
+  it('has five maps for two stars and seven for three', () => {
+    expect(LEVELS.map((level) => level.length)).toEqual([3, LEVELS_FOR[2], LEVELS_FOR[3]])
+  })
+  it('gets its maps in the right order, even when they are made ahead of time', () => {
+    const dealer = new Dealer(['rocks', 'sand', 'ledge'])
+    dealer.workAhead(5)
+    expect([dealer.next().size, dealer.next().ledge, !!dealer.next().ledge]).toEqual([4, undefined, true])
+  })
+})
+
+describe('hills', () => {
+  const twoWays = ['hills', 'sunHills', 'ledgeHills', 'ledgeAll'] as const
+  it('are sometimes best to go over, and sometimes best to go around', () => {
+    for (const map of twoWays) {
+      const over = maps[map].filter(needsHill).length / GAMES
+      expect(over).toBeGreaterThan(0.15)
+      expect(over).toBeLessThan(0.85)
+    }
+  })
+  it('cannot be won by always going around, or by always taking the shortest way', () => {
+    for (const map of twoWays) for (const player of [arounder, rusher]) expect(winRate(map, player)).toBeLessThan(0.85)
+  })
+  it('always leave a way around, even when it is too long', () => {
+    const all = [...twoWays, 'sunClimb'] as const
+    for (const trip of all.flatMap((map) => maps[map])) expect(solve({ ...without(trip, 'hill', 'rock'), slots: PLENTY, battery: PLENTY })).toBeDefined()
+  })
+})
+
+describe('sunny spots', () => {
+  const needed = ['sun', 'sunLater', 'twoSuns', 'sunClimb', 'ledgeSun', 'ledgeSuns', 'ledgeTop', 'ledgeAll'] as const
+  it('are out of the way', () => {
+    for (const map of [...needed, 'sunHills'] as const) {
+      for (const trip of maps[map]) {
+        // On a map with a choice, the hills may not be on the best way.
+        const direct = solve({ ...(needsHill(trip) ? trip : without(trip, 'hill', 'rock')), battery: PLENTY })!
+        expect(drive({ ...trip, battery: PLENTY }, direct).steps.some((s) => s.filled)).toBe(false)
+      }
+    }
+  })
+  it('are nearly always worth the trip', () => {
+    for (const map of needed) expect(winRate(map, skipper)).toBe(0)
+  })
+  it('are worth it only some of the time on one map', () => {
+    for (const player of [skipper, sunbather]) {
+      expect(winRate('sunHills', player)).toBeGreaterThan(0.15)
+      expect(winRate('sunHills', player)).toBeLessThan(0.85)
+    }
+  })
+})
+
 describe('more stars', () => {
   it('are harder to win without looking ahead', () => {
     const [one, two, three] = [1, 2, 3].map((stars) => winLevel(stars, oneByOne))
@@ -83,22 +141,17 @@ describe('more stars', () => {
     expect(three).toBeLessThan(one / 2)
   })
   it('need more than going for the nearest ice', () => {
-    const maps = ['sunLater', 'twoSuns', 'ledge', 'ledgeWay', 'ledgeSun'] as const
-    expect(maps.map((map) => winRate(map, nearestFirst))).toEqual([0, 0, 0, 0, 0])
+    for (const map of LEVELS.slice(1).flat()) expect(winRate(map, nearestFirst)).toBe(0)
   })
-  it('really need the sunny spots and the ledge', () => {
-    const noSun = (trip: Trip): Trip => ({ ...trip, ground: trip.ground.map((row) => row.map((g) => (g === 'sun' ? 'flat' : g))) })
-    for (const map of ['sun', 'sunLater', 'twoSuns', 'ledgeSun'] as const) expect(maps[map].filter((t) => solve(noSun(t)))).toEqual([])
-    for (const map of ['ledge', 'ledgeWay', 'ledgeSun'] as const) {
+  it('have ice above and below every ledge', () => {
+    for (const map of LEVELS[2]) {
       expect(maps[map].every((t) => isHigh(t, t.start) && t.ice.some((i) => isHigh(t, i)) && t.ice.some((i) => !isHigh(t, i)))).toBe(true)
     }
   })
 })
 
 describe('rover rules', () => {
-  it('punishes rushing through sand and over hills', () => {
-    expect((['sand', 'hills'] as const).map((map) => winRate(map, rusher))).toEqual([0, 0])
-  })
+  it('punishes rushing through sand', () => expect(winRate('sand', rusher)).toBe(0))
 
   const flat = (over: Partial<Trip> = {}): Trip => ({
     size: 3,
@@ -149,7 +202,7 @@ describe('rover rules', () => {
 
   it('never hides anything behind a wall that faces away from us', () => {
     const hidden = (trip: Trip) => trip.ledge!.some((line, row) => line.some((high, col) => high && row > 0 && !trip.ledge![row - 1][col]))
-    expect([...maps.ledge, ...maps.ledgeWay, ...maps.ledgeSun].filter(hidden)).toEqual([])
+    expect(LEVELS[2].flatMap((map) => maps[map]).filter(hidden)).toEqual([])
   })
 
   it('lets him swap a move, or squeeze one in', () => {

@@ -1764,7 +1764,7 @@
     "pitch": 1
   },
   "rover-hills": {
-    "text": "Wow, you did it! Now there are hills. They are hard work! Each hill uses three bars of battery.",
+    "text": "Wow! Each hill uses three bars of battery. Go over one, or around it?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1794,7 +1794,7 @@
     "pitch": 1
   },
   "rover-tired": {
-    "text": "Phew! That hill used up our battery! Can you find a way around it?",
+    "text": "Phew! Hills use up a lot of battery! Is there a better way to go?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -2119,6 +2119,36 @@
   },
   "rover-above": {
     "text": "Oh no, there is still ice up on the ledge! Get it before you hop down.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-sun-climb": {
+    "text": "Going around takes too long! How can you get enough battery for a hill?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-sun-hills": {
+    "text": "The last map! Over a hill, or around? And do you need the sunny spot?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-ledge-all": {
+    "text": "The last map! Think about the ledge, the hills and the sunny spot!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-next": {
+    "text": "Great driving! Here is the next map.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-long": {
+    "text": "Your plan is full! Is there a shorter way, over a hill?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -106,8 +106,8 @@ export const mars: Place = {
     treasure: ICE,
     levels: [
       ['rocks', 'sand', 'hills'],
-      ['sun', 'sunLater', 'twoSuns'],
-      ['ledge', 'ledgeWay', 'ledgeSun'],
+      ['sun', 'sunLater', 'twoSuns', 'sunClimb', 'sunHills'],
+      ['ledge', 'ledgeWay', 'ledgeHills', 'ledgeSun', 'ledgeSuns', 'ledgeTop', 'ledgeAll'],
     ],
     reward: 'marsFuel',
     rewardName: 'Mars fuel tank',

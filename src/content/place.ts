@@ -119,7 +119,9 @@ export interface SlingshotRules extends Prize {
 }
 
 /** What is new on a small map for the rover. The maps are made in src/minigames/roverDeal.ts. */
-export type RoverMap = 'rocks' | 'sand' | 'hills' | 'sun' | 'sunLater' | 'twoSuns' | 'ledge' | 'ledgeWay' | 'ledgeSun'
+export type RoverMap = 'rocks' | 'sand' | 'hills' | SunMap | LedgeMap
+type SunMap = 'sun' | 'sunLater' | 'twoSuns' | 'sunClimb' | 'sunHills'
+type LedgeMap = 'ledge' | 'ledgeWay' | 'ledgeHills' | 'ledgeSun' | 'ledgeSuns' | 'ledgeTop' | 'ledgeAll'
 
 /** Plan a rover's whole way on a small map, and then watch it drive. */
 export interface RoverRules extends Prize {

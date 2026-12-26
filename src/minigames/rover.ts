@@ -12,7 +12,8 @@ import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
 import { RoverActor } from './roverActor'
 import { RoverCamera } from './roverCamera'
-import { deal, easier, iceIn } from './roverDeal'
+import { Dealer, easier, iceIn } from './roverDeal'
+import { needsHill } from './roverLessons'
 import { RoverPanel } from './roverPanel'
 import { RoverPlan } from './roverPlan'
 import { drive, isHigh, type Drive, type Move, type Pose, type Step } from './roverRules'
@@ -24,9 +25,11 @@ const ROOMIER = 2
 const TRAIL = 2
 const GHOST = 3
 const GLOW = 4
+/** How many milliseconds of every frame go into making the next maps, while he plans. */
+const AHEAD = 3
 
-/** What is new on each map. The welcome takes care of the first one. */
-const NEWS: Record<Exclude<RoverMap, 'rocks'>, Line> = ROVER_LINES
+/** What is new on each map, if anything is. */
+const NEWS: Partial<Record<RoverMap, Line>> = ROVER_LINES
 /** Said as soon as each kind of help shows up. */
 const HELP: Record<number, Line> = { [TRAIL]: ROVER_LINES.trail, [GHOST]: ROVER_LINES.ghost, [GLOW]: ROVER_LINES.glow }
 
@@ -46,13 +49,15 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
   scene.add(buddy)
 
   let number = 0
-  let trip = deal(maps[number])
+  const dealer = new Dealer(maps)
+  let trip = dealer.next()
   let misses = 0
   /** Ice from the maps he already finished. That is his to keep. */
   let kept = 0
   let plan = new RoverPlan()
   let state: 'planning' | 'driving' | 'won' = 'planning'
   let sentOne = false
+  const told = new Set<Line>()
   let clock = 0
 
   const stage = new RoverStage(scene, world, rules.treasure)
@@ -72,10 +77,16 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
   }
 
   function refresh(): void {
-    panel.showFound(kept, allIce)
+    showProgress(0)
     panel.showBattery(trip.battery, trip.battery)
     panel.showPlan(plan, trip.slots, misses >= GLOW ? glow() : undefined)
     rover.showGhost(misses >= GHOST ? planEnd() : undefined)
+  }
+
+  /** `found` is the ice he has on this map. A long run has too much ice to show it all, so there it is one mark for each map. */
+  function showProgress(found: number): void {
+    if (stars === 1) panel.showFound(kept + found, allIce)
+    else panel.showMaps(number, maps.length, found / trip.ice.length)
   }
 
   /** The button to press next. If a move has to go first, that one turns red instead. */
@@ -99,7 +110,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
 
   function add(move: Move): void {
     if (state !== 'planning') return
-    if (plan.moves.length >= trip.slots) return refuse(ROVER_LINES.full)
+    if (plan.moves.length >= trip.slots) return refuse(needsHill(trip) ? ROVER_LINES.long : ROVER_LINES.full)
     play('snap')
     plan.add(move)
     refresh()
@@ -149,7 +160,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
 
   function start(): void {
     const result = drive(trip, plan.moves)
-    let found = kept
+    let found = 0
     let bars = trip.battery
     rover.drive(result, {
       start(i, step) {
@@ -178,7 +189,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
   function pickUp(ice: number, found: number): void {
     rover.glitter(stage.placeOfIce(ice), rules.treasure.color)
     stage.takeIce(ice)
-    panel.showFound(found, allIce)
+    showProgress(found)
     play('sparkle')
   }
 
@@ -214,10 +225,12 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
     panel.lock(false)
   }
 
-  /** Says what the new kind of help is, unless he already sent another plan. */
+  /** Says what the new kind of help is, unless he already sent another plan. In a long run, once is enough. */
   function offerHelp(number: number): void {
     const line = HELP[number]
-    if (line && state === 'planning') say(line)
+    if (!line || state !== 'planning' || (stars > 1 && told.has(line))) return
+    told.add(line)
+    say(line)
   }
 
   function win(): void {
@@ -225,16 +238,13 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
     number++
     if (number === maps.length) return finish()
     misses = 0
-    trip = deal(maps[number])
+    trip = dealer.next()
     begin()
     aim()
     sayNews()
   }
 
-  function sayNews(): void {
-    const map = maps[number]
-    if (map !== 'rocks') say(NEWS[map])
-  }
+  const sayNews = (): void => say(NEWS[maps[number]] ?? ROVER_LINES.next)
 
   function finish(): void {
     state = 'won'
@@ -267,6 +277,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
     resize: aim,
     update(dt) {
       clock += dt
+      if (state === 'planning') dealer.workAhead(AHEAD)
       stage.update(dt)
       rover.update(dt)
       view.lookOver(rover.overFront)
