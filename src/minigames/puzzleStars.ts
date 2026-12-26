@@ -18,10 +18,26 @@ export function starsAt(id: PlaceId): number {
 /** The next star to go for, or the hardest one once he has them all. */
 export const nextStarAt = (id: PlaceId): number => Math.min(starsAt(id) + 1, mostStarsAt(id))
 
+const runKey = (id: PlaceId, stars: number): string => `${id} ${stars}`
+
+/** How many levels of this run he has finished already. He goes on from there if he left in the middle of a long run. */
+export function runAt(id: PlaceId, stars: number): number {
+  if (stars !== 2 && stars !== 3) return 0
+  const done = save.runs[runKey(id, stars)]
+  return Number.isInteger(done) && done > 0 && done < LEVELS_FOR[stars] ? done : 0
+}
+
+/** Remembers how many levels of this run he has finished. Call it after every level, and when a loss takes one away. Winning forgets the run. */
+export function keepRun(id: PlaceId, stars: number, done: number): void {
+  save.runs[runKey(id, stars)] = done
+  store()
+}
+
 /** He won the puzzle for this many stars. Returns true if that is more than ever before. */
 export function winStarsAt(id: PlaceId, stars: number): boolean {
   const isNew = stars > starsAt(id)
   save.stars[id] = Math.max(starsAt(id), stars)
+  delete save.runs[runKey(id, stars)]
   store()
   return isNew
 }
