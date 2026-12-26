@@ -23,6 +23,13 @@ export const europa: Place = {
           'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M30 40q10 -14 24 -8q18 0 18 16q4 20 -16 20q-22 6 -26 -10q-6 -8 0 -18M42 44h1M56 42h1M48 54h1M62 52h1M54 62h1M40 58h1',
         where: [{ lat: -10, lon: -75, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'Europa, white and icy, with a big yellow patch on one side.',
+        credit: 'NASA/JPL/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/pj-europa-global-views-in-natural-and-enhanced-colors/',
+      },
     },
     {
       id: 'europa-puzzle',
@@ -36,6 +43,12 @@ export const europa: Place = {
         text: 'Find a place where the ice broke into pieces, like a giant puzzle.',
         sketch: 'M10 14L44 8L48 36L16 44zM54 10L90 18L84 44L56 38zM8 52L36 48L44 74L14 88zM46 46L72 50L70 78L50 72zM80 52L94 56L90 86L76 82zM24 92L46 80L66 86L60 96z',
         where: [{ lat: 10, lon: 87, size: 16 }],
+      },
+      photo: {
+        real: 'photos',
+        alt: 'Broken ice on Europa. The pieces have moved around, like a puzzle that is not finished.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/pj-a-closer-look-at-chaos-on-europa/',
       },
     },
     {
@@ -55,6 +68,13 @@ export const europa: Place = {
           { lat: -55, lon: -152, size: 13 },
         ],
       },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'Cracks in the ice of Europa. One is made of curves that meet in a point.',
+        credit: 'NASA/JPL-Caltech',
+        page: 'https://science.nasa.gov/photojournal/pj-cracks-and-ridges-on-europa/',
+      },
     },
     {
       id: 'europa-rings',
@@ -69,6 +89,13 @@ export const europa: Place = {
         sketch:
           'M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0M17 50a33 33 0 1 0 66 0a33 33 0 1 0 -66 0M28 50a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M39 50a11 11 0 1 0 22 0a11 11 0 1 0 -22 0',
         where: [{ lat: 34, lon: -144, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'Tyre on Europa: a dark, round patch made of rings inside of rings.',
+        credit: 'NASA/JPL/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/pj-ancient-impact-basin-on-europa/',
       },
     },
     {

@@ -2068,5 +2068,11 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "hunt-real": {
+    "text": "Look! This is a real photo from space!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

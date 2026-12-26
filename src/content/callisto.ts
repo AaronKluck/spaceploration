@@ -23,6 +23,12 @@ export const callisto: Place = {
           'M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0M14 50a36 36 0 1 0 72 0a36 36 0 1 0 -72 0M23 50a27 27 0 1 0 54 0a27 27 0 1 0 -54 0M40 50a10 10 0 1 0 20 0a10 10 0 1 0 -20 0',
         where: [{ lat: 15, lon: -56, size: 18 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Valhalla on Callisto: a bright round middle with many rings around it.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/callisto-basin/',
+      },
     },
     {
       id: 'callisto-dome',
@@ -36,6 +42,12 @@ export const callisto: Place = {
         text: 'Find a crater with a big, round bump in the middle, like a fried egg.',
         sketch: 'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M30 50a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M40 44q4 -8 12 -7',
         where: [{ lat: 30, lon: -142, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'Doh crater on Callisto, with a big round bump in the middle.',
+        credit: 'NASA/JPL/ASU',
+        page: 'https://science.nasa.gov/photojournal/impact-craters-on-icy-callisto-doh-crater-and-asgard/',
       },
     },
     {
@@ -51,6 +63,12 @@ export const callisto: Place = {
         sketch: 'M3 70a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M22 60a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M41 50a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M60 40a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M80 30a8 8 0 1 0 16 0a8 8 0 1 0 -16 0',
         where: [{ lat: 67, lon: -50, size: 16 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'A row of craters on Callisto, one after the other.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/image-article/apod-1995-july-15-the-crater-chain/',
+      },
     },
     {
       id: 'callisto-spikes',
@@ -65,6 +83,12 @@ export const callisto: Place = {
         text: 'Find a bunch of pointy white hills, like the spikes on a dinosaur’s back.',
         sketch: 'M4 84L16 40L28 84M22 70L36 22L50 84M44 64L58 30L70 84M64 70L80 38L96 84M4 84H96',
         where: [{ lat: -10, lon: -146, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'Lots of pointed, bright hills on Callisto, with dark shadows between them.',
+        credit: 'NASA/JPL/Arizona State University',
+        page: 'https://science.nasa.gov/photojournal/callisto-close-up-with-jagged-hills/',
       },
     },
     {

@@ -22,6 +22,13 @@ export const io: Place = {
         sketch: 'M6 50a44 44 0 1 0 88 0a44 44 0 1 0 -88 0M18 50a32 32 0 1 0 64 0a32 32 0 1 0 -64 0M36 62L46 42H54L64 62z',
         where: [{ lat: -19, lon: 105, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'A giant red ring on yellow Io, with the dark volcano Pele in the middle.',
+        credit: 'NASA/JPL/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/changes-on-ios-loki-pele-hemisphere/',
+      },
     },
     {
       id: 'io-faithful',
@@ -35,6 +42,13 @@ export const io: Place = {
         text: 'Find a small, dark volcano with a bright white ring, like a donut with sugar on it.',
         sketch: 'M12 50a38 38 0 1 0 76 0a38 38 0 1 0 -76 0M30 50a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M44 50a6 6 0 1 0 12 0a6 6 0 1 0 -12 0',
         where: [{ lat: -1.5, lon: -153, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'The dark volcano Prometheus on Io, with a pale ring all around it.',
+        credit: 'NASA/JPL/University of Arizona',
+        page: 'https://science.nasa.gov/photojournal/close-up-of-prometheus-io-color/',
       },
     },
     {
@@ -51,6 +65,12 @@ export const io: Place = {
         sketch: 'M6 50a44 36 0 1 0 88 0a44 36 0 1 0 -88 0M32 50q4 -16 20 -14q18 2 16 16q-4 14 -20 12q-16 0 -16 -14',
         where: [{ lat: 13, lon: 51, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'Loki on Io: a black lake of lava with a big, bright island in it.',
+        credit: 'NASA/JPL/USGS',
+        page: 'https://science.nasa.gov/photojournal/loki-patera/',
+      },
     },
     {
       id: 'io-flow',
@@ -64,6 +84,13 @@ export const io: Place = {
         text: 'Find a long, dark river with arms. It is not water, it is lava!',
         sketch: 'M4 56Q18 34 34 54T64 52T96 48M4 66Q18 44 34 64T64 62T96 58M50 56L74 24L82 28L60 54M56 62L82 86L88 80L66 60',
         where: [{ lat: -47, lon: -56, size: 17 }],
+      },
+      photo: {
+        real: 'photo',
+        note: 'The circle was drawn on it',
+        alt: 'Masubi on Io: a long, dark river of lava. A white circle shows where gas shot out.',
+        credit: 'NASA/JPL-Caltech/SwRI/LPI/USRA',
+        page: 'https://science.nasa.gov/photojournal/nasas-juno-sees-changes-at-masubi/',
       },
     },
     {

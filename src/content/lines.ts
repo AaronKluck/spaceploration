@@ -175,6 +175,7 @@ export const HUNT_LINES = {
   lost: line('hunt-lost', 'Oops! No more film. We took too many silly pictures! Here is a bigger roll. Try again!'),
   clouds: line('hunt-clouds', 'All I see is clouds! Radar can look right through them. Press the radar button!'),
   radar: line('hunt-radar', 'Beep, beep! Radar goes through the clouds. Now we can see the ground!'),
+  real: line('hunt-real', 'Look! This is a real photo from space!'),
   won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 

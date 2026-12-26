@@ -24,6 +24,12 @@ export const vesta: Place = {
           'M12 68a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M46 37a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M70 13a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
         where: [{ lat: 20, lon: -161, size: 16 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Three craters in a row on Vesta, like a snowman: a big one, a medium one and a small one.',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+        page: 'https://science.nasa.gov/photojournal/close-up-view-of-snowman-craters/',
+      },
     },
     {
       id: 'vesta-grooves',
@@ -37,6 +43,12 @@ export const vesta: Place = {
         text: 'Find the long lines that wrap around Vesta, like a belt.',
         sketch: 'M7 50a43 43 0 1 0 86 0a43 43 0 1 0 -86 0M9 40q41 17 82 0M7 53q43 17 86 0',
         where: [-150, -130, -110, -90, -70, -50, -30].map((lon) => ({ lat: 0, lon, size: 12 })),
+      },
+      photo: {
+        real: 'photo',
+        alt: 'The asteroid Vesta, with long grooves running around its middle.',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+        page: 'https://science.nasa.gov/photojournal/capturing-the-surface-of-asteroid-vesta/',
       },
     },
     {
@@ -52,6 +64,12 @@ export const vesta: Place = {
         sketch: 'M4 60a46 24 0 1 0 92 0a46 24 0 1 0 -92 0M26 64L50 18L74 64',
         where: [{ lat: -75, lon: -59, size: 17 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'A giant mountain at the south pole of Vesta stands up against the black sky.',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+        page: 'https://science.nasa.gov/photojournal/impressive-mountain-tops-on-vesta/',
+      },
     },
     {
       id: 'vesta-gullies',
@@ -66,6 +84,12 @@ export const vesta: Place = {
         sketch:
           'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M50 8V32M50 92V68M8 50H32M92 50H68M20 20L37 37M80 80L63 63M80 20L63 37M20 80L37 63',
         where: [{ lat: -9, lon: -135, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'Cornelia crater on Vesta, with bright and dark stripes running down its sides.',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+        page: 'https://science.nasa.gov/photojournal/sinuous-gullies-in-cornelia-crater/',
       },
     },
     {

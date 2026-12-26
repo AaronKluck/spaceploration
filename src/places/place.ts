@@ -16,16 +16,21 @@ import { Card } from './card'
 import { Globe } from './globe'
 import { Hunt, type HuntFact } from './hunt'
 import { HuntUi, missMark } from './huntUi'
+import { loadPhotos } from './print'
 
 /** Unfinished photo missions, so leaving a world and coming back does not refill the film. */
 const unfinished = new Map<PlaceId, Hunt>()
 /** He only needs to hear once what radar does. */
 let toldRadar = false
+/** The same for the photos being real. That line takes this many milliseconds. */
+let toldReal = false
+const TELL_REAL_TIME = 2700
 
 /** Close to a world: spin it, find its secrets, then land, or go on to its moons if there is no ground. */
 export function placeScreen(id: PlaceId): Screen {
   const place: Sight = places[id]
   const globe = new Globe(id, place.face)
+  loadPhotos(place.facts)
   const isFound = (fact: Fact) => save.found.includes(fact.id)
   const hunt = unfinished.get(id) ?? new Hunt(place.facts.filter((f): f is HuntFact => !!f.clue && !isFound(f)))
   let hunting = !hunt.won
@@ -76,7 +81,15 @@ export function placeScreen(id: PlaceId): Screen {
     camera.show('card')
     spots.get(fact)?.classList.add('open')
     quiet()
-    speak(factLine(fact))
+    readOut(fact)
+  }
+
+  /** Before the first real photo, he hears that it is real. */
+  function readOut(fact: Fact): void {
+    if (toldReal || !fact.photo?.real.startsWith('photo')) return speak(factLine(fact))
+    toldReal = true
+    speak(HUNT_LINES.real)
+    later(TELL_REAL_TIME, () => card.isShowing(fact) && speak(factLine(fact)))
   }
 
   const card = new Card(() => {

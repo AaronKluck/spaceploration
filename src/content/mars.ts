@@ -22,6 +22,12 @@ export const mars: Place = {
         sketch: 'M4 82L36 30H64L96 82zM36 30q14 10 28 0',
         where: [{ lat: 19, lon: -134, size: 16 }],
       },
+      photo: {
+        real: 'photos',
+        alt: 'Olympus Mons on Mars from above: a huge round volcano with a hole on top and a cliff all around it.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/color-mosaic-of-olympus-mons/',
+      },
     },
     {
       id: 'mars-canyon',
@@ -39,6 +45,13 @@ export const mars: Place = {
           { lat: -10, lon: -68, size: 13 },
           { lat: -12, lon: -50, size: 12 },
         ],
+      },
+      photo: {
+        real: 'photos',
+        note: 'Colors made stronger',
+        alt: 'Valles Marineris on Mars: a very long canyon, like a crack across the orange ground.',
+        credit: 'NASA/JPL/USGS',
+        page: 'https://science.nasa.gov/photojournal/valles-marineris/',
       },
     },
     {
@@ -58,6 +71,12 @@ export const mars: Place = {
           { lat: -86, lon: 15, size: 17 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'The south pole of Mars: a swirl of bright white ice on brown ground.',
+        credit: 'NASA/JPL/MSSS',
+        page: 'https://science.nasa.gov/photojournal/south-polar-cap-summer-2000/',
+      },
     },
     {
       id: 'mars-rover',
@@ -71,6 +90,13 @@ export const mars: Place = {
         text: 'Find a dry river that runs into a crater. A real robot landed there!',
         sketch: 'M4 34q12 -16 22 0t22 6M46 58a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M49 44L64 48M49 44L58 60',
         where: [{ lat: 18.4, lon: 76, size: 16 }],
+      },
+      photo: {
+        real: 'photos',
+        note: 'Colors show different rocks',
+        alt: 'Jezero crater on Mars: a dry river runs in from the left and spreads out like a fan.',
+        credit: 'NASA/JPL-Caltech/MSSS/JHU-APL',
+        page: 'https://science.nasa.gov/photojournal/jezero-crater-mars-2020s-landing-site/',
       },
     },
     {

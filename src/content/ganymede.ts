@@ -22,6 +22,12 @@ export const ganymede: Place = {
         sketch: 'M8 50a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M26 42q4 -20 26 -18q24 2 22 26q-2 22 -26 22q-24 -2 -22 -30M34 40H64M30 48H70M32 56H68M40 64H62',
         where: [{ lat: 36, lon: -138, size: 20 }],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Galileo Regio on Ganymede: a huge, dark, round patch.',
+        credit: 'NASA/JPL',
+        page: 'https://science.nasa.gov/photojournal/ganymede-color-global/',
+      },
     },
     {
       id: 'ganymede-stripes',
@@ -40,6 +46,12 @@ export const ganymede: Place = {
           { lat: -22, lon: -165, size: 16 },
         ],
       },
+      photo: {
+        real: 'photo',
+        alt: 'Icy ground on Ganymede, full of long grooves next to each other.',
+        credit: 'NASA/JPL/Brown University',
+        page: 'https://science.nasa.gov/photojournal/grooved-terrain-in-nippur-sulcus-on-ganymede/',
+      },
     },
     {
       id: 'ganymede-splash',
@@ -54,6 +66,12 @@ export const ganymede: Place = {
         text: 'Find a bright white splash, like where a snowball hit a wall.',
         sketch: 'M38 50a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M50 30L46 4L56 20M68 42L94 30L76 50M64 66L82 92L60 74M36 66L14 84L30 60M32 44L6 34L34 36',
         where: [{ lat: 11, lon: -27, size: 16 }],
+      },
+      photo: {
+        real: 'photo',
+        alt: 'Tros crater on Ganymede, with bright ice splashed out all around it.',
+        credit: 'NASA/JPL-Caltech/SwRI/MSSS',
+        page: 'https://science.nasa.gov/photojournal/junos-ganymede-close-up/',
       },
     },
     {
@@ -71,6 +89,13 @@ export const ganymede: Place = {
           { lat: 88, lon: 20, size: 18 },
           { lat: -88, lon: 20, size: 18 },
         ],
+      },
+      photo: {
+        real: 'photo',
+        note: 'Colors made stronger',
+        alt: 'Ganymede, with pale frost at both ends and darker ground in between.',
+        credit: 'NASA/JPL/DLR',
+        page: 'https://science.nasa.gov/photojournal/ganymedes-trailing-hemisphere/',
       },
     },
     {
