@@ -2051,12 +2051,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "puzzle-stars-again": {
-    "text": "You did it again! Hooray!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "mirror-stuck": {
     "text": "Blue mirrors are frozen stuck! They never turn, but light still bounces off them.",
     "voice": "af_heart",
@@ -2143,6 +2137,42 @@
   },
   "sling-flew-on": {
     "text": "The moon kept flying! The orange ring shows where it was. Throw to where it will be!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-next": {
+    "text": "Great throw! Here comes another one!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-watch-moon": {
+    "text": "Wow, you are good at this! Now watch out for the moon. It is in the way!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-again-too-much": {
+    "text": "Too much! Try a bit farther out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-again-too-little": {
+    "text": "Not enough! Try a bit closer, or pull less.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sling-back-one": {
+    "text": "Uh-oh, no more probes! Let’s fill up the box, and go back just one ring.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-stars-again": {
+    "text": "You did it again! Hooray!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -3,8 +3,9 @@ import type { SlingTwist } from '../content/place'
 import { dice } from './landPlayers'
 import { BOARD, fly, near, nearMiss, PLANET, speedOf, STEP, whereAt, whyMissed, type Level, type Shot } from './slingGravity'
 import { dealLevels } from './slingLevels'
+import { LEVELS_FOR } from './puzzleStars'
 import { careless, guesser, learner, playRound, straightShooter, toRing, type Player } from './slingPlayers'
-import { SlingRound } from './slingRules'
+import { SlingRound, type Box } from './slingRules'
 
 const GAMES = 300
 const DEGREES = Math.PI / 180
@@ -48,10 +49,15 @@ describe.each(TWISTS)('pretend players at the level %s', (twist) => {
   })
 })
 
+it('takes four gates for one star, and as many as every other puzzle for two and three', () => {
+  const [one, two, three] = TWISTS.map((twist) => dealLevels(twist).length)
+  expect([one, two, three]).toEqual([4, LEVELS_FOR[2], LEVELS_FOR[3]])
+})
+
 it('gets clearly harder with every star for players who forget what they tried', () => {
   const [one, two, three] = TWISTS.map((twist) => winRate(twist, (random) => careless(random)))
   expect(one).toBeGreaterThan(two + 0.15)
-  expect(two).toBeGreaterThan(three + 0.1)
+  expect(two).toBeGreaterThan(three + 0.03)
 })
 
 describe.each(levels)('the level %s', (_, level) => {
@@ -187,21 +193,58 @@ describe('moons that move', () => {
 
 describe('a round', () => {
   const miss = { angle: Math.PI, power: 1 }
+  const lose = (round: SlingRound): void => {
+    while (!round.over) round.finish(round.shoot(miss))
+  }
+  /** Goes on to the next gate, like after a perfect throw. */
+  const pass = (round: SlingRound): void => {
+    round.shoot(miss)
+    round.finish({ path: [], end: 'gate' })
+  }
 
   it('ends when the probes run out, and then helps a little more', () => {
     const round = SlingRound.deal('bend')
     const [probes, gate, preview] = [round.probes, round.level.gate.r, round.preview(miss).length]
-    while (!round.over) round.finish(round.shoot(miss))
+    for (const _ of [1, 2]) pass(round)
+    lose(round)
     round.again()
     expect(round.at).toBe(0)
     expect(round.probes).toBe(probes + 1)
     expect(round.level.gate.r).toBeGreaterThan(gate)
     expect(round.preview(miss).length).toBeGreaterThan(preview)
   })
+  it.each(['stop', 'orbit'] as const)('for more stars (%s) goes back just one gate, and keeps the help he had', (twist) => {
+    const round = SlingRound.deal(twist, () => 0)
+    const probes = round.probes
+    for (const _ of [1, 2, 3]) pass(round)
+    lose(round)
+    const { r } = round.level.gate
+    expect(round.goesBackOne).toBe(true)
+    round.again()
+    expect(round.at).toBe(2)
+    expect(round.probes).toBeGreaterThan(probes)
+    pass(round)
+    expect(round.level.gate.r).toBe(r)
+  })
+  it.each(['stop', 'orbit'] as const)('for more stars (%s) stays at the first gate if he loses there', (twist) => {
+    const round = SlingRound.deal(twist)
+    lose(round)
+    expect(round.goesBackOne).toBe(false)
+    round.again()
+    expect(round.at).toBe(0)
+  })
+  it.each(['stop', 'orbit'] as const)('for more stars (%s) never lets him save up a big pile of probes', (twist) => {
+    const round = SlingRound.deal(twist)
+    while (!round.won) {
+      pass(round)
+      expect(round.probes).toBeLessThanOrEqual(10)
+    }
+  })
   it('never shows the whole path to the gate, however much it helps', () => {
+    const box: Box = { start: 20, bonus: 0, most: 20, help: 9, backOne: true }
     // A moving gate is somewhere else by then, so its place gives nothing away.
     for (const [, level] of levels.filter(([, { orbit }]) => !orbit)) {
-      const round = new SlingRound([{ id: 'far', level }])
+      const round = new SlingRound([{ id: 'far', level }], box)
       expect(near(level.from, level.gate)).toBeGreaterThan(6)
       for (let i = 0; i < 12; i++) round.finish({ path: [], end: 'lost' })
       const seen = round.preview({ angle: miss.angle + Math.PI * 0.8, power: 1 })

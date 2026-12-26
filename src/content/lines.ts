@@ -241,6 +241,8 @@ export const SLING_LINES = {
   movingAway: line('sling-moving-away', 'You caught it! See the moon close to the planet? It zooms around faster than the others. Watch out for it!'),
   movingBoth: line('sling-moving-both', 'Great catch! Now fly through the blue ring first, and then catch the moon!'),
   movingAll: line('sling-moving-all', 'Last one! A blue ring, a fast moon, and a ring to catch. You can do it!'),
+  next: line('sling-next', 'Great throw! Here comes another one!'),
+  watchMoon: line('sling-watch-moon', 'Wow, you are good at this! Now watch out for the moon. It is in the way!'),
   tap: line('sling-tap', 'Hold on, and pull back like a slingshot. The farther you pull, the harder it throws!'),
   planet: line('sling-planet', 'Sploosh! Right into the clouds! Stay a bit farther away.'),
   moon: line('sling-moon', 'Bonk! That moon was in the way.'),
@@ -250,10 +252,14 @@ export const SLING_LINES = {
   stopTooLittle: line('sling-stop-too-little', 'You missed the blue ring! Fly a bit closer to the planet.'),
   thenTooMuch: line('sling-then-too-much', 'You got the blue ring! But then it turned too much. Fly a bit farther out, or pull harder.'),
   thenTooLittle: line('sling-then-too-little', 'You got the blue ring! But then it didn’t turn enough. Try to pull less!'),
+  // Short ones, for when he has heard the long ones in a long run.
+  againTooMuch: line('sling-again-too-much', 'Too much! Try a bit farther out.'),
+  againTooLittle: line('sling-again-too-little', 'Not enough! Try a bit closer, or pull less.'),
   flewOn: line('sling-flew-on', 'The moon kept flying! The orange ring shows where it was. Throw to where it will be!'),
   around: line('sling-around', 'Round and round it goes! Now it is a tiny moon. Try a bigger pull!'),
   dots: line('sling-dots', 'See the orange dots? That was your last throw. Now change it just a little!'),
   empty: line('sling-empty', 'Uh-oh, no more probes! Here is a bigger box, and bigger rings. Try again!'),
+  backOne: line('sling-back-one', 'Uh-oh, no more probes! Let’s fill up the box, and go back just one ring.'),
   again: line('sling-again', 'The green dots show what worked before. Can you do it again?'),
 } satisfies Record<string, Line>
 

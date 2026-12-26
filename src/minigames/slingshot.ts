@@ -9,7 +9,7 @@ import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
-import { whyMissed, type End, type Flight, type Point, type Shot } from './slingGravity'
+import { whyMissed, type End, type Flight, type Miss, type Point, type Shot } from './slingGravity'
 import { SlingPanel } from './slingPanel'
 import { SlingRound } from './slingRules'
 import { SlingStage } from './slingStage'
@@ -43,6 +43,9 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules, stars: numb
   let pulled = false
   /** The first miss explains what is left on the screen. */
   let toldDots = false
+  /** Two and three stars take many gates, so he hears each long line only once. */
+  const isLong = stars > 1
+  const heard = new Set<Line>()
   stage.setLevel(round.level, round.at, round.lesson)
   showCounts()
 
@@ -108,7 +111,8 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules, stars: numb
     if (round.won) return win()
     later(PAUSE, () => {
       nextProbe()
-      say(SLING_LINES[round.lesson.id])
+      if (isLong && round.last) remind()
+      else say(SLING_LINES[round.lesson.id])
     })
   }
 
@@ -128,7 +132,14 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules, stars: numb
   function reason(flight: Flight): Line {
     const { end } = flight
     if (end === 'planet' || end === 'moon' || end === 'around') return SLING_LINES[end]
-    const { ring, how } = whyMissed(round.level, flight)
+    const miss = whyMissed(round.level, flight)
+    const why = explain(miss)
+    if (isLong && heard.has(why)) return SLING_LINES[miss.how === 'tooMuch' ? 'againTooMuch' : 'againTooLittle']
+    heard.add(why)
+    return why
+  }
+
+  function explain({ ring, how }: Miss): Line {
     if (ring === 'stop') return SLING_LINES[how === 'tooMuch' ? 'stopTooMuch' : 'stopTooLittle']
     if (round.level.stop) return SLING_LINES[how === 'tooMuch' ? 'thenTooMuch' : 'thenTooLittle']
     return SLING_LINES[how]
@@ -162,15 +173,20 @@ export function slingshotScreen(place: Sight, rules: SlingshotRules, stars: numb
     state = 'lost'
     play('whoops')
     stage.remember(round.last)
-    say(SLING_LINES.empty)
-    later(PAUSE, () => panel.offerRetry(startOver))
+    say(round.goesBackOne ? SLING_LINES.backOne : SLING_LINES.empty)
+    later(PAUSE, () => panel.offerRetry(tryAgain))
   }
 
-  /** From the first gate, with more probes, bigger gates and longer previews. */
-  function startOver(): void {
+  /** With more probes, bigger gates and longer previews. */
+  function tryAgain(): void {
     round.again()
     nextProbe()
     showCounts()
+    remind()
+  }
+
+  /** He has thrown at this gate before, and still sees how. */
+  function remind(): void {
     say(round.last?.flight.end === 'gate' ? SLING_LINES.again : SLING_LINES.dots)
   }
 

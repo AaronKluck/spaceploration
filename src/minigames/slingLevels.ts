@@ -6,8 +6,13 @@ import type { Circle, Level, Point } from './slingGravity'
  * - `far`, `close`, `soft`, `onward`: the plain throws.
  * - `both...`: through a blue ring first. Its place decides how hard he has to pull.
  * - `moving...`: the gate goes around the planet with a moon.
+ * - `next`, `watchMoon`: nothing new to explain, in any of them.
  */
-export type LessonId = 'far' | 'close' | 'soft' | 'onward' | 'both' | 'bothSoft' | 'bothMiddle' | 'bothOnward' | 'moving' | 'movingAway' | 'movingBoth' | 'movingAll'
+export type LessonId =
+  | ('far' | 'close' | 'soft' | 'onward')
+  | ('both' | 'bothSoft' | 'bothMiddle' | 'bothOnward')
+  | ('moving' | 'movingAway' | 'movingBoth' | 'movingAll')
+  | ('next' | 'watchMoon')
 
 export interface Lesson {
   id: LessonId
@@ -43,18 +48,26 @@ const LESSONS: Record<SlingTwist, Lesson[]> = {
     { id: 'bothSoft', level: { from: { x: START, y: -1.5 }, stop: stop(2.4, -1.9), gate: gate(3.3, 3.6), moons: [] } },
     // Not too hard, and not too soft.
     { id: 'bothMiddle', level: { from: { x: START, y: -0.6 }, stop: stop(-3.4, -0.8), gate: gate(3.3, 2.8), moons: [] } },
-    // The blue ring is far away, and a moon is in the way of the wide throws.
-    { id: 'bothOnward', onward: true, level: { from: { x: START, y: -1.2 }, stop: stop(4, 1.5), gate: gate(5.4, -1.3), moons: [moon(1.4, 3.7)] } },
+    // Any pull can work, if the path comes down on the right side of the moon.
+    { id: 'watchMoon', level: { from: { x: START, y: -0.6 }, stop: stop(-2.9, 0.8), gate: gate(3.7, -2.8), moons: [moon(3, 1)] } },
+    // Softly again, but the blue ring is far away, and a moon is close to the way.
+    { id: 'bothOnward', onward: true, level: { from: { x: START, y: -0.8 }, stop: stop(2.5, 3), gate: gate(5.2, -1.2), moons: [moon(4.5, 2.2)] } },
   ],
   orbit: [
     // It comes toward him.
     { id: 'moving', level: { from: { x: START, y: -1.4 }, gate: movingGate(0.1, 3.8), moons: [], orbit: 1 } },
+    // It goes around the back of the planet, so he throws to the side where nothing is yet.
+    { id: 'next', level: { from: { x: START, y: -1.1 }, gate: movingGate(3.1, 2.2), moons: [], orbit: -1 } },
     // It flies away from him, and another moon goes around much faster.
     { id: 'movingAway', level: { from: { x: START, y: -0.8 }, gate: gate(-3.7, 1, 1.05), moons: [fastMoon(-1.3, 1.8)], orbit: -1 } },
     // Through the blue ring, and then the gate comes around the planet to meet the probe.
-    { id: 'movingBoth', level: { from: { x: START, y: -2.2 }, stop: stop(-2.6, -1.8), gate: movingGate(-3.8, 0.3), moons: [], orbit: -1 } },
+    { id: 'movingBoth', level: { from: { x: START, y: -1.1 }, stop: stop(0.7, -3.5), gate: movingGate(0.1, 3.8), moons: [], orbit: -1 } },
+    // The same, but the gate comes from behind him.
+    { id: 'next', level: { from: { x: START, y: -2.2 }, stop: stop(-2.6, -1.8), gate: movingGate(-3.8, 0.3), moons: [], orbit: -1 } },
     // Everything at once.
-    { id: 'movingAll', level: { from: { x: START, y: -1.3 }, stop: stop(0.6, 2.7), gate: movingGate(-2.5, -2.9), moons: [fastMoon(-1.8, 1.8)], orbit: 1 } },
+    { id: 'watchMoon', level: { from: { x: START, y: -1.3 }, stop: stop(0.6, 2.7), gate: movingGate(-2.5, -2.9), moons: [fastMoon(-1.8, 1.8)], orbit: 1 } },
+    // Everything at once, and only softly.
+    { id: 'movingAll', level: { from: { x: START, y: -2.3 }, stop: stop(3.5, -2.1), gate: movingGate(-2.5, 2.9), moons: [fastMoon(0.2, -2.5)], orbit: -1 } },
   ],
 }
 
