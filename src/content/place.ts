@@ -272,6 +272,8 @@ export interface StarMap {
   before?: number
   /** How many nights from now he has to find it, because of clouds. One night if left out. */
   ahead?: number
+  /** Looks through the telescope. Three if left out. Fewer stop him from trying every place where lines cross. */
+  looks?: number
 }
 
 /** Plan every picture of one flight past a world and its moons, before the probe gets there. Only for Pluto so far. */

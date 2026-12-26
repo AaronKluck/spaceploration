@@ -13,7 +13,7 @@ import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 import { frame } from './tugCamera'
 import { TugPanel } from './tugPanel'
-import { iceUnder, LOOKS, straighten, TugRound, type Seen } from './tugRound'
+import { iceUnder, straighten, TugRound, type Seen } from './tugRound'
 import { angleTo, far, lineOf, MAP, onMap, type Ice, type Point } from './tugSky'
 import { NIGHT, TugStage } from './tugStage'
 
@@ -57,7 +57,7 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
 
   function showCounts(): void {
     panel.showMaps(round.done, maps.length)
-    panel.showLooks(round.looks, LOOKS)
+    panel.showLooks(round.looks, round.allLooks)
     panel.showProbes(round.probes, round.map.probes ?? 0)
     panel.showNights(round.map.before ? (round.map.ahead ?? 1) : 0)
     wake()
