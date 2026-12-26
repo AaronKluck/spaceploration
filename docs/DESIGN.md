@@ -114,7 +114,9 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 - A puzzle has stars if its rules have `levels`: one entry for every star. Mirrors is the first one. The others still have one way to play.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers the next star right away.
+- **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
+- In a long run, losing costs the level he is on, or one level more at most. It never sends him back to the start.
 - The save keeps his best for each place. A prize from before there were stars counts as one star. See `src/minigames/puzzleStars.ts`.
 
 **The planet supplies, the minigame plays.** Each place has one file in `src/content/` with its ground, sky, air, gravity, soil layers, buried treasure and facts. Minigames read that file and never ask which planet they are on. So a new planet works in every minigame right away, and a better minigame improves every planet.
