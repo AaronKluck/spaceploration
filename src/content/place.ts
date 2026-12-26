@@ -107,8 +107,10 @@ export interface Sight extends Goal {
 /** What every puzzle has: a prize at the end, and the story of how he gets it. */
 export interface Prize {
   intro: string
+  /** Kept once he wins, and the name of the picture beside the story. */
   reward: PartKind
-  rewardName: string
+  /** Leave it out on moons where the real prize is a piece of the star map. Then the story only tells what people could do there. */
+  rewardName?: string
   /** How what he did becomes the reward. */
   steps: string[]
   source: string
@@ -370,11 +372,10 @@ export const SLINGSHOT = 'slingshot' as string as PartKind
 /** Earned on Jupiter's moons. These two help him dig: see src/minigames/digTools.ts. */
 export const MELT_PROBE = 'meltProbe' as string as PartKind
 export const ICE_RADAR = 'iceRadar' as string as PartKind
-/** These two are just for fun. Nothing needs them yet. */
+/** On the other moons, the real prize is a piece of the star map (src/travel/pieces.ts). These name the pictures in their stories. */
 export const SULFUR_BRICKS = 'sulfurBricks' as string as PartKind
 export const MOON_BASE = 'moonBase' as string as PartKind
 
-/** Earned on Saturn's moons, just for fun. */
 export const DRAGONFLY = 'dragonfly' as string as PartKind
 export const JET_CATCHER = 'jetCatcher' as string as PartKind
 export const WOBBLE_WATCHER = 'wobbleWatcher' as string as PartKind
@@ -384,7 +385,6 @@ export const STATIC_CATCHER = 'staticCatcher' as string as PartKind
 /** Earned at Saturn. This one is a rocket part. */
 export const NUCLEAR_BATTERY: PartKind = 'nuclearBattery'
 
-/** Earned on Uranus's moons, just for fun too. */
 export const JET_PACK = 'jetPack' as string as PartKind
 export const SODA_MAKER = 'sodaMaker' as string as PartKind
 export const TOOL_PRINTER = 'toolPrinter' as string as PartKind

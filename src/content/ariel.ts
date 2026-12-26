@@ -125,7 +125,6 @@ export const ariel: Place = {
     twists: ['tough'],
     icy: true,
     reward: SODA_MAKER,
-    rewardName: 'Soda machine',
     steps: [
       'Dry ice is not made of water. When it warms up, it skips the puddle and turns right into gas!',
       'Squeeze that gas into cold water, and the water gets full of bubbles.',

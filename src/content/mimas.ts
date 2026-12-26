@@ -143,7 +143,6 @@ export const mimas: Place = {
     twists: ['tough'],
     icy: true,
     reward: WOBBLE_WATCHER,
-    rewardName: 'Wobble watcher',
     steps: [
       'You dug up ice! But what is under it? Nobody can dig that deep.',
       'So scientists looked at lots of pictures, and saw Mimas wobble. It wobbles twice as much as they thought it would!',

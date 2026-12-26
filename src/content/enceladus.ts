@@ -159,7 +159,6 @@ export const enceladus: Place = {
     twists: ['tough', 'gas'],
     icy: true,
     reward: JET_CATCHER,
-    rewardName: 'Spray catcher',
     steps: [
       'Melt it, and you have real water from a hidden ocean!',
       'Cassini flew through the spray, and found almost everything that life needs.',

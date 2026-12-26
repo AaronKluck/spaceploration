@@ -4,6 +4,7 @@ interface Props {
   class?: string
   label?: string
   role?: string
+  alt?: string
   onclick?: () => void
   [data: `data-${string}`]: string
 }
@@ -34,6 +35,7 @@ const ICONS = {
   lock: '<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',
   camera: '<path d="M4 8h4l2-2.500h4L16 8h4v11H4zM12 10a3.300 3.300 0 1 0 0 6.600a3.300 3.300 0 0 0 0-6.600z"/>',
   radar: '<path d="M5 5a10.500 10.500 0 0 0 14 14zM12 12l4-4M16.500 3.500a5 5 0 0 1 4 4M9 18l-2 3h6"/>',
+  piece: '<path d="M4 8l12-4 4 5-2 8-12 3-3-5zM8 14.500l8-5"/>',
   star: '<path d="M12 2.8l2.8 6 6.500.8-4.800 4.500 1.300 6.500L12 17.400l-5.800 3.200 1.300-6.500L2.700 9.600l6.500-.8z"/>',
   check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
 } as const

@@ -1,5 +1,5 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, MOON_LINES, NEXT_LINES } from '../content/lines'
+import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, MOON_LINES, NEXT_LINES, STAR_MAP_LINES } from '../content/lines'
 import { BIG_DISH, DRAGONFLY, FUEL_STOP, MELT_PROBE } from '../content/place'
 import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
@@ -21,8 +21,11 @@ import { fuelStop } from './fuelStop'
 import { dragonfly } from './dragonfly'
 import { canVisit, finished, isPlace, missing, nextPlaces, startFor } from './goals'
 import { meltProbe } from './meltProbe'
+import { foundCrossing, hasEnough, hearsRuins, piecesFound } from './pieces'
+import { progressOn } from './progress'
 import { RealMap } from './realMap'
 import { RealScale } from './realScale'
+import { STAR_MAP_SEEN } from './starMap'
 import { sunShield } from './sunShield'
 import { flightPath, Trip } from './trip'
 
@@ -88,7 +91,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   const next = nextPlaces()
   // A tall screen has room above and below, so spread the worlds out that way. A phone held sideways has none to spare.
   const isTall = innerHeight > innerWidth
-  const spread = new Vector3(1, isTall ? 3.3 : innerHeight < 480 ? 0.85 : 1, 1)
+  const spread = new Vector3(1, isTall ? 3.3 : innerHeight < 480 ? 0.8 : 1, 1)
   /** Moons stay closer to their planet than that, or up close they would be off the screen. */
   const easyPlace = ({ id, easy }: Body): Vector3 => {
     // The belt is only seen up close, where there is enough room already.
@@ -144,6 +147,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     el(
       'div',
       { class: 'views' },
+      piecesFound() > 0 && starMapButton(),
       el('button', { class: 'only-easy', onclick: () => setView('real') }, 'Show the real size'),
       el('button', { class: 'only-real', onclick: () => setView('zoomed') }, 'Zoom in on Earth'),
       el('button', { class: 'only-zoomed', onclick: () => setView('real') }, 'Zoom out'),
@@ -185,6 +189,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (!isPlace(id)) {
       play('tap')
       if (id === 'sun' && save.earned.includes('sunShield')) return say(MAP_LINES.parker)
+      if (id === 'ruins') return say(STAR_MAP_LINES.ruins)
       if (id === 'earth' && hasDish) return say(MAP_LINES.dish)
       return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
     }
@@ -233,7 +238,10 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function whereNext(): Line[] {
     if (view === 'close') return [closeLine()]
-    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [hasDish ? MAP_LINES.dish : MAP_LINES.allDone]
+    if (hasEnough() && !foundCrossing()) return [STAR_MAP_LINES.go]
+    if (next.length) return next.flatMap((id) => goalLine(id) ?? [])
+    if (!hasEnough()) return [STAR_MAP_LINES.hunt]
+    return [hearsRuins() ? STAR_MAP_LINES.ruins : hasDish ? MAP_LINES.dish : MAP_LINES.allDone]
   }
 
   function goalLine(id: PlaceId): Line | undefined {
@@ -268,6 +276,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function isShown(id: BodyId): boolean {
     const home = hiddenIn(id)
+    if (id === 'ruins') return view === 'easy' && !trip && hearsRuins()
     if (view === 'close') return id !== 'belt' && (id === cluster || home === cluster)
     if (ends.includes(id)) return true
     if (id === 'belt') return view === 'easy' && !ends.some((end) => hiddenIn(end) === id)
@@ -345,9 +354,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
       spot.copy(b.group.position).project(camera)
       const x = ((spot.x + 1) / 2) * innerWidth
       const y = ((1 - spot.y) / 2) * innerHeight
-      // A mystery world at the very edge needs no name.
-      const edge = b.secret ? -30 : 40
-      const offScreen = spot.z > 1 || x < -40 || x > innerWidth + edge || y < -40 || y > innerHeight + 40
+      const offScreen = spot.z > 1 || x < -40 || x > innerWidth + 40 || y < -40 || y > innerHeight + 40
       b.pin.classList.toggle('gone', !b.group.visible || isReal || offScreen || b.id === 'sun')
       b.pin.style.transform = `translate(${x}px, ${y}px)`
       b.pin.style.setProperty('--r', `${Math.max(radius, 9)}px`)
@@ -391,6 +398,12 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   }
 }
 
+/** It stands out until he has opened it, and again when he can see where the lines cross. */
+function starMapButton(): HTMLElement {
+  const isNew = !save.told.includes(STAR_MAP_SEEN) || (hasEnough() && !foundCrossing())
+  return el('button', { class: `star-map-button only-easy ${isNew ? 'hint' : ''}`, onclick: () => go({ name: 'starMap' }) }, icon('piece'), 'Star map')
+}
+
 /** How far to move a name sideways so that none of it is cut off. */
 function intoView(x: number, name: HTMLElement): number {
   const room = name.offsetWidth / 2 + 6
@@ -405,6 +418,6 @@ function makePin(body: Body, onclick: () => void): HTMLButtonElement {
   return el(
     'button',
     { class: `pin ${body.secret || locked ? 'locked' : ''}`, label: body.secret ? 'A mystery world' : body.name, onclick },
-    el('span', { class: 'name' }, (locked || body.secret) && icon('lock'), body.secret ? '???' : body.name),
+    el('span', { class: 'name' }, el('span', { class: 'who' }, (locked || body.secret) && icon('lock'), body.secret ? '???' : body.name), progressOn(body.id)),
   )
 }

@@ -8,7 +8,7 @@ import { HEART } from '../world/pluto/pluto'
 import { boulder } from '../world/terrain'
 import { latLon } from '../world/worlds'
 
-export type BodyId = 'sun' | 'earth' | 'belt' | PlaceId
+export type BodyId = 'sun' | 'earth' | 'belt' | 'ruins' | PlaceId
 
 /** One astronomical unit (Earth to the Sun) in the real view. Everything there is true to scale. */
 export const AU = 8
@@ -90,7 +90,9 @@ export const BODIES: Body[] = [
   { id: 'oberon', name: places.oberon.name, secret: false, easy: new Vector3(11.17, -1.62, -2.02), easySize: 0.39, real: besideUranus(583_511), realSize: real(761), turn: -2.2, spin: 0 },
   { id: 'neptune', name: places.neptune.name, secret: false, easy: new Vector3(12.7, -3, -3), easySize: 0.82, real: NEPTUNE_REAL, realSize: real(24_622), turn: 1.1, spin: 0.08 },
   { id: 'triton', name: places.triton.name, secret: false, easy: new Vector3(14.6, -2.3, -2), easySize: 0.42, real: beside(NEPTUNE_REAL, 354_800), realSize: real(1353), turn: -1.6, spin: 0 },
-  { id: 'pluto', name: places.pluto.name, secret: false, easy: new Vector3(7.9, -4.7, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
+  { id: 'pluto', name: places.pluto.name, secret: false, easy: new Vector3(7.6, -4.7, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
+  // Made up, so it is not on the real map. One of the icy worlds in the Kuiper Belt, with something on it.
+  { id: 'ruins', name: '???', secret: true, easy: new Vector3(12.5, -4.7, 0), easySize: 0.5, real: fromSun(45), realSize: real(20), turn: 0, spin: 0.15 },
 ]
 
 /** A world on the real map, and how long a real robot took to get there (or people, for the Moon). */
@@ -121,13 +123,14 @@ const TIMES: Partial<Record<BodyId, string>> = {
 }
 
 /** Moons are left out, because they are too close to their planets. Ours shows up when he zooms in on Earth. */
-export const REAL_WORLDS: RealWorld[] = BODIES.filter(({ id }) => id !== 'belt' && (id === 'moon' || !isMoonOfAPlanet(id))).map(
+export const REAL_WORLDS: RealWorld[] = BODIES.filter(({ id }) => id !== 'belt' && id !== 'ruins' && (id === 'moon' || !isMoonOfAPlanet(id))).map(
   ({ id, name, real }) => ({ id, name, time: TIMES[id], at: real }),
 )
 
 /** The 3D model for a body, plus the part that spins. */
 export function bodyModel(id: BodyId): { group: Group; ball: Object3D } {
   if (id === 'belt') return clump()
+  if (id === 'ruins') return iceball()
   return id === 'pluto' ? withMoons(planet(id)) : planet(id)
 }
 
@@ -141,6 +144,12 @@ function withMoons({ group, ball }: { group: Group; ball: Object3D }): { group: 
     plutoMoonAt('hydra', new Vector3(-0.6, 1.95, -0.5), 0.14),
   )
   return { group, ball }
+}
+
+/** A lump of ice, too far away to see what is on it. */
+function iceball(): { group: Group; ball: Object3D } {
+  const ball = solid(boulder(3), paint('#a9c4d8', 'frost'))
+  return { group: new Group().add(ball), ball }
 }
 
 /** A few asteroids close together, to stand for the whole belt. `x, y, z, size` for each. */

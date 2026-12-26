@@ -241,6 +241,37 @@ export const MAP_LINES = {
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
 
+/** The alien star map, and the strange pieces he digs up on the moons. They are the only made-up things before the ruins, and he hears that they are. */
+export const STAR_MAP_LINES = {
+  first: line('piece-first', 'Hey, what is that? You found a strange, shiny piece with a glowing line on it! The moon is real, but this part is made up. Are there more pieces like it?'),
+  another: line('piece-another', 'Look, another strange piece was hiding here! Let’s put it on the star map.'),
+  enough: line('piece-enough', 'You have twelve pieces! That is enough to see where the lines go. Open the star map!'),
+  last: line('piece-last', 'That is the very last piece! You found every single one!'),
+  intro: line('star-map-intro', 'Wow, the strange pieces fit together! It is a star map. It is made up, but who could have made it?'),
+  // https://science.nasa.gov/mission/voyager/frequently-asked-questions/
+  voyager: line('star-map-voyager', 'Real robots carry a map a bit like this! Both Voyagers have one, and its lines show where our Sun is.'),
+  more: line('star-map-more', 'We need more pieces to see where the lines go. Tap an empty spot to find out which moon is hiding one!'),
+  cross: line('star-map-cross', 'Now follow the lines! They all point to the same spot. Can you tap where they cross?'),
+  miss: line('star-map-miss', 'The lines don’t cross there. Follow one with your finger, and then another!'),
+  right: line('star-map-right', 'Yes! All the lines cross right there!'),
+  listen: line('star-map-listen', 'But what is out there? We need something that can listen really, really far. Maybe there is something at Pluto that can help!'),
+  // The belt and its icy worlds are real, and Pluto is one of them: https://science.nasa.gov/solar-system/kuiper-belt/facts/
+  beep: line('star-map-beep', 'Shh, listen! Your giant dish hears a beep from that spot. It comes from the Kuiper Belt, way out past Neptune! What could it be?'),
+  found: line('star-map-found', 'You found this piece already! See how its line glows?'),
+  far: line('star-map-far', 'A piece goes here, but that moon is still too far away. Keep exploring!'),
+  go: line('map-star-map', 'You have enough strange pieces to see where the lines go! Tap the star map!'),
+  hunt: line('map-more-pieces', 'There are still strange pieces hiding on the moons! Tap the star map to see where.'),
+  ruins: line('map-beep', 'Beep, beep! Something is calling from the Kuiper Belt, a giant ring of icy worlds. But we can’t go there yet!'),
+} satisfies Record<string, Line>
+
+/** Said when he taps the empty spot of a piece that he can go and get. */
+export const PIECE_LINES: Partial<Record<PlaceId, Line>> = Object.fromEntries(
+  (['Europa', 'Io', 'Ganymede', 'Callisto', 'Titan', 'Enceladus', 'Mimas', 'Iapetus', 'Hyperion', 'Miranda', 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Triton'] as const).map((name) => {
+    const id = name.toLowerCase()
+    return [id, line(`piece-${id}`, `One of the pieces is hiding on ${name}! Let’s go and find it!`)]
+  }),
+)
+
 /** Said up close to a planet with moons. */
 export const MOON_LINES: Partial<Record<PlaceId, Line>> = {
   jupiter: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),

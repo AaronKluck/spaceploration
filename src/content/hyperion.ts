@@ -143,7 +143,6 @@ export const hyperion: Place = {
     twists: ['boom'],
     icy: true,
     reward: STATIC_CATCHER,
-    rewardName: 'Zap catcher',
     steps: [
       'You got the ice! Careful, the ground here is full of static electricity.',
       'That is the zap you feel when you touch a doorknob after walking on a rug.',

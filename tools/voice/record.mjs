@@ -33,6 +33,7 @@ const SOUNDS_LIKE = {
   Ariel: 'Airiel',
   Oberon: 'Ohberon',
   Charon: 'Sharon',
+  Kuiper: 'Kyper',
   Kerberos: 'Curberoce',
 }
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')

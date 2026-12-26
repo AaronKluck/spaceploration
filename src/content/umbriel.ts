@@ -114,7 +114,6 @@ export const umbriel: Place = {
     twists: ['boom'],
     icy: true,
     reward: TOOL_PRINTER,
-    rewardName: 'Tool printer',
     steps: [
       'Plastic is made mostly of carbon. So carbon is great for making things!',
       'A 3D printer melts plastic and draws with it, one thin layer on top of another.',

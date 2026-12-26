@@ -5,6 +5,8 @@ export type Route =
   | { name: 'title' }
   /** `around` opens it close to a planet and its moons, or to the asteroid belt. */
   | { name: 'map'; travelTo?: PlaceId; around?: Cluster }
+  /** The strange pieces from the moons, put together. */
+  | { name: 'starMap' }
   | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }
   | { name: 'land'; id: PlaceId }

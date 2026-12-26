@@ -574,11 +574,12 @@ body.dragging * {
   position: absolute;
   top: calc(var(--r) + 10px);
   left: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
   min-height: 48px;
   padding: 6px 18px 8px;
+  line-height: 1.25;
   white-space: nowrap;
   background: var(--panel);
   border-radius: 24px;
@@ -589,15 +590,67 @@ body.dragging * {
 @media (max-width: 600px), (max-height: 480px) {
   .pin .name {
     top: calc(var(--r) + 5px);
-    min-height: 36px;
-    padding: 2px 11px 4px;
+    min-height: 34px;
+    padding: 1px 10px 3px;
     font-size: 15px;
+    line-height: 1.15;
   }
 }
 
 .pin .line-icon {
   width: 24px;
   height: 24px;
+}
+
+.pin .who,
+.pin .piece-mark {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* What he has won there, under the name. */
+.pin .star-row {
+  margin: 0;
+}
+
+.pin .star-row .line-icon,
+.pin :is(.piece-mark, .done-mark) .line-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.pin .piece-mark {
+  gap: 2px;
+  color: #a9a0c4;
+}
+
+.pin .piece-mark.found {
+  color: #1f7a8c;
+}
+
+.pin .piece-mark.found .line-icon:first-child {
+  fill: #9ff0e4;
+}
+
+.pin .done-mark .line-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.pin .done-mark,
+.pin .piece-mark .line-icon + .line-icon {
+  color: #2f7d3b;
+  stroke-width: 3.4;
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+  .pin .star-row .line-icon,
+  .pin :is(.piece-mark, .done-mark) .line-icon {
+    width: 14px;
+    height: 14px;
+  }
 }
 
 .pin.locked .name {

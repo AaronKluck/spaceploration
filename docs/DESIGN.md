@@ -28,11 +28,20 @@ A session should feel complete in 10 to 15 minutes.
 | 3 | Asteroid belt (Vesta, Ceres) | Ion engine, then a fuel stop on Ceres | Real: NASA's Dawn used one to visit both. Making fuel from the ice on Ceres is only a plan on paper |
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
-| 6 | Alien ruins at the edge of the solar system | Warp drive | Made up |
+| 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
 | 7 | Nearby stars with known planets | Star map, alien friends | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
-The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there.
+The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there. Not built yet.
+
+### The alien star map
+
+This is the reason to visit every moon. Each of the 15 moons of Jupiter, Saturn, Uranus and Neptune hides one strange metal piece, which he finds when he wins the puzzle there (`src/travel/pieces.ts`). They are the only made-up things before the ruins, so each one has the pink "Made up" badge, and Heart says it.
+
+- **The prize:** first he sees the true story of what he dug up, and then "Wait, what's that?" shows the piece. Europa, Ganymede and Triton also give a tool that he can use. On the other moons the piece is the only prize, so `rewardName` is left out. `reward` still says that he won, so moons he finished before there were pieces count too.
+- **The map** (`src/travel/starMap.ts`, from a button on the easy map): the pieces from one planet lie on one line. An empty spot tells him which moon to visit. With any 12 pieces he can see where the four lines meet, and he taps that spot. All 15 will open something extra in the ruins.
+- **Real:** both Voyagers carry [a map with lines to 14 spinning stars](https://science.nasa.gov/mission/voyager/frequently-asked-questions/) that shows where our Sun is.
+- **The signal:** once he has found the spot and has Pluto's giant dish, it hears a beep, and a locked "???" appears past Pluto on the easy map. It is in the [Kuiper Belt](https://science.nasa.gov/solar-system/kuiper-belt/facts/), which his rocket can reach. The Oort cloud is much too far: Voyager 1 needs about 300 more years to get there. It is not on the real map, because it is made up.
 
 The way splits in two after the Moon, and he can switch between the halves whenever he likes. The map names every place he can go next. Both halves are needed for Jupiter:
 
@@ -47,11 +56,11 @@ Venus is hidden under clouds, so he has to switch on radar before he can find an
 
 Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
 
-Saturn has no ground. Its rings are the star of the show: they throw a shadow on the planet, and the planet throws one on them. It has five moons to visit. Two are the main ones: Titan (orange haze, radar, seas of methane, a thick-air parachute landing) and Enceladus (ice that sprays out at the south pole, and Saturn in the sky with its rings seen from the side). Titan earns the Dragonfly robot, which then stands on Titan on the map. Enceladus earns a spray catcher, which is only an idea so far, and the game says so.
+Saturn has no ground. Its rings are the star of the show: they throw a shadow on the planet, and the planet throws one on them. It has five moons to visit. Two are the main ones: Titan (orange haze, radar, seas of methane, a thick-air parachute landing) and Enceladus (ice that sprays out at the south pole, and Saturn in the sky with its rings seen from the side). After Titan's puzzle, the Dragonfly robot stands on Titan on the map. The story on Enceladus is about a spray catcher, which is only an idea so far, and the game says so.
 
 The other three are there because each one has something no other world has:
 
-| Moon | What is special | What he does | Prize |
+| Moon | What is special | What he does | The story of what he dug up |
 |---|---|---|---|
 | Mimas | One crater so big that the crash almost broke the moon, and Saturn filling the sky | Digs for ice | Wobble watcher: the wobble is how scientists found signs of a hidden ocean |
 | Iapetus | One half dark and one half bright, a wall of mountains around its middle, and a good view of the rings | Plans a rover's way to white ice that small crashes dug up from under the dark dust | Ring camera |
@@ -59,13 +68,13 @@ The other three are there because each one has something no other world has:
 
 Hyperion tumbles, so its real maps start anywhere, and its features are not at real coordinates here.
 
-Uranus lies on its side, and so do its rings and the way its moons go around. Its five big moons (Miranda, Ariel, Umbriel, Titania and Oberon) stay hidden on the map until he opens Uranus. All five are side trips with their own dig, prize and photo clues. Only Voyager 2 ever flew past, in 1986, and it saw just their southern halves. So the other half of each moon is an empty map grid, and Heart says why. It earns the giant light sail. Small ones have really flown, and a giant one is only an idea, so the game says that. Sunlight is weak out there, so the sail opens close to the Sun and does its work early.
+Uranus lies on its side, and so do its rings and the way its moons go around. Its five big moons (Miranda, Ariel, Umbriel, Titania and Oberon) stay hidden on the map until he opens Uranus. All five are side trips with their own dig, story and photo clues. Only Voyager 2 ever flew past, in 1986, and it saw just their southern halves. So the other half of each moon is an empty map grid, and Heart says why. It earns the giant light sail. Small ones have really flown, and a giant one is only an idea, so the game says that. Sunlight is weak out there, so the sail opens close to the Sun and does its work early.
 
 Neptune has no ground. It is pale blue, only a bit bluer than Uranus, because the deep blue in old pictures was added to show the clouds better. Its dark storm and white clouds are the ones Voyager 2 saw in 1989. It earns the fusion engine.
 
 Triton is its only moon to visit, and it is a side trip: melon-skin ground, a pink ice cap, and dark plumes that bend in the thin wind (`plumes` in `src/world/worlds.ts`). Voyager 2 saw only about 40% of it, and the game says so. Its prize is the **super-cold camera**, which helps in every photo mission: after a wrong picture, a blue arrow shows the way for a few seconds. It also makes the telescope's ring bigger in Neptune's puzzle.
 
-Pluto is the last real stop. It needs Neptune's fusion engine, and the trip swings around Jupiter, as New Horizons really did. Pluto has five moons, but none of them is a place of its own: they are around it on the map, behind it on its own screen, and all of them are in its puzzle. It earns a giant space dish, which is not a rocket part. It stands on Earth on the easy map, and on the real map he can hear the three robots past Pluto with it. "What else is out there?" is the only hint at the ruins so far.
+Pluto is the last real stop. It needs Neptune's fusion engine, and the trip swings around Jupiter, as New Horizons really did. Pluto has five moons, but none of them is a place of its own: they are around it on the map, behind it on its own screen, and all of them are in its puzzle. It earns a giant space dish, which is not a rocket part. It stands on Earth on the easy map, and on the real map he can hear the three robots past Pluto with it. It also hears the ruins.
 
 ## Rocket builder
 
@@ -456,6 +465,7 @@ Test it with two pretend players: one that follows the clues should always be ab
 ### Two maps
 
 - **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own. While he still has to win Jupiter's prize, Jupiter bounces up close too, and tapping it there leads straight back to it.
+- **Progress:** under the name of each world he has visited are the stars he has won there, or a check mark if its puzzle has no stars. Up close, each moon shows whether he has found its piece (`src/travel/progress.ts`).
 - **Real map:** true sizes and distances. One button smoothly morphs between them, and the planets shrink to specks.
 
 The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling or tapping the arrows. The planets are too tiny to see there, so each gets a circle with a zoomed-in picture of it (`src/travel/closeUps.ts`) and a name with a line to it. Names move out of each other's way (`src/travel/spread.ts`). Under each name is how long a real robot took to fly there, such as 7 months to Mars. Past Pluto, Heart says that the next star is over 70,000 years away at Voyager 1's speed. That is the reason he needs a warp drive. With the giant dish from Pluto the map goes on, past New Horizons and Voyager 2 to Voyager 1 (`src/travel/farRobots.ts`). Tapping a robot makes it beep and say something true about itself. How far they are is from December 2026. Our Moon only shows up after zooming in on Earth.
@@ -466,14 +476,14 @@ The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling
 |---|---|---|
 | **We know** | Green check | Just says it |
 | **Scientists think** | Yellow question mark | Starts with "Scientists think..." |
-| **Made up** (from the ruins onward) | Pink star | Goofy alien, and starts with "This one is made up!" |
+| **Made up** (the star map, and from the ruins onward) | Pink star | Goofy alien, and starts with "This one is made up!" |
 
 Never rely on color alone: the icon, the word and what is said all differ.
 
 **Where each one belongs:**
 
-- **Solar system:** real things only. There is plenty that is amazing and true. Guesses are welcome when scientists make them too, but must sound like guesses: "scientists think there *could be* life under Europa's ice."
-- **Alien ruins, at the edge of the solar system:** the first made-up thing in the game.
+- **Solar system:** real things only, except the pieces of the star map. There is plenty that is amazing and true. Guesses are welcome when scientists make them too, but must sound like guesses: "scientists think there *could be* life under Europa's ice."
+- **Alien ruins, in the Kuiper Belt:** the first made-up place in the game.
 - **Other stars:** say what we really know first, then invent something wild that still fits the science. A planet locked to one side of its star could have creatures living in the sunset ring. No Moon cheese.
 
 Exoplanets need care. We often know a planet's size, year length and rough temperature, but not its appearance. The planet gets **We know** facts, and its scenery is labeled **Made up**.

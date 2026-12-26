@@ -14,12 +14,14 @@ import { placeScreen } from './places/place'
 import { title } from './places/title'
 import { save, store } from './save/save'
 import { map } from './travel/map'
+import { starMap } from './travel/starMap'
 import { preparePlanet } from './world/planets'
 import { sceneIn } from './world/sky'
 
 setRoutes({
   title: () => title(),
   map: (r) => map(r.travelTo, r.around),
+  starMap: () => starMap(),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   land: (r) => landScreen(r.id),

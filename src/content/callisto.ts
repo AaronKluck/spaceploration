@@ -131,7 +131,6 @@ export const callisto: Place = {
     // The first few miles down are mostly ice: https://www.jpl.nasa.gov/news/galileo-returns-new-insights-into-callisto-and-europa/
     icy: true,
     reward: MOON_BASE,
-    rewardName: 'Moon base',
     steps: [
       'Melt the ice. Now you have water!',
       'Zap some of the water to make oxygen to breathe, and rocket fuel.',

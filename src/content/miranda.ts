@@ -129,7 +129,6 @@ export const miranda: Place = {
     twists: ['boom'],
     icy: true,
     reward: JET_PACK,
-    rewardName: 'Jet pack',
     steps: [
       'Heat up the ice until it turns into steam. Now squirt the steam out of a little hole!',
       'The steam shoots one way, and you zoom the other way!',

@@ -130,7 +130,6 @@ export const titania: Place = {
     twists: ['tough'],
     icy: true,
     reward: QUAKE_LISTENER,
-    rewardName: 'Quake listener',
     steps: [
       'Melt the metal, and build a machine that feels the ground shake, even a tiny bit.',
       'A shake goes fast through some things, and slowly through others. That tells us what is down there!',

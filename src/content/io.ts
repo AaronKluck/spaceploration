@@ -134,7 +134,6 @@ export const io: Place = {
     // Real gas: a cloud of it stands over Prometheus.
     twists: ['tough', 'gas'],
     reward: SULFUR_BRICKS,
-    rewardName: 'Sulfur bricks',
     steps: [
       'Melt the sulfur, and mix in some crushed rock.',
       'Let it cool, and it turns into hard bricks! You do not even need water.',

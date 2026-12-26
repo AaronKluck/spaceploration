@@ -163,7 +163,6 @@ export const iapetus: Place = {
     // A short trip, without stars: Mars has those.
     levels: [['rocks', 'sand', 'hills']],
     reward: RING_CAMERA,
-    rewardName: 'Ring camera',
     steps: [
       'Your rover brought white ice! It was hiding under all that black dust.',
       'Melt it, and you have water to drink at your camp.',

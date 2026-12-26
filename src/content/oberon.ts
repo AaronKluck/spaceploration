@@ -128,7 +128,6 @@ export const oberon: Place = {
     twists: ['boom', 'tough'],
     icy: true,
     reward: WATER_TELESCOPE,
-    rewardName: 'Liquid telescope',
     steps: [
       'Melt the ice. In space, water does not spill! It floats, and pulls itself into a smooth, round shape.',
       'A smooth, shiny shape like that can be the mirror of a telescope.',

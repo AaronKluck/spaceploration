@@ -159,7 +159,6 @@ export const titan: Place = {
     twists: ['tough', 'boom'],
     icy: true,
     reward: DRAGONFLY,
-    rewardName: 'Dragonfly robot',
     steps: [
       'Scientists want to know what is in the ground here. It could tell us how life begins!',
       'So they are building a flying robot named Dragonfly. It has eight pairs of spinning blades.',
