@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import type { RollRules, Wheel } from '../content/place'
 import { places } from '../content/places'
 import { isWon, startOf, tumble, turn, type Board, type State, type Thing, type Way } from './rollBoard'
@@ -25,6 +25,9 @@ function dealsOf(wheel: Wheel): Deal[] {
   }
   return dealt.get(wheel)!
 }
+
+// Done first, with time to spare, so a busy computer does not make a test fail.
+beforeAll(() => WHEELS.forEach(({ wheel }) => dealsOf(wheel)), 120_000)
 
 const PLAYS = 40
 const winRate = (wheel: Wheel, player: Player, misses = 0): number => {

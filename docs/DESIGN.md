@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), and so does half of stage 4 (Jupiter and its four big moons), in the final look. Next: watch him play, then decide what to build.
+Status: stages 1 to 3 have places to visit (Moon, Mars, Vesta, Ceres, Venus, Mercury), half of stage 4 (Jupiter and its four big moons), and the first part of stage 5 (Uranus and its five big moons), in the final look. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -45,6 +45,10 @@ Venus is hidden under clouds, so he has to switch on radar before he can find an
 
 Mercury earns the solar wings, and a small Messenger robot stands beside it on the map afterwards. Once he has the Sun shield, tapping the Sun tells a story about the Parker probe.
 
+Uranus lies on its side, and so do its rings and the way its moons go around. Its five big moons (Miranda, Ariel, Umbriel, Titania and Oberon) stay hidden on the map until he opens Uranus. All five are side trips with their own dig, prize and photo clues. Only Voyager 2 ever flew past, in 1986, and it saw just their southern halves. So the other half of each moon is an empty map grid, and Heart says why. It earns the giant light sail. Small ones have really flown, and a giant one is only an idea, so the game says that. Sunlight is weak out there, so the sail opens close to the Sun and does its work early.
+
+Until Saturn's nuclear battery is in the game, Uranus opens with the gravity slingshot.
+
 ## Rocket builder
 
 Parts snap onto a vertical stack, with side slots for boosters and fins. No free placement, no rotation controls.
@@ -77,6 +81,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Venus | Pick the best fuel, and leave the rest behind |
 | Mercury | Wear the Sun shield, and save the best fuel for a brake at the end |
 | Jupiter | Give the ion engine giant solar wings where the Sun is dim, and lift it with the best fuel |
+| Uranus | A light rocket is best, with the best fuel under the ion engine (stands in until the nuclear battery is there) |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, or all those tanks.
@@ -156,6 +161,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Mirrors | Mercury, instead of digging | Some craters there never see the Sun, and there is ice in them |
 | Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
+| Diamond wheel | Uranus | The whole planet lies on its side, and scientists think it could rain diamonds deep inside |
 | Ideas for later | | Catch comet dust or ring ice, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row, and each one shows one thing:
@@ -208,6 +214,24 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 | Plans one mirror at a time | 41% | 11% | 13% |
 | Puts mirrors in the light without looking ahead | 0.1% | 0% | 0% |
 | Taps at random | 0% | 0% | 0% |
+
+**The diamond wheel** (`roll` in the place file, `src/minigames/roll.ts`): he turns a round maze a quarter turn at a time, left or right. Everything loose falls until something stops it. The diamond has to land in its hole before the battery is empty.
+
+- Every star is a row of wheels, three, five and seven, and each star brings something new:
+  - One star: hot holes that burn a diamond. More than one diamond later on.
+  - Two stars: loose rocks. They get in the way, but a rock in a hot hole closes it.
+  - Three stars: stinky bubbles, which float up while everything else falls down. They have to get out of their own green hole.
+- The battery has two turns more than the shortest way. After a loss he gets the same wheel again, with one more turn (five at most). After two losses the first good turn glows, and after three they all do.
+- Wheels are made at random, and only used if there is a way, and if turning in the same direction all the time never wins (`rollDeal.ts`).
+- Scientists think that diamonds could rain there, and nobody has seen it. So Heart says "could". The wheel is our own idea.
+
+`roll.test.ts` plays them, one try for each wheel, none lost:
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Plans ahead | 100% | 100% | 100% |
+| Looks one turn ahead | 5% | 0.04% | 0.004% |
+| Taps at random | 0.2% | 0.0001% | 0% |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
 
