@@ -52,7 +52,7 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
   /** How far away the flare is depends only on how many pieces he has in the frame. */
   function showFlare(): void {
     const total = stepsFor(round, helped)
-    stage.garden.flare = Math.min(1, lit() / total) * 0.3
+    stage.shore.flare = Math.min(1, lit() / total) * 0.3
     panel.showSuns(lit(), total)
     panel.offerHelp(mayHelp(round, helped, puts))
   }
@@ -120,13 +120,13 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
     quiet()
     const cheer = cheerFor(done)
     later(500, () => {
-      stage.garden.flare = 1
+      stage.shore.flare = 1
       play('boom')
       stage.hold()
     })
     later(1500, () => {
-      stage.garden.flare = 0
-      stage.garden.snoozles.forEach((one) => one.cheer(2.2))
+      stage.shore.flare = 0
+      stage.shore.snoozles.forEach((one) => one.cheer(2.2))
       play('fanfare')
       if (done < shields.length) say(cheer)
     })
@@ -156,16 +156,16 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
     const oops = oopsFor(isOpen)
     flares++
     later(450, () => {
-      stage.garden.flare = 1
+      stage.shore.flare = 1
       play('boom')
       stage.burst()
-      if (isOpen) stage.garden.snoozles.forEach((one) => one.run())
+      if (isOpen) stage.shore.snoozles.forEach((one) => one.run())
       say(oops)
     })
     later(2300, () => {
       mode = 'ready'
       showFlare()
-      if (isOpen) stage.garden.snoozles.forEach((one) => one.comeBack())
+      if (isOpen) stage.shore.snoozles.forEach((one) => one.comeBack())
     })
   }
 
@@ -232,7 +232,7 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
   })
 
   return {
-    scene: stage.garden.scene,
+    scene: stage.shore.scene,
     camera: stage.camera,
     ui: panel.ui,
     tap: (ray) => tap(stage.pick(ray)),

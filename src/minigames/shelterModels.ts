@@ -74,7 +74,7 @@ export const ghost = (): Squares => {
   return squares
 }
 
-/** Light that shoots through the holes, down at the garden. */
+/** Light that shoots through the holes, down at the ice. */
 export class Beams {
   readonly squares: Squares
   private readonly material = new MeshBasicMaterial({ color: '#ffb066', transparent: true, opacity: 0, depthWrite: false })

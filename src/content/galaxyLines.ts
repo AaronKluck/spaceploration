@@ -26,7 +26,7 @@ export const SHIP_LINES = {
   poke: ship('poke', 'Hee hee! That tickles!'),
 } satisfies Record<string, Line>
 
-/** The flare shelter is in the made-up garden, so the ship explains it. */
+/** The flare shelter is on the made-up shore, so the ship explains it. */
 export const SHELTER_LINES = {
   steps: ship('shelter-steps', 'Look at the little suns! One lights up for each piece you put in, and goes out if you take it off. When all of them are on, the flare is here!'),
   turning: ship('shelter-turning', 'Now the pieces can turn, too. Tap a piece to turn it!'),

@@ -357,6 +357,13 @@
   }
 }
 
+/* The ice behind the name is almost white. */
+.imagined .heading {
+  text-shadow:
+    0 0 3px #1b1450,
+    0 2px 12px #1b1450;
+}
+
 /* On an upright tablet, the name goes above the buttons. */
 @media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
   .stop .heading {

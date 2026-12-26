@@ -1,8 +1,8 @@
 import { type BufferGeometry, Group, MathUtils, Mesh, MeshBasicMaterial, PerspectiveCamera, Plane, Shape, ShapeGeometry, Vector3, type Raycaster } from 'three'
 import { calm } from '../core/engine'
-import { Garden } from '../galaxy/garden'
 import { distanceFor } from '../galaxy/pins'
 import { Puffletop } from '../galaxy/puffletop'
+import { Shore } from '../galaxy/shore'
 import { cover, coveredBy, dark, fits, holes, moved, spot, square, turned, type Board, type Put, type State, type Turn, type Turns } from './shelterBoard'
 import { layoutFor, type Layout } from './shelterLayout'
 import { Beams, ghost, lattice, pieceModel, posts } from './shelterModels'
@@ -25,13 +25,13 @@ interface Model {
   shake: number
 }
 
-/** The garden, the frame in front of the star, and the pieces beside it. */
+/** The icy shore, the frame in front of the star, and the pieces beside it. */
 export class ShelterStage {
   readonly camera = new PerspectiveCamera(36, 1, 0.1, 200)
-  readonly garden = new Garden({
+  readonly shore = new Shore({
     star: [-9, 4],
     snoozles: SNOOZLES.map((x) => [x, 1.2]),
-    puffletops: [[-7.4, -3, 1.4], [6.6, -3.4, 1.5], [-5.6, -6, 1.3], [3.4, -7, 1.4], [9.4, -6, 1.6]],
+    puffletops: [[-7.4, -3, 1.4], [6.6, -3.4, 1.5], [-10.2, -5.6, 1.6], [9.4, -5.2, 1.6]],
   })
   private readonly frame = new Group()
   private readonly lattice = lattice()
@@ -39,7 +39,7 @@ export class ShelterStage {
   private readonly beams = new Beams()
   private readonly posts = [posts(), posts()]
   /** Behind the pieces that are not in the frame. */
-  private readonly tray = new Mesh(rounded(1, 1), new MeshBasicMaterial({ color: '#2b1147', transparent: true, opacity: 0.5, depthWrite: false }))
+  private readonly tray = new Mesh(rounded(1, 1), new MeshBasicMaterial({ color: '#2b1147', transparent: true, opacity: 0.66, depthWrite: false }))
   private readonly plants: { at: number; plant: Puffletop }[] = []
   private models: Model[] = []
   private board!: Board
@@ -52,7 +52,7 @@ export class ShelterStage {
 
   constructor() {
     this.frame.add(this.lattice.bars.mesh, this.lattice.light.mesh, this.ghost.mesh, this.beams.squares.mesh)
-    this.garden.scene.add(this.frame, this.tray, ...this.posts)
+    this.shore.scene.add(this.frame, this.tray, ...this.posts)
   }
 
   /** A new frame. The pieces of the last one go away. */
@@ -63,7 +63,7 @@ export class ShelterStage {
     for (const { plant } of this.plants.splice(0)) plant.group.removeFromParent()
     this.models = board.pieces.map((piece, i) => {
       const group = pieceModel(piece, i)
-      this.garden.scene.add(group)
+      this.shore.scene.add(group)
       // First it flips over, and then it turns.
       group.rotation.order = 'ZYX'
       return { group, turns: 0, flips: 0, shake: 0 }
@@ -198,8 +198,8 @@ export class ShelterStage {
     this.tray.geometry.dispose()
     this.tray.geometry = rounded(tray.wide + 0.2, tray.tall + 0.1)
     this.tray.position.copy(tray.middle)
-    this.garden.star.position.setX(star[0]).setY(star[1])
-    this.garden.snoozles.forEach((one, i) => {
+    this.shore.star.position.setX(star[0]).setY(star[1])
+    this.shore.snoozles.forEach((one, i) => {
       one.group.scale.setScalar(snoozle.size)
       one.place(frame.x + SNOOZLES[i], snoozle.z, ground)
     })
@@ -245,7 +245,7 @@ export class ShelterStage {
     for (const one of this.board.frame) {
       const [x, y] = this.inFrame(one)
       at.set(x, y, -0.3).multiplyScalar(this.layout.size).add(this.frame.position)
-      this.garden.puffs.burst(at, 3, 2.4, 0.4, ['#fff3c4', '#ffc24a', '#ff8a4a'], 1.1)
+      this.shore.puffs.burst(at, 3, 2.4, 0.4, ['#fff3c4', '#ffc24a', '#ff8a4a'], 1.1)
     }
   }
 
@@ -261,7 +261,7 @@ export class ShelterStage {
     })
     for (const { plant } of this.plants) plant.update(dt)
     this.beams.update(dt)
-    this.garden.update(dt)
+    this.shore.update(dt)
   }
 }
 

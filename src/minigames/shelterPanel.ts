@@ -17,7 +17,7 @@ export class ShelterPanel {
     this.help = el('button', { class: 'shelter-help', onclick: help }, 'Help!')
     this.tools = el('div', { class: 'shelter-tools' }, this.shields, this.suns, this.retry, this.help)
     const leave = () => go({ name: 'imagined', id: stop.id })
-    this.ui = el('div', { class: 'screen shelter' }, el('div', { class: 'pretend' }), el('button', { class: 'round top-left', label: 'Back to the garden', onclick: leave }, icon('back')), this.tools)
+    this.ui = el('div', { class: 'screen shelter' }, el('div', { class: 'pretend' }), el('button', { class: 'round top-left', label: 'Back to the shore', onclick: leave }, icon('back')), this.tools)
   }
 
   showShields(done: number, total: number): void {

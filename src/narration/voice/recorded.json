@@ -5112,13 +5112,13 @@
     "pitch": 0.88
   },
   "ship-alphaCentauri-hello": {
-    "text": "Here we are, on my Proxima b! I made this whole garden up, and everything inside the pink edge, too. Tap around!",
+    "text": "Here we are, on the eyeball planet! I made up everything inside the pink edge. This is where the ocean ends and the ice begins. Tap around!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-alphaCentauri-all": {
-    "text": "That is my whole garden, captain! But the snoozles still need a shield. Will you help them, before the next flare comes?",
+    "text": "That is my whole shore, captain! But the snoozles still need a shield. Will you help them, before the next flare comes?",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5130,7 +5130,7 @@
     "pitch": 1
   },
   "ship-alphaCentauri-sunset": {
-    "text": "So I put my garden right there! It is always bedtime here, and nobody ever has to get up. Hee hee!",
+    "text": "So we landed right there! It is always bedtime here, and nobody ever has to get up. Hee hee!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5142,7 +5142,7 @@
     "pitch": 1
   },
   "ship-alphaCentauri-puffletop": {
-    "text": "So I made up puffletops! They are red and fluffy, and when you tickle them, they go poof!",
+    "text": "So I made up puffletops! They are red and fluffy, and they grow right out of the ice. When you tickle them, they go poof!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5286,7 +5286,7 @@
     "pitch": 0.88
   },
   "ship-alphaCentauri-planets": {
-    "text": "Those are all my planets, captain! Now come down and see my garden!",
+    "text": "Those are all my planets, captain! Now let’s land on the eyeball one!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88

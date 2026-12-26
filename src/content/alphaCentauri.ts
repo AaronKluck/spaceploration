@@ -110,7 +110,7 @@ export const alphaCentauri: Stop = {
   imagined: {
     painted: 'Imagined planets',
     paint: 'Nobody has ever seen these planets. So let’s imagine! I painted them all by myself. Tap a planet!',
-    seenPlanets: 'Those are all my planets, captain! Now come down and see my garden!',
+    seenPlanets: 'Those are all my planets, captain! Now let’s land on the eyeball one!',
     ship: { wide: [4.6, 2.9], tall: [-1.5, 0.75] },
     planets: [
       {
@@ -188,23 +188,23 @@ export const alphaCentauri: Stop = {
       },
     ],
     on: 'b-planet',
-    visit: 'See the garden!',
-    name: 'A garden on Proxima b',
-    hello: 'Here we are, on my Proxima b! I made this whole garden up, and everything inside the pink edge, too. Tap around!',
-    seenAll: 'That is my whole garden, captain! But the snoozles still need a shield. Will you help them, before the next flare comes?',
+    visit: 'Visit the eye!',
+    name: 'The eyeball planet',
+    hello: 'Here we are, on the eyeball planet! I made up everything inside the pink edge. This is where the ocean ends and the ice begins. Tap around!',
+    seenAll: 'That is my whole shore, captain! But the snoozles still need a shield. Will you help them, before the next flare comes?',
     things: [
       {
         id: 'sunset',
         name: 'A sun that never sets',
         // Whether one side always faces the star is not proven, so everything that follows from it is a maybe, too.
         real: fact('think', 'sunset', 'A sun that never sets', 'Scientists think that one side of this planet could always face its star. Then, on the edge between day and night, it would be sunset all the time!', ESO),
-        pretend: 'So I put my garden right there! It is always bedtime here, and nobody ever has to get up. Hee hee!',
+        pretend: 'So we landed right there! It is always bedtime here, and nobody ever has to get up. Hee hee!',
       },
       {
         id: 'puffletop',
         name: 'Puffletops',
         real: fact('think', 'plants', 'Not green?', 'Scientists think that plants near other stars might not be green. Maybe they would be yellow, or even red! But nobody has ever found one.', 'https://www.nasa.gov/news-release/nasa-nasa-predicts-non-green-plants-on-other-planets/'),
-        pretend: 'So I made up puffletops! They are red and fluffy, and when you tickle them, they go poof!',
+        pretend: 'So I made up puffletops! They are red and fluffy, and they grow right out of the ice. When you tickle them, they go poof!',
       },
       {
         id: 'snoozle',
@@ -218,7 +218,7 @@ export const alphaCentauri: Stop = {
     puzzle: {
       kind: 'shelter',
       levels: SHIELDS,
-      // The warp ship says this one, because the garden is made up.
+      // The warp ship says this one, because the shore is made up.
       intro: 'Uh-oh! A big flare is coming, and the snoozles have no shield! Drag the pieces into the frame, and don’t leave any holes!',
       ...starlight('alphaCentauri'),
       steps: [

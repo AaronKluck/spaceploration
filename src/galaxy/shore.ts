@@ -2,13 +2,12 @@ import { BackSide, Color, DirectionalLight, Group, Mesh, MeshBasicMaterial, Sphe
 import { later } from '../core/engine'
 import { once } from '../core/once'
 import { play } from '../core/sound'
-import { quality } from '../core/quality'
 import { bakeBall } from '../world/bake'
 import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { halo } from '../world/planets'
 import { sceneIn } from '../world/sky'
-import { boulder, stones, terrain, type Terrain } from '../world/terrain'
+import { IceShore, iceAt } from './iceShore'
 import { Puffletop } from './puffletop'
 import { Snoozle } from './snoozle'
 import { star } from './star'
@@ -17,7 +16,7 @@ import type { World } from './world'
 type Spot = [x: number, z: number]
 
 /** Where everything stands. */
-export interface GardenPlan {
+export interface ShorePlan {
   snoozles: Spot[]
   /** x, z and size. */
   puffletops: [x: number, z: number, size: number][]
@@ -25,40 +24,32 @@ export interface GardenPlan {
   star: [x: number, y: number]
 }
 
-const GROUND: Terrain = {
-  soil: '#8f4652',
-  rock: '#4a2148',
-  craters: [],
-  hills: (x, z) => Math.min(3.2, Math.max(0, Math.abs(x) - 9) * 0.12 + Math.max(0, -z - 14) * 0.03),
-  flat: 7,
-  width: 170,
-}
-
 const FAR = -60
 const STAR_SIZE = 9
 const CALM_LIGHT = 3.4
 
-/** The made-up garden at Proxima b, on the edge between day and night. The puzzle uses it, too. */
-export class Garden {
+/** The made-up shore on Proxima b, where the ocean ends and the ice begins. The puzzle uses it, too. */
+export class Shore {
   readonly scene: Scene
   readonly snoozles: Snoozle[]
   readonly puffletops: Puffletop[]
   readonly puffs = new Puffs(130)
   readonly star: Group
   private readonly blaze: Mesh
+  private readonly land = new IceShore()
   private readonly glow = new DirectionalLight('#ff6433', CALM_LIGHT)
   /** 0 is a quiet star, and 1 is a flare. */
   flare = 0
   private shown = 0
 
-  constructor(plan: GardenPlan) {
+  constructor(plan: ShorePlan) {
     this.scene = sceneIn('space', 95).scene
     // From the front, so that nothing here is only a shadow in front of the star.
     const lamp = light(this.scene, 9, new Vector3(-5, 7, 9))
     lamp.color.set('#ffdcd0')
     lamp.intensity = 2.6
     this.glow.position.set(plan.star[0] / 10, 2.4, -10)
-    const dome = new Mesh(new SphereGeometry(88, 32, 24), once('garden-sky', () => new MeshBasicMaterial({ map: sunset(), side: BackSide, transparent: true, depthWrite: false })))
+    const dome = new Mesh(new SphereGeometry(88, 32, 24), once('shore-sky', () => new MeshBasicMaterial({ map: sunset(), side: BackSide, transparent: true, depthWrite: false })))
     dome.renderOrder = -7
     this.star = star(['#a5200c', '#ee5420', '#ffab63'])
     this.star.position.set(plan.star[0], plan.star[1], FAR)
@@ -67,11 +58,7 @@ export class Garden {
     // The sky has its own glow.
     this.star.children[1].visible = false
     this.star.add(this.blaze)
-    const stonesHere = stones(quality.light ? 60 : 120, '#6d3350', (at) => {
-      const [far, side] = [Math.random() * 26 - 21, Math.random() * 34 - 17]
-      at.set(side, 0, Math.abs(side) < 5 && far > -5 ? -9 - Math.random() * 9 : far)
-    }, boulder(quality.light ? 3 : 7))
-    this.scene.add(this.glow, dome, this.star, terrain({ ...GROUND, detail: quality.light ? 90 : 170 }), stonesHere, this.puffs.mesh)
+    this.scene.add(this.glow, dome, this.star, this.land.group, this.puffs.mesh)
 
     this.snoozles = plan.snoozles.map(([x, z]) => {
       const one = new Snoozle()
@@ -81,7 +68,7 @@ export class Garden {
     })
     this.puffletops = plan.puffletops.map(([x, z, size]) => {
       const one = new Puffletop()
-      one.group.position.set(x, 0, z)
+      one.group.position.set(x, iceAt(x, z), z)
       one.group.scale.setScalar(size)
       one.group.rotation.y = x * 2
       this.scene.add(one.group)
@@ -103,32 +90,33 @@ export class Garden {
     this.star.scale.setScalar(STAR_SIZE * (1 + this.shown * 0.22))
     this.blaze.visible = this.shown > 0.02
     ;(this.blaze.material as unknown as { uniforms: { strength: { value: number } } }).uniforms.strength.value = this.shown * 2.6
+    this.land.glow.value = this.shown
     this.glow.intensity = CALM_LIGHT + this.shown * 5
     for (const one of [...this.snoozles, ...this.puffletops]) one.update(dt)
     this.puffs.update(dt)
   }
 }
 
-/** The garden as he visits it. The ids of the things are the ones in src/content/alphaCentauri.ts. */
-export function gardenWorld(): World {
-  const garden = new Garden({
+/** The shore as he visits it. The ids of the things are the ones in src/content/alphaCentauri.ts. */
+export function shoreWorld(): World {
+  const shore = new Shore({
     star: [-8.5, 6],
     snoozles: [[0.35, 1.9], [-1.25, 1.1], [1.6, 0.7]],
-    puffletops: [[2.35, -0.9, 1.35], [-2.5, -0.6, 1.1], [3.7, -2.4, 1.5], [-4.6, -2.6, 1.5], [5.6, -0.8, 1.2], [-6.2, -0.4, 1], [0.6, -4.2, 1.2], [7.6, -3.4, 1.7]],
+    puffletops: [[2.35, -0.9, 1.35], [-2.5, -0.6, 1.1], [3.7, -2.4, 1.5], [-4.6, -2.6, 1.5], [5.6, -0.8, 1.2], [-6.2, -0.4, 1], [-7.6, -3.2, 1.6], [7.6, -3.4, 1.7]],
   })
-  const { scene, star, snoozles, puffletops } = garden
+  const { scene, star, snoozles, puffletops } = shore
   const pokes: Record<string, () => void> = {
     sunset() {
-      garden.flare = 0.45
-      later(900, () => (garden.flare = 0))
+      shore.flare = 0.45
+      later(900, () => (shore.flare = 0))
     },
-    puffletop: () => puffletops.slice(0, 3).forEach((one, i) => later(i * 200, () => garden.tickle(one))),
+    puffletop: () => puffletops.slice(0, 3).forEach((one, i) => later(i * 200, () => shore.tickle(one))),
     snoozle: () => snoozles.forEach((one, i) => later(i * 160, () => one.cheer(2.4))),
   }
   return {
     scene,
     things: { sunset: { at: star, size: STAR_SIZE }, puffletop: { at: anchor(puffletops[0].group, 1.4), size: 0.5 }, snoozle: { at: anchor(snoozles[0].group, 0.6), size: 0.5 } },
-    update: (dt) => garden.update(dt),
+    update: (dt) => shore.update(dt),
     poke: (id) => pokes[id](),
   }
 }
@@ -140,7 +128,7 @@ function anchor(on: Object3D, up: number): Object3D {
   return at
 }
 
-/** Red around the star, dark over our heads, where the real sky with its stars shows through. */
+/** Red around the star, with green lights on both sides, and dark over our heads, where the real sky with its stars shows through. */
 const sunset = (): Texture =>
   bakeBall(
     `
@@ -149,6 +137,10 @@ const sunset = (): Texture =>
     vec3 c = mix(low, middle, smoothstep(0.0, 0.2, up + (streak - 0.5) * 0.12));
     c = mix(c, high, smoothstep(0.14, 0.55, up));
     c += low * pow(max(dot(d, vec3(0.0, 0.0, -1.0)), 0.0), 9.0) * 0.55;
-    result = vec4(c, mix(1.0, 0.35, smoothstep(0.12, 0.6, up)));`,
-    { width: 1024, head: 'uniform vec3 low, middle, high;', uniforms: { low: { value: new Color('#ff7a45') }, middle: { value: new Color('#a83a72') }, high: { value: new Color('#351a63') } } },
+    float ray = 0.4 + 0.6 * noise(vec3(d.xz * 26.0, 0.0));
+    float wave = up - 0.24 - (fbm(vec3(d.xz * 2.0, 4.0)) - 0.5) * 0.25;
+    float lights = smoothstep(-0.02, 0.02, wave) * smoothstep(0.26, 0.02, wave) * ray * smoothstep(0.1, 0.4, length(d.xz - vec2(-0.14, -1.0)));
+    c = mix(c, vec3(0.04, 0.75, 0.34), lights * 0.8);
+    result = vec4(c, max(lights, mix(1.0, 0.35, smoothstep(0.12, 0.6, up))));`,
+    { width: 1024, head: 'uniform vec3 low, middle, high;', uniforms: { low: { value: new Color('#ff8a50') }, middle: { value: new Color('#7d5a9a') }, high: { value: new Color('#12265c') } } },
   )

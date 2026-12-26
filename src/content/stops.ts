@@ -68,7 +68,7 @@ export interface ShelterRules extends Prize {
 
 /** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */
 export interface MadeUp {
-  /** Also names its model in the made-up world, such as src/galaxy/garden.ts. */
+  /** Also names its model in the made-up world, such as src/galaxy/shore.ts. */
   id: string
   name: string
   real: StarFact

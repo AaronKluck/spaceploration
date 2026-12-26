@@ -58,7 +58,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   const count = el('p', { class: 'progress' })
   const size = el('p', { class: 'not-real-size' }, 'Not the real sizes')
   const next = el('button', { class: 'big', onclick: () => go({ name: 'stars' }) }, 'Where next?')
-  const garden = el('button', { class: 'big', onclick: visit }, imagined.visit)
+  const visitButton = el('button', { class: 'big', onclick: visit }, imagined.visit)
   /** One button for both ways, always in the corner, so that he can flip back and forth without looking for it. */
   const flipper = el('button', { class: 'big flipper', onclick: flip })
   const edge = el('div', { class: 'pretend' })
@@ -69,7 +69,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     edge,
     el('button', { class: 'round top-left', label: 'Back to the stars', onclick: () => go({ name: 'stars' }) }, icon('back')),
     el('div', { class: 'heading' }, label, title, count, size),
-    el('div', { class: 'corner' }, next, garden, flipper),
+    el('div', { class: 'corner' }, next, visitButton, flipper),
     card.root,
   )
 
@@ -79,7 +79,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     count.textContent = isPainted ? `${painted.filter(hasHeard).length} of ${painted.length} things` : `${facts.filter(hasSeen).length} of ${facts.length} real things`
     // First what is real, and then what could be.
     flipper.hidden = !isPainted && !sawAllReal()
-    garden.classList.toggle('go', sawAllPainted())
+    visitButton.classList.toggle('go', sawAllPainted())
     ui.classList.toggle('reading', !!at)
   }
 
@@ -88,7 +88,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     system.paint(isPainted)
     ui.classList.toggle('imagined', isPainted)
     flipper.textContent = isPainted ? 'What we know' : 'Let’s imagine!'
-    edge.hidden = garden.hidden = !isPainted
+    edge.hidden = visitButton.hidden = !isPainted
     next.hidden = size.hidden = isPainted
     title.textContent = isPainted ? imagined.painted : stop.name
     label.replaceChildren(...(isPainted ? [badge('madeUp')] : []))
