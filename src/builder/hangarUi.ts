@@ -12,8 +12,8 @@ import { leftOf, partsIn, type Tray } from './tray'
 
 /** The top of the distance meter is a bit past the place he is flying to. */
 const topOfMeter = ({ need }: Goal): number => 1.2 * need
-/** How far apart two names on the meter must be, as a part of its height. */
-const NAME_GAP = 0.14
+/** How far apart two names on the meter must be, as a part of its height. On a phone held sideways, the meter is very short. */
+const nameGap = (): number => (innerHeight < 480 ? 0.24 : 0.14)
 
 interface Actions {
   add(kind: PartKind): void
@@ -188,7 +188,7 @@ function rangeMeter(target: RocketGoal, fill: HTMLElement): HTMLElement {
 function placesToShow(target: RocketGoal, top: number): Sight[] {
   const shown: Sight[] = [places[target]]
   for (const place of Object.values(places)) {
-    const hasRoom = shown.every((other) => Math.abs(other.need - place.need) > NAME_GAP * top)
+    const hasRoom = shown.every((other) => Math.abs(other.need - place.need) > nameGap() * top)
     if (place.need < places[target].need && hasRoom) shown.push(place)
   }
   return shown
