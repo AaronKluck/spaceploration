@@ -33,7 +33,7 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
   sky.mesh.removeFromParent()
   light(scene, 7, LAMP)
   const stage = new RollStage(scene, { stopped, still })
-  const panel = new RollPanel(place, go)
+  const panel = new RollPanel(place, go, retry)
 
   /** How many wheels he has won. */
   let done = Math.min(runAt(place.id, stars), wheels.length - 1)
@@ -62,8 +62,8 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
 
   function ready(): void {
     mode = 'ready'
-    panel.busy = false
     panel.showBattery(battery, batteryFor(round, misses))
+    panel.busy = false
     panel.hint(hint())
   }
 
@@ -143,9 +143,22 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
     later(1500, () => panel.offerRetry(again))
   }
 
-  function again(): void {
+  /** He sees that it went wrong. Early on that costs nothing, but after half the battery it counts as a miss, so that help still comes. */
+  function retry(): void {
+    if (mode !== 'ready') return
+    if (battery > batteryFor(round, misses) / 2) return startOver()
+    misses++
+    again()
+  }
+
+  function startOver(): void {
+    quiet()
     begin()
     stage.reset(state)
+  }
+
+  function again(): void {
+    startOver()
     say(misses < FIRST_HINT ? ROLL_LINES.more : misses === FIRST_HINT ? ROLL_LINES.first : ROLL_LINES.all)
   }
 

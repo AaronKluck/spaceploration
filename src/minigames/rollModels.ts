@@ -27,6 +27,8 @@ import { insideOf, rimOf, rowOf, type Board, type Kind, type Spot } from './roll
 
 /** How deep the wheel is, in squares. Loose things roll along its middle. */
 const DEEP = 0.8
+/** Holes are in the back of the wheel. */
+export const BACK = -DEEP / 2 + 0.1
 export const GLOW = { box: '#2fb8ff', chimney: '#8fe04a', hot: '#ff6a12' }
 
 /** The middle of a square, while the wheel stands the way it starts. */
@@ -96,40 +98,35 @@ function blocks(size: number, walls: ReadonlySet<Spot>): InstancedMesh {
 const shine = (color: string, strength: number): MeshPhysicalMaterial =>
   once(`roll-glow-${color}-${strength}`, () => new MeshPhysicalMaterial({ color, emissive: color, emissiveIntensity: strength, roughness: 0.5 }))
 
-/** A round hole with a glowing edge. A small picture inside shows what belongs in it. */
-function hole(color: string, picture?: Mesh): Group {
-  const g = new Group()
-  g.add(
-    solid(once('roll-hole', () => new CylinderGeometry(0.42, 0.42, 0.05, 40).rotateX(Math.PI / 2)), paint('#050a14', 'cloth')),
-    solid(once('roll-hole-edge', () => new TorusGeometry(0.4, 0.065, 12, 48)), shine(color, 1.1)),
-  )
-  if (picture) g.add(picture)
-  return g
-}
+/** A round hole. */
+export const holeModel = (): Mesh => solid(once('roll-hole', () => new CylinderGeometry(0.42, 0.42, 0.05, 40).rotateX(Math.PI / 2)), paint('#050a14', 'cloth'))
 
-/** Glowing coals under a grate. */
-function hotHole(): Group {
+/** The glowing edge of a hole. */
+export const edgeModel = (color: string): Mesh => solid(once('roll-hole-edge', () => new TorusGeometry(0.4, 0.065, 12, 48)), shine(color, 1.1))
+
+/** Glowing coals, to put into a hole. */
+export function coalModel(): Mesh {
   const coals = [0, 1, 2, 3, 4, 5, 6].map((i) => {
     const [a, r] = [i * 1.05, i ? 0.22 : 0]
     return boulder(3).clone().scale(0.13, 0.13, 0.1).translate(Math.cos(a) * r, Math.sin(a) * r, 0.03)
   })
-  const g = hole(GLOW.hot)
-  g.add(solid(once('roll-coals', () => mergeGeometries(coals)), shine('#ff4a08', 1.7)))
-  return g
+  return solid(once('roll-coals', () => mergeGeometries(coals)), shine('#ff4a08', 1.7))
 }
 
-/** The whole wheel, without the things that move. */
-export function wheelModel({ size, walls, box, chimney, hot }: Board): { group: Group; hot: Map<Spot, Group>; holes: Group[] } {
+/** The whole wheel, without the hot holes and the things that move. */
+export function wheelModel({ size, walls, box, chimney }: Board): { group: Group; holes: Group[] } {
   const group = frame(size)
   if (walls.size) group.add(blocks(size, walls))
-  const put = <T extends Group>(model: T, spot: Spot): T => {
-    model.position.copy(placeOf(size, spot, -DEEP / 2 + 0.1))
-    group.add(model)
-    return model
-  }
-  const holes = [put(hole(GLOW.box, picture('diamond', GLOW.box)), box)]
-  if (chimney !== undefined) holes.push(put(hole(GLOW.chimney, picture('bubble', GLOW.chimney)), chimney))
-  return { group, holes, hot: new Map([...hot].map((spot) => [spot, put(hotHole(), spot)])) }
+  const holes = [homeFor('diamond', GLOW.box, placeOf(size, box, BACK))]
+  if (chimney !== undefined) holes.push(homeFor('bubble', GLOW.chimney, placeOf(size, chimney, BACK)))
+  return { group: group.add(...holes), holes }
+}
+
+/** A hole with a small picture inside, which shows what belongs in it. */
+function homeFor(kind: 'diamond' | 'bubble', color: string, at: Vector3): Group {
+  const home = new Group().add(holeModel(), edgeModel(color), picture(kind, color))
+  home.position.copy(at)
+  return home
 }
 
 /** Flat and see-through, so that nobody takes it for a real one. */
@@ -177,15 +174,17 @@ export function thingModel(kind: Kind): Group {
     model.rotation.x = 0.3
     return new Group().add(model)
   }
-  const rock = solid(once('roll-rock', () => boulder(quality.light ? 4 : 7).clone().scale(0.58, 0.55, 0.46)), paint('#8a7466', 'rock'))
-  return new Group().add(rock)
+  return new Group().add(rockModel())
 }
+
+const stone = (): BufferGeometry => once('roll-rock', () => boulder(quality.light ? 4 : 7).clone().scale(0.58, 0.55, 0.46))
+export const rockModel = (): Mesh => solid(stone(), paint('#8a7466', 'rock'))
 
 /** Shows where something would stop. */
 export function ghostModel(kind: Kind): Mesh {
   const color = { diamond: '#c9f4ff', rock: '#c9b3a3', bubble: '#c4f57e' }[kind]
   const ghost = new Mesh(
-    kind === 'diamond' ? gem() : kind === 'bubble' ? ball() : once('roll-rock', () => boulder(4)),
+    kind === 'diamond' ? gem() : kind === 'bubble' ? ball() : stone(),
     once(`roll-ghost-${kind}`, () => new MeshBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false, side: DoubleSide })),
   )
   ghost.renderOrder = 3

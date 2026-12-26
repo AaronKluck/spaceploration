@@ -1575,6 +1575,12 @@ body.dragging * {
   place-items: center;
 }
 
+.roll-tools .roll-retry {
+  width: auto;
+  height: 62px;
+  padding: 0 18px 4px;
+}
+
 .roll-tools button svg {
   width: 56px;
   height: 56px;
@@ -1597,6 +1603,10 @@ body.dragging * {
   opacity: 0.8;
 }
 
+.roll-tools .roll-retry:disabled {
+  opacity: 0.45;
+}
+
 .roll-tools button.hint {
   outline: 7px solid #ffd23e;
   outline-offset: 4px;
@@ -1613,8 +1623,12 @@ body.dragging * {
 @media (max-aspect-ratio: 1/1) {
   .roll-tools {
     flex-wrap: wrap;
-    gap: 16px 40px;
+    gap: 16px 12px;
     padding: 0 10px;
+  }
+
+  .roll-tools button:not(.roll-retry) {
+    width: min(112px, 28vw);
   }
 
   .roll-counts {
@@ -1657,6 +1671,12 @@ body.dragging * {
     align-self: flex-end;
     margin-bottom: 16px;
     pointer-events: auto;
+  }
+
+  .roll-tools .roll-retry {
+    position: absolute;
+    bottom: 8px;
+    left: 136px;
   }
 
   .roll-counts {

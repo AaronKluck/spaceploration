@@ -3,7 +3,8 @@ import { calm } from '../core/engine'
 import { Puffs } from '../world/effects'
 import { rimOf, startOf, turned, tumble, type Board, type End, type Fall, type Kind, type Spot, type State, type Way } from './rollBoard'
 import { deepInside } from './rollDeep'
-import { armModel, crossModel, ghostModel, GLOW, placeOf, thingModel, wheelModel } from './rollModels'
+import { HotHole } from './rollHotHole'
+import { armModel, BACK, crossModel, ghostModel, GLOW, placeOf, thingModel, wheelModel } from './rollModels'
 
 const QUARTER = Math.PI / 2
 /** The wheel always looks this big, from its middle to its rim, however many squares it has. */
@@ -37,7 +38,7 @@ export class RollStage {
   private state!: State
   private wheel = new Group()
   private arm = new Group()
-  private hot = new Map<Spot, Group>()
+  private hot = new Map<Spot, HotHole>()
   private holes: Group[] = []
   private things: Loose[] = []
   private readonly puffs = new Puffs(120)
@@ -64,21 +65,21 @@ export class RollStage {
     this.wheel.removeFromParent()
     this.arm.removeFromParent()
     this.board = board
-    const { group, hot, holes } = wheelModel(board)
+    const { group, holes } = wheelModel(board)
     this.holes = holes
     this.wheel = group
-    this.hot = hot
+    this.hot = new Map([...board.hot].map((spot) => [spot, new HotHole(placeOf(board.size, spot, BACK))]))
     this.wheel.scale.setScalar(RADIUS / rimOf(board.size))
     this.arm = armModel(rimOf(board.size))
     this.arm.scale.copy(this.wheel.scale)
     this.scene.add(this.wheel, this.arm)
     this.things = board.things.map(({ kind }) => ({ kind, model: thingModel(kind), landed: true }))
-    this.wheel.add(...this.things.map(({ model }) => model), this.ghosts)
+    this.wheel.add(...this.hot.values(), ...this.things.map(({ model }) => model), this.ghosts)
     this.angle = this.aim = 0
     this.reset(startOf(board))
   }
 
-  /** Puts everything where it is in this state, with a spin if the wheel stood another way. */
+  /** Puts everything back to the start of a wheel, with a spin if it stood another way. */
   reset(state: State): void {
     this.state = state
     this.falls = this.after = this.falling = undefined
@@ -90,10 +91,9 @@ export class RollStage {
     this.things.forEach(({ model }, i) => {
       const spot = state.at[i]
       model.visible = spot !== undefined
-      model.scale.setScalar(1)
       if (spot !== undefined) model.position.copy(this.at(spot))
     })
-    for (const [spot, model] of this.hot) model.visible = !state.closed.has(spot)
+    for (const hole of this.hot.values()) hole.open()
   }
 
   get moving(): boolean {
@@ -194,7 +194,7 @@ export class RollStage {
     if (this.falling !== undefined) this.fall(dt)
     for (const { model, kind } of this.things) this.pose(model, kind)
     for (const upright of [...this.ghosts.children, ...this.holes]) upright.rotation.z = -this.angle
-    for (const model of this.hot.values()) model.scale.setScalar(1 + Math.sin(this.clock * 5 + model.position.x) * 0.04)
+    for (const hole of this.hot.values()) hole.update(dt)
   }
 
   /** Diamonds and bubbles stay upright, whichever way the wheel turns. Rocks roll along with it. */
@@ -228,14 +228,11 @@ export class RollStage {
   /** Something left the wheel through a hole. */
   private leave(model: Object3D, spot: Spot, kind: Kind, end: End): void {
     const at = this.wheel.localToWorld(this.at(spot).setZ(0.4))
-    if (end === 'closed') {
-      // The rock stays there, and fills the hole.
-      model.position.z = -0.12
-      model.scale.setScalar(1.08)
-      this.hot.get(spot)!.visible = false
-      return this.puffs.burst(at, 14, 1.4, 0.5, ['#a08a7a', '#d8cfc4'], 0.9)
-    }
     model.visible = false
+    if (end === 'closed') {
+      this.hot.get(spot)!.close()
+      return this.puffs.burst(at, 16, 1.4, 0.5, ['#ffffff', '#d8cfc4', '#ff8a3c'], 0.9)
+    }
     if (end === 'home') return this.puffs.burst(at, 22, 2.6, 0.26, kind === 'diamond' ? ['#ffffff', '#9fe4ff', GLOW.box] : ['#d6ff9a', GLOW.chimney], 1)
     this.puffs.burst(at, 26, 1.7, 0.8, kind === 'bubble' ? ['#a6e84f', '#6d9a2a'] : ['#ffd9a8', '#8f8a94', '#ff8a3c'], 1.4)
   }

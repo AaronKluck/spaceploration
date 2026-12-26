@@ -219,9 +219,10 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 
 - Every star is a row of wheels, three, five and seven, and each star brings something new:
   - One star: hot holes that burn a diamond. More than one diamond later on.
-  - Two stars: loose rocks. They get in the way, but a rock in a hot hole closes it.
+  - Two stars: loose rocks. They get in the way, but a rock in a hot hole closes it. It sinks in, glows, and cools down to a flat stone lid that other things can roll over.
   - Three stars: stinky bubbles, which float up while everything else falls down. They have to get out of their own green hole.
 - The battery has two turns more than the shortest way. After a loss he gets the same wheel again, with one more turn (five at most). After two losses the first good turn glows, and after three they all do.
+- "Retry" starts the same wheel over at any time. Early on that costs nothing, but after half the battery it counts as a loss, so that he still gets help.
 - Wheels are made at random, and only used if there is a way, and if turning in the same direction all the time never wins (`rollDeal.ts`).
 - Scientists think that diamonds could rain there, and nobody has seen it. So Heart says "could". The wheel is our own idea.
 
