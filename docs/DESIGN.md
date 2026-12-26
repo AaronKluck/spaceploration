@@ -29,10 +29,19 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets | Star map, alien friends | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets | Not decided yet | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
-The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there. Not built yet.
+The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
+
+### The ruins
+
+The last place in the solar system, and the only one that is made up (`madeUp` in `src/content/ruins.ts`). It is a small icy world in the real Kuiper Belt.
+
+- **No aliens.** Somebody was there once, and that is all he finds out. He never meets, sees or hears them, and nothing shows what they looked like, not even a picture. Every sign says two things at once: giant stairs beside tiny ones, a giant chair and a tiny one at the same table.
+- **Signs to find:** a giant curl drawn in the ice, a frozen garden, two staircases, a road with one lamp still on, and a giant gate. A table with cups and a forgotten toy stand where he lands (`src/minigames/landLeftBehind.ts`).
+- **Never mixed up with real things:** a pink "Made up" badge stays on the screen, Heart says that we made it up when he arrives, and every made-up find turns into a crayon drawing (`src/places/drawings.ts`), never a photo. Two spots there tell true things about the Kuiper Belt, with the green badge and a source.
+- **On the maps:** it is "???" until he has been there, and only shows up once his dish has heard it (`secret` in the place file). It is never on the real map.
 
 ### The alien star map
 
@@ -41,7 +50,7 @@ This is the reason to visit every moon. Each of the 15 moons of Jupiter, Saturn,
 - **The prize:** first he sees the true story of what he dug up, and then "Wait, what's that?" shows the piece. Europa, Ganymede and Triton also give a tool that he can use. On the other moons the piece is the only prize, so `rewardName` is left out. `reward` still says that he won, so moons he finished before there were pieces count too.
 - **The map** (`src/travel/starMap.ts`, from a button on the easy map): the pieces from one planet lie on one line. An empty spot tells him which moon to visit. With any 12 pieces he can see where the four lines meet, and he taps that spot. All 15 will open something extra in the ruins.
 - **Real:** both Voyagers carry [a map with lines to 14 spinning stars](https://science.nasa.gov/mission/voyager/frequently-asked-questions/) that shows where our Sun is.
-- **The signal:** once he has found the spot and has Pluto's giant dish, it hears a beep, and a locked "???" appears past Pluto on the easy map. It is in the [Kuiper Belt](https://science.nasa.gov/solar-system/kuiper-belt/facts/), which his rocket can reach. The Oort cloud is much too far: Voyager 1 needs about 300 more years to get there. It is not on the real map, because it is made up.
+- **The signal:** once he has found the spot and has Pluto's giant dish, it hears a beep, and "???" appears past Pluto on the easy map, and he can fly there. It is in the [Kuiper Belt](https://science.nasa.gov/solar-system/kuiper-belt/facts/), which his rocket can reach. The Oort cloud is much too far: Voyager 1 needs about 300 more years to get there. It is not on the real map, because it is made up.
 
 The way splits in two after the Moon, and he can switch between the halves whenever he likes. The map names every place he can go next. Both halves are needed for Jupiter:
 
@@ -113,6 +122,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Uranus | It is too dark for solar wings, so take the nuclear battery, and use both ion engines |
 | Neptune | The light sail goes last, because it flies farther when the rocket is light |
 | Pluto | The fusion engine makes its own power, so the battery and the ion engine can stay home |
+| Ruins | Everything at once: the best fuel, two fusion engines one after the other, and the light sail last. Of all the rockets in the tray, only three get there |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, all those tanks, or a piece he did not need.
@@ -152,6 +162,7 @@ Every fact in a photo mission has a real picture, and so do other facts where on
 - Only official pictures (NASA, ESA, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
 - `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
 - `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
+- Made-up things never have a photo. They have a drawing instead, by the id of the fact, and a test checks both.
 - Some facts cannot be photographed, such as a hidden ocean. If a photo mission fact has no good picture, leave `photo` out and add the fact to `MISSING` in `src/places/photos.test.ts`, with the reason.
 - A world's photos load when he gets there, not when the game starts.
 
@@ -476,14 +487,14 @@ The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling
 |---|---|---|
 | **We know** | Green check | Just says it |
 | **Scientists think** | Yellow question mark | Starts with "Scientists think..." |
-| **Made up** (the star map, and from the ruins onward) | Pink star | Goofy alien, and starts with "This one is made up!" |
+| **Made up** (the star map, and from the ruins onward) | Pink star | Starts with "This one is made up!" |
 
 Never rely on color alone: the icon, the word and what is said all differ.
 
 **Where each one belongs:**
 
 - **Solar system:** real things only, except the pieces of the star map. There is plenty that is amazing and true. Guesses are welcome when scientists make them too, but must sound like guesses: "scientists think there *could be* life under Europa's ice."
-- **Alien ruins, in the Kuiper Belt:** the first made-up place in the game.
+- **The ruins, in the Kuiper Belt:** the first made-up place in the game. The belt itself is real, and what we say about it has a source.
 - **Other stars:** say what we really know first, then invent something wild that still fits the science. A planet locked to one side of its star could have creatures living in the sunset ring. No Moon cheese.
 
 Exoplanets need care. We often know a planet's size, year length and rough temperature, but not its appearance. The planet gets **We know** facts, and its scenery is labeled **Made up**.
@@ -503,7 +514,7 @@ All shapes are built in code. Generated images are only for flat things: charact
 ## Voice and sound
 
 - **Heart** (Kokoro `af_heart`, its best-graded voice) says everything. Emma and George were tried first and had odd quirks.
-- **The alien** is Heart, pitched up. It is not heard until the ruins.
+- There is no alien voice. Heart also says what is made up.
 - Lines are recorded ahead of time and shipped as files, so the game costs nothing to play and works offline. `npm run voices` records whatever is new or changed. The browser's own voice fills in for anything missing.
 - To use Dad's voice for a line, replace its file in `src/narration/voice/`. The tool leaves it alone until that line's text changes.
 
