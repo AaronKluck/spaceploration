@@ -10,6 +10,8 @@ import { quiet, say, speakingTime } from '../narration/narrator'
 import { quality } from '../core/quality'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
+import { save } from '../save/save'
+import { jumpLength, rounded } from './distance'
 import { distanceFor } from './pins'
 import './galaxy.css'
 import { WarpShip } from './warpShip'
@@ -21,7 +23,7 @@ const THERE = 8.2
 const FAR = 26
 const COLORS = ['#ffffff', '#8ff4ff', '#ff9adf', '#ffe08a']
 
-/** The jump to another star. All made up, so the screen has the pink frame, and the ship does the talking. */
+/** The jump to another star. All made up, so the screen has the pink frame, and the ship does the talking. Only the two distances are real. */
 export function warp(to: StopId): Screen {
   const { scene, sky } = sceneIn('space', 90)
   const camera = new PerspectiveCamera(36, 1, 0.1, 200)
@@ -31,15 +33,16 @@ export function warp(to: StopId): Screen {
   const streaks = new Streaks(quality.light ? 130 : 240)
   scene.add(streaks.mesh)
 
-  const { icon, label } = TRUTH.madeUp
+  const { icon } = TRUTH.madeUp
   const far = el('b', {}, '0')
   const { name, lightYears } = stops[to]
+  const jump = jumpLength(save.shipAt && stops[save.shipAt], stops[to])
   const ui = el(
     'div',
     { class: 'screen warp can-skip' },
     el('div', { class: 'pretend' }),
-    el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, icon), label),
-    el('p', { class: 'light-years' }, far, ' light-years'),
+    el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, icon), 'Warp is made up'),
+    el('dl', { class: 'light-years' }, el('div', {}, el('dt', {}, 'This jump'), el('dd', {}, far, ' light-years')), el('div', {}, el('dt', {}, 'From home'), el('dd', {}, el('b', {}, rounded(lightYears)), ' light-years'))),
     el('button', { class: 'skip', label: `Skip to ${name}`, onclick: arrive }, 'Skip'),
   )
 
@@ -72,13 +75,13 @@ export function warp(to: StopId): Screen {
       }
       ship.update(dt, charge)
       // It leans back while the rings light up, and then shoots forward.
-      const jump = calm.matches ? 0 : -0.7 * MathUtils.smoothstep(time, 0.6, CHARGED) * (1 - speed) + 0.5 * speed
-      ship.group.position.x = MathUtils.damp(ship.group.position.x, jump, 7, dt)
+      const lean = calm.matches ? 0 : -0.7 * MathUtils.smoothstep(time, 0.6, CHARGED) * (1 - speed) + 0.5 * speed
+      ship.group.position.x = MathUtils.damp(ship.group.position.x, lean, 7, dt)
       ship.group.scale.set(1 + 0.12 * speed, 1 - 0.05 * speed, 1 - 0.05 * speed)
       streaks.update(dt, calm.matches ? speed * 0.12 : speed)
       if (!calm.matches) sky.mesh.rotation.y += dt * 0.25 * speed
       rumble(0.1 * charge + 0.35 * speed)
-      far.textContent = (lightYears * MathUtils.smoothstep(time, CHARGED, SLOWING)).toFixed(1)
+      far.textContent = rounded(jump * MathUtils.smoothstep(time, CHARGED, SLOWING))
       const shake = calm.matches ? 0 : 0.03 * speed
       camera.position.set((Math.random() - 0.5) * shake, 0.25 + (Math.random() - 0.5) * shake, distanceFor(camera, 5.4, 5.2))
       if (time > THERE) arrive()

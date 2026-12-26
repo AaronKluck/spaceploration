@@ -26,7 +26,7 @@ setRoutes({
   title: () => title(),
   map: (r) => map(r.travelTo, r.around),
   starMap: () => starMap(),
-  stars: () => starsPage(),
+  stars: (r) => starsPage(r.fromHome),
   warp: (r) => warp(r.to),
   stop: (r) => stopScreen(r.id),
   hangar: (r) => hangar(r.target),

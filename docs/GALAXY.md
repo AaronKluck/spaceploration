@@ -18,6 +18,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **The warp ship talks.** It is a silly character and tells the made-up things. Heart only says what is real or what scientists think.
 - **Exploring is reason enough to go.** No story, trail or signs for now. A story can come later.
 - **One stock warp ship,** the same for every stop. Nothing snaps onto it, and there is no building puzzle. If he loves building rockets, changing the ship can come later.
+- **Every warp jump shows two distances:** how far the star is from home, and how long this jump is.
 - **Shadows belong to Kepler-16,** where there are two suns.
 
 **Still open:**
@@ -27,6 +28,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 | Alpha Centauri's puzzle: flare shelter, star mobile or flare ferry? | [The puzzles](#the-puzzles-next-to-the-ones-there-are) |
 | Which voice does the warp ship have? | [Real or made up](#real-or-made-up-when-most-is-made-up) |
 | What does he win at a stop, now that nothing snaps onto the ship? | [The way through](#the-way-through) |
+| How true should the map of the galaxy look? It may cheat to fit on a screen, but the user wants to see a truer one first | [The galaxy map](#the-galaxy-map) |
 | Do we want the side trips? | [Side trips](#side-trips) |
 
 ## In short
@@ -229,6 +231,20 @@ The stops and the rules at the top are decided. Everything else here is a propos
 **What he wins (proposed):** a jar of that star's light. It is made up, looks different for every star, and stands on a shelf in the ship. The ship drinks some of it to jump to the next stars. It is the same small thing to build at every stop, and he can collect all seven.
 
 - **Always farther.** 4, 40, 41, 245, about 700, 6,500 and 27,000 light-years. The order teaches the distances by itself.
+- **From home, and for each jump.** All other distances in this document are from Earth. The jumps are our own calculation, from where each star is in the sky and how far away it is. The game works them out by itself (`src/galaxy/distance.ts`):
+
+| Stop | Light-years from home | This jump | Direction | Up or down |
+|---|---|---|---|---|
+| 1. Alpha Centauri | 4 | 4 | 316° | -1° |
+| 2. TRAPPIST-1 | 40 | 42 | 70° | -57° |
+| 3. 55 Cancri | 41 | 77 | 197° | 38° |
+| 4. Kepler-16 | 245 | 250 | 83° | 17° |
+| 5. Betelgeuse | About 700 | 840 | 200° | -9° |
+| 6. Crab pulsar | 6,500 | 5,800 | 185° | -6° |
+| 7. Sagittarius A* | 27,000 | 33,000 | 0° | 0° |
+
+Direction is for a map seen from above, with our Sun in the middle: 0° points at the center of the galaxy, and it counts counterclockwise. If he goes to 55 Cancri before TRAPPIST-1, that first jump is 43, and Kepler-16 is then 240 away. Betelgeuse's distance is uncertain: at 550 light-years, the jump is only 700. The Crab is almost exactly the opposite way from Sagittarius A*, so the last jump goes back past our Sun.
+
 - **It splits once.** After Alpha Centauri he can go to TRAPPIST-1 or 55 Cancri first, and needs both for Kepler-16, as with Mars and Venus.
 - **Side trips open** as soon as he can jump that far. They are never needed.
 
@@ -345,7 +361,7 @@ To add a stop:
 
 1. Write `src/content/<stop>.ts` like `alphaCentauri.ts`, and add it to `StopId` and `stops` in `src/content/stops.ts`. Every fact is `known` or `think`, with a source and the date somebody checked it. A planet that nobody has seen looks gray with lines (`unseen`). One that nobody is sure of can be seen through (`maybe`).
 2. Give its star on the page of stars its own id (`ON_THE_PAGE` in `src/galaxy/starsPage.ts`). It is a locked "???" until then.
-3. `requires` lists the prizes he needs besides the warp drive.
+3. `lightYears` and `direction` say where it is (from the table under [The way through](#the-way-through)), and the warp shows both distances from them. `requires` lists the prizes he needs besides the warp drive.
 4. Made-up lines are for the ship: `ship(...)` in `src/content/galaxyLines.ts`. Its bubble is pink. Then run `node tools/voice/record.mjs`.
 
 The screens (`warp.ts`, `stopScreen.ts`) read all that and need no changes. `src/galaxy/unlock.ts` has the one check for the warp drive. `realStars.ts` has the first two steps of the real distances.

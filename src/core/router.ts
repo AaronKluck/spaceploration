@@ -9,7 +9,7 @@ export type Route =
   /** The strange pieces from the moons, put together. */
   | { name: 'starMap' }
   /** The page of stars, after he has the warp drive. */
-  | { name: 'stars' }
+  | { name: 'stars'; fromHome?: boolean }
   | { name: 'warp'; to: StopId }
   /** Another star, and what is around it. */
   | { name: 'stop'; id: StopId }

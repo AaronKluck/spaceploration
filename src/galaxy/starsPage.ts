@@ -43,7 +43,8 @@ const ON_THE_PAGE: { id: 'sun' | StopId | `later${number}`; wide: Spot; tall: Sp
 const isStop = (id: string): id is StopId => id in stops
 
 /** The easy map for the stars. He gets here from the easy map of the planets, and his ship takes him on. */
-export function starsPage(): Screen {
+export function starsPage(fromHome = false): Screen {
+  if (fromHome) save.shipAt = undefined
   const { scene } = sceneIn('space', 90)
   const camera = new PerspectiveCamera(36, 1, 0.1, 200)
   light(scene, 8)
@@ -87,7 +88,7 @@ export function starsPage(): Screen {
     }
     if (isStop(id) && canWarpTo(id)) {
       play('tap')
-      return go({ name: 'warp', to: id })
+      return go(id === save.shipAt ? { name: 'stop', id } : { name: 'warp', to: id })
     }
     play(id === 'sun' ? 'tap' : 'thunk')
     say(id === 'sun' ? GALAXY_LINES.sun : GALAXY_LINES.later)
@@ -127,8 +128,8 @@ export function starsPage(): Screen {
     later(speakingTime(SHIP_LINES.hello.text), () => tapped || say(GALAXY_LINES.first))
   })
 
-  /** It waits beside the last star he went to. */
-  const home = groups.find(({ id }) => id === (save.stops.at(-1) ?? 'sun'))!
+  /** It waits beside the star where he is. */
+  const home = groups.find(({ id }) => id === save.shipAt) ?? groups[0]
 
   return {
     scene,

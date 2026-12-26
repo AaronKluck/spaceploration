@@ -37,15 +37,21 @@
   position: absolute;
   bottom: 24px;
   left: 50%;
-  width: 9em;
+  display: flex;
+  gap: 34px;
   color: #fff;
-  font-size: 24px;
   text-align: center;
+  white-space: nowrap;
   transform: translateX(-50%);
 }
 
+.light-years dt {
+  color: #ffd1ea;
+}
+
 .light-years b {
-  font-size: 1.6em;
+  font-size: 1.7em;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 

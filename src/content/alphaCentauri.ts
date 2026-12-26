@@ -11,7 +11,9 @@ const fact = (level: StarFact['level'], id: string, title: string, text: string,
 export const alphaCentauri: Stop = {
   id: 'alphaCentauri',
   name: 'Alpha Centauri',
+  // Proxima, where he looks around the most. Both directions come from the archive.
   lightYears: 4.2,
+  direction: { around: 313.9, up: -1.9 },
   welcome: 'We made it! This is Alpha Centauri. It is not just one star. It has three! Everything here is real, but really it is much, much farther apart. Tap each thing to find out what people know!',
   seenAll: 'You found out everything we showed you here! All of that is real. People learned it from very far away, with telescopes.',
   things: [

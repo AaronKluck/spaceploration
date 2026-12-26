@@ -47,6 +47,8 @@ export interface Stop {
   name: string
   /** How long light takes from there to us, in years. */
   lightYears: number
+  /** Which way it is from our Sun, in degrees: around the galaxy from its middle (galactic longitude), and up or down (latitude). */
+  direction: { around: number; up: number }
   /** Prizes he needs besides the warp drive. */
   requires?: PartKind[]
   /** What Heart says when he arrives, and when he has seen everything real. */

@@ -8,7 +8,7 @@ import { play } from '../core/sound'
 import { hush, quiet, say, speak, speakingTime } from '../narration/narrator'
 import { Card } from '../places/card'
 import { loadPhotos } from '../places/print'
-import { remember, save, store } from '../save/save'
+import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
@@ -34,9 +34,8 @@ export function stopScreen(id: StopId): Screen {
   light(scene, 8)
   const facts = stop.things.flatMap((thing) => thing.facts)
   loadPhotos(facts)
-  // The latest one is last, because the ship waits there on the page of stars.
-  save.stops = [...save.stops.filter((other) => other !== id), id]
-  store()
+  save.shipAt = id
+  remember(save.stops, id)
 
   const pins = new Pins()
   const shown: Shown[] = stop.things.map((thing) => {
