@@ -72,7 +72,7 @@ export function flightPath(from: Vector3, fromSize: number, to: Vector3, toSize:
 function topStage(design: Design) {
   const stages = stagesOf(design.stack)
   const stack = stages[stages.length - 1] ?? ['cabin']
-  const top = rocketModel({ stack, left: false, right: false, fins: stages.length < 2, shield: design.shield, wings: design.wings })
+  const top = rocketModel({ stack, left: false, right: false, fins: stages.length < 2, shield: design.shield, wings: design.wings, battery: design.battery })
   openWings(top.group, 1)
   return top
 }

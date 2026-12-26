@@ -22,6 +22,8 @@ const ION_SECONDS = 6
 const DIM_SECONDS = 3.2
 const HOT_SECONDS = 3.8
 const WINGS_OPEN_IN = 1.6
+/** How long one ion engine glows before the next one takes over. */
+const NEXT_ION_IN = 3
 
 /** Plays one launch, from the engines lighting to however it ends. */
 export class Launch {
@@ -215,7 +217,8 @@ export class Launch {
     this.ionInSpace = this.rocket.position.y > SPACE_HEIGHT
     if (!this.ionInSpace) return
     this.farther = this.design.wings ? 3 : 1
-    this.flightEndsAt = this.time + (this.outcome === 'tooDim' ? DIM_SECONDS : ION_SECONDS)
+    this.nextStageAt = this.time + NEXT_ION_IN
+    this.flightEndsAt = this.time + (this.asleep ? DIM_SECONDS : ION_SECONDS)
   }
 
   private addFlame(x: number, y: number, size: number, kind: Flame['kind'] = 'fire'): void {
@@ -226,13 +229,18 @@ export class Launch {
   }
 
   private power(level: number): void {
-    for (const f of this.flames) f.power(level * this.sunlight)
+    for (const f of this.flames) f.power(level * this.electricity)
     rumble(this.onFire ? level * 0.6 : 0)
   }
 
+  /** The ion engine does not get enough electricity. */
+  get asleep(): boolean {
+    return this.outcome === 'tooDim' || this.outcome === 'tooDark'
+  }
+
   /** With too little of it, an ion engine blinks and fades away. */
-  private get sunlight(): number {
-    if (!this.ionInSpace || this.outcome !== 'tooDim') return 1
+  private get electricity(): number {
+    if (!this.ionInSpace || !this.asleep) return 1
     const left = Math.max(0, (this.flightEndsAt - this.time) / DIM_SECONDS - 0.25)
     return left * (Math.sin(this.time * 17) > -0.3 ? 1 : 0.2)
   }

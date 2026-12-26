@@ -34,6 +34,11 @@ export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Li
     name: 'Solar wings',
     about: line('part-solar-wings', 'Giant solar wings! They catch sunlight and make electricity, even where the Sun looks small.'),
   },
+  nuclearBattery: {
+    name: 'Nuclear battery',
+    // https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/
+    about: line('part-nuclear-battery', 'A nuclear battery! The metal inside stays warm for years and years, and the heat makes electricity. It works even in the dark!'),
+  },
   fuelStop: { name: 'Fuel stop' },
   slingshot: {
     name: 'Gravity slingshot',
@@ -56,6 +61,7 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
   tooHot: line('out-toohot', 'Ouch, hot, hot, hot! We got too close to the Sun. Put a Sun shield on top!'),
   tooDim: line('out-toodim', 'The ion engine fell asleep! It needs more sunlight out here. Add giant solar wings!'),
+  tooDark: line('out-toodark', 'The ion engine fell asleep! It is too dark out here, even for solar wings. Add the nuclear battery!'),
   tooHeavy: line('out-heavy', 'Oof! Too heavy! We need more push, or fewer pieces.'),
   lopsided: line('out-lopsided', 'Whoa! One side pushed harder. Put a booster on the other side too!'),
   wobbly: line('out-wobbly', 'Wibble, wobble! Fins help a rocket fly straight.'),

@@ -127,6 +127,12 @@ describe('far from the Sun', () => {
     expect(fly(d, far).kind).toBe('tooDim')
     expect(fly({ ...d, wings: true }, far).kind).toBe('ok')
   })
+  it('runs an ion engine on the nuclear battery anywhere, but on solar wings only where it is not too dark', () => {
+    const dark = { need: 6, sun: 'dark' } as const
+    expect(fly({ ...d, wings: true }, dark).kind).toBe('tooDark')
+    expect(fly({ ...d, battery: true }, dark).kind).toBe('ok')
+    expect(fly({ ...d, battery: true }, far).kind).toBe('ok')
+  })
   it('does not care about sunlight without an ion engine', () => {
     expect(fly(rocket(['engine', 'fuel', 'oxygen', 'cabin']), far).kind).toBe('short')
   })

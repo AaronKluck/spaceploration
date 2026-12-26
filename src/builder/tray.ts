@@ -15,5 +15,6 @@ function used(d: Design, part: PartKind): number {
   if (part === 'fins') return Number(d.fins)
   if (part === 'sunShield') return Number(!!d.shield)
   if (part === 'solarWings') return Number(!!d.wings)
+  if (part === 'nuclearBattery') return Number(!!d.battery)
   return d.stack.filter((p) => p === part).length
 }

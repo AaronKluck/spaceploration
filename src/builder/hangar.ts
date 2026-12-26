@@ -147,7 +147,7 @@ export function hangar(target: RocketGoal): Screen {
     const { show: launchShow, outcome } = flight
     launchShow.update(dt)
     // Without enough sunlight, it is about to stop.
-    if (launchShow.ionInSpace && outcome !== 'tooDim' && !flight.ionSeen) {
+    if (launchShow.ionInSpace && !launchShow.asleep && !flight.ionSeen) {
       flight.ionSeen = true
       say(SPACE_LINES.ion)
     }

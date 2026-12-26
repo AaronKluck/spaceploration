@@ -45,6 +45,12 @@ describe('tapping a part', () => {
     expect(addPart(rocket([], { left: true }), 'solarWings')).toBeNull()
     expect(addPart(rocket([], { wings: true }), 'booster')).toBeNull()
   })
+  it('has room for boosters beside the nuclear battery, but not for solar wings', () => {
+    const d = addPart(rocket(['engine', 'cabin'], { left: true }), 'nuclearBattery')!
+    expect(d.battery).toBe(true)
+    expect(addPart(d, 'booster')?.right).toBe(true)
+    expect([addPart(d, 'nuclearBattery'), addPart(d, 'solarWings'), addPart(rocket([], { wings: true }), 'nuclearBattery')]).toEqual([null, null, null])
+  })
   it('removes parts', () => {
     expect(removePart(rocket(['engine', 'fuel', 'cabin']), { at: 'stack', index: 1 }).stack).toEqual(['engine', 'cabin'])
     expect(removePart(rocket([], { left: true }), { at: 'left' }).left).toBe(false)
