@@ -21,8 +21,9 @@ const SPEED = 0.87
 /** Made-up things are told by the alien: the same voice, but smaller and sillier. */
 const ALIEN_PITCH = 1.4
 
-/** Names Kokoro reads wrong, spelled the way they sound. */
-const SOUNDS_LIKE = { Io: 'Ioh', Pele: 'Pellay' }
+/** Words Kokoro reads wrong, spelled the way they sound. To record a line again after a change here, take it out of recorded.json. */
+const SOUNDS_LIKE = { Io: 'Ioh', Pele: 'Pellay', Hooray: 'Hoo-ray' }
+const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
 
 const work = mkdtempSync(join(tmpdir(), 'voices-'))
 const { everyLine, TRUTH } = await loadScript()
@@ -68,7 +69,7 @@ async function loadScript() {
 
 /** Says the whole line at once: Kokoro sounds odd on very short pieces. (It cuts off after about 500 sounds.) */
 async function record(tts, line, { voice, speed, pitch }) {
-  const words = `${line.level ? TRUTH[line.level].spoken : ''} ${line.text}`.trim().replace(/\b(Io|Pele)\b/g, (name) => SOUNDS_LIKE[name])
+  const words = `${line.level ? TRUTH[line.level].spoken : ''} ${line.text}`.trim().replace(MISREAD, (word) => SOUNDS_LIKE[word])
   const raw = join(work, `${line.id}.wav`)
   await (await tts.generate(words, { voice, speed })).save(raw)
   const squeak = pitch === 1 ? [] : [`asetrate=${RATE * pitch}`, `aresample=${RATE}`]
