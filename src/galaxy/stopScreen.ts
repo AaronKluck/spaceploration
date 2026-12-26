@@ -58,9 +58,9 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   const count = el('p', { class: 'progress' })
   const size = el('p', { class: 'not-real-size' }, 'Not the real sizes')
   const next = el('button', { class: 'big', onclick: () => go({ name: 'stars' }) }, 'Where next?')
-  const imagine = el('button', { class: 'big imagine', onclick: flip }, 'Let’s imagine!')
-  const back = el('button', { class: 'big really', onclick: flip }, 'What we know')
   const garden = el('button', { class: 'big', onclick: visit }, imagined.visit)
+  /** One button for both ways, always in the corner, so that he can flip back and forth without looking for it. */
+  const flipper = el('button', { class: 'big flipper', onclick: flip })
   const edge = el('div', { class: 'pretend' })
   const ui = el(
     'div',
@@ -69,7 +69,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     edge,
     el('button', { class: 'round top-left', label: 'Back to the stars', onclick: () => go({ name: 'stars' }) }, icon('back')),
     el('div', { class: 'heading' }, label, title, count, size),
-    el('div', { class: 'corner' }, next, imagine, back, garden),
+    el('div', { class: 'corner' }, next, garden, flipper),
     card.root,
   )
 
@@ -78,7 +78,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     system.mark(isFound, at)
     count.textContent = isPainted ? `${painted.filter(hasHeard).length} of ${painted.length} things` : `${facts.filter(hasSeen).length} of ${facts.length} real things`
     // First what is real, and then what could be.
-    imagine.hidden = isPainted || !sawAllReal()
+    flipper.hidden = !isPainted && !sawAllReal()
     garden.classList.toggle('go', sawAllPainted())
     ui.classList.toggle('reading', !!at)
   }
@@ -87,7 +87,8 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   function show(): void {
     system.paint(isPainted)
     ui.classList.toggle('imagined', isPainted)
-    edge.hidden = back.hidden = garden.hidden = !isPainted
+    flipper.textContent = isPainted ? 'What we know' : 'Let’s imagine!'
+    edge.hidden = garden.hidden = !isPainted
     next.hidden = size.hidden = isPainted
     title.textContent = isPainted ? imagined.painted : stop.name
     label.replaceChildren(...(isPainted ? [badge('madeUp')] : []))

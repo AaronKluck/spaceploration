@@ -310,12 +310,14 @@
   background: #ffe08a;
 }
 
-.stop .imagine {
+/* As wide with either text, so that it stays put. */
+.stop .flipper {
+  min-width: 276px;
   background: #ff7fc4;
   box-shadow: 0 5px 0 #c92a7b;
 }
 
-.stop .really {
+.stop.imagined .flipper {
   background: #9fe3b8;
   box-shadow: 0 5px 0 #4f9c6c;
 }
@@ -342,13 +344,43 @@
   }
 
   .stop .corner .big:not(:only-child) {
-    padding-inline: 18px;
+    flex: 1;
+    min-width: 0;
+    max-width: 50%;
+    padding-inline: 8px;
     font-size: 20px;
     white-space: nowrap;
   }
 
   .imagined.reading .spot:not(.open) {
     visibility: hidden;
+  }
+}
+
+/* On an upright tablet, the name goes above the buttons. */
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
+  .stop .heading {
+    bottom: 124px;
+  }
+}
+
+/* The name and two buttons share one row. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .stop .corner {
+    gap: 10px;
+  }
+
+  .stop .corner .big {
+    padding-inline: 18px;
+    font-size: 20px;
+  }
+
+  .stop .flipper {
+    min-width: 190px;
+  }
+
+  .imagined .heading h1 {
+    font-size: 30px;
   }
 }
 
