@@ -27,9 +27,6 @@ let toldRadar = false
 /** The same for the photos being real. That line takes this many milliseconds. */
 let toldReal = false
 const TELL_REAL_TIME = 2100
-/** And for the first drawing of something made up. */
-let toldDrawn = false
-const TELL_DRAWN_TIME = 4600
 let toldArrow = false
 /** How long the super-cold camera points the way after a wrong picture. */
 const ARROW_SECONDS = 5
@@ -95,15 +92,12 @@ export function placeScreen(id: PlaceId): Screen {
     readOut(fact)
   }
 
-  /** Before the first real photo, he hears that it is real. Before the first drawing, he hears why it is not a photo. */
+  /** Before the first real photo, he hears that it is real. */
   function readOut(fact: Fact): void {
-    const isReal = !!fact.photo?.real.startsWith('photo')
-    const isDrawn = fact.level === 'madeUp'
-    if (isReal ? toldReal : !isDrawn || toldDrawn) return speak(factLine(fact))
-    if (isReal) toldReal = true
-    else toldDrawn = true
-    speak(isReal ? HUNT_LINES.real : HUNT_LINES.drawn)
-    later(isReal ? TELL_REAL_TIME : TELL_DRAWN_TIME, () => card.isShowing(fact) && speak(factLine(fact)))
+    if (toldReal || !fact.photo?.real.startsWith('photo')) return speak(factLine(fact))
+    toldReal = true
+    speak(HUNT_LINES.real)
+    later(TELL_REAL_TIME, () => card.isShowing(fact) && speak(factLine(fact)))
   }
 
   const card = new Card(() => {

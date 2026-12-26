@@ -64,7 +64,7 @@ export function puzzleLines({ id, puzzle }: Sight) {
   } satisfies Record<string, Line | Line[]>
 }
 
-export const factLine = ({ id, text, level }: Fact): Line => ({ id, text, level })
+export const factLine = ({ id, text }: Fact): Line => ({ id, text })
 
 export const clueLine = (factId: string, { text }: Clue): Line => ({ id: `clue-${factId}`, text })
 

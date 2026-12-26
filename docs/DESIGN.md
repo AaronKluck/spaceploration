@@ -40,14 +40,14 @@ The last place in the solar system, and the only one that is made up (`madeUp` i
 
 - **No aliens.** Somebody was there once, and that is all he finds out. He never meets, sees or hears them, and nothing shows what they looked like, not even a picture. Every sign says two things at once: giant stairs beside tiny ones, a giant chair and a tiny one at the same table.
 - **Signs to find:** a giant curl drawn in the ice, a frozen garden, two staircases, a road with one lamp still on, and a giant gate. A table with cups and a forgotten toy stand where he lands (`src/minigames/landLeftBehind.ts`).
-- **Never mixed up with real things:** a pink "Made up" badge stays on the screen, Heart says that we made it up when he arrives, and every made-up find turns into a crayon drawing (`src/places/drawings.ts`), never a photo. Two spots there tell true things about the Kuiper Belt, with the green badge and a source.
-- **The prize** is the warp drive, for folding space until the giant gate wakes up (see the mini-games). The gate opens for a few seconds, and he sees stars that nobody knows. Then it closes again. That hints at other stars, but promises nothing, because he cannot go there yet. Heart says that scientists only have an idea like it [on paper](https://ntrs.nasa.gov/citations/20110015936), and that we made up the rest. From then on the gate glows, on the map too.
-- **The secret room** (`src/places/secretRoom.ts`, from a button on the ruins' own screen) is only for fun, and nothing else depends on it. Its round door is as big as the star map, because the star map is the key: with all 15 pieces it rolls away. With fewer, he sees which ones are missing. Inside is an old model of Earth with [all the land in one piece](https://www.usgs.gov/faqs/what-was-pangea-0), as it was [when the first dinosaurs lived](https://pubs.usgs.gov/gip/dinosaurs/where.html), and little dinosaurs around it. The land has the green badge. The dinosaur toys, and the story that somebody flew here long before people, have the pink one.
+- **Never mixed up with real things:** Heart says once, when he arrives, that we made it up, and one pink "Made up" badge stays above the name. Nothing else there repeats it. Every made-up find turns into a crayon drawing (`src/places/drawings.ts`), never a photo. Two spots there tell true things about the Kuiper Belt, with the green badge and a source.
+- **The prize** is the warp drive, for folding space until the giant gate wakes up (see the mini-games). The gate opens for a few seconds, and he sees stars that nobody knows. Then it closes again. That hints at other stars, but promises nothing, because he cannot go there yet. Heart says that scientists only have an idea like it [on paper](https://ntrs.nasa.gov/citations/20110015936). From then on the gate glows, on the map too.
+- **The secret room** (`src/places/secretRoom.ts`, from a button on the ruins' own screen) is only for fun, and nothing else depends on it. Its round door is as big as the star map, because the star map is the key: with all 15 pieces it rolls away. With fewer, he sees which ones are missing. Inside is an old model of Earth with [all the land in one piece](https://www.usgs.gov/faqs/what-was-pangea-0), as it was [when the first dinosaurs lived](https://pubs.usgs.gov/gip/dinosaurs/where.html), and little dinosaurs around it. The land has the green badge, and Heart says that this part is true. About the dinosaur toys Heart only wonders whether somebody came to Earth before there were people.
 - **On the maps:** it is "???" until he has been there, and only shows up once his dish has heard it (`secret` in the place file). It is never on the real map.
 
 ### The alien star map
 
-This is the reason to visit every moon. Each of the 15 moons of Jupiter, Saturn, Uranus and Neptune hides one strange metal piece, which he finds when he wins the puzzle there (`src/travel/pieces.ts`). They are the only made-up things before the ruins, so each one has the pink "Made up" badge, and Heart says it.
+This is the reason to visit every moon. Each of the 15 moons of Jupiter, Saturn, Uranus and Neptune hides one strange metal piece, which he finds when he wins the puzzle there (`src/travel/pieces.ts`). They are the only made-up things before the ruins, so Heart says it with the first piece, and never again.
 
 - **The prize:** first he sees the true story of what he dug up, and then "Wait, what's that?" shows the piece. Europa, Ganymede and Triton also give a tool that he can use. On the other moons the piece is the only prize, so `rewardName` is left out. `reward` still says that he won, so moons he finished before there were pieces count too.
 - **The map** (`src/travel/starMap.ts`, from a button on the easy map): the pieces from one planet lie on one line. An empty spot tells him which moon to visit. With any 12 pieces he can see where the four lines meet, and he taps that spot. All 15 open the secret room in the ruins, and then the star map says so.
@@ -511,7 +511,7 @@ The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling
 |---|---|---|
 | **We know** | Green check | Just says it |
 | **Scientists think** | Yellow question mark | Starts with "Scientists think..." |
-| **Made up** (the star map, and from the ruins onward) | Pink star | Starts with "This one is made up!" |
+| **Made up** (the star map, and from the ruins onward) | Pink star, once for the whole place | Heart says it once, when it is new |
 
 Never rely on color alone: the icon, the word and what is said all differ.
 
@@ -538,7 +538,7 @@ All shapes are built in code. Generated images are only for flat things: charact
 ## Voice and sound
 
 - **Heart** (Kokoro `af_heart`, its best-graded voice) says everything. Emma and George were tried first and had odd quirks.
-- There is no alien voice. Heart also says what is made up.
+- There is no alien voice.
 - Lines are recorded ahead of time and shipped as files, so the game costs nothing to play and works offline. `npm run voices` records whatever is new or changed. The browser's own voice fills in for anything missing.
 - To use Dad's voice for a line, replace its file in `src/narration/voice/`. The tool leaves it alone until that line's text changes.
 

@@ -4740,7 +4740,7 @@
     "pitch": 1
   },
   "star-map-intro": {
-    "text": "Wow, the strange pieces fit together! It is a star map. It is made up, but who could have made it?",
+    "text": "Wow, the strange pieces fit together! It is a star map! Who could have made it?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4920,7 +4920,7 @@
     "pitch": 1
   },
   "room-dinosaurs": {
-    "text": "Look, somebody made little dinosaurs! In our story, they flew all the way to Earth, long before there were any people. And they liked dinosaurs too!",
+    "text": "Look, somebody made little dinosaurs! So did they visit Earth, long before there were any people? Maybe they liked dinosaurs too!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4939,12 +4939,6 @@
   },
   "map-ruins-back": {
     "text": "The giant gate in the ruins is still asleep. Can you wake it up? Tap the ruins!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "hunt-drawn": {
-    "text": "We made this up, so there is no photo. Here is a drawing!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -5087,36 +5081,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "ruins-spiral": {
-    "text": "Somebody drew this giant curl in the ice! You can only see all of it from up in space. So whoever made it knew how to fly!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ruins-garden": {
-    "text": "It is a garden, frozen like an ice pop! Somebody planted every one of these, and kept them warm under a dome. We don’t know what they are.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ruins-stairs": {
-    "text": "Giant stairs, right next to tiny ones! So were they big, or were they small? Maybe they were both!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ruins-lamps": {
-    "text": "Seven lamps stand beside an old road, and one is still on! It has been shining all by itself, for a very long time.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ruins-gate": {
-    "text": "The beeps come from this giant gate! It is made of the same strange metal as your star map. Where could it go?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "ruins-belt": {
     "text": "The Kuiper Belt around us is real! It is a giant ring of icy worlds, way out past Neptune. Pluto is one of them!",
     "voice": "af_heart",
@@ -5184,7 +5148,37 @@
     "pitch": 1
   },
   "fold-ruins-3": {
-    "text": "So we made this up: now you have a warp drive! Where could it take you one day?",
+    "text": "But somebody here knew how! Now you have a warp drive! Where could it take you one day?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-spiral": {
+    "text": "Somebody drew this giant curl in the ice! You can only see all of it from up in space. So whoever made it knew how to fly!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-garden": {
+    "text": "It is a garden, frozen like an ice pop! Somebody planted every one of these, and kept them warm under a dome. We don’t know what they are.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-stairs": {
+    "text": "Giant stairs, right next to tiny ones! So were they big, or were they small? Maybe they were both!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-lamps": {
+    "text": "Seven lamps stand beside an old road, and one is still on! It has been shining all by itself, for a very long time.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ruins-gate": {
+    "text": "The beeps come from this giant gate! It is made of the same strange metal as your star map. Where could it go?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

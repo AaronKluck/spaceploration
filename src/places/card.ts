@@ -30,9 +30,10 @@ export class Card {
     this.print.hide()
   }
 
+  /** The ruins have one badge for everything that is made up there, so only what is real gets its own. */
   openFact(fact: Fact, button: HTMLElement | false): void {
     const { title, level, text } = fact
-    this.open(title, badge(level), el('p', {}, text), button)
+    this.open(title, level !== 'madeUp' && badge(level), el('p', {}, text), button)
     this.fact = fact
     this.print.show(fact)
   }

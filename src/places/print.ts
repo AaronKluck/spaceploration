@@ -1,5 +1,4 @@
 import type { Fact, Photo } from '../content/places'
-import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { drawingOf } from './drawings'
 
@@ -60,9 +59,9 @@ export class Print {
     this.root.hidden = false
   }
 
-  /** Made-up things never look like a photo: crayons on paper, and a pink star. */
+  /** Made-up things never look like a photo: crayons on paper. */
   private showDrawing({ id, title }: Fact): void {
-    const label = () => el('b', {}, `${TRUTH.madeUp.icon} A drawing. Made up!`)
+    const label = () => el('b', {}, 'A drawing')
     this.small.replaceChildren(drawingOf(id, title), label())
     this.small.setAttribute('aria-label', `Make the drawing big: ${title}`)
     this.big.replaceChildren(drawingOf(id, title), el('span', { class: 'print-words' }, label()), icon('close'))

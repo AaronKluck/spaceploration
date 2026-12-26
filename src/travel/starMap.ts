@@ -6,7 +6,6 @@ import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
 import { hush, quiet, say, speakingTime, type Line } from '../narration/narrator'
-import { badge } from '../places/badge'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { light } from '../world/paint'
@@ -61,7 +60,6 @@ export function starMap(): Screen {
     el(
       'div',
       { class: 'heading' },
-      badge('madeUp'),
       el('h1', {}, 'Star map'),
       el('p', {}, `${piecesFound()} of ${piecesWanted()} pieces`),
     ),

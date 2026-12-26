@@ -245,13 +245,13 @@ export const MAP_LINES = {
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
 
-/** The alien star map, and the strange pieces he digs up on the moons. They are the only made-up things before the ruins, and he hears that they are. */
+/** The alien star map, and the strange pieces he digs up on the moons. They are the only made-up things before the ruins, and he hears that once, with the first piece. */
 export const STAR_MAP_LINES = {
   first: line('piece-first', 'Hey, what is that? You found a strange, shiny piece with a glowing line on it! The moon is real, but this part is made up. Are there more pieces like it?'),
   another: line('piece-another', 'Look, another strange piece was hiding here! Let’s put it on the star map.'),
   enough: line('piece-enough', 'You have twelve pieces! That is enough to see where the lines go. Open the star map!'),
   last: line('piece-last', 'That is the very last piece! You found every single one!'),
-  intro: line('star-map-intro', 'Wow, the strange pieces fit together! It is a star map. It is made up, but who could have made it?'),
+  intro: line('star-map-intro', 'Wow, the strange pieces fit together! It is a star map! Who could have made it?'),
   // https://science.nasa.gov/mission/voyager/frequently-asked-questions/
   voyager: line('star-map-voyager', 'Real robots carry a map a bit like this! Both Voyagers have one, and its lines show where our Sun is.'),
   more: line('star-map-more', 'We need more pieces to see where the lines go. Tap an empty spot to find out which moon is hiding one!'),
@@ -308,7 +308,6 @@ export const HUNT_LINES = {
   clouds: line('hunt-clouds', 'All I see is clouds! Radar can look right through them. Press the radar button!'),
   radar: line('hunt-radar', 'Beep, beep! Radar goes through the clouds. Now we can see the ground!'),
   real: line('hunt-real', 'Look! This is a real photo!'),
-  drawn: line('hunt-drawn', 'We made this up, so there is no photo. Here is a drawing!'),
   won: line('hunt-won', 'You did it! You took every picture. Look, something new popped up. Tap it!'),
 } satisfies Record<string, Line>
 

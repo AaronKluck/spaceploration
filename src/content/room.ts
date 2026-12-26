@@ -14,6 +14,6 @@ export const ROOM_FACTS = {
     id: 'room-dinosaurs',
     title: 'Little dinosaurs',
     level: 'madeUp',
-    text: 'Look, somebody made little dinosaurs! In our story, they flew all the way to Earth, long before there were any people. And they liked dinosaurs too!',
+    text: 'Look, somebody made little dinosaurs! So did they visit Earth, long before there were any people? Maybe they liked dinosaurs too!',
   },
 } satisfies Record<string, Pick<Fact, 'id' | 'title' | 'level' | 'text' | 'source'>>

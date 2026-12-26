@@ -38,7 +38,7 @@ const SOUNDS_LIKE = {
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
 
 const work = mkdtempSync(join(tmpdir(), 'voices-'))
-const { everyLine, TRUTH } = await loadScript()
+const { everyLine } = await loadScript()
 const recorded = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {}
 const jobs = everyLine().map((line) => ({
   line,
@@ -74,14 +74,14 @@ function forgetOldLines() {
 /** The game's lines are TypeScript, so bundle them into something Node can read. */
 async function loadScript() {
   const outfile = join(work, 'script.mjs')
-  const contents = `export { everyLine } from './src/content/script'; export { TRUTH } from './src/content/truth'`
+  const contents = "export { everyLine } from './src/content/script'"
   await build({ stdin: { contents, resolveDir: process.cwd() }, bundle: true, format: 'esm', outfile })
   return import(outfile)
 }
 
 /** Says the whole line at once: Kokoro sounds odd on very short pieces. (It cuts off after about 500 sounds.) */
 async function record(tts, line, { voice, speed }) {
-  const words = `${line.level ? TRUTH[line.level].spoken : ''} ${line.text}`.trim().replace(MISREAD, (word) => SOUNDS_LIKE[word])
+  const words = line.text.replace(MISREAD, (word) => SOUNDS_LIKE[word])
   const raw = join(work, `${line.id}.wav`)
   await (await tts.generate(words, { voice, speed })).save(raw)
   const shape = [CUT, CUT].join(',')

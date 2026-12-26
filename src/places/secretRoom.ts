@@ -42,7 +42,7 @@ export function secretRoom(): Screen {
     'div',
     { class: 'screen star-map secret-room' },
     el('button', { class: 'round top-left', label: 'Back to the ruins', onclick: () => go({ name: 'place', id: 'ruins' }) }, icon('back')),
-    el('div', { class: 'heading' }, badge('madeUp'), title, count),
+    el('div', { class: 'heading' }, title, count),
     card.root,
   )
 
@@ -76,7 +76,7 @@ export function secretRoom(): Screen {
   function tell(fact: (typeof ROOM_FACTS)[keyof typeof ROOM_FACTS]): void {
     play('sparkle')
     hasLooked = true
-    card.open(fact.title, badge(fact.level), el('p', {}, fact.text))
+    card.open(fact.title, fact.level === 'known' && badge(fact.level), el('p', {}, fact.text))
     quiet()
     speak(fact)
   }

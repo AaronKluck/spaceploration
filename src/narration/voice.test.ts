@@ -30,6 +30,11 @@ it('says that the ruins are made up as soon as he gets there', () => {
   expect(places.ruins.facts.filter((f) => f.clue && f.level !== 'madeUp')).toEqual([])
 })
 
+it('says that something is made up only twice: with the first strange piece, and at the ruins', () => {
+  const lines = everyLine().filter((l) => /\bmade (this |it )?up\b/i.test(l.text))
+  expect(lines.map((l) => l.id).sort()).toEqual(['piece-first', 'welcome-ruins'])
+})
+
 it('hedges out loud when scientists are not sure', () => {
   const unsure = /\b(may|might|could|maybe|perhaps)\b/i
   expect(facts.filter((f) => f.level === 'think' && !unsure.test(f.text))).toEqual([])
