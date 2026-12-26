@@ -8,7 +8,7 @@ import { go } from '../core/router'
 import { play } from '../core/sound'
 import { say, speakingTime } from '../narration/narrator'
 import { remember, save } from '../save/save'
-import { mostStarsAt, starsAt, winStarsAt } from './puzzleStars'
+import { mostStarsAt, starsAfter, starsAt, winStarsAt } from './puzzleStars'
 import { starButton, starRow } from './starPicker'
 
 /**
@@ -20,30 +20,31 @@ export function givePrize(ui: HTMLElement, place: Sight, prize: Prize, wonAgain:
   const isMore = winStarsAt(place.id, stars)
   remember(save.earned, prize.reward)
   play('fanfare')
-  if (stars > 1) return showStars(ui, place, isMore ? `${stars} stars!` : wonAgain, isMore)
+  if (stars > 1) return showStars(ui, place, isMore ? `${stars} stars!` : wonAgain, isMore, stars)
   const lines = prize.steps.map((text) => el('li', {}, text))
   const picture = el('img')
   picture.src = thumbnail(prize.reward)
   picture.alt = ''
   const title = isNew ? `You earned: ${prize.rewardName}!` : wonAgain
-  ui.append(el('section', { class: 'panel reward', 'data-reward': prize.reward }, el('h2', {}, title), picture, el('ol', {}, ...lines), ...nextButtons(place)))
+  ui.append(el('section', { class: 'panel reward', 'data-reward': prize.reward }, el('h2', {}, title), picture, el('ol', {}, ...lines), ...nextButtons(place, stars)))
   tell(place, lines, 0)
 }
 
 /** He has the prize already, so this is all about the stars. */
-function showStars(ui: HTMLElement, place: Sight, title: string, isMore: boolean): void {
+function showStars(ui: HTMLElement, place: Sight, title: string, isMore: boolean, stars: number): void {
   const { again, all, more } = PUZZLE_STAR_LINES
   const line = !isMore ? again : hasMore(place) ? more : all
-  ui.append(el('section', { class: 'panel reward' }, el('h2', {}, title), starRow(place.id), el('p', {}, line.text), ...nextButtons(place)))
+  ui.append(el('section', { class: 'panel reward' }, el('h2', {}, title), starRow(place.id), el('p', {}, line.text), ...nextButtons(place, stars)))
   say(line)
 }
 
 const hasMore = ({ id }: Sight): boolean => starsAt(id) < mostStarsAt(id)
 
-function nextButtons(place: Sight): HTMLElement[] {
+function nextButtons(place: Sight, stars: number): HTMLElement[] {
+  const next = starsAfter(place.id, stars)
   const leave = el('button', { class: 'big go', onclick: () => go({ name: 'place', id: place.id }) }, 'Keep exploring!')
-  if (!hasMore(place)) return [leave]
-  return [el('div', { class: 'next' }, starButton(place.id, starsAt(place.id) + 1), leave)]
+  if (!next) return [leave]
+  return [el('div', { class: 'next' }, starButton(place.id, next), leave)]
 }
 
 /** Each line lights up while it is read out. */

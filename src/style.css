@@ -1728,7 +1728,8 @@ body.dragging * {
 }
 
 /* White would not stand out on the card. */
-.star-picker button:not(.go) {
+.star-picker button:not(.go),
+.reward .next button:not(.go) {
   background: #d9e9ff;
   box-shadow: 0 5px 0 #9dbbe6;
 }
