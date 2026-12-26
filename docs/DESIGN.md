@@ -233,7 +233,7 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 - A chunk that breaks throws four pieces: left and right around its ring, in, and out. Each one hits the first chunk it meets. White chunks break at the first hit, and blue ones need two.
 - He taps a chunk, and dotted lines show where its first pieces go. What happens after that he has to work out himself. Then he presses Throw! There is no timing at all.
 - Two chances on each board. Then he sees how it could have gone and gets a new one, with dotted lines that reach one crash further. After three lost boards, a ring shows where to start. A loss never takes a finished board away.
-- One star: three boards, the last with two snowballs. Two stars: five boards with small moons, which never break and bounce the pieces back. Three stars: seven boards where the rings turn after every snowball, the inner ones faster, as the real ones do. "Next turn?" shows where everything will be.
+- One star: three boards, the last with two snowballs. Two stars: five boards with small moons, which never break and bounce the pieces back. Three stars: seven boards where the rings turn after every snowball, the inner ones faster, as the real ones do. Holding "Next turn?" turns the rings to where they will be, until he lets go. A quick tap shows it for a moment.
 - Boards are dealt at random, and only used if they need every snowball and a guess is unlikely to work (`ringDeal.ts`).
 
 | Pretend player, all boards in a row, none lost | One star | Two stars | Three stars |

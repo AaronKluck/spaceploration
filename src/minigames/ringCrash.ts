@@ -37,7 +37,7 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
   let left = 0
   let chance = 0
   let picked: Spot | undefined
-  let state: 'aiming' | 'busy' | 'over' = 'busy'
+  let state: 'aiming' | 'peeking' | 'busy' | 'over' = 'busy'
   const told = new Set<Line>()
   newBoard()
 
@@ -86,11 +86,17 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
     else once(RING_LINES.lines)
   }
 
-  function peek(): void {
-    if (state !== 'aiming') return
-    state = 'busy'
-    panel.state = 'busy'
-    stage.peek(letHimAim)
+  /** Turns the rings ahead of time, for as long as he holds the button. What he picked stays picked. */
+  function peek(down: boolean): void {
+    if (down && state === 'aiming') {
+      state = 'peeking'
+      panel.state = 'peeking'
+      stage.peek(() => {
+        state = 'aiming'
+        pick(picked)
+      })
+    }
+    stage.holdPeek(down)
   }
 
   /** Once in this visit. */

@@ -4,6 +4,7 @@ import { play } from '../core/sound'
 import { Puffs } from '../world/effects'
 import { chunksOn, laneOf, LANES, turnedSpot, type Board, type Piece, type Spot, type Thing, type Wave } from './ringBoard'
 import { bit, laneDots, marker, middleBall, ringDisc, snowball, thingModel } from './ringModels'
+import { RingPeek } from './ringPeek'
 import { at, BALL, polar, turnAngle, wayOf, type Polar } from './ringPlaces'
 import { probeModel } from './slingModels'
 
@@ -49,6 +50,7 @@ export class RingStage {
   })
   private readonly bits: Mesh[] = []
   private acts: Act[] = []
+  private peeking?: { peek: RingPeek; done: () => void }
   private clock = 0
   private readonly plane = new Plane(UP, 0)
   private readonly holder = new Object3D()
@@ -246,12 +248,33 @@ export class RingStage {
     )
   }
 
-  /** Shows where everything will be after the next turn, and goes back again. */
+  /** Shows where everything will be after the next turn, until he lets go. */
   peek(done: () => void): void {
     this.aim()
     play('tap')
-    const there = (t: number) => MathUtils.smootherstep(t, 0, 0.32) * (1 - MathUtils.smootherstep(t, 0.72, 1))
-    this.play(3.4, (t) => this.lanes.forEach((lane, i) => (lane.rotation.y = turnAngle(i) * there(t))), done)
+    const hinted = this.hint.visible
+    this.hint.visible = false
+    this.peeking = {
+      peek: new RingPeek(),
+      done: () => {
+        this.hint.visible = hinted
+        done()
+      },
+    }
+  }
+
+  holdPeek(down: boolean): void {
+    if (this.peeking) this.peeking.peek.held = down
+  }
+
+  private updatePeek(dt: number): void {
+    if (!this.peeking) return
+    const { peek, done } = this.peeking
+    const turned = peek.update(dt)
+    this.lanes.forEach((lane, i) => (lane.rotation.y = turnAngle(i) * turned))
+    if (!peek.isOver) return
+    this.peeking = undefined
+    done()
   }
 
   // ---------- Endings ----------
@@ -299,6 +322,7 @@ export class RingStage {
     this.clock += dt
     this.middle.rotation.y += dt * 0.08
     this.puffs.update(dt)
+    this.updatePeek(dt)
     for (const it of this.things.values()) {
       if (it.grown >= 1) continue
       it.grown = Math.min(1, it.grown + dt * 3)

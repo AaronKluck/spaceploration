@@ -1530,6 +1530,15 @@ body.dragging * {
 /* ---------- Ice in the rings ---------- */
 /* The rest looks like the mirrors. */
 
+/* He holds this one down. */
+.ring-tools .peek {
+  touch-action: none;
+}
+
+.ring-tools .peek.down {
+  transform: translateY(3px);
+}
+
 /* Without the other button, this one goes in the middle. */
 .ring-tools .peek[hidden] + .go {
   grid-column: 1 / -1;

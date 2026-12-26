@@ -5,6 +5,7 @@ import { LEVELS_FOR } from './puzzleStars'
 import { afterThrow, chunksOn, flyFrom, hit, isClear, LANES, laneOf, slotOf, SLOTS, spotAt, TURN, turned, turnedSpot, winners, type Board, type Thing } from './ringBoard'
 import { deal } from './ringDeal'
 import { crasher, glancer, guesser, thinker, winRate, type Player } from './ringPlayers'
+import { RingPeek } from './ringPeek'
 import { polar, wayOf } from './ringPlaces'
 
 const { puzzle } = places.saturn as { puzzle: { levels: IceBoard[][] } }
@@ -105,3 +106,24 @@ describe.each(levels.map((boards, i) => ({ stars: i + 1, boards })))('a whole ru
 })
 
 it('counts moons as no work', () => expect(chunksOn(board([0, 0, 'moon']))).toEqual([]))
+
+describe('looking at the next turn', () => {
+  const after = (peek: RingPeek, seconds: number) => {
+    let turned = 0
+    for (let i = 0; i < seconds * 60; i++) turned = peek.update(1 / 60)
+    return turned
+  }
+  it('stays turned for as long as he holds the button, and then goes back', () => {
+    const peek = new RingPeek()
+    expect([after(peek, 2), after(peek, 20), peek.isOver]).toEqual([1, 1, false])
+    peek.held = false
+    expect([after(peek, 1.2), peek.isOver]).toEqual([0, true])
+  })
+  it('shows it for a moment after a quick tap', () => {
+    const peek = new RingPeek()
+    after(peek, 0.1)
+    peek.held = false
+    expect(after(peek, 1.6)).toBe(1)
+    expect([after(peek, 2), peek.isOver]).toEqual([0, true])
+  })
+})
