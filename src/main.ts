@@ -7,6 +7,9 @@ import { thumbnail } from './builder/thumbnails'
 import { icon } from './core/dom'
 import { run, step } from './core/engine'
 import { go, setRoutes } from './core/router'
+import { starsPage } from './galaxy/starsPage'
+import { stopScreen } from './galaxy/stopScreen'
+import { warp } from './galaxy/warp'
 import { landScreen } from './minigames/land'
 import { puzzleScreen } from './minigames/puzzles'
 import { hush } from './narration/narrator'
@@ -23,6 +26,9 @@ setRoutes({
   title: () => title(),
   map: (r) => map(r.travelTo, r.around),
   starMap: () => starMap(),
+  stars: () => starsPage(),
+  warp: (r) => warp(r.to),
+  stop: (r) => stopScreen(r.id),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   land: (r) => landScreen(r.id),

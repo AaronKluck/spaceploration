@@ -1,0 +1,58 @@
+import type { PartKind } from '../builder/rules'
+import { alphaCentauri } from './alphaCentauri'
+import type { Told } from './place'
+
+/**
+ * Stops at other stars. Each one is plain data in a file of its own, like alphaCentauri.ts. The screens in src/galaxy/
+ * read it and never ask which stop they are at.
+ */
+
+export type StopId = 'alphaCentauri'
+
+/** Something real there: a star, a planet, or a planet that is only a maybe. */
+export interface Thing {
+  id: string
+  name: string
+  look: Look
+  /** Where it is on a wide screen, and on a tall one. About 14 by 7 and 7 by 12 fit. */
+  at: { wide: [number, number]; tall: [number, number] }
+  /** How big it looks. Nothing here is to scale, and the screen says so. */
+  size: number
+  /** It goes around another thing: how far away, and how many seconds one trip takes. */
+  around?: { id: string; far: number; seconds: number }
+  /** What we know comes first, and then what scientists think. */
+  facts: StarFact[]
+}
+
+export type Look =
+  /** Its color, from the darkest spots to the brightest. */
+  | { kind: 'star'; colors: [string, string, string] }
+  /** Nobody has seen it, so it is only a gray ball with lines, like an empty map. */
+  | { kind: 'unseen' }
+  /** Nobody is sure that it is there. */
+  | { kind: 'maybe' }
+
+/** Never made up. What we know about other stars changes quickly, so it says when somebody last looked. */
+export interface StarFact extends Told {
+  level: 'known' | 'think'
+  source: string
+  /** Year, month and day. Look again about once a year. */
+  checked: string
+  /** The star flares up while he hears this one. */
+  flare?: true
+}
+
+export interface Stop {
+  id: StopId
+  name: string
+  /** How long light takes from there to us, in years. */
+  lightYears: number
+  /** Prizes he needs besides the warp drive. */
+  requires?: PartKind[]
+  /** What Heart says when he arrives, and when he has seen everything real. */
+  welcome: string
+  seenAll: string
+  things: Thing[]
+}
+
+export const stops = { alphaCentauri } satisfies Record<StopId, Stop>

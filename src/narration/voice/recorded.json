@@ -4912,5 +4912,131 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ship-hello": {
+    "text": "Hello, captain! I am your warp ship! I am made up, but I am very, very fast. Hee hee!",
+    "voice": "am_puck",
+    "speed": 0.85,
+    "pitch": 1.35
+  },
+  "ship-go": {
+    "text": "Warp drive on! Hold on to your socks!",
+    "voice": "am_puck",
+    "speed": 0.85,
+    "pitch": 1.35
+  },
+  "ship-there": {
+    "text": "Ta-da! That tickled my engines!",
+    "voice": "am_puck",
+    "speed": 0.85,
+    "pitch": 1.35
+  },
+  "ship-poke": {
+    "text": "Hee hee! That tickles!",
+    "voice": "am_puck",
+    "speed": 0.85,
+    "pitch": 1.35
+  },
+  "stop-alphaCentauri": {
+    "text": "We made it! This is Alpha Centauri. It is not just one star. It has three! Everything here is real, but really it is much, much farther apart. Tap each thing to find out what people know!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-alphaCentauri-all": {
+    "text": "You found out everything we showed you here! All of that is real. People learned it from very far away, with telescopes.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-a": {
+    "text": "This star is a lot like our Sun, only a little bit bigger!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-b": {
+    "text": "This star is a little smaller than our Sun. It and the bigger star dance around each other. One time around takes eighty years!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-maybe": {
+    "text": "Scientists think there might be a giant planet here. A big space telescope saw something once. Then they looked two more times, and it was gone! Is it real? Nobody is sure yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-proxima": {
+    "text": "This little red star is called Proxima. No other star is so close to our Sun! But it is so dim that you can only see it with a telescope.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-flares": {
+    "text": "Whoosh! Sometimes Proxima has a flare. That is a giant burst of light and heat. One flare was over in seconds, but it was one of the strongest ever seen from there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-d": {
+    "text": "This is a real planet, and a small one! Four of them together would weigh about as much as Earth. A year here is only five days long.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-b-planet": {
+    "text": "This is a real planet, about as heavy as Earth! A year here is only eleven days long, so you would have a birthday every eleven days.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-wobble": {
+    "text": "Nobody has ever seen this planet, so we don’t know its colors. People found it because it tugs on its star, and that makes the star wobble a tiny bit.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-facing": {
+    "text": "Scientists think that one side of this planet could always face its star. Then it would be day there forever, and always night on the other side!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-first": {
+    "text": "Look, these are stars, and every one is like a far-away sun! The nearest one to our Sun is Alpha Centauri. Tap it, and let’s go!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-again": {
+    "text": "Where do you want to go? Tap a star!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-sun": {
+    "text": "That is our Sun, and we live right beside it! From here, Earth and all the planets are much too tiny to see.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-near": {
+    "text": "All our planets fit inside this map. Now zoom out, and look for the next star!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-far": {
+    "text": "Wow! Now our Sun and all its planets are just one dot. Light is the fastest thing there is, and even light takes more than four years to get from there to here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-later": {
+    "text": "That star is still too far away. More stars are coming!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

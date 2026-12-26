@@ -1,5 +1,6 @@
 import type { Design, PartKind } from '../builder/rules'
 import type { PlaceId } from '../content/places'
+import type { StopId } from '../content/stops'
 
 /** His rocket for one place, and the stars it is worth. */
 export interface Build {
@@ -20,6 +21,8 @@ export interface Progress {
   earned: PartKind[]
   visited: PlaceId[]
   landed: PlaceId[]
+  /** Other stars he has been to, the latest one last. */
+  stops: StopId[]
   /** Ids of facts he has opened. */
   found: string[]
   /** Ids of the tips he only needs to hear once. */
@@ -37,6 +40,7 @@ export const freshProgress = (): Progress => ({
   earned: [],
   visited: [],
   landed: [],
+  stops: [],
   found: [],
   told: [],
   sound: true,
@@ -59,6 +63,7 @@ export function parseProgress(text: string | null): Progress {
       earned: list(data.earned),
       visited: list(data.visited),
       landed: list(data.landed),
+      stops: list(data.stops),
       found: list(data.found),
       told: list(data.told),
       sound: data.sound !== false,

@@ -20,6 +20,8 @@ const VOICE = 'af_heart'
 const SPEED = 0.87
 /** Made-up things are told by the alien: the same voice, but smaller and sillier. */
 const ALIEN_PITCH = 1.4
+/** The warp ship. Only a stand-in until the user has picked one of the samples. Changing it here records its lines again. */
+const SHIP = { voice: 'am_puck', speed: 0.85, pitch: 1.35 }
 
 /** Words Kokoro reads wrong, spelled the way they sound. To record a line again after a change here, take it out of recorded.json. */
 const SOUNDS_LIKE = {
@@ -43,7 +45,7 @@ const { everyLine, TRUTH } = await loadScript()
 const recorded = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {}
 const jobs = everyLine().map((line) => ({
   line,
-  entry: { text: line.text, voice: VOICE, speed: SPEED, pitch: line.level === 'madeUp' ? ALIEN_PITCH : 1 },
+  entry: { text: line.text, ...(line.by === 'ship' ? SHIP : { voice: VOICE, speed: SPEED, pitch: line.level === 'madeUp' ? ALIEN_PITCH : 1 }) },
 }))
 const todo = jobs.filter(
   ({ line, entry }) => JSON.stringify(recorded[line.id]) !== JSON.stringify(entry) || !existsSync(join(OUT, `${line.id}.mp3`)),

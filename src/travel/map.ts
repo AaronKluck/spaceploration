@@ -21,6 +21,7 @@ import { fuelStop } from './fuelStop'
 import { dragonfly } from './dragonfly'
 import { canVisit, finished, isPlace, missing, nextPlaces, startFor } from './goals'
 import { meltProbe } from './meltProbe'
+import { hasWarp } from '../galaxy/unlock'
 import { foundCrossing, hasEnough, hearsRuins, piecesFound } from './pieces'
 import { progressOn } from './progress'
 import { RealMap } from './realMap'
@@ -153,6 +154,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     el(
       'div',
       { class: 'views' },
+      hasWarp() && el('button', { class: 'only-easy go', onclick: () => go({ name: 'stars' }) }, 'To the stars!'),
       piecesFound() > 0 && starMapButton(),
       el('button', { class: 'only-easy', onclick: () => setView('real') }, 'Show the real size'),
       el('button', { class: 'only-real', onclick: () => setView('zoomed') }, 'Zoom in on Earth'),

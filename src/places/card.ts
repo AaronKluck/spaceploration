@@ -1,4 +1,4 @@
-import type { Fact } from '../content/places'
+import type { Told } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { Print } from './print'
@@ -7,7 +7,7 @@ import { Print } from './print'
 export class Card {
   private readonly panel = el('section', { class: 'panel card' })
   private readonly print = new Print()
-  private fact?: Fact
+  private fact?: Told
   readonly root = el('div', { class: 'story' }, this.print.root, this.panel, this.print.big)
 
   constructor(private readonly closed: () => void) {
@@ -18,7 +18,7 @@ export class Card {
     return !this.panel.hidden
   }
 
-  isShowing(fact: Fact): boolean {
+  isShowing(fact: Told): boolean {
     return this.isOpen && this.fact === fact
   }
 
@@ -30,7 +30,7 @@ export class Card {
     this.print.hide()
   }
 
-  openFact(fact: Fact, button: HTMLElement | false): void {
+  openFact(fact: Told, button: HTMLElement | false): void {
     const { title, level, text } = fact
     const { icon: mark, label } = TRUTH[level]
     this.open(title, el('p', { class: 'badge', 'data-level': level }, el('span', { class: 'icon' }, mark), label), el('p', {}, text), button)

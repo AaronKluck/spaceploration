@@ -1,4 +1,5 @@
 import type { Cluster, PlaceId, RocketGoal } from '../content/places'
+import type { StopId } from '../content/stops'
 import { show, type Screen } from './engine'
 
 export type Route =
@@ -7,6 +8,11 @@ export type Route =
   | { name: 'map'; travelTo?: PlaceId; around?: Cluster }
   /** The strange pieces from the moons, put together. */
   | { name: 'starMap' }
+  /** The page of stars, after he has the warp drive. */
+  | { name: 'stars' }
+  | { name: 'warp'; to: StopId }
+  /** Another star, and what is around it. */
+  | { name: 'stop'; id: StopId }
   | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }
   | { name: 'land'; id: PlaceId }

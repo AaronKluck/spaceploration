@@ -7,6 +7,8 @@ export interface Line {
   id: string
   text: string
   level?: TruthLevel
+  /** Who says it, if it is not Heart. The warp ship tells the made-up things. */
+  by?: 'ship'
 }
 
 /** Any recording dropped into the voice folder is used instead of the browser's voice. */
@@ -46,7 +48,7 @@ export function speak(line: Line): void {
   u.lang = 'en-US'
   u.voice = bestVoice()
   u.rate = 0.95
-  u.pitch = line.level === 'madeUp' ? 1.8 : 1.05
+  u.pitch = line.level === 'madeUp' || line.by ? 1.8 : 1.05
   speechSynthesis.speak(u)
 }
 
@@ -59,6 +61,7 @@ bubble.addEventListener('click', () => last && say(last))
 export function say(line: Line): void {
   last = line
   bubble.replaceChildren(el('span', {}, line.text))
+  bubble.classList.toggle('ship', line.by === 'ship')
   bubble.classList.add('on')
   speak(line)
   clearTimeout(timer)

@@ -72,7 +72,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 ### 1. Alpha Centauri and Proxima
 
 - **We know:** it is the nearest star system. It has [three stars](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/): two like our Sun, and a small red one, Proxima. Proxima b goes around in [11 days](https://www.eso.org/public/news/eso1629/), and weighs at least a little more than Earth. Proxima d is even smaller, about a quarter of Earth's weight, and goes around in 5 days ([Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/Proxima%20Cen), which lists it as confirmed). Proxima's flares hit its planets [far harder](https://www.eso.org/public/news/eso1629/) than the Sun's hit us. One in 2019 made the star [14,000 times brighter in ultraviolet light](https://arxiv.org/abs/2104.09519), for a few seconds.
-- **Scientists think:** Proxima b could have liquid water, if it has air. One side [probably](https://www.eso.org/public/news/eso1629/) always faces the star, but nobody has proven it. Plants near a red star [could be black](https://astrobiology.nasa.gov/news/the-color-of-alien-plants/), to catch more light. There may be a giant planet around Alpha Centauri A. Webb saw something once in 2024, and [not in two later tries](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/). It is a candidate, not a planet.
+- **Scientists think:** Proxima b could have liquid water, if it has air. One side [probably](https://www.eso.org/public/news/eso1629/) always faces the star, but nobody has proven it. Plants near another kind of star [might not be green](https://www.nasa.gov/news-release/nasa-nasa-predicts-non-green-plants-on-other-planets/). There may be a giant planet around Alpha Centauri A. Webb saw something once in 2024, and [not in two later tries](https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/). It is a candidate, not a planet.
 - **Nobody knows:** if Proxima b has air, water or life, or what it looks like.
 - **Wow:** "This is the closest one, and Voyager would still need over 70,000 years!"
 - **To visit:** the three stars, Proxima d, and Proxima b. No landing puzzle.
@@ -273,7 +273,7 @@ What each star could add:
 
 Three ideas, all about things that belong to this system: its flares, and its three stars of two kinds. The sunset garden was dropped, because it is mostly sorting.
 
-- **Flare shelter (recommended).** Before the star flares up, he fills a frame over the garden with odd-shaped pieces, so that no hole is left. Every piece he puts down or takes back brings the flare closer. Real: Proxima has big flares, [at least one a day](https://public.nrao.edu/news/record-breaking-stellar-flare-from-nearby-star-recorded-in-multiple-wavelengths-for-the-first-time/). Weak: it teaches less than the mobile.
+- **Flare shelter (recommended).** Before the star flares up, he fills a frame over the garden with odd-shaped pieces, so that no hole is left. Every piece he puts down or takes back brings the flare closer. Real: Proxima has big flares, [at least one a day](https://www.colorado.edu/today/2021/04/21/proxima-flare). Weak: it teaches less than the mobile.
 - **Star mobile.** He hangs stars and planets on a bar so that it stays level. Heavy ones go near the middle, and light ones far out. Two stars really do go around a balance point like that, and people found Proxima b because it makes its star wobble. Weak: it is close to schoolwork, and it leaves the garden with nothing to do in it.
 - **Flare ferry.** He carries animals to the dark side, which never faces the star. Some can't be left alone together. Weak: a lot to remember, and little science.
 
@@ -336,6 +336,19 @@ A single map with one long zoom from the Moon to the galaxy would be more beauti
 ## A reason to go
 
 Exploring is enough to start with. If a story comes later, these were the ideas: follow a trail of signs that somebody left, bring lost aliens home, or relight dark beacons across the galaxy. The first fits best with ruins where nobody is left.
+
+## How a stop is built
+
+Built so far, for Alpha Centauri: the page of stars, the warp, and everything that is really known there. The puzzle, the made-up part and the prize are not built yet.
+
+To add a stop:
+
+1. Write `src/content/<stop>.ts` like `alphaCentauri.ts`, and add it to `StopId` and `stops` in `src/content/stops.ts`. Every fact is `known` or `think`, with a source and the date somebody checked it. A planet that nobody has seen looks gray with lines (`unseen`). One that nobody is sure of can be seen through (`maybe`).
+2. Give its star on the page of stars its own id (`ON_THE_PAGE` in `src/galaxy/starsPage.ts`). It is a locked "???" until then.
+3. `requires` lists the prizes he needs besides the warp drive.
+4. Made-up lines are for the ship: `ship(...)` in `src/content/galaxyLines.ts`. Its bubble is pink. Then run `node tools/voice/record.mjs`.
+
+The screens (`warp.ts`, `stopScreen.ts`) read all that and need no changes. `src/galaxy/unlock.ts` has the one check for the warp drive. `realStars.ts` has the first two steps of the real distances.
 
 ## What to build first
 

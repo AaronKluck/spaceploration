@@ -56,6 +56,9 @@ export interface Fact {
   photo?: Photo
 }
 
+/** The part of a fact that goes on a card. Facts about stars are only this, because they have no globe. */
+export type Told = Pick<Fact, 'id' | 'title' | 'level' | 'text' | 'source' | 'photo'>
+
 /** Everything on it must be true: a picture made from radar or on a computer never calls itself a photo. */
 export interface Photo {
   /** What it really is. `photos` are many joined into one, and `model` is a 3D view a computer made from real pictures. */

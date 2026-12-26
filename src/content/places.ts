@@ -26,7 +26,7 @@ import { uranus } from './uranus'
 import { venus } from './venus'
 import { vesta } from './vesta'
 
-export type { Clue, Fact, Photo, Place, PlaceId, Sight, World } from './place'
+export type { Clue, Fact, Photo, Place, PlaceId, Sight, Told, World } from './place'
 
 /** Every place he can visit, in the order he reaches them. To add one, write its file like moon.ts and paint its globe in src/world/worlds.ts. */
 export const places = {
