@@ -233,7 +233,7 @@ const SAIL_REACH = 4.6
 
 /** Shiny foil on both sides, thinner than paper. */
 const sailFoil = (): Material =>
-  once('sail-foil', () => new MeshPhysicalMaterial({ color: '#f3f6ff', metalness: 0.85, roughness: 0.26, emissive: '#9fb4d8', emissiveIntensity: 0.22, side: DoubleSide }))
+  once('sail-foil', () => new MeshPhysicalMaterial({ color: '#f3f6ff', metalness: 0.85, roughness: 0.26, emissive: '#c4d2ee', emissiveIntensity: 0.5, side: DoubleSide }))
 
 /** Four triangles of foil between four long poles. Each one sags a little, so that the light plays on it. */
 function sailShape(): BufferGeometry {
@@ -241,7 +241,7 @@ function sailShape(): BufferGeometry {
   const corner = (i: number) => [Math.cos((i * Math.PI) / 2) * SAIL_REACH, Math.sin((i * Math.PI) / 2) * SAIL_REACH]
   for (let i = 0; i < 4; i++) {
     const [[ax, ay], [bx, by]] = [corner(i + 0.02), corner(i + 0.98)]
-    const [mx, my] = [((ax + bx) / 2) * 0.8, ((ay + by) / 2) * 0.8]
+    const [mx, my] = [((ax + bx) / 2) * 0.93, ((ay + by) / 2) * 0.93]
     const middle = [mx * 0.62, my * 0.62, -0.16]
     const around = [[0.05 * ax, 0.05 * ay, 0], [ax, ay, 0], [mx, my, -0.06], [bx, by, 0], [0.05 * bx, 0.05 * by, 0]]
     around.forEach((p, j) => points.push(...middle, ...p, ...around[(j + 1) % around.length]))
