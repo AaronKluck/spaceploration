@@ -6,14 +6,14 @@ import { CloseSun } from './closeSun'
 import { PAD_HEIGHT } from './launchSite'
 import { QuietPad } from './quietPad'
 import { openWings, type PlacedPart, type RocketModel } from './rocketModel'
-import type { Design, OutcomeKind } from './rules'
+import { isGentle, type Design, type OutcomeKind } from './rules'
 
 const BOOM_COLORS = ['#ff5a0a', '#ff8a1a', '#ffc21f', '#ffe9a8', '#ff6a12', '#75707c']
 const BOOSTERS_DROP_AT = 2.4
 const FIRST_STAGE_DROPS_AT = 3.6
 const STAGE_GAP = 1.2
 /** How long each climb lasts. An ion engine that starts too low gives up soon after its boosters drop. */
-const FLIGHT_ENDS_AT: Partial<Record<OutcomeKind, number>> = { ok: 6.6, short: 5.4, ionStuck: 5.4, tooWeak: 3.4 }
+const FLIGHT_ENDS_AT: Partial<Record<OutcomeKind, number>> = { ok: 6.6, short: 5.4, ionStuck: 5.4, fusionStuck: 5.4, tooWeak: 3.4, spaceOnly: 3.4 }
 /** High enough for a black sky. Ion engines only start here. */
 const SPACE_HEIGHT = 60
 /** Long enough to watch the glow and hear about it. */
@@ -33,6 +33,8 @@ export class Launch {
   away = false
   /** An ion engine is running, up in space. */
   ionInSpace = false
+  /** It is a fusion engine, and it is running up in space. */
+  fusionInSpace = false
   shake = 0
   /** How much farther back than usual the camera should stay. */
   farther = 4
@@ -65,7 +67,7 @@ export class Launch {
   ) {
     this.boostersOn = design.left || design.right
     this.flightEndsAt = FLIGHT_ENDS_AT[outcome] ?? Infinity
-    if (outcome === 'tooWeak' && !this.boostersOn) this.stayOnPad()
+    if (this.neverLifted && !this.boostersOn) this.stayOnPad()
     if (outcome === 'noEngine') this.fizzle('thunk')
     else if (outcome === 'noFuel' || outcome === 'noOxygen') this.fizzle('puff')
     else this.lightEngines()
@@ -118,6 +120,7 @@ export class Launch {
         this.strain(dt)
         break
       case 'tooWeak':
+      case 'spaceOnly':
         if (this.quietPad) this.whisper(this.quietPad, dt)
         else this.climb(dt)
         break
@@ -177,8 +180,8 @@ export class Launch {
     if (this.boostersOn && this.time > BOOSTERS_DROP_AT) this.dropBoosters()
     if (this.time > this.nextStageAt) this.dropStage()
     if (this.outcome === 'tooHot') this.meetSun(dt)
-    if (this.ionInSpace || this.away || this.sun) this.cruise(dt)
-    if (this.time < this.flightEndsAt || this.ionComesNext) return
+    if (this.ionInSpace || this.fusionInSpace || this.away || this.sun) this.cruise(dt)
+    if (this.time < this.flightEndsAt || this.gentleComesNext) return
     if (this.outcome === 'ok') this.away = true
     else this.fallShort()
   }
@@ -205,6 +208,7 @@ export class Launch {
     this.flames = []
     if (this.lowest?.kind === 'engine') this.addFlame(0, this.bottom, 1)
     if (this.lowest?.kind === 'ionEngine' && !this.boostersOn) this.lightIon()
+    if (this.lowest?.kind === 'fusionEngine' && !this.boostersOn) this.lightFusion()
     if (this.boostersOn && this.design.left) this.addFlame(-0.63, 0, 0.55)
     if (this.boostersOn && this.design.right) this.addFlame(0.63, 0, 0.55)
   }
@@ -216,6 +220,15 @@ export class Launch {
     if (!this.ionInSpace) return
     this.farther = this.design.wings ? 3 : 1
     this.flightEndsAt = this.time + (this.outcome === 'tooDim' ? DIM_SECONDS : ION_SECONDS)
+  }
+
+  private lightFusion(): void {
+    this.addFlame(0, this.bottom, 1, 'fusion')
+    play('hum')
+    this.fusionInSpace = this.rocket.position.y > SPACE_HEIGHT
+    if (!this.fusionInSpace) return
+    this.farther = 3
+    this.flightEndsAt = this.time + ION_SECONDS
   }
 
   private addFlame(x: number, y: number, size: number, kind: Flame['kind'] = 'fire'): void {
@@ -265,11 +278,16 @@ export class Launch {
     return this.model.parts.find((p) => p.kind === 'separator' && this.attached(p))
   }
 
-  /** The next stage has an ion engine that will work, so it is worth waiting for space. */
-  private get ionComesNext(): boolean {
-    const { splitter, outcome, model } = this
-    if (!splitter || outcome === 'tooWeak') return false
-    return model.parts[model.parts.indexOf(splitter) + 1]?.kind === 'ionEngine'
+  /** The rocket has an engine for space, but nothing carries it there. */
+  private get neverLifted(): boolean {
+    return this.outcome === 'tooWeak' || this.outcome === 'spaceOnly'
+  }
+
+  /** The next stage has an engine for space that will work, so it is worth waiting for space. */
+  private get gentleComesNext(): boolean {
+    const { splitter, model } = this
+    if (!splitter || this.neverLifted) return false
+    return isGentle(model.parts[model.parts.indexOf(splitter) + 1]?.kind)
   }
 
   private drop(part: PlacedPart, sideways: number): void {
@@ -289,7 +307,7 @@ export class Launch {
 
   private dropStage(): void {
     const splitter = this.splitter
-    if (!splitter || (this.ionComesNext && this.rocket.position.y < SPACE_HEIGHT)) return
+    if (!splitter || (this.gentleComesNext && this.rocket.position.y < SPACE_HEIGHT)) return
     this.nextStageAt += STAGE_GAP
     for (const p of this.model.parts) {
       const below = p.slot.at === 'fins' || (p.slot.at === 'stack' && p.y <= splitter.y)

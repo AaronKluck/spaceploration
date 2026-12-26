@@ -49,7 +49,10 @@ const JUPITER_REAL = fromSun(JUPITER_AU, 0.08)
 
 const isMoonOfAPlanet = (id: BodyId): boolean => id in places && isMoon(id as PlaceId)
 
-const besideJupiter = (km: number): Vector3 => JUPITER_REAL.clone().setX(JUPITER_REAL.x + real(km))
+const NEPTUNE_REAL = fromSun(NEPTUNE_AU, -0.012)
+
+const beside = (planet: Vector3, km: number): Vector3 => planet.clone().setX(planet.x + real(km))
+const besideJupiter = (km: number): Vector3 => beside(JUPITER_REAL, km)
 
 export const BODIES: Body[] = [
   { id: 'sun', name: 'Sun', secret: false, easy: new Vector3(-9.6, 0.2, -1), easySize: 3.4, real: fromSun(0), realSize: real(696_000), turn: 0, spin: 0.02 },
@@ -66,6 +69,8 @@ export const BODIES: Body[] = [
   { id: 'io', name: places.io.name, secret: false, easy: new Vector3(5.2, 1.3, -1.6), easySize: 0.47, real: besideJupiter(421_800), realSize: real(1822), turn: 2.4, spin: 0 },
   { id: 'ganymede', name: places.ganymede.name, secret: false, easy: new Vector3(10.2, 3.6, -1.6), easySize: 0.66, real: besideJupiter(1_070_400), realSize: real(2631), turn: -1.1, spin: 0 },
   { id: 'callisto', name: places.callisto.name, secret: false, easy: new Vector3(10.3, 1.2, -1.6), easySize: 0.6, real: besideJupiter(1_882_700), realSize: real(2410), turn: -0.6, spin: 0 },
+  { id: 'neptune', name: places.neptune.name, secret: false, easy: new Vector3(6.6, -4.3, -3), easySize: 0.82, real: NEPTUNE_REAL, realSize: real(24_622), turn: 1.1, spin: 0.08 },
+  { id: 'triton', name: places.triton.name, secret: false, easy: new Vector3(8.5, -3.6, -2), easySize: 0.42, real: beside(NEPTUNE_REAL, 354_800), realSize: real(1353), turn: -1.6, spin: 0 },
   { id: 'saturn', name: 'Saturn', secret: true, easy: new Vector3(10.2, -0.9, -5), easySize: 1.05, real: fromSun(SATURN_AU, -0.05), realSize: real(58_232), turn: 0, spin: 0 },
 ]
 
@@ -87,13 +92,14 @@ const TIMES: Partial<Record<BodyId, string>> = {
   mercury: 'More than 6 years',
   // Cassini: https://science.nasa.gov/mission/cassini/
   saturn: 'Almost 7 years',
+  // Voyager 2: https://science.nasa.gov/mission/voyager/
+  neptune: '12 years',
 }
 
 /** Too far for the easy map. Their robots were Voyager 2 and New Horizons. */
 const FAR_WORLDS: RealWorld[] = [
   // https://science.nasa.gov/mission/voyager/
   { id: 'uranus', name: 'Uranus', time: 'More than 8 years', at: fromSun(URANUS_AU, 0.02) },
-  { id: 'neptune', name: 'Neptune', time: '12 years', at: fromSun(NEPTUNE_AU, -0.012) },
   // https://science.nasa.gov/mission/new-horizons/
   { id: 'pluto', name: 'Pluto', time: '9 and a half years', at: fromSun(PLUTO_AU, 0.01) },
 ]

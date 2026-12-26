@@ -6,6 +6,8 @@ import { europa } from './jupiter/europa'
 import { ganymede } from './jupiter/ganymede'
 import { io } from './jupiter/io'
 import { jupiter } from './jupiter/jupiter'
+import { neptune } from './neptune/neptune'
+import { triton } from './neptune/triton'
 
 export { latLon } from './features'
 export type { Storm } from './features'
@@ -26,6 +28,10 @@ export interface World {
   tilt: number
   /** Only for planets made of gas: storms that stir the clouds around them. */
   storms?: Storm[]
+  /** How much of the stripes and swirls shows through the haze, from 0 to 1. */
+  haze?: number
+  /** Where gas and dark dust shoot out of the ice, and the wind blows them sideways. */
+  plumes?: { lat: number; lon: number }[]
   /** Thick clouds hide the ground until radar looks through them. */
   veiled?: boolean
 }
@@ -44,6 +50,8 @@ export type WorldId =
   | 'io'
   | 'ganymede'
   | 'callisto'
+  | 'neptune'
+  | 'triton'
 
 // ---------- Sun ----------
 
@@ -510,6 +518,8 @@ export const worlds: Record<WorldId, World> = {
   io,
   ganymede,
   callisto,
+  neptune,
+  triton,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */

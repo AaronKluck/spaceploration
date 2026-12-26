@@ -1,3 +1,4 @@
+import { COLD_CAMERA } from '../content/place'
 import { clusterOf, hasGround, membersOf, places, type Fact, type PlaceId, type Sight } from '../content/places'
 import { HUNT_LINES, MAP_LINES, PUZZLE_STAR_LINES } from '../content/lines'
 import { puzzleWords } from '../content/puzzleWords'
@@ -19,8 +20,11 @@ import { HuntUi, missMark } from './huntUi'
 
 /** Unfinished photo missions, so leaving a world and coming back does not refill the film. */
 const unfinished = new Map<PlaceId, Hunt>()
-/** He only needs to hear once what radar does. */
+/** He only needs to hear once what radar does, and the super-cold camera. */
 let toldRadar = false
+let toldArrow = false
+/** How long the super-cold camera points the way after a wrong picture. */
+const ARROW_SECONDS = 5
 
 /** Close to a world: spin it, find its secrets, then land, or go on to its moons if there is no ground. */
 export function placeScreen(id: PlaceId): Screen {
@@ -109,6 +113,7 @@ export function placeScreen(id: PlaceId): Screen {
 
   const camera = new HuntUi(hunt, { start, snap, repeat: sayClue })
   let started = false
+  let arrowTime = 0
 
   function start(): void {
     play('tap')
@@ -142,14 +147,24 @@ export function placeScreen(id: PlaceId): Screen {
     if (globe.isHidden) return missGround()
     camera.flash()
     const guess = hunt.snap(globe.middle)
+    arrowTime = 0
     if (guess === 'found') return develop(target)
     play('thunk')
     const mark = missMark(guess)
     misses.push(mark)
     stick(mark)
     camera.show('look')
-    if (hunt.lost) lose()
-    else say(HUNT_LINES[guess])
+    if (hunt.lost) return lose()
+    if (!save.earned.includes(COLD_CAMERA)) return say(HUNT_LINES[guess])
+    arrowTime = ARROW_SECONDS
+    say(toldArrow ? HUNT_LINES[guess] : HUNT_LINES.arrow)
+    toldArrow = true
+  }
+
+  function pointTheWay(dt: number): void {
+    arrowTime = started && hunting && !card.isOpen ? arrowTime - dt : 0
+    const spot = arrowTime > 0 ? hunt.closest(globe.middle) : undefined
+    camera.point(spot && globe.wayTo(spot))
   }
 
   /** A picture of clouds does not use any film. */
@@ -257,6 +272,7 @@ export function placeScreen(id: PlaceId): Screen {
     drag: (dx, dy) => globe.drag(dx, dy),
     update(dt) {
       globe.update(dt)
+      pointTheWay(dt)
       camera.root.style.setProperty('--globe', `${globe.pixels}px`)
     },
     dispose() {

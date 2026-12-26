@@ -7,7 +7,9 @@ import { jupiter } from './jupiter'
 import { mars } from './mars'
 import { mercury } from './mercury'
 import { moon } from './moon'
+import { neptune } from './neptune'
 import type { Place, PlaceId, Sight } from './place'
+import { triton } from './triton'
 import { venus } from './venus'
 import { vesta } from './vesta'
 
@@ -26,10 +28,12 @@ export const places = {
   io,
   ganymede,
   callisto,
+  neptune,
+  triton,
 } satisfies Record<PlaceId, Sight>
 
 /** Moons he hops to from their planet. */
-type MoonId = 'europa' | 'io' | 'ganymede' | 'callisto'
+type MoonId = 'europa' | 'io' | 'ganymede' | 'callisto' | 'triton'
 /** Places that need a rocket of their own. */
 export type RocketGoal = Exclude<PlaceId, MoonId>
 

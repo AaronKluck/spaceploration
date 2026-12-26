@@ -1,5 +1,5 @@
 import { MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
-import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, NEXT_LINES, PART_INFO } from '../content/lines'
+import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, MOON_LINES, NEXT_LINES } from '../content/lines'
 import { FUEL_STOP, MELT_PROBE } from '../content/place'
 import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
@@ -197,12 +197,13 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function closeLine(): Line {
     const goal = next.find((id) => id === cluster || clusterOf(id) === cluster)
-    return (goal && CLOSE_LINES[goal]) ?? (cluster === 'belt' ? MAP_LINES.belt : MAP_LINES.moons)
+    const usual = cluster === 'belt' || !cluster ? undefined : MOON_LINES[cluster]
+    return (goal && CLOSE_LINES[goal]) ?? usual ?? MAP_LINES.belt
   }
 
   function whereNext(): Line[] {
     if (view === 'close') return [closeLine()]
-    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [PART_INFO.slingshot.about]
+    return next.length ? next.flatMap((id) => goalLine(id) ?? []) : [MAP_LINES.allDone]
   }
 
   function goalLine(id: PlaceId): Line | undefined {

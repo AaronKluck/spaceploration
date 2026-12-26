@@ -6,6 +6,7 @@ import { mirrorScreen } from './mirrors'
 import { nextStarAt } from './puzzleStars'
 import { roverScreen } from './rover'
 import { slingshotScreen } from './slingshot'
+import { tugScreen } from './tug'
 
 /** Opens the puzzle that earns a place's prize, as hard as it should be for this many stars. To add a puzzle, give it a kind in src/content/place.ts and a line here. */
 export function puzzleScreen(id: PlaceId, stars = nextStarAt(id)): Screen {
@@ -22,6 +23,8 @@ export function puzzleScreen(id: PlaceId, stars = nextStarAt(id)): Screen {
       return balloonScreen(withGround(id), puzzle, stars)
     case 'mirrors':
       return mirrorScreen(withGround(id), puzzle, stars)
+    case 'tug':
+      return tugScreen(place, puzzle, stars)
     default:
       throw new Error(`${name} has no puzzle`)
   }

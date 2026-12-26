@@ -945,6 +945,29 @@ body.dragging * {
   rotate: 270deg;
 }
 
+/* The super-cold camera points the way from the edge of the frame. */
+.way {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.way.on {
+  opacity: 1;
+}
+
+.way b {
+  position: absolute;
+  top: 50%;
+  right: -34%;
+  width: 64px;
+  height: 58px;
+  background: #7fe3ff;
+  clip-path: polygon(0 32%, 46% 32%, 46% 0, 100% 50%, 46% 100%, 46% 68%, 0 68%);
+  translate: 0 -50%;
+}
+
 .flash {
   position: absolute;
   inset: 0;
@@ -2043,11 +2066,166 @@ body:has(.rover .remote:not([hidden])) #bubble {
   max-width: calc(100vw - 396px - 200px);
 }
 
+/* ---------- Finding a hidden world ---------- */
+
+.tug-tools {
+  position: absolute;
+  right: var(--edge);
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.map-count,
+.looks {
+  display: flex;
+  gap: 8px;
+  padding: 11px 15px 13px;
+}
+
+/* A folded star chart for every map. */
+.map-count i {
+  width: 32px;
+  height: 26px;
+  background: #d8cfb9;
+  clip-path: polygon(0 12%, 33% 0, 67% 12%, 100% 0, 100% 88%, 67% 100%, 33% 88%, 0 100%);
+}
+
+.map-count i.now {
+  background: var(--go);
+}
+
+.map-count i.got {
+  background: #2f9e4f;
+}
+
+.probes i {
+  width: 38px;
+  height: 26px;
+  background: linear-gradient(90deg, #2b56b8 0 34%, #e0a72e 34% 66%, #2b56b8 66%);
+  clip-path: polygon(0 24%, 33% 24%, 33% 0, 67% 0, 67% 24%, 100% 24%, 100% 76%, 67% 76%, 67% 100%, 33% 100%, 33% 76%, 0 76%);
+}
+
+.probes i.used {
+  background: #d8cfb9;
+}
+
+.tug-tools .drop-probe {
+  background: #8fd0ff;
+  box-shadow: 0 6px 0 #4f96cb;
+}
+
+.tug-tools .drop-probe:disabled {
+  opacity: 0.45;
+}
+
+/* Two buttons need room, and "Drop probe!" is long. */
+.tug-tools .big {
+  white-space: nowrap;
+}
+
+.tug-tools:has(.drop-probe:not([hidden])) .big {
+  min-height: 62px;
+  padding: 6px 24px 10px;
+  font-size: 24px;
+}
+
+/* A moon for every night. The numbers match the ones on the chart. */
+.nights {
+  display: flex;
+  gap: 8px;
+  padding: 9px 13px 11px;
+}
+
+.nights i {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 700;
+  place-items: center;
+}
+
+.nights .before {
+  background: #ff9ed2;
+}
+
+.nights .now {
+  background: #8fd0ff;
+}
+
+.nights .next {
+  background: #ffd23e;
+}
+
+.nights .cloudy {
+  background: radial-gradient(circle at 30% 60%, #9aa3b5 0 26%, transparent 27%), radial-gradient(circle at 68% 60%, #9aa3b5 0 26%, transparent 27%), radial-gradient(circle at 50% 42%, #9aa3b5 0 30%, transparent 31%), #e4dcc8;
+}
+
+.map-count.many i {
+  width: 20px;
+  height: 18px;
+}
+
+/* A small telescope for every look. */
+.looks i {
+  width: 38px;
+  height: 32px;
+  background: #1f5cf0;
+  clip-path: path('M1 16L22 4L27 13L6 25zM24 3L32 0L38 11L30 15zM15 21L19 19L27 32H22L18 26L16 32H11z');
+}
+
+.looks i.used {
+  background: #d8cfb9;
+}
+
+.looks.low i:not(.used) {
+  background: #e8402f;
+}
+
+.tug-tools .look:disabled {
+  opacity: 0.45;
+}
+
+@media (max-height: 480px) {
+  .tug-tools {
+    bottom: 10px;
+    transform: scale(0.75);
+    transform-origin: bottom right;
+  }
+}
+
+@media (orientation: portrait) {
+  .tug-tools {
+    right: 0;
+    bottom: 22px;
+    left: 0;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* With probes there are twice as many things, so they all get smaller. */
+  .tug-tools:has(.drop-probe:not([hidden])) {
+    gap: 9px;
+    zoom: 0.78;
+  }
+}
+
 /* ---------- The fuel stop's picture ---------- */
 /* It is not a rocket part, so it has no thumbnail and its address is "undefined". */
 
 .reward img[src='undefined'] {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M2 96Q50 66 98 96z' fill='%236d6768'/%3E%3Cpath d='M46 58h10' stroke='%233a3f4a' stroke-width='6'/%3E%3Crect x='14' y='22' width='34' height='62' rx='15' fill='%234fbfd6'/%3E%3Crect x='54' y='22' width='34' height='62' rx='15' fill='%232f7de1'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='31' cy='52' r='12'/%3E%3Ccircle cx='71' cy='52' r='12'/%3E%3C/g%3E%3Cpath d='M31 43v18M23 47.500l16 9M39 47.500l-16 9' stroke='%231f9fc4' stroke-width='3' stroke-linecap='round'/%3E%3Cg fill='none' stroke='%232f7de1' stroke-width='2.500'%3E%3Ccircle cx='68' cy='54' r='5'/%3E%3Ccircle cx='76' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Triton's super-cold camera ---------- */
+
+.reward[data-reward='coldCamera'] img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 34h16l7-11h26l7 11h16q6 0 6 6v38q0 6-6 6H14q-6 0-6-6V40q0-6 6-6z' fill='%23dff4ff'/%3E%3Cpath d='M8 62h84v16q0 6-6 6H14q-6 0-6-6z' fill='%239fd4ff'/%3E%3Ccircle cx='50' cy='57' r='21' fill='%231b3a74'/%3E%3Ccircle cx='50' cy='57' r='15' fill='%232f8ed0'/%3E%3Ccircle cx='44' cy='51' r='5' fill='%23fff'/%3E%3Cpath d='M12 84v9M24 84v13M36 84v7M64 84v7M76 84v13M88 84v9' stroke='%23bfe8ff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='79' cy='44' r='4' fill='%23d0220f'/%3E%3C/svg%3E");
 }
 
 /* ---------- The gravity slingshot's picture ---------- */

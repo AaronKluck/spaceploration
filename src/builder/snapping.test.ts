@@ -72,3 +72,10 @@ describe('dragging a part', () => {
     expect(slotNear({ ...d, right: true }, 'booster', 0.8, 1)).toEqual({ at: 'left' })
   })
 })
+
+it('snaps a fusion engine in under the cabin, and everything else goes below it', () => {
+  const d = rocket(['engine', 'separator', 'cabin'])
+  const fusion = addPart(d, 'fusionEngine')!
+  expect(fusion.stack).toEqual(['engine', 'separator', 'fusionEngine', 'cabin'])
+  expect(addPart(fusion, 'oxygen')!.stack).toEqual(['engine', 'oxygen', 'separator', 'fusionEngine', 'cabin'])
+})

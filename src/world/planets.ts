@@ -25,6 +25,7 @@ import {
 import { once } from '../core/once'
 import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
+import { plumes } from './neptune/plumes'
 import { paint, SUN } from './paint'
 import { edit } from './shading'
 import { Veil, VEIL_SIZE } from './veil'
@@ -36,12 +37,14 @@ const AIR: Partial<Record<WorldId, { color: string; strength: number }>> = {
   earth: { color: '#5db4ff', strength: 0.95 },
   mars: { color: '#ffb083', strength: 0.55 },
   venus: { color: '#ffd890', strength: 0.7 },
+  neptune: { color: '#7cc4ff', strength: 0.55 },
 }
 
 /** How bumpy the ground is, and how ragged the edges of things are, when a world is not as rocky as the rest. */
 const SMOOTH: Partial<Record<WorldId, { rough: number; wander: number; grain: number }>> = {
   europa: { rough: 0.05, wander: 0.009, grain: 0.35 },
   io: { rough: 0.45, wander: 0.03, grain: 0.7 },
+  triton: { rough: 0.3, wander: 0.014, grain: 0.45 },
 }
 
 interface Map2D {
@@ -183,8 +186,8 @@ function makeLooks(id: WorldId): Looks {
     return { geometry: sphere(1), material }
   }
   const map = chart(id)
-  const { storms } = worlds[id]
-  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms), roughness: 0.95 }) : groundMaterial(id, map)
+  const { storms, haze } = worlds[id]
+  const material = storms ? new MeshPhysicalMaterial({ map: cloudTops(map.color, storms, haze), roughness: 0.95 }) : groundMaterial(id, map)
   const geometry = reliefBall(map.heights)
   map.color.dispose()
   map.height.dispose()
@@ -212,6 +215,7 @@ export function planet(id: WorldId): { group: Group; ball: Mesh; veil?: Veil } {
   if (id === 'sun') ball.add(halo('#ff8a1f', 0.6, 1.6, false))
   const veil = worlds[id].veiled ? new Veil() : undefined
   if (veil) ball.add(veil.mesh)
+  if (worlds[id].plumes) ball.add(plumes(worlds[id].plumes))
   const air = AIR[id]
   const airSize = veil ? VEIL_SIZE + 0.005 : id === 'earth' ? 1.022 : 1.012
   if (air) ball.add(edgeGlow(air.color, air.strength, airSize), halo(air.color, air.strength, 1.2, true))

@@ -1,11 +1,12 @@
 /** Where pieces can go on a rocket. No 3D in here, so it can be tested on its own. */
-import { MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
+import { isGentle, MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
 
 export type Slot = { at: 'stack'; index: number } | { at: 'left' } | { at: 'right' } | { at: 'fins' } | { at: 'shield' } | { at: 'wings' }
 
 export const HEIGHTS: Record<PartKind, number> = {
   engine: 0.52,
   ionEngine: 0.56,
+  fusionEngine: 0.78,
   fuel: 0.6,
   iceFuel: 0.6,
   marsFuel: 0.6,
@@ -37,8 +38,8 @@ export function openSlot(d: Design, part: PartKind): Slot | null {
   if (part === 'cabin') return top < d.stack.length ? null : { at: 'stack', index: top }
   // Always leave a space for the cabin.
   if (top >= MAX_STACK - 1) return null
-  if (part === 'ionEngine') return { at: 'stack', index: top }
-  const end = underIonStage(d.stack)
+  if (isGentle(part)) return { at: 'stack', index: top }
+  const end = underGentleStage(d.stack)
   return { at: 'stack', index: part === 'engine' ? engineSpot(d.stack, end) : end }
 }
 
@@ -87,11 +88,11 @@ export function removePart(d: Design, slot: Slot): Design {
 
 const underCabin = (stack: StackPart[]): number => stack.length - Number(stack.at(-1) === 'cabin')
 
-/** An ion engine riding on top needs nothing else, so new pieces go below it and its splitter. */
-function underIonStage(stack: StackPart[]): number {
-  const ion = stack.lastIndexOf('ionEngine')
-  if (ion < 1 || stack.lastIndexOf('separator') > ion) return underCabin(stack)
-  return stack[ion - 1] === 'separator' ? ion - 1 : ion
+/** An ion engine or a fusion engine riding on top needs nothing else, so new pieces go below it and its splitter. */
+function underGentleStage(stack: StackPart[]): number {
+  const at = Math.max(stack.lastIndexOf('ionEngine'), stack.lastIndexOf('fusionEngine'))
+  if (at < 1 || stack.lastIndexOf('separator') > at) return underCabin(stack)
+  return stack[at - 1] === 'separator' ? at - 1 : at
 }
 
 /** An engine slides in under the tanks of the stage that ends here. If there already is one, it goes on top. */

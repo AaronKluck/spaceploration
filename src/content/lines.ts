@@ -5,7 +5,7 @@ import type { PlaceId, RocketGoal } from './places'
 const line = (id: string, text: string): Line => ({ id, text })
 
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase'
+type KeepsakeKind = 'fuelStop' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase' | 'coldCamera'
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
@@ -34,6 +34,11 @@ export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Li
     name: 'Solar wings',
     about: line('part-solar-wings', 'Giant solar wings! They catch sunlight and make electricity, even where the Sun looks small.'),
   },
+  fusionEngine: {
+    name: 'Fusion engine',
+    // https://www.nasa.gov/directorates/stmd/niac/fusion-enabled-pluto-orbiter-and-lander/
+    about: line('part-fusion', 'A fusion engine! It works like a tiny Sun in a bottle. It is heavy, but it goes farther than anything else, even in the dark!'),
+  },
   fuelStop: { name: 'Fuel stop' },
   slingshot: {
     name: 'Gravity slingshot',
@@ -43,6 +48,7 @@ export const PART_INFO: Record<PartKind | 'slingshot', { name: string; about: Li
   sulfurBricks: { name: 'Sulfur bricks' },
   iceRadar: { name: 'Ice radar' },
   moonBase: { name: 'Moon base' },
+  coldCamera: { name: 'Super-cold camera' },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -54,6 +60,8 @@ export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> =
   hotSeat: line('out-hotseat', 'Kaboom! That engine burned our own tank. Take it off, or put a splitter under it!'),
   tooWeak: line('out-tooweak', 'It pushes as softly as a sheet of paper! Put a big engine under it, to lift us up.'),
   ionStuck: line('out-ionstuck', 'The ion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
+  spaceOnly: line('out-spaceonly', 'The fusion engine only works up in space! Put a big engine under it, to lift us up.'),
+  fusionStuck: line('out-fusionstuck', 'The fusion engine is stuck inside! Put a splitter under it, so the bottom can fall away.'),
   tooHot: line('out-toohot', 'Ouch, hot, hot, hot! We got too close to the Sun. Put a Sun shield on top!'),
   tooDim: line('out-toodim', 'The ion engine fell asleep! It needs more sunlight out here. Add giant solar wings!'),
   tooHeavy: line('out-heavy', 'Oof! Too heavy! We need more push, or fewer pieces.'),
@@ -77,6 +85,7 @@ export const STAR_LINES = {
 } satisfies Record<string, Line>
 
 export const SPACE_LINES = {
+  fusion: line('space-fusion', 'Wow, look at that glow! It works like a tiny Sun. Nobody has built a real one yet, but scientists have plans!'),
   ion: line('space-ion', 'We’re in space! See the blue glow? It pushes softly, but it can keep going for years!'),
 } satisfies Record<string, Line>
 
@@ -86,6 +95,7 @@ export const SHORT_LINES: Record<RocketGoal, Line> = {
   vesta: line('short-vesta', 'So close! Which fuel should burn first? And do we need more push?'),
   ceres: line('short-ceres', 'So close! Did you use the ion engine? It works best up in space.'),
   jupiter: line('short-jupiter', 'So close! Do we need more fuel, or better fuel?'),
+  neptune: line('short-neptune', 'So close! One big push is not enough. Can we split off more empty tanks on the way?'),
   venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
   mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
@@ -96,6 +106,8 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   vesta: line('hangar-vesta', 'Vesta is even farther than Mars! We have two kinds of fuel now. Which one goes where?'),
   ceres: line('hangar-ceres', 'Ceres is the farthest yet! Can you find a good job for your new ion engine?'),
   jupiter: line('hangar-jupiter', 'Next stop, Jupiter! The Sun looks tiny out there, so its light is weak. How can we help our ion engine?'),
+  // Voyager 2: https://science.nasa.gov/mission/voyager/
+  neptune: line('hangar-neptune', 'Neptune is the farthest planet of all! A real robot needed twelve years to get there. What could take us that far?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
   // https://science.nasa.gov/mission/messenger/
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
@@ -109,6 +121,8 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   ceres: line('map-ceres-open', 'Next is Ceres, the biggest world in the asteroid belt. Tap the belt to find it!'),
   jupiter: line('map-jupiter-open', 'You have a fuel stop and giant solar wings! Now we can fly all the way to Jupiter. Tap it!'),
   europa: line('map-europa-open', 'Jupiter has an icy moon named Europa. What could be hiding under the ice? Tap Jupiter to find it!'),
+  neptune: line('map-neptune-open', 'Now we can fly to Neptune, the farthest planet of all! Tap it!'),
+  triton: line('map-triton-open', 'Neptune has a moon that shoots smoke into the sky! Tap Neptune to find Triton!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
 }
@@ -116,6 +130,7 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
 /** Said instead when he has been there, but still has to win its prize. */
 export const BACK_LINES: Partial<Record<PlaceId, Line>> = {
   jupiter: line('map-jupiter-back', 'Jupiter has something new to try! Can you throw a probe with its gravity? Tap Jupiter!'),
+  neptune: line('map-neptune-back', 'There is a mystery to solve at Neptune! Can you find a hidden world? Tap Neptune!'),
 }
 
 /** Said up close instead, when he can go here next. */
@@ -124,6 +139,7 @@ export const CLOSE_LINES: Partial<Record<PlaceId, Line>> = {
   ceres: line('map-ceres-close', 'You have an ion engine! Now you can reach Ceres. Tap it!'),
   // Moons are open too, while he still has to win the prize here.
   jupiter: line('map-jupiter-close', 'Here are Jupiter and its moons! Tap Jupiter to throw a probe with its gravity, or pick a moon to visit!'),
+  neptune: line('map-neptune-close', 'Here are Neptune and its moon Triton! Tap Neptune to be a planet detective, or tap Triton to visit it!'),
 }
 
 const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. Go to Jupiter first!')
@@ -139,6 +155,8 @@ export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
   io: MOON_LOCKED,
   ganymede: MOON_LOCKED,
   callisto: MOON_LOCKED,
+  neptune: line('map-neptune-locked', 'Neptune is the farthest planet of all! We need something much better to get there. Keep exploring!'),
+  triton: line('map-triton-locked', 'That is Triton, the biggest moon of Neptune. Go to Neptune first!'),
   venus: line('map-venus-locked', 'Venus is too far for now. Find better fuel on the Moon first!'),
   mercury: line('map-mercury-locked', 'It is much too hot next to the Sun! Explore Venus first, and earn a Sun shield.'),
 }
@@ -161,10 +179,17 @@ export const MAP_LINES = {
   real: line('map-real', 'This is how far apart they really are! The planets are too tiny to see, so each circle is a zoomed-in picture. Slide the map to fly farther out!'),
   // At the speed of Voyager 1: https://science.nasa.gov/mission/voyager/
   nextStar: line('map-next-star', 'Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.'),
-  moons: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
+  allDone: line('map-all-done', 'You have been everywhere we can go so far! Where do you want to go again?'),
   belt: line('map-belt', 'Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?'),
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
+
+/** Said up close to a planet with moons. */
+export const MOON_LINES: Partial<Record<PlaceId, Line>> = {
+  jupiter: line('map-moons', 'Jupiter has four big moons! Which one do you want to visit?'),
+  // https://science.nasa.gov/neptune/moons/
+  neptune: line('map-neptune-moons', 'Neptune has sixteen moons, but Triton is a giant next to all the others! Do you want to visit it?'),
+}
 
 /** The photo mission: finding things on a globe. */
 export const HUNT_LINES = {
@@ -172,6 +197,7 @@ export const HUNT_LINES = {
   hot: line('hunt-hot', 'Ooh, hot! So close! Move just a little.'),
   warm: line('hunt-warm', 'Warm! It is not far from here.'),
   cold: line('hunt-cold', 'Ooh, chilly! Try a different side.'),
+  arrow: line('hunt-arrow', 'Your super-cold camera sees a faint glow! Follow the arrow.'),
   lost: line('hunt-lost', 'Oops! No more film. We took too many silly pictures! Here is a bigger roll. Try again!'),
   clouds: line('hunt-clouds', 'All I see is clouds! Radar can look right through them. Press the radar button!'),
   radar: line('hunt-radar', 'Beep, beep! Radar goes through the clouds. Now we can see the ground!'),
@@ -325,4 +351,35 @@ export const BALLOON_LINES = {
   planned: line('balloon-planned', 'Engineers once had a plan to drop little robots from a balloon here. Nobody has done it yet!'),
   landed: line('balloon-landed', 'What a perfect landing!'),
   astray: line('balloon-astray', 'Oops! The little robot landed in the wrong place. Look where the dots go before you drop it!'),
+} satisfies Record<string, Line>
+
+/** Finding a hidden world. It works for any world, so these never say its name. */
+export const TUG_LINES = {
+  tugged: line('tug-tugged', 'Each ball of ice should be in its ring. But something hidden tugged it out!'),
+  draw: line('tug-draw', 'Put your finger on a ball of ice, and draw a line the way it was tugged!'),
+  another: line('tug-another', 'Great line! Something is hiding along it. Now draw one for the other ball!'),
+  meet: line('tug-meet', 'Where do your lines meet? Tap there, and press Look! You only have three looks.'),
+  // The closest world always pulls the hardest, if they are about as heavy.
+  planet: line('tug-planet', 'Look, a big planet that we can see! It tugs on ice too. So which balls did the hidden world tug?'),
+  next: line('tug-next', 'Here is a trickier map! What can you find?'),
+  found: line('tug-found', 'There it is! You found a hidden world!'),
+  nothing: line('tug-nothing', 'Only stars there! Look at your lines again.'),
+  close: line('tug-close', 'Ooh, so close! See the blue light? Move just a little that way.'),
+  drawFirst: line('tug-draw-first', 'Only stars there! Do not guess. Draw your lines first, and see where they meet!'),
+  lost: line('tug-lost', 'No more looks! Look, it was hiding here, where the green lines meet.'),
+  arrows: line('tug-arrows', 'Here is a new map, with a bigger telescope! The yellow arrows show which way the ice was tugged.'),
+  lines: line('tug-lines', 'Here is a new map! The yellow lines are a good start.'),
+  // Two stars: his own probes.
+  probes: line('tug-probes', 'Only one ball of ice? One line is not enough! Tap a good spot, and drop a probe. Then watch which way it goes!'),
+  dropped: line('tug-dropped', 'It moved! Now draw a line from your probe, too.'),
+  wasted: line('tug-wasted', 'Oh no, the big planet tugged that one! Probes far away from the planet work better.'),
+  onlyProbes: line('tug-only-probes', 'No ice at all! Now everything depends on your probes. Choose good spots!'),
+  planetAlone: line('tug-planet-alone', 'Watch out for the big planet! It tugs on every probe that is too close.'),
+  // Three stars: worlds never stand still. The two people who found Neptune looked again the next night, and it had moved: https://en.wikipedia.org/wiki/Discovery_of_Neptune
+  nights: line('tug-nights', 'This world moves! Pink ice shows where it was last night, and blue ice where it is tonight. Where will it be tomorrow?'),
+  tomorrow: line('tug-tomorrow', 'You found two spots! It takes the same step every night. So where does the next step go? Look there!'),
+  probeTonight: line('tug-probe-tonight', 'Only one ball of blue ice! Drop a probe, to find out where the world is tonight.'),
+  cloudy: line('tug-cloudy', 'Oh no, tomorrow will be cloudy! So find out where it will be in two nights. That is two steps!'),
+  moved: line('tug-moved', 'Only stars there! Remember, it keeps moving. Think about its next step!'),
+  lostPath: line('tug-lost-path', 'No more looks! See the dots? That is how it moved, one step every night.'),
 } satisfies Record<string, Line>
