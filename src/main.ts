@@ -6,6 +6,7 @@ import { launchSite } from './builder/launchSite'
 import { thumbnail } from './builder/thumbnails'
 import { icon } from './core/dom'
 import { run, step } from './core/engine'
+import { setUpFullScreen } from './core/fullScreen'
 import { go, setRoutes } from './core/router'
 import { puzzleScreen } from './minigames/puzzles'
 import { hush } from './narration/narrator'
@@ -30,6 +31,7 @@ setRoutes({
 })
 
 setUpSoundButton()
+setUpFullScreen()
 go({ name: 'title' })
 run()
 /** The worlds on the easy map, the ones near Earth first. */

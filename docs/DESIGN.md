@@ -535,6 +535,8 @@ The style is **Space model**: a finely made model under studio lights. Painted m
 
 Fine detail is painted once into textures when the game loads, not every frame. A **light mode** keeps the same look with less grass, no glow and a smaller picture. Android tablets start in it, and any device that cannot keep up switches by itself. Add `?light` or `?full` to the address to choose by hand.
 
+**Full screen:** a button beside the sound button, on the title screen and the map. The other screens have no room for it, and the game stays full there. On a touchscreen it also happens when he taps Play, and again on the map if a swipe closed it, unless somebody turned it off with the button (`src/core/fullScreen.ts`). An iPhone does not allow it, so the button is not there.
+
 All shapes are built in code. Generated images are only for flat things: characters, collection cards, icons. They are a poor fit for planet surfaces, which need to wrap around a ball without a visible seam.
 
 ## Voice and sound

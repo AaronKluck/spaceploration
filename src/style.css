@@ -138,11 +138,21 @@ button:focus-visible {
   left: var(--edge);
 }
 
-#sound {
+#sound,
+#full {
   position: fixed;
   top: 20px;
   right: var(--edge);
   z-index: 5;
+}
+
+/* Beside the sound button. Other screens have no room for it, and it stays on when he goes there. */
+#full {
+  right: calc(var(--edge) + 72px);
+}
+
+body:not(:has(.title, .map)) #full {
+  display: none;
 }
 
 .hint {
@@ -211,6 +221,14 @@ button:focus-visible {
   transition:
     opacity 0.2s,
     transform 0.2s;
+}
+
+/* Between the back button, and the two buttons on the other side. */
+@media (min-width: 761px) and (max-width: 960px) {
+  body:has(.map) #bubble {
+    left: calc(50% - 36px);
+    max-width: calc(100vw - 262px);
+  }
 }
 
 #bubble.on {
