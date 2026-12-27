@@ -3,8 +3,8 @@ import { places } from '../content/places'
 import type { IceBoard } from '../content/place'
 import { LEVELS_FOR } from './puzzleStars'
 import { afterSteps, afterThrow, chunksOn, flyFrom, hit, isClear, LANES, laneOf, slotOf, SLOTS, spotAt, TURN, turned, turnedSpot, winners, type Board, type Thing } from './ringBoard'
-import { deal } from './ringDeal'
-import { crasher, glancer, guesser, thinker, winRate, type Player } from './ringPlayers'
+import { deal, luck } from './ringDeal'
+import { CHANCES, crasher, glancer, guesser, thinker, winRate, type Player } from './ringPlayers'
 import { RingPeek } from './ringPeek'
 import { polar, wayOf } from './ringPlaces'
 
@@ -98,7 +98,9 @@ describe.each(levels.flat().map((rules) => [JSON.stringify(rules).replace(/["{}]
   it('is always won by following the chains, and mostly lost otherwise', () => {
     const rate = (player: Player) => winRate(dealt.get(rules)!, player)
     expect(rate(thinker)).toBe(1)
-    expect(rate(guesser)).toBeLessThan(throws > 1 ? 0.25 : 0.45)
+    // Worked out exactly, so that a lucky guess cannot fail this.
+    const guesses = dealt.get(rules)!.map(({ board }) => 1 - (1 - luck(board, throws, turning)) ** CHANCES)
+    expect(Math.max(...guesses)).toBeLessThan(throws > 1 ? 0.25 : 0.45)
     // The first board teaches him to look at the lines, so there it is enough.
     if (!crossing) expect(rate(glancer)).toBeLessThan(0.15)
     // With one snowball, the biggest crash is the answer.
