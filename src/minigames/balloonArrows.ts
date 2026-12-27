@@ -1,6 +1,6 @@
 import { BoxGeometry, ConeGeometry, CylinderGeometry, Group, SphereGeometry, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { choices, COLS, fall, fly, landsAt, type Course, type Move, type Ride, type Spot } from './balloonCourse'
+import { choices, COLS, fall, fly, landsAt, losesAtOnce, wayToTrouble, type Course, type Move, type Ride, type Spot } from './balloonCourse'
 import { Marks } from './balloonMarks'
 import type { BalloonView } from './balloonView'
 
@@ -21,7 +21,8 @@ export interface Now {
 
 /**
  * The whole way he would fly for every height he can reach: up or down first, and then along with the wind. A red cross
- * shows where acid is in the way. Small dots mark every step, and bigger ones show how the little robot would fall.
+ * shows where acid is in the way, and on an easy ride every other way to lose, too. Small dots mark every step, and
+ * bigger ones show how the little robot would fall.
  */
 export class WindArrows {
   readonly group = new Group()
@@ -60,8 +61,9 @@ export class WindArrows {
   }
 
   private showWay(course: Course, ride: Ride, to: number, hinted: boolean): void {
-    const { path, ending } = fly(course, ride, to)
-    const isBad = ending === 'storm'
+    const stretch = fly(course, ride, to)
+    const isBad = course.warns ? losesAtOnce(course, ride, to) : stretch.ending === 'storm'
+    const path = isBad ? wayToTrouble(course, ride, stretch) : stretch.path
     const size = this.view.size * (hinted ? 1.3 + 0.25 * Math.sin(this.clock * 7) : 1)
     const color = hinted ? HINT : ARROW
     let from: Spot = ride

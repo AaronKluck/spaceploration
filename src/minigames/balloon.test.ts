@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { BALLOON_LINES } from '../content/lines'
 import { venus } from '../content/venus'
-import { act, COLS, COOL, choices, fall, fly, landsAt, moves, setOff, TOO_HOT, type Course, type Ride, type Spot } from './balloonCourse'
+import { act, COLS, COOL, choices, fall, fly, landsAt, losesAtOnce, moves, setOff, TOO_HOT, wayToTrouble, type Course, type Ride, type Spot } from './balloonCourse'
 import { deal, MOST_HELP } from './balloonDeal'
 import { news } from './balloonNews'
-import { grabber, guesser, plan, winChance, type Player } from './balloonThinking'
+import { chaser, grabber, guesser, plan, winChance, type Player } from './balloonThinking'
 import { LEVELS_FOR } from './puzzleStars'
 
 if (venus.puzzle?.kind !== 'balloon') throw new Error('No balloon on Venus')
@@ -43,6 +43,14 @@ describe.each(allParts)('for $stars stars, part $part', ({ part, courses, rules 
     }
   })
 
+  it('is always won by going for the next air, if it is for beginners, and hardly ever if not', () => {
+    if (rules.gentle) expect(courses.every((c) => c.warns && chance(c, chaser) === 1)).toBe(true)
+    else expect(average(courses.map((c) => chance(c, chaser)))).toBeLessThan(0.7)
+  })
+  it.runIf(rules.gentle)('cannot be won by staying at one height', () => {
+    for (const row of WINDS.keys()) expect(courses.every((c) => chance(c, () => [row]) === 0)).toBe(true)
+  })
+
   it.runIf(rules.drafts)('cannot be won without the rising and sinking air', () => {
     const calm = courses.map((c) => ({ ...c, drafts: [] }))
     expect(calm.every((c) => !plan(c, setOff(c)))).toBe(true)
@@ -58,9 +66,15 @@ it('is won at random in fewer than 1 of 100 whole rides, and hardly ever for mor
   expect(Math.max(...more)).toBeLessThan(0.00001)
 })
 
+it('is won by going for the next air only with one star', () => {
+  const [one, ...more] = rides(chaser)
+  expect(one).toBe(1)
+  expect(Math.max(...more)).toBeLessThan(0.05)
+})
+
 it('is won much less often with every star by looking only one stretch ahead', () => {
   const [one, two, three] = rides(grabber)
-  expect(one).toBeLessThan(0.15)
+  expect(two).toBeLessThan(0.05)
   expect(two).toBeLessThan(one * 0.7)
   expect(three).toBeLessThan(two * 0.7)
 })
@@ -127,6 +141,22 @@ describe('balloon rules', () => {
   it('sets off farther along on a short course', () => {
     const course = open({ from: 4 })
     expect(fly(course, setOff(course), 1).after.col).toBe(6)
+  })
+
+  it('knows every way to lose with the next pick', () => {
+    const course = open({ samples: [spot(1, 0)], storms: [spot(0, 2)], ship: spot(COLS - 1, 1) })
+    expect([0, 1, 2].map((to) => losesAtOnce(course, setOff(course), to))).toEqual([false, true, true])
+    const last = at(course, { col: COLS - 2, jars: [true] })
+    expect([1, 2].map((to) => losesAtOnce(course, last, to))).toEqual([false, true])
+  })
+
+  it('shows trouble where he passes what he missed, and never on top of other air', () => {
+    const end = (course: Course, ride: Ride, to: number) => wayToTrouble(course, ride, fly(course, ride, to)).at(-1)
+    const course = open({ samples: [spot(2, 0), spot(5, 3)], ship: spot(COLS - 1, 1) })
+    expect(end(course, at(course, { col: 1 }), 3)).toEqual(spot(2, 3))
+    // Right above the air, he passes it with the first step.
+    expect(end(course, at(course, { col: 2, row: 1 }), 3)).toEqual(spot(3, 3))
+    expect(end(course, at(course, { col: COLS - 3, jars: [true, true] }), 2)).toEqual(spot(COLS - 1, 2))
   })
 
   it('knows when it is too late', () => {

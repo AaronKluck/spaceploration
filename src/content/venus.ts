@@ -124,7 +124,7 @@ export const venus: Place = {
     // About 465 degrees Celsius at the ground, but only 30 to 70 in the clouds: https://science.nasa.gov/venus/venus-facts/
     air: ['#e23c08', '#f08a12', '#f8b024', '#ffd45e'],
     levels: [
-      [{ samples: 2 }, { samples: 3, storms: 3, ship: true }],
+      [{ samples: 2, gentle: true }, { samples: 3, storms: 3, ship: true, gentle: true }],
       // Sinking air pushed the real balloons down by up to 2.5 kilometers: https://authors.library.caltech.edu/38066
       [
         { wide: 8, picks: 5, samples: 2, drafts: 2 },

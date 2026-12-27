@@ -338,6 +338,7 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 - **Every step up or down uses gas,** so there is not enough to fix a bad pick.
 - **The lowest height is hot.** Three stretches there without cooling off in the clouds, and the robot pops up like toast.
 - **He sees the whole way for every height:** first up or down, then along with the wind, with an arrow head where he would stop. A red cross shows where a dark cloud is in the way. Purple balls show the gas it costs, and small dots mark the steps for counting further ahead.
+- **With one star, the obvious way works** (`gentle`). A child flies to the height of the next ring. That used to end in a dead end on nearly every ride, long before anything looked wrong: two rings right in front of him, and the wind up there left him where he could not get to the third. Now that always works, unless a red cross is in the way. And there is a red cross for every pick that loses at once: also right above or below a ring he would blow past, and where he would get too hot. With more stars, only clouds get a cross, and finding the dead ends is the puzzle.
 - **A gap looks as safe as it is.** The balloon and everything in the air are drawn small enough to stay inside their own spot (`snug` in `balloonView.ts`), on any screen.
 - After a miss he flies the same course again, so he can use what he saw, with one more gas (three at most). After two misses a yellow arrow shows the first two picks. After three it shows them all.
 - After a loss he only flies the same part again, never the whole ride. Dots show how far along a long ride he is.
@@ -353,8 +354,9 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Plans ahead | 100% | 100% | 100% |
-| Looks only one stretch ahead | 7% | 0.3% | 0.002% |
-| Taps at random | 0.01% | practically never | practically never |
+| Goes to the height of the next ring, and stays away from red crosses | 100% | 0.7% | 0.0003% |
+| Looks only one stretch ahead | 63% | 0.3% | 0.002% |
+| Taps at random | 0.04% | practically never | practically never |
 | Taps with a good plan | 12 | 24 | 32 |
 
 **Mirrors** (`src/minigames/mirrors.ts`): a Sun catcher on the crater wall sends a beam onto the dark floor. He puts down a few mirrors so that one flash touches all the ice.

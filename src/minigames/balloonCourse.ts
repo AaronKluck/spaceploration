@@ -37,6 +37,8 @@ export interface Course {
   from: number
   start: number
   gas: number
+  /** Red crosses show every way to lose with the next pick, not only the dark clouds. */
+  warns?: boolean
 }
 
 export interface Ride extends Spot {
@@ -78,6 +80,19 @@ export const choices = ({ winds }: Course, { row, gas }: Ride): number[] => wind
 export const moves = (course: Course, ride: Ride): Move[] => [...choices(course, ride), ...(ride.loaded ? (['drop'] as const) : [])]
 
 export const act = (course: Course, ride: Ride, move: Move): Stretch => (move === 'drop' ? drop(course, ride) : fly(course, ride, move))
+
+/** This pick ends the ride right away, and not at his ship. */
+export const losesAtOnce = (course: Course, ride: Ride, move: Move): boolean => ![undefined, 'home'].includes(act(course, ride, move).ending)
+
+/** The next air to catch, or his ship if he has it all. */
+export const nextGoal = ({ samples, ship }: Course, { jars }: Ride): Spot | undefined => samples.filter((_, i) => !jars[i]).sort((a, b) => a.col - b.col)[0] ?? ship
+
+/** The way to where a stretch goes wrong. If he blows past something, that is right above or below it. */
+export function wayToTrouble(course: Course, ride: Ride, { path, after, ending }: Stretch): Spot[] {
+  const goal = nextGoal(course, after)
+  if (ending !== 'missed' || !goal) return path
+  return path.filter(({ col }) => col <= Math.max(goal.col, ride.col + 1))
+}
 
 /** First straight up or down, then along with the wind, as far as the next rising or sinking air. */
 export function route({ winds, drafts }: Course, { col, row }: Spot, to: number): Spot[] {

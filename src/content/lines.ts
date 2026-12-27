@@ -470,6 +470,7 @@ export const BALLOON_LINES = {
   storms: line('balloon-storms', 'Great flying! Now stay away from the dark clouds. They are full of acid, and it could eat a hole in our balloon!'),
   ship: line('balloon-ship', 'See your ship? Catch all the air first, and then fly into it!'),
   warm: line('balloon-warm', 'Phew, it is hot down here! Fly up high to cool off.'),
+  cross: line('balloon-cross', 'See the red cross? That way goes wrong! Pick a blue arrow.'),
   noGas: line('balloon-no-gas', 'We do not have enough gas to go there!'),
   popped: line('balloon-popped', 'Whoosh! The acid made a hole in our balloon! Stay out of the dark clouds.'),
   toast: line('balloon-toast', 'Too hot! We popped up like toast! Cool off up high before you get that hot.'),

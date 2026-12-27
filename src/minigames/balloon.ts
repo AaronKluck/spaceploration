@@ -8,7 +8,7 @@ import { isSaying, quiet, say, speakingTime, type Line } from '../narration/narr
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
-import { act, choices, setOff, TOO_HOT, type Ending, type Move, type Spot } from './balloonCourse'
+import { act, choices, losesAtOnce, setOff, TOO_HOT, type Ending, type Move, type Spot } from './balloonCourse'
 import { deal, MOST_HELP } from './balloonDeal'
 import { news } from './balloonNews'
 import { BalloonPanel } from './balloonPanel'
@@ -98,6 +98,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
     showHint()
     if (move === 'drop') sayOnce(BALLOON_LINES.landed)
     else if (ride.heat === TOO_HOT - 1) sayOnce(BALLOON_LINES.warm)
+    else if (course.warns && choices(course, ride).some((to) => losesAtOnce(course, ride, to))) sayOnce(BALLOON_LINES.cross)
   }
 
   function showHint(): void {

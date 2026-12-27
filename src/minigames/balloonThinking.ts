@@ -1,4 +1,4 @@
-import { act, moves, type Course, type Move, type Ride } from './balloonCourse'
+import { act, losesAtOnce, moves, nextGoal, type Course, type Move, type Ride } from './balloonCourse'
 
 /** How a clever player thinks: try everything in your head, and keep the plan that needs the least gas. */
 
@@ -45,6 +45,15 @@ export const grabber: Player = (course, ride) => {
   const most = Math.max(0, ...safe.map(({ after }) => done(after)))
   const good = safe.filter(({ after }) => done(after) === most)
   return (good.length ? good : all).map(({ move }) => move)
+}
+
+/** Always goes to the height of the next air, or of the ship after that. Only a red cross makes him try something else. */
+export const chaser: Player = (course, ride) => {
+  const all = moves(course, ride)
+  const safe = all.filter((move) => !losesAtOnce(course, ride, move))
+  const goal = nextGoal(course, ride)
+  if (goal && safe.includes(goal.row)) return [goal.row]
+  return safe.length ? safe : all
 }
 
 /** Exactly how often a pretend player wins this course, from 0 to 1. */

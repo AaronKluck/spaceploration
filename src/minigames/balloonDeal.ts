@@ -1,6 +1,6 @@
 import type { BalloonPart } from '../content/place'
 import { COLS, COOL, setOff, type Course, type Draft, type Spot } from './balloonCourse'
-import { grabber, guesser, plan, winChance } from './balloonThinking'
+import { chaser, grabber, guesser, plan, winChance, type Player } from './balloonThinking'
 
 /** Makes courses that can always be won, but not by luck. */
 
@@ -9,8 +9,8 @@ import { grabber, guesser, plan, winChance } from './balloonThinking'
  * what the best way needs. A part without a ship teaches, so it is easier. Everything new after that is for thinkers,
  * but a short part is only one of many, so it may be easier too.
  */
-function limits({ wide, ship, drafts, robot }: BalloonPart) {
-  const care = wide ? 1 : (drafts ? 0.7 : 1) * (robot ? 0.5 : 1)
+function limits({ wide, ship, drafts, robot, gentle }: BalloonPart) {
+  const care = wide ? 1 : (drafts || gentle ? 0.7 : 1) * (robot ? 0.5 : 1)
   return { luck: (ship ? 0.02 : 0.07) * care, grab: (ship ? 0.3 : 0.7) * care, spare: drafts ? 1 : 2 }
 }
 /** No ride needs more picks than this. */
@@ -32,8 +32,14 @@ export function deal(winds: number[], part: BalloonPart, start = 0): Course {
     if (course.gas > BIGGEST_TANK || !needsDrafts(course)) continue
     // Trying again adds gas, so luck must not be enough then either.
     if (winChance(course, setOff({ ...course, gas: course.gas + MOST_HELP }), guesser) > luck) continue
-    if (winChance(course, setOff(course), grabber) <= grab) return course
+    if (part.gentle ? isGentle(course) : winChance(course, setOff(course), grabber) <= grab) return course
   }
+}
+
+/** Going for the next air always works, unless a red cross is in the way. But he cannot stay at one height all the time. */
+function isGentle(course: Course): boolean {
+  const stays = course.winds.map((_, row): Player => () => [row])
+  return winChance(course, setOff(course), chaser) === 1 && stays.every((stay) => winChance(course, setOff(course), stay) === 0)
 }
 
 /** Without the rising and sinking air, this must be impossible. */
@@ -43,7 +49,7 @@ function needsDrafts(course: Course): boolean {
 }
 
 /** Undefined if there is no room for everything. */
-function lay(winds: number[], { wide = COLS, samples, storms = 0, drafts = 0, robot, ship }: BalloonPart, start: number): Course | undefined {
+function lay(winds: number[], { wide = COLS, samples, storms = 0, drafts = 0, robot, ship, gentle }: BalloonPart, start: number): Course | undefined {
   const from = COLS - wide
   const taken: Spot[] = []
   /** Takes a free spot, at this height or higher, and in one of these columns. */
@@ -60,6 +66,7 @@ function lay(winds: number[], { wide = COLS, samples, storms = 0, drafts = 0, ro
     from,
     start,
     gas: 20,
+    warns: gentle,
     ship: ship ? put(1, COLS - 1, COLS, 0) : undefined,
     samples: many(samples, () => put(0, from + 1, COLS - 1, 2)),
     drafts: many(drafts, () => draft(winds.length, put(0, from + 1, COLS - 2, 1))),

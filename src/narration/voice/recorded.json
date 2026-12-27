@@ -4816,5 +4816,11 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "balloon-cross": {
+    "text": "See the red cross? That way goes wrong! Pick a blue arrow.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }
