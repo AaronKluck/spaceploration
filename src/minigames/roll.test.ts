@@ -4,6 +4,7 @@ import { places } from '../content/places'
 import { isWon, keyOf, startOf, tumble, turn, type Board, type State, type Thing, type Way } from './rollBoard'
 import { batteryFor, deal, type Deal } from './rollDeal'
 import { peeker, planner, spinner, tapper, wins, type Player } from './rollPlayers'
+import { QUARTER, RollGrip } from './rollGrip'
 import { dotsWin, goodLooks, luck, shortest } from './rollThinking'
 
 const { levels } = places.uranus.puzzle as RollRules
@@ -163,5 +164,44 @@ describe('the rules', () => {
     const games = 20_000
     const won = Array.from({ length: games }, () => wins({ board: b, answer }, tapper, 0, random)).filter(Boolean).length / games
     expect(Math.abs(won - exact)).toBeLessThan(0.015)
+  })
+})
+
+describe('his finger on the wheel', () => {
+  const RAD = Math.PI / 180
+  /** The way a browser tells it: never more than half a circle either way. */
+  const seen = (degrees: number) => Math.atan2(Math.sin(degrees * RAD), Math.cos(degrees * RAD))
+  const sweep = (grip: RollGrip, from: number, to: number) => {
+    const turned: number[] = []
+    for (let at = from; at !== to; ) {
+      at += Math.sign(to - from) * 5
+      grip.follow(seen(at))
+      turned.push(grip.turned)
+    }
+    return turned
+  }
+
+  it.each([1, -1])('stops at a quarter, even if the finger goes around twice (%i)', (side) => {
+    const grip = new RollGrip(seen(0))
+    const turned = sweep(grip, 0, side * 720)
+    for (const at of turned.slice(17)) expect(at).toBeCloseTo(side * QUARTER)
+    expect(grip.turns).toBe(side > 0 ? 'left' : 'right')
+  })
+
+  it('comes back as soon as the finger does', () => {
+    const grip = new RollGrip(seen(0))
+    sweep(grip, 0, 300)
+    sweep(grip, 300, 270)
+    expect(grip.turned).toBeCloseTo(QUARTER - 30 * RAD)
+    sweep(grip, 270, 215)
+    expect([grip.turned, grip.peeks, grip.turns]).toEqual([expect.closeTo(5 * RAD), undefined, undefined])
+  })
+
+  it('stays where it is while the finger crosses the middle', () => {
+    const grip = new RollGrip(seen(0))
+    sweep(grip, 0, 30)
+    grip.follow(undefined)
+    grip.follow(seen(210))
+    expect(grip.turned).toBeCloseTo(30 * RAD)
   })
 })

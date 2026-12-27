@@ -3,20 +3,18 @@ import { calm } from '../core/engine'
 import { Puffs } from '../world/effects'
 import { rimOf, startOf, type Board, type End, type Fall, type Kind, type Spot, type State, type Way } from './rollBoard'
 import { deepInside } from './rollDeep'
+import { QUARTER, RollGrip } from './rollGrip'
 import { HotHole } from './rollHotHole'
 import { armModel, BACK, GLOW, placeOf, thingModel, wheelModel } from './rollModels'
 import { RollPreview } from './rollPreview'
 
-const QUARTER = Math.PI / 2
 /** The wheel always looks this big, from its middle to its rim, however many squares it has. */
 const RADIUS = 3.6
 /** Squares per second, each second. */
 const GRAVITY = 26
 const FRONT = new Plane(new Vector3(0, 0, 1), 0)
-/** He sees where things would land once he has turned it this far. */
-const PEEK = 0.2
-/** Letting go beyond this really turns it. */
-const ENOUGH = 0.72
+/** How quickly the wheel turns by itself, and how closely it follows his finger. Never at once, so that it cannot jump. */
+const [SPIN, FOLLOW] = [11, 40]
 
 interface Loose {
   kind: Kind
@@ -49,8 +47,7 @@ export class RollStage {
   /** How far around it is now, and where it is going. Each quarter to the right takes some away. */
   private angle = 0
   private aim = 0
-  /** Where his finger took hold of it. */
-  private held: { from: number; rest: number; way?: Way } | undefined
+  private held: RollGrip | undefined
   /** Seconds since things began to fall, or nothing while the wheel still turns. */
   private falling: number | undefined
   private falls: Fall[] | undefined
@@ -127,29 +124,24 @@ export class RollStage {
 
   grab(ray: Raycaster): void {
     const from = this.around(ray)
-    if (from !== undefined && !this.moving) this.held = { from, rest: this.aim }
+    if (from !== undefined && !this.moving) this.held = new RollGrip(from)
   }
 
   drag(ray: Raycaster): void {
-    const now = this.around(ray)
-    if (!this.held || now === undefined) return
-    const { from, rest } = this.held
-    const by = MathUtils.euclideanModulo(now - from + Math.PI, Math.PI * 2) - Math.PI
-    // Never more than a quarter at once.
-    this.angle = rest + MathUtils.clamp(by, -QUARTER, QUARTER)
-    const way = Math.abs(by) < PEEK ? undefined : by < 0 ? 'right' : 'left'
-    if (way === this.held.way) return
-    this.held.way = way
-    this.preview()
+    const { held } = this
+    if (!held) return
+    const before = held.peeks
+    held.follow(this.around(ray))
+    if (held.peeks !== before) this.preview()
   }
 
   /** Which way he turned it, or nothing if it rolls back. */
   drop(): Way | undefined {
     const { held } = this
+    if (!held) return undefined
     this.held = undefined
-    if (held) this.preview()
-    if (!held || Math.abs(this.angle - held.rest) < ENOUGH) return undefined
-    return this.angle < held.rest ? 'right' : 'left'
+    this.preview()
+    return held.turns
   }
 
   /** The angle of his finger around the middle. Nothing if it is right on the middle, or far away. */
@@ -161,8 +153,8 @@ export class RollStage {
 
   /** While he holds the wheel, only the way he turns it counts. */
   private preview(): void {
-    if (this.held?.way) return this.ahead.show(this.board, this.state, [this.held.way])
-    this.ahead.show(this.board, this.state, this.ways)
+    const way = this.held?.peeks
+    this.ahead.show(this.board, this.state, way ? [way] : this.ways)
   }
 
   // ---------- Every frame ----------
@@ -181,7 +173,7 @@ export class RollStage {
   update(dt: number): void {
     this.clock += dt
     this.puffs.update(dt)
-    if (!this.held) this.angle = calm.matches ? this.aim : MathUtils.damp(this.angle, this.aim, 11, dt)
+    this.spin(dt)
     if (this.falls && this.falling === undefined && Math.abs(this.angle - this.aim) < 0.03) {
       this.angle = this.aim
       this.falling = 0
@@ -192,6 +184,11 @@ export class RollStage {
     for (const home of this.holes) home.rotation.z = -this.angle
     this.ahead.update(this.clock, this.angle)
     for (const hole of this.hot.values()) hole.update(dt)
+  }
+
+  private spin(dt: number): void {
+    const to = this.aim + (this.held?.turned ?? 0)
+    this.angle = calm.matches ? to : MathUtils.damp(this.angle, to, this.held ? FOLLOW : SPIN, dt)
   }
 
   /** Diamonds and bubbles stay upright, whichever way the wheel turns. Rocks roll along with it. */
