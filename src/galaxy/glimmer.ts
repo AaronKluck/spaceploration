@@ -1,15 +1,12 @@
 import { Color, Group, InstancedMesh, Object3D } from 'three'
-import { KINDS, type Part } from './glimmerKinds'
+import { GLIMMER, type Part } from './glimmerParts'
 
 const LIT = new Color()
 
 /**
- * Animals that live in the shade. In the light they shut themselves up tight, and in the dark they open and glow. Each is
- * about 1 wide, sits on something flat at z = 0, and opens toward +z. There is one drawing for all of the same kind.
+ * Animals that live in the shade, wherever `places` puts them. In the light they shut themselves up tight, and in the dark
+ * they open and glow. Each is about 1 wide, sits on something flat at z = 0, and opens toward +z.
  */
-export type GlimmerKind = keyof typeof KINDS
-
-/** Some of these animals, wherever `places` puts them. */
 export class Glimmers {
   readonly group = new Group()
   private readonly parts: { part: Part; mesh: InstancedMesh }[]
@@ -20,14 +17,11 @@ export class Glimmers {
   private readonly spot = new Object3D()
   private readonly color = new Color()
 
-  constructor(
-    private readonly places: Object3D[],
-    kind: GlimmerKind = 'bud',
-  ) {
+  constructor(private readonly places: Object3D[]) {
     this.open = places.map(() => 0)
     this.dark = places.map(() => 0)
     for (const place of places) place.updateMatrix()
-    this.parts = KINDS[kind].map((part: Part) => {
+    this.parts = GLIMMER.map((part) => {
       const mesh = new InstancedMesh(part.shape(), part.look(), part.count * places.length)
       mesh.frustumCulled = false
       mesh.castShadow = !part.glow

@@ -1,24 +1,8 @@
-import {
-  AdditiveBlending,
-  CanvasTexture,
-  CatmullRomCurve3,
-  MeshBasicMaterial,
-  MeshStandardMaterial,
-  PlaneGeometry,
-  SphereGeometry,
-  TorusGeometry,
-  TubeGeometry,
-  Vector3,
-  type BufferGeometry,
-  type Material,
-  type Texture,
-} from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { AdditiveBlending, CanvasTexture, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SphereGeometry, type BufferGeometry, type Material, type Texture } from 'three'
 import { once } from '../core/once'
 import { edit } from '../world/shading'
 
-const { sin, cos, PI } = Math
-const TURN = PI * 2
+const { PI } = Math
 
 /** Bright in the middle and deeper at the edge, so that it looks round while it glows. */
 export const lamp = (): Material =>
@@ -39,42 +23,6 @@ export function petalShape(): BufferGeometry {
     const shape = new SphereGeometry(0.34, 10, 12, PI / 2 - 0.6, 1.2, 0, PI * 0.72).rotateX(PI / 2).rotateZ(PI)
     // The outside looks away from the middle, and the hinge is at 0.
     return shape.translate(0, -0.24, 0.21)
-  })
-}
-
-export function hornShape(): BufferGeometry {
-  return once('glimmer-horn', () => {
-    const points = Array.from({ length: 16 }, (_, i) => {
-      const t = i / 15
-      const [turn, far] = [t * TURN * 1.35 + 1.2, 0.27 - t * 0.2]
-      return new Vector3(cos(turn) * far, sin(turn) * far, 0.07 + t * 0.09)
-    })
-    return mergeGeometries([new TubeGeometry(new CatmullRomCurve3(points), 40, 0.075, 9), new TorusGeometry(0.09, 0.035, 8, 18).translate(0, 0.02, 0.17)])
-  })
-}
-
-/** A cone of thin rings, like a small feather tree. */
-export function featherShape(): BufferGeometry {
-  return once('glimmer-feather', () => {
-    const points = Array.from({ length: 110 }, (_, i) => {
-      const t = i / 109
-      return new Vector3(cos(t * TURN * 9) * 0.21 * (1 - t) ** 0.8, sin(t * TURN * 9) * 0.21 * (1 - t) ** 0.8, t * 0.5)
-    })
-    return new TubeGeometry(new CatmullRomCurve3(points), 240, 0.013, 5)
-  })
-}
-
-/** Round at the end, and thin where it joins. */
-export function wingShape(): BufferGeometry {
-  return once('glimmer-wing', () => {
-    const shape = new SphereGeometry(0.25, 18, 14).translate(0, 0.25, 0)
-    const p = shape.getAttribute('position')
-    for (let i = 0; i < p.count; i++) {
-      const y = p.getY(i)
-      p.setXYZ(i, p.getX(i) * (0.35 + y * 1.15), y, p.getZ(i) * 0.1 + (y - 0.25) ** 2 * 0.5)
-    }
-    shape.computeVertexNormals()
-    return shape
   })
 }
 
