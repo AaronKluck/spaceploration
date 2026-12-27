@@ -27,6 +27,14 @@
   background: var(--go);
 }
 
+@media (max-width: 760px) {
+  [data-view='easy'] .views button {
+    min-height: 52px;
+    padding: 4px 14px 8px;
+    font-size: 17px;
+  }
+}
+
 @media (max-width: 600px) {
   [data-view='easy'] .views {
     left: 0;
@@ -34,12 +42,6 @@
     flex-wrap: nowrap;
     justify-content: center;
     gap: 10px;
-  }
-
-  [data-view='easy'] .views button {
-    min-height: 52px;
-    padding: 4px 14px 8px;
-    font-size: 17px;
   }
 
   .star-map .heading {
@@ -50,7 +52,7 @@
 /* A phone held sideways: beside the Sun, below Earth and Mars. */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   [data-view='easy'] .views {
-    left: 25vw;
+    left: 21vw;
   }
 }
 

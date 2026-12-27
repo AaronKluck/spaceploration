@@ -231,6 +231,14 @@ body:not(:has(.title, .map)) #full {
   }
 }
 
+/* A phone held sideways: two lines at most, or it covers the names at the top of the map. */
+@media (min-width: 761px) and (max-height: 480px) {
+  body:has(.map) #bubble {
+    padding: 8px 18px 10px;
+    font-size: 16px;
+  }
+}
+
 #bubble.on {
   opacity: 1;
   pointer-events: auto;
@@ -839,11 +847,17 @@ body.dragging * {
   }
 }
 
-/* The buttons take the whole width there. */
-@media (max-width: 600px) {
+/* The buttons are in the middle there, so it goes above them. */
+@media (max-width: 760px) {
   .real-truth {
     bottom: 186px;
     font-size: 16px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 480px) {
+  .real-truth {
+    bottom: 64px;
   }
 }
 

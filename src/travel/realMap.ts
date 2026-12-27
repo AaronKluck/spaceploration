@@ -15,8 +15,9 @@ const PAST_THE_END = AU
 /** Buttons are above and below this part of the screen, in pixels. */
 const TOP = 96
 const BOTTOM = 96
-/** On a narrow screen, the buttons are in two rows with a note above them. */
+/** On a narrow screen, there is a note above the buttons. A phone held sideways has no height to spare. */
 const BOTTOM_NARROW = 230
+const isNarrow = (): boolean => innerWidth <= 760 && innerHeight > 480
 /** How long a push keeps going after he lets go, in seconds, and the farthest it can go, in screens. */
 const GLIDE = 0.25
 const LONGEST_GLIDE = 0.6
@@ -115,7 +116,7 @@ export class RealMap {
     const tags = shown.map(({ circle, name }) => ({ x: circle.offsetLeft, y: circle.offsetTop, width: name.offsetWidth, height: name.offsetHeight }))
     const arrows = [this.back, this.on].filter((button) => button.offsetWidth).map(boxOf)
     const circle = shown[0]?.circle.offsetWidth ?? 0
-    const names = spread(tags, circle, { width: innerWidth, top: TOP, bottom: innerHeight - (innerWidth > 600 ? BOTTOM : BOTTOM_NARROW) }, arrows)
+    const names = spread(tags, circle, { width: innerWidth, top: TOP, bottom: innerHeight - (isNarrow() ? BOTTOM_NARROW : BOTTOM) }, arrows)
     shown.forEach((label, i) => connect(label, tags[i], names[i], dt))
   }
 
