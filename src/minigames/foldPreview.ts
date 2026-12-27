@@ -7,12 +7,13 @@ const STAR_DOT = new Color('#fff3c4')
 const HOLE_DOT = new Color('#ff7a4a')
 /** Dots on the way from each thing to where it lands, and the most things that can move at once. */
 const [DOTS, MOST_THINGS, MOST_RINGS] = [7, 12, 6]
-const GREEN = '#7dff8a'
 /** The most pairs of stars that can line up at once. */
 const MOST_ROWS = 6
 const NO_TURN = new Quaternion()
-/** How thick a green line is. */
-const THICK = 0.13
+/** A green line is thin and faint, because lining up is only a step on the way. The ring for stars that meet has to stand out more. */
+const [THICK, FAINT] = [0.07, 0.35]
+/** Greener than the ring, or it would look blue on the blue squares. */
+const ROW = '#48ff20'
 
 /** Something on the part that flips. */
 interface Mover {
@@ -26,9 +27,9 @@ export class FoldPreview {
   readonly group = new Group()
   private readonly ghosts = new Group()
   private readonly dots = many(new InstancedMesh(new SphereGeometry(0.045, 8, 6), new MeshBasicMaterial({ toneMapped: false }), MOST_THINGS * DOTS))
-  private readonly good = rings(GREEN)
+  private readonly good = rings('#7dff8a')
   private readonly bad = rings('#ff3b2a')
-  private readonly rows = many(new InstancedMesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ color: GREEN, toneMapped: false }), MOST_ROWS))
+  private readonly rows = many(new InstancedMesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ color: ROW, transparent: true, opacity: FAINT, depthWrite: false, toneMapped: false }), MOST_ROWS))
   private movers: Mover[] = []
 
   constructor(private readonly showsRows: boolean) {
