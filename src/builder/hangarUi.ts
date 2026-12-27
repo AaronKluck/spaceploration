@@ -4,6 +4,7 @@ import { el, icon, star } from '../core/dom'
 import { followPress } from '../core/engine'
 import { go } from '../core/router'
 import { isMystery } from '../travel/bodies'
+import { beforeRocket } from '../travel/goals'
 import { lacking } from './advice'
 import { fly, rangeOf, type Design, type Goal, type PartKind } from './rules'
 import { openSlot } from './snapping'
@@ -59,7 +60,7 @@ export class HangarUi {
     this.root = el(
       'div',
       { class: 'screen hangar' },
-      el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map' }) }, icon('back')),
+      el('button', { class: 'round top-left', label: 'Back', onclick: () => go(beforeRocket(target)) }, icon('back')),
       el(
         'div',
         { class: 'workspace' },

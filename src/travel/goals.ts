@@ -1,7 +1,8 @@
 /** Where he can go, and where to go next. No 3D in here, so it can be tested on its own. */
 import type { PartKind } from '../builder/rules'
 import { FUEL_STOP, SLINGSHOT, type Sight } from '../content/place'
-import { clusterOf, isMoon, places, type Cluster, type PlaceId } from '../content/places'
+import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal } from '../content/places'
+import type { Route } from '../core/router'
 import { save } from '../save/save'
 import { hearsRuins } from './pieces'
 
@@ -38,6 +39,17 @@ export const nextPlaces = (): PlaceId[] => ids.filter((id) => !(places[id] as Si
 export function finished(id: PlaceId): boolean {
   const { puzzle }: Sight = places[id]
   return save.visited.includes(id) && (!puzzle || save.earned.includes(puzzle.reward))
+}
+
+/** Where he can fly again from up close to a planet, or to the asteroid belt. His first flight to a world starts by tapping it. */
+export const flownTo = (at: Cluster): RocketGoal[] =>
+  (at === 'belt' ? membersOf(at) : [at]).filter((id): id is RocketGoal => !isMoon(id) && save.visited.includes(id))
+
+/** Where he goes if he changes his mind about building a rocket: back to where he asked for it. */
+export function beforeRocket(id: RocketGoal): Route {
+  if (!save.visited.includes(id)) return { name: 'map', around: clusterOf(id) }
+  const around = clusterOf(id) ?? (membersOf(id).length ? id : undefined)
+  return around ? { name: 'map', around } : { name: 'place', id }
 }
 
 /** Where the map opens when he leaves a finished place. Once the asteroid belt has nothing new, he sees the whole map. */

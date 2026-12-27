@@ -229,7 +229,7 @@ export const ALMOST_LINES: Partial<Record<PartKind | 'fuelStop', Line>> = {
 export const MAP_LINES = {
   explore: line('place-explore', 'Look around as long as you like! When you are ready to go, tap “Where next?”'),
   exploreMoons: line('place-explore-moons', 'Look around as long as you like! When you are ready to go, tap “Visit a moon!”'),
-  visited: line('map-visited', 'You have been here before! Do you want to visit, or build a rocket?'),
+  flyAgain: line('fly-again', 'Do you want to build a rocket, and fly here again?'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
   // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/

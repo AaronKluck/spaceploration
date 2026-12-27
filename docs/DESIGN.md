@@ -150,6 +150,7 @@ Failed launches never destroy a design. He gets it back immediately.
 
 ## Exploring
 
+- **He only has to fly to a world once.** After that, tapping it goes right there, and the game never asks. To fly again, he taps the little rocket button and says yes. It is below the back button: on the world itself, or for planets with moons and the asteroid belt, on the close-up map (`src/places/rocketButton.ts`).
 - Tap a destination. The camera follows the rocket there in 5 to 10 seconds, skippable.
 - At the planet: drag to spin, tap glowing hotspots. Three to five per place, chosen for wow.
 - Each place has one activity that earns something.

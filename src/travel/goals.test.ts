@@ -7,7 +7,7 @@ import { FUEL_STOP, SLINGSHOT } from '../content/place'
 import { membersOf, places, type PlaceId, type RocketGoal, type Sight } from '../content/places'
 import { missions } from '../content/trays'
 import { freshProgress, save } from '../save/save'
-import { canVisit, finished, isOnRealMap, mapAfter, missing, nextPlaces, startFor } from './goals'
+import { beforeRocket, canVisit, finished, flownTo, isOnRealMap, mapAfter, missing, nextPlaces, startFor } from './goals'
 import { CROSSING_FOUND, MOONS } from './pieces'
 
 const outward: RocketGoal[] = ['moon', 'mars', 'vesta', 'ceres']
@@ -133,6 +133,22 @@ describe('the way through the solar system', () => {
     expect(nextPlaces()).toContain('ruins')
     expect(notEarned('ruins')).toEqual([])
     expect(startFor(places.ruins)).toBe('jupiter')
+  })
+  it('lets him fly again to worlds he has flown to, but not to moons', () => {
+    expect([flownTo('moon'), flownTo('belt')]).toEqual([[], []])
+    save.visited.push('moon', 'vesta', 'jupiter', 'europa')
+    expect([flownTo('moon'), flownTo('belt'), flownTo('jupiter')]).toEqual([['moon'], ['vesta'], ['jupiter']])
+    save.visited.push('ceres')
+    expect(flownTo('belt')).toEqual(['vesta', 'ceres'])
+  })
+  it('goes back to where he asked for a rocket', () => {
+    expect(beforeRocket('moon')).toEqual({ name: 'map', around: undefined })
+    expect(beforeRocket('jupiter')).toEqual({ name: 'map', around: undefined })
+    expect(beforeRocket('vesta')).toEqual({ name: 'map', around: 'belt' })
+    save.visited.push('moon', 'jupiter', 'vesta')
+    expect(beforeRocket('moon')).toEqual({ name: 'place', id: 'moon' })
+    expect(beforeRocket('jupiter')).toEqual({ name: 'map', around: 'jupiter' })
+    expect(beforeRocket('vesta')).toEqual({ name: 'map', around: 'belt' })
   })
   it('hops from Jupiter to its moons, but only after he has been to Jupiter', () => {
     const moons = membersOf('jupiter')

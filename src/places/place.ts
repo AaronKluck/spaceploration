@@ -11,7 +11,7 @@ import { mostStarsAt } from '../minigames/puzzleStars'
 import { starPicker, starRow } from '../minigames/starPicker'
 import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
-import { finished, mapAfter } from '../travel/goals'
+import { finished, flownTo, mapAfter } from '../travel/goals'
 import { latLon, onSurface } from '../world/worlds'
 import { badge } from './badge'
 import { Card } from './card'
@@ -19,6 +19,7 @@ import { Globe } from './globe'
 import { Hunt, type HuntFact } from './hunt'
 import { HuntUi, missMark } from './huntUi'
 import { loadPhotos } from './print'
+import { askToFly, rocketButton } from './rocketButton'
 
 /** Unfinished photo missions, so leaving a world and coming back does not refill the film. */
 const unfinished = new Map<PlaceId, Hunt>()
@@ -245,10 +246,23 @@ export function placeScreen(id: PlaceId): Screen {
 
   function pickStars(): void {
     play('tap')
-    globe.aside = true
+    makeRoom()
     card.open('How tricky?', starPicker(id))
-    camera.show('card')
     say(PUZZLE_STAR_LINES.pick)
+  }
+
+  /** Worlds that share a spot on the map have their rocket button there. */
+  const goals = hasMoons || clusterOf(id) ? [] : flownTo(id)
+
+  function flyAgain(): void {
+    makeRoom()
+    askToFly(card, goals)
+  }
+
+  /** For a card that is not about a spot. */
+  function makeRoom(): void {
+    globe.aside = true
+    camera.show('card')
   }
 
   function nextButtons(): (Node | false | undefined)[] {
@@ -268,6 +282,7 @@ export function placeScreen(id: PlaceId): Screen {
     globe.hasClouds && radarButton,
     place.hasDoor && el('button', { class: 'radar secret-door', onclick: () => go({ name: 'secretRoom' }) }, icon('piece'), 'Secret door'),
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: clusterOf(id) }) }, icon('back')),
+    goals.length > 0 && rocketButton(flyAgain),
     el('div', { class: 'heading' }, place.madeUp && badge('madeUp'), el('h1', {}, place.name), progress),
     card.root,
     // With moons, there are two buttons from the start.
