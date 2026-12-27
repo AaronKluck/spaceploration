@@ -20,18 +20,10 @@ const bothStars = (side: 'left' | 'right'): Photo => ({
   terms: HUBBLE_TERMS,
 })
 
-/** For each fact with a real picture. Nobody has photographed the planets of Proxima, or one of its flares. */
+/** For each fact with a real picture. Nobody has photographed the planets of Proxima, or one of its flares. Webb's picture of the maybe-planet is only a blurry red ring. */
 const PHOTOS: Record<string, Photo> = {
   a: bothStars('left'),
   b: bothStars('right'),
-  maybe: {
-    real: 'heat',
-    note: 'S1 could be it! ★ is drawn on',
-    alt: 'A blurry red ring around a drawn star. A bright white spot in the ring has a circle around it, and is called S1.',
-    credit: 'NASA, ESA, CSA, STScI, DSS, A. Sanghi (Caltech), C. Beichman (JPL), D. Mawet (Caltech), J. DePasquale (STScI), cropped',
-    page: 'https://esawebb.org/images/weic2515b/',
-    terms: 'https://esawebb.org/copyright/',
-  },
   proxima: {
     real: 'photo',
     note: 'Too bright here to look red',
