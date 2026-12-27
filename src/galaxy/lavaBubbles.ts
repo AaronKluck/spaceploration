@@ -16,7 +16,7 @@ interface Bubble {
 /** Dark on top, where the skin is thick, and bright where it stretches. */
 const skin = (): MeshPhysicalMaterial =>
   once('lava-bubble', () =>
-    edit(new MeshPhysicalMaterial({ color: '#4a1a30', roughness: 0.25, clearcoat: 1 }), 'lava-bubble', {
+    edit(new MeshPhysicalMaterial({ color: '#4a1a30', roughness: 0.45, clearcoat: 0.4 }), 'lava-bubble', {
       vertex: ['varying vec3 vPart;', 'vPart = position;'],
       head: 'varying vec3 vPart;',
       color: 'totalEmissiveRadiance += mix(vec3(1.0, 0.6, 0.12), vec3(0.75, 0.05, 0.01), smoothstep(0.05, 0.85, vPart.y)) * (1.35 - 1.1 * smoothstep(0.55, 1.0, vPart.y));',
@@ -34,7 +34,7 @@ export class LavaBubbles {
     private readonly place: () => Vector3 | undefined,
     count = 5,
   ) {
-    const shape = once('lava-bubble', () => new SphereGeometry(1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2))
+    const shape = once('lava-bubble-shape', () => new SphereGeometry(1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2))
     this.all = Array.from({ length: count }, (_, i) => ({ mesh: new Mesh(shape, skin()), age: -i * 0.3, size: 0.3 }))
     this.group.add(...this.all.map(({ mesh }) => mesh))
   }
@@ -54,7 +54,7 @@ export class LavaBubbles {
   private start(bubble: Bubble): void {
     const at = this.place()
     bubble.age = at ? 0 : -0.5
-    bubble.size = 0.18 + Math.random() * 0.3
+    bubble.size = 0.24 + Math.random() * 0.34
     if (at) bubble.mesh.position.copy(at)
   }
 

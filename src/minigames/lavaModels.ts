@@ -25,11 +25,15 @@ const slab = (number: number, wide: number, tall: number): BufferGeometry =>
     return shape
   })
 
-/** Cool on top, and glowing hot where it touches the lava. */
+/** How high the lava stands. The stones glow where it touches them. */
+export const lavaLevel = { value: 0 }
+
+/** Cool on top, and glowing hot at the bottom. */
 const rock = (color: string): MeshPhysicalMaterial =>
   once(`lava-rock-${color}`, () =>
     edit(new MeshPhysicalMaterial({ color, roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.3, bumpMap: grain(), bumpScale: 4, map: grain() }), 'lava-rock', {
-      vertex: ['varying float vHigh;', 'vHigh = (modelMatrix * vec4(transformed, 1.0)).y;'],
+      uniforms: { level: lavaLevel },
+      vertex: ['varying float vHigh; uniform float level;', 'vHigh = (modelMatrix * vec4(transformed, 1.0)).y - level;'],
       head: 'varying float vHigh;',
       color: `
         diffuseColor.rgb = diffuse * (0.72 + 0.5 * texture2D(map, vMapUv).r);
@@ -93,10 +97,10 @@ const vent = (): Mesh =>
         uniforms: { clock },
         color: `
           float turn = atan(vPart.z, vPart.x), high = vPart.y + 0.31;
-          float streak = smoothstep(0.62, 0.95, sin(turn * 3.0 + sin(high * 9.0) * 0.5) * 0.5 + 0.5);
+          float streak = smoothstep(0.9, 1.0, sin(turn * 2.5 + sin(high * 9.0) * 0.5) * 0.5 + 0.5);
           float run = 0.75 + 0.25 * sin(high * 22.0 + clock * 5.0 + turn * 2.0);
           float heat = gl_FrontFacing ? max(streak * run * smoothstep(-0.1, 0.25, high), smoothstep(0.52, 0.63, high)) : 1.0;
-          heat = max(heat, smoothstep(0.42, 0.3, high) * 0.4);
+          heat = max(heat, smoothstep(0.42, 0.3, high) * 0.25);
           totalEmissiveRadiance += mix(vec3(1.0, 0.16, 0.01), vec3(1.0, 0.62, 0.12), heat) * heat * 1.5;`,
       }),
     ),

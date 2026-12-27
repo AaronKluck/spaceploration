@@ -102,7 +102,7 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'balloons' | 'magnet' | 'eyeball'
+export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {

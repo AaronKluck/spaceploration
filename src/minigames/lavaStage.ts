@@ -9,7 +9,7 @@ import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { holds, startOf, type Board, type Hop, type State } from './lavaBoard'
 import { LavaCrew } from './lavaCrew'
-import { crossMark, goodMark, ringMark, stoneModel, TOP, type StoneModel } from './lavaModels'
+import { crossMark, goodMark, lavaLevel, ringMark, stoneModel, TOP, type StoneModel } from './lavaModels'
 import { GAP, LavaView } from './lavaView'
 
 /** Seconds in the air, and how high. A jet throws longer and higher. */
@@ -48,6 +48,7 @@ export class LavaStage {
   private time = 0
 
   constructor() {
+    lavaLevel.value = 0
     light(this.scene, 7, new Vector3(-5, 9, 4)).color.set('#fff2d6')
     this.scene.add(this.sea.mesh, new HemisphereLight('#c9b6ff', '#ff5a14', 0.9), this.bubbles.group, this.field, this.crew.group, this.puffs.mesh, this.ship.group, ...this.rings, ...this.crosses, this.good)
   }

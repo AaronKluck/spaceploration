@@ -3,6 +3,7 @@ import type { PaintedLook } from '../content/stops'
 import { once } from '../core/once'
 import { bakeBall } from '../world/bake'
 import { halo } from '../world/planets'
+import { caught, lava, mushballs } from './cancriPlanets'
 import { floater } from './floater'
 import { tail } from './tail'
 
@@ -14,11 +15,11 @@ export interface Painted {
 }
 
 /** Each is made the first time he imagines it. The ideas behind them are in the stop's own file. */
-const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball }
+const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball, lava, caught, mushballs }
 
 export const paintedPlanet = (look: PaintedLook): Painted => MAKERS[look]()
 
-const ball = () => once('painted-ball', () => new SphereGeometry(1, 64, 40))
+export const ball = () => once('painted-ball', () => new SphereGeometry(1, 64, 40))
 
 /** A stormy giant with white water clouds, lightning, animals like balloons, and a moon that has a moon. */
 function balloons(): Painted {
@@ -151,7 +152,7 @@ function eyeball(): Painted {
 }
 
 /** Only light, on top of the ground. */
-function glow(name: string, body: string, size: number): Mesh<SphereGeometry, MeshBasicMaterial> {
+export function glow(name: string, body: string, size: number): Mesh<SphereGeometry, MeshBasicMaterial> {
   const material = once(`painted-${name}`, () => new MeshBasicMaterial({ map: bakeBall(body, { width: 1024 }), transparent: true, blending: AdditiveBlending, depthWrite: false }))
   const mesh = new Mesh(ball(), material)
   mesh.scale.setScalar(size)
@@ -161,5 +162,5 @@ function glow(name: string, body: string, size: number): Mesh<SphereGeometry, Me
 }
 
 /** `body` sets `color`, the way he sees it. */
-const skin = (name: string, body: string, head = '', extra = (): MeshPhysicalMaterialParameters => ({ roughness: 0.75 })): MeshPhysicalMaterial =>
+export const skin = (name: string, body: string, head = '', extra = (): MeshPhysicalMaterialParameters => ({ roughness: 0.75 })): MeshPhysicalMaterial =>
   once(`painted-${name}`, () => new MeshPhysicalMaterial({ map: bakeBall(`${body} result.rgb = pow(clamp(color, 0.0, 1.0), vec3(2.2));`, { width: 1024, head }), color: new Color('#ffffff'), ...extra() }))
