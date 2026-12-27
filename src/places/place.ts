@@ -13,6 +13,7 @@ import { hush, quiet, say, speak } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import { finished, mapAfter } from '../travel/goals'
 import { latLon, onSurface } from '../world/worlds'
+import { badge } from './badge'
 import { Card } from './card'
 import { Globe } from './globe'
 import { Hunt, type HuntFact } from './hunt'
@@ -265,8 +266,9 @@ export function placeScreen(id: PlaceId): Screen {
     pinRoot,
     hunting && camera.root,
     globe.hasClouds && radarButton,
+    place.hasDoor && el('button', { class: 'radar secret-door', onclick: () => go({ name: 'secretRoom' }) }, icon('piece'), 'Secret door'),
     el('button', { class: 'round top-left', label: 'Back to the map', onclick: () => go({ name: 'map', around: clusterOf(id) }) }, icon('back')),
-    el('div', { class: 'heading' }, el('h1', {}, place.name), progress),
+    el('div', { class: 'heading' }, place.madeUp && badge('madeUp'), el('h1', {}, place.name), progress),
     card.root,
     // With moons, there are two buttons from the start.
     el('div', { class: done || hasMoons ? 'corner done' : 'corner' }, ...nextButtons()),

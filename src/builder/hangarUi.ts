@@ -3,6 +3,7 @@ import { places, type RocketGoal, type Sight } from '../content/places'
 import { el, icon, star } from '../core/dom'
 import { followPress } from '../core/engine'
 import { go } from '../core/router'
+import { isMystery } from '../travel/bodies'
 import { lacking } from './advice'
 import { fly, rangeOf, type Design, type Goal, type PartKind } from './rules'
 import { openSlot } from './snapping'
@@ -172,7 +173,7 @@ function partButton(kind: PartKind, actions: Actions): HTMLButtonElement {
 function rangeMeter(target: RocketGoal, fill: HTMLElement): HTMLElement {
   const top = topOfMeter(places[target])
   const marks = placesToShow(target, top).map(({ id, name, need }) => {
-    const mark = el('div', { class: `range-mark ${id === target ? 'goal' : ''}` }, name)
+    const mark = el('div', { class: `range-mark ${id === target ? 'goal' : ''}` }, isMystery(id) ? '???' : name)
     mark.style.bottom = `${(need / top) * 100}%`
     return mark
   })

@@ -2,7 +2,7 @@
 
 A browser-based 3D space game for a curious 6-year-old who loves Lego, Minecraft, explosions and space facts.
 
-Status: every world from Mercury to Pluto has a place to visit, and so do the Moon, Vesta, Ceres and fifteen moons of other planets, all in the final look. Next: watch him play, then decide what to build.
+Status: every world from Mercury to Pluto has a place to visit, and so do the Moon, Vesta, Ceres and fifteen moons of other planets, all in the final look. Past Pluto are the made-up ruins, where the solar system ends. Next: watch him play, then decide what to build.
 
 ## Principles
 
@@ -29,19 +29,31 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets | Star map, alien friends | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets | Not decided yet | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
-The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction. The alien who narrates made-up things is met there. Not built yet.
+The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
+
+### The ruins
+
+The last place in the solar system, and the only one that is made up (`madeUp` in `src/content/ruins.ts`). It is a small icy world in the real Kuiper Belt.
+
+- **No aliens.** Somebody was there once, and that is all he finds out. He never meets, sees or hears them, and nothing shows what they looked like.
+- **Only one thing is left: the giant gate.** It stands on the globe, and in the puzzle. The first version also had a giant curl, a frozen garden, staircases, lamps and a table, and that was too much. More things only make the gate less special.
+- **No photo mission**, the only place without one, because there is nothing else to find. There are three spots to tap: the gate, and two true things about the Kuiper Belt.
+- **Never mixed up with real things:** Heart says once, when he arrives, that we made it up, and one pink "Made up" badge stays above the name. Nothing else there repeats it. The two true spots have the green badge and a source.
+- **The prize** is the warp drive, for folding space until the giant gate wakes up (see the mini-games). The gate opens for a few seconds, and he sees stars that nobody knows. Then it closes again. That hints at other stars, but promises nothing, because he cannot go there yet. Heart says that scientists only have an idea like it [on paper](https://ntrs.nasa.gov/citations/20110015936). From then on the gate glows, on the map too.
+- **The secret room** (`src/places/secretRoom.ts`, from a button on the ruins' own screen) is only for fun, and nothing else depends on it. Its round door is as big as the star map, because the star map is the key: with all 15 pieces it rolls away. With fewer, he sees which ones are missing. Inside is an old model of Earth with [all the land in one piece](https://www.usgs.gov/faqs/what-was-pangea-0), as it was [when the first dinosaurs lived](https://pubs.usgs.gov/gip/dinosaurs/where.html), and little dinosaurs around it. The land has the green badge, and Heart says that this part is true. About the dinosaur toys Heart only wonders whether somebody came to Earth before there were people.
+- **On the maps:** it is "???" until he has been there, and only shows up once his dish has heard it (`secret` in the place file). It is never on the real map.
 
 ### The alien star map
 
-This is the reason to visit every moon. Each of the 15 moons of Jupiter, Saturn, Uranus and Neptune hides one strange metal piece, which he finds when he wins the puzzle there (`src/travel/pieces.ts`). They are the only made-up things before the ruins, so each one has the pink "Made up" badge, and Heart says it.
+This is the reason to visit every moon. Each of the 15 moons of Jupiter, Saturn, Uranus and Neptune hides one strange metal piece, which he finds when he wins the puzzle there (`src/travel/pieces.ts`). They are the only made-up things before the ruins, so Heart says it with the first piece, and never again.
 
 - **The prize:** first he sees the true story of what he dug up, and then "Wait, what's that?" shows the piece. Europa, Ganymede and Triton also give a tool that he can use. On the other moons the piece is the only prize, so `rewardName` is left out. `reward` still says that he won, so moons he finished before there were pieces count too.
-- **The map** (`src/travel/starMap.ts`, from a button on the easy map): the pieces from one planet lie on one line. An empty spot tells him which moon to visit. With any 12 pieces he can see where the four lines meet, and he taps that spot. All 15 will open something extra in the ruins.
+- **The map** (`src/travel/starMap.ts`, from a button on the easy map): the pieces from one planet lie on one line. An empty spot tells him which moon to visit. With any 12 pieces he can see where the four lines meet, and he taps that spot. All 15 open the secret room in the ruins, and then the star map says so.
 - **Real:** both Voyagers carry [a map with lines to 14 spinning stars](https://science.nasa.gov/mission/voyager/frequently-asked-questions/) that shows where our Sun is.
-- **The signal:** once he has found the spot and has Pluto's giant dish, it hears a beep, and a locked "???" appears past Pluto on the easy map. It is in the [Kuiper Belt](https://science.nasa.gov/solar-system/kuiper-belt/facts/), which his rocket can reach. The Oort cloud is much too far: Voyager 1 needs about 300 more years to get there. It is not on the real map, because it is made up.
+- **The signal:** once he has found the spot and has Pluto's giant dish, it hears a beep, and "???" appears past Pluto on the easy map, and he can fly there. It is in the [Kuiper Belt](https://science.nasa.gov/solar-system/kuiper-belt/facts/), which his rocket can reach. The Oort cloud is much too far: Voyager 1 needs about 300 more years to get there. It is not on the real map, because it is made up.
 
 The way splits in two after the Moon, and he can switch between the halves whenever he likes. The map names every place he can go next. Both halves are needed for Jupiter:
 
@@ -113,6 +125,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 | Uranus | It is too dark for solar wings, so take the nuclear battery, and use both ion engines |
 | Neptune | The light sail goes last, because it flies farther when the rocket is light |
 | Pluto | The fusion engine makes its own power, so the battery and the ion engine can stay home |
+| Ruins | Everything at once: the best fuel, two fusion engines one after the other, and the light sail last. Of all the rockets in the tray, only three get there |
 
 - Every tray has one oxygen tank for each fuel tank. An odd one out looks like a mistake.
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, all those tanks, or a piece he did not need.
@@ -152,6 +165,7 @@ Every fact in a photo mission has a real picture, and so do other facts where on
 - Only official pictures (NASA, ESA, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
 - `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
 - `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
+- Made-up things never have a photo, and a test checks that.
 - Some facts cannot be photographed, such as a hidden ocean. If a photo mission fact has no good picture, leave `photo` out and add the fact to `MISSING` in `src/places/photos.test.ts`, with the reason.
 - A world's photos load when he gets there, not when the game starts.
 
@@ -163,7 +177,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle and the flyby have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby and folding space have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -261,6 +275,7 @@ For every star:
 | Diamond wheel | Uranus | The whole planet lies on its side, and scientists think it could rain diamonds deep inside |
 | Be a detective | Neptune | People found Neptune by working out what was tugging on Uranus |
 | Flyby | Pluto | New Horizons was too fast to stop, so people planned every picture long before |
+| Fold space | Ruins | Made up. [Physicists have written about it](https://ntrs.nasa.gov/citations/20110015936), but nobody knows how to build it |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -462,6 +477,28 @@ How often pretend players finish a whole run without ever losing a flight (60 bo
 
 Test it with two pretend players: one that follows the clues should always be able to win, and one that taps at random should usually lose.
 
+**Folding space** (`fold` in the place file) is about seeing a mirror image in his head. A sheet of space hangs in the giant gate. He folds it along its lines, as often as the counter says, until all the stars of one color lie on top of each other. The smaller part always flips onto the bigger one, so there is only one thing to choose: the line.
+
+- **Looking is free.** When he taps a line, the smaller part lifts a little, dots lead from everything on it to where it would land, and rings show what would touch: green for stars that meet, red for trouble. Only the Fold! button folds. Mirror images are hard at six, so the game does that part for him, and he has to find the right order.
+- He has three tries for a sheet. A try is gone when the folds run out, when something goes wrong, or when he unfolds the sheet to start over, so pressing everything does not work.
+- After three tries he sees a way that works, and gets a new sheet. In a long run, he also goes back one. Each loss brings more help: the first line glows on his last try, after the next loss on the last two, and then right away.
+- Every finished sheet lights more lamps on the gate.
+- The levels:
+  - One star, three sheets: two folds, two on a bigger sheet, and then three.
+  - Two stars, five sheets: also black holes, which swallow any star they touch. The first sheet needs two folds, and the others three.
+  - Three stars, seven sheets, all with three folds: also blue stars, and still black holes. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
+
+A sheet is made backwards, from folds that work, so it can always be solved (`src/minigames/foldDeal.ts`). It never works with fewer folds than he has, and every sheet with black holes has at least one that closes a way. `tricky` says how many of the first folds that look best can still end well.
+
+**No sheet can be solved by folding in only one direction.** The first version had many like that, and two quick folds the same way were too easy. Sideways folds never change a row, and folds up or down never change a column, so stars that belong together have to be apart in both. That also means that the order of the two directions never matters. With one fold each way, the answer is always halfway between the stars, once sideways and once up or down. So most sheets need three folds: two in one direction, which have to be planned, and one in the other. The three with only two folds are there to learn on: the first two for one star, and the first one with black holes.
+
+| Pretend player, a whole run without losing a sheet | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks to the end | 100% | 100% | 100% |
+| Tries out every line, but only ever looks one fold ahead | 7% | 1% | 0.6% |
+| The same, but always folds halfway between two stars when he can | 55% | 16% | 3% |
+| Presses anything | 0.03% | 0% | 0% |
+
 ### Two maps
 
 - **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own. While he still has to win Jupiter's prize, Jupiter bounces up close too, and tapping it there leads straight back to it.
@@ -476,14 +513,14 @@ The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling
 |---|---|---|
 | **We know** | Green check | Just says it |
 | **Scientists think** | Yellow question mark | Starts with "Scientists think..." |
-| **Made up** (the star map, and from the ruins onward) | Pink star | Goofy alien, and starts with "This one is made up!" |
+| **Made up** (the star map, and from the ruins onward) | Pink star, once for the whole place | Heart says it once, when it is new |
 
 Never rely on color alone: the icon, the word and what is said all differ.
 
 **Where each one belongs:**
 
 - **Solar system:** real things only, except the pieces of the star map. There is plenty that is amazing and true. Guesses are welcome when scientists make them too, but must sound like guesses: "scientists think there *could be* life under Europa's ice."
-- **Alien ruins, in the Kuiper Belt:** the first made-up place in the game.
+- **The ruins, in the Kuiper Belt:** the first made-up place in the game. The belt itself is real, and what we say about it has a source.
 - **Other stars:** say what we really know first, then invent something wild that still fits the science. A planet locked to one side of its star could have creatures living in the sunset ring. No Moon cheese.
 
 Exoplanets need care. We often know a planet's size, year length and rough temperature, but not its appearance. The planet gets **We know** facts, and its scenery is labeled **Made up**.
@@ -503,7 +540,7 @@ All shapes are built in code. Generated images are only for flat things: charact
 ## Voice and sound
 
 - **Heart** (Kokoro `af_heart`, its best-graded voice) says everything. Emma and George were tried first and had odd quirks.
-- **The alien** is Heart, pitched up. It is not heard until the ruins.
+- There is no alien voice.
 - Lines are recorded ahead of time and shipped as files, so the game costs nothing to play and works offline. `npm run voices` records whatever is new or changed. The browser's own voice fills in for anything missing.
 - To use Dad's voice for a line, replace its file in `src/narration/voice/`. The tool leaves it alone until that line's text changes.
 

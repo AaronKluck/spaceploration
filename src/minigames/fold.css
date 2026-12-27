@@ -1,0 +1,87 @@
+/* Folding space. The frame is the same as for the mirrors. */
+
+.fold-count,
+.try-count {
+  display: flex;
+  gap: 6px;
+  padding: 8px 16px 10px;
+}
+
+.fold-count svg {
+  width: 42px;
+  height: 42px;
+  stroke: #2a2356;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.fold-count .sheet {
+  fill: #7a66e8;
+}
+
+.fold-count .flap {
+  fill: #c0b2ff;
+}
+
+.try-count svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: #1a8fb0;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.try-count.low svg:not(.used) {
+  stroke: #d0220f;
+}
+
+.fold-tools .unfold {
+  font-size: 20px;
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .fold-count svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .try-count svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .fold-tools .big {
+    min-height: 48px;
+    padding-block: 6px 9px;
+  }
+}
+
+/* A phone held upright: three low rows, so that the sheet can be as wide as the screen. */
+@media (max-aspect-ratio: 1/1) {
+  .fold-tools {
+    bottom: 16px;
+    gap: 9px 12px;
+  }
+
+  .fold-count svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .try-count svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .fold-tools .big {
+    width: 100%;
+    min-height: 50px;
+    padding-block: 7px 10px;
+  }
+
+  .fold-tools .go {
+    grid-column: 1 / -1;
+  }
+}

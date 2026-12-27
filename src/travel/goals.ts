@@ -1,13 +1,21 @@
 /** Where he can go, and where to go next. No 3D in here, so it can be tested on its own. */
 import type { PartKind } from '../builder/rules'
 import { FUEL_STOP, SLINGSHOT, type Sight } from '../content/place'
-import { clusterOf, places, type Cluster, type PlaceId } from '../content/places'
+import { clusterOf, isMoon, places, type Cluster, type PlaceId } from '../content/places'
 import { save } from '../save/save'
+import { hearsRuins } from './pieces'
 
 export const isPlace = (id: string): id is PlaceId => id in places
 
+/**
+ * The real map only shows true things. Moons are left out too, because they are too close to their planets. Ours shows up
+ * when he zooms in on Earth.
+ */
+export const isOnRealMap = (id: PlaceId): boolean => !isMoon(id) && !(places[id] as Sight).madeUp
+
 export function canVisit(id: PlaceId): boolean {
-  const { moonOf }: Sight = places[id]
+  const { moonOf, secret }: Sight = places[id]
+  if (secret && !hearsRuins()) return false
   return !missing(id).length && (!moonOf || save.visited.includes(moonOf))
 }
 

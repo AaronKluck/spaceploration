@@ -34,10 +34,11 @@ export type PlaceId =
   | 'neptune'
   | 'triton'
   | 'pluto'
+  | 'ruins'
 
 /**
  * In the solar system, everything is real. Guesses must sound like guesses ("there could be...").
- * Made-up things start at the alien ruins, past the edge of what we know.
+ * The alien ruins are the one made-up place: see `madeUp` below.
  */
 export interface Fact {
   id: string
@@ -90,6 +91,10 @@ export interface Sight extends Goal {
   name: string
   /** Everything he must earn before the map lets him go. */
   requires?: PartKind[]
+  /** Nobody ever found this place, because we made it up. Only its facts may be made up, and a badge says so all the time. */
+  madeUp?: boolean
+  /** The map only shows it once his giant dish has heard it. */
+  secret?: boolean
   /** Worth a visit, but not on the way to anywhere. The map never sends him here. */
   sideTrip?: boolean
   /** For a moon: its planet. He goes there first, and then hops over without building another rocket. */
@@ -102,6 +107,8 @@ export interface Sight extends Goal {
   facts: Fact[]
   /** How he earns the prize here. */
   puzzle?: Puzzle
+  /** A door here opens only with every piece of the star map. */
+  hasDoor?: boolean
 }
 
 /** What every puzzle has: a prize at the end, and the story of how he gets it. */
@@ -145,6 +152,28 @@ export interface Crater {
   stuck?: number
   /** Half window, half mirror: they split the light into two beams, and each beam has its own ice. */
   halves?: number
+}
+
+/** Fold a sheet of space until all the stars of one color meet, without letting a black hole touch one. */
+export interface FoldRules extends Prize {
+  kind: 'fold'
+  /** One map after another, for every star. */
+  levels: SpaceMap[][]
+}
+
+/** A sheet of space, `size` squares wide and tall. */
+export interface SpaceMap {
+  size: number
+  /** He needs them all, and always both sideways and up or down. */
+  folds: 2 | 3
+  /** Stars that have to meet. */
+  gold: number
+  /** Stars that have to meet somewhere else, because they must never touch the gold ones. */
+  blue?: number
+  /** Black holes. They must never touch a star. */
+  holes?: number
+  /** Of the first folds that look best right now, at most this many can still end well. From 0 to 1. The lower, the more he has to plan. */
+  tricky?: number
 }
 
 /** Throw a probe past the planet, so that its gravity bends the path. For big planets made of gas. */
@@ -302,7 +331,7 @@ export interface Flyby {
 }
 
 /** Every kind of puzzle. Each has a screen in src/minigames/puzzles.ts and button words in src/content/puzzleWords.ts. */
-export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules | TugRules | FlybyRules
+export type Puzzle = DigRules | MirrorRules | SlingshotRules | RoverRules | BalloonRules | RingRules | RollRules | TugRules | FlybyRules | FoldRules
 
 /** A place with ground to stand on. */
 export interface Place extends Sight {
@@ -382,5 +411,8 @@ export const COLD_CAMERA = 'coldCamera' as string as PartKind
 
 /** Earned at Pluto. It is not a rocket part: it stands on Earth, and lets him hear robots that are farther away than Pluto. */
 export const BIG_DISH = 'bigDish' as string as PartKind
+
+/** Earned at the ruins. Made up: it will take him to other stars. It is not in any tray. */
+export const WARP_DRIVE = 'warpDrive' as string as PartKind
 
 export const ICE: Treasure = { name: 'ice', color: '#8fe6f2', glow: '#1a8fb0', clue: '#9fe4f7' }

@@ -4,13 +4,32 @@ import { places, type PlaceId, type Sight } from '../../src/content/places'
 import { el } from '../../src/core/dom'
 import { go } from '../../src/core/router'
 import { freshProgress, parseProgress, save, store } from '../../src/save/save'
-import { MOONS } from '../../src/travel/pieces'
+import { CROSSING_FOUND, MOONS } from '../../src/travel/pieces'
+import { STAR_MAP_SEEN } from '../../src/travel/starMap'
 
-/** Three ways to start, so that far-away parts can be tried without playing for hours. Each keeps its own saved game. */
-const WAYS = [
+interface Way {
+  /** Ends the name of its saved game. */
+  key: string
+  name: string
+  about: string
+  /** How many pieces of the star map he has. */
+  pieces: number
+  /** What he knows already. */
+  told?: string[]
+  /** Starts at the ruins, instead of on the title screen. */
+  isThere?: boolean
+}
+
+/** He has found where the lines cross, so his dish hears the ruins. */
+const HEARD = [STAR_MAP_SEEN, CROSSING_FOUND]
+
+/** Some ways to start, so that far-away parts can be tried without playing for hours. Each keeps its own saved game. */
+const WAYS: Way[] = [
   { key: '', name: 'Play from the start', about: 'The real game. It remembers where you are.', pieces: 0 },
   { key: '.open', name: 'All worlds open', about: 'Every planet reached, and 11 pieces of the star map.', pieces: 11 },
   { key: '.map', name: 'Star map ready', about: 'The same, with 12 pieces. Tap “Star map”!', pieces: 12 },
+  { key: '.ruins', name: 'Fly to the ruins', about: 'New! Something beeps past Pluto. Tap “???” on the map.', pieces: 12, told: HEARD },
+  { key: '.door', name: 'Inside the ruins', about: 'New! Already there, with all 15 pieces for the secret door.', pieces: 15, told: HEARD, isThere: true },
 ]
 
 /** On a phone there is no other way to see what went wrong. */
@@ -25,12 +44,15 @@ addEventListener('unhandledrejection', (e) => report(e.reason))
 const ids = Object.keys(places) as PlaceId[]
 const prize = (id: PlaceId) => (places[id] as Sight).puzzle!.reward
 
-function ahead(pieces: number) {
-  const done = ids.filter((id) => !MOONS.includes(id) || MOONS.indexOf(id) < pieces)
-  return { ...freshProgress(), visited: ids, earned: done.map(prize) }
+/** The ruins stay a secret, unless he starts there. The puzzle there is always still to do. */
+function ahead({ pieces, told = [], isThere }: Way) {
+  const been = ids.filter((id) => isThere || !(places[id] as Sight).secret)
+  const done = ids.filter((id) => !(places[id] as Sight).secret && (!MOONS.includes(id) || MOONS.indexOf(id) < pieces))
+  return { ...freshProgress(), visited: been, earned: done.map(prize), told }
 }
 
-function start({ key, pieces }: (typeof WAYS)[number]): void {
+function start(way: Way): void {
+  const { key, pieces, isThere } = way
   const name = `spaceploration.v1${key}`
   ;(globalThis as { saveKey?: string }).saveKey = name
   let text: string | null = null
@@ -39,10 +61,10 @@ function start({ key, pieces }: (typeof WAYS)[number]): void {
   } catch {
     // It still works, but forgets.
   }
-  Object.assign(save, text || !pieces ? parseProgress(text) : ahead(pieces))
+  Object.assign(save, text || !pieces ? parseProgress(text) : ahead(way))
   store()
   menu.remove()
-  go({ name: 'title' })
+  go(isThere ? { name: 'place', id: 'ruins' } : { name: 'title' })
 }
 
 const menu = el(

@@ -53,6 +53,12 @@ export const missions: Record<RocketGoal, Mission> = {
     answer: rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'fusionEngine', 'separator', 'lightSail', 'cabin']),
     idea: idea('pluto', 'The fusion engine makes its own power, even in the dark! So which heavy things can stay home? And save the light sail for last.'),
   },
+  // Only the very best gets there. Mars fuel falls just short without boosters, and so does a sail that is not on top.
+  ruins: {
+    tray: { engine: 2, marsFuel: 1, iceFuel: 1, oxygen: 2, separator: 3, lightSail: 1, fusionEngine: 2, booster: 2, fins: 1, cabin: 1 },
+    answer: rocket(['engine', 'iceFuel', 'oxygen', 'separator', 'fusionEngine', 'separator', 'fusionEngine', 'separator', 'lightSail', 'cabin']),
+    idea: idea('ruins', 'This time we need the best of everything! Ice fuel first, then one fusion engine after the other. And the light sail goes last!'),
+  },
   venus: {
     tray: { engine: 2, fuel: 1, iceFuel: 2, oxygen: 3, booster: 2, fins: 1, cabin: 1 },
     answer: rocket(['engine', 'iceFuel', 'oxygen', 'iceFuel', 'oxygen', 'cabin']),

@@ -1,14 +1,16 @@
 import { Group, Object3D, Vector3 } from 'three'
-import { isMoon, places, type PlaceId } from '../content/places'
+import { places, type PlaceId } from '../content/places'
 import type { Line } from '../narration/narrator'
+import { save } from '../save/save'
 import { paint, solid } from '../world/paint'
 import { isPrepared, planet } from '../world/planets'
 import { plutoMoonAt } from '../world/pluto/moons'
 import { HEART } from '../world/pluto/pluto'
 import { boulder } from '../world/terrain'
+import { isOnRealMap, isPlace } from './goals'
 import { latLon } from '../world/worlds'
 
-export type BodyId = 'sun' | 'earth' | 'belt' | 'ruins' | PlaceId
+export type BodyId = 'sun' | 'earth' | 'belt' | PlaceId
 
 /** One astronomical unit (Earth to the Sun) in the real view. Everything there is true to scale. */
 export const AU = 8
@@ -32,8 +34,6 @@ export const EARTH_REAL = new Vector3(SUN_X + AU, 0, 0)
 export interface Body {
   id: BodyId
   name: string
-  /** Not built yet: shown as a dark shape. */
-  secret: boolean
   easy: Vector3
   easySize: number
   real: Vector3
@@ -51,8 +51,6 @@ export const fromSun = (au: number, angle = 0): Vector3 =>
 /** The far planets are all near the middle of the picture, so that he can slide straight out to them. */
 const JUPITER_REAL = fromSun(JUPITER_AU, 0.08)
 
-const isMoonOfAPlanet = (id: BodyId): boolean => id in places && isMoon(id as PlaceId)
-
 const SATURN_REAL = fromSun(SATURN_AU, -0.05)
 const URANUS_REAL = fromSun(URANUS_AU, 0.02)
 const NEPTUNE_REAL = fromSun(NEPTUNE_AU, -0.012)
@@ -62,37 +60,37 @@ const besideJupiter = (km: number): Vector3 => beside(JUPITER_REAL, km)
 const besideUranus = (km: number): Vector3 => beside(URANUS_REAL, km)
 
 export const BODIES: Body[] = [
-  { id: 'sun', name: 'Sun', secret: false, easy: new Vector3(-9.6, 0.2, -1), easySize: 3.4, real: fromSun(0), realSize: real(696_000), turn: 0, spin: 0.02 },
-  { id: 'earth', name: 'Earth', secret: false, easy: new Vector3(-2.7, -0.5, 0), easySize: 1.3, real: EARTH_REAL, realSize: real(6371), turn: 0.1, spin: 0.1 },
-  { id: 'moon', name: places.moon.name, secret: false, easy: new Vector3(0.1, 1.5, 0.3), easySize: 0.55, real: EARTH_REAL.clone().setX(EARTH_REAL.x + MOON_DISTANCE), realSize: real(1737), turn: -Math.PI / 2, spin: 0 },
-  { id: 'mars', name: places.mars.name, secret: false, easy: new Vector3(2.7, -0.7, 0.2), easySize: 0.9, real: fromSun(MARS_AU, 0.4), realSize: real(3390), turn: -0.4, spin: 0.1 },
-  { id: 'belt', name: 'Asteroid Belt', secret: false, easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.9, real: fromSun(2.6, 0.45), realSize: real(470), turn: 0, spin: 0.04 },
-  { id: 'vesta', name: places.vesta.name, secret: false, easy: new Vector3(4.6, 1.1, 0.2), easySize: 0.48, real: fromSun(2.36, -0.35), realSize: real(263), turn: 1.6, spin: 0.1 },
-  { id: 'ceres', name: places.ceres.name, secret: false, easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.55, real: fromSun(2.77, 0.18), realSize: real(470), turn: 0.2, spin: 0.1 },
-  { id: 'venus', name: places.venus.name, secret: false, easy: new Vector3(-4.9, -2.1, 0.2), easySize: 0.75, real: fromSun(VENUS_AU, -1), realSize: real(6052), turn: 0.6, spin: -0.1 },
-  { id: 'mercury', name: places.mercury.name, secret: false, easy: new Vector3(-4.6, 2.2, 0.2), easySize: 0.6, real: fromSun(MERCURY_AU, 2.9), realSize: real(2440), turn: 0.6, spin: 0.05 },
-  { id: 'jupiter', name: places.jupiter.name, secret: false, easy: new Vector3(9, 4, -3), easySize: 1.75, real: JUPITER_REAL, realSize: real(69_911), turn: -0.5, spin: 0.1 },
-  { id: 'europa', name: places.europa.name, secret: false, easy: new Vector3(6.4, 4.8, -1.6), easySize: 0.42, real: besideJupiter(671_000), realSize: real(1561), turn: -0.3, spin: 0 },
-  { id: 'io', name: places.io.name, secret: false, easy: new Vector3(6.5, 2.7, -1.6), easySize: 0.47, real: besideJupiter(421_800), realSize: real(1822), turn: 2.4, spin: 0 },
-  { id: 'ganymede', name: places.ganymede.name, secret: false, easy: new Vector3(11.5, 5, -1.6), easySize: 0.66, real: besideJupiter(1_070_400), realSize: real(2631), turn: -1.1, spin: 0 },
-  { id: 'callisto', name: places.callisto.name, secret: false, easy: new Vector3(11.6, 2.6, -1.6), easySize: 0.6, real: besideJupiter(1_882_700), realSize: real(2410), turn: -0.6, spin: 0 },
-  { id: 'saturn', name: places.saturn.name, secret: false, easy: new Vector3(13.1, 1.4, -5), easySize: 1.05, real: SATURN_REAL, realSize: real(58_232), turn: 0, spin: 0.1 },
-  { id: 'titan', name: places.titan.name, secret: false, easy: new Vector3(10, -0.2, -3.6), easySize: 0.62, real: beside(SATURN_REAL, 1_221_870), realSize: real(2575), turn: 0.6, spin: 0 },
-  { id: 'enceladus', name: places.enceladus.name, secret: false, easy: new Vector3(16.2, 0.5, -3.6), easySize: 0.4, real: beside(SATURN_REAL, 238_020), realSize: real(252), turn: 0.4, spin: 0 },
-  { id: 'mimas', name: places.mimas.name, secret: false, easy: new Vector3(9.9, 2.8, -3.6), easySize: 0.36, real: beside(SATURN_REAL, 185_540), realSize: real(198), turn: 0.5, spin: 0 },
-  { id: 'iapetus', name: places.iapetus.name, secret: false, easy: new Vector3(16, 2.7, -3.6), easySize: 0.5, real: beside(SATURN_REAL, 3_561_000), realSize: real(735), turn: 1.6, spin: 0 },
-  { id: 'hyperion', name: places.hyperion.name, secret: false, easy: new Vector3(13.2, -1.1, -3.6), easySize: 0.42, real: beside(SATURN_REAL, 1_500_000), realSize: real(135), turn: 0.4, spin: 0.3 },
-  { id: 'uranus', name: places.uranus.name, secret: false, easy: new Vector3(9.7, -0.6, -3), easySize: 0.8, real: URANUS_REAL, realSize: real(25_362), turn: 1.9, spin: 0.06 },
-  { id: 'miranda', name: places.miranda.name, secret: false, easy: new Vector3(7.88, -1.41, -2.02), easySize: 0.28, real: besideUranus(129_846), realSize: real(236), turn: -2.2, spin: 0 },
-  { id: 'ariel', name: places.ariel.name, secret: false, easy: new Vector3(7.88, 0.06, -2.02), easySize: 0.32, real: besideUranus(190_929), realSize: real(579), turn: -1.2, spin: 0 },
-  { id: 'umbriel', name: places.umbriel.name, secret: false, easy: new Vector3(11.17, 0.24, -2.02), easySize: 0.32, real: besideUranus(265_986), realSize: real(585), turn: 0, spin: 0 },
-  { id: 'titania', name: places.titania.name, secret: false, easy: new Vector3(11.76, -0.67, -2.02), easySize: 0.42, real: besideUranus(436_298), realSize: real(788), turn: -0.9, spin: 0 },
-  { id: 'oberon', name: places.oberon.name, secret: false, easy: new Vector3(11.17, -1.62, -2.02), easySize: 0.39, real: besideUranus(583_511), realSize: real(761), turn: -2.2, spin: 0 },
-  { id: 'neptune', name: places.neptune.name, secret: false, easy: new Vector3(12.7, -3, -3), easySize: 0.82, real: NEPTUNE_REAL, realSize: real(24_622), turn: 1.1, spin: 0.08 },
-  { id: 'triton', name: places.triton.name, secret: false, easy: new Vector3(14.6, -2.3, -2), easySize: 0.42, real: beside(NEPTUNE_REAL, 354_800), realSize: real(1353), turn: -1.6, spin: 0 },
-  { id: 'pluto', name: places.pluto.name, secret: false, easy: new Vector3(7.6, -4.7, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
+  { id: 'sun', name: 'Sun', easy: new Vector3(-9.6, 0.2, -1), easySize: 3.4, real: fromSun(0), realSize: real(696_000), turn: 0, spin: 0.02 },
+  { id: 'earth', name: 'Earth', easy: new Vector3(-2.7, -0.5, 0), easySize: 1.3, real: EARTH_REAL, realSize: real(6371), turn: 0.1, spin: 0.1 },
+  { id: 'moon', name: places.moon.name, easy: new Vector3(0.1, 1.5, 0.3), easySize: 0.55, real: EARTH_REAL.clone().setX(EARTH_REAL.x + MOON_DISTANCE), realSize: real(1737), turn: -Math.PI / 2, spin: 0 },
+  { id: 'mars', name: places.mars.name, easy: new Vector3(2.7, -0.7, 0.2), easySize: 0.9, real: fromSun(MARS_AU, 0.4), realSize: real(3390), turn: -0.4, spin: 0.1 },
+  { id: 'belt', name: 'Asteroid Belt', easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.9, real: fromSun(2.6, 0.45), realSize: real(470), turn: 0, spin: 0.04 },
+  { id: 'vesta', name: places.vesta.name, easy: new Vector3(4.6, 1.1, 0.2), easySize: 0.48, real: fromSun(2.36, -0.35), realSize: real(263), turn: 1.6, spin: 0.1 },
+  { id: 'ceres', name: places.ceres.name, easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.55, real: fromSun(2.77, 0.18), realSize: real(470), turn: 0.2, spin: 0.1 },
+  { id: 'venus', name: places.venus.name, easy: new Vector3(-4.9, -2.1, 0.2), easySize: 0.75, real: fromSun(VENUS_AU, -1), realSize: real(6052), turn: 0.6, spin: -0.1 },
+  { id: 'mercury', name: places.mercury.name, easy: new Vector3(-4.6, 2.2, 0.2), easySize: 0.6, real: fromSun(MERCURY_AU, 2.9), realSize: real(2440), turn: 0.6, spin: 0.05 },
+  { id: 'jupiter', name: places.jupiter.name, easy: new Vector3(9, 4, -3), easySize: 1.75, real: JUPITER_REAL, realSize: real(69_911), turn: -0.5, spin: 0.1 },
+  { id: 'europa', name: places.europa.name, easy: new Vector3(6.4, 4.8, -1.6), easySize: 0.42, real: besideJupiter(671_000), realSize: real(1561), turn: -0.3, spin: 0 },
+  { id: 'io', name: places.io.name, easy: new Vector3(6.5, 2.7, -1.6), easySize: 0.47, real: besideJupiter(421_800), realSize: real(1822), turn: 2.4, spin: 0 },
+  { id: 'ganymede', name: places.ganymede.name, easy: new Vector3(11.5, 5, -1.6), easySize: 0.66, real: besideJupiter(1_070_400), realSize: real(2631), turn: -1.1, spin: 0 },
+  { id: 'callisto', name: places.callisto.name, easy: new Vector3(11.6, 2.6, -1.6), easySize: 0.6, real: besideJupiter(1_882_700), realSize: real(2410), turn: -0.6, spin: 0 },
+  { id: 'saturn', name: places.saturn.name, easy: new Vector3(13.1, 1.4, -5), easySize: 1.05, real: SATURN_REAL, realSize: real(58_232), turn: 0, spin: 0.1 },
+  { id: 'titan', name: places.titan.name, easy: new Vector3(10, -0.2, -3.6), easySize: 0.62, real: beside(SATURN_REAL, 1_221_870), realSize: real(2575), turn: 0.6, spin: 0 },
+  { id: 'enceladus', name: places.enceladus.name, easy: new Vector3(16.2, 0.5, -3.6), easySize: 0.4, real: beside(SATURN_REAL, 238_020), realSize: real(252), turn: 0.4, spin: 0 },
+  { id: 'mimas', name: places.mimas.name, easy: new Vector3(9.9, 2.8, -3.6), easySize: 0.36, real: beside(SATURN_REAL, 185_540), realSize: real(198), turn: 0.5, spin: 0 },
+  { id: 'iapetus', name: places.iapetus.name, easy: new Vector3(16, 2.7, -3.6), easySize: 0.5, real: beside(SATURN_REAL, 3_561_000), realSize: real(735), turn: 1.6, spin: 0 },
+  { id: 'hyperion', name: places.hyperion.name, easy: new Vector3(13.2, -1.1, -3.6), easySize: 0.42, real: beside(SATURN_REAL, 1_500_000), realSize: real(135), turn: 0.4, spin: 0.3 },
+  { id: 'uranus', name: places.uranus.name, easy: new Vector3(9.7, -0.6, -3), easySize: 0.8, real: URANUS_REAL, realSize: real(25_362), turn: 1.9, spin: 0.06 },
+  { id: 'miranda', name: places.miranda.name, easy: new Vector3(7.88, -1.41, -2.02), easySize: 0.28, real: besideUranus(129_846), realSize: real(236), turn: -2.2, spin: 0 },
+  { id: 'ariel', name: places.ariel.name, easy: new Vector3(7.88, 0.06, -2.02), easySize: 0.32, real: besideUranus(190_929), realSize: real(579), turn: -1.2, spin: 0 },
+  { id: 'umbriel', name: places.umbriel.name, easy: new Vector3(11.17, 0.24, -2.02), easySize: 0.32, real: besideUranus(265_986), realSize: real(585), turn: 0, spin: 0 },
+  { id: 'titania', name: places.titania.name, easy: new Vector3(11.76, -0.67, -2.02), easySize: 0.42, real: besideUranus(436_298), realSize: real(788), turn: -0.9, spin: 0 },
+  { id: 'oberon', name: places.oberon.name, easy: new Vector3(11.17, -1.62, -2.02), easySize: 0.39, real: besideUranus(583_511), realSize: real(761), turn: -2.2, spin: 0 },
+  { id: 'neptune', name: places.neptune.name, easy: new Vector3(12.7, -3, -3), easySize: 0.82, real: NEPTUNE_REAL, realSize: real(24_622), turn: 1.1, spin: 0.08 },
+  { id: 'triton', name: places.triton.name, easy: new Vector3(14.6, -2.3, -2), easySize: 0.42, real: beside(NEPTUNE_REAL, 354_800), realSize: real(1353), turn: -1.6, spin: 0 },
+  { id: 'pluto', name: places.pluto.name, easy: new Vector3(6.9, -4.55, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
   // Made up, so it is not on the real map. One of the icy worlds in the Kuiper Belt, with something on it.
-  { id: 'ruins', name: '???', secret: true, easy: new Vector3(12.5, -4.7, 0), easySize: 0.5, real: fromSun(45), realSize: real(20), turn: 0, spin: 0.15 },
+  { id: 'ruins', name: places.ruins.name, easy: new Vector3(9.2, -3.85, 0), easySize: 0.5, real: fromSun(45), realSize: real(20), turn: 0, spin: 0.15 },
 ]
 
 /** A world on the real map, and how long a real robot took to get there (or people, for the Moon). */
@@ -122,18 +120,20 @@ const TIMES: Partial<Record<BodyId, string>> = {
   pluto: '9 and a half years',
 }
 
-/** Moons are left out, because they are too close to their planets. Ours shows up when he zooms in on Earth. */
-export const REAL_WORLDS: RealWorld[] = BODIES.filter(({ id }) => id !== 'belt' && id !== 'ruins' && (id === 'moon' || !isMoonOfAPlanet(id))).map(
+export const REAL_WORLDS: RealWorld[] = BODIES.filter(({ id }) => id !== 'belt' && (!isPlace(id) || isOnRealMap(id))).map(
   ({ id, name, real }) => ({ id, name, time: TIMES[id], at: real }),
 )
 
+/** He has heard it, but nobody knows what it is until he has been there. */
+export const isMystery = (id: BodyId): boolean => id === 'ruins' && !save.visited.includes(id)
+
 /** True if its model shows up without a wait. */
-export const isQuick = (id: BodyId): boolean => id === 'belt' || id === 'ruins' || isPrepared(id)
+export const isQuick = (id: BodyId): boolean => id === 'belt' || isMystery(id) || isPrepared(id)
 
 /** The 3D model for a body, plus the part that spins. */
 export function bodyModel(id: BodyId): { group: Group; ball: Object3D } {
   if (id === 'belt') return clump()
-  if (id === 'ruins') return iceball()
+  if (isMystery(id)) return iceball()
   return id === 'pluto' ? withMoons(planet(id, true)) : planet(id, true)
 }
 

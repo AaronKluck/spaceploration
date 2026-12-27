@@ -22,6 +22,7 @@ import { neptune } from './neptune/neptune'
 import { triton } from './neptune/triton'
 import { charon } from './pluto/charon'
 import { pluto } from './pluto/pluto'
+import { ruins } from './kuiper/ruins'
 
 export { latLon } from './features'
 export type { Storm } from './features'
@@ -58,6 +59,8 @@ export interface World {
   plumes?: { lat: number; lon: number }[]
   /** Thick clouds hide the ground until radar looks through them. */
   veiled?: boolean
+  /** Somebody built a giant gate here, long ago. Only for the made-up ruins. */
+  gate?: boolean
 }
 
 export type WorldId =
@@ -90,6 +93,7 @@ export type WorldId =
   | 'triton'
   | 'pluto'
   | 'charon'
+  | 'ruins'
 
 // ---------- Sun ----------
 
@@ -572,6 +576,7 @@ export const worlds: Record<WorldId, World> = {
   triton,
   pluto,
   charon,
+  ruins,
 }
 
 /** The spot on a world of radius 1 at this latitude and longitude, on top of its bumps. */

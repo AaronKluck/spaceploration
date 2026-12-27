@@ -3,6 +3,7 @@ import type { Screen } from '../core/engine'
 import { balloonScreen } from './balloon'
 import { digScreen } from './dig'
 import { flybyScreen } from './flyby'
+import { foldScreen } from './fold'
 import { mirrorScreen } from './mirrors'
 import { nextStarAt } from './puzzleStars'
 import { ringScreen } from './ringCrash'
@@ -34,6 +35,8 @@ export function puzzleScreen(id: PlaceId, stars = nextStarAt(id)): Screen {
       return tugScreen(place, puzzle, stars)
     case 'flyby':
       return flybyScreen(withGround(id), puzzle, stars)
+    case 'fold':
+      return foldScreen(place, puzzle, stars)
     default:
       throw new Error(`${name} has no puzzle`)
   }

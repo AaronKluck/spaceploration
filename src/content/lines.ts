@@ -6,7 +6,7 @@ const line = (id: string, text: string): Line => ({ id, text })
 
 type UranusKeepsake = 'jetPack' | 'sodaMaker' | 'toolPrinter' | 'quakeListener' | 'waterTelescope'
 /** Things he earns that are not rocket parts, so they never snap on. */
-type KeepsakeKind = 'fuelStop' | 'slingshot' | 'dragonfly' | 'jetCatcher' | 'wobbleWatcher' | 'ringCamera' | 'staticCatcher' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase' | 'coldCamera' | 'bigDish' | UranusKeepsake
+type KeepsakeKind = 'fuelStop' | 'slingshot' | 'dragonfly' | 'jetCatcher' | 'wobbleWatcher' | 'ringCamera' | 'staticCatcher' | 'meltProbe' | 'sulfurBricks' | 'iceRadar' | 'moonBase' | 'coldCamera' | 'bigDish' | 'warpDrive' | UranusKeepsake
 
 /** What each part is called and what it does, said when it snaps on for the first time. */
 export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record<KeepsakeKind, { name: string }> = {
@@ -68,6 +68,7 @@ export const PART_INFO: Record<PartKind, { name: string; about: Line }> & Record
   waterTelescope: { name: 'Liquid telescope' },
   coldCamera: { name: 'Super-cold camera' },
   bigDish: { name: 'Giant space dish' },
+  warpDrive: { name: 'Warp drive' },
 }
 
 export const OUTCOME_LINES: Record<Exclude<OutcomeKind, 'ok' | 'short'>, Line> = {
@@ -122,6 +123,7 @@ export const SHORT_LINES: Record<RocketGoal, Line> = {
   uranus: line('short-uranus', 'So close! Can we drop more empty parts on the way up?'),
   neptune: line('short-neptune', 'So close! A light sail flies best when the rocket is light. When should we open it?'),
   pluto: line('short-pluto', 'So close! Which engine goes the very farthest? And did you drop all the empty parts?'),
+  ruins: line('short-ruins', 'So close! We need the very best of everything. And what should go last?'),
   venus: line('short-venus', 'So close! Some fuel takes us farther than other fuel. Which tanks would you pick?'),
   mercury: line('short-mercury', 'So close! We need a better brake for the end. Which fuel is the best one?'),
 }
@@ -138,6 +140,7 @@ export const HANGAR_LINES: Record<RocketGoal, Line> = {
   neptune: line('hangar-neptune', 'Neptune is the farthest planet of all! A real robot needed twelve years to get there. What could take us that far?'),
   // https://science.nasa.gov/mission/new-horizons/
   pluto: line('hangar-pluto', 'Pluto is super far away! Even a really fast robot needed more than nine years. What could take us that far? Look, you have a fusion engine now!'),
+  ruins: line('hangar-ruins', 'Something is beeping out there, even farther away than Pluto! Look, now you have two fusion engines! What else will help?'),
   venus: line('hangar-venus', 'Venus is closer to the Sun than we are. Which fuel should we take to get there?'),
   // https://science.nasa.gov/mission/messenger/
   mercury: line('hangar-mercury', 'Mercury is right beside the Sun! It gets super hot, and the Sun pulls us in faster and faster. What do we need?'),
@@ -158,6 +161,7 @@ export const NEXT_LINES: Partial<Record<PlaceId, Line>> = {
   neptune: line('map-neptune-open', 'Now we can fly to Neptune, the farthest planet of all! Tap it!'),
   triton: line('map-triton-open', 'Neptune has a moon that shoots smoke into the sky! Tap Neptune to find Triton!'),
   pluto: line('map-pluto-open', 'We can fly all the way to Pluto now! It is tiny, and it has a giant heart. Tap Pluto!'),
+  ruins: line('map-beep', 'Beep, beep! Something is calling from the Kuiper Belt, a giant ring of icy worlds. What could it be? Tap the question marks!'),
   venus: line('map-venus-open', 'You can fly to Venus now, the hottest planet of all! Tap Venus!'),
   mercury: line('map-mercury-open', 'You have a Sun shield! Now you can visit Mercury, the closest planet to the Sun. Tap it!'),
 }
@@ -168,6 +172,7 @@ export const BACK_LINES: Partial<Record<PlaceId, Line>> = {
   saturn: line('map-saturn-back', 'There is still ice to crash in the rings of Saturn! Tap Saturn!'),
   uranus: line('map-uranus-back', 'There are still diamonds to catch at Uranus! Tap Uranus!'),
   neptune: line('map-neptune-back', 'There is a mystery to solve at Neptune! Can you find a hidden world? Tap Neptune!'),
+  ruins: line('map-ruins-back', 'The giant gate in the ruins is still asleep. Can you wake it up? Tap the ruins!'),
 }
 
 /** Said up close instead, when he can go here next. */
@@ -185,8 +190,8 @@ const MOON_LOCKED = line('map-moon-locked', 'That is one of Jupiter’s moons. G
 const SATURN_MOON_LOCKED = line('map-saturn-moon-locked', 'That is one of Saturn’s moons. Go to Saturn first!')
 const URANUS_MOON_LOCKED = line('map-uranus-moon-locked', 'That is one of the moons of Uranus. Go to Uranus first!')
 
-/** Said when he taps a place he cannot reach yet. The Moon is always open. */
-export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon'>, Line> = {
+/** Said when he taps a place he cannot reach yet. The Moon is always open, and the ruins only show up once he can go. */
+export const LOCKED_LINES: Record<Exclude<PlaceId, 'moon' | 'ruins'>, Line> = {
   mars: line('map-mars-locked', 'Mars is too far for now. Find better fuel on the Moon first!'),
   // He hears this when he taps the whole belt, because Vesta comes first there.
   vesta: line('map-vesta-locked', 'The asteroid belt is even farther than Mars. Explore the Moon and Mars first!'),
@@ -225,7 +230,6 @@ export const MAP_LINES = {
   explore: line('place-explore', 'Look around as long as you like! When you are ready to go, tap “Where next?”'),
   exploreMoons: line('place-explore-moons', 'Look around as long as you like! When you are ready to go, tap “Visit a moon!”'),
   visited: line('map-visited', 'You have been here before! Do you want to visit, or build a rocket?'),
-  mystery: line('map-mystery', 'We can’t go there yet. More worlds are coming!'),
   earth: line('map-earth', 'That’s Earth. That’s where we live!'),
   sun: line('map-sun', 'That’s the Sun. Way too hot to visit!'),
   // https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
@@ -241,13 +245,13 @@ export const MAP_LINES = {
   zoomed: line('map-zoomed', 'Here is Earth and the Moon, the real way. Thirty Earths would fit in between!'),
 } satisfies Record<string, Line>
 
-/** The alien star map, and the strange pieces he digs up on the moons. They are the only made-up things before the ruins, and he hears that they are. */
+/** The alien star map, and the strange pieces he digs up on the moons. They are the only made-up things before the ruins, and he hears that once, with the first piece. */
 export const STAR_MAP_LINES = {
   first: line('piece-first', 'Hey, what is that? You found a strange, shiny piece with a glowing line on it! The moon is real, but this part is made up. Are there more pieces like it?'),
   another: line('piece-another', 'Look, another strange piece was hiding here! Let’s put it on the star map.'),
   enough: line('piece-enough', 'You have twelve pieces! That is enough to see where the lines go. Open the star map!'),
   last: line('piece-last', 'That is the very last piece! You found every single one!'),
-  intro: line('star-map-intro', 'Wow, the strange pieces fit together! It is a star map. It is made up, but who could have made it?'),
+  intro: line('star-map-intro', 'Wow, the strange pieces fit together! It is a star map! Who could have made it?'),
   // https://science.nasa.gov/mission/voyager/frequently-asked-questions/
   voyager: line('star-map-voyager', 'Real robots carry a map a bit like this! Both Voyagers have one, and its lines show where our Sun is.'),
   more: line('star-map-more', 'We need more pieces to see where the lines go. Tap an empty spot to find out which moon is hiding one!'),
@@ -258,10 +262,10 @@ export const STAR_MAP_LINES = {
   // The belt and its icy worlds are real, and Pluto is one of them: https://science.nasa.gov/solar-system/kuiper-belt/facts/
   beep: line('star-map-beep', 'Shh, listen! Your giant dish hears a beep from that spot. It comes from the Kuiper Belt, way out past Neptune! What could it be?'),
   found: line('star-map-found', 'You found this piece already! See how its line glows?'),
+  all: line('star-map-all', 'You have every single piece! There is a round door in the ruins that is just as big as this map!'),
   far: line('star-map-far', 'A piece goes here, but that moon is still too far away. Keep exploring!'),
   go: line('map-star-map', 'You have enough strange pieces to see where the lines go! Tap the star map!'),
   hunt: line('map-more-pieces', 'There are still strange pieces hiding on the moons! Tap the star map to see where.'),
-  ruins: line('map-beep', 'Beep, beep! Something is calling from the Kuiper Belt, a giant ring of icy worlds. But we can’t go there yet!'),
 } satisfies Record<string, Line>
 
 /** Said when he taps the empty spot of a piece that he can go and get. */
@@ -354,6 +358,35 @@ export const MIRROR_LINES = {
   warm: line('mirror-warm', 'Uh-oh, too warm! Look, this way works.'),
   more: line('mirror-more', 'Now the thin light shows you more of the way!'),
   ring: line('mirror-ring', 'See the yellow ring? A mirror goes there!'),
+} satisfies Record<string, Line>
+
+/** Folding a sheet of space, in the ruins. */
+export const FOLD_LINES = {
+  pick: line('fold-pick', 'Tap a shining line. Then you can see where everything would land!'),
+  press: line('fold-press', 'A green ring means that stars touch! Then press Fold!'),
+  two: line('fold-two', 'You need two folds! With the first one, line the stars up. Then press Fold!'),
+  three: line('fold-three', 'Whoa, three folds! Plan the whole way before you start.'),
+  holes: line('fold-holes', 'Watch out for black holes! If one touches a star, it gobbles it up. A red ring warns you!'),
+  blue: line('fold-blue', 'Gold stars belong together, and so do blue stars. But gold and blue must never touch!'),
+  gulp: line('fold-gulp', 'Gulp! The black hole ate a star! Good thing that you can unfold it again.'),
+  zap: line('fold-zap', 'Zap! Gold and blue touched! Good thing that you can unfold it again.'),
+  out: line('fold-out', 'No more folds, and the stars are still apart. What if you start with another line?'),
+  again: line('fold-again', 'Not yet! Try another line first.'),
+  next: line('fold-next', 'You folded space! Look, the gate is waking up! Here comes the next sheet!'),
+  onward: line('fold-onward', 'Yes! More lamps are on!'),
+  last: line('fold-last', 'Only one sheet left, and it is the trickiest!'),
+  lost: line('fold-lost', 'Oh no, that was the last try! Watch, this way works. Now try a new sheet!'),
+  short: line('fold-lost-short', 'Watch, this way works!'),
+  backOne: line('fold-back', 'Uh-oh, some lamps went out! Watch, this way works. Then go back one sheet!'),
+  glow: line('fold-glow', 'See the yellow line? Start there!'),
+  open: line('fold-open', 'Whoa! The gate is open! Look at all those stars! Nobody knows where that is!'),
+} satisfies Record<string, Line>
+
+/** The door in the ruins that needs every piece of the star map. */
+export const ROOM_LINES = {
+  closed: line('room-closed', 'A round door! It is as big as your star map. Maybe the star map is the key! But it still needs more pieces.'),
+  fits: line('room-fits', 'Your star map has every piece, and it fits! Stand back!'),
+  inside: line('room-inside', 'Wow, a secret room! Is that Earth? But it looks so different! Tap it!'),
 } satisfies Record<string, Line>
 
 /** The slingshot puzzle. It works at any big planet, so these never say its name. */

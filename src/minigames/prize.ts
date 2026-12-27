@@ -2,7 +2,6 @@ import { thumbnail } from '../builder/thumbnails'
 import { PUZZLE_STAR_LINES, STAR_MAP_LINES } from '../content/lines'
 import type { Prize, Sight } from '../content/place'
 import { puzzleLines } from '../content/script'
-import { TRUTH } from '../content/truth'
 import { el } from '../core/dom'
 import { later } from '../core/engine'
 import { go } from '../core/router'
@@ -54,14 +53,12 @@ const pieceButton = (ui: HTMLElement, place: Sight): HTMLElement => el('button',
 
 function showPiece(ui: HTMLElement, place: Sight): void {
   const line = pieceLine(piecesFound())
-  const { icon, label } = TRUTH.madeUp
   ui.querySelector('.reward')!.replaceWith(
     el(
       'section',
       { class: 'panel reward' },
       el('h2', {}, 'A strange piece!'),
       el('img', { class: 'piece-picture', alt: '' }),
-      el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, icon), label),
       el('p', {}, line.text),
       el('p', {}, el('b', {}, `${piecesFound()} of ${piecesWanted()} pieces`)),
       el('div', { class: 'next' }, el('button', { class: 'big go', onclick: () => go({ name: 'starMap' }) }, 'Star map'), el('button', { class: 'big', onclick: () => go({ name: 'place', id: place.id }) }, 'Keep exploring!')),

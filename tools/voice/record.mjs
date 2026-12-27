@@ -18,8 +18,6 @@ const LOUDNESS = -18
 
 const VOICE = 'af_heart'
 const SPEED = 0.87
-/** Made-up things are told by the alien: the same voice, but smaller and sillier. */
-const ALIEN_PITCH = 1.4
 
 /** Words Kokoro reads wrong, spelled the way they sound. To record a line again after a change here, take it out of recorded.json. */
 const SOUNDS_LIKE = {
@@ -35,15 +33,16 @@ const SOUNDS_LIKE = {
   Charon: 'Sharon',
   Kuiper: 'Kyper',
   Kerberos: 'Curberoce',
+  Arrokoth: 'Arrow-coth',
 }
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
 
 const work = mkdtempSync(join(tmpdir(), 'voices-'))
-const { everyLine, TRUTH } = await loadScript()
+const { everyLine } = await loadScript()
 const recorded = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {}
 const jobs = everyLine().map((line) => ({
   line,
-  entry: { text: line.text, voice: VOICE, speed: SPEED, pitch: line.level === 'madeUp' ? ALIEN_PITCH : 1 },
+  entry: { text: line.text, voice: VOICE, speed: SPEED, pitch: 1 },
 }))
 const todo = jobs.filter(
   ({ line, entry }) => JSON.stringify(recorded[line.id]) !== JSON.stringify(entry) || !existsSync(join(OUT, `${line.id}.mp3`)),
@@ -75,18 +74,17 @@ function forgetOldLines() {
 /** The game's lines are TypeScript, so bundle them into something Node can read. */
 async function loadScript() {
   const outfile = join(work, 'script.mjs')
-  const contents = `export { everyLine } from './src/content/script'; export { TRUTH } from './src/content/truth'`
+  const contents = "export { everyLine } from './src/content/script'"
   await build({ stdin: { contents, resolveDir: process.cwd() }, bundle: true, format: 'esm', outfile })
   return import(outfile)
 }
 
 /** Says the whole line at once: Kokoro sounds odd on very short pieces. (It cuts off after about 500 sounds.) */
-async function record(tts, line, { voice, speed, pitch }) {
-  const words = `${line.level ? TRUTH[line.level].spoken : ''} ${line.text}`.trim().replace(MISREAD, (word) => SOUNDS_LIKE[word])
+async function record(tts, line, { voice, speed }) {
+  const words = line.text.replace(MISREAD, (word) => SOUNDS_LIKE[word])
   const raw = join(work, `${line.id}.wav`)
   await (await tts.generate(words, { voice, speed })).save(raw)
-  const squeak = pitch === 1 ? [] : [`asetrate=${RATE * pitch}`, `aresample=${RATE}`]
-  const shape = [CUT, CUT, ...squeak].join(',')
+  const shape = [CUT, CUT].join(',')
   const polish = `${shape},volume=${LOUDNESS - loudnessOf(raw, shape)}dB,alimiter=limit=0.8:level=false`
   const out = join(OUT, `${line.id}.mp3`)
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-af', polish, '-ar', `${RATE}`, '-ac', '1', '-b:a', '64k', out])

@@ -28,6 +28,7 @@ import { isMade, once } from '../core/once'
 import { quality } from '../core/quality'
 import { bakeBall, CHART_AT } from './bake'
 import { cloudTops } from './clouds'
+import { gateOnGlobe } from './kuiper/gate'
 import { plumes } from './neptune/plumes'
 import { SUN } from './paint'
 import { jets } from './saturn/enceladus'
@@ -55,6 +56,7 @@ const SMOOTH: Partial<Record<WorldId, { rough: number; wander: number; grain: nu
   enceladus: { rough: 0.3, wander: 0.01, grain: 0.3 },
   triton: { rough: 0.3, wander: 0.014, grain: 0.45 },
   pluto: { rough: 0.55, wander: 0.022, grain: 0.7 },
+  ruins: { rough: 0.35, wander: 0.012, grain: 0.35 },
 }
 
 /** How finely a world is drawn. The numbers are how many dots wide its pictures are, and how many triangles go around it. */
@@ -262,6 +264,7 @@ export function planet(id: WorldId, isFar = false): { group: Group; ball: Mesh; 
   const veil = world.veiled ? new Veil(id === 'titan' ? 'haze' : 'clouds') : undefined
   if (veil) ball.add(veil.mesh)
   if (world.plumes) ball.add(plumes(world.plumes))
+  if (world.gate) ball.add(gateOnGlobe(isFar))
   const air = AIR[id]
   const airSize = veil ? VEIL_SIZE + 0.005 : id === 'earth' ? 1.022 : 1.012
   if (air) ball.add(edgeGlow(air.color, air.strength, airSize), halo(air.color, air.strength, 1.2, true))

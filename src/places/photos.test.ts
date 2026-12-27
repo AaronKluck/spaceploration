@@ -31,6 +31,8 @@ it('has a photo for every fact in the photo mission, or lists it as missing', ()
   expect(facts.filter((f) => f.clue && !f.photo).map((f) => f.id)).toEqual(MISSING)
 })
 
+it('never has a photo of anything made up', () => expect(facts.filter((f) => f.level === 'madeUp' && f.photo)).toEqual([]))
+
 it('has a file for every photo, and a photo for every file', () => {
   expect(Object.keys(files).sort()).toEqual(withPhoto.map(fileOf).sort())
 })

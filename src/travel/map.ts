@@ -11,10 +11,11 @@ import { hush, quiet, say, type Line } from '../narration/narrator'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
+import { openGate } from '../world/kuiper/gate'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { Belt } from './belt'
-import { BODIES, bodyModel, EARTH_REAL, isQuick, MOON_DISTANCE, type Body, type BodyId } from './bodies'
+import { BODIES, bodyModel, EARTH_REAL, isMystery, isQuick, MOON_DISTANCE, type Body, type BodyId } from './bodies'
 import { cloudBalloon } from './cloudBalloon'
 import { giantDish } from './farRobots'
 import { fuelStop } from './fuelStop'
@@ -195,9 +196,8 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (!isPlace(id)) {
       play('tap')
       if (id === 'sun' && save.earned.includes('sunShield')) return say(MAP_LINES.parker)
-      if (id === 'ruins') return say(STAR_MAP_LINES.ruins)
       if (id === 'earth' && hasDish) return say(MAP_LINES.dish)
-      return say(id === 'earth' || id === 'sun' ? MAP_LINES[id] : MAP_LINES.mystery)
+      return say(MAP_LINES[id])
     }
     if (view === 'easy' && save.visited.includes(id) && membersOf(id).length) return lookCloser(id)
     if (canVisit(id)) {
@@ -205,7 +205,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
       return setOff(id)
     }
     play('thunk')
-    if (id !== 'moon') say(lockedLine(id))
+    if (id in LOCKED_LINES) say(lockedLine(id as keyof typeof LOCKED_LINES))
   }
 
   /** Moons are a short hop from their planet, so they do not need a new rocket. */
@@ -247,7 +247,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (hasEnough() && !foundCrossing()) return [STAR_MAP_LINES.go]
     if (next.length) return next.flatMap((id) => goalLine(id) ?? [])
     if (!hasEnough()) return [STAR_MAP_LINES.hunt]
-    return [hearsRuins() ? STAR_MAP_LINES.ruins : hasDish ? MAP_LINES.dish : MAP_LINES.allDone]
+    return [hasDish ? MAP_LINES.dish : MAP_LINES.allDone]
   }
 
   function goalLine(id: PlaceId): Line | undefined {
@@ -282,7 +282,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function isShown(id: BodyId): boolean {
     const home = hiddenIn(id)
-    if (id === 'ruins') return view === 'easy' && !trip && hearsRuins()
+    if (id === 'ruins') return view === 'easy' && (trip ? ends.includes(id) : hearsRuins())
     if (view === 'close') return id !== 'belt' && (id === cluster || home === cluster)
     if (ends.includes(id)) return true
     if (id === 'belt') return view === 'easy' && !ends.some((end) => hiddenIn(end) === id)
@@ -417,6 +417,7 @@ function dressedModel(id: BodyId): { group: Group; ball: Object3D } {
   if (id === 'venus' && finished('venus')) ball.add(cloudBalloon())
   if (id === 'earth' && save.earned.includes(BIG_DISH)) group.add(giantDish())
   if (id === 'mercury' && finished('mercury')) group.add(sunShield())
+  if (id === 'ruins' && finished('ruins')) ball.add(openGate())
   return model
 }
 
@@ -439,7 +440,7 @@ function makePin(body: Body, onclick: () => void): HTMLButtonElement {
   const locked = isLocked(body.id)
   return el(
     'button',
-    { class: `pin ${body.secret || locked ? 'locked' : ''}`, label: body.secret ? 'A mystery world' : body.name, onclick },
-    el('span', { class: 'name' }, el('span', { class: 'who' }, (locked || body.secret) && icon('lock'), body.secret ? '???' : body.name), progressOn(body.id)),
+    { class: `pin ${locked ? 'locked' : ''}`, label: isMystery(body.id) ? 'A mystery world' : body.name, onclick },
+    el('span', { class: 'name' }, el('span', { class: 'who' }, locked && icon('lock'), isMystery(body.id) ? '???' : body.name), progressOn(body.id)),
   )
 }
