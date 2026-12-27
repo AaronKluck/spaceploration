@@ -31,8 +31,10 @@ import {
   STAR_MAP_LINES,
   TUG_LINES,
 } from './lines'
-import { places, type Clue, type Fact, type PlaceId, type Sight } from './places'
+import { GALAXY_LINES, SHELTER_CHEERS, SHELTER_LINES, SHELTER_OOPS, SHIP_LINES, SORT_LINES, stopLines } from './galaxyLines'
+import { places, type Clue, type PlaceId, type Sight, type Told } from './places'
 import { ROOM_FACTS } from './room'
+import { stops } from './stops'
 import { missions } from './trays'
 
 /** Everything said while he looks at a globe, with the ids that recordings are named after. */
@@ -55,13 +57,13 @@ export function puzzleLines({ id, puzzle }: Sight) {
   } satisfies Record<string, Line | Line[]>
 }
 
-export const factLine = ({ id, text }: Fact): Line => ({ id, text })
+export const factLine = ({ id, text }: Told): Line => ({ id, text })
 
 export const clueLine = (factId: string, { text }: Clue): Line => ({ id: `clue-${factId}`, text })
 
 /** Every line in the game. The voice tool records these. */
 export function everyLine(): Line[] {
-  const groups = [HINT_LINES, STAR_LINES, OUTCOME_LINES, SPACE_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, ALMOST_LINES, MAP_LINES, MOON_LINES, HUNT_LINES, DIG_LINES, SLING_LINES, ROVER_LINES, BALLOON_LINES, MIRROR_LINES, RING_LINES, ROLL_LINES, TUG_LINES, FLYBY_LINES, FOLD_LINES, ROOM_LINES, ROBOT_LINES, STAR_MAP_LINES, PIECE_LINES, PUZZLE_STAR_LINES]
+  const groups = [HINT_LINES, STAR_LINES, OUTCOME_LINES, SPACE_LINES, SHORT_LINES, HANGAR_LINES, NEXT_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, ALMOST_LINES, MAP_LINES, MOON_LINES, HUNT_LINES, DIG_LINES, SLING_LINES, ROVER_LINES, BALLOON_LINES, MIRROR_LINES, RING_LINES, ROLL_LINES, TUG_LINES, FLYBY_LINES, FOLD_LINES, ROOM_LINES, ROBOT_LINES, STAR_MAP_LINES, PIECE_LINES, PUZZLE_STAR_LINES, GALAXY_LINES, SHIP_LINES, SHELTER_LINES, SHELTER_CHEERS, SHELTER_OOPS, SORT_LINES]
   const lines = [
     ...Object.values(PART_INFO).flatMap((part) => ('about' in part ? [part.about] : [])),
     ...Object.values(missions).map((mission) => mission.idea),
@@ -69,6 +71,7 @@ export function everyLine(): Line[] {
     ...groups.flatMap((group): Line[] => Object.values(group)),
     ...(Object.keys(places) as PlaceId[]).flatMap((id) => Object.values(placeLines(id)).flat()),
     ...Object.values(places).flatMap((place) => Object.values(puzzleLines(place) ?? {}).flat()),
+    ...Object.values(stops).flatMap(stopLines),
   ]
   // Some lines are used in two places.
   return [...new Set(lines)]

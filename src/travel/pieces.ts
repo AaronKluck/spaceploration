@@ -1,6 +1,7 @@
 /** The pieces of the alien star map. No 3D in here, so it can be tested on its own. */
 import { BIG_DISH } from '../content/place'
 import { membersOf, places, type PlaceId, type Sight } from '../content/places'
+import { hasWarp } from '../galaxy/unlock'
 import { save } from '../save/save'
 
 /** Every moon of these planets hides one piece. Together, the pieces from one planet make one line on the map. */
@@ -28,6 +29,9 @@ export const piecesWanted = (): number => (hasEnough() ? MOONS.length : ENOUGH)
 /** Remembered with the tips, once he has tapped where the lines cross. */
 export const CROSSING_FOUND = 'star-map-crossing'
 export const foundCrossing = (): boolean => save.told.includes(CROSSING_FOUND)
+
+/** Time to look for where the lines cross. With the warp drive, he is long past that. */
+export const seeksCrossing = (): boolean => hasEnough() && !foundCrossing() && !hasWarp()
 
 /** He knows where to listen, and has a dish to listen with. */
 export const hearsRuins = (): boolean => foundCrossing() && save.earned.includes(BIG_DISH)

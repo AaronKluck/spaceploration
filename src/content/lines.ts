@@ -239,6 +239,7 @@ export const MAP_LINES = {
   nextStar: line('map-next-star', 'Wow, you made it past Pluto! The next star is still so far away, a robot would need more than seventy thousand years to get there.'),
   allDone: line('map-all-done', 'You have been everywhere we can go so far! Where do you want to go again?'),
   belt: line('map-belt', 'Here are Vesta and Ceres, in the asteroid belt! Which one do you want to visit?'),
+  stars: line('map-stars', 'You have a warp drive now! It can take you all the way to another star. Tap “To the stars!”'),
   dish: line('map-dish', 'That is your giant dish on Earth! It can hear robots far past Pluto. Tap “Show the real size”, and find them!'),
   robots: line('map-robots', 'Your giant dish can hear three robots, way out past Pluto! Slide the map to find them, and tap them to say hello.'),
   farther: line('map-farther', 'Nothing we ever made has gone farther than this! But your giant dish can listen even farther. Hmm, what else is out there?'),

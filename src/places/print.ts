@@ -1,4 +1,4 @@
-import type { Fact, Photo } from '../content/places'
+import type { Photo, Told } from '../content/places'
 import { el, icon } from '../core/dom'
 
 const files = import.meta.glob<string>('../photos/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -13,7 +13,7 @@ const LABELS: Record<Photo['real'], string> = {
 }
 
 /** Fetches the photos of a world when he gets there, so that each one is ready when its card opens. */
-export function loadPhotos(facts: Fact[]): void {
+export function loadPhotos(facts: Told[]): void {
   for (const { id, photo } of facts) {
     const file = files[`../photos/${id}.webp`]
     if (photo && file && !pictures.has(id)) pictures.set(id, picture(file, photo.alt))
@@ -45,7 +45,7 @@ export class Print {
     this.hide()
   }
 
-  show({ id, photo }: Fact): void {
+  show({ id, photo }: Told): void {
     const img = pictures.get(id)
     if (!photo || !img) return
     this.small.replaceChildren(img, ...words(photo))

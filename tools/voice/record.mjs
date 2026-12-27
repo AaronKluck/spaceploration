@@ -18,6 +18,8 @@ const LOUDNESS = -18
 
 const VOICE = 'af_heart'
 const SPEED = 0.87
+/** The warp ship: a deep, jolly voice. Changing it here records all its lines again. */
+const SHIP = { voice: 'am_santa', speed: 1.1, pitch: 0.88 }
 
 /** Words Kokoro reads wrong, spelled the way they sound. To record a line again after a change here, take it out of recorded.json. */
 const SOUNDS_LIKE = {
@@ -34,15 +36,25 @@ const SOUNDS_LIKE = {
   Kuiper: 'Kyper',
   Kerberos: 'Curberoce',
   Arrokoth: 'Arrow-coth',
+  // It spells Shh out, letter by letter. Twice makes one long sound.
+  Shh: 'Schh schh',
 }
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
+
+/**
+ * No spelling fixes "Ta-da", which came out as two separate words, so these are Kokoro's own sounds.
+ * Don't repeat the ɑː to make it longer: that adds a "wuh" at the end.
+ * The ship's "Ta-da!" (ship-there.mp3) was joined by hand to get a longer "dah": the "ta" and the rest at speed 1.1,
+ * the "dah" from 'tədˈɑːː' at speed 0.7. Recording that line again gives a shorter "dah".
+ */
+const TA_DA = { wrong: 'tˈɑːdˈɑː', right: 'tədˈɑː' }
 
 const work = mkdtempSync(join(tmpdir(), 'voices-'))
 const { everyLine } = await loadScript()
 const recorded = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {}
 const jobs = everyLine().map((line) => ({
   line,
-  entry: { text: line.text, voice: VOICE, speed: SPEED, pitch: 1 },
+  entry: { text: line.text, ...(line.by === 'ship' ? SHIP : { voice: VOICE, speed: SPEED, pitch: 1 }) },
 }))
 const todo = jobs.filter(
   ({ line, entry }) => JSON.stringify(recorded[line.id]) !== JSON.stringify(entry) || !existsSync(join(OUT, `${line.id}.mp3`)),
@@ -51,6 +63,7 @@ console.log(`${todo.length} of ${jobs.length} lines to record`)
 
 if (todo.length) {
   const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'fp32', device: 'cpu' })
+  fixTaDa(tts)
   for (const { line, entry } of todo) {
     await record(tts, line, entry)
     recorded[line.id] = entry
@@ -77,6 +90,12 @@ async function loadScript() {
   const contents = "export { everyLine } from './src/content/script'"
   await build({ stdin: { contents, resolveDir: process.cwd() }, bundle: true, format: 'esm', outfile })
   return import(outfile)
+}
+
+/** Kokoro turns text into sounds, then the sounds into numbers. This steps in between the two. */
+function fixTaDa(tts) {
+  const toNumbers = tts.tokenizer
+  tts.tokenizer = (sounds, options) => toNumbers(sounds.replace(TA_DA.wrong, TA_DA.right), options)
 }
 
 /** Says the whole line at once: Kokoro sounds odd on very short pieces. (It cuts off after about 500 sounds.) */

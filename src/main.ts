@@ -8,6 +8,10 @@ import { icon } from './core/dom'
 import { run, step } from './core/engine'
 import { setUpFullScreen } from './core/fullScreen'
 import { go, setRoutes } from './core/router'
+import { imaginedScreen } from './galaxy/imaginedScreen'
+import { starsPage } from './galaxy/starsPage'
+import { stopScreen } from './galaxy/stopScreen'
+import { warp } from './galaxy/warp'
 import { puzzleScreen } from './minigames/puzzles'
 import { hush } from './narration/narrator'
 import { placeScreen } from './places/place'
@@ -25,6 +29,10 @@ setRoutes({
   map: (r) => map(r.travelTo, r.around),
   starMap: () => starMap(),
   secretRoom: () => secretRoom(),
+  stars: (r) => starsPage(r.fromHome),
+  warp: (r) => warp(r.to),
+  stop: (r) => stopScreen(r.id, r.isPainted),
+  imagined: (r) => imaginedScreen(r.id),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   puzzle: (r) => puzzleScreen(r.id, r.stars),

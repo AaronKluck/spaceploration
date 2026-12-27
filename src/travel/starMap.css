@@ -37,11 +37,16 @@
 
 @media (max-width: 600px) {
   [data-view='easy'] .views {
-    left: 0;
-    right: 0;
+    left: 12px;
+    right: 12px;
     flex-wrap: nowrap;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  /* With the warp drive there are three. */
+  [data-view='easy'] .views button {
+    padding-inline: 10px;
   }
 
   .star-map .heading {

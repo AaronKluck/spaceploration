@@ -5,6 +5,8 @@ export interface Line {
   /** Also names its recording: src/narration/voice/<id>.mp3 */
   id: string
   text: string
+  /** Who says it, if it is not Heart. The warp ship tells the made-up things at other stars. */
+  by?: 'ship'
 }
 
 /** Any recording dropped into the voice folder is used instead of the browser's voice. */
@@ -28,7 +30,7 @@ function bestVoice(): SpeechSynthesisVoice | null {
   return english.find((v) => v.lang === 'en-US') ?? null
 }
 
-/** Speaks a line. Heart says everything: there is no alien to hear. */
+/** Speaks a line. Heart says everything, except what the warp ship tells. */
 export function speak(line: Line): void {
   hush()
   if (!save.sound) return
@@ -43,7 +45,7 @@ export function speak(line: Line): void {
   u.lang = 'en-US'
   u.voice = bestVoice()
   u.rate = 0.95
-  u.pitch = 1.05
+  u.pitch = line.by ? 1.8 : 1.05
   speechSynthesis.speak(u)
 }
 
@@ -60,6 +62,7 @@ bubble.addEventListener('click', () => {
 export function say(line: Line): void {
   last = line
   bubble.replaceChildren(el('span', {}, line.text))
+  bubble.classList.toggle('ship', line.by === 'ship')
   bubble.classList.add('on')
   speak(line)
   clearTimeout(timer)

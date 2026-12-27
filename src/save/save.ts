@@ -1,5 +1,6 @@
 import type { Design, PartKind } from '../builder/rules'
 import type { PlaceId } from '../content/places'
+import type { StopId } from '../content/stops'
 
 /** His rocket for one place, and the stars it is worth. */
 export interface Build {
@@ -13,12 +14,16 @@ export interface Progress {
   design: Design
   builds: Partial<Record<PlaceId, Build>>
   /** The most stars he has won in each place's puzzle. Read it with `starsAt`. */
-  stars: Partial<Record<PlaceId, number>>
+  stars: Partial<Record<PlaceId | StopId, number>>
   /** Levels he has finished in runs he is still in the middle of, by place and stars. Read it with `runAt`. */
   runs: Record<string, number>
   /** Parts earned by exploring, on top of the starting set. */
   earned: PartKind[]
   visited: PlaceId[]
+  /** Other stars he has been to. */
+  stops: StopId[]
+  /** The star where his warp ship is. Nothing while it is at home. */
+  shipAt?: StopId
   /** Ids of facts he has opened. */
   found: string[]
   /** Ids of the tips he only needs to hear once. */
@@ -35,6 +40,7 @@ export const freshProgress = (): Progress => ({
   runs: {},
   earned: [],
   visited: [],
+  stops: [],
   found: [],
   told: [],
   sound: true,
@@ -56,6 +62,8 @@ export function parseProgress(text: string | null): Progress {
       runs: record(data.runs),
       earned: list(data.earned),
       visited: list(data.visited),
+      stops: list(data.stops),
+      shipAt: typeof data.shipAt === 'string' ? data.shipAt : undefined,
       found: list(data.found),
       told: list(data.told),
       sound: data.sound !== false,

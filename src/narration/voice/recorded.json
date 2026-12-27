@@ -4776,7 +4776,7 @@
     "pitch": 1
   },
   "fold-ruins-3": {
-    "text": "But somebody here knew how! Now you have a warp drive! Where could it take you one day?",
+    "text": "But somebody here knew how! Now you have a warp drive! Where could it take you?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4825,6 +4825,516 @@
   },
   "roll-dots": {
     "text": "Look at the dots! They show where things will roll when you tap an arrow.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-hello": {
+    "text": "Hello, captain! I am your warp ship! I am made up, but I am very, very fast. Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-go": {
+    "text": "Warp drive on! Hold on to your socks!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-there": {
+    "text": "Ta-da! That tickled my engines!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-poke": {
+    "text": "Hee hee! That tickles!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-alphaCentauri": {
+    "text": "We made it! This is Alpha Centauri. It is not just one star. It has three! Everything here is real, but it is all much, much farther apart than it looks. Tap each thing to find out what people know!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-alphaCentauri-all": {
+    "text": "You found out everything we showed you here! All of that is real. People learned it from very far away, with telescopes.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-a": {
+    "text": "This star is a lot like our Sun, only a little bit bigger!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-b": {
+    "text": "This star is a little smaller than our Sun. It and the bigger star dance around each other. One time around takes eighty years!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-maybe": {
+    "text": "Scientists think there might be a giant planet here. A big space telescope saw something once. Then they looked two more times, and it was gone! Is it real? Nobody is sure yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-proxima": {
+    "text": "This little red star is called Proxima. No other star is so close to our Sun! But it is so dim that you can only see it with a telescope.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-flares": {
+    "text": "Whoosh! Sometimes Proxima has a flare. That is a giant burst of light and heat. One flare was over in seconds, but it was one of the strongest ever seen from there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-d": {
+    "text": "This is a real planet, and a small one! Four of them together would weigh about as much as Earth. A year here is only five days long.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-b-planet": {
+    "text": "This is a real planet, about as heavy as Earth! A year here is only eleven days long, so you would have a birthday every eleven days.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-wobble": {
+    "text": "Nobody has ever seen this planet, so we don’t know its colors. People found it because it tugs on its star, and that makes the star wobble a tiny bit.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-facing": {
+    "text": "Scientists think that one side of this planet could always face its star. Then it would be day there forever, and always night on the other side!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-first": {
+    "text": "Look, these are stars, and every one is like a far-away sun! The nearest one to our Sun is Alpha Centauri. Tap it, and let’s go!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-again": {
+    "text": "Where do you want to go? Tap a star!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-sun": {
+    "text": "That is our Sun, and we live right beside it! From here, Earth and all the planets are much too tiny to see.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-near": {
+    "text": "All our planets fit inside this map. Now zoom out, and look for the next star!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-far": {
+    "text": "Wow! Now our Sun and all its planets are just one dot. Light is the fastest thing there is, and even light takes more than four years to get from there to here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-later": {
+    "text": "That star is still too far away. More stars are coming!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-shelter-steps": {
+    "text": "Look at the little suns! One lights up for each piece you put in, and goes out if you take it off. When all of them are on, the flare is here!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-turning": {
+    "text": "Now the pieces can turn, too. Tap a piece to turn it!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-extra": {
+    "text": "I was a bit silly, and I brought one piece too many. Which one don’t you need?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-plants": {
+    "text": "My puffletops need light! Put a clear window right behind each one.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-still": {
+    "text": "This one can’t turn. Drag it into the frame!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-dark": {
+    "text": "Oh no, that puffletop is in the dark! It needs a clear window.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-burst": {
+    "text": "Whoosh! The flare came in through the holes, and the shell walkers had to hide! Take a piece off, and try it another way.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-gloomy": {
+    "text": "Here comes the flare! The shield is closed, but the puffletops had no light. Take a piece off, and try it another way.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-help": {
+    "text": "I put a piece in for you! Can you do the rest?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-again": {
+    "text": "All right, let’s take everything out and start this shield again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-next": {
+    "text": "The shield held! Look how the shell walkers dance! Come along, there is a trickier one!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sort-intro": {
+    "text": "You saw real things, and made-up things. Can you tell which is which?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-sort-done": {
+    "text": "Nobody can fool you, captain! Now I will take you anywhere you like!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-hello": {
+    "text": "Here we are, on the eyeball planet! I made up everything inside the pink edge. This is where the ocean ends and the ice begins. Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-all": {
+    "text": "That is my whole shore, captain! But the shell walkers still need a shield. Will you help them, before the next flare comes?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-sunset": {
+    "text": "Scientists think that one side of this planet could always face its star. Then, on the edge between day and night, it would be sunset all the time!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-sunset": {
+    "text": "So we landed right there! It is always bedtime here, and nobody ever has to get up. Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-plants": {
+    "text": "Scientists think that plants near other stars might not be green. Maybe they would be yellow, or even red! But nobody has ever found one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-puffletop": {
+    "text": "So I made up puffletops! They are red and fluffy, and they grow right out of the ice. When you tickle them, they go poof!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-hiding": {
+    "text": "Scientists think that big flares could hit this planet at least once a day! If anything lived here, it might need a good place to hide.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-puzzle": {
+    "text": "Uh-oh! A big flare is coming, and the shell walkers need a shield! Drag the pieces into the frame, and don’t leave any holes!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "shelter-alphaCentauri-1": {
+    "text": "You closed every hole, so the flare could not get in!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "shelter-alphaCentauri-2": {
+    "text": "Our Sun has flares, too. Here on Earth, the air above us helps to keep us safe. So does a giant magnet inside our planet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "shelter-alphaCentauri-3": {
+    "text": "So when people look for life near other stars, they also look for something that could keep it safe.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-gift": {
+    "text": "And this is for you, captain! A jar of starlight! I made it up, but doesn’t it glow nicely?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sort-alphaCentauri-flares": {
+    "text": "Does the little red star really have big flares?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-flares-answer": {
+    "text": "That is real! People have seen its flares with telescopes.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-planet": {
+    "text": "Is there really a planet called Proxima b?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-planet-answer": {
+    "text": "That planet is real! But nobody knows yet what it looks like there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-real": {
+    "text": "Back to what is real! This is what people know so far.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-shelter-cheer-1": {
+    "text": "Not one hole! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-2": {
+    "text": "Boing! The flare bounced right off!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-3": {
+    "text": "Snug as a bug!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-4": {
+    "text": "Ha! Take that, flare!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-5": {
+    "text": "Wow, captain! You are good at this!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-cheer-6": {
+    "text": "Wiggle, wiggle! Look at them dance!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-paint": {
+    "text": "Nobody has ever seen these planets. So let’s imagine! I painted them all by myself. Tap a planet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-glow": {
+    "text": "Something lives in the water, and it glows when a flare comes. Look! The whole edge of the ocean lights up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-planets": {
+    "text": "Those are all my planets, captain! Now let’s land on the eyeball one!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-eyeball": {
+    "text": "Scientists think there could be an ocean, if this planet has air and water. They built planets like this one inside a computer to find out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-aurora": {
+    "text": "Scientists think that lights like that could be a hundred times stronger here. But only if this planet has air, and a giant magnet inside, like Earth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-glow": {
+    "text": "Scientists think that life near a star with flares might glow to keep itself safe. Some corals here on Earth do that, too! But nobody has found life out there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-eyeball": {
+    "text": "There is a round ocean on the day side, and ice all around it. So the planet looks like a giant eyeball, and it stares at its star all day long!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-aurora": {
+    "text": "Green lights dance over the dark side! They are like the northern lights on Earth, but much, much brighter.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-offer": {
+    "text": "Is this one tricky? Tap Help, and I will put a piece in for you!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-oops-1": {
+    "text": "Whoosh! Right through the hole!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-oops-2": {
+    "text": "Eek! Shells down, everybody!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-oops-3": {
+    "text": "Oopsie! Still a hole!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-oops-4": {
+    "text": "Yikes! That tickles!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "alphaCentauri-balloons": {
+    "text": "Scientists think that animals like that could float in the clouds of Jupiter! Two of them worked it all out. But they did not really expect to find any.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-moonmoon": {
+    "text": "Scientists think that a big moon could have its own little moon, if it is far enough away from its planet. Even our Moon could have had one! But nobody has ever found one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-iron": {
+    "text": "Scientists think that a small planet near another red star could be mostly iron. What this one is made of, nobody knows yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-tail": {
+    "text": "Scientists think that the wind from a star could blow a tail out of a planet like this. Our own Mercury has a tail!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "alphaCentauri-zap": {
+    "text": "Scientists think that this one could really be true! They watched the flares of this star, and this little planet seems to set some of them off.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-alphaCentauri-balloons": {
+    "text": "There is no ground here, only clouds! So the animals float around like giant balloons. Each one is as big as a town! I painted them even bigger, so that you can see them.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-moonmoon": {
+    "text": "See the blue moon? It has its own tiny moon! That is the moon of a moon. I call it a moonmoon. Moonmoon, moonmoon, moonmoon!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-iron": {
+    "text": "This whole planet is made of iron, like a giant cannonball! If you knock on it, it goes bong!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-tail": {
+    "text": "The star blows and blows, and tiny bits of the planet fly away. They make a long, glowing tail, like a comet has!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-zap": {
+    "text": "Zap! This planet is a giant magnet, and it zaps its own star! That makes the star so grumpy that it shoots a flare right back.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shelter-flipping": {
+    "text": "Now the pieces can flip over like pancakes! Keep tapping one. It turns around, and then it flips!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-walker": {
+    "text": "So I made up shell walkers! They have three long legs, and eyes all the way around. When a flare comes, they drop down and hide. But a big flare is too strong for their shells!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sort-alphaCentauri-walkers": {
+    "text": "Do shell walkers really live there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-walkers-answer": {
+    "text": "Shell walkers are made up! So far, the only life we know about is here on Earth. But people are looking!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "map-stars": {
+    "text": "You have a warp drive now! It can take you all the way to another star. Tap “To the stars!”",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
