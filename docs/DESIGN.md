@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri is built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri and 55 Cancri are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -180,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space and the flare shelter have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter and the floor is lava have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -282,6 +282,7 @@ For every star:
 | Flyby | Pluto | New Horizons was too fast to stop, so people planned every picture long before |
 | Fold space | Ruins | Made up. [Physicists have written about it](https://ntrs.nasa.gov/citations/20110015936), but nobody knows how to build it |
 | Flare shelter | Alpha Centauri | Its little red star has big flares, and something in between can keep living things safe |
+| The floor is lava | 55 Cancri | The skin of a lava lake grows on top, breaks and sinks |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -551,6 +552,31 @@ A sheet is made backwards, from folds that work, so it can always be solved (`sr
 | The same, ten times as many | 13% | 0.03% | under 0.001% |
 
 The first frame on its own is easier: putting pieces anywhere wins it about 1 time in 7 at once, and 3 times in 4 with ten times as many pieces.
+
+**The floor is lava** (`kind: 'lava'` in the stop's file, `src/minigames/lava.ts`): a glasshopper, a made-up animal, hops from stone to stone in a sea of lava. It picks up all its little ones and goes home. Each stone sinks when it hops off, so the way must never cross itself.
+
+- He taps a stone right next to it. White rings show the ones it can reach. Home only opens when everybody is there.
+- He has three tries for each field. When somebody can't be reached any more, or there is no stone left, the ship beams everybody back to the start. After the third time, the glasshopper shows a way. Then there is a new field, and with two or three stars he also goes back one. "Retry" costs a try, too.
+- Help gets smaller with every star, and grows again when he loses:
+  - One star: a red cross marks every stone that would leave somebody behind, before he hops.
+  - Two stars: he hears it right after a wrong hop. Crosses come after one lost try.
+  - Three stars: he only finds out when he is stuck. After one lost try he hears it right after a wrong hop, and after two he sees the crosses.
+  - A yellow ring shows a good stone: with one star after one lost try, and with two stars after two.
+- Every star is a row of fields, three, five and seven, and each star brings something new:
+  - One star: every stone holds once. Hopping to the nearest little one always works, if he stays away from the crosses.
+  - Two stars: some stones have a white top and hold twice.
+  - Three stars: little volcanoes throw it one stone further, and never sink.
+- Fields are made at random (`lavaDeal.ts`), and only used if the pretend players win them rarely enough. White tops and volcanoes are always needed.
+
+`lava.test.ts` plays them. How often each player wins one try, worked out exactly, on the first and the last field of each star (20 fields each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks to the end | 100% | 100% | 100% |
+| Goes to the nearest little one, but never on a red cross | 100%, 100% | 14%, 0.2% | 3%, 0.2% |
+| Hops anywhere, but never on a red cross | 74%, 44% | 21%, 7% | 32%, 5% |
+| Goes to the nearest little one | 23%, 33% | 12%, 0.2% | 3%, 0.2% |
+| Hops anywhere | 17%, 9% | 10%, 1% | 11%, 1% |
 
 ### Two maps
 
