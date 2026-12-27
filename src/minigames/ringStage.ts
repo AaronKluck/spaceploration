@@ -99,9 +99,9 @@ export class RingStage {
 
   // ---------- Aiming ----------
 
-  /** Marks a chunk, and shows this many steps of what would happen. Without a chunk, everything is hidden. */
-  aim(spot?: Spot, board?: Board, steps?: number): void {
-    this.preview.show(spot, board, steps)
+  /** Marks a chunk, and shows everything that would happen. Without a chunk, everything is hidden. */
+  aim(spot?: Spot, board?: Board): void {
+    this.preview.show(spot, board)
   }
 
   /** A ring around the chunk that starts it all. */

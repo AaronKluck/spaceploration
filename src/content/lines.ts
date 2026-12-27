@@ -492,18 +492,16 @@ export const RING_LINES = {
   pick: line('ring-pick', 'Tap a chunk of ice! Dotted lines show where its pieces will fly.'),
   whole: line('ring-whole', 'Orange rings mean crash! All of those chunks will break. Which chunk breaks every other one?'),
   // From two stars on.
-  lines: line('ring-lines', 'Now the dotted lines only show the first few crashes. What happens after that?'),
+  leftover: line('ring-leftover', 'Now the biggest crash is not the best start! Which ice will be left for the next snowball?'),
   ways: line('ring-ways', 'Pieces fly four ways! Around the ring both ways, and straight in and out, to the other rings.'),
   solid: line('ring-solid', 'Blue chunks are strong! They need two hits. The first one only cracks them.'),
   another: line('ring-another', 'You have another snowball! Can you break the rest?'),
-  two: line('ring-two', 'Wow, what a crash! Now you get two snowballs. Think about both before you throw!'),
   // Only on one star. Later, the biggest crash is never a good start.
-  twoBig: line('ring-two-big', 'Now you get two snowballs! Start with the biggest crash. Then break what is left!'),
+  two: line('ring-two-big', 'Now you get two snowballs! Start with the biggest crash. Then break what is left!'),
   next: line('ring-next', 'You broke it all! Here comes more ice!'),
   one: line('ring-one', 'So close! Just one is left. Try that again!'),
   missed: line('ring-missed', 'Some ice is still there! Try that again. Which chunk should go first?'),
   lost: line('ring-lost', 'Uh-oh, no more snowballs! Watch, this way works. Then try some new ice!'),
-  more: line('ring-more', 'Now the dotted lines show you more. Follow the colors!'),
   ring: line('ring-ring', 'See the yellow ring? Start there!'),
   // https://science.nasa.gov/saturn/moons/pan/
   moon: line('ring-moon', 'That is a tiny moon! It is too strong to break, so pieces of ice bounce off it.'),

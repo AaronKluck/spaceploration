@@ -2309,12 +2309,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "ring-lines": {
-    "text": "Now the dotted lines only show the first few crashes. What happens after that?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "ring-solid": {
     "text": "Blue chunks are strong! They need two hits. The first one only cracks them.",
     "voice": "af_heart",
@@ -2323,12 +2317,6 @@
   },
   "ring-another": {
     "text": "You have another snowball! Can you break the rest?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ring-two": {
-    "text": "Wow, what a crash! Now you get two snowballs. Think about both before you throw!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -2353,12 +2341,6 @@
   },
   "ring-lost": {
     "text": "Uh-oh, no more snowballs! Watch, this way works. Then try some new ice!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "ring-more": {
-    "text": "Now the dotted lines show you more. Follow the colors!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4825,6 +4807,12 @@
   },
   "ring-two-big": {
     "text": "Now you get two snowballs! Start with the biggest crash. Then break what is left!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ring-leftover": {
+    "text": "Now the biggest crash is not the best start! Which ice will be left for the next snowball?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

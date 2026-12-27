@@ -26,8 +26,7 @@ export class RingPreview {
   private spot?: Spot
   private board: Board = new Map()
   private waves: Wave[] = []
-  /** How many steps he may see, how many he sees so far, and how long ago the last one came. */
-  private steps = 0
+  /** How many steps he sees so far, and how long ago the last one came. */
   private seen = 0
   private age = 0
 
@@ -36,12 +35,11 @@ export class RingPreview {
     this.show()
   }
 
-  /** Shows this many steps, one after another. Without a chunk, everything is hidden. */
-  show(spot?: Spot, board: Board = new Map(), steps = 0): void {
+  /** Shows the whole chain reaction, one step after another. Without a chunk, everything is hidden. */
+  show(spot?: Spot, board: Board = new Map()): void {
     this.spot = spot
     this.board = board
     this.waves = spot === undefined ? [] : hit(board, spot).waves
-    this.steps = Math.min(steps, this.waves.length)
     this.seen = 1
     this.age = 0
     mark([this.picked], spot === undefined ? [] : [spot])
@@ -53,7 +51,7 @@ export class RingPreview {
     this.picked.scale.setScalar(1 + Math.sin(clock * 5) * 0.06)
     this.arrows.update(clock)
     this.age += dt
-    if (this.seen >= this.steps || this.age < NEXT_STEP) return
+    if (this.seen >= this.waves.length || this.age < NEXT_STEP) return
     this.age = 0
     this.seen++
     this.draw()

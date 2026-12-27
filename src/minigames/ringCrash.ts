@@ -12,11 +12,13 @@ import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 import { afterThrow, chunksOn, hit, isClear, turned, type Board, type Spot } from './ringBoard'
 import { deal, type Deal } from './ringDeal'
-import { showsStart, stepsShown } from './ringHelp'
 import { RingPanel } from './ringPanel'
 import { fitBoard } from './ringPlaces'
 import { CHANCES } from './ringPlayers'
 import { RingStage } from './ringStage'
+
+/** After this many lost boards in a row, a ring shows where to start. For one, two and three stars. */
+const HINT_AFTER = [1, 2, 2]
 
 /** Break all the ice in the rings with a few snowballs, by starting chain reactions. More `stars` are harder. */
 export function ringScreen(place: Sight, rules: RingRules, stars: number): Screen {
@@ -55,7 +57,7 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
     left = round.rules.throws
     stage.show(board)
     letHimAim()
-    if (showsStart(stars, lost)) stage.showHint(round.answer[0])
+    if (showsStart()) stage.showHint(round.answer[0])
   }
 
   function letHimAim(): void {
@@ -73,7 +75,7 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
   }
 
   function showWays(now: Board, spot: Spot | undefined): void {
-    stage.aim(spot, now, stepsShown(stars, lost))
+    stage.aim(spot, now)
   }
 
   function tap(spot: Spot): void {
@@ -93,7 +95,7 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
   }
 
   function explainLines(): void {
-    if (stars > 1) return once(RING_LINES.lines)
+    if (stars > 1) return once(RING_LINES.leftover)
     if (round.rules.crossing && !told.has(RING_LINES.ways)) return once(RING_LINES.ways)
     // That one is worth hearing to the end.
     if (!isSaying(RING_LINES.ways)) once(RING_LINES.whole)
@@ -203,7 +205,11 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
 
   function startOver(): void {
     newBoard()
-    say(showsStart(stars, lost) ? RING_LINES.ring : RING_LINES.more)
+    say(showsStart() ? RING_LINES.ring : RING_LINES.leftover)
+  }
+
+  function showsStart(): boolean {
+    return lost >= HINT_AFTER[stars - 1]
   }
 
   // ---------- Telling him what is new ----------
@@ -213,12 +219,12 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
     const [now, before] = [boards[i], boards[i - 1]]
     if (now.turning && !before?.turning) return RING_LINES.turning
     if (now.moons && !before?.moons) return RING_LINES.moon
-    if (now.throws === 2 && before?.throws === 1) return now.bigFirst ? RING_LINES.twoBig : RING_LINES.two
+    if (now.throws > 1 && before?.throws === 1) return RING_LINES.two
     return undefined
   }
 
   function introduce(): void {
-    if (stars > 1) return say(tellAbout(0) ?? RING_LINES.lines)
+    if (stars > 1) return say(tellAbout(0) ?? RING_LINES.leftover)
     say(puzzleLines(place)!.intro)
     if (save.earned.includes(rules.reward)) return
     later(speakingTime(rules.intro), () => picked === undefined && state === 'aiming' && say(RING_LINES.pick))
