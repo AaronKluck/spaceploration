@@ -7,7 +7,7 @@ const PEEK = 0.2
 /** Letting go beyond this really turns it. */
 const ENOUGH = 0.72
 /** When he turns it back, it catches where it began. His finger has to go this much farther to turn it the other way. */
-const CATCH = 0.45
+export const CATCH = 0.65
 
 /** His finger on the wheel. The wheel follows it for a quarter turn and stops there, however far the finger goes around. */
 export class RollGrip {

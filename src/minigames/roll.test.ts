@@ -4,7 +4,7 @@ import { places } from '../content/places'
 import { isWon, keyOf, startOf, tumble, turn, type Board, type State, type Thing, type Way } from './rollBoard'
 import { batteryFor, deal, type Deal } from './rollDeal'
 import { peeker, planner, spinner, tapper, wins, type Player } from './rollPlayers'
-import { QUARTER, RollGrip } from './rollGrip'
+import { CATCH, QUARTER, RollGrip } from './rollGrip'
 import { dotsWin, goodLooks, luck, shortest } from './rollThinking'
 
 const { levels } = places.uranus.puzzle as RollRules
@@ -200,11 +200,11 @@ describe('his finger on the wheel', () => {
   it.each([1, -1])('catches where it began when the finger comes back, and then turns the other way (%i)', (side) => {
     const grip = new RollGrip(seen(0))
     sweep(grip, 0, side * 60)
-    for (const at of sweep(grip, side * 60, -side * 25).slice(12)) expect(at).toBeCloseTo(0)
-    sweep(grip, -side * 25, -side * 60)
-    expect(-side * grip.turned).toBeCloseTo(60 * RAD - 0.45)
+    for (const at of sweep(grip, side * 60, -side * 35).slice(12)) expect(at).toBeCloseTo(0)
+    sweep(grip, -side * 35, -side * 60)
+    expect(-side * grip.turned).toBeCloseTo(60 * RAD - CATCH)
     // And again on the way back.
-    for (const at of sweep(grip, -side * 60, -side * 5).slice(7)) expect(at).toBeCloseTo(0)
+    for (const at of sweep(grip, -side * 60, -side * 5).slice(5)) expect(at).toBeCloseTo(0)
   })
 
   it('does not catch when the finger only wobbles at the start', () => {

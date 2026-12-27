@@ -181,20 +181,20 @@ const stone = (): BufferGeometry => once('roll-rock', () => boulder(quality.ligh
 export const rockModel = (): Mesh => solid(stone(), paint('#8a7466', 'rock'))
 
 /** Shows where something would stop. */
-export function ghostModel(kind: Kind): Mesh {
+export function ghostModel(kind: Kind): Mesh<BufferGeometry, MeshBasicMaterial> {
   const color = { diamond: '#c9f4ff', rock: '#c9b3a3', bubble: '#c4f57e' }[kind]
   const ghost = new Mesh(
     kind === 'diamond' ? gem() : kind === 'bubble' ? ball() : stone(),
-    once(`roll-ghost-${kind}`, () => new MeshBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false, side: DoubleSide })),
+    once(`roll-ghost-${kind}`, () => new MeshBasicMaterial({ color, transparent: true, depthWrite: false, side: DoubleSide })),
   )
   ghost.renderOrder = 3
   return ghost
 }
 
 /** A red cross, for where something would be lost. */
-export const crossModel = (): Mesh => {
+export const crossModel = (): Mesh<BufferGeometry, MeshBasicMaterial> => {
   const bar = (turn: number) => new RoundedBoxGeometry(0.75, 0.16, 0.1, 2, 0.05).rotateZ(turn)
-  return new Mesh(once('roll-cross', () => mergeGeometries([bar(Math.PI / 4), bar(-Math.PI / 4)])), once('roll-cross-paint', () => new MeshBasicMaterial({ color: '#ff3b2f' })))
+  return new Mesh(once('roll-cross', () => mergeGeometries([bar(Math.PI / 4), bar(-Math.PI / 4)])), once('roll-cross-paint', () => new MeshBasicMaterial({ color: '#ff3b2f', transparent: true })))
 }
 
 /** The long arm that lets the wheel down. It ends in a fork behind the hub. */

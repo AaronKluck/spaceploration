@@ -15,6 +15,8 @@ const GRAVITY = 26
 const FRONT = new Plane(new Vector3(0, 0, 1), 0)
 /** How quickly the wheel turns by itself, and how closely it follows his finger. Never at once, so that it cannot jump. */
 const [SPIN, FOLLOW] = [11, 40]
+/** Turned this far, he sees clearly where things would roll. Before he turns it, that is only faint. */
+const CLEAR = 0.4
 
 interface Loose {
   kind: Kind
@@ -182,7 +184,7 @@ export class RollStage {
     if (this.falling !== undefined) this.fall(dt)
     for (const { model, kind } of this.things) this.pose(model, kind)
     for (const home of this.holes) home.rotation.z = -this.angle
-    this.ahead.update(this.clock, this.angle)
+    this.ahead.update(this.clock, this.angle, Math.min(1, Math.abs(this.angle - this.aim) / CLEAR))
     for (const hole of this.hot.values()) hole.update(dt)
   }
 
