@@ -31,7 +31,7 @@ export class Card {
     this.panel.replaceChildren(el('header', {}, el('h2', {}, title), close), ...inside.filter((n) => !!n))
     this.panel.hidden = false
     this.fact = undefined
-    this.print.hide()
+    this.hidePhoto()
   }
 
   /** The ruins have one badge for everything that is made up there, so only what is real gets its own. */
@@ -47,9 +47,13 @@ export class Card {
     this.print.show(fact)
   }
 
+  hidePhoto(): void {
+    this.print.hide()
+  }
+
   close(): void {
     this.panel.hidden = true
-    this.print.hide()
+    this.hidePhoto()
     this.closed()
   }
 }

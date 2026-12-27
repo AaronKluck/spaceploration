@@ -164,7 +164,7 @@ Failed launches never destroy a design. He gets it back immediately.
 
 Every fact in a photo mission has a real picture, and so do other facts where one fits, such as the first people on the Moon. It pops up with its card as if his own picture just developed. It shows again whenever he opens that fact, and a tap fills the screen with it. The first time, a voice says that it is a real photo.
 
-- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 4 MB.
+- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 6 MB. Each one only loads when it is shown.
 - Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
 - `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
 - `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
