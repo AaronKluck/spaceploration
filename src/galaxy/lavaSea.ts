@@ -1,5 +1,6 @@
 import { Color, Mesh, MeshBasicMaterial, PlaneGeometry, Vector3, Vector4, type Texture } from 'three'
 import { once } from '../core/once'
+import { quality } from '../core/quality'
 import { bakeFlat } from '../world/bake'
 import { clock, edit } from '../world/shading'
 
@@ -68,6 +69,8 @@ export interface SeaLook {
 }
 
 const LOOK: SeaLook = { white: '#fff3b0', hot: '#ffb21c', warm: '#ff4a06', dull: '#8f0c12', crust: '#2b1430', shine: '#a58bc4' }
+/** With full detail, everything goes through the lens in engine.ts, which makes bright yellow pale. So the lava starts out more orange there. */
+const THROUGH_LENS: Partial<SeaLook> = quality.light ? {} : { white: '#ffc93c', hot: '#ff8a00', warm: '#ff3c00', shine: '#8f74b0' }
 /** Seconds that a splash glows. */
 const SPLASH = 2.4
 
@@ -80,7 +83,7 @@ export class LavaSea {
   private readonly splashed = { value: new Vector4(0, 0, SPLASH, 0) }
 
   constructor(look: Partial<SeaLook> = {}, width = 160) {
-    const colors = Object.fromEntries(Object.entries({ ...LOOK, ...look }).map(([name, color]) => [name, { value: new Color(color) }]))
+    const colors = Object.fromEntries(Object.entries({ ...LOOK, ...THROUGH_LENS, ...look }).map(([name, color]) => [name, { value: new Color(color) }]))
     const material = edit(new MeshBasicMaterial({ toneMapped: false }), 'lava-sea', {
       uniforms: { skin: { value: skin() }, clock, frozen: this.frozen, splashed: this.splashed, ...colors },
       vertex: ['varying vec3 vPlace;', 'vPlace = (modelMatrix * vec4(transformed, 1.0)).xyz;'],

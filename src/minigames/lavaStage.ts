@@ -1,14 +1,12 @@
 import { Group, HemisphereLight, MathUtils, Plane, Vector3, type Object3D, type Raycaster } from 'three'
 import { calm } from '../core/engine'
 import { play } from '../core/sound'
-import { LavaBubbles } from '../galaxy/lavaBubbles'
-import { LavaSea } from '../galaxy/lavaSea'
 import { WarpShip } from '../galaxy/warpShip'
-import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { holds, startOf, type Board, type Hop, type State } from './lavaBoard'
 import { LavaCrew } from './lavaCrew'
+import { GOLD, LavaFroth } from './lavaFroth'
 import { crossMark, goodMark, lavaLevel, ringMark, stoneModel, TOP, type StoneModel } from './lavaModels'
 import { GAP, LavaView } from './lavaView'
 
@@ -17,7 +15,6 @@ const HOP = { seconds: 0.36, high: 0.75 }
 const THROW = { seconds: 0.54, high: 1.5 }
 const FLOOR = new Plane(new Vector3(0, 1, 0), -TOP)
 const VENT = 0.36
-const GOLD = ['#fff0b0', '#ffb347', '#ff6a2a']
 const SPARKS = ['#ffffff', '#ffe14a', '#8df0ff', '#ff8fd0']
 
 /** A stone he can tap now. */
@@ -33,10 +30,8 @@ export class LavaStage {
   readonly scene = sceneIn('space', 95).scene
   readonly view = new LavaView()
   readonly ship = new WarpShip()
-  private readonly sea = new LavaSea()
   private readonly crew = new LavaCrew(this.view)
-  private readonly puffs = new Puffs(110)
-  private readonly bubbles = new LavaBubbles(this.puffs, () => this.freeSpot())
+  private readonly froth = new LavaFroth((spot) => this.stones.every((_, i) => this.view.spot(i).distanceTo(spot) > GAP * 0.85))
   private readonly field = new Group()
   private readonly rings = Array.from({ length: 4 }, ringMark)
   private readonly crosses = Array.from({ length: 4 }, crossMark)
@@ -45,12 +40,14 @@ export class LavaStage {
   private stones: (StoneModel & { deep: number })[] = []
   private board!: Board
   private state!: State
+  /** Where the little volcanoes blow. */
+  private jets: Vector3[] = []
   private time = 0
 
   constructor() {
     lavaLevel.value = 0
     light(this.scene, 7, new Vector3(-5, 9, 4)).color.set('#fff2d6')
-    this.scene.add(this.sea.mesh, new HemisphereLight('#c9b6ff', '#ff5a14', 0.9), this.bubbles.group, this.field, this.crew.group, this.puffs.mesh, this.ship.group, ...this.rings, ...this.crosses, this.good)
+    this.scene.add(this.froth.group, new HemisphereLight('#c9b6ff', '#ff5a14', 0.9), this.field, this.crew.group, this.ship.group, ...this.rings, ...this.crosses, this.good)
   }
 
   lay(board: Board): void {
@@ -100,7 +97,7 @@ export class LavaStage {
     this.mark([])
     play('boing')
     this.burst(from, 0.1, 9, 1.1, 0.34, GOLD)
-    this.sea.splash(this.view.spot(from))
+    this.froth.splash(this.view.spot(from))
     this.crew.fly(tap, HOP.seconds, HOP.high, tap === to ? () => this.land(then) : () => this.throwOn(tap, to, then))
   }
 
@@ -120,7 +117,7 @@ export class LavaStage {
   }
 
   private burst(at: number, high: number, count: number, speed: number, size: number, colors: string[]): void {
-    this.puffs.burst(this.view.spot(at, high), count, speed, size, colors, 1)
+    this.froth.burst(this.view.spot(at, high), count, speed, size, colors)
   }
 
   /** It wobbles, because he can't go there. */
@@ -149,16 +146,13 @@ export class LavaStage {
 
   update(dt: number): void {
     this.time += dt
-    this.sea.update(dt)
     if (this.view.turn()) this.place()
     this.view.aim()
     this.crew.update(dt, this.state)
     this.stones.forEach((_, i) => this.sink(i, dt))
     const beat = 1 + Math.sin(this.time * 4) * 0.05
     for (const mark of [...this.rings, this.good]) mark.scale.setScalar(beat)
-    this.spray(dt)
-    this.bubbles.update(dt)
-    this.puffs.update(dt)
+    this.froth.update(dt, this.jets)
     const { isLifting } = this.crew
     this.view.placeShip(this.ship.group, this.state.at, isLifting, dt)
     this.ship.update(dt, isLifting ? 1 : 0)
@@ -166,6 +160,7 @@ export class LavaStage {
 
   private place(): void {
     this.stones.forEach(({ group }, i) => this.view.spot(i, 0, group.position))
+    this.jets = this.board.stones.flatMap(({ kind }, i) => (kind === 'jet' ? [this.view.spot(i, 0.3)] : []))
     this.crew.place()
   }
 
@@ -180,18 +175,5 @@ export class LavaStage {
     group.rotation.set(Math.sin(i * 3.7) * now * 0.5, 0, Math.cos(i * 5.1) * now * 0.5)
     group.visible = now < 0.97
     lid?.scale.setScalar(MathUtils.damp(lid.scale.x, left > 1 ? 1 : 0.001, 7, dt))
-  }
-
-  /** Open lava, away from every stone. */
-  private freeSpot(): Vector3 | undefined {
-    const spot = new Vector3((Math.random() - 0.5) * 13, 0, (Math.random() - 0.5) * 9)
-    return this.stones.every((_, i) => this.view.spot(i).distanceTo(spot) > GAP * 0.85) ? spot : undefined
-  }
-
-  /** Jets never stop, so that he can tell them from stones. */
-  private spray(dt: number): void {
-    const any = (size: number): number => (Math.random() - 0.5) * size
-    const jets = this.board.stones.flatMap(({ kind }, i) => (kind === 'jet' ? [i] : []))
-    for (const i of jets) if (Math.random() < dt * 9) this.puffs.add(this.view.spot(i, 0.3), new Vector3(any(0.7), 2.7 + any(1), any(0.7)), 0.22 + any(0.12), 0.7, GOLD[Math.floor(Math.random() * 3)])
   }
 }

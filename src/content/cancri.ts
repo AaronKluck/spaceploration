@@ -108,7 +108,7 @@ export const cancri: Stop = {
     painted: 'Imagined planets',
     paint: 'I painted these, too! Careful, captain, the little one is still hot. Ouch, ouch, ouch! Tap a planet!',
     seenPlanets: 'Those are all my planets, captain! Now let’s go to the hot one! Bring a hat!',
-    ship: { wide: [5, -2.5], tall: [-1.6, 5.1] },
+    ship: { wide: [-1.1, -2.7], tall: [-1.6, 5.1] },
     planets: [
       {
         id: 'e',
