@@ -22,7 +22,7 @@ import { dragonfly } from './dragonfly'
 import { canVisit, finished, isPlace, missing, nextPlaces, startFor } from './goals'
 import { meltProbe } from './meltProbe'
 import { hasWarp } from '../galaxy/unlock'
-import { foundCrossing, hasEnough, hearsRuins, piecesFound } from './pieces'
+import { hasEnough, hearsRuins, piecesFound, seeksCrossing } from './pieces'
 import { progressOn } from './progress'
 import { RealMap } from './realMap'
 import { RealScale } from './realScale'
@@ -246,7 +246,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function whereNext(): Line[] {
     if (view === 'close') return [closeLine()]
-    if (hasEnough() && !foundCrossing()) return [STAR_MAP_LINES.go]
+    if (seeksCrossing()) return [STAR_MAP_LINES.go]
     if (next.length) return next.flatMap((id) => goalLine(id) ?? [])
     if (!hasEnough()) return [STAR_MAP_LINES.hunt]
     return [hearsRuins() ? STAR_MAP_LINES.ruins : hasDish ? MAP_LINES.dish : MAP_LINES.allDone]
@@ -422,9 +422,9 @@ function dressedModel(id: BodyId): { group: Group; ball: Object3D } {
   return model
 }
 
-/** It stands out until he has opened it, and again when he can see where the lines cross. */
+/** It stands out until he has opened it, and again when he can see where the lines cross. Never once he can warp. */
 function starMapButton(): HTMLElement {
-  const isNew = !save.told.includes(STAR_MAP_SEEN) || (hasEnough() && !foundCrossing())
+  const isNew = (!save.told.includes(STAR_MAP_SEEN) && !hasWarp()) || seeksCrossing()
   return el('button', { class: `star-map-button only-easy ${isNew ? 'hint' : ''}`, onclick: () => go({ name: 'starMap' }) }, icon('piece'), 'Star map')
 }
 
