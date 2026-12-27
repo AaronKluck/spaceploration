@@ -93,6 +93,14 @@ export function meetings(sheet: Sheet, crease: Crease): Cell[] {
   return after.stars.filter((star) => from(star).length > 1 && !bad.some((cell) => sameCell(cell, star)))
 }
 
+/** Stars of one color that this fold brings into one row or column, but not together: for each two of them, where they land. */
+export function linedUp(sheet: Sheet, crease: Crease): [Cell, Cell][] {
+  const { along } = crease
+  const wereApart = sheet.stars.flatMap((a, i) => sheet.stars.slice(i + 1).filter((b) => a.color === b.color && a[along] !== b[along]).map((b) => [a, b]))
+  const landed = wereApart.map(([a, b]): [Cell, Cell] => [landing(sheet, crease, a), landing(sheet, crease, b)])
+  return landed.filter(([a, b]) => a[along] === b[along] && !sameCell(a, b))
+}
+
 /** Solved when all the stars of each color are one star. */
 export const isSolved = (sheet: Sheet): boolean => !trouble(sheet).length && new Set(sheet.stars.map((s) => s.color)).size === sheet.stars.length
 

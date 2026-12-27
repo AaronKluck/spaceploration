@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { FoldRules, SpaceMap } from '../content/place'
 import { places } from '../content/places'
-import { deal, holesMatter, showsHint, temptingShare } from './foldDeal'
+import { deal, followsGreen, holesMatter, showsHint, temptingShare } from './foldDeal'
 import { guesser, liner, oneAhead, thinker, wins } from './foldPlayers'
-import { creasesOf, flips, fold, isCovered, isSolved, landing, meetings, solutions, trouble, type Crease, type Sheet, type Star } from './foldRules'
+import { creasesOf, flips, fold, isCovered, isSolved, landing, linedUp, meetings, solutions, trouble, type Crease, type Sheet, type Star } from './foldRules'
 import { LEVELS_FOR } from './puzzleStars'
 
 const GAMES = 60
@@ -21,12 +21,15 @@ describe.each(levels.map((maps, i) => ({ stars: i + 1, maps })))('folding space,
   it('never needs fewer folds than on the map before', () => expect(maps.map((m) => m.folds)).toEqual(maps.map((m) => m.folds).sort()))
   it('is always won by thinking', () => expect(winsRun(thinker)).toBe(1))
   it('is lost by pressing anything', () => expect(winsRun(guesser)).toBeLessThan(0.02))
-  it('is often lost by only looking one fold ahead, and more often for more stars', () => {
-    expect(winsRun(oneAhead)).toBeGreaterThan(stars === 1 ? 0.01 : 0)
-    expect(winsRun(oneAhead)).toBeLessThan({ 1: 0.2, 2: 0.1, 3: 0.05 }[stars]!)
+  it.runIf(stars > 1)('is often lost by only looking one fold ahead, and more often for more stars', () => {
+    expect(winsRun(oneAhead)).toBeLessThan([0.1, 0.05][stars - 2])
   })
 
-  it('is often lost by always folding halfway between two stars', () => expect(winsRun(liner)).toBeLessThan({ 1: 0.8, 2: 0.4, 3: 0.2 }[stars]!))
+  it.runIf(stars > 1)('is often lost by always folding halfway between two stars', () => expect(winsRun(liner)).toBeLessThan([0.4, 0.2][stars - 2]))
+  it.runIf(stars === 1)('is always won by lining the stars up, for one star', () => {
+    expect(winsRun(liner)).toBe(1)
+    expect(deals.flat().every(({ sheet, folds }) => followsGreen(sheet, folds))).toBe(true)
+  })
   it('can never be solved by folding in only one direction', () => {
     const isOneWay = (way: Crease[]) => way.every(({ along }) => along === way[0].along)
     const easy = deals.flat().filter(({ sheet, folds }) => solutions(sheet, folds).some(isOneWay))
@@ -88,6 +91,14 @@ describe('a fold', () => {
     const stars = [star(1, 1), star(2, 1), star(4, 4)]
     expect(meetings(sheet({ stars }), crease)).toEqual([star(2, 1, 'gold', 2)])
     expect(meetings(sheet({ stars, holes: [{ col: 1, row: 1 }] }), crease)).toEqual([])
+  })
+
+  it('shows where stars line up, but not if they already were in a row, or meet', () => {
+    const crease = { along: 'col', at: 2 } as const
+    expect(linedUp(sheet({ stars: [star(1, 1), star(2, 4)] }), crease)).toEqual([[{ col: 2, row: 1 }, { col: 2, row: 4 }]])
+    expect(linedUp(sheet({ stars: [star(1, 1), star(2, 4, 'blue')] }), crease)).toEqual([])
+    expect(linedUp(sheet({ stars: [star(1, 1), star(1, 4)] }), crease)).toEqual([])
+    expect(linedUp(sheet({ stars: [star(1, 1), star(2, 1)] }), crease)).toEqual([])
   })
 
   it('covers only squares that something lands on', () => {

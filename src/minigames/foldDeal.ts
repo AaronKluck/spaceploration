@@ -1,5 +1,5 @@
 import type { SpaceMap } from '../content/place'
-import { creasesOf, fold, isSolved, landing, luck, sameCell, solutions, TRIES, trouble, type Cell, type Crease, type Sheet, type Star, type StarColor } from './foldRules'
+import { creasesOf, fold, isSolved, landing, linedUp, luck, meetings, sameCell, solutions, TRIES, trouble, type Cell, type Crease, type Sheet, type Star, type StarColor } from './foldRules'
 
 export interface Deal {
   sheet: Sheet
@@ -97,10 +97,18 @@ function works(sheet: Sheet, creases: Crease[]): boolean {
   return isSolved(now)
 }
 
-function isFair({ sheet, folds }: Deal, { holes, tricky }: SpaceMap): boolean {
+function isFair({ sheet, folds }: Deal, { holes, tricky, gentle }: SpaceMap): boolean {
+  if (gentle && !followsGreen(sheet, folds)) return false
   if (tricky !== undefined && temptingShare(sheet, folds) > tricky) return false
   if (solutions(sheet, folds - 1).length || luck(sheet, folds) > LUCK[folds]) return false
   return !holes || holesMatter(sheet, folds)
+}
+
+/** Does he always finish in time if every fold makes something green: a ring where stars meet, or a line between stars in a row? */
+export function followsGreen(sheet: Sheet, folds: number): boolean {
+  if (isSolved(sheet)) return true
+  const green = creasesOf(sheet).filter((crease) => meetings(sheet, crease).length || linedUp(sheet, crease).length)
+  return folds > 0 && green.length > 0 && green.every((crease) => followsGreen(fold(sheet, crease), folds - 1))
 }
 
 /** Black holes are not only there to look at: they close at least one way that would work without them. */
