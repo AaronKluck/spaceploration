@@ -1,4 +1,4 @@
-import type { Fact } from '../content/places'
+import type { Told } from '../content/places'
 import { el, icon } from '../core/dom'
 import { badge } from './badge'
 import { Print } from './print'
@@ -7,7 +7,7 @@ import { Print } from './print'
 export class Card {
   private readonly panel = el('section', { class: 'panel card' })
   private readonly print = new Print()
-  private fact?: Fact
+  private fact?: Told
   readonly root = el('div', { class: 'story' }, this.print.root, this.panel, this.print.big)
 
   constructor(private readonly closed: () => void) {
@@ -18,7 +18,11 @@ export class Card {
     return !this.panel.hidden
   }
 
-  isShowing(fact: Fact): boolean {
+  get hasPhoto(): boolean {
+    return !this.print.root.hidden
+  }
+
+  isShowing(fact: Told): boolean {
     return this.isOpen && this.fact === fact
   }
 
@@ -31,10 +35,15 @@ export class Card {
   }
 
   /** The ruins have one badge for everything that is made up there, so only what is real gets its own. */
-  openFact(fact: Fact, button: HTMLElement | false): void {
+  openFact(fact: Told, button: HTMLElement | false): void {
     const { title, level, text } = fact
     this.open(title, level !== 'madeUp' && badge(level), el('p', {}, text), button)
     this.fact = fact
+    this.showPhoto(fact)
+  }
+
+  /** The photo of a fact, beside whatever the card shows now. Nothing happens if it has none. */
+  showPhoto(fact: Told): void {
     this.print.show(fact)
   }
 

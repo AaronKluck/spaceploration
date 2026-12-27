@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { PIECE_LINES } from '../content/lines'
-import { BIG_DISH } from '../content/place'
+import { BIG_DISH, WARP_DRIVE } from '../content/place'
 import { places, type PlaceId, type Sight } from '../content/places'
+import { seeksStars } from '../galaxy/unlock'
 import { freshProgress, save } from '../save/save'
-import { CROSSING_FOUND, ENOUGH, hasEnough, hasPiece, hearsRuins, LINES, MOONS, piecesFound, piecesWanted } from './pieces'
+import { CROSSING_FOUND, ENOUGH, hasEnough, hasPiece, hearsRuins, LINES, MOONS, piecesFound, piecesWanted, seeksCrossing } from './pieces'
 import { CROSSING, isCrossing, planetAt, pointAt, SLOTS, STONE } from './starMapPlan'
 
 const win = (...ids: PlaceId[]) => save.earned.push(...ids.map((id) => (places[id] as Sight).puzzle!.reward))
@@ -33,6 +34,26 @@ describe('the pieces', () => {
     expect([hasEnough(), piecesWanted()]).toEqual([false, 12])
     win(MOONS[0])
     expect([hasEnough(), piecesWanted()]).toEqual([true, 15])
+  })
+  it('looks for where the lines cross once he has enough, until he finds it', () => {
+    expect(seeksCrossing()).toBe(false)
+    win(...MOONS)
+    expect(seeksCrossing()).toBe(true)
+    save.told.push(CROSSING_FOUND)
+    expect(seeksCrossing()).toBe(false)
+  })
+  it('points him to the stars from when he can warp until he has been to one', () => {
+    expect(seeksStars()).toBe(false)
+    save.earned.push(WARP_DRIVE)
+    expect(seeksStars()).toBe(true)
+    save.stops.push('alphaCentauri')
+    expect(seeksStars()).toBe(false)
+  })
+
+  it('does not send him back to the star map once he can warp', () => {
+    win(...MOONS)
+    save.earned.push(WARP_DRIVE)
+    expect(seeksCrossing()).toBe(false)
   })
   it('hears the ruins only with the dish, and after he finds where the lines cross', () => {
     win(...MOONS)

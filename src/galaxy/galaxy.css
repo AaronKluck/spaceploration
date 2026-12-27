@@ -1,0 +1,525 @@
+/* ---------- Other stars ---------- */
+
+/* What the warp ship says never looks like something real. */
+#bubble.ship {
+  background: #ffd9ef;
+  box-shadow: 0 5px 0 #d98cba;
+}
+
+#bubble.ship::before {
+  content: '★';
+  margin-right: 10px;
+  color: #c92a7b;
+}
+
+/* Around everything that is made up. */
+.pretend {
+  position: absolute;
+  inset: 0;
+  border: 10px solid #ff7fc4;
+  box-shadow: inset 0 0 40px rgb(255 127 196 / 55%);
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+  .pretend {
+    border-width: 6px;
+  }
+}
+
+.warp .badge {
+  position: absolute;
+  left: calc(var(--edge) + 4px);
+  bottom: 28px;
+  color: #fff;
+}
+
+.warp .light-years {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  gap: 34px;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.light-years dt {
+  color: #ffd1ea;
+}
+
+.light-years b {
+  font-size: 1.7em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.warp .skip {
+  right: calc(var(--edge) + 4px);
+}
+
+@media (max-width: 600px) {
+  .warp .light-years {
+    bottom: 104px;
+  }
+}
+
+.stars .name small {
+  font-weight: 400;
+}
+
+.stars:not([data-stars='easy']) .pins,
+[data-stars='easy'] .real-stars,
+[data-stars='easy'] .views button:not(.if-easy),
+[data-stars='near'] .views button:not(.if-near),
+[data-stars='far'] .views button:not(.if-far) {
+  display: none;
+}
+
+/* How far apart they really are. Every dot is moved into place by src/galaxy/realStars.ts. */
+.real-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+}
+
+.real-stars > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.far-dot i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  background: #ffd23e;
+  border-radius: 50%;
+  box-shadow: 0 0 22px 6px rgb(255 190 60 / 60%);
+}
+
+.far-dot.robot i {
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  background: #d9deee;
+  box-shadow: none;
+}
+
+.far-dot span {
+  position: absolute;
+  top: 18px;
+  display: grid;
+  justify-items: center;
+  padding: 3px 13px 6px;
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--panel);
+  border-radius: 18px;
+  transform: translateX(-50%);
+}
+
+.far-dot small {
+  font-weight: 400;
+}
+
+.far-dot.all span::after {
+  content: 'and all our planets';
+  font-size: 0.82em;
+  font-weight: 400;
+}
+
+.planets-ring::before {
+  position: absolute;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1);
+  border: 3px solid #8fb7ff;
+  border-radius: 50%;
+  content: '';
+}
+
+.planets-ring::after {
+  position: absolute;
+  bottom: calc(var(--r) + 8px);
+  width: 9em;
+  margin-left: -4.5em;
+  color: #cfe0ff;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.planets-ring.named::after {
+  content: 'All our planets';
+}
+
+.star-line::before {
+  position: absolute;
+  width: var(--long);
+  border-top: 3px dotted rgb(255 255 255 / 45%);
+  content: '';
+}
+
+@media (orientation: portrait) {
+  .star-line::before {
+    transform: rotate(-90deg);
+    transform-origin: 0 0;
+  }
+
+  .far-dot span {
+    top: -16px;
+    left: 24px;
+    justify-items: start;
+    transform: none;
+  }
+
+  .planets-ring::after {
+    bottom: auto;
+    left: calc(var(--r) * -1 - 7em);
+    top: calc(var(--r) * -1 - 1.2em);
+    margin-left: 0;
+  }
+}
+
+/* What is really at a star. The yellow spots sit above each thing. */
+.stop .spot {
+  margin-top: calc(var(--r) * -1 - 26px);
+}
+
+.not-real-size {
+  color: #d9cffb;
+  font-size: 16px;
+}
+
+.stop.reading :is(.heading, .corner) {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .stop .card {
+    top: auto;
+    right: 12px;
+    bottom: 20px;
+    left: 12px;
+    width: auto;
+    max-height: 50vh;
+  }
+
+  .stop .heading {
+    bottom: 116px;
+  }
+}
+
+@media (max-height: 480px) {
+  .stop .card {
+    top: 84px;
+    max-height: calc(100vh - 100px);
+    font-size: 19px;
+  }
+}
+
+/* A phone held sideways: beside our Sun, below Alpha Centauri. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  [data-stars='easy'] .views {
+    right: auto;
+    left: 21vw;
+  }
+}
+
+/* ---------- The made-up world ---------- */
+
+.imagined .pretend {
+  pointer-events: none;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Folds of cloth that close from both sides, and open again. */
+.curtain i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 51%;
+  background: repeating-linear-gradient(90deg, #d9509b 0, #ff8fcb 34px, #f56ab4 58px, #b93a80 74px);
+  animation: curtain 1.3s both ease-in-out;
+}
+
+.curtain i:last-child {
+  right: 0;
+  left: auto;
+  --side: 1;
+}
+
+.curtain.real i {
+  background: repeating-linear-gradient(90deg, #1f7f58 0, #4cc48e 34px, #37a876 58px, #17633f 74px);
+}
+
+@keyframes curtain {
+  0%,
+  100% {
+    transform: translateX(calc(var(--side, -1) * 101%));
+  }
+
+  40%,
+  62% {
+    transform: none;
+  }
+}
+
+.imagined .made-up {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px 14px;
+  background: #ffd9ef;
+  border-radius: 16px;
+}
+
+/* What scientists think about a guess, and the two buttons below it. */
+.stop .idea {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px 14px;
+  background: #fff0c2;
+  border-radius: 16px;
+}
+
+/* Beside a photo, how sure we are goes last on a small card. In here it stays on top. */
+.story .print-room:not([hidden]) + .card .idea .badge {
+  order: 0;
+}
+
+/* On a phone, what the ship said makes room for the photo. He has heard it already. */
+@media (max-width: 600px), (max-height: 480px) {
+  .story .print-room:not([hidden]) + .card:has(.idea) > p {
+    display: none;
+  }
+}
+
+.stop .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stop .ask {
+  background: #ffe08a;
+}
+
+/* As wide with either text, so that it stays put. */
+.stop .flipper {
+  min-width: 276px;
+  background: #ff7fc4;
+  box-shadow: 0 5px 0 #c92a7b;
+}
+
+.stop.imagined .flipper {
+  background: #9fe3b8;
+  box-shadow: 0 5px 0 #4f9c6c;
+}
+
+.imagined .corner .big {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+
+@media (max-width: 600px) {
+  .imagined .heading h1 {
+    font-size: 30px;
+  }
+
+  .imagined .heading .badge {
+    justify-content: center;
+  }
+
+  /* Two buttons share one row, below the name. */
+  .stop .corner {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .stop .corner .big:not(:only-child) {
+    flex: 1;
+    min-width: 0;
+    max-width: 50%;
+    padding-inline: 8px;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .imagined.reading .spot:not(.open) {
+    visibility: hidden;
+  }
+}
+
+/* The ice behind the name is almost white. */
+.imagined .heading {
+  text-shadow:
+    0 0 3px #1b1450,
+    0 2px 12px #1b1450;
+}
+
+/* On an upright tablet, the name goes above the buttons. */
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
+  .stop .heading {
+    bottom: 124px;
+  }
+}
+
+/* The name and two buttons share one row. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .stop .corner {
+    gap: 10px;
+  }
+
+  .stop .corner .big {
+    padding-inline: 18px;
+    font-size: 20px;
+  }
+
+  .stop .flipper {
+    min-width: 190px;
+  }
+
+  .imagined .heading h1 {
+    font-size: 30px;
+  }
+}
+
+.sorting {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  width: min(620px, calc(100vw - 2 * var(--edge)));
+  padding: 24px 28px 30px;
+  font-size: 23px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.sorting .question {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  min-height: 5.4em;
+  padding: 12px 18px;
+  background: #fff;
+  border: 5px solid #d8cfb9;
+  border-radius: 18px;
+}
+
+.sorting .is-real {
+  border-color: #1c7c43;
+}
+
+.sorting .is-fake {
+  background: #ffd9ef;
+  border-color: #c92a7b;
+}
+
+.imagined:has(.sorting) .pins {
+  visibility: hidden;
+}
+
+.sorting .piles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.sorting .pile {
+  display: grid;
+  min-height: 76px;
+  font-size: 23px;
+  background: #cdeed6;
+  box-shadow: 0 5px 0 #7dbb90;
+  place-items: center;
+}
+
+.sorting .pile.fake {
+  background: #ffc4e4;
+  box-shadow: 0 5px 0 #d98cba;
+}
+
+.sorting .pile:disabled:not(.right) {
+  opacity: 0.45;
+}
+
+.sorting .pile.right {
+  outline: 6px solid #ffd23e;
+}
+
+.sorting .marks {
+  display: flex;
+  gap: 10px;
+}
+
+.sorting .marks i {
+  width: 24px;
+  height: 24px;
+  background: #d8cfb9;
+  border-radius: 50%;
+}
+
+.sorting .marks .now {
+  background: #f08a1c;
+}
+
+.sorting .marks .real {
+  background: #1c7c43;
+}
+
+.sorting .marks .fake {
+  background: #c92a7b;
+}
+
+.sorting button[hidden] {
+  display: inline-block !important;
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .sorting .pile {
+    padding: 4px 6px 8px;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-height: 480px) {
+  .sorting {
+    gap: 8px;
+    padding: 12px 22px 18px;
+    font-size: 19px;
+  }
+
+  .sorting .question {
+    min-height: 3.6em;
+    padding: 6px 14px;
+  }
+
+  .sorting .pile {
+    min-height: 52px;
+  }
+}

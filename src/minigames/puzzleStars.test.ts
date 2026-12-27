@@ -71,3 +71,11 @@ it('starts over if the saved run makes no sense', () => {
     expect(runAt(id, 2)).toBe(0)
   }
 })
+
+it('works the same for a puzzle at another star', () => {
+  expect([starsAt('alphaCentauri'), nextStarAt('alphaCentauri'), mostStarsAt('alphaCentauri')]).toEqual([0, 1, 3])
+  keepRun('alphaCentauri', 2, 3)
+  expect(runAt('alphaCentauri', 2)).toBe(3)
+  winStarsAt('alphaCentauri', 2)
+  expect([starsAt('alphaCentauri'), runAt('alphaCentauri', 2)]).toEqual([2, 0])
+})

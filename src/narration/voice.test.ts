@@ -29,8 +29,9 @@ it('says that the ruins are made up as soon as he gets there', () => {
   expect(places.ruins.welcome).toMatch(/made up/)
 })
 
-it('says that something is made up only twice: with the first strange piece, and at the ruins', () => {
-  const lines = everyLine().filter((l) => /\bmade (this |it )?up\b/i.test(l.text))
+it('says that something near our Sun is made up only twice: with the first strange piece, and at the ruins', () => {
+  // At other stars, the warp ship makes things up as part of the story, and sorting real from made up is a game.
+  const lines = everyLine().filter((l) => /\bmade (this |it )?up\b/i.test(l.text) && !l.by && !l.id.startsWith('sort-'))
   expect(lines.map((l) => l.id).sort()).toEqual(['piece-first', 'welcome-ruins'])
 })
 

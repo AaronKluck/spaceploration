@@ -1,0 +1,110 @@
+/* ---------- The flare shelter ---------- */
+
+.shelter .pretend {
+  pointer-events: none;
+}
+
+.shelter-tools {
+  position: absolute;
+  right: calc(var(--edge) + 6px);
+  bottom: 24px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.shield-count,
+.suns {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 12px;
+}
+
+/* A small shield for every one he has to build. */
+.shield-count i {
+  width: 24px;
+  height: 24px;
+  background: #d8cfb9;
+  clip-path: polygon(0 0, 50% 12%, 100% 0, 100% 55%, 82% 82%, 50% 100%, 18% 82%, 0 55%);
+}
+
+.shield-count i.now {
+  background: #f08a1c;
+}
+
+.shield-count i.got {
+  background: #2f9e4f;
+}
+
+.suns {
+  background: #3a1c4f;
+  box-shadow: 0 5px 0 #23102f;
+}
+
+.suns i {
+  width: 24px;
+  height: 24px;
+  background: #6d4a80;
+  border-radius: 50%;
+}
+
+.suns i.on {
+  background: radial-gradient(circle, #fff3c4 15%, #ffb02e 45%, #ff5a1f 75%);
+  box-shadow: 0 0 12px 3px rgb(255 120 40 / 75%);
+}
+
+.suns.low i:not(.on) {
+  background: #ff9a6a;
+  animation: beat 0.7s ease-in-out infinite;
+}
+
+.shelter-help {
+  background: #ffb3dc;
+}
+
+.shelter-retry:disabled {
+  opacity: 0.45;
+}
+
+.reward li.ship {
+  padding: 8px 14px 10px;
+  background: #ffd9ef;
+  border-radius: 14px;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .shelter-tools {
+    right: 0;
+    left: 0;
+    bottom: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px 9px;
+  }
+
+  .shelter .shelter-retry,
+  .shelter .shelter-help {
+    min-height: 44px;
+    padding: 2px 20px 6px;
+  }
+
+  .shelter .shield-count,
+  .shelter .suns {
+    gap: 5px;
+    padding: 7px 10px 8px;
+  }
+
+  .shield-count i,
+  .suns i {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .shelter-tools {
+    bottom: 12px;
+    transform: scale(0.68);
+    transform-origin: bottom right;
+  }
+}

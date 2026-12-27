@@ -53,7 +53,7 @@ export const ruins: Sight = {
     steps: [
       'You folded space, and the giant gate woke up! Far away places were right next to each other!',
       'Scientists have an idea like this on paper. But nobody knows how to build it.',
-      'But somebody here knew how! Now you have a warp drive! Where could it take you one day?',
+      'But somebody here knew how! Now you have a warp drive! Where could it take you?',
     ],
     source: 'https://ntrs.nasa.gov/citations/20110015936',
     levels: [

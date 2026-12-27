@@ -7,6 +7,7 @@ import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
+import { hasWarp, seeksStars } from '../galaxy/unlock'
 import { hush, quiet, say, type Line } from '../narration/narrator'
 import { Card } from '../places/card'
 import { askToFly, rocketButton } from '../places/rocketButton'
@@ -23,7 +24,7 @@ import { fuelStop } from './fuelStop'
 import { dragonfly } from './dragonfly'
 import { canVisit, finished, flownTo, isPlace, missing, nextPlaces, startFor } from './goals'
 import { meltProbe } from './meltProbe'
-import { foundCrossing, hasEnough, hearsRuins, piecesFound } from './pieces'
+import { hasEnough, hearsRuins, piecesFound, seeksCrossing } from './pieces'
 import { progressOn } from './progress'
 import { RealMap } from './realMap'
 import { RealScale } from './realScale'
@@ -159,6 +160,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     el(
       'div',
       { class: 'views' },
+      hasWarp() && el('button', { class: `only-easy go ${seeksStars() ? 'hint' : ''}`, onclick: () => go({ name: 'stars', fromHome: true }) }, 'To the stars!'),
       piecesFound() > 0 && starMapButton(),
       el('button', { class: 'only-easy', onclick: () => setView('real') }, 'Show the real size'),
       el('button', { class: 'only-real', onclick: () => setView('zoomed') }, 'Zoom in on Earth'),
@@ -237,7 +239,8 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
 
   function whereNext(): Line[] {
     if (view === 'close') return [closeLine()]
-    if (hasEnough() && !foundCrossing()) return [STAR_MAP_LINES.go]
+    if (seeksStars()) return [MAP_LINES.stars]
+    if (seeksCrossing()) return [STAR_MAP_LINES.go]
     if (next.length) return next.flatMap((id) => goalLine(id) ?? [])
     if (!hasEnough()) return [STAR_MAP_LINES.hunt]
     return [hasDish ? MAP_LINES.dish : MAP_LINES.allDone]
@@ -414,9 +417,9 @@ function dressedModel(id: BodyId): { group: Group; ball: Object3D } {
   return model
 }
 
-/** It stands out until he has opened it, and again when he can see where the lines cross. */
+/** It stands out until he has opened it, and again when he can see where the lines cross. Never once he can warp. */
 function starMapButton(): HTMLElement {
-  const isNew = !save.told.includes(STAR_MAP_SEEN) || (hasEnough() && !foundCrossing())
+  const isNew = (!save.told.includes(STAR_MAP_SEEN) && !hasWarp()) || seeksCrossing()
   return el('button', { class: `star-map-button only-easy ${isNew ? 'hint' : ''}`, onclick: () => go({ name: 'starMap' }) }, icon('piece'), 'Star map')
 }
 

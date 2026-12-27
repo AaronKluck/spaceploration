@@ -297,7 +297,7 @@ const edgeGlow = (color: string, strength: number, size: number): Mesh =>
   glow(color, strength, size, FrontSide, 'pow(1.0 - facing, 2.8) * 0.7 * day')
 
 /** A soft light around the outside. Around a planet, only its day side glows. */
-function halo(color: string, strength: number, size: number, sunlit: boolean): Mesh {
+export function halo(color: string, strength: number, size: number, sunlit: boolean): Mesh {
   const edge = Math.sqrt(1 - 1 / size ** 2).toFixed(3)
   return glow(color, strength, size, BackSide, `pow(smoothstep(0.0, ${edge}, facing), 3.0) * 0.45${sunlit ? ' * day' : ''}`)
 }

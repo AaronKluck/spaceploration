@@ -1,9 +1,12 @@
 import '../../src/main'
 import './start.css'
+import { WARP_DRIVE } from '../../src/content/place'
 import { places, type PlaceId, type Sight } from '../../src/content/places'
+import type { StopId } from '../../src/content/stops'
 import { el } from '../../src/core/dom'
 import { go } from '../../src/core/router'
-import { freshProgress, parseProgress, save, store } from '../../src/save/save'
+import { wakeSound } from '../../src/core/sound'
+import { freshProgress, parseProgress, remember, save, store } from '../../src/save/save'
 import { CROSSING_FOUND, MOONS } from '../../src/travel/pieces'
 import { STAR_MAP_SEEN } from '../../src/travel/starMap'
 
@@ -18,6 +21,8 @@ interface Way {
   told?: string[]
   /** Starts at the ruins, instead of on the title screen. */
   isThere?: boolean
+  /** Starts with a warp to this star. */
+  to?: StopId
 }
 
 /** He has found where the lines cross, so his dish hears the ruins. */
@@ -28,8 +33,9 @@ const WAYS: Way[] = [
   { key: '', name: 'Play from the start', about: 'The real game. It remembers where you are.', pieces: 0 },
   { key: '.open', name: 'All worlds open', about: 'Every planet reached, and 11 pieces of the star map.', pieces: 11 },
   { key: '.map', name: 'Star map ready', about: 'The same, with 12 pieces. Tap “Star map”!', pieces: 12 },
-  { key: '.ruins', name: 'Fly to the ruins', about: 'New! Something beeps past Pluto. Tap “???” on the map.', pieces: 12, told: HEARD },
-  { key: '.door', name: 'Inside the ruins', about: 'New! Already there, with all 15 pieces for the secret door.', pieces: 15, told: HEARD, isThere: true },
+  { key: '.ruins', name: 'Fly to the ruins', about: 'Something beeps past Pluto. Tap “???” on the map.', pieces: 12, told: HEARD },
+  { key: '.door', name: 'Inside the ruins', about: 'Already there, with all 15 pieces for the secret door.', pieces: 15, told: HEARD, isThere: true },
+  { key: '.alpha', name: 'Alpha Centauri', about: 'New! Right to the nearest star, with the warp ship.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'alphaCentauri' },
 ]
 
 /** On a phone there is no other way to see what went wrong. */
@@ -52,7 +58,7 @@ function ahead({ pieces, told = [], isThere }: Way) {
 }
 
 function start(way: Way): void {
-  const { key, pieces, isThere } = way
+  const { key, pieces, isThere, to } = way
   const name = `spaceploration.v1${key}`
   ;(globalThis as { saveKey?: string }).saveKey = name
   let text: string | null = null
@@ -62,9 +68,12 @@ function start(way: Way): void {
     // It still works, but forgets.
   }
   Object.assign(save, text || !pieces ? parseProgress(text) : ahead(way))
+  if (to) remember(save.earned, WARP_DRIVE)
   store()
   menu.remove()
-  go(isThere ? { name: 'place', id: 'ruins' } : { name: 'title' })
+  if (!to) return go(isThere ? { name: 'place', id: 'ruins' } : { name: 'title' })
+  wakeSound()
+  go({ name: 'warp', to })
 }
 
 const menu = el(

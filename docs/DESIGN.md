@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets | Not decided yet | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri is built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -42,9 +42,11 @@ The last place in the solar system, and the only one that is made up (`madeUp` i
 - **Only one thing is left: the giant gate.** It stands on the globe, and in the puzzle. The first version also had a giant curl, a frozen garden, staircases, lamps and a table, and that was too much. More things only make the gate less special.
 - **No photo mission**, the only place without one, because there is nothing else to find. There are three spots to tap: the gate, and two true things about the Kuiper Belt.
 - **Never mixed up with real things:** Heart says once, when he arrives, that we made it up, and one pink "Made up" badge stays above the name. Nothing else there repeats it. The two true spots have the green badge and a source.
-- **The prize** is the warp drive, for folding space until the giant gate wakes up (see the mini-games). The gate opens for a few seconds, and he sees stars that nobody knows. Then it closes again. That hints at other stars, but promises nothing, because he cannot go there yet. Heart says that scientists only have an idea like it [on paper](https://ntrs.nasa.gov/citations/20110015936). From then on the gate glows, on the map too.
+- **The prize** is the warp drive, for folding space until the giant gate wakes up (see the mini-games). The gate opens for a few seconds, and he sees stars that nobody knows. Then it closes again. That hints at other stars, and the warp drive takes him to them. Heart says that scientists only have an idea like it [on paper](https://ntrs.nasa.gov/citations/20110015936). From then on the gate glows, on the map too.
 - **The secret room** (`src/places/secretRoom.ts`, from a button on the ruins' own screen) is only for fun, and nothing else depends on it. Its round door is as big as the star map, because the star map is the key: with all 15 pieces it rolls away. With fewer, he sees which ones are missing. Inside is an old model of Earth with [all the land in one piece](https://www.usgs.gov/faqs/what-was-pangea-0), as it was [when the first dinosaurs lived](https://pubs.usgs.gov/gip/dinosaurs/where.html), and little dinosaurs around it. The land has the green badge, and Heart says that this part is true. About the dinosaur toys Heart only wonders whether somebody came to Earth before there were people.
 - **On the maps:** it is "???" until he has been there, and only shows up once his dish has heard it (`secret` in the place file). It is never on the real map.
+
+With the warp drive, the map gets a “To the stars!” button. It bounces, and Heart points to it, until he has been to another star. From then on, the warp ship tells the made-up things. Everything past them is in [GALAXY.md](GALAXY.md), with how to add a stop.
 
 ### The alien star map
 
@@ -163,7 +165,7 @@ Failed launches never destroy a design. He gets it back immediately.
 Every fact in a photo mission has a real picture, and so do other facts where one fits, such as the first people on the Moon. It pops up with its card as if his own picture just developed. It shows again whenever he opens that fact, and a tap fills the screen with it. The first time, a voice says that it is a real photo.
 
 - A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 4 MB.
-- Only official pictures (NASA, ESA, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
+- Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
 - `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
 - `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
 - Made-up things never have a photo, and a test checks that.
@@ -178,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby and folding space have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space and the flare shelter have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -279,6 +281,7 @@ For every star:
 | Be a detective | Neptune | People found Neptune by working out what was tugging on Uranus |
 | Flyby | Pluto | New Horizons was too fast to stop, so people planned every picture long before |
 | Fold space | Ruins | Made up. [Physicists have written about it](https://ntrs.nasa.gov/citations/20110015936), but nobody knows how to build it |
+| Flare shelter | Alpha Centauri | Its little red star has big flares, and something in between can keep living things safe |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -520,6 +523,34 @@ A sheet is made backwards, from folds that work, so it can always be solved (`sr
 | The same, but always folds halfway between two stars when he can | 100% | 16% | 3% |
 | Presses anything | 0.03% | 0% | 0% |
 
+**The flare shelter** (`kind: 'shelter'` in the stop's file, `src/minigames/shelter.ts`): a flare is coming, and the made-up shell walkers need a shield. He drags odd-shaped pieces into a frame until no hole is left.
+
+- One little sun lights up for each piece in the frame, and goes out when he takes it off. Moving and turning are free. There are as many suns as pieces it takes, so the flare comes with the last one.
+- With a hole left, or a plant in the dark, the flare gets in and the shell walkers drop down and hide. Nothing starts over: his pieces stay, and he takes one off and goes on. This can only happen when there are pieces too many, or plants. In the other frames, a wrong piece leaves no room for the rest.
+- He may try as often as he likes. So this is the one puzzle where guessing does not lose. It just takes very long (see the table).
+- When he has put pieces down 15 times more than it takes, a "Help!" button comes up. The ship puts one piece in, and he does the rest. He always does the last two himself.
+- The long lines are only said once: "The shield held!" the first time ever, and what to do after a flare once each time he plays. After that the ship has six short cheers and four short oopsies.
+- "Retry" takes everything out.
+- Every star is a row of frames, three, five and seven, and each star brings something new:
+  - One star: only shapes, with three to five pieces.
+  - Two stars: he also turns the pieces, and later one is too many. Some squares are clear, and one has to go behind each plant. A plant in the dark droops at once. This is a clue, not a trick: with one plant, a player who fits pieces and looks at the light wins a frame of four pieces about four times as often.
+  - Three stars: tapping also flips the pieces over, so he has to think of each one as a mirror picture, too. A tap skips every turn or flip that would look the same. No frame can be done without a flip. Later there are one or two pieces too many.
+- Frames are made at random. They are only used if there are few ways to fill them, no two pieces are the same, and most places for the first piece are wrong (`shelterDeal.ts`). A hard one takes thousands of tries, so the next one is made a little at a time while he plays (`DealAhead`).
+
+`shelter.test.ts` plays them. How often each player gets through a whole run, without help, if they give up on a frame after putting down as many pieces as it takes, or five or ten times as many (20 frames for each shield, 10 games on each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks it through, at once | 100% | 100% | 100% |
+| Puts each piece where it fits best, at once | 7.5% | 0.02% | 0% |
+| The same, five times as many | 13% | 0.6% | under 0.001% |
+| The same, ten times as many | 16% | 0.8% | under 0.001% |
+| Puts pieces anywhere they fit, at once | 0.003% | 0% | 0% |
+| The same, five times as many | 5% | under 0.001% | under 0.001% |
+| The same, ten times as many | 13% | 0.03% | under 0.001% |
+
+The first frame on its own is easier: putting pieces anywhere wins it about 1 time in 7 at once, and 3 times in 4 with ten times as many pieces.
+
 ### Two maps
 
 - **Easy map:** big planets, close together. Used for play. Moons stay hidden until he taps their planet, and the asteroid belt is one thing to tap that opens up to show Vesta and Ceres. New small worlds should join a group like that instead of getting a spot of their own. While he still has to win Jupiter's prize, Jupiter bounces up close too, and tapping it there leads straight back to it.
@@ -534,9 +565,9 @@ The real map slides sideways, from the Sun to past Pluto, by dragging, scrolling
 |---|---|---|
 | **We know** | Green check | Just says it |
 | **Scientists think** | Yellow question mark | Starts with "Scientists think..." |
-| **Made up** (the star map, and from the ruins onward) | Pink star, once for the whole place | Heart says it once, when it is new |
+| **Made up** (the star map, and from the ruins onward) | Pink star, once for the whole place | Heart says it once, when it is new. At other stars, the warp ship tells it |
 
-Never rely on color alone: the icon, the word and what is said all differ.
+Never rely on color alone: the icon, the word and what is said all differ. At other stars, where most is made up, that is not enough. There, he flips between two views of the same planets: the real one, where a planet that nobody has seen is a gray ball with lines, and the imagined one, where the warp ship has painted it. The imagined one is behind a curtain, has a pink edge the whole time, and is told by another voice.
 
 **Where each one belongs:**
 
@@ -565,7 +596,7 @@ All shapes are built in code. Generated images are only for flat things: charact
 ## Voice and sound
 
 - **Heart** (Kokoro `af_heart`, its best-graded voice) says everything. Emma and George were tried first and had odd quirks.
-- There is no alien voice.
+- **The warp ship** (`am_santa`, a bit faster and lower) is a silly character. It says everything that is made up at other stars, in a pink bubble. Heart never says those things there, and the ship never tells a fact.
 - What she says is also in a speech bubble. Tapping the bubble puts it away, and she goes on talking. The next thing she says gets its own bubble.
 - Lines are recorded ahead of time and shipped as files, so the game costs nothing to play and works offline. `npm run voices` records whatever is new or changed. The browser's own voice fills in for anything missing.
 - To use Dad's voice for a line, replace its file in `src/narration/voice/`. The tool leaves it alone until that line's text changes.
