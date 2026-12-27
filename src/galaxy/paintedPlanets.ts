@@ -4,6 +4,7 @@ import { once } from '../core/once'
 import { bakeBall } from '../world/bake'
 import { halo } from '../world/planets'
 import { floater } from './floater'
+import { pearl } from './pearl'
 import { tail } from './tail'
 
 /** A planet of radius 1, the way it could look. Its +x side always faces its star. */
@@ -14,7 +15,7 @@ export interface Painted {
 }
 
 /** Each is made the first time he imagines it. The ideas behind them are in the stop's own file. */
-const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball }
+const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball, pearl }
 
 export const paintedPlanet = (look: PaintedLook): Painted => MAKERS[look]()
 

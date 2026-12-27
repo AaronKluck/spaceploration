@@ -125,8 +125,12 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **Scientists think:** it is about half rock and half gas.
 - **Nobody knows:** if it has moons. Our own giant planets have many, so inventing one is fair.
 - **Wow:** two sunsets, and two shadows, one from each sun.
-- **To visit:** the planet from above, and an invented moon to land on.
-- **Puzzle: two shadows.** Two suns shine on a few blocks and throw one shadow on each wall. He builds one thing out of blocks whose two shadows match two pictures. A second idea is under [long shadows](#long-shadows-an-idea-for-kepler-16).
+- **To visit:** the painted planet from above, and an invented moon to land on, because the planet has no ground. The moon has no name.
+- **The painted planet** (`src/galaxy/pearl.ts`) has pale clouds with blue and rose. It wobbles like a top, as [another planet with two suns](https://arxiv.org/abs/1401.7275) could. A small moon full of volcanoes drags a golden cloud around it ([an idea from WASP-49 b](https://www.jpl.nasa.gov/news/does-distant-planet-host-volcanic-moon-like-jupiters-io/)). A moon [as heavy as Earth](https://arxiv.org/abs/1201.2302) throws two shadows on the clouds.
+- **The moon** (`src/galaxy/duskMoon.ts`): everything has two shadows. One sun goes down, and then the other. The trees are [black](https://phys.org/news/2011-04-black-trees-blossom-world-suns.html), with one roof above the other. **Glimmers** live in the shade: they shut in the light, and open and glow in the dark (`src/galaxy/glimmer.ts`).
+- **Puzzle: two shadows.** See `DESIGN.md`. A second idea, not used, is under [long shadows](#long-shadows-an-idea-not-used).
+- **Left out:** that the planet stopped passing in front of its suns in 2018, seen from Earth, and will start again around 2042. I only found it on Wikipedia and in a newspaper.
+- **Built.** For now it needs only the jar from Alpha Centauri. Later it should need the ones from TRAPPIST-1 and 55 Cancri (`requires` in `src/content/kepler16.ts`).
 
 ### 5. Betelgeuse
 
@@ -242,7 +246,7 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | 1. Alpha Centauri | Flare shelter. Built |
 | 2. TRAPPIST-1 | Planet drums |
 | 3. 55 Cancri | The floor is lava |
-| 4. Kepler-16 | Two shadows |
+| 4. Kepler-16 | Two shadows. Built |
 | 5. Betelgeuse | Star furnace |
 | 6. Crab pulsar | The lighthouse |
 | 7. Sagittarius A* | Echo helpers |
@@ -317,13 +321,13 @@ Two ideas were not picked, and could fit another stop. In a rough simulation, no
 - **Star mobile.** He hangs stars and planets on a bar so that it stays level. Two stars really do go around a balance point like that. It is close to schoolwork. Someone who learns from every tilt won 86% of the first boards and 42% of the last ones, and guessing won 37% and 0.5%.
 - **Flare ferry.** He carries animals to the dark side, and some can't be left alone together. A lot to remember, and little science. Guessing, but never making a mistake that he can see, won 19% of the first boards and 0.5% of the last.
 
-### Long shadows, an idea for Kepler-16
+### Long shadows, an idea not used
 
-First meant for Alpha Centauri. The user liked it, but two suns fit it better. He plants seeds on a small board: flowers need light, shy animals need shade, and trees throw long shadows but need light themselves. He has to picture the shadows before he presses "Grow!". Later, ice melts only in the light, for thirsty plants.
+First meant for Alpha Centauri, and then for Kepler-16, where the user picked two shadows after trying a demo of each. He plants seeds on a small board: flowers need light, shy animals need shade, and trees throw long shadows but need light themselves. He has to picture the shadows before he presses "Grow!". Later, ice melts only in the light, for thirsty plants.
 
 - With two suns, every tree would throw two shadows, and only where they cross is it really dark.
 - On the harder gardens of a rough simulation with one sun, random planting won about 13% of the first ones, 2% of the third, and 0.1% of the hardest, for each try.
-- Weak: it looks a bit like the mirrors. Pick this one or two shadows, not both.
+- Weak: it looks a bit like the mirrors. Kepler-16 has two shadows now, so don't use this one as well.
 
 ## Real or made up, when most is made up
 
@@ -438,13 +442,13 @@ To add a stop:
 ## Weak spots in the plan as a whole
 
 - **It is big.** Each new puzzle in our solar system took a session of its own and many rounds of fixing. Seven more is as much again.
-- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are about four, and no pictures. Without the photo hunt, landing and digging, a stop is also shorter than a planet, and more depends on its one puzzle.
+- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are seven from good sources, and no pictures. Without the photo hunt, landing and digging, a stop is also shorter than a planet, and more depends on its one puzzle.
 - **Only three of the seven main stops have a known planet with ground.** Kepler-16, Betelgeuse, the Crab and Sagittarius A* need an invented place for the puzzle.
 - **He is six and a half now.** The last stops may come a year or more from now, so their puzzles can be harder than today's, and should not be designed yet.
 
 ## Not checked
 
-- No child has tried a puzzle yet. The flare shelter has pretend players in its tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
+- No child has tried a puzzle yet. The flare shelter and the two shadows have pretend players in their tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
 - Webb was going to look for the planet at Alpha Centauri A [again in August 2026](https://en.wikipedia.org/wiki/Alpha_Centauri_Ab). I found no result.
 - The pictures were found through their official pages. Nobody has looked at each one to see if it is clear enough for a photo card.
 - Some sources are news pages or preprints and not the final papers: SS 433 (a reprint of the observatory's own release), 55 Cancri in 2026, and Proxima c. Hawking's bet and the sunset-ring idea come from magazine and society pages.

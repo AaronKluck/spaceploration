@@ -179,7 +179,7 @@ export class StarSystem {
 
   private moveCamera(dt: number, isTall: boolean): void {
     const { camera, at, target } = this
-    const all = isTall ? distanceFor(camera, 5.6, 13.2) : distanceFor(camera, 14.6, innerHeight < 480 ? 8.6 : 8.2)
+    const all = isTall ? distanceFor(camera, 5.6, 13.2) : distanceFor(camera, ...(this.stop.room ?? [14.6, innerHeight < 480 ? 8.6 : 8.2]))
     const close = at && distanceFor(camera, at.pin.size * 5, at.pin.size * 5)
     const goal = close ? MathUtils.clamp(close, this.isPainted ? 2.5 : 5, all) : all
     const tall = 2 * Math.tan(MathUtils.degToRad(camera.fov / 2)) * goal
