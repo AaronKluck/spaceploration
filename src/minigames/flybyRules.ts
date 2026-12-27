@@ -2,7 +2,7 @@
 import type { Flyby } from '../content/place'
 import type { Wish } from './flybyBoard'
 import { deal, type Deal } from './flybyDeal'
-import { emptyPlan, flyPlan, missingFrom, shotsIn, type Plan, type Shot } from './flybyPlan'
+import { badStops, emptyPlan, flyPlan, missingFrom, shotsIn, type Plan, type Shot } from './flybyPlan'
 
 /** How many robots he can send past the same moons. */
 export const ROBOTS = 3
@@ -84,7 +84,7 @@ export class FlybyRound {
 
   /** Says if he got every picture. If so, he may go on to the next flight. */
   finish(shots: Shot[]): boolean {
-    this.bad = new Set(shots.filter(({ trouble }) => trouble).map(({ stop }) => stop))
+    this.bad = badStops(shots)
     const isDone = !missingFrom(this.board, this.plan).length
     if (isDone) this.at++
     else this.over = !this.robots

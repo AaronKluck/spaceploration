@@ -49,6 +49,9 @@ export function flyPlan(board: Board, plan: Plan): Shot[] {
   return shots
 }
 
+/** The stops where a picture goes wrong. */
+export const badStops = (shots: Shot[]): Set<number> => new Set(shots.filter(({ trouble }) => trouble).map(({ stop }) => stop))
+
 /** What he still has no good picture of. */
 export function missingFrom(board: Board, plan: Plan): Wish[] {
   const got = new Set(flyPlan(board, plan).flatMap((shot) => shot.got))

@@ -12,7 +12,7 @@ import { aimAt, troubleWith, type Wish } from './flybyBoard'
 import { FlybyCamera } from './flybyCamera'
 import { FlybyFlight, inFrontOf } from './flybyFlight'
 import { FlybyPanel } from './flybyPanel'
-import { canPoint, inPicture, shotsIn, type Shot } from './flybyPlan'
+import { badStops, canPoint, flyPlan, inPicture, shotsIn, type Shot } from './flybyPlan'
 import { FlybyRound, ROBOTS } from './flybyRules'
 import { FlybyStage } from './flybyStage'
 import { givePrize } from './prize'
@@ -20,6 +20,8 @@ import { keepRun, runAt } from './puzzleStars'
 
 /** How far he slides his finger from one stop to the next, in pixels. */
 const SLIDE = 70
+/** Up to this many stars, a picture that cannot work turns red as soon as he plans it. With more, he finds out on the flight. */
+const WARNS_UNTIL = 1
 
 /** Plan every picture of one flight past Pluto, and then watch the robot take them. More `stars` are harder. */
 export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Screen {
@@ -61,9 +63,10 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
 
   /** After something changed: shows the plan, and what the camera can see from here. */
   function arrange(): void {
-    const { board, plan, bad, gift } = round
+    const { board, plan, gift } = round
+    const bad = stars > WARNS_UNTIL ? round.bad : badStops(flyPlan(board, plan))
     const got = plan.map((wish, stop) => (wish ? inPicture(board, wish, stop) : []))
-    // After a flight, what went wrong is missing again.
+    // What went wrong is still missing.
     const planned = new Set(plan.flatMap((wish, stop) => (wish && !bad.has(stop) ? [wish, ...got[stop]] : [])))
     stage.show(plan, now, bad)
     panel.showWishes(board.wishes, planned)

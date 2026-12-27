@@ -50,6 +50,18 @@ export const dabbler =
 const isLit = ({ board, plan }: FlybyRound, stop: number, wish: Wish): boolean =>
   !troubleWith(board, wish, stop) && canPoint(board, plan, stop, aimAt(board, wish, stop))
 
+/** Goes from stop to stop, and takes any picture that works right there. One time in five he plans one in the dark. After a flight, he only fixes what went wrong. */
+export const beginner =
+  (random: () => number): Player =>
+  (round) => {
+    round.bad.forEach((stop) => round.aim(stop, undefined))
+    for (const stop of round.plan.keys()) {
+      const left = missingFrom(round.board, round.plan).filter((wish) => !round.plan.includes(wish))
+      const open = random() < 0.2 ? left : left.filter((wish) => isLit(round, stop, wish))
+      if (!round.plan[stop] && round.filmLeft && open.length) round.aim(stop, pick(open, random))
+    }
+  }
+
 /** Starts at the first stop, and takes the fullest picture that works right there. The same plan as `luckOfHurrying`. */
 export const hurrier =
   (random: () => number): Player =>

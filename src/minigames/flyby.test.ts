@@ -4,7 +4,7 @@ import { pluto } from '../content/pluto'
 import { aimAt, apart, heartAngle, isTooClose, MOONS, moonAngle, moonAt, ORBITS, probeAt, sightAlong, troubleWith, type Board, type Wish } from './flybyBoard'
 import { deal } from './flybyDeal'
 import { emptyPlan, flyPlan, inPicture, missingFrom, shotsIn } from './flybyPlan'
-import { dabbler, hurrier, planner, robotsNeeded, tapper, type Player } from './flybyPlayers'
+import { beginner, dabbler, hurrier, planner, robotsNeeded, tapper, type Player } from './flybyPlayers'
 import { FlybyRound, ROBOTS } from './flybyRules'
 import { luckOfHurrying, optionsOf, solutions } from './flybyThinking'
 import { dice } from './dice'
@@ -51,19 +51,29 @@ describe.each([1, 2, 3])('pretend players in the run for star %i', (stars) => {
   it('nearly never win if they tap at random', () => {
     expect(wholeRun(stars, tapper)).toBeLessThan(0.001)
   })
-  it('hardly ever win if they take whatever they see first', () => {
-    expect(wholeRun(stars, hurrier)).toBeLessThan(stars === 1 ? 0.1 : 0.01)
+  it.runIf(stars > 1)('hardly ever win if they take whatever they see first', () => {
+    expect(wholeRun(stars, hurrier)).toBeLessThan(0.01)
   })
-  it('win a lot less if they know the rules, but do not think ahead', () => {
-    expect(wholeRun(stars, dabbler)).toBeLessThan([0.35, 0.1, 0.05][stars - 1])
+  it.runIf(stars > 1)('win a lot less if they know the rules, but do not think ahead', () => {
+    expect(wholeRun(stars, dabbler)).toBeLessThan([0.1, 0.05][stars - 2])
+  })
+})
+
+describe('a beginner in the run for one star', () => {
+  it('always wins by going from stop to stop, and taking any picture in the light', () => {
+    expect(wholeRun(1, hurrier)).toBe(1)
+  })
+  it('usually wins, even if one picture in five is in the dark', () => {
+    expect(wholeRun(1, beginner)).toBeGreaterThan(0.75)
   })
 })
 
 describe.each(flights)('$name', ({ stars, flight }) => {
-  it('has enough plans that work, and is not too easy for someone in a hurry', () => {
+  it('has enough plans that work, and is not too easy for someone in a hurry, except for a beginner', () => {
     for (const { board, answer } of roundsOf(flight)) {
       expect(solutions(board, flight.ways).length).toBe(flight.ways)
-      expect(luckOfHurrying(board)).toBeLessThanOrEqual(flight.luck)
+      if (flight.gentle) expect(luckOfHurrying(board)).toBeCloseTo(1)
+      else expect(luckOfHurrying(board)).toBeLessThanOrEqual(flight.luck!)
       expect(missingFrom(board, answer)).toEqual([])
       expect(shotsIn(answer)).toBeLessThanOrEqual(flight.film)
     }

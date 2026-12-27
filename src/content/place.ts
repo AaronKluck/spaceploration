@@ -330,8 +330,10 @@ export interface Flyby {
   wishes: ('charon' | 'styx' | 'nix' | 'kerberos' | 'hydra' | 'heart')[]
   /** How many pictures he can take. With fewer than wishes, two of them have to fit in one. Otherwise, two never do. */
   film: number
-  /** How often someone who never looks ahead may win, from 0 to 1. Lower is harder. */
-  luck: number
+  /** For beginners: going from stop to stop and taking any picture in the light always works. */
+  gentle?: boolean
+  /** Or else: how often someone who never looks ahead may win, from 0 to 1. Lower is harder. */
+  luck?: number
   /** There are always at least this many plans that work. */
   ways: number
 }
