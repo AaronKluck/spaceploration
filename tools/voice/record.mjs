@@ -42,8 +42,13 @@ const SOUNDS_LIKE = {
 }
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
 
-/** No spelling fixes "Ta-da", which came out as two separate words. These are Kokoro's own sounds: a quick "tuh", then a long "daaah". */
-const TA_DA = { wrong: 'tˈɑːdˈɑː', right: 'tədˈɑːɑːɑː' }
+/**
+ * No spelling fixes "Ta-da", which came out as two separate words, so these are Kokoro's own sounds.
+ * Don't repeat the ɑː to make it longer: that adds a "wuh" at the end.
+ * The ship's "Ta-da!" (ship-there.mp3) was joined by hand to get a longer "dah": the "ta" and the rest at speed 1.1,
+ * the "dah" from 'tədˈɑːː' at speed 0.7. Recording that line again gives a shorter "dah".
+ */
+const TA_DA = { wrong: 'tˈɑːdˈɑː', right: 'tədˈɑː' }
 
 const work = mkdtempSync(join(tmpdir(), 'voices-'))
 const { everyLine, TRUTH } = await loadScript()
