@@ -18,19 +18,24 @@ const PLENTY = 60
 const NUDGES = [0, 3, -3, 6, -6, 9, -9, 12, -12]
 /** In degrees. Any closer than this, and he could not tell what the camera can do. */
 const HAIR = 3.5
+/** Chances are added up from fractions, so they can be off by this much. */
+const TINY = 1e-9
 
-/** Moons in random places, but only if there are enough ways to get every picture, and rushing usually does not find it. */
+/** Moons in random places, but only if there are enough ways to get every picture. Rushing usually does not find one, except for beginners. */
 export function deal(flyby: Flyby, random = Math.random): Deal {
-  let best: { board: Board; luck: number } | undefined
-  for (let i = 0; i < TRIES && !(best && best.luck <= flyby.luck); i++) {
+  let best: { board: Board; off: number } | undefined
+  for (let i = 0; i < TRIES && !(best && best.off < TINY); i++) {
     const board = withFairTurn(shuffle(flyby, random))
     if (!board || solutions(board, flyby.ways).length < flyby.ways) continue
-    const luck = luckOfHurrying(board)
-    if (!best || luck < best.luck) best = { board, luck }
+    const off = missesBy(flyby, luckOfHurrying(board))
+    if (!best || off < best.off) best = { board, off }
   }
   if (!best) throw new Error('No way to get every picture')
   return { board: best.board, answer: pick(solutions(best.board, PLENTY), random) }
 }
+
+/** How far the luck of someone in a hurry is from what this flight asks for. */
+const missesBy = ({ gentle, luck = 1 }: Flyby, found: number): number => (gentle ? 1 - found : Math.max(0, found - luck))
 
 /** Puts one moon after another in a random place, Charon first, because it can hide the others. Gives up if there is no room left. */
 function shuffle({ stops, turn, film, wishes }: Flyby, random: () => number): Board | undefined {
