@@ -68,12 +68,12 @@ export interface ShelterRules extends Prize {
 
 /** One song for the planet drums: which planets pass in front of the star, and when? */
 export interface DrumSong {
-  /** How many planets are playing, and how many more he has to leave out. */
+  /** How many planets are playing, and how many more he has to leave out. A song for one planet is always the triangle, to learn how it works. */
   play: number
   extra?: number
   /** Two planets pass at the same time somewhere. */
   twice?: boolean
-  /** Every planet that fits is in the right place, so he never has to take one back. */
+  /** Every planet that fits is in the right place, so he never has to take one back. There are no such songs for three planets. */
   gentle?: boolean
 }
 

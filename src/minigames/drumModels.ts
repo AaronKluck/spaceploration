@@ -58,6 +58,8 @@ export class DrumModel {
   /** How big the copies are. */
   private readonly balls: Mesh[]
   private readonly lines: Mesh[]
+  /** From every copy straight out to the rim, to show which circle it belongs to. */
+  private readonly spokes: Mesh[]
   private readonly ring: Mesh
   private readonly bumps: number[]
 
@@ -68,8 +70,9 @@ export class DrumModel {
     this.bumps = this.balls.map(() => 0)
     const line = once('drum-line', () => new CylinderGeometry(1, 1, 1, 8))
     this.lines = Array.from({ length: count === 2 ? 1 : count }, () => new Mesh(line, once(`drum-line-${drum}`, () => flat(COLOR[drum], 0.6))))
+    this.spokes = this.balls.map(() => new Mesh(line, once(`drum-spoke-${drum}`, () => flat(COLOR[drum], 0.85))))
     this.ring = new Mesh(once(`drum-ring-${drum}`, () => new TorusGeometry(RING[drum], 0.014, 6, 96)), once('drum-ring', () => flat('#b9a6ff', 0.45)))
-    this.group.add(this.planet, this.ring, ...this.balls, ...this.lines)
+    this.group.add(this.planet, this.ring, ...this.balls, ...this.lines, ...this.spokes)
   }
 
   /** The copy that plays on this beat jumps. */
@@ -93,8 +96,16 @@ export class DrumModel {
       one.scale.set(0.028, a.distanceTo(b), 0.028)
       one.rotation.z = Math.atan2(a.x - b.x, b.y - a.y)
     })
+    const long = RIM - 0.2 - radius
+    this.spokes.forEach((one, i) => {
+      const angle = this.angle + angleOf(i * EVERY[drum]) + wobble
+      one.visible = out > 0.95
+      one.position.copy(spotAt(angle, radius + long / 2, 0.05))
+      one.scale.set(0.045, long, 0.045)
+      one.rotation.z = -angle
+    })
     const jump = Math.max(...this.bumps)
-    this.planet.scale.setScalar(Math.max(0.001, 0.4 * (1 - out) * (1 + jump * 0.18)))
+    this.planet.scale.setScalar(Math.max(0.001, 0.4 * (1 - out) * (1 + jump * 0.35)))
     this.planet.rotation.y += dt * 0.5
     this.ring.visible = out > 0.95
   }
@@ -105,9 +116,11 @@ export class Slices {
   readonly group = new Group()
   private readonly slices: Mesh<RingGeometry, MeshBasicMaterial>[]
   private readonly flashes: number[]
+  /** How brightly the slices without a planet blink, while the ship talks about them. */
+  blink = 0
   private readonly looks: { color: Color; see: number }[]
 
-  constructor(dark: number[]) {
+  constructor(private readonly dark: number[]) {
     const wide = (Math.PI * 2) / BEATS
     this.flashes = dark.map(() => 0)
     this.looks = dark.map((n) => ({ color: new Color(n ? '#0d0524' : '#b3602c'), see: n ? 0.85 : 0.78 }))
@@ -129,6 +142,7 @@ export class Slices {
     this.slices.forEach(({ material }, i) => {
       const flash = (this.flashes[i] = Math.max(0, this.flashes[i] - dt * 2.6))
       material.color.copy(this.looks[i].color).lerp(FLASH, flash * 0.55)
+      if (!this.dark[i]) material.color.lerp(BLINK, this.blink)
       material.opacity = MathUtils.lerp(this.looks[i].see, 0.85, flash * 0.6)
     })
   }
@@ -141,6 +155,7 @@ export class Slices {
   }
 }
 const FLASH = new Color('#8f6bff')
+const BLINK = new Color('#ffd27a')
 
 /** The mark of one planet on the rim: empty, filled by a planet, or missing one. */
 export class Hole {
@@ -149,7 +164,10 @@ export class Hole {
   private readonly fill: Mesh
   private bump = 0
   private size = 0
+  /** From 0 to 1, while the ship talks about it. */
+  blink = 0
   private drum?: Drum
+  private isMissing = false
 
   constructor(beat: number, step: number) {
     this.ring = new Mesh(once('drum-hole', () => new TorusGeometry(0.2, 0.035, 10, 32)), once('drum-hole-rim', () => flat('#d8ccff')))
@@ -165,7 +183,7 @@ export class Hole {
     if (drum && drum !== this.drum) this.bump = 1
     this.drum = drum
     if (drum) this.fill.material = skin(drum)
-    this.ring.material = isMissing ? once('drum-hole-missing', () => flat('#ff4b5c')) : once('drum-hole-rim', () => flat('#d8ccff'))
+    this.isMissing = isMissing
   }
 
   jump(): void {
@@ -173,19 +191,16 @@ export class Hole {
   }
 
   update(dt: number): void {
+    this.ring.material = this.isMissing
+      ? once('drum-hole-missing', () => flat('#ff4b5c'))
+      : this.blink > 0.35
+        ? once('drum-hole-blink', () => flat('#ffd23e'))
+        : once('drum-hole-rim', () => flat('#d8ccff'))
     this.bump = Math.max(0, this.bump - dt * 3)
     this.size = MathUtils.damp(this.size, this.drum ? 0.19 : 0, 14, dt)
     this.fill.scale.setScalar(Math.max(0.001, this.size))
-    this.group.scale.setScalar(1 + Math.sin(this.bump * Math.PI) * 0.5)
+    this.group.scale.setScalar(1 + Math.max(Math.sin(this.bump * Math.PI) * 0.5, this.blink * 0.75))
   }
-}
-
-/** A small light for every beat on which no planet passes. */
-export function brightDot(beat: number): Mesh {
-  const one = new Mesh(disc(), once('drum-bright', () => flat('#ffd27a')))
-  one.scale.setScalar(0.075)
-  one.position.copy(spotAt(angleOf(beat), RIM))
-  return one
 }
 
 /** Red crosses on copies that are in the wrong place. */
@@ -237,10 +252,19 @@ export function passer(): Mesh {
   return one
 }
 
-/** A soft plate behind each planet beside the wheel. */
+/** A soft plate behind each planet beside the wheel, with a note on it: a tap plays its drum. */
 export function plate(): Mesh {
   const one = new Mesh(disc(), once('drum-plate', () => flat('#2a1857', 0.75)))
   one.scale.setScalar(1.12)
   one.position.z = -0.4
+  const white = once('drum-note', () => flat('#fff3c4'))
+  const [head, stem, flag] = [new Mesh(disc(), white), new Mesh(once('drum-note-stem', () => new BoxGeometry(0.05, 0.34, 0.01)), white), new Mesh(once('drum-note-flag', () => new BoxGeometry(0.17, 0.07, 0.01)), white)]
+  head.scale.set(0.12, 0.095, 1)
+  stem.position.set(0.09, 0.17, 0)
+  flag.position.set(0.15, 0.3, 0)
+  flag.rotation.z = -0.5
+  const note = new Group().add(head, stem, flag)
+  note.position.set(0.74, -0.78, 0.6)
+  one.add(note)
   return one
 }

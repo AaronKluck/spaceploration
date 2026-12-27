@@ -5340,25 +5340,25 @@
     "pitch": 1
   },
   "ship-drums-intro": {
-    "text": "Hear that? Thump! Every time a planet flies in front of the star, the star gets a little darker. Each planet plays its own beat. Can you put the band together?",
+    "text": "Hear that? Thump! Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-drums-steps": {
-    "text": "Pull a planet onto the wheel and slide it around, until it fills the dark spots. Then press Play!",
+    "text": "Pull a planet onto the wheel. Turn it, until all its dots line up with circles. Then press Play!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-drums-twice": {
-    "text": "See the spot with two holes? Two planets go there on the very same beat!",
+    "text": "Look, two circles together! That means two planets go there, on the very same beat.",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
   },
   "ship-drums-extra": {
-    "text": "One planet is not playing in this song. Which one? And look, one spot has two holes. Two planets go there on the very same beat!",
+    "text": "One of these planets is not playing in this song. Tap them, listen, and find out which one!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5370,7 +5370,7 @@
     "pitch": 0.88
   },
   "ship-drums-wrong": {
-    "text": "Bonk! Something was off. Slide a planet to another spot, and play it again!",
+    "text": "Bonk! Every circle needs a planet, and no circle means no planet. Turn one, and play it again!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5437,6 +5437,24 @@
   },
   "ship-drums-oops-3": {
     "text": "Almost! Try another spot!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-circles": {
+    "text": "See the circles around the edge? Every circle needs a planet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-none": {
+    "text": "And where there is no circle, no planet goes there!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-hear": {
+    "text": "Every planet has its own drum. Tap a planet to hear it, and then listen for it in the song!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88

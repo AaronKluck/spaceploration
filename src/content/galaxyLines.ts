@@ -63,12 +63,15 @@ export const SHELTER_OOPS = [
 
 /** The planet drums, at TRAPPIST-1. */
 export const DRUM_LINES = {
-  intro: ship('drums-intro', 'Hear that? Thump! Every time a planet flies in front of the star, the star gets a little darker. Each planet plays its own beat. Can you put the band together?'),
-  steps: ship('drums-steps', 'Pull a planet onto the wheel and slide it around, until it fills the dark spots. Then press Play!'),
-  twice: ship('drums-twice', 'See the spot with two holes? Two planets go there on the very same beat!'),
-  extra: ship('drums-extra', 'One planet is not playing in this song. Which one? And look, one spot has two holes. Two planets go there on the very same beat!'),
+  intro: ship('drums-intro', 'Hear that? Thump! Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!'),
+  circles: ship('drums-circles', 'See the circles around the edge? Every circle needs a planet!'),
+  none: ship('drums-none', 'And where there is no circle, no planet goes there!'),
+  steps: ship('drums-steps', 'Pull a planet onto the wheel. Turn it, until all its dots line up with circles. Then press Play!'),
+  hear: ship('drums-hear', 'Every planet has its own drum. Tap a planet to hear it, and then listen for it in the song!'),
+  twice: ship('drums-twice', 'Look, two circles together! That means two planets go there, on the very same beat.'),
+  extra: ship('drums-extra', 'One of these planets is not playing in this song. Tap them, listen, and find out which one!'),
   full: ship('drums-full', 'The wheel is full! Take a planet off first.'),
-  wrong: ship('drums-wrong', 'Bonk! Something was off. Slide a planet to another spot, and play it again!'),
+  wrong: ship('drums-wrong', 'Bonk! Every circle needs a planet, and no circle means no planet. Turn one, and play it again!'),
   answer: ship('drums-answer', 'Oopsie! Listen, this is how it goes!'),
   help: ship('drums-help', 'Here is a new song, and I put one planet on for you!'),
 } satisfies Record<string, Line>

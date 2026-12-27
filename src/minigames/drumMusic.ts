@@ -6,12 +6,15 @@ export const BEAT = 0.36
 /** Sounds are ordered this much ahead of time, so that they are never late. */
 const AHEAD = 0.12
 
-/** Every planet has its own little tune, all from the same five notes, so that any of them sound good together. */
-const TUNES: Record<Drum, { notes: number[]; type: OscillatorType; length: number; volume: number }> = {
-  e: { notes: [784, 880, 1047, 880, 784, 659], type: 'triangle', length: 0.16, volume: 0.3 },
-  f: { notes: [523, 392, 440, 392], type: 'triangle', length: 0.3, volume: 0.42 },
-  g: { notes: [330, 392, 294], type: 'square', length: 0.22, volume: 0.13 },
-  h: { notes: [131, 98], type: 'sine', length: 0.75, volume: 0.75 },
+/**
+ * Every planet has its own little tune, all from the same five notes, so that any of them sound good together. `ring` is a second
+ * note above the first, and it makes each planet sound like a different thing: a bell, a wooden bar, a horn, and a big drum.
+ */
+const TUNES: Record<Drum, { notes: number[]; type: OscillatorType; length: number; volume: number; ring: [times: number, length: number, volume: number] }> = {
+  e: { notes: [1047, 1175, 1319, 1175, 1047, 880], type: 'sine', length: 0.35, volume: 0.26, ring: [2.76, 0.18, 0.12] },
+  f: { notes: [523, 440, 587, 440], type: 'triangle', length: 0.14, volume: 0.5, ring: [4, 0.04, 0.25] },
+  g: { notes: [262, 294, 220], type: 'sawtooth', length: 0.3, volume: 0.17, ring: [1.007, 0.3, 0.12] },
+  h: { notes: [131, 98], type: 'sine', length: 0.6, volume: 0.8, ring: [2, 0.25, 0.4] },
 }
 /** Joins in when he gets a song right, twice around the wheel. */
 const LEAD = [1047, 0, 1175, 1319, 0, 1047, 880, 0, 1047, 784, 0, 0, 1047, 0, 1175, 1319, 0, 1568, 1319, 0, 1175, 1047, 0, 0]
@@ -19,10 +22,11 @@ const BASS = [131, 0, 0, 165, 0, 0, 98, 0, 0, 110, 0, 0]
 
 /** The planet hits its drum. `beat` counts on from song to song. */
 export function hit(drum: Drum, beat: number, at: number, loud: number): void {
-  const { notes, type, length, volume } = TUNES[drum]
+  const { notes, type, length, volume, ring } = TUNES[drum]
   const pitch = notes[Math.floor((beat % BEATS) / EVERY[drum])]
-  note(at, pitch, pitch * 0.985, length, type, volume * loud)
-  note(at, pitch * 3, pitch * 2, 0.03, 'triangle', 0.16 * loud)
+  // The big drum falls, like a real one.
+  note(at, pitch * (drum === 'h' ? 1.6 : 1), pitch * 0.985, length, type, volume * loud)
+  note(at, pitch * ring[0], pitch * ring[0], ring[1], drum === 'g' ? 'sawtooth' : 'sine', ring[2] * loud)
 }
 
 /** The star gets darker: a soft thump, and a deeper one for two planets. */

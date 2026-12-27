@@ -7,7 +7,7 @@ import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { BEATS, DRUMS, drumsAt, EVERY, firstFor, type Drum, type State } from './drumBoard'
 import type { Song } from './drumDeal'
-import { angleOf, brightDot, COLOR, Crosses, DrumModel, hand, Hole, passer, plate, RIM, RING, Slices, spotAt } from './drumModels'
+import { angleOf, COLOR, Crosses, DrumModel, hand, Hole, passer, plate, RIM, RING, Slices, spotAt } from './drumModels'
 
 /** His finger may be this far outside the rim and still be on the wheel. */
 const REACH = RIM + 0.75
@@ -32,6 +32,9 @@ const TALL: Layout = {
   wheel: new Vector3(0, 1.6, 0),
   slot: (i, count) => new Vector3((i - (count - 1) / 2) * 2.45, -4.9, 0),
 }
+
+/** What the ship talks about: every circle, the spots with two, or the ones without any. */
+export type Part = 'circles' | 'twice' | 'none'
 
 /** What a finger found. */
 export interface Touch {
@@ -72,6 +75,8 @@ export class DrumStage {
   private shakes: Partial<Record<Drum, number>> = {}
   /** How long the planets still dance. */
   private party = 0
+  private part?: Part
+  private blinking = 0
   private readonly spot = new Vector3()
 
   constructor() {
@@ -93,7 +98,8 @@ export class DrumStage {
     this.wheel.add(this.slices.group)
     this.rim.clear()
     this.holes = song.dark.map((dark, beat) => Array.from({ length: dark }, (_, i) => new Hole(beat, i)))
-    this.rim.add(...this.holes.flat().map(({ group }) => group), ...song.dark.flatMap((dark, beat) => (dark ? [] : [brightDot(beat)])))
+    this.rim.add(...this.holes.flat().map(({ group }) => group))
+    this.blinkAt()
     this.isLaid = false
     this.show(state)
   }
@@ -129,6 +135,19 @@ export class DrumStage {
 
   clearMarks(): void {
     this.judge(new Set())
+  }
+
+  /** This part of the wheel blinks, until something else does. */
+  blinkAt(part?: Part): void {
+    this.part = part
+    this.blinking = 0
+  }
+
+  private blink(dt: number): void {
+    this.blinking += dt
+    const now = calm.matches ? 0.7 : (1 - Math.cos(this.blinking * 5)) / 2
+    this.slices!.blink = this.part === 'none' ? now : 0
+    for (const holes of this.holes) for (const hole of holes) hole.blink = this.part === 'circles' || (this.part === 'twice' && holes.length > 1) ? now : 0
   }
 
   // ---------- Touching ----------
@@ -189,6 +208,11 @@ export class DrumStage {
     for (const drum of drumsAt(this.state, beat)) this.models[drum].bump(Math.floor(beat / EVERY[drum]))
   }
 
+  /** This planet plays all by itself. */
+  sing(drum: Drum, count: number): void {
+    this.models[drum].bump(count % (BEATS / EVERY[drum]))
+  }
+
   jump(beat: number): void {
     for (const hole of this.holes[beat]) hole.jump()
   }
@@ -217,6 +241,7 @@ export class DrumStage {
     this.hand.rotation.z = -angleOf(now)
     this.darken(now)
     this.star.rotation.y += dt * 0.15
+    this.blink(dt)
     this.slices?.update(dt)
     for (const hole of this.holes.flat()) hole.update(dt)
     DRUMS.forEach((drum) => this.move(drum, dt, now))

@@ -22,16 +22,18 @@ export function deal(rules: DrumSong, random: Random = Math.random): Song {
 
 function tryDeal({ play, extra = 0, twice, gentle }: DrumSong, random: Random): Song | undefined {
   const mixed = DRUMS.map((drum) => [random(), drum] as const).sort(([a], [b]) => a - b).map(([, drum]) => drum)
+  // Never at the top, where it would need no turning.
+  if (play === 1) return songOf({ g: 1 + Math.floor(random() * 3) }, ['g'])
   const answer: State = {}
   for (const drum of mixed.slice(0, play)) answer[drum] = Math.floor(random() * EVERY[drum])
-  const dark = darkness(answer)
-  const tray = DRUMS.filter((drum) => mixed.indexOf(drum) < play + extra)
-  if (Math.max(...dark) !== (twice ? 2 : 1)) return undefined
-  const song = { dark, tray, answer }
+  const song = songOf(answer, DRUMS.filter((drum) => mixed.indexOf(drum) < play + extra))
+  if (Math.max(...song.dark) !== (twice ? 2 : 1)) return undefined
   if (ways(song).length > 1) return undefined
   if (gentle && !isGentle(song)) return undefined
   return song
 }
+
+const songOf = (answer: State, tray: Drum[]): Song => ({ dark: darkness(answer), tray, answer })
 
 /** Every way to put planets on the wheel. */
 export function allStates(tray: Drum[]): State[] {

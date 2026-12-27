@@ -27,12 +27,13 @@ describe.each(ALL)('song $number for star $star', ({ rules }) => {
     }
   })
 
-  it('is seldom won by guessing', () => expect(winRate(rules, guesser)).toBeLessThan(0.3))
+  // The first song is only there to show how it works.
+  it.runIf(rules.play > 1)('is seldom won by guessing', () => expect(winRate(rules, guesser)).toBeLessThan(0.3))
 })
 
 describe('one star', () => {
-  it('is always won by turning planets until they fit, as long as each one has one place', () => {
-    for (const rules of SONGS[0].filter((song) => song.gentle)) expect(winRate(rules, fitter, 1)).toBe(1)
+  it('is always won by turning planets until they fit', () => {
+    for (const rules of SONGS[0]) expect(winRate(rules, fitter, 1)).toBe(1)
   })
 
   it('is hardly ever won by guessing', () => expect(run(1, guesser)).toBeLessThan(0.02))

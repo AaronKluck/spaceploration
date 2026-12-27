@@ -1,7 +1,7 @@
 import { DRUM_CHEERS, DRUM_LINES, DRUM_OOPS } from '../content/galaxyLines'
 import type { DrumSong } from '../content/stops'
 import { later, type Screen } from '../core/engine'
-import { play } from '../core/sound'
+import { play, soundTime } from '../core/sound'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './drums.css'
 import { BEATS, darkness, drumsAt, drumsIn, EVERY, isWon, placed, wrongBeats, type Drum, type State } from './drumBoard'
@@ -9,6 +9,7 @@ import { deal, openingOf } from './drumDeal'
 import { band, BEAT, Beats, bonk, hit, thump } from './drumMusic'
 import { DrumPanel } from './drumPanel'
 import { DrumStage } from './drumStage'
+import { newsFor, RULES, type Told } from './drumTalk'
 
 /** He can play a song this often before he gets a new one. */
 export const TRIES = 3
@@ -43,6 +44,8 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
   /** Beats of this show that he has heard. */
   let judged = new Set<number>()
   let hushed = 0
+  /** The planet that plays all by itself now. */
+  let solo: { drum: Drum } | undefined
   const heard = new Set<Line>()
   /** With one star, he sees at once what fits. */
   const sees = stars === 1
@@ -104,15 +107,35 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
     play('thunk')
   }
 
+  /** The music stops for a moment, and he hears only this planet, at its own speed. */
+  function playAlone(drum: Drum): void {
+    if (solo?.drum === drum) return
+    const mine = (solo = { drum })
+    quiet()
+    const wait = EVERY[drum] * BEAT * 1000
+    const times = drum === 'h' ? 2 : 3
+    for (let i = 0; i < times; i++) later(i * wait, () => solo === mine && strike(drum, i))
+    later(times * wait, () => {
+      if (solo === mine) solo = undefined
+    })
+  }
+
+  function strike(drum: Drum, count: number): void {
+    hit(drum, count * EVERY[drum], soundTime() ?? 0, 1)
+    stage.sing(drum, count)
+  }
+
   // ---------- The show ----------
 
   /** The whole song once around, and every wrong beat goes bonk. */
   function start(): void {
     if (mode !== 'ready') return
     mode = 'show'
+    solo = undefined
     shows++
     panel.wait()
     quiet()
+    stage.blinkAt()
     hushed = 0
     judged = new Set()
     stage.clearMarks()
@@ -131,16 +154,18 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
       if (isRight) for (const drum of here) hit(drum, beat, at, 1)
       return
     }
+    if (solo) return
     const loud = mode === 'party' ? 1 : hushed > 0 ? 0.18 : 0.5
-    if (song.dark[beat]) thump(song.dark[beat], at, loud)
-    for (const drum of here) hit(drum, beat, at, loud)
+    if (song.dark[beat]) thump(song.dark[beat], at, loud * 0.6)
+    // He hears who belongs here, and louder once that planet is in its place.
+    for (const drum of drumsAt(song.answer, beat)) hit(drum, beat, at, here.includes(drum) ? loud : loud * 0.6)
     if (mode === 'party') band(count, at)
   }
 
   function pass(count: number): void {
     const beat = count % BEATS
     if (mode === 'show' && count === BEATS) return finish()
-    stage.beat(beat)
+    if (!solo) stage.beat(beat)
     if (mode === 'party') return stage.spark(beat)
     if (mode !== 'show') return
     judged.add(beat)
@@ -165,6 +190,7 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
 
   function win(): void {
     mode = 'party'
+    stage.blinkAt()
     done++
     helped = 0
     tries = TRIES
@@ -183,8 +209,7 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
       }
       song = deal(songs[done])
       begin()
-      const news = newsFor(done)
-      if (news) tell(news)
+      explain(newsFor(songs, done))
     })
   }
 
@@ -204,17 +229,21 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
       helped = Math.min(helped + 1, playing() - 1)
       song = deal(songs[done])
       begin()
-      talk(DRUM_LINES.help)
+      if (helped) talk(DRUM_LINES.help)
+      else explain(RULES)
     })
   }
 
   // ---------- What to say ----------
 
-  function newsFor(index: number): Line | undefined {
-    const isNew = (has: (song: DrumSong) => unknown): boolean => !!has(songs[index]) && !songs.slice(0, index).some(has)
-    if (isNew((one) => one.extra)) return DRUM_LINES.extra
-    if (isNew((one) => one.twice)) return DRUM_LINES.twice
-    return undefined
+  /** Says one thing after the other, and what it is about blinks. It stops when he plays the song. */
+  function explain([next, ...rest]: Told[]): void {
+    const [now, seen] = [song, shows]
+    if (!next) return stage.blinkAt()
+    const [line, part] = next
+    talk(line)
+    stage.blinkAt(part)
+    later(speakingTime(line.text), () => mode === 'ready' && song === now && shows === seen && explain(rest))
   }
 
   /** The music gets softer while somebody talks. */
@@ -229,10 +258,7 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
     talk(line)
   }
 
-  later(500, () => {
-    talk(intro)
-    later(speakingTime(intro.text), () => !shows && !drumsIn(state).length && tell(DRUM_LINES.steps))
-  })
+  later(500, () => explain([[intro], ...RULES, ...newsFor(songs, done)]))
 
   if (import.meta.env.DEV) Object.assign(window, { drumTest: { answer: () => song.answer, put: change, start } })
 
@@ -244,17 +270,14 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
       const touch = mode === 'ready' ? stage.pick(ray) : undefined
       if (!touch) return
       const { drum, isWaiting } = touch
+      // A tap on a planet beside the wheel plays its drum, and a tap on the wheel turns it one beat on.
+      if (isWaiting) return playAlone(drum)
       if (isFixed(drum)) return cannot(drum)
-      const now = state[drum]
-      // A tap on a planet beside the wheel puts it on or takes it off, and a tap on the wheel turns it one beat on.
-      if (isWaiting) return isFull(drum) ? undefined : change(drum, now === undefined ? 0 : undefined)
-      change(drum, (now! + 1) % EVERY[drum])
+      change(drum, (state[drum]! + 1) % EVERY[drum])
     },
     grab(ray) {
       const touch = mode === 'ready' ? stage.pick(ray) : undefined
       if (!touch) return
-      if (isFixed(touch.drum)) return cannot(touch.drum)
-      if (isFull(touch.drum)) return
       play('tap')
       // The words could cover the wheel. The voice goes on.
       quiet()
@@ -262,7 +285,12 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
     },
     drag(_dx, _dy, ray) {
       const moved = stage.drag(ray)
-      if (moved) change(moved.drum, moved.first)
+      if (!moved || state[moved.drum] === moved.first) return
+      if (isFixed(moved.drum)) {
+        stage.drop()
+        cannot(moved.drum)
+      } else if (isFull(moved.drum)) stage.drop()
+      else change(moved.drum, moved.first)
     },
     drop: () => stage.drop(),
     update(dt) {
