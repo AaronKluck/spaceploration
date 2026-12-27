@@ -1,7 +1,7 @@
 import { Group, MathUtils, Object3D, PerspectiveCamera, Vector3 } from 'three'
 import { ALMOST_LINES, BACK_LINES, CLOSE_LINES, LOCKED_LINES, MAP_LINES, MOON_LINES, NEXT_LINES, STAR_MAP_LINES } from '../content/lines'
 import { BIG_DISH, DRAGONFLY, FUEL_STOP, MELT_PROBE } from '../content/place'
-import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type RocketGoal, type Sight } from '../content/places'
+import { clusterOf, isMoon, membersOf, places, type Cluster, type PlaceId, type Sight } from '../content/places'
 import { TRUTH } from '../content/truth'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
@@ -9,6 +9,7 @@ import { go } from '../core/router'
 import { play, rumble } from '../core/sound'
 import { hush, quiet, say, type Line } from '../narration/narrator'
 import { Card } from '../places/card'
+import { askToFly, rocketButton } from '../places/rocketButton'
 import { remember, save } from '../save/save'
 import { Puffs } from '../world/effects'
 import { openGate } from '../world/kuiper/gate'
@@ -20,7 +21,7 @@ import { cloudBalloon } from './cloudBalloon'
 import { giantDish } from './farRobots'
 import { fuelStop } from './fuelStop'
 import { dragonfly } from './dragonfly'
-import { canVisit, finished, isPlace, missing, nextPlaces, startFor } from './goals'
+import { canVisit, finished, flownTo, isPlace, missing, nextPlaces, startFor } from './goals'
 import { meltProbe } from './meltProbe'
 import { foundCrossing, hasEnough, hearsRuins, piecesFound } from './pieces'
 import { progressOn } from './progress'
@@ -143,6 +144,9 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     quiet()
     hush()
   })
+  const flyAgain = rocketButton(() => askToFly(choice, flownTo(cluster!)))
+  const showFlyAgain = () => (flyAgain.hidden = view !== 'close' || !flownTo(cluster!).length)
+  showFlyAgain()
 
   const ui = el(
     'div',
@@ -151,6 +155,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     realMap.ui,
     el('p', { class: 'badge real-truth only-real', 'data-level': 'known' }, el('span', { class: 'icon' }, TRUTH.known.icon), 'How long it took to fly there'),
     el('button', { class: 'round top-left', label: 'Back', onclick: back }, icon('back')),
+    flyAgain,
     el(
       'div',
       { class: 'views' },
@@ -169,6 +174,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     tapped = true
     if (next === 'real') realMap.open()
     view = ui.dataset.view = next
+    showFlyAgain()
     play('tap')
     if (next === 'easy') quiet()
     else say(next === 'close' ? closeLine() : next === 'real' && hasDish ? MAP_LINES.robots : MAP_LINES[next])
@@ -208,24 +214,11 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     if (id in LOCKED_LINES) say(lockedLine(id as keyof typeof LOCKED_LINES))
   }
 
-  /** Moons are a short hop from their planet, so they do not need a new rocket. */
+  /** He only has to fly to a world once. Moons are a short hop from their planet, so they do not need a new rocket. */
   function setOff(id: PlaceId): void {
-    const visited = save.visited.includes(id)
-    // Up close to a planet with a prize to win, he goes right back to it.
-    if (id === cluster && !finished(id)) go({ name: 'place', id })
-    else if (isMoon(id)) go(visited ? { name: 'place', id } : { name: 'map', travelTo: id })
-    else if (visited) offerVisit(id)
+    if (save.visited.includes(id)) go({ name: 'place', id })
+    else if (isMoon(id)) go({ name: 'map', travelTo: id })
     else go({ name: 'hangar', target: id })
-  }
-
-  /** He has been there before, so he does not have to fly again. */
-  function offerVisit(id: RocketGoal): void {
-    choice.open(
-      places[id].name,
-      el('button', { class: 'big go', onclick: () => go({ name: 'place', id }) }, 'Visit'),
-      el('button', { class: 'big go', onclick: () => go({ name: 'hangar', target: id }) }, 'Build a rocket'),
-    )
-    say(MAP_LINES.visited)
   }
 
   function startTrip(to: PlaceId): void {

@@ -1169,12 +1169,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "map-visited": {
-    "text": "You have been here before! Do you want to visit, or build a rocket?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "idea-jupiter": {
     "text": "It is dim out there! Giant solar wings catch enough light for the ion engine. Then lift it with the very best fuel.",
     "voice": "af_heart",
@@ -4813,6 +4807,12 @@
   },
   "ring-leftover": {
     "text": "Now the biggest crash is not the best start! Which ice will be left for the next snowball?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fly-again": {
+    "text": "Do you want to build a rocket, and fly here again?",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

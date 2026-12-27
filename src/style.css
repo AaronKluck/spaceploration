@@ -138,6 +138,18 @@ button:focus-visible {
   left: var(--edge);
 }
 
+/* Below the back button. */
+.fly-again {
+  position: absolute;
+  top: 96px;
+  left: var(--edge);
+}
+
+.fly-again[hidden],
+.place:has(.print-room:not([hidden])) .fly-again {
+  display: none;
+}
+
 #sound,
 #full {
   position: fixed;
@@ -573,6 +585,7 @@ body.dragging * {
 .flying .bottom,
 .flying .range-box,
 .flying .top-left,
+.flying .fly-again,
 .flying .pins,
 .flying .views {
   visibility: hidden;
@@ -991,7 +1004,7 @@ body.dragging * {
   background: #35d6b4;
 }
 
-/* On the map, it asks whether to visit or to fly there again. */
+/* On the map, it asks whether to build a rocket and fly there again. */
 .map .card {
   top: 50%;
   right: auto;
@@ -3114,6 +3127,12 @@ body:has(.rover .remote:not([hidden])) #bubble {
     margin: auto;
   }
 
+  /* Beside the back button, because the bubble is below it. */
+  .fly-again {
+    top: 20px;
+    left: calc(var(--edge) + 72px);
+  }
+
   /* The buttons for playing again take a row of their own, and make way during the photo mission. */
   .corner.done {
     flex-direction: row;
@@ -3137,6 +3156,20 @@ body:has(.rover .remote:not([hidden])) #bubble {
   .clue svg:first-child {
     width: 62px;
     height: 62px;
+  }
+}
+
+/* Only the picture fits beside the rocket button. */
+@media (max-width: 500px) {
+  .place:has(.fly-again) .radar {
+    right: calc(var(--edge) + 72px);
+    left: auto;
+    width: 60px;
+    height: 60px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    font-size: 0;
   }
 }
 
