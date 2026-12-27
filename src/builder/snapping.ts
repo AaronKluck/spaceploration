@@ -85,6 +85,9 @@ export function addPart(d: Design, part: PartKind): Design | null {
   return slot && placePart(d, part, slot)
 }
 
+/** How the rocket will be once it has its cabin. That goes on last, so nobody should have to wait for it to see what the rocket can do. */
+export const withCabin = (d: Design): Design => addPart(d, 'cabin') ?? d
+
 export function removePart(d: Design, slot: Slot): Design {
   if (slot.at === 'stack') return { ...d, stack: d.stack.filter((_, i) => i !== slot.index) }
   return { ...d, [slot.at]: false }
