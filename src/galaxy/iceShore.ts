@@ -1,4 +1,4 @@
-import { CylinderGeometry, Group, Mesh, MeshPhysicalMaterial, PlaneGeometry, type InstancedMesh } from 'three'
+import { CylinderGeometry, Group, MathUtils, Mesh, MeshPhysicalMaterial, PlaneGeometry, type InstancedMesh } from 'three'
 import { once } from '../core/once'
 import { quality } from '../core/quality'
 import { grain, paint } from '../world/paint'
@@ -6,6 +6,8 @@ import { clock, edit, NOISE } from '../world/shading'
 import { boulder, heightAt, roughen, stones, terrain, type Terrain } from '../world/terrain'
 
 const SEA_LEVEL = -0.16
+/** The horizon. All of the star is behind it, even in a flare, or the water would cut through it. */
+const SEA_END = -47
 const PLACE = 'varying vec3 vPlace;'
 const FIND_PLACE = 'vPlace = (modelMatrix * vec4(transformed, 1.0)).xyz;'
 
@@ -18,7 +20,7 @@ const ICE: Terrain = {
   rock: '#a9cde4',
   craters: [],
   // The ice is a bit higher than the bumps are deep, or there would be puddles.
-  hills: (x, z) => (z < edgeAt(x) ? Math.max(-3, (z - edgeAt(x)) * 1.2) : 0.5 + Math.min(1.6, Math.max(0, Math.abs(x) - 9) * 0.12)),
+  hills: (x, z) => (z < edgeAt(x) ? Math.max(-8, (z - edgeAt(x)) * 1.2) : 0.5 + Math.min(1.6, Math.max(0, Math.abs(x) - 9) * 0.12)),
   flat: 2.5,
   width: 170,
 }
@@ -54,7 +56,7 @@ export class IceShore {
         float reef = smoothstep(0.4, 0.75, noise(p) * 0.7 + noise(p * 2.7) * 0.3) * smoothstep(17.0, 3.0, far);
         totalEmissiveRadiance += mix(vec3(0.05, 1.0, 0.7), vec3(1.0, 0.18, 0.62), smoothstep(0.4, 0.6, noise(p * 0.6 + 5.0))) * reef * glow * 1.6;`,
     })
-    const mesh = new Mesh(new PlaneGeometry(ICE.width, ICE.width).rotateX(-Math.PI / 2), material)
+    const mesh = new Mesh(new PlaneGeometry(ICE.width, ICE.width).rotateX(-Math.PI / 2).translate(0, 0, ICE.width / 2 + SEA_END), material)
     mesh.position.y = SEA_LEVEL
     mesh.onBeforeRender = () => void waves.offset.set(clock.value * 0.012, clock.value * 0.008)
     return mesh
@@ -89,7 +91,7 @@ function chunks(): InstancedMesh {
 function floes(): InstancedMesh {
   const mesh = stones(quality.light ? 45 : 90, '#eef7fc', (at) => {
     const side = Math.random() * 60 - 30
-    at.set(side, SEA_LEVEL + 0.02, edgeAt(side) - 1.5 - Math.random() ** 1.5 * 34)
+    at.set(side, SEA_LEVEL + 0.02, MathUtils.lerp(edgeAt(side) - 1.5, SEA_END + 4, Math.random() ** 1.5))
   }, once('shore-floe', () => roughen(new CylinderGeometry(1.7, 1.5, 0.3, 14, 2), 0.25, 1.4)))
   mesh.material = paint('#eef7fc', 'frost')
   mesh.castShadow = false
