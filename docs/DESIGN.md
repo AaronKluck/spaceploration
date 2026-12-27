@@ -537,6 +537,8 @@ Fine detail is painted once into textures when the game loads, not every frame. 
 
 **Full screen:** a button beside the sound button, on the title screen and the map. The other screens have no room for it, and the game stays full there. On a touchscreen it also happens when he taps Play, and again on the map if a swipe closed it, unless somebody turned it off with the button (`src/core/fullScreen.ts`). An iPhone does not allow it, so the button is not there.
 
+**As an app:** on a tablet, Chrome's "Add to Home screen" can install the game (`public/app.webmanifest`). Then it has a button of its own and opens full screen, without anything from Chrome. It still needs internet to start. The manifest has no `id`, or it would be the same app as any other game on aaronkluck.github.io. Android crops `icon-crop.png`, so everything in it stays in the middle.
+
 All shapes are built in code. Generated images are only for flat things: characters, collection cards, icons. They are a poor fit for planet surfaces, which need to wrap around a ball without a visible seam.
 
 ## Voice and sound
