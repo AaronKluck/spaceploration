@@ -66,6 +66,17 @@ export interface ShelterRules extends Prize {
   levels: Cover[][]
 }
 
+/** One song for the planet drums: which planets pass in front of the star, and when? */
+export interface DrumSong {
+  /** How many planets are playing, and how many more he has to leave out. */
+  play: number
+  extra?: number
+  /** Two planets pass at the same time somewhere. */
+  twice?: boolean
+  /** Every planet that fits is in the right place, so he never has to take one back. */
+  gentle?: boolean
+}
+
 /** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */
 export interface MadeUp {
   /** Also names its model in the made-up world, such as src/galaxy/shore.ts. */

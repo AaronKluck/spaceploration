@@ -61,6 +61,33 @@ export const SHELTER_OOPS = [
   ship('shelter-oops-4', 'Yikes! That tickles!'),
 ]
 
+/** The planet drums, at TRAPPIST-1. */
+export const DRUM_LINES = {
+  intro: ship('drums-intro', 'Hear that? Thump! Every time a planet flies in front of the star, the star gets a little darker. Each planet plays its own beat. Can you put the band together?'),
+  steps: ship('drums-steps', 'Pull a planet onto the wheel and slide it around, until it fills the dark spots. Then press Play!'),
+  twice: ship('drums-twice', 'See the spot with two holes? Two planets go there on the very same beat!'),
+  extra: ship('drums-extra', 'One planet is not playing in this song. Which one? And look, one spot has two holes. Two planets go there on the very same beat!'),
+  full: ship('drums-full', 'The wheel is full! Take a planet off first.'),
+  wrong: ship('drums-wrong', 'Bonk! Something was off. Slide a planet to another spot, and play it again!'),
+  answer: ship('drums-answer', 'Oopsie! Listen, this is how it goes!'),
+  help: ship('drums-help', 'Here is a new song, and I put one planet on for you!'),
+} satisfies Record<string, Line>
+
+export const DRUM_CHEERS = [
+  ship('drums-cheer-1', 'Boom chicka boom! What a band!'),
+  ship('drums-cheer-2', 'Ha! My engines are dancing!'),
+  ship('drums-cheer-3', 'That is it, captain! Shake your boots!'),
+  ship('drums-cheer-4', 'Woo hoo! Turn it up!'),
+  ship('drums-cheer-5', 'Every single beat! Hee hee!'),
+  ship('drums-cheer-6', 'Encore! Encore!'),
+]
+
+export const DRUM_OOPS = [
+  ship('drums-oops-1', 'Bonk! That one tickled my ears!'),
+  ship('drums-oops-2', 'Oopsie! Look for the red spots!'),
+  ship('drums-oops-3', 'Almost! Try another spot!'),
+]
+
 /** Sorting the cards at the end of a stop. */
 export const SORT_LINES = {
   intro: line('sort-intro', 'You saw real things, and made-up things. Can you tell which is which?'),

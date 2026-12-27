@@ -1,0 +1,116 @@
+/* ---------- The planet drums ---------- */
+
+.drum-tools {
+  position: absolute;
+  right: calc(var(--edge) + 6px);
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.drum-counts {
+  display: flex;
+  gap: 10px;
+}
+
+.song-count,
+.drums-on,
+.drum-tries {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 13px 11px;
+}
+
+.song-count i {
+  width: 22px;
+  height: 22px;
+  background: #d8cfb9;
+  border-radius: 50%;
+}
+
+.song-count i.now {
+  background: #f08a1c;
+}
+
+.song-count i.got {
+  background: #2f9e4f;
+}
+
+.drums-on svg,
+.drum-tries svg {
+  width: 28px;
+  height: 28px;
+  fill: #7a4fd0;
+  stroke: #7a4fd0;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.drum-tries svg {
+  fill: #e0661b;
+  stroke: #e0661b;
+}
+
+.drum-tries svg path {
+  fill: none;
+}
+
+.drums-on svg.used,
+.drum-tries svg.used {
+  opacity: 0.22;
+}
+
+.drum-start:disabled {
+  color: #8d86ab;
+  background: #cfc6e6;
+  box-shadow: 0 5px 0 #9f94c2;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .drum-tools {
+    right: 0;
+    left: 0;
+    bottom: 16px;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .drum-counts {
+    gap: 7px;
+  }
+
+  .song-count,
+  .drums-on,
+  .drum-tries {
+    padding: 6px 9px 8px;
+  }
+
+  .song-count i {
+    width: 15px;
+    height: 15px;
+  }
+
+  .drums-on svg,
+  .drum-tries svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .drum-start {
+    min-height: 62px;
+    padding: 6px 34px 10px;
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .drum-tools {
+    bottom: 10px;
+    transform: scale(0.66);
+    transform-origin: bottom right;
+  }
+}

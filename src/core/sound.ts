@@ -93,6 +93,14 @@ export function play(name: keyof typeof effects): void {
   if (ready()) effects[name]()
 }
 
+/** The clock of the sound card, in seconds. Nothing while there is no sound. */
+export const soundTime = (): number | undefined => (ready() ? ctx!.currentTime : undefined)
+
+/** One note at a moment on that clock, so that music stays even when the picture stutters. It slides if it ends somewhere else. */
+export function note(at: number, from: number, to: number, length: number, type: OscillatorType, volume: number): void {
+  if (ready()) tone(from, to, Math.max(0, at - ctx!.currentTime), length, type, volume)
+}
+
 let engine: GainNode | null = null
 
 /** The rocket rumble, from 0 (off) to 1. Call as often as you like. */

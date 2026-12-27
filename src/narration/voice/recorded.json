@@ -5338,5 +5338,107 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ship-drums-intro": {
+    "text": "Hear that? Thump! Every time a planet flies in front of the star, the star gets a little darker. Each planet plays its own beat. Can you put the band together?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-steps": {
+    "text": "Pull a planet onto the wheel and slide it around, until it fills the dark spots. Then press Play!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-twice": {
+    "text": "See the spot with two holes? Two planets go there on the very same beat!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-extra": {
+    "text": "One planet is not playing in this song. Which one? And look, one spot has two holes. Two planets go there on the very same beat!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-full": {
+    "text": "The wheel is full! Take a planet off first.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-wrong": {
+    "text": "Bonk! Something was off. Slide a planet to another spot, and play it again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-answer": {
+    "text": "Oopsie! Listen, this is how it goes!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-help": {
+    "text": "Here is a new song, and I put one planet on for you!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-1": {
+    "text": "Boom chicka boom! What a band!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-2": {
+    "text": "Ha! My engines are dancing!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-3": {
+    "text": "That is it, captain! Shake your boots!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-4": {
+    "text": "Woo hoo! Turn it up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-5": {
+    "text": "Every single beat! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-6": {
+    "text": "Encore! Encore!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-oops-1": {
+    "text": "Bonk! That one tickled my ears!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-oops-2": {
+    "text": "Oopsie! Look for the red spots!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-oops-3": {
+    "text": "Almost! Try another spot!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }
