@@ -197,6 +197,23 @@ describe('his finger on the wheel', () => {
     expect([grip.turned, grip.peeks, grip.turns]).toEqual([expect.closeTo(5 * RAD), undefined, undefined])
   })
 
+  it.each([1, -1])('catches where it began when the finger comes back, and then turns the other way (%i)', (side) => {
+    const grip = new RollGrip(seen(0))
+    sweep(grip, 0, side * 60)
+    for (const at of sweep(grip, side * 60, -side * 25).slice(12)) expect(at).toBeCloseTo(0)
+    sweep(grip, -side * 25, -side * 60)
+    expect(-side * grip.turned).toBeCloseTo(60 * RAD - 0.45)
+    // And again on the way back.
+    for (const at of sweep(grip, -side * 60, -side * 5).slice(7)) expect(at).toBeCloseTo(0)
+  })
+
+  it('does not catch when the finger only wobbles at the start', () => {
+    const grip = new RollGrip(seen(0))
+    sweep(grip, 0, 5)
+    sweep(grip, 5, -40)
+    expect(grip.turned).toBeCloseTo(-40 * RAD)
+  })
+
   it('stays where it is while the finger crosses the middle', () => {
     const grip = new RollGrip(seen(0))
     sweep(grip, 0, 30)
