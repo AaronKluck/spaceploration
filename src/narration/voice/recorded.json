@@ -5338,5 +5338,185 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ship-lava-steps": {
+    "text": "Tap a stone next to it, and it hops there. But every stone sinks when it hops off! So think before you hop.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-home": {
+    "text": "That is everybody! Now hop home, to the big green stone!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-not-yet": {
+    "text": "Not home yet! Somebody is still waiting.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cross": {
+    "text": "See the red cross? If we hop there, somebody gets left behind.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cut-off": {
+    "text": "Uh-oh! Now we can’t get to everybody. I will beam you back, and we try again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-stuck": {
+    "text": "Oopsie, no more stones! Beam up, everybody!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-again": {
+    "text": "All right, back to the start!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-watch": {
+    "text": "That was a tricky one. Watch, this was a way! Then I have new stones for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-hint": {
+    "text": "I will help you a bit. The yellow ring shows a good stone!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-thick": {
+    "text": "Look, some stones have a white top! They hold two times.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-jets": {
+    "text": "See the little volcanoes? Hop on one, and whoosh! It throws you one stone further!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-1": {
+    "text": "Everybody is home! Look at them bounce!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-2": {
+    "text": "Hot, hot, hot! But we did it! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-3": {
+    "text": "Boing, boing, home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-4": {
+    "text": "Not one little one left behind!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-5": {
+    "text": "Wow, captain! You looked ahead!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-6": {
+    "text": "Ha! Too slow, lava!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-1": {
+    "text": "Oopsie! Somebody is all alone there. Again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-2": {
+    "text": "Glub, glub! There goes our stone. Again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-3": {
+    "text": "Eek! No way across. Beam up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-cancri": {
+    "text": "We made it! This is 55 Cancri.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-cancri-all": {
+    "text": "You found out everything we showed you here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-paint": {
+    "text": "I painted these planets, too. Tap one!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-planets": {
+    "text": "Those are all my planets, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-hello": {
+    "text": "Here we are!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-all": {
+    "text": "That is all, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-puzzle": {
+    "text": "Look, a glasshopper! It is made of glass, and so are its little ones. Help it pick them all up and bring them home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "lava-cancri-1": {
+    "text": "You brought every little one home!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "lava-cancri-2": {
+    "text": "On Earth, some volcanoes have a lake of lava inside. A dark skin of rock grows on top, breaks, and sinks back down!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-gift": {
+    "text": "And here is a jar of starlight for you, captain! Careful, it is still warm!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

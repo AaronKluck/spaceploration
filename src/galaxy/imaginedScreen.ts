@@ -20,7 +20,7 @@ import { WarpShip } from './warpShip'
 import type { World } from './world'
 
 /** Every stop has its own. */
-const WORLDS: Record<StopId, () => World> = { alphaCentauri: shoreWorld }
+const WORLDS: Record<StopId, () => World> = { alphaCentauri: shoreWorld, cancri: shoreWorld }
 
 /** The made-up world on one of the painted planets, and the way to the puzzle. It has a pink edge the whole time. */
 export function imaginedScreen(id: StopId): Screen {

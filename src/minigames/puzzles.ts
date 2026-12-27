@@ -5,6 +5,7 @@ import { balloonScreen } from './balloon'
 import { digScreen } from './dig'
 import { flybyScreen } from './flyby'
 import { foldScreen } from './fold'
+import { lavaScreen } from './lava'
 import { mirrorScreen } from './mirrors'
 import { isStop, nextStarAt, type PuzzleId } from './puzzleStars'
 import { ringScreen } from './ringCrash'
@@ -51,5 +52,7 @@ function stopPuzzle(stop: Stop, stars: number): Screen {
   switch (puzzle.kind) {
     case 'shelter':
       return shelterScreen(stop, puzzle, stars)
+    case 'lava':
+      return lavaScreen(stop, puzzle, stars)
   }
 }
