@@ -9,9 +9,9 @@ export interface Layout {
   tray: { middle: Vector3; wide: number; tall: number }
   /** Where each piece waits. */
   slots: Vector3[]
-  /** How high the snoozles nap, and how big they are. */
+  /** How high the shell walkers stand, and how big they are. */
   ground: number
-  snoozle: { z: number; size: number }
+  walker: { z: number; size: number }
   star: [x: number, y: number]
 }
 
@@ -22,18 +22,18 @@ const WIDE = {
   tray: { middle: new Vector3(3.35, 3.35, -0.25), wide: 4.1, tall: 4.9 },
   manyAcross: 2,
   ground: 0,
-  snoozle: { z: 0.7, size: 1 },
+  walker: { z: 0.7, size: 1.15 },
   star: [-9, 4] as [number, number],
 }
 
-/** The tray is at the bottom, and the snoozles nap on top of it. */
+/** The tray is at the bottom, and the shell walkers stand on top of it. */
 const TALL = {
   most: 5,
   frame: new Vector3(0, 7, 0),
   tray: { middle: new Vector3(0, 2, -0.25), wide: 5.5, tall: 3.5 },
   manyAcross: 3,
   ground: 3.78,
-  snoozle: { z: 0.1, size: 0.85 },
+  walker: { z: 0.1, size: 1 },
   star: [2, 13] as [number, number],
 }
 

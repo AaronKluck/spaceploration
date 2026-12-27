@@ -5070,7 +5070,7 @@
     "pitch": 0.88
   },
   "ship-shelter-burst": {
-    "text": "Whoosh! The flare came in through the holes, and the snoozles ran away! Take a piece off, and try it another way.",
+    "text": "Whoosh! The flare came in through the holes, and the shell walkers had to hide! Take a piece off, and try it another way.",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5094,7 +5094,7 @@
     "pitch": 0.88
   },
   "ship-shelter-next": {
-    "text": "The shield held! Look how happy the snoozles are! Come along, there is a trickier one!",
+    "text": "The shield held! Look how the shell walkers dance! Come along, there is a trickier one!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5118,7 +5118,7 @@
     "pitch": 0.88
   },
   "ship-alphaCentauri-all": {
-    "text": "That is my whole shore, captain! But the snoozles still need a shield. Will you help them, before the next flare comes?",
+    "text": "That is my whole shore, captain! But the shell walkers still need a shield. Will you help them, before the next flare comes?",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5153,14 +5153,8 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "ship-alphaCentauri-snoozle": {
-    "text": "So I made up snoozles! They are fuzzy, they nap all day, and they giggle in their sleep. But they don’t have a shield yet!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
   "ship-alphaCentauri-puzzle": {
-    "text": "Uh-oh! A big flare is coming, and the snoozles have no shield! Drag the pieces into the frame, and don’t leave any holes!",
+    "text": "Uh-oh! A big flare is coming, and the shell walkers need a shield! Drag the pieces into the frame, and don’t leave any holes!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5197,18 +5191,6 @@
   },
   "sort-alphaCentauri-flares-answer": {
     "text": "That is real! People have seen its flares with telescopes.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "sort-alphaCentauri-snoozles": {
-    "text": "Do snoozles really live there?",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "sort-alphaCentauri-snoozles-answer": {
-    "text": "Snoozles are made up! So far, the only life we know about is here on Earth. But people are looking!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -5268,7 +5250,7 @@
     "pitch": 0.88
   },
   "ship-shelter-cheer-6": {
-    "text": "Wiggle, wiggle! Happy snoozles!",
+    "text": "Wiggle, wiggle! Look at them dance!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5334,7 +5316,7 @@
     "pitch": 0.88
   },
   "ship-shelter-oops-2": {
-    "text": "Eek! Run, snoozles!",
+    "text": "Eek! Shells down, everybody!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -5416,5 +5398,23 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-alphaCentauri-walker": {
+    "text": "So I made up shell walkers! They have three long legs, and eyes all the way around. When a flare comes, they drop down and hide. But a big flare is too strong for their shells!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sort-alphaCentauri-walkers": {
+    "text": "Do shell walkers really live there?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sort-alphaCentauri-walkers-answer": {
+    "text": "Shell walkers are made up! So far, the only life we know about is here on Earth. But people are looking!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

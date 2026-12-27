@@ -37,7 +37,7 @@ function balloons(): Painted {
     result.rgb = vec3(0.75, 0.7, 1.0) * (spot * 0.8 + branch * smoothstep(0.5, 0.62, fbm(d * 3.2 + 7.0)));`
   const ground = new Mesh(ball(), skin('balloons', clouds))
   const lightning = glow('lightning', bolts, 1.006)
-  const herd = Array.from({ length: 9 }, (_, i) => floater(i))
+  const herd = Array.from({ length: 8 }, (_, i) => floater(i))
   const moons = moonAndItsMoon()
   let time = 0
   return {

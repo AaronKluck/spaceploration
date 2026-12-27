@@ -14,7 +14,7 @@ const REACH = 0.8
 const FINGER = new Plane(new Vector3(0, 0, 1), -0.3)
 /** A finger hides what is under it, so the piece floats this much higher. */
 const LIFT = 0.95
-const SNOOZLES = [-1.7, 0.1, 1.8]
+const WALKERS = [-1.7, 0.1, 1.8]
 
 interface Model {
   group: Group
@@ -30,7 +30,7 @@ export class ShelterStage {
   readonly camera = new PerspectiveCamera(36, 1, 0.1, 200)
   readonly shore = new Shore({
     star: [-9, 4],
-    snoozles: SNOOZLES.map((x) => [x, 1.2]),
+    walkers: WALKERS.map((x) => [x, 1.2]),
     puffletops: [[-7.4, -3, 1.4], [6.6, -3.4, 1.5], [-10.2, -5.6, 1.6], [9.4, -5.2, 1.6]],
   })
   private readonly frame = new Group()
@@ -192,16 +192,16 @@ export class ShelterStage {
   private arrange(isTall: boolean): void {
     this.isTall = isTall
     this.layout = layoutFor(this.board, isTall)
-    const { size, frame, tray, ground, snoozle, star } = this.layout
+    const { size, frame, tray, ground, walker, star } = this.layout
     this.frame.scale.setScalar(size)
     this.frame.position.copy(frame)
     this.tray.geometry.dispose()
     this.tray.geometry = rounded(tray.wide + 0.2, tray.tall + 0.1)
     this.tray.position.copy(tray.middle)
     this.shore.star.position.setX(star[0]).setY(star[1])
-    this.shore.snoozles.forEach((one, i) => {
-      one.group.scale.setScalar(snoozle.size)
-      one.place(frame.x + SNOOZLES[i], snoozle.z, ground)
+    this.shore.walkers.forEach((one, i) => {
+      one.group.scale.setScalar(walker.size)
+      one.place(frame.x + WALKERS[i], walker.z, ground)
     })
     this.posts.forEach((post, i) => this.stand(post, i * (this.board.wide - 1)))
     for (const { at, plant } of this.plants) {

@@ -9,7 +9,7 @@ import { halo } from '../world/planets'
 import { sceneIn } from '../world/sky'
 import { IceShore, iceAt } from './iceShore'
 import { Puffletop } from './puffletop'
-import { Snoozle } from './snoozle'
+import { ShellWalker } from './shellWalker'
 import { star } from './star'
 import type { World } from './world'
 
@@ -17,7 +17,7 @@ type Spot = [x: number, z: number]
 
 /** Where everything stands. */
 export interface ShorePlan {
-  snoozles: Spot[]
+  walkers: Spot[]
   /** x, z and size. */
   puffletops: [x: number, z: number, size: number][]
   /** From left to right, and up. It is 60 away, straight ahead of us. */
@@ -31,7 +31,7 @@ const CALM_LIGHT = 3.4
 /** The made-up shore on Proxima b, where the ocean ends and the ice begins. The puzzle uses it, too. */
 export class Shore {
   readonly scene: Scene
-  readonly snoozles: Snoozle[]
+  readonly walkers: ShellWalker[]
   readonly puffletops: Puffletop[]
   readonly puffs = new Puffs(130)
   readonly star: Group
@@ -60,8 +60,8 @@ export class Shore {
     this.star.add(this.blaze)
     this.scene.add(this.glow, dome, this.star, this.land.group, this.puffs.mesh)
 
-    this.snoozles = plan.snoozles.map(([x, z]) => {
-      const one = new Snoozle()
+    this.walkers = plan.walkers.map(([x, z]) => {
+      const one = new ShellWalker()
       one.place(x, z)
       this.scene.add(one.group)
       return one
@@ -92,7 +92,7 @@ export class Shore {
     ;(this.blaze.material as unknown as { uniforms: { strength: { value: number } } }).uniforms.strength.value = this.shown * 2.6
     this.land.glow.value = this.shown
     this.glow.intensity = CALM_LIGHT + this.shown * 5
-    for (const one of [...this.snoozles, ...this.puffletops]) one.update(dt)
+    for (const one of [...this.walkers, ...this.puffletops]) one.update(dt)
     this.puffs.update(dt)
   }
 }
@@ -101,21 +101,24 @@ export class Shore {
 export function shoreWorld(): World {
   const shore = new Shore({
     star: [-8.5, 6],
-    snoozles: [[0.35, 1.9], [-1.25, 1.1], [1.6, 0.7]],
+    walkers: [[0.2, 1.7], [-1.45, 0.6], [1.75, 0.3]],
     puffletops: [[2.35, -0.9, 1.35], [-2.5, -0.6, 1.1], [3.7, -2.4, 1.5], [-4.6, -2.6, 1.5], [5.6, -0.8, 1.2], [-6.2, -0.4, 1], [-7.6, -3.2, 1.6], [7.6, -3.4, 1.7]],
   })
-  const { scene, star, snoozles, puffletops } = shore
+  const { scene, star, walkers, puffletops } = shore
+  for (const one of walkers) one.group.scale.setScalar(1.35)
   const pokes: Record<string, () => void> = {
     sunset() {
       shore.flare = 0.45
+      walkers.forEach((one) => one.hide())
       later(900, () => (shore.flare = 0))
+      later(1900, () => walkers.forEach((one) => one.comeOut()))
     },
     puffletop: () => puffletops.slice(0, 3).forEach((one, i) => later(i * 200, () => shore.tickle(one))),
-    snoozle: () => snoozles.forEach((one, i) => later(i * 160, () => one.cheer(2.4))),
+    walker: () => walkers.forEach((one, i) => later(i * 160, () => one.cheer(2.4))),
   }
   return {
     scene,
-    things: { sunset: { at: star, size: STAR_SIZE }, puffletop: { at: anchor(puffletops[0].group, 1.4), size: 0.5 }, snoozle: { at: anchor(snoozles[0].group, 0.6), size: 0.5 } },
+    things: { sunset: { at: star, size: STAR_SIZE }, puffletop: { at: anchor(puffletops[0].group, 1.4), size: 0.5 }, walker: { at: anchor(walkers[0].group, 1), size: 0.35 } },
     update: (dt) => shore.update(dt),
     poke: (id) => pokes[id](),
   }

@@ -35,12 +35,12 @@ export const SHELTER_LINES = {
   plants: ship('shelter-plants', 'My puffletops need light! Put a clear window right behind each one.'),
   still: ship('shelter-still', 'This one can’t turn. Drag it into the frame!'),
   dark: ship('shelter-dark', 'Oh no, that puffletop is in the dark! It needs a clear window.'),
-  burst: ship('shelter-burst', 'Whoosh! The flare came in through the holes, and the snoozles ran away! Take a piece off, and try it another way.'),
+  burst: ship('shelter-burst', 'Whoosh! The flare came in through the holes, and the shell walkers had to hide! Take a piece off, and try it another way.'),
   gloomy: ship('shelter-gloomy', 'Here comes the flare! The shield is closed, but the puffletops had no light. Take a piece off, and try it another way.'),
   offer: ship('shelter-offer', 'Is this one tricky? Tap Help, and I will put a piece in for you!'),
   help: ship('shelter-help', 'I put a piece in for you! Can you do the rest?'),
   again: ship('shelter-again', 'All right, let’s take everything out and start this shield again!'),
-  next: ship('shelter-next', 'The shield held! Look how happy the snoozles are! Come along, there is a trickier one!'),
+  next: ship('shelter-next', 'The shield held! Look how the shell walkers dance! Come along, there is a trickier one!'),
 } satisfies Record<string, Line>
 
 /** After the first shield he ever finishes, only one of these. There are enough that none comes twice in a run. */
@@ -50,13 +50,13 @@ export const SHELTER_CHEERS = [
   ship('shelter-cheer-3', 'Snug as a bug!'),
   ship('shelter-cheer-4', 'Ha! Take that, flare!'),
   ship('shelter-cheer-5', 'Wow, captain! You are good at this!'),
-  ship('shelter-cheer-6', 'Wiggle, wiggle! Happy snoozles!'),
+  ship('shelter-cheer-6', 'Wiggle, wiggle! Look at them dance!'),
 ]
 
 /** When a flare gets in again. */
 export const SHELTER_OOPS = [
   ship('shelter-oops-1', 'Whoosh! Right through the hole!'),
-  ship('shelter-oops-2', 'Eek! Run, snoozles!'),
+  ship('shelter-oops-2', 'Eek! Shells down, everybody!'),
   ship('shelter-oops-3', 'Oopsie! Still a hole!'),
   ship('shelter-oops-4', 'Yikes! That tickles!'),
 ]

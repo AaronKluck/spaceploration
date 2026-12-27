@@ -126,7 +126,7 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
     })
     later(1500, () => {
       stage.shore.flare = 0
-      stage.shore.snoozles.forEach((one) => one.cheer(2.2))
+      stage.shore.walkers.forEach((one) => one.cheer(2.2))
       play('fanfare')
       if (done < shields.length) say(cheer)
     })
@@ -159,13 +159,13 @@ export function shelterScreen(stop: Stop, rules: ShelterRules, stars: number): S
       stage.shore.flare = 1
       play('boom')
       stage.burst()
-      if (isOpen) stage.shore.snoozles.forEach((one) => one.run())
+      if (isOpen) stage.shore.walkers.forEach((one) => one.hide())
       say(oops)
     })
     later(2300, () => {
       mode = 'ready'
       showFlare()
-      if (isOpen) stage.shore.snoozles.forEach((one) => one.comeBack())
+      if (isOpen) stage.shore.walkers.forEach((one) => one.comeOut())
     })
   }
 

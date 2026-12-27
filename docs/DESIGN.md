@@ -463,10 +463,10 @@ How often pretend players finish a whole run without ever losing a flight (60 bo
 
 Test it with two pretend players: one that follows the clues should always be able to win, and one that taps at random should usually lose.
 
-**The flare shelter** (`kind: 'shelter'` in the stop's file, `src/minigames/shelter.ts`): a flare is coming, and the made-up snoozles need a shield. He drags odd-shaped pieces into a frame until no hole is left.
+**The flare shelter** (`kind: 'shelter'` in the stop's file, `src/minigames/shelter.ts`): a flare is coming, and the made-up shell walkers need a shield. He drags odd-shaped pieces into a frame until no hole is left.
 
 - One little sun lights up for each piece in the frame, and goes out when he takes it off. Moving and turning are free. There are as many suns as pieces it takes, so the flare comes with the last one.
-- With a hole left, or a plant in the dark, the flare gets in and the snoozles run off. Nothing starts over: his pieces stay, and he takes one off and goes on. This can only happen when there are pieces too many, or plants. In the other frames, a wrong piece leaves no room for the rest.
+- With a hole left, or a plant in the dark, the flare gets in and the shell walkers drop down and hide. Nothing starts over: his pieces stay, and he takes one off and goes on. This can only happen when there are pieces too many, or plants. In the other frames, a wrong piece leaves no room for the rest.
 - He may try as often as he likes. So this is the one puzzle where guessing does not lose. It just takes very long (see the table).
 - When he has put pieces down 15 times more than it takes, a "Help!" button comes up. The ship puts one piece in, and he does the rest. He always does the last two himself.
 - The long lines are only said once: "The shield held!" the first time ever, and what to do after a flare once each time he plays. After that the ship has six short cheers and four short oopsies.

@@ -29,9 +29,9 @@ it('lets the ship tell only silly and made-up things, and Heart never', () => {
     expect(id.startsWith('ship-')).toBe(by === 'ship')
     if (by === 'ship') expect(level).toBeUndefined()
   }
-  const invented = /snoozle|puffletop/i
+  const invented = /shell walker|puffletop/i
   // She may ask about them, and say that they are made up.
-  expect(everyLine().filter(({ by, text }) => !by && invented.test(text) && !/^Do snoozles|made up/.test(text)).map(({ id }) => id)).toEqual([])
+  expect(everyLine().filter(({ by, text }) => !by && invented.test(text) && !/^Do shell walkers|made up/.test(text)).map(({ id }) => id)).toEqual([])
 })
 
 it('paints every planet that nobody has seen, and leaves the stars alone', () => {

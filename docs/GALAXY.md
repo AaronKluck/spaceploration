@@ -96,6 +96,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 | | Something in the water glows when a flare comes | [Life could glow to protect itself](https://news.cornell.edu/node/312791), as some corals do |
 
 - **The made-up shore** is on the eyeball planet, where the ocean ends and the ice begins: white ice with blue cracks, floes, and the same green lights and glowing reef as on the painted planet. (Before, it was a red garden that did not fit the planet.) If one side always faces the star, it is hot there and frozen on the other side. In between is a ring where the star is always setting, and [scientists have worked out](https://www.planetary.org/articles/exoplanet-terminator-zones-search-for-life) that life could do well there, on a planet with [little water](https://arxiv.org/abs/2212.06185). Their model was not made for Proxima b. The invented plants and animals live there.
+- **Made-up animals** mix parts of several real ones, and have no face like a pet's. (The first ones looked like smiling sheep, and the first floaters like jellyfish.) The **shell walker** has a limpet's shell, legs like a daddy longlegs, a scallop's row of eyes all the way around, and a barnacle's fan. In a flare it clamps down, [as limpets do](https://cob.silverchair.com/jeb/article/205/4/539/8828/Shell-clamping-behaviour-in-the-limpet-Cellana). The giant's **gliders** mix a balloon, a manta ray and a kite, and its **bubble spirals** a violet snail's raft and a siphonophore. Adolf Schaller's paintings of [hunters, floaters and sinkers](https://planetary.org/space-images/hunters-floaters-and-sinkers) for *Cosmos* helped, but nothing is copied from them.
 - **Puzzle: the flare shelter.** See [Alpha Centauri's puzzle](#alpha-centauris-puzzle).
 
 ### 2. TRAPPIST-1
@@ -304,7 +305,7 @@ What each star could add:
 
 ### Alpha Centauri's puzzle
 
-**Flare shelter.** The snoozles, made-up animals on Proxima b, nap between him and the red star. Before the star flares up, he fills a frame with odd-shaped pieces, so that no hole is left. Every piece he puts in brings the flare closer, and taking one off sends it back. Its rules and numbers are in [DESIGN.md](DESIGN.md#mini-games).
+**Flare shelter.** The shell walkers, made-up animals on Proxima b, stand between him and the red star. Before the star flares up, he fills a frame with odd-shaped pieces, so that no hole is left. Every piece he puts in brings the flare closer, and taking one off sends it back. Its rules and numbers are in [DESIGN.md](DESIGN.md#mini-games).
 
 - In the game it is called a shield, not a roof. On the edge between day and night the light comes from the side.
 - Real: Proxima has big flares. The team that watched it says its planets get hit [at least once a day](https://www.colorado.edu/today/2021/04/21/proxima-flare). That is an estimate from 40 hours, so it starts with "Scientists think".

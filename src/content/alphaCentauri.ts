@@ -191,7 +191,7 @@ export const alphaCentauri: Stop = {
     visit: 'Visit the eye!',
     name: 'The eyeball planet',
     hello: 'Here we are, on the eyeball planet! I made up everything inside the pink edge. This is where the ocean ends and the ice begins. Tap around!',
-    seenAll: 'That is my whole shore, captain! But the snoozles still need a shield. Will you help them, before the next flare comes?',
+    seenAll: 'That is my whole shore, captain! But the shell walkers still need a shield. Will you help them, before the next flare comes?',
     things: [
       {
         id: 'sunset',
@@ -207,11 +207,11 @@ export const alphaCentauri: Stop = {
         pretend: 'So I made up puffletops! They are red and fluffy, and they grow right out of the ice. When you tickle them, they go poof!',
       },
       {
-        id: 'snoozle',
-        name: 'Snoozles',
+        id: 'walker',
+        name: 'Shell walkers',
         // An estimate by the team that watched it for 40 hours.
         real: fact('think', 'hiding', 'Flares, day after day', 'Scientists think that big flares could hit this planet at least once a day! If anything lived here, it might need a good place to hide.', 'https://www.colorado.edu/today/2021/04/21/proxima-flare'),
-        pretend: 'So I made up snoozles! They are fuzzy, they nap all day, and they giggle in their sleep. But they don’t have a shield yet!',
+        pretend: 'So I made up shell walkers! They have three long legs, and eyes all the way around. When a flare comes, they drop down and hide. But a big flare is too strong for their shells!',
       },
     ],
     call: 'Build a shield!',
@@ -219,7 +219,7 @@ export const alphaCentauri: Stop = {
       kind: 'shelter',
       levels: SHIELDS,
       // The warp ship says this one, because the shore is made up.
-      intro: 'Uh-oh! A big flare is coming, and the snoozles have no shield! Drag the pieces into the frame, and don’t leave any holes!',
+      intro: 'Uh-oh! A big flare is coming, and the shell walkers need a shield! Drag the pieces into the frame, and don’t leave any holes!',
       ...starlight('alphaCentauri'),
       steps: [
         'You closed every hole, so the flare could not get in!',
@@ -232,7 +232,7 @@ export const alphaCentauri: Stop = {
     cards: [
       { id: 'flares', question: 'Does the little red star really have big flares?', isReal: true, answer: 'That is real! People have seen its flares with telescopes.' },
       // https://science.nasa.gov/exoplanets/can-we-find-life/
-      { id: 'snoozles', question: 'Do snoozles really live there?', isReal: false, answer: 'Snoozles are made up! So far, the only life we know about is here on Earth. But people are looking!' },
+      { id: 'walkers', question: 'Do shell walkers really live there?', isReal: false, answer: 'Shell walkers are made up! So far, the only life we know about is here on Earth. But people are looking!' },
       { id: 'planet', question: 'Is there really a planet called Proxima b?', isReal: true, answer: 'That planet is real! But nobody knows yet what it looks like there.' },
     ],
   },
