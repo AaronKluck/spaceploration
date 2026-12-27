@@ -9,6 +9,8 @@ export const FLASHES = 3
 /** Fewer ways to do it means more thinking, and less luck. */
 const MOST_WAYS = 3
 const ROCKS = [0, 3, 5, 7]
+/** Up to this many stars, the thin light shows the whole way. */
+const WHOLE_WAY_UNTIL = 2
 
 export interface Deal {
   board: Board
@@ -20,14 +22,21 @@ export interface Deal {
   hint?: Spot
 }
 
-/** A new crater. After every miss, he sees more of the way. After as many misses as he has mirrors, one square glows. */
-export function deal(crater: Crater, misses = 0): Deal {
+/** With one or two stars he always sees the whole way. With three, he has to work out what comes after the second mirror. */
+export const showsWholeWay = (stars: number): boolean => stars <= WHOLE_WAY_UNTIL
+
+/**
+ * A new crater. After every miss, he sees more of the way. After as many misses as he has mirrors, one square glows.
+ * If he sees the `wholeWay` from the start, that square glows after the first miss.
+ */
+export function deal(crater: Crater, misses = 0, wholeWay = false): Deal {
+  const showsHint = misses >= (wholeWay ? 1 : crater.mirrors)
   for (;;) {
     const plan = makePlan(crater)
     const board = plan && fill(plan)
     if (!board) continue
     const { answer } = plan
-    return { board, answer, preview: 1 + misses, hint: misses >= crater.mirrors ? [...answer.keys()].at(-1) : undefined }
+    return { board, answer, preview: wholeWay ? Infinity : 1 + misses, hint: showsHint ? [...answer.keys()].at(-1) : undefined }
   }
 }
 

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { Crater } from '../content/place'
 import { places } from '../content/places'
 import { bounce, firstPart, isSolved, litBy, nextSpot, spotAt, tapSpot, trace, type Board, type Mirrors } from './mirrorBoard'
-import { deal, needsEveryBeam } from './mirrorDeal'
-import { follower, guesser, oneStep, thinker, winRate, wins, type Player } from './mirrorPlayers'
+import { deal, needsEveryBeam, showsWholeWay } from './mirrorDeal'
+import { follower, guesser, looker, oneStep, thinker, winRate, wins, type Player } from './mirrorPlayers'
 import { solutions } from './mirrorThinking'
 import { LEVELS_FOR } from './puzzleStars'
 
@@ -24,7 +24,8 @@ describe.each(levels.map((craters, i) => ({ stars: i + 1, craters })))('the mirr
   it('is always won by thinking', () => expect(winRateAll(craters, thinker)).toBe(1))
   it('is lost by tapping at random', () => expect(winRateAll(craters, guesser)).toBeLessThan(0.02))
   it('is nearly always lost by putting mirrors in the light without looking where it goes next', () => expect(winRateAll(craters, follower)).toBeLessThan(0.05))
-  it('is lost about half the time by only planning one mirror at a time, and more often for more stars', () => {
+  it.runIf(showsWholeWay(stars))('is lost less often by looking at the thin light before every flash', () => expect(winRateAll(craters, looker)).toBeGreaterThan(stars === 1 ? 0.55 : 0.18))
+  it('is lost about half the time by only planning one mirror at a time without looking, and more often for more stars', () => {
     expect(winRateAll(craters, oneStep)).toBeGreaterThan(stars === 1 ? 0.25 : 0.01)
     expect(winRateAll(craters, oneStep)).toBeLessThan(stars === 1 ? 0.75 : 0.25)
   })
@@ -72,6 +73,12 @@ describe.each([{ mirrors: 1 }, ...levels.flat()])('a crater with %o', (crater) =
       expect(hint !== undefined && answer.has(hint)).toBe(misses >= mirrors)
     }
   })
+})
+
+it('shows the whole way for one and two stars, but not for three', () => expect([1, 2, 3].map(showsWholeWay)).toEqual([true, true, false]))
+it('shows where a mirror goes after the first miss, if he already sees the whole way', () => {
+  const deals = [0, 1, 2].map((misses) => deal({ mirrors: 3 }, misses, true))
+  expect(deals.map(({ preview, hint, answer }) => [preview, hint !== undefined && answer.has(hint)])).toEqual([[Infinity, false], [Infinity, true], [Infinity, true]])
 })
 
 describe('light', () => {

@@ -6,6 +6,9 @@ import { solutions } from './mirrorThinking'
 /** Pretend players, to check that thinking wins and tapping does not. Each says how the mirrors stand for the next flash. */
 export type Player = (board: Board) => Mirrors
 
+/** How often a player who looks at the thin light tries something else before every flash. */
+const LOOKS = 4
+
 const pick = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)]
 
 /** Uses only what is on the screen, and thinks all the way to the end. */
@@ -45,6 +48,12 @@ export const oneStep: Player = (board) => {
     mirrors = pick(tries.filter((m) => score(m) === best))
   }
   return mirrors
+}
+
+/** Sees the whole way, so he tries a few times, and only opens the shutter early if none of them lights up all the ice. */
+export const looker: Player = (board) => {
+  const tries = Array.from({ length: LOOKS }, () => oneStep(board))
+  return tries.find((mirrors) => isSolved(board, mirrors)) ?? pick(tries)
 }
 
 /** True if one of the flashes lights up all the ice. */
