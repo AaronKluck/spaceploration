@@ -1,5 +1,5 @@
 import { imaginedLines, SORT_LINES } from '../content/galaxyLines'
-import type { Stop } from '../content/stops'
+import type { SortCard, Stop } from '../content/stops'
 import { TRUTH } from '../content/truth'
 import { el } from '../core/dom'
 import { later } from '../core/engine'
@@ -7,8 +7,7 @@ import { play } from '../core/sound'
 import { say, speak, speakingTime } from '../narration/narrator'
 
 /** Is it real, or is it made up? He sorts one card after the other, and can't lose anything. */
-export function sortCards(stop: Stop, done: () => void): HTMLElement {
-  const { cards } = stop.imagined
+export function sortCards(stop: Stop, cards: SortCard[], done: () => void): HTMLElement {
   const lines = imaginedLines(stop).cards
   const question = el('p', { class: 'question' })
   const pile = (isReal: boolean): HTMLButtonElement => {

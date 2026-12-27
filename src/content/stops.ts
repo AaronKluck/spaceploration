@@ -132,7 +132,11 @@ export interface Imagined {
   puzzle: ShelterRules
   /** What the ship says when it hands him the prize. */
   gift: string
-  cards: SortCard[]
+  /**
+   * Sorting what is real from what is made up. Only for Alpha Centauri, where he learns the difference. Without them, the
+   * screens also stop saying it on every card: the pink edge and the ship's voice are enough.
+   */
+  cards?: SortCard[]
 }
 
 export interface Stop {

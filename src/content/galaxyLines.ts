@@ -71,7 +71,7 @@ export const welcomeLine = ({ id, welcome }: Stop): Line => line(`stop-${id}`, w
 export const seenAllLine = ({ id, seenAll }: Stop): Line => line(`stop-${id}-all`, seenAll)
 
 /** Everything made up that is said at a stop, and the real things that go with it. */
-export function imaginedLines({ id, imagined: { paint, planets, seenPlanets, hello, seenAll, things, puzzle, gift, cards } }: Stop) {
+export function imaginedLines({ id, imagined: { paint, planets, seenPlanets, hello, seenAll, things, puzzle, gift, cards = [] } }: Stop) {
   return {
     paint: ship(`${id}-paint`, paint),
     planets: planets.map(({ wonders }) => wonders.map((wonder) => ship(`${id}-${wonder.id}`, wonder.text))),

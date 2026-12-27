@@ -1,7 +1,7 @@
 import { MathUtils, PerspectiveCamera, Vector3, type Object3D } from 'three'
 import { imaginedLines } from '../content/galaxyLines'
 import { PUZZLE_STAR_LINES } from '../content/lines'
-import { stops, type MadeUp, type Stop, type StopId } from '../content/stops'
+import { stops, type MadeUp, type SortCard, type Stop, type StopId } from '../content/stops'
 import { el, icon } from '../core/dom'
 import { calm, later, type Screen } from '../core/engine'
 import { go } from '../core/router'
@@ -26,6 +26,7 @@ const WORLDS: Record<StopId, () => World> = { alphaCentauri: shoreWorld }
 export function imaginedScreen(id: StopId): Screen {
   const stop: Stop = stops[id]
   const { imagined } = stop
+  const { cards } = imagined
   const lines = imaginedLines(stop)
   const world = WORLDS[id]()
   const camera = new PerspectiveCamera(36, 1, 0.1, 200)
@@ -66,7 +67,7 @@ export function imaginedScreen(id: StopId): Screen {
     pins.root,
     frame,
     el('button', { class: 'round top-left', label: 'Back to the painted planets', onclick: () => go({ name: 'stop', id, isPainted: true }) }, icon('back')),
-    el('div', { class: 'heading' }, badge('madeUp'), el('h1', {}, imagined.name)),
+    el('div', { class: 'heading' }, !!cards && badge('madeUp'), el('h1', {}, imagined.name)),
     el('div', { class: 'corner' }, hasPrize() && next, call),
     card.root,
   )
@@ -94,12 +95,12 @@ export function imaginedScreen(id: StopId): Screen {
     const { real, pretend } = lines.things[imagined.things.indexOf(thing)]
     play('ping')
     quiet()
-    const more = el('button', { class: 'go imagine', onclick: () => pretending() }, 'Let’s imagine!')
+    const more = el('button', { class: 'go imagine', onclick: () => pretending() }, cards ? 'Let’s imagine!' : 'Tell me more!')
     card.open(thing.name, badge(thing.real.level), el('p', {}, real.text), more)
     speak(real)
     mark()
     function pretending(): void {
-      const half = el('div', { class: 'made-up' }, badge('madeUp'), el('p', {}, pretend.text))
+      const half = el('div', { class: 'made-up' }, !!cards && badge('madeUp'), el('p', {}, pretend.text))
       more.replaceWith(half)
       half.scrollIntoView({ block: 'end', behavior: 'smooth' })
       remember(save.told, seenKey(thing))
@@ -117,7 +118,7 @@ export function imaginedScreen(id: StopId): Screen {
 
   // ---------- When he comes in ----------
 
-  if (hasPrize() && !save.told.includes(SORTED)) later(700, sort)
+  if (cards && hasPrize() && !save.told.includes(SORTED)) later(700, () => sort(cards))
   else {
     const isNew = !save.told.includes(lines.hello.id)
     later(600, () => at || (isNew ? shipSays(lines.hello) : hasPrize() || (sawAll() && shipSays(lines.seenAll))))
@@ -125,10 +126,10 @@ export function imaginedScreen(id: StopId): Screen {
   }
   mark()
 
-  function sort(): void {
+  function sort(cards: SortCard[]): void {
     ui.classList.add('reading')
     ui.append(
-      sortCards(stop, () => {
+      sortCards(stop, cards, () => {
         remember(save.told, SORTED)
         ui.classList.remove('reading')
         ship.talk(4)

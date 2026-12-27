@@ -15,7 +15,8 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **No aliens at the ruins**, only signs that they were there.
 - First what people really know, then the invented half. The three truth levels must look and sound different, not only have different badges.
 - **He can flip between two views of the same planets:** what people really know, and the way the warp ship imagines them. There he taps painted planets and hears what is on them. A button flips back. The puzzle can only be reached from the imagined side.
-- **Made-up plants and simple animals are fine.** Always called made up.
+- **Made-up plants and simple animals are fine.**
+- **After Alpha Centauri, hardly ever say that something is made up.** He gets the idea by then. See [Real or made up](#real-or-made-up-when-most-is-made-up).
 - **The warp ship talks.** It is a silly character and tells the made-up things. Heart only says what is real or what scientists think.
 - **Exploring is reason enough to go.** No story, trail or signs for now. A story can come later.
 - **One stock warp ship,** the same for every stop. Nothing snaps onto it, and there is no building puzzle. If he loves building rockets, changing the ship can come later.
@@ -332,7 +333,9 @@ Badges alone will not do it. A six-year-old remembers the picture and the story,
 2. **Two halves on every card** in the made-up world. (The painted planets only have the imagined half, because the real one is a flip away.) "We know: one side always faces the star" on top, and "Made up: shadow mice live where the Sun always sets" below. Every invention has to hang on a real fact, and a test can check that each made-up fact names one.
 3. **Two voices.** Heart for real, the warp ship for made up, never swapped. He can hear the difference without reading. The ship's voice is deep and jolly.
 4. **Say once that it is imagined.** The curtain, the pink edge, the badge in the title and the ship's voice do that. After that, the ship just says how it is, without "what if" or "maybe", and the cards of the planets have no badge. Every one of these things comes from an idea that scientists really have. He can ask "Could it be?", and then Heart tells him about that idea, with the "Scientists think" badge. A test checks both. In the made-up world itself, invent plants, creatures and machines. Nowhere invent plain things that sound true, such as a mountain with a height, or a moon with a name.
-5. **Real or made up?** Before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
+5. **Real or made up?** At Alpha Centauri, before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
+
+**After Alpha Centauri, go easy on it.** The user wants it said much less often from then on, because he gets the idea. Later stops keep the curtain, the pink edge, the ship's voice, “Let's imagine!” on the button that flips, and one badge above the painted planets. They leave out `cards`, and then the made-up world has no badges and no sorting. Nobody says “made up”, “imagine” or “pretend” there, not even the ship (`stops.test.ts` checks). “Warp is made up” only shows on the first jump. What is real still has its badge, and “Scientists think” is still said out loud.
 
 **Real photos at a stop** follow the rules in `DESIGN.md`. A `photo` can go with what is really there, and with "Could it be?". One from closer to home, such as a flare on our Sun or green lights on Earth, says so in its note. At Alpha Centauri, the two big stars and Proxima have one. There is no real picture of Proxima's planets or of its flares, so those have none. Webb's picture of the maybe-planet is left out on purpose: it is a blurry red ring that says nothing without its labels.
 
@@ -409,7 +412,7 @@ He goes through the same steps at every star:
 3. **The same planets, painted** (`stopScreen.ts` with `isPainted`), behind the pink curtain. Every planet that nobody has seen gets a look, and two or three things about it from the ship. The stars stay as they are. "What we know" flips back. One planet has a made-up world on it, and a button that goes there.
 4. **The made-up world** (`imaginedScreen.ts`). There are three things to tap. Each card starts with a real half, told by Heart, and "Let's imagine!" adds the made-up half, told by the ship.
 5. **The puzzle,** and the jar of starlight. It can only be reached from the made-up world.
-6. **Real or made up?** (`sortCards.ts`). After his first win he sorts three cards. A wrong answer only gets the right one read out. Then "Where next?" lights up, and he can come back for more stars.
+6. **Real or made up?** (`sortCards.ts`), only at Alpha Centauri. After his first win he sorts three cards. A wrong answer only gets the right one read out. Then "Where next?" lights up, and he can come back for more stars.
 
 To add a stop:
 
@@ -417,7 +420,7 @@ To add a stop:
 2. Give its star on the page of stars its own id (`ON_THE_PAGE` in `src/galaxy/starsPage.ts`). It is a locked "???" until then.
 3. `lightYears` and `direction` say where it is (from the table under [The way through](#the-way-through)), and the warp shows both distances from them. `requires` lists the prizes he needs besides the warp drive, such as `starlight('alphaCentauri').reward`.
 4. Fill in `imagined.planets`: one painted planet for every planet that nobody has seen, with the same id. Its look is a model in `src/galaxy/paintedPlanets.ts`. Give it two or three `wonders`. The ship says each one as if it were so, and each has an `idea` with a source: what scientists really think, and what they are not sure of. Look the ideas up, do not make them up. `on` names the planet with the made-up world.
-5. Fill in the rest of `imagined`: the ship's words, three things with a `real` and a `pretend` half, the puzzle's rules and the three cards. Build the world for it like `shoreWorld` in `shore.ts`, and add it to `WORLDS` in `imaginedScreen.ts`. The ids of the things are the same in both.
+5. Fill in the rest of `imagined`: the ship's words, three things with a `real` and a `pretend` half, and the puzzle's rules. Leave out `cards`. Build the world for it like `shoreWorld` in `shore.ts`, and add it to `WORLDS` in `imaginedScreen.ts`. The ids of the things are the same in both.
 6. Give the puzzle a kind in `src/content/stops.ts` and a line in `stopPuzzle` (`src/minigames/puzzles.ts`). Its screen gets the stop, the rules and the number of stars. Stars, long runs and the prize panel work as they do for planets.
 7. Pick the color of its jar in `src/content/starlight.ts`.
 8. Run `npm run voices`. What the ship says always comes from `ship(...)` in `src/content/galaxyLines.ts`, so its bubble is pink and its voice is the right one. `stops.test.ts` checks sources, "Scientists think", and that Heart never tells anything made up.

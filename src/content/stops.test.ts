@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
+import { stopLines } from './galaxyLines'
 import { everyLine } from './script'
-import { factsAt, stops } from './stops'
+import { factsAt, stops, type Stop } from './stops'
 
 const facts = Object.values(stops).flatMap(factsAt)
 
@@ -43,10 +44,17 @@ it('tells about them as if it were so, and only from something that scientists t
   expect(wonders.filter(({ text, idea }) => /what if|maybe|could|might/i.test(text) || idea.level !== 'think').map(({ id }) => id)).toEqual([])
 })
 
-it('asks about real and made-up things at the end', () => {
-  for (const { imagined } of Object.values(stops)) {
-    expect(imagined.cards).toHaveLength(3)
-    expect(new Set(imagined.cards.map((card) => card.isReal)).size).toBe(2)
-    for (const { answer, isReal } of imagined.cards) expect(/made up/.test(answer)).toBe(!isReal)
+it('asks about real and made-up things at Alpha Centauri', () => {
+  const { cards } = stops.alphaCentauri.imagined
+  expect(cards).toHaveLength(3)
+  expect(new Set(cards!.map((card) => card.isReal)).size).toBe(2)
+  for (const { answer, isReal } of cards!) expect(/made up/.test(answer)).toBe(!isReal)
+})
+
+it('does not go on about what is made up after Alpha Centauri', () => {
+  for (const stop of Object.values(stops).filter(({ id }) => id !== 'alphaCentauri')) {
+    expect((stop as Stop).imagined.cards).toBeUndefined()
+    const said = stopLines(stop).filter(({ text }) => /\b(made|make|making)[- ](this |it |them )?up\b|\bimagin|\bpretend/i.test(text))
+    expect(said.map(({ id }) => id)).toEqual([])
   }
 })

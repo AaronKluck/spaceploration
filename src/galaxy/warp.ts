@@ -41,7 +41,8 @@ export function warp(to: StopId): Screen {
     'div',
     { class: 'screen warp can-skip' },
     el('div', { class: 'pretend' }),
-    el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, icon), 'Warp is made up'),
+    // Once is enough.
+    !save.stops.length && el('p', { class: 'badge', 'data-level': 'madeUp' }, el('span', { class: 'icon' }, icon), 'Warp is made up'),
     el('dl', { class: 'light-years' }, el('div', {}, el('dt', {}, 'This jump'), el('dd', {}, far, ' light-years')), el('div', {}, el('dt', {}, 'From home'), el('dd', {}, el('b', {}, rounded(lightYears)), ' light-years'))),
     el('button', { class: 'skip', label: `Skip to ${name}`, onclick: arrive }, 'Skip'),
   )
