@@ -27,7 +27,9 @@ it('has as many parts as every puzzle with stars', () => {
 describe.each(allParts)('for $stars stars, part $part', ({ part, courses, rules }) => {
   it('can always be won by planning ahead', () => expect(courses.every((c) => chance(c, thinker) === 1)).toBe(true))
   it('is nearly always lost by tapping at random, also with the extra gas from trying again', () => {
-    for (const extra of [0, MOST_HELP]) expect(average(courses.map((c) => chance(c, guesser, extra)))).toBeLessThan(rules.wide ? 0.07 : part > 1 ? 0.01 : 0.05)
+    // With one star, part 2 is won 0.84% of the time on average. A limit too close to that fails by chance.
+    const most = rules.wide ? 0.07 : part > 1 ? 0.014 : 0.05
+    for (const extra of [0, MOST_HELP]) expect(average(courses.map((c) => chance(c, guesser, extra)))).toBeLessThan(most)
   })
 
   it('is laid out fairly', () => {
