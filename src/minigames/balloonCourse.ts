@@ -37,8 +37,6 @@ export interface Course {
   from: number
   start: number
   gas: number
-  /** Red crosses show every way to lose with the next pick, not only the dark clouds. */
-  warns?: boolean
 }
 
 export interface Ride extends Spot {

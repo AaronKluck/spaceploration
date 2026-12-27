@@ -44,7 +44,7 @@ describe.each(allParts)('for $stars stars, part $part', ({ part, courses, rules 
   })
 
   it('is always won by going for the next air, if it is for beginners, and hardly ever if not', () => {
-    if (rules.gentle) expect(courses.every((c) => c.warns && chance(c, chaser) === 1)).toBe(true)
+    if (rules.gentle) expect(courses.every((c) => chance(c, chaser) === 1)).toBe(true)
     else expect(average(courses.map((c) => chance(c, chaser)))).toBeLessThan(0.7)
   })
   it.runIf(rules.gentle)('cannot be won by staying at one height', () => {

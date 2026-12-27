@@ -49,7 +49,7 @@ function needsDrafts(course: Course): boolean {
 }
 
 /** Undefined if there is no room for everything. */
-function lay(winds: number[], { wide = COLS, samples, storms = 0, drafts = 0, robot, ship, gentle }: BalloonPart, start: number): Course | undefined {
+function lay(winds: number[], { wide = COLS, samples, storms = 0, drafts = 0, robot, ship }: BalloonPart, start: number): Course | undefined {
   const from = COLS - wide
   const taken: Spot[] = []
   /** Takes a free spot, at this height or higher, and in one of these columns. */
@@ -66,7 +66,6 @@ function lay(winds: number[], { wide = COLS, samples, storms = 0, drafts = 0, ro
     from,
     start,
     gas: 20,
-    warns: gentle,
     ship: ship ? put(1, COLS - 1, COLS, 0) : undefined,
     samples: many(samples, () => put(0, from + 1, COLS - 1, 2)),
     drafts: many(drafts, () => draft(winds.length, put(0, from + 1, COLS - 2, 1))),

@@ -17,11 +17,13 @@ export interface Now {
   course: Course
   ride: Ride
   hint?: Move
+  /** Red crosses show every way to lose with the next pick, not only the dark clouds. */
+  warns: boolean
 }
 
 /**
  * The whole way he would fly for every height he can reach: up or down first, and then along with the wind. A red cross
- * shows where acid is in the way, and on an easy ride every other way to lose, too. Small dots mark every step, and
+ * shows where acid is in the way, and if it `warns`, every other way to lose, too. Small dots mark every step, and
  * bigger ones show how the little robot would fall.
  */
 export class WindArrows {
@@ -52,17 +54,18 @@ export class WindArrows {
     this.all.forEach((marks) => marks.clear())
     this.markSteps(winds)
     if (!now) return
-    const { course, ride, hint } = now
+    const { course, ride } = now
     for (const to of choices(course, ride)) {
-      this.showWay(course, ride, to, to === hint)
+      this.showWay(now, to)
       if (to !== ride.row) this.showGas(ride, to)
     }
     if (ride.loaded) this.showFall(course, ride)
   }
 
-  private showWay(course: Course, ride: Ride, to: number, hinted: boolean): void {
+  private showWay({ course, ride, hint, warns }: Now, to: number): void {
+    const hinted = to === hint
     const stretch = fly(course, ride, to)
-    const isBad = course.warns ? losesAtOnce(course, ride, to) : stretch.ending === 'storm'
+    const isBad = warns ? losesAtOnce(course, ride, to) : stretch.ending === 'storm'
     const path = isBad ? wayToTrouble(course, ride, stretch) : stretch.path
     const size = this.view.size * (hinted ? 1.3 + 0.25 * Math.sin(this.clock * 7) : 1)
     const color = hinted ? HINT : ARROW

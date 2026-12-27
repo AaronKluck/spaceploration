@@ -21,6 +21,8 @@ import { keepRun, runAt } from './puzzleStars'
 /** After this many misses the first picks are shown, and after one more, all of them. */
 const HINT_AFTER = 2
 const FIRST_PICKS = 2
+/** Up to this many stars, red crosses show every way to lose with the next pick. After that, only the dark clouds get one. */
+const WARNS_UNTIL = 2
 
 const LOST: Record<Exclude<Ending, 'home'>, Line> = {
   storm: BALLOON_LINES.popped,
@@ -46,6 +48,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
   view.fit()
   const stage = new BalloonStage(scene, view, place, rules)
   const panel = new BalloonPanel(place, rules, () => pick('drop'))
+  const warns = stars <= WARNS_UNTIL
   const isNew = !save.earned.includes(rules.reward)
 
   let part = runAt(place.id, stars)
@@ -98,7 +101,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
     showHint()
     if (move === 'drop') sayOnce(BALLOON_LINES.landed)
     else if (ride.heat === TOO_HOT - 1) sayOnce(BALLOON_LINES.warm)
-    else if (course.warns && choices(course, ride).some((to) => losesAtOnce(course, ride, to))) sayOnce(BALLOON_LINES.cross)
+    else if (warns && choices(course, ride).some((to) => losesAtOnce(course, ride, to))) sayOnce(BALLOON_LINES.cross)
   }
 
   function showHint(): void {
@@ -186,7 +189,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
       view.fit()
       fog.near = view.distance + 4
       fog.far = view.distance + 80
-      stage.update(dt, rules.winds, ride.heat, state === 'ready' && !stage.sliding ? { course, ride, hint } : undefined)
+      stage.update(dt, rules.winds, ride.heat, state === 'ready' && !stage.sliding ? { course, ride, hint, warns } : undefined)
     },
     dispose: quiet,
   }

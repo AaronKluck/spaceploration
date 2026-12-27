@@ -235,7 +235,7 @@ export interface BalloonPart {
   robot?: boolean
   /** His ship waits at the end, at one of the heights. */
   ship?: boolean
-  /** For beginners: going for the next air always works, and red crosses show every way to lose with the next pick. */
+  /** For beginners: going for the next air always works, unless a red cross is in the way. */
   gentle?: boolean
 }
 
