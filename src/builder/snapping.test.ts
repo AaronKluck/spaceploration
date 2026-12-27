@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_STACK, type Design, type PartKind, type StackPart } from './rules'
-import { addPart, placePart, removePart, slotNear } from './snapping'
+import { MAX_STACK, rangeOf, type Design, type PartKind, type StackPart } from './rules'
+import { addPart, placePart, removePart, slotNear, withCabin } from './snapping'
 
 const rocket = (stack: StackPart[], extra: Partial<Design> = {}): Design => ({ stack, left: false, right: false, fins: true, ...extra })
 
@@ -19,6 +19,14 @@ describe('tapping a part', () => {
     const tall = rocket(Array<StackPart>(MAX_STACK - 1).fill('fuel'))
     expect(addPart(tall, 'oxygen')).toBeNull()
     expect(addPart(tall, 'cabin')!.stack).toHaveLength(MAX_STACK)
+  })
+  it('can always see how far the rocket goes once it has a cabin', () => {
+    const stack: StackPart[] = ['engine', 'fuel', 'oxygen']
+    const done = rocket([...stack, 'cabin'])
+    expect(withCabin(rocket(stack))).toEqual(done)
+    expect(withCabin(done)).toBe(done)
+    expect(rangeOf(rocket(stack))).toBe(0)
+    expect(rangeOf(withCabin(rocket(stack)))).toBeGreaterThan(0)
   })
   it('puts an ion engine on top, and everything after it below', () => {
     let d = rocket(['engine', 'fuel', 'oxygen', 'cabin'])

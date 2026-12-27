@@ -7,7 +7,7 @@ import { isMystery } from '../travel/bodies'
 import { beforeRocket } from '../travel/goals'
 import { lacking } from './advice'
 import { fly, rangeOf, type Design, type Goal, type PartKind } from './rules'
-import { openSlot } from './snapping'
+import { openSlot, withCabin } from './snapping'
 import { MOST_STARS } from './stars'
 import { thumbnail } from './thumbnails'
 import { leftOf, partsIn, type Tray } from './tray'
@@ -88,12 +88,13 @@ export class HangarUi {
     return this.rocketRoom.getBoundingClientRect()
   }
 
-  /** Shows what this rocket can do, and which pieces still fit. */
+  /** Shows what this rocket can do, even before it has a cabin, and which pieces still fit. */
   refresh(design: Design): void {
-    const range = rangeOf(design, this.goal)
+    const whole = withCabin(design)
+    const range = rangeOf(whole, this.goal)
     this.fill.style.height = `${Math.min(1, range / topOfMeter(this.goal)) * 100}%`
     this.fill.classList.toggle('enough', range >= this.goal.need)
-    this.rangeBox.classList.toggle('heavy', fly(design, this.goal).kind === 'tooHeavy')
+    this.rangeBox.classList.toggle('heavy', fly(whole, this.goal).kind === 'tooHeavy')
     for (const [kind, button] of this.buttons) {
       const left = leftOf(this.tray, design, kind)
       button.classList.toggle('full', !left || !openSlot(design, kind))

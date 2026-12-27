@@ -131,7 +131,7 @@ Underneath, range uses the real rocket equation with friendly numbers, so stagin
 - **A lighter rocket wins more stars.** Every piece counts by its real weight in the flight rules, so a booster costs a lot and a splitter hardly anything. He never sees numbers. While he builds, a star empties when the rocket gets too heavy for it, and fills again when he takes something off. The right idea with a pair of boosters it didn't need still wins two. After a heavy win, Heart names what was too heavy: the boosters, all those tanks, or a piece he did not need.
 - A crash blows a star out for this try, and so does "Show me". The last one always stays lit.
 - "Help me" says the idea, for free. Then it turns into "Show me", which points out one step at a time and always leads to a rocket that works.
-- The distance meter shows what each piece does while he builds, so he can try things before he launches. Its top is a bit past the place he is flying to.
+- The distance meter shows what each piece does while he builds, so he can try things before he launches. It counts the cabin from the start (`withCabin`), because that goes on top and so comes last. Without one he still cannot launch: Heart asks “Where do I sit?”, and the cabin bounces. The meter's top is a bit past the place he is flying to.
 - Each place keeps its own rocket, ready on the pad when he comes back.
 - `puzzle.test.ts` plays every tray with pretend players: tapping at random has to fail nearly always, watching only the distance meter must never win three stars, and following the hints has to work every time.
 
