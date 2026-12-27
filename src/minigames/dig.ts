@@ -5,7 +5,7 @@ import { jumpsFromEarth } from '../content/places'
 import { later, type Screen } from '../core/engine'
 import { quality } from '../core/quality'
 import { play } from '../core/sound'
-import { isShowing, quiet, say, type Line } from '../narration/narrator'
+import { isSaying, quiet, say, type Line } from '../narration/narrator'
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { explorer } from '../world/props'
@@ -89,7 +89,7 @@ export function digScreen(place: Place, rules: DigRules): Screen {
   /** Too deep to reach yet. This does not use any battery. */
   function refuse(cell: Cell): void {
     play('thunk')
-    if (!isShowing(DIG_LINES.buried)) say(DIG_LINES.buried)
+    if (!isSaying(DIG_LINES.buried)) say(DIG_LINES.buried)
     stage.wiggle([cell], 0.35)
   }
 
@@ -170,7 +170,7 @@ export function digScreen(place: Place, rules: DigRules): Screen {
   /** Without battery he can not dig, but the robot still works. */
   function remindOfRobot(): void {
     tools.nudge('robot')
-    if (!isShowing(DIG_LINES.robotLeft)) say(DIG_LINES.robotLeft)
+    if (!isSaying(DIG_LINES.robotLeft)) say(DIG_LINES.robotLeft)
   }
 
   /** The round ends when nothing is left to find, or to dig with. */

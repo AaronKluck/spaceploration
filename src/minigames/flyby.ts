@@ -4,7 +4,7 @@ import type { FlybyRules, Place } from '../content/place'
 import { puzzleLines } from '../content/script'
 import { calm, later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
-import { isShowing, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { isSaying, quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
@@ -107,7 +107,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
     }
     change(wish)
     // He may still try it. The flight shows what happens.
-    if (stars === 1 && !isLit(wish) && !isShowing(FLYBY_LINES.dark)) say(FLYBY_LINES.dark)
+    if (stars === 1 && !isLit(wish) && !isSaying(FLYBY_LINES.dark)) say(FLYBY_LINES.dark)
   }
 
   const isLit = (wish: Wish): boolean => !troubleWith(round.board, wish, now) && canPoint(round.board, round.plan, now, aimAt(round.board, wish, now))
@@ -115,7 +115,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   function refuse(line: Line, wish: Wish): void {
     play('thunk')
     stage.hop(wish)
-    if (!isShowing(line)) say(line)
+    if (!isSaying(line)) say(line)
   }
 
   function change(wish: Wish | undefined): void {
@@ -140,7 +140,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
 
   function refuseGo(): void {
     play('thunk')
-    if (!isShowing(FLYBY_LINES.none)) say(FLYBY_LINES.none)
+    if (!isSaying(FLYBY_LINES.none)) say(FLYBY_LINES.none)
   }
 
   function fly(dt: number, robot: FlybyFlight): void {

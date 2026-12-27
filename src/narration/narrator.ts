@@ -50,9 +50,13 @@ export function speak(line: Line): void {
 const bubble = document.querySelector<HTMLElement>('#bubble')!
 let last: Line | null = null
 let timer = 0
-bubble.addEventListener('click', () => last && say(last))
+bubble.addEventListener('click', () => {
+  hideBubble()
+  // Or the space bar would press it again, instead of playing.
+  bubble.blur()
+})
 
-/** Speaks a line and shows it in the bubble. Tap the bubble to hear it again. */
+/** Speaks a line and shows it in the bubble. Tapping the bubble puts it away, and the voice goes on. */
 export function say(line: Line): void {
   last = line
   bubble.replaceChildren(el('span', {}, line.text))
@@ -62,14 +66,17 @@ export function say(line: Line): void {
   timer = window.setTimeout(quiet, 3500 + line.text.length * 85)
 }
 
-/** True while this line is in the bubble. */
-export const isShowing = (line: Line): boolean => last === line && bubble.classList.contains('on')
+/** True while this line is being said, even if he has put its bubble away. */
+export const isSaying = (line: Line): boolean => last === line
 
-/** Hides the bubble and stops talking. */
+/** Puts the bubble away. */
 export function quiet(): void {
   clearTimeout(timer)
-  bubble.classList.remove('on')
+  last = null
+  hideBubble()
 }
+
+const hideBubble = (): void => bubble.classList.remove('on')
 
 /** About how many milliseconds it takes to say something. */
 export const speakingTime = (text: string): number => 1500 + text.length * 75

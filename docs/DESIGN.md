@@ -543,6 +543,7 @@ All shapes are built in code. Generated images are only for flat things: charact
 
 - **Heart** (Kokoro `af_heart`, its best-graded voice) says everything. Emma and George were tried first and had odd quirks.
 - There is no alien voice.
+- What she says is also in a speech bubble. Tapping the bubble puts it away, and she goes on talking. The next thing she says gets its own bubble.
 - Lines are recorded ahead of time and shipped as files, so the game costs nothing to play and works offline. `npm run voices` records whatever is new or changed. The browser's own voice fills in for anything missing.
 - To use Dad's voice for a line, replace its file in `src/narration/voice/`. The tool leaves it alone until that line's text changes.
 

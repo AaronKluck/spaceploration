@@ -4,7 +4,7 @@ import type { BalloonRules, Place } from '../content/place'
 import { puzzleLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
-import { isShowing, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { isSaying, quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
@@ -90,7 +90,7 @@ export function balloonScreen(place: Place, rules: BalloonRules, stars: number):
   /** Too far for the gas he has left. Trying costs nothing. */
   function refuse(): void {
     play('thunk')
-    if (!isShowing(BALLOON_LINES.noGas)) say(BALLOON_LINES.noGas)
+    if (!isSaying(BALLOON_LINES.noGas)) say(BALLOON_LINES.noGas)
   }
 
   function wait(move: Move): void {

@@ -4,7 +4,7 @@ import type { RingRules, Sight } from '../content/place'
 import { puzzleLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
-import { isShowing, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { isSaying, quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
@@ -114,7 +114,7 @@ export function ringScreen(place: Sight, rules: RingRules, stars: number): Scree
   }
 
   function remind(line: Line): void {
-    if (!isShowing(line)) say(line)
+    if (!isSaying(line)) say(line)
   }
 
   // ---------- A throw ----------

@@ -4,7 +4,7 @@ import type { Place, RoverMap, RoverRules } from '../content/place'
 import { puzzleLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { play, rumble } from '../core/sound'
-import { isShowing, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { isSaying, quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { explorer } from '../world/props'
@@ -133,7 +133,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
 
   function refuse(line: Line): void {
     play('thunk')
-    if (!isShowing(line)) say(line)
+    if (!isSaying(line)) say(line)
   }
 
   // ---------- Driving ----------

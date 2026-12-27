@@ -4,7 +4,7 @@ import type { MirrorRules, Place } from '../content/place'
 import { puzzleLines } from '../content/script'
 import { later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
-import { isShowing, quiet, say, speakingTime, type Line } from '../narration/narrator'
+import { isSaying, quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { explorer } from '../world/props'
@@ -105,7 +105,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
     stage.wiggle(spot)
     const why = whyNot(spot)
     if (why === MIRROR_LINES.none) panel.refuse()
-    if (why && !isShowing(why)) say(why)
+    if (why && !isSaying(why)) say(why)
   }
 
   /** Rocks and ice speak for themselves. */
