@@ -16,6 +16,8 @@ const OOPS = 0.6
 /** Seconds to drop back onto the start. */
 const RETURN = 0.7
 const WHEELS = 11
+/** The ghost, when a move goes wrong. It is the red of that move in the panel. */
+const BAD = '#e02a1b'
 
 /** Told while the rover drives. */
 interface Report {
@@ -40,6 +42,7 @@ interface Playing extends Report {
 export class RoverActor {
   private readonly body: RoverBody
   private readonly arrow = pointer()
+  private readonly glass = new MeshBasicMaterial({ transparent: true, depthWrite: false })
   private readonly ghost: Group
   private readonly ghostArrow = arrowOnTop()
   private playing?: Playing
@@ -49,7 +52,7 @@ export class RoverActor {
   /** `solar` is a rover that runs on sunlight. */
   constructor(scene: Scene, soil: string, solar: boolean) {
     this.body = new RoverBody(scene, soil, solar)
-    this.ghost = makeGhost(solar)
+    this.ghost = makeGhost(solar, this.glass)
     this.ghost.add(this.ghostArrow)
     scene.add(this.arrow, this.ghost)
   }
@@ -61,10 +64,12 @@ export class RoverActor {
     this.back = 0
   }
 
-  /** Shows where the plan ends up, or nothing. The arrow makes it easy to see which way it faces. */
-  showGhost(pose?: Pose, withArrow = false): void {
+  /** Shows where the plan ends up, or nothing. It is red if the next move goes wrong. The arrow makes it easy to see which way it faces. */
+  showGhost(pose?: Pose, bad = false, withArrow = false): void {
     this.ghost.visible = !!pose
     this.ghostArrow.visible = withArrow
+    this.glass.color.set(bad ? BAD : HELP)
+    this.glass.opacity = bad ? 0.6 : 0.4
     if (!pose) return
     this.ghost.position.copy(this.body.spotOf(pose))
     this.ghost.rotation.y = angleOf(pose)
@@ -166,9 +171,8 @@ export class RoverActor {
 }
 
 /** A see-through copy for showing where the plan leads. */
-function makeGhost(solar: boolean): Group {
+function makeGhost(solar: boolean, glass: MeshBasicMaterial): Group {
   const { group } = rover(solar)
-  const glass = new MeshBasicMaterial({ color: HELP, transparent: true, opacity: 0.4, depthWrite: false })
   group.traverse((o: Object3D) => {
     if (!(o instanceof Mesh)) return
     o.material = glass

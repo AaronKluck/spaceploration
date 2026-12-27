@@ -17,7 +17,7 @@ import { Dealer, easier, iceIn } from './roverDeal'
 import { needsHill } from './roverLessons'
 import { RoverPanel } from './roverPanel'
 import { RoverPlan } from './roverPlan'
-import { drive, isHigh, type Drive, type Move, type Pose, type Step } from './roverRules'
+import { drive, isHigh, same, type Drive, type Move, type Step } from './roverRules'
 import { DROP, RoverStage, surroundings } from './roverStage'
 import { hint, solve } from './roverThinking'
 
@@ -25,7 +25,7 @@ import { hint, solve } from './roverThinking'
 const ROOMIER = 2
 const TRAIL = 2
 const GLOW = 4
-/** How many misses until he sees where his plan ends, for each number of stars: a blue rover, and an arrow on it that shows which way it faces. */
+/** How many misses until he sees where his plan ends, for each number of stars: a blue rover, and an arrow on it that shows which way it faces. On the start, the real rover hides the blue one, so there it always has the arrow. */
 const GHOST = [0, 0, 3]
 const ARROW = [0, 3, Infinity]
 /** How many milliseconds of every frame go into making the next maps, while he plans. */
@@ -72,7 +72,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
 
   const stage = new RoverStage(scene, world, rules.treasure)
   const rover = new RoverActor(scene, world.layers[0], stars > 1)
-  const panel = new RoverPanel(place, rules.treasure.color, { add, take, toEnd, go: send })
+  const panel = new RoverPanel(place, rules.treasure.color, { add, take, go: send })
   begin()
 
   /** Shows the map that is up next. */
@@ -89,8 +89,8 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
   function refresh(): void {
     showProgress(0)
     panel.showBattery(trip.battery, trip.battery)
+    showEnd()
     panel.showPlan(plan, trip.slots, misses >= GLOW ? glow() : undefined)
-    rover.showGhost(misses >= GHOST[stars - 1] ? planEnd() : undefined, misses >= ARROW[stars - 1])
   }
 
   /** `found` is the ice he has on this map. A long run has too much ice to show it all, so there it is one mark for each map. */
@@ -106,14 +106,17 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
       plan.bad = next.remove
       return undefined
     }
-    // The hint is for the end of the plan, so that is where the next move has to go.
-    plan.toEnd()
     return next === 'go' ? next : next.add
   }
 
-  /** Where the rover gets to before anything goes wrong. */
-  function planEnd(): Pose | undefined {
-    return drive(trip, plan.moves).steps.filter((s) => !s.mishap).at(-1)?.to
+  /** Shows how far the rover gets. If a move goes wrong, the move and the ghost turn red. */
+  function showEnd(): void {
+    if (misses < GHOST[stars - 1] || !plan.moves.length) return rover.showGhost()
+    const { steps } = drive(trip, plan.moves)
+    const { from, to, mishap } = steps.at(-1)!
+    const end = mishap ? from : to
+    plan.bad = mishap && steps.length - 1
+    rover.showGhost(end, !!mishap, misses >= ARROW[stars - 1] || same(end, trip.start))
   }
 
   // ---------- Making the plan ----------
@@ -133,12 +136,6 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
     refresh()
   }
 
-  function toEnd(): void {
-    if (state !== 'planning') return
-    plan.toEnd()
-    refresh()
-  }
-
   function refuse(line: Line): void {
     play('thunk')
     if (!isSaying(line)) say(line)
@@ -151,7 +148,6 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
     if (!plan.moves.length) return refuse(ROVER_LINES.none)
     state = 'driving'
     sentOne = true
-    plan.toEnd()
     plan.bad = undefined
     quiet()
     stage.clearTracks()

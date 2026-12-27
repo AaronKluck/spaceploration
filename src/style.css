@@ -2391,7 +2391,7 @@ body:has(.reward) #bubble {
   border-radius: 18px;
 }
 
-.plan button {
+.plan > * {
   width: var(--slot);
   height: var(--slot);
   min-height: 0;
@@ -3165,7 +3165,7 @@ body:has(.rover .remote:not([hidden])) #bubble {
     padding: 7px;
   }
 
-  .plan button {
+  .plan > * {
     border-radius: 11px;
   }
 
@@ -3215,7 +3215,7 @@ body:has(.rover .remote:not([hidden])) #bubble {
     padding: 8px;
   }
 
-  .plan button {
+  .plan > * {
     border-radius: 12px;
   }
 

@@ -21,9 +21,8 @@ function arrow(move: Move): Node {
 
 interface Actions {
   add(move: Move): void
+  /** Takes out this move, and every move after it. */
   take(index: number): void
-  /** He tapped an empty space after his moves. */
-  toEnd(): void
   go(): void
 }
 
@@ -80,11 +79,11 @@ export class RoverPanel {
     this.battery.setAttribute('aria-label', `Battery: ${left} of ${total}`)
   }
 
-  /** The moves he picked, a gap that glows where the next one goes, and empty spaces for the rest. `glow` is the button to press next. */
-  showPlan({ moves, cursor, bad }: RoverPlan, slots: number, glow?: Move | 'go'): void {
+  /** The moves he picked, and empty spaces for the rest. The next move goes in the bright one. `glow` is the button to press next. */
+  showPlan({ moves, bad }: RoverPlan, slots: number, glow?: Move | 'go'): void {
     const cards = moves.map((move, i) => this.card(move, i, i === bad))
-    const gaps = Array.from({ length: slots - moves.length }, (_, i) => this.gap(i === 0))
-    this.plan.replaceChildren(...cards.slice(0, cursor), ...gaps.slice(0, 1), ...cards.slice(cursor), ...gaps.slice(1))
+    const gaps = Array.from({ length: slots - moves.length }, (_, i) => el('i', { class: i ? 'gap' : 'gap next' }))
+    this.plan.replaceChildren(...cards, ...gaps)
     for (const [move, button] of Object.entries(this.buttons)) button.classList.toggle('glow', move === glow)
     this.send.classList.toggle('glow', glow === 'go')
     this.send.classList.toggle('wait', !moves.length)
@@ -92,14 +91,10 @@ export class RoverPanel {
 
   private card(move: Move, index: number, bad: boolean): HTMLElement {
     const { label } = ARROWS[move]
-    return el('button', { class: `card-move ${move}${bad ? ' bad' : ''}`, label: `Take out: ${label}`, onclick: () => this.actions.take(index) }, arrow(move))
+    return el('button', { class: `card-move ${move}${bad ? ' bad' : ''}`, label: `Clear from here: ${label}`, onclick: () => this.actions.take(index) }, arrow(move))
   }
 
-  private gap(next: boolean): HTMLElement {
-    return el('button', { class: next ? 'gap next' : 'gap', label: 'Empty space', onclick: () => this.actions.toEnd() })
-  }
-
-  /** Lights up the move that the rover is doing. The gap is gone while it drives. */
+  /** Lights up the move that the rover is doing. */
   showStep(index: number, went: 'on' | 'bad' = 'on'): void {
     this.plan.querySelectorAll('.card-move').forEach((card, i) => {
       card.classList.toggle('now', i === index && went === 'on')

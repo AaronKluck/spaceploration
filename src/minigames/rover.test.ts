@@ -23,14 +23,14 @@ type Player = (trip: Trip) => Move[]
 const thinker: Player = (trip) => solve(trip)!
 /** Fills every space with any move, and then presses Go. */
 const filler: Player = ({ slots }) => Array.from({ length: slots }, () => pick(MOVES))
-/** Taps any button on the screen: a move, a move to take out, or Go. */
+/** Taps any button on the screen: a move, a move to clear with everything after it, or Go. */
 const tapper: Player = ({ slots }) => {
   const plan: Move[] = []
   for (;;) {
     const button = Math.floor(Math.random() * (MOVES.length + 1 + plan.length))
     if (button < MOVES.length && plan.length < slots) plan.push(MOVES[button])
     else if (button === MOVES.length && plan.length) return plan
-    else if (button > MOVES.length) plan.splice(button - MOVES.length - 1, 1)
+    else if (button > MOVES.length) plan.splice(button - MOVES.length - 1)
   }
 }
 /** Picks any ice and finds a safe way there, then the next. He never asks what comes after that. */
@@ -72,7 +72,7 @@ describe.each(LEVELS.flat())('map with %s', (map) => {
         const next = hint(trip, plan)
         if (next === 'go') break
         if ('add' in next) plan.push(next.add)
-        else plan.splice(next.remove, 1)
+        else plan.splice(next.remove)
         expect(plan.length).toBeLessThanOrEqual(trip.slots)
       }
       expect(wins(trip, plan)).toBe(true)
@@ -205,18 +205,14 @@ describe('rover rules', () => {
     expect(LEVELS[2].flatMap((map) => maps[map]).filter(hidden)).toEqual([])
   })
 
-  it('lets him swap a move, or squeeze one in', () => {
+  it('clears every move after the one he takes out, so the next one goes at the end', () => {
     const plan = new RoverPlan()
-    for (const move of ['forward', 'right', 'forward'] as const) plan.add(move)
+    for (const move of ['forward', 'right', 'forward', 'left'] as const) plan.add(move)
     plan.bad = 1
     plan.take(1)
-    expect(plan.bad).toBeUndefined()
+    expect(plan).toMatchObject({ moves: ['forward'], bad: undefined })
     plan.add('left')
-    plan.add('forward')
-    expect(plan.moves).toEqual(['forward', 'left', 'forward', 'forward'])
-    plan.toEnd()
-    plan.add('right')
-    expect(plan.moves.at(-1)).toBe('right')
+    expect(plan.moves).toEqual(['forward', 'left'])
   })
 
   it('gives more room after a miss', () => {

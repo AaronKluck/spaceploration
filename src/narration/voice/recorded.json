@@ -1572,7 +1572,7 @@
     "pitch": 1
   },
   "rover-how": {
-    "text": "Tap the arrows to make a plan. The blue rover shows where it ends. Tap a move to take it out. Then press Go!",
+    "text": "Tap the arrows to make a plan. The ghost rover shows where it ends. Tap a move to clear it and everything after it. Then press Go!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1626,7 +1626,7 @@
     "pitch": 1
   },
   "rover-full": {
-    "text": "Your plan is full! Tap a move to take it out.",
+    "text": "Your plan is full! Tap a move to clear it and everything after it.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -1644,7 +1644,7 @@
     "pitch": 1
   },
   "rover-ghost": {
-    "text": "Look, a blue rover! It shows where your plan ends.",
+    "text": "Look, a ghost rover! It shows where your plan ends.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4812,7 +4812,7 @@
     "pitch": 1
   },
   "rover-arrow": {
-    "text": "Look, a blue arrow! It shows which way the blue rover will face.",
+    "text": "Look, a blue arrow! It shows which way the ghost rover will face.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
