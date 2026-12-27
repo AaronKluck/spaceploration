@@ -24,19 +24,27 @@ import { hint, solve } from './roverThinking'
 /** After this many misses on a map, he gets more help. */
 const ROOMIER = 2
 const TRAIL = 2
-const GHOST = 3
 const GLOW = 4
+/** How many misses until he sees where his plan ends, for each number of stars: a blue rover, and an arrow on it that shows which way it faces. */
+const GHOST = [0, 0, 3]
+const ARROW = [0, 3, Infinity]
 /** How many milliseconds of every frame go into making the next maps, while he plans. */
 const AHEAD = 3
 
 /** What is new on each map, if anything is. */
 const NEWS: Partial<Record<RoverMap, Line>> = ROVER_LINES
-/** Said as soon as each kind of help shows up. */
-const HELP: Record<number, Line> = { [TRAIL]: ROVER_LINES.trail, [GHOST]: ROVER_LINES.ghost, [GLOW]: ROVER_LINES.glow }
+/** Said after this many misses, as soon as each kind of help shows up. */
+const helpFor = (stars: number): Record<number, Line> => ({
+  [ARROW[stars - 1]]: ROVER_LINES.arrow,
+  [GHOST[stars - 1]]: ROVER_LINES.ghost,
+  [TRAIL]: ROVER_LINES.trail,
+  [GLOW]: ROVER_LINES.glow,
+})
 
 /** Plan the rover's whole way on the map, press Go, and watch what happens. More `stars` are harder. */
 export function roverScreen(place: Place, rules: RoverRules, stars: number): Screen {
   const maps = rules.levels[stars - 1]
+  const help = helpFor(stars)
   const allIce = maps.reduce((sum, map) => sum + iceIn(map), 0)
   const { id, world } = place
   const { scene } = sceneIn(world.sky, 400)
@@ -82,7 +90,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
     showProgress(0)
     panel.showBattery(trip.battery, trip.battery)
     panel.showPlan(plan, trip.slots, misses >= GLOW ? glow() : undefined)
-    rover.showGhost(misses >= GHOST ? planEnd() : undefined)
+    rover.showGhost(misses >= GHOST[stars - 1] ? planEnd() : undefined, misses >= ARROW[stars - 1])
   }
 
   /** `found` is the ice he has on this map. A long run has too much ice to show it all, so there it is one mark for each map. */
@@ -229,7 +237,7 @@ export function roverScreen(place: Place, rules: RoverRules, stars: number): Scr
 
   /** Says what the new kind of help is, unless he already sent another plan. In a long run, once is enough. */
   function offerHelp(number: number): void {
-    const line = HELP[number]
+    const line = help[number]
     if (!line || state !== 'planning' || (stars > 1 && told.has(line))) return
     told.add(line)
     say(line)

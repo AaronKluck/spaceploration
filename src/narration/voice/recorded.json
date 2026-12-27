@@ -1572,7 +1572,7 @@
     "pitch": 1
   },
   "rover-how": {
-    "text": "Tap the arrows to make a plan. Then press Go! You can tap a move to take it out.",
+    "text": "Tap the arrows to make a plan. The blue rover shows where it ends. Tap a move to take it out. Then press Go!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4807,6 +4807,12 @@
   },
   "ruins-gate": {
     "text": "The beeps come from this giant gate! It is made of the same strange metal as your star map. Where could it go?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "rover-arrow": {
+    "text": "Look, a blue arrow! It shows which way the blue rover will face.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

@@ -429,7 +429,7 @@ export const SLING_LINES = {
 export const ROVER_LINES = {
   // https://www.nasa.gov/podcasts/on-a-mission/how-to-drive-a-mars-rover-s4e8/
   why: line('rover-why', 'Radio takes many minutes to reach another planet. So rover drivers send the whole plan at once!'),
-  how: line('rover-how', 'Tap the arrows to make a plan. Then press Go! You can tap a move to take it out.'),
+  how: line('rover-how', 'Tap the arrows to make a plan. The blue rover shows where it ends. Tap a move to take it out. Then press Go!'),
   // https://www.jpl.nasa.gov/news/nasa-to-begin-attempts-to-free-sand-trapped-mars-rover/
   sand: line('rover-sand', 'Great driving! Now watch out for soft sand. A real rover named Spirit got stuck in sand on Mars!'),
   // https://www.jpl.nasa.gov/news/nasas-perseverance-rover-looks-back-while-climbing-slippery-slope/
@@ -460,6 +460,7 @@ export const ROVER_LINES = {
   none: line('rover-none', 'The rover needs a plan first! Tap an arrow.'),
   trail: line('rover-trail', 'Follow the blue dots! They show a good way to go.'),
   ghost: line('rover-ghost', 'Look, a blue rover! It shows where your plan ends.'),
+  arrow: line('rover-arrow', 'Look, a blue arrow! It shows which way the blue rover will face.'),
   glow: line('rover-glow', 'Tap the button that glows!'),
 } satisfies Record<string, Line>
 

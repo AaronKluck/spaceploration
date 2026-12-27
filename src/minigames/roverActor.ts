@@ -1,4 +1,5 @@
-import { MathUtils, Mesh, MeshBasicMaterial, type Group, type Object3D, type Scene, type Vector3 } from 'three'
+import { DoubleSide, MathUtils, Mesh, MeshBasicMaterial, Shape, ShapeGeometry, Vector2, type Group, type Object3D, type Scene, type Vector3 } from 'three'
+import { once } from '../core/once'
 import { rumble } from '../core/sound'
 import { rover } from '../world/rover'
 import { RoverBody } from './roverBody'
@@ -40,6 +41,7 @@ export class RoverActor {
   private readonly body: RoverBody
   private readonly arrow = pointer()
   private readonly ghost: Group
+  private readonly ghostArrow = arrowOnTop()
   private playing?: Playing
   /** Seconds since it came back to the start. */
   private back = 0
@@ -48,6 +50,7 @@ export class RoverActor {
   constructor(scene: Scene, soil: string, solar: boolean) {
     this.body = new RoverBody(scene, soil, solar)
     this.ghost = makeGhost(solar)
+    this.ghost.add(this.ghostArrow)
     scene.add(this.arrow, this.ghost)
   }
 
@@ -58,9 +61,10 @@ export class RoverActor {
     this.back = 0
   }
 
-  /** Shows where the plan ends up, or nothing. */
-  showGhost(pose?: Pose): void {
+  /** Shows where the plan ends up, or nothing. The arrow makes it easy to see which way it faces. */
+  showGhost(pose?: Pose, withArrow = false): void {
     this.ghost.visible = !!pose
+    this.ghostArrow.visible = withArrow
     if (!pose) return
     this.ghost.position.copy(this.body.spotOf(pose))
     this.ghost.rotation.y = angleOf(pose)
@@ -172,4 +176,20 @@ function makeGhost(solar: boolean): Group {
   })
   group.visible = false
   return group
+}
+
+/** An arrow above the ghost's back. Nothing can hide it: not a rock, and not the real rover on the same square. */
+function arrowOnTop(): Mesh {
+  const arrow = new Mesh(
+    once('rover-ghost-arrow', arrowShape),
+    once('rover-ghost-arrow-paint', () => new MeshBasicMaterial({ color: '#1663ff', side: DoubleSide, transparent: true, depthTest: false })),
+  )
+  arrow.position.y = 0.45
+  arrow.renderOrder = 3
+  return arrow
+}
+
+function arrowShape(): ShapeGeometry {
+  const corners = [[0, 0.29], [0.24, 0.03], [0.1, 0.03], [0.1, -0.24], [-0.1, -0.24], [-0.1, 0.03], [-0.24, 0.03]]
+  return new ShapeGeometry(new Shape(corners.map(([x, y]) => new Vector2(x, y)))).rotateX(Math.PI / 2)
 }

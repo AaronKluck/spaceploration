@@ -260,7 +260,8 @@ For every star:
 - Maps are made at random, and only used if they can be solved and their lesson is really in the way (`roverLessons.ts`).
 - The plan has room for two extra moves, and the battery for one extra square. Turning is free.
 - Tapping a move takes it out, and the next one he picks goes in the same place. So he can swap a move, or squeeze one in.
-- After a miss his plan stays, and so do the rover's tracks. Each miss on a map adds help. First there is more room, then blue dots along a good way, then a blue rover that shows where his plan ends, and at last the next button glows.
+- After a miss his plan stays, and so do the rover's tracks. Each miss on a map adds help. First there is more room, then blue dots along a good way, then more about where his plan ends (see below), and at last the next button glows.
+- **A blue rover shows where his plan ends.** Working that out in his head was the hard part when a 6-year-old played it. So with one star it is always there, with an arrow on top that shows which way it faces. With two stars it is always there too, but the arrow only comes after three misses. With three stars there is no arrow, and the blue rover itself only comes after three misses. It stops at the last square he can reach, so it stays in front of a rock.
 - On the easiest maps of every star, the best way never drives toward us, because then left and right look swapped.
 
 | Type | Where | Why it fits |
