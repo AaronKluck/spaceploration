@@ -1,3 +1,4 @@
+import type { Photo } from './place'
 import { starlight } from './starlight'
 import type { Cover, StarFact, Stop } from './stops'
 
@@ -6,7 +7,57 @@ const ESO = 'https://www.eso.org/public/news/eso1629/'
 const ARCHIVE = 'https://exoplanetarchive.ipac.caltech.edu/overview/Proxima%20Cen'
 const WEBB = 'https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/'
 
-const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `alphaCentauri-${id}`, title, level, text, source, checked: '2026-12-26' })
+const HUBBLE_TERMS = 'https://esahubble.org/copyright/'
+const nasaPage = (id: string): string => `https://images.nasa.gov/details/${id}`
+
+/** One picture shows both of these stars. */
+const bothStars = (side: 'left' | 'right'): Photo => ({
+  real: 'photo',
+  note: `The ${side} one. Colors added.`,
+  alt: `Two bright white stars side by side, with long rays. This one is on the ${side}.`,
+  credit: 'ESA/NASA',
+  page: nasaPage('GSFC_20171208_Archive_e000214'),
+  terms: HUBBLE_TERMS,
+})
+
+/** For each fact with a real picture. Nobody has photographed the planets of Proxima, or one of its flares. */
+const PHOTOS: Record<string, Photo> = {
+  a: bothStars('left'),
+  b: bothStars('right'),
+  maybe: {
+    real: 'heat',
+    note: 'S1 could be it! ★ is drawn on',
+    alt: 'A blurry red ring around a drawn star. A bright white spot in the ring has a circle around it, and is called S1.',
+    credit: 'NASA, ESA, CSA, STScI, DSS, A. Sanghi (Caltech), C. Beichman (JPL), D. Mawet (Caltech), J. DePasquale (STScI), cropped',
+    page: 'https://esawebb.org/images/weic2515b/',
+    terms: 'https://esawebb.org/copyright/',
+  },
+  proxima: {
+    real: 'photo',
+    note: 'Too bright here to look red',
+    alt: 'A bright white star with four long rays, and many tiny stars far behind it.',
+    credit: 'ESA/Hubble & NASA',
+    page: 'https://esahubble.org/images/potw1343a/',
+    terms: HUBBLE_TERMS,
+  },
+  // These two are close to home, and their notes say so.
+  zap: {
+    real: 'photo',
+    note: 'Our Sun, with added colors',
+    alt: 'A flare on our own Sun: a blinding white flash at its edge, with glowing gold loops around it.',
+    credit: 'NASA/SDO/Goddard/Wiessinger',
+    page: nasaPage('GSFC_20171208_Archive_e001057'),
+  },
+  aurora: {
+    real: 'photo',
+    note: 'Earth, from space',
+    alt: 'Green and red lights glow above the round edge of Earth at night, with stars behind them.',
+    credit: 'NASA',
+    page: nasaPage('iss072e159172'),
+  },
+}
+
+const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `alphaCentauri-${id}`, title, level, text, source, checked: '2026-12-26', photo: PHOTOS[id] })
 
 const [SMALL, BIG] = [{ wide: 4, tall: 4 }, { wide: 5, tall: 4 }]
 

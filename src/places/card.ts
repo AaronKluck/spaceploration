@@ -18,6 +18,10 @@ export class Card {
     return !this.panel.hidden
   }
 
+  get hasPhoto(): boolean {
+    return !this.print.root.hidden
+  }
+
   isShowing(fact: Told): boolean {
     return this.isOpen && this.fact === fact
   }
@@ -35,6 +39,11 @@ export class Card {
     const { icon: mark, label } = TRUTH[level]
     this.open(title, el('p', { class: 'badge', 'data-level': level }, el('span', { class: 'icon' }, mark), label), el('p', {}, text), button)
     this.fact = fact
+    this.showPhoto(fact)
+  }
+
+  /** The photo of a fact, beside whatever the card shows now. Nothing happens if it has none. */
+  showPhoto(fact: Told): void {
     this.print.show(fact)
   }
 

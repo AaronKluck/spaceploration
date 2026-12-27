@@ -1,12 +1,14 @@
 import { expect, it } from 'vitest'
-import { places, type Fact, type Photo, type Sight } from '../content/places'
+import { places, type Photo, type Sight, type Told } from '../content/places'
+import { factsAt, stops } from '../content/stops'
 
 const KB = 1024
-const fileOf = ({ id }: Fact) => `../photos/${id}.webp`
+const fileOf = ({ id }: Told) => `../photos/${id}.webp`
 const files = import.meta.glob<string>('../photos/*.webp', { eager: true, query: '?inline', import: 'default' })
 
 const facts = Object.values(places).flatMap((place: Sight) => place.facts)
-const withPhoto = facts.filter((f): f is Fact & { photo: Photo } => !!f.photo)
+const told: Told[] = [...facts, ...Object.values(stops).flatMap(factsAt)]
+const withPhoto = told.filter((f): f is Told & { photo: Photo } => !!f.photo)
 
 /** Facts of the photo mission without a good real picture. Say why. */
 const MISSING = [
@@ -36,7 +38,7 @@ it('has a file for every photo, and a photo for every file', () => {
 })
 
 it('says for every photo what is in it, whose it is and where it comes from', () => {
-  const official = /^https:\/\/([a-z.]+\.)?(nasa\.gov|esa\.int|usgs\.gov|jaxa\.jp|stsci\.edu)\//
+  const official = /^https:\/\/([a-z.]+\.)?(nasa\.gov|esa\.int|usgs\.gov|esahubble\.org|esawebb\.org|jaxa\.jp|stsci\.edu)\//
   const incomplete = withPhoto.filter(({ photo: { alt, credit, page } }) => alt.length < 20 || !credit || !official.test(page))
   expect(incomplete.map((f) => f.id)).toEqual([])
 })

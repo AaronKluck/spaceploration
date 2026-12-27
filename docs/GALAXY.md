@@ -334,6 +334,8 @@ Badges alone will not do it. A six-year-old remembers the picture and the story,
 4. **Say once that it is imagined.** The curtain, the pink edge, the badge in the title and the ship's voice do that. After that, the ship just says how it is, without "what if" or "maybe", and the cards of the planets have no badge. Every one of these things comes from an idea that scientists really have. He can ask "Could it be?", and then Heart tells him about that idea, with the "Scientists think" badge. A test checks both. In the made-up world itself, invent plants, creatures and machines. Nowhere invent plain things that sound true, such as a mountain with a height, or a moon with a name.
 5. **Real or made up?** Before he leaves, he sorts three cards into two boxes. Nothing to lose. It is the only way we find out whether the rest works.
 
+**Real photos at a stop** follow the rules in `DESIGN.md`. A `photo` can go with what is really there, and with "Could it be?". One from closer to home, such as a flare on our Sun or green lights on Earth, says so in its note. At Alpha Centauri, the two big stars, the maybe-planet and Proxima have one. There is no real picture of Proxima's planets or of its flares, so those have none.
+
 **Real pictures** exist for HR 8799, Betelgeuse, Wolf-Rayet 140, the Crab, Sagittarius A* and PDS 70. They belong before the curtain. Two things need care:
 
 - The photo rules in `DESIGN.md` allow NASA, ESA, USGS and JAXA. Betelgeuse and Sagittarius A* need ESO, which allows [use in games with a visible credit](https://www.eso.org/public/outreach/copyright/). Its page does not mention the black hole picture by name, so check that one's own credit line first.

@@ -1,5 +1,5 @@
 import { GALAXY_LINES, imaginedLines, seenAllLine, SHIP_LINES, welcomeLine } from '../content/galaxyLines'
-import { stops, type PaintedPlanet, type StarFact, type Stop, type StopId, type Thing } from '../content/stops'
+import { factsAt, stops, type PaintedPlanet, type StarFact, type Stop, type StopId, type Thing } from '../content/stops'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
@@ -25,7 +25,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   const lines = imaginedLines(stop)
   const system = new StarSystem(stop, look)
   const facts = stop.things.flatMap((thing) => thing.facts)
-  loadPhotos(facts)
+  loadPhotos(factsAt(stop))
   save.shipAt = id
   remember(save.stops, id)
 
@@ -174,6 +174,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
       const choices = ask.closest('.choices')!
       choices.before(el('div', { class: 'idea' }, badge(idea.level), el('p', {}, idea.text)))
       ask.remove()
+      card.showPhoto(idea)
       choices.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       play('ping')
       quiet()
@@ -217,7 +218,10 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
       const thing = system.thingAt(ray)
       if (thing) look(thing)
     },
-    update: (dt) => system.update(dt),
+    update(dt) {
+      system.hasPhoto = card.hasPhoto
+      system.update(dt)
+    },
     dispose: quiet,
   }
 }

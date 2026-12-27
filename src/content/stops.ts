@@ -152,3 +152,9 @@ export interface Stop {
 }
 
 export const stops = { alphaCentauri } satisfies Record<StopId, Stop>
+
+/** Everything at a stop that is not made up: what is really there, and what scientists think about the made-up things. */
+export function factsAt({ things, imagined }: Stop): StarFact[] {
+  const ideas = imagined.planets.flatMap(({ wonders }) => wonders.map(({ idea }) => idea))
+  return [...things.flatMap(({ facts }) => facts), ...ideas, ...imagined.things.map(({ real }) => real)]
+}

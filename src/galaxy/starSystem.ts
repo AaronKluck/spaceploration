@@ -35,6 +35,8 @@ export class StarSystem {
   readonly camera = new PerspectiveCamera(36, 1, 0.1, 200)
   readonly pins = new Pins()
   readonly ship = new WarpShip()
+  /** A photo covers the left side, so what he looks at moves over, to between the photo and the card. */
+  hasPhoto = false
   private readonly shown: Shown[]
   private readonly orbits: { ring: Object3D; star: Group }[]
   private readonly puffs = new Puffs(110)
@@ -184,7 +186,7 @@ export class StarSystem {
     const wide = tall * camera.aspect
     const want = at ? at.holder.position.clone() : new Vector3()
     // The card is on the right, or at the bottom of a tall screen.
-    if (at) want.add(isTall ? new Vector3(0, -tall * 0.22, 0) : new Vector3(wide * 0.17, 0, 0))
+    if (at) want.add(isTall ? new Vector3(0, -tall * 0.22, 0) : new Vector3(wide * (this.hasPhoto ? -0.04 : 0.17), 0, 0))
     const k = this.distance && !calm.matches ? 1 - Math.exp(-3 * dt) : 1
     this.distance = this.distance ? MathUtils.lerp(this.distance, goal, k) : goal
     target.lerp(want, k)

@@ -1,8 +1,7 @@
 import { expect, it } from 'vitest'
 import { everyLine } from './script'
-import { stops, type StarFact, type Stop } from './stops'
+import { factsAt, stops } from './stops'
 
-const factsAt = ({ things, imagined }: Stop): StarFact[] => [...things.flatMap((thing) => thing.facts), ...imagined.planets.flatMap(({ wonders }) => wonders.map(({ idea }) => idea)), ...imagined.things.map((thing) => thing.real)]
 const facts = Object.values(stops).flatMap(factsAt)
 
 it('has a source and a date for everything it says about other stars', () => {

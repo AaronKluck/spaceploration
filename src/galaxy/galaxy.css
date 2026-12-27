@@ -300,6 +300,18 @@
   border-radius: 16px;
 }
 
+/* Beside a photo, how sure we are goes last on a small card. In here it stays on top. */
+.story .print-room:not([hidden]) + .card .idea .badge {
+  order: 0;
+}
+
+/* On a phone, what the ship said makes room for the photo. He has heard it already. */
+@media (max-width: 600px), (max-height: 480px) {
+  .story .print-room:not([hidden]) + .card:has(.idea) > p {
+    display: none;
+  }
+}
+
 .stop .choices {
   display: flex;
   flex-wrap: wrap;
