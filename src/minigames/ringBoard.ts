@@ -103,6 +103,16 @@ export function hit(board: Board, first: Spot): { waves: Wave[]; after: Board } 
   return { waves, after }
 }
 
+/** What is left after the first few steps of the chain reaction. A step is the pieces of some chunks flying off, and what they hit. */
+export function afterSteps(board: Board, waves: Wave[], steps: number): Board {
+  const now = new Map(board)
+  for (const { breaks, cracks } of waves.slice(0, steps + 1)) {
+    breaks.forEach((spot) => now.delete(spot))
+    cracks.forEach((spot) => now.set(spot, 'cracked'))
+  }
+  return now
+}
+
 /** Every lane goes around a bit, and the ones close to Saturn go farther. */
 export const turned = (board: Board): Board => new Map([...board].map(([spot, thing]) => [turnedSpot(spot), thing]))
 export const turnedSpot = (spot: Spot): Spot => spotAt(laneOf(spot), slotOf(spot) + TURN[laneOf(spot)])

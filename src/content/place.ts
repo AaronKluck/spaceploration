@@ -257,6 +257,8 @@ export interface IceBoard {
   turning?: boolean
   /** For the first board of all: he has to start in the middle ring, and its pieces hit ice in the rings on both sides. */
   crossing?: boolean
+  /** With several snowballs: the biggest crash is a good way to start. Without this, it never is, so he has to think about the next snowball too. */
+  bigFirst?: boolean
 }
 
 /** Turn a wheel full of diamonds, so that everything in it tumbles. For worlds where it could rain diamonds. */

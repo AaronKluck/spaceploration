@@ -1,12 +1,12 @@
-import { Group, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, Object3D, Plane, SphereGeometry, Vector3, type Raycaster, type Scene } from 'three'
+import { Group, MathUtils, Mesh, Plane, Vector3, type Raycaster, type Scene } from 'three'
 import type { PlaceId } from '../content/places'
 import { play } from '../core/sound'
 import { Puffs } from '../world/effects'
-import { WayArrows } from './ringArrows'
 import { chunksOn, laneOf, LANES, turnedSpot, type Board, type Piece, type Spot, type Thing, type Wave } from './ringBoard'
 import { bit, laneDots, marker, middleBall, ringDisc, snowball, thingModel } from './ringModels'
 import { RingPeek } from './ringPeek'
 import { at, BALL, polar, turnAngle, wayOf, type Polar } from './ringPlaces'
+import { RingPreview } from './ringPreview'
 import { probeModel } from './slingModels'
 
 const ICE = ['#ffffff', '#bfe9ff', '#8fd4f7']
@@ -16,10 +16,7 @@ const WAVE = 0.75
 const TURNING = 1.5
 /** Where the probe waits: outside the rings. */
 const PROBE = new Vector3(-3.75, 0.7, -3.35)
-const MOST_DOTS = 420
 const UP = new Vector3(0, 1, 0)
-/** One color for each wave that the dotted lines show. */
-const WAVE_COLORS = ['#ffffff', '#ffc93a', '#ff7bb8']
 /** A chunk counts as tapped this far from its middle. */
 const REACH = 0.62
 
@@ -38,26 +35,15 @@ export class RingStage {
   private readonly middle: Mesh
   private readonly probe = probeModel()
   private readonly puffs = new Puffs(260)
-  private readonly picked = marker('#ffc21f', 0.52)
   private hinted = false
   private readonly hint = marker('#ffe04a', 0.62)
-  /** Rings around the chunks that the dotted lines reach: orange if they break, blue if they only crack. */
-  private readonly targets = Array.from({ length: 10 }, (_, i) => marker(i < 5 ? '#ff8a1f' : '#58c8ff', 0.43))
-  private readonly dots = WAVE_COLORS.map((color) => {
-    const mesh = new InstancedMesh(new SphereGeometry(0.052, 10, 8), new MeshBasicMaterial({ color, depthTest: false, transparent: true }), MOST_DOTS)
-    mesh.frustumCulled = false
-    mesh.renderOrder = 5
-    mesh.count = 0
-    return mesh
-  })
-  private readonly arrows = new WayArrows()
+  private readonly preview = new RingPreview()
   private readonly bits: Mesh[] = []
   private acts: Act[] = []
   private readonly peek = new RingPeek()
   private peeked?: () => void
   private clock = 0
   private readonly plane = new Plane(UP, 0)
-  private readonly holder = new Object3D()
 
   constructor(
     private readonly scene: Scene,
@@ -68,8 +54,7 @@ export class RingStage {
     this.lanes.forEach((lane, i) => lane.add(laneDots(i)))
     this.probe.position.copy(PROBE)
     this.probe.scale.setScalar(1.25)
-    scene.add(group, ringDisc(), ...this.lanes, this.probe, this.puffs.mesh, this.picked, this.hint, ...this.targets, ...this.dots, this.arrows.group)
-    this.aim()
+    scene.add(group, ringDisc(), ...this.lanes, this.probe, this.puffs.mesh, this.hint, this.preview.group)
     this.showHint()
   }
 
@@ -114,39 +99,9 @@ export class RingStage {
 
   // ---------- Aiming ----------
 
-  /** Marks a chunk, and draws where the pieces will go: one color for every wave. Without one, everything is hidden. */
-  aim(spot?: Spot, waves: Wave[] = [], look = 0): void {
-    this.picked.visible = spot !== undefined
-    if (spot !== undefined) at(polar(spot), 0, this.picked.position)
-    this.dots.forEach((mesh, i) => this.draw(mesh, i < look ? (waves[i]?.pieces ?? []) : []))
-    this.arrows.show(waves[0]?.pieces ?? [])
-    const next = look ? waves[1] : undefined
-    const mark = (spots: Spot[], from: number) =>
-      this.targets.slice(from, from + 5).forEach((ring, i) => {
-        ring.visible = spots[i] !== undefined
-        if (ring.visible) at(polar(spots[i]), 0, ring.position)
-      })
-    mark(next?.breaks ?? [], 0)
-    mark(next?.cracks ?? [], 5)
-  }
-
-  private draw(mesh: InstancedMesh, pieces: Piece[]): void {
-    let count = 0
-    for (const piece of pieces) {
-      const way = wayOf(piece)
-      // Lines to nowhere stay short.
-      const end = piece.hits === undefined ? Math.min(way.length, piece.gone ? 12 : 20) : way.length - 3
-      // There is not much room between two rings.
-      const start = way.length < 10 ? 2 : 4
-      for (let i = start; i < end && count < MOST_DOTS; i += 2) {
-        at(way[i], 0.05, this.holder.position)
-        this.holder.scale.setScalar(piece.hits === undefined ? 0.65 : 1)
-        this.holder.updateMatrix()
-        mesh.setMatrixAt(count++, this.holder.matrix)
-      }
-    }
-    mesh.count = count
-    mesh.instanceMatrix.needsUpdate = true
+  /** Marks a chunk, and shows this many steps of what would happen. Without a chunk, everything is hidden. */
+  aim(spot?: Spot, board?: Board, steps?: number): void {
+    this.preview.show(spot, board, steps)
   }
 
   /** A ring around the chunk that starts it all. */
@@ -322,14 +277,13 @@ export class RingStage {
     this.middle.rotation.y += dt * 0.08
     this.puffs.update(dt)
     this.updatePeek(dt)
+    this.preview.update(dt, this.clock)
     for (const it of this.things.values()) {
       if (it.grown >= 1) continue
       it.grown = Math.min(1, it.grown + dt * 3)
       it.model.scale.setScalar(it.grown * (1 + Math.sin(it.grown * Math.PI) * 0.25))
     }
     const beat = 1 + Math.sin(this.clock * 5) * 0.06
-    this.picked.scale.setScalar(beat)
-    this.arrows.update(this.clock)
     // It marks the board as it is now, not the next turn.
     this.hint.visible = this.hinted && !this.peeked && !this.peek.isOn
     this.hint.scale.setScalar(beat * (1 + Math.abs(Math.sin(this.clock * 3)) * 0.12))

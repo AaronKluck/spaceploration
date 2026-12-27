@@ -4,6 +4,8 @@ import { afterThrow, chunksOn, hit, isClear, LANES, SLOTS, spotAt, winners, type
 
 /** Someone who throws at anything may win one try at most this often, for one, two and three snowballs. */
 const LUCK = [0.17, 0.06, 0.03]
+/** The same for a board where the biggest crash is a good start. There, less is left for the next snowball, so luck goes farther. */
+const BIG_FIRST_LUCK = 0.12
 const ENOUGH_TRIES = 4000
 
 export interface Deal {
@@ -59,14 +61,17 @@ function isCrossing(board: Board, starts: Spot[]): boolean {
   return starts.length === 1 && ways.includes('in') && ways.includes('out')
 }
 
-const isTricky = (board: Board, starts: Spot[], { throws, turning }: IceBoard): boolean =>
-  luck(board, throws, turning) <= LUCK[throws - 1] && !isObvious(board, starts, throws)
+function isTricky(board: Board, starts: Spot[], { throws, turning, bigFirst }: IceBoard): boolean {
+  if (bigFirst) return luck(board, throws, turning) <= BIG_FIRST_LUCK && topBy(board, broken).every((spot) => starts.includes(spot))
+  // With several snowballs, the biggest crash right away must not be the way to win. With one, neither must the most pieces that hit something.
+  return luck(board, throws, turning) <= LUCK[throws - 1] && !topBy(board, throws > 1 ? broken : hitsAtOnce).some((spot) => starts.includes(spot))
+}
 
-/** With several snowballs, the biggest crash right away must not be the way to win. With one, neither must the most pieces that hit something. */
-function isObvious(board: Board, starts: Spot[], throws: number): boolean {
-  const score = throws > 1 ? broken : hitsAtOnce
-  const best = Math.max(...chunksOn(board).map((spot) => score(board, spot)))
-  return starts.some((spot) => score(board, spot) === best)
+/** The chunks with the highest score. */
+export function topBy(board: Board, score: (board: Board, spot: Spot) => number): Spot[] {
+  const scored = chunksOn(board).map((spot) => ({ spot, points: score(board, spot) }))
+  const most = Math.max(...scored.map(({ points }) => points))
+  return scored.filter(({ points }) => points === most).map(({ spot }) => spot)
 }
 
 /** How many chunks one snowball breaks, chain reaction and all. */

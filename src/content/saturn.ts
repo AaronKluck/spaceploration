@@ -159,7 +159,7 @@ export const saturn: Sight = {
         { throws: 1, chunks: 5, solid: 2, crossing: true },
         { throws: 1, chunks: 6, solid: 2 },
         { throws: 1, chunks: 8, solid: 4 },
-        { throws: 2, chunks: 7, solid: 3 },
+        { throws: 2, chunks: 7, solid: 3, bigFirst: true },
       ],
       [
         { throws: 1, chunks: 7, solid: 3, moons: 1 },

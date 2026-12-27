@@ -1,6 +1,6 @@
 /** Pretend players, to check that thinking wins and tapping does not. */
-import { afterThrow, chunksOn, isClear, winners, type Board, type Spot } from './ringBoard'
-import { broken, hitsAtOnce, type Deal } from './ringDeal'
+import { afterSteps, afterThrow, chunksOn, hit, isClear, winners, type Board, type Spot } from './ringBoard'
+import { broken, hitsAtOnce, topBy, type Deal } from './ringDeal'
 
 /** He gets the same board twice. After that, it is a new one. */
 export const CHANCES = 2
@@ -9,18 +9,18 @@ export const CHANCES = 2
 export type Player = (board: Board, left: number, turning: boolean) => Spot
 
 const pick = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)]
-const best = (board: Board, score: (spot: Spot) => number): Spot => {
-  const chunks = chunksOn(board)
-  const most = Math.max(...chunks.map(score))
-  return pick(chunks.filter((spot) => score(spot) === most))
-}
 
 /** Follows every chain reaction to its end, for all the snowballs. */
 export const thinker: Player = (board, left, turning) => pick(winners(board, left, turning))
 /** Finds the biggest crash, but does not think about the snowball after it. */
-export const crasher: Player = (board) => best(board, (spot) => broken(board, spot))
-/** Only looks where the first pieces go, which the dotted lines show. */
-export const glancer: Player = (board) => best(board, (spot) => hitsAtOnce(board, spot))
+export const crasher: Player = (board) => pick(topBy(board, broken))
+/** Only looks where the first pieces go. */
+export const glancer: Player = (board) => pick(topBy(board, hitsAtOnce))
+/** Believes the dotted lines, which show this many steps, and takes the most orange rings. Does not think any further. */
+export const looker =
+  (steps: number): Player =>
+  (board) =>
+    pick(topBy(board, (now, spot) => -chunksOn(afterSteps(now, hit(now, spot).waves, steps)).length))
 /** Throws at anything. */
 export const guesser: Player = (board) => pick(chunksOn(board))
 

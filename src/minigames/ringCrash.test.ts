@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { places } from '../content/places'
 import type { IceBoard } from '../content/place'
 import { LEVELS_FOR } from './puzzleStars'
-import { afterThrow, chunksOn, flyFrom, hit, isClear, LANES, laneOf, slotOf, SLOTS, spotAt, TURN, turned, turnedSpot, winners, type Board, type Thing } from './ringBoard'
+import { afterSteps, afterThrow, chunksOn, flyFrom, hit, isClear, LANES, laneOf, slotOf, SLOTS, spotAt, TURN, turned, turnedSpot, winners, type Board, type Thing } from './ringBoard'
 import { deal } from './ringDeal'
-import { crasher, glancer, guesser, thinker, winRate, type Player } from './ringPlayers'
+import { showsStart, stepsShown } from './ringHelp'
+import { crasher, glancer, guesser, looker, thinker, winRate, type Player } from './ringPlayers'
 import { RingPeek } from './ringPeek'
 import { polar, wayOf } from './ringPlaces'
 
@@ -49,6 +50,24 @@ describe('a chunk that breaks', () => {
   })
 })
 
+describe('the dotted lines', () => {
+  const it3 = board([1, 0, 'cracked'], [1, 5, 'solid'], [0, 5, 'solid'], [0, 9, 'cracked'])
+  it('show the board after some steps, and after enough of them everything', () => {
+    const { waves, after } = hit(it3, spotAt(1, 0))
+    expect(afterSteps(it3, waves, 0).size).toBe(3)
+    expect([...afterSteps(it3, waves, Infinity)]).toEqual([...after])
+    for (let steps = 1; steps < waves.length; steps++) expect(afterSteps(it3, waves, steps).size).toBeLessThanOrEqual(afterSteps(it3, waves, steps - 1).size)
+  })
+  it('show less with every star, and more after a lost board', () => {
+    expect([1, 2, 3].map((stars) => stepsShown(stars, 0))).toEqual([Infinity, 3, 2])
+    expect([0, 1, 2, 3].map((lost) => stepsShown(3, lost))).toEqual([2, 3, 4, 4])
+  })
+  it('get help from a yellow ring when they cannot show any more', () => {
+    expect([0, 1].map((lost) => showsStart(1, lost))).toEqual([false, true])
+    expect([2, 3].map((lost) => showsStart(2, lost))).toEqual([false, true])
+  })
+})
+
 describe('turning rings', () => {
   it('go faster close to Saturn', () => expect(TURN).toEqual([...TURN].sort((a, b) => b - a)))
   it('keep everything in its lane', () => {
@@ -71,7 +90,7 @@ it('draws the way of a piece as an unbroken line', () => {
 it('has a short run for one star, and long ones for two and three', () => expect(levels.map((boards) => boards.length)).toEqual([4, LEVELS_FOR[2], LEVELS_FOR[3]]))
 
 describe.each(levels.flat().map((rules) => [JSON.stringify(rules).replace(/["{}]/g, ''), rules] as const))('a board with %s', (_, rules) => {
-  const { throws, chunks, solid, moons = 0, turning = false, crossing } = rules
+  const { throws, chunks, solid, moons = 0, turning = false, crossing, bigFirst } = rules
   it('needs all its snowballs, and can always be cleared', () => {
     for (const { board, answer } of dealt.get(rules)!) {
       expect(board.size).toBe(chunks + moons)
@@ -88,7 +107,8 @@ describe.each(levels.flat().map((rules) => [JSON.stringify(rules).replace(/["{}]
     // The first board teaches him to look at the lines, so there it is enough.
     if (!crossing) expect(rate(glancer)).toBeLessThan(0.15)
     // With one snowball, the biggest crash is the answer.
-    if (throws > 1) expect(rate(crasher)).toBeLessThan(0.1)
+    if (bigFirst) expect(rate(crasher)).toBe(1)
+    else if (throws > 1) expect(rate(crasher)).toBeLessThan(0.1)
   })
 })
 
@@ -104,14 +124,16 @@ it('starts with a board that needs pieces to fly in and out to the other rings',
 /** Milliseconds. Seven boards take a while on a busy computer. */
 const SLOW = 30_000
 
-describe.each(levels.map((boards, i) => ({ stars: i + 1, boards })))('a whole run for $stars stars', ({ boards }) => {
+describe.each(levels.map((boards, i) => ({ stars: i + 1, boards })))('a whole run for $stars stars', ({ stars, boards }) => {
   /** Every board has to be won, so the chances multiply. */
   const rate = (player: Player) => boards.reduce((all, rules) => all * winRate(dealt.get(rules)!, player, 20), 1)
   it('is always won by thinking', () => expect(rate(thinker)).toBe(1), SLOW)
   it('is hardly ever won by throwing at anything', () => expect(rate(guesser)).toBeLessThan(0.03), SLOW)
-  it('is hardly ever won by only looking at the first pieces, or at the next crash', () => {
-    expect(rate(glancer)).toBeLessThan(0.02)
-    expect(rate(crasher)).toBeLessThan(0.05)
+  it('is hardly ever won by only looking at the first pieces', () => expect(rate(glancer)).toBeLessThan(0.02), SLOW)
+  it('is won by believing the dotted lines with one star, and hardly ever with more', () => {
+    const lucky = rate(looker(stepsShown(stars, 0)))
+    if (stars === 1) expect(lucky).toBe(1)
+    else expect(lucky).toBeLessThan(0.02)
   }, SLOW)
 })
 

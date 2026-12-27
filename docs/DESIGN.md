@@ -389,19 +389,28 @@ That second player never uses the help after a loss, so a child should lose less
 **Ring crash** (`rings` in the place file, `src/minigames/ringCrash.ts`): break all the ice in Saturn's rings with a few snowballs, by starting chain reactions.
 
 - A chunk that breaks throws four pieces: left and right around its ring, in, and out. Each one hits the first chunk it meets. White chunks break at the first hit, and blue ones need two.
-- He taps a chunk, and four arrows and dotted lines show where its first pieces go. What happens after that he has to work out himself. Then he presses Throw! There is no timing at all.
-- Two chances on each board. Then he sees how it could have gone and gets a new one, with dotted lines that reach one crash further. After three lost boards, a ring shows where to start. A loss never takes a finished board away.
-- One star: four boards, the last with two snowballs. The first one is small and teaches that pieces also fly between the rings: the only chunk that works is in the middle ring, and hits ice on both sides of it. When he picks a chunk there, Heart says that pieces fly four ways. Two stars: five boards with small moons, which never break and bounce the pieces back. Three stars: seven boards where the rings turn after every snowball, the inner ones faster, as the real ones do. "Next turn?" is a switch: while it is on, the rings stand where they will be after the next snowball, and he can tap chunks there to see their arrows and lines. He cannot throw until he switches it off.
+- He taps a chunk, and four arrows and dotted lines show where its pieces go, one crash after another, each in its own color. An orange ring means that a chunk breaks, and a blue one that it only cracks. Then he presses Throw! There is no timing at all.
+- **The more stars, the less he sees ahead** (`ringHelp.ts`). One star shows the whole chain. Two stars show the first three steps of it, and three stars only two. He has to work out the rest himself. When every star showed only one step, even an adult needed a lot of trial and error.
+- Two chances on each board. Then he sees how it could have gone and gets a new one, with dotted lines that reach one crash further, up to two more. After three lost boards, a ring shows where to start. With one star the lines show everything already, so that ring comes after one lost board. A loss never takes a finished board away.
+- One star: four boards, the last with two snowballs. The first one is small and teaches that pieces also fly between the rings: the only chunk that works is in the middle ring, and hits ice on both sides of it. When he picks a chunk there, Heart says that pieces fly four ways. On the last one, the biggest crash is a good start (`bigFirst`). With more stars it never is. Two stars: five boards with small moons, which never break and bounce the pieces back. Three stars: seven boards where the rings turn after every snowball, the inner ones faster, as the real ones do. "Next turn?" is a switch: while it is on, the rings stand where they will be after the next snowball, and he can tap chunks there to see their arrows and lines. He cannot throw until he switches it off.
 - Boards are dealt at random, and only used if they need every snowball and a guess is unlikely to work (`ringDeal.ts`).
 
 | Pretend player, all boards in a row, none lost | One star | Two stars | Three stars |
 |---|---|---|---|
-| Follows every chain to its end | 100% | 100% | 100% |
-| Finds the biggest crash, but does not think about the next snowball | 0% | 0% | 0% |
-| Only looks at the dotted lines | 0% | 0% | 0% |
-| Throws at anything | 0.2% | 0.002% | 0% |
+| Follows every chain to its end, for all the snowballs | 100% | 100% | 100% |
+| Finds the biggest crash, but does not think about the next snowball | 100% | 0% | 0% |
+| Believes the dotted lines, and thinks no further | 100% | 0% | 0% |
+| Throws at anything | 0.5% | 0.001% | 0% |
 
-One board on its own is easier: looking at the lines wins the very first one 6 times out of 10, finding the biggest crash always wins the boards with one snowball, and throwing at anything wins about 1 in 4 of those and 1 in 14 of the others.
+With one star it is enough to look carefully before he throws. One board on its own is easier with two stars: believing the lines wins about half of the boards with one snowball. Throwing at anything wins about 1 in 4 of those, and 1 in 15 of the ones with more.
+
+How long it takes with the help after a loss, for players who slip now and then. "Thinks one step further" follows the chain one step past what the lines show, for all the snowballs, and slips 1 time in 10:
+
+| Pretend player | Boards | When the lines showed one step | Now |
+|---|---|---|---|
+| One star: takes the most orange rings, slips 1 time in 5 | 4 | 22 tries, 8 lost boards | 5 tries, 0.2 lost boards |
+| Two stars: thinks one step further | 5 | 15 tries, 5 lost boards | 7 tries, 1 lost board |
+| Three stars, the first six boards: thinks one step further | 6 | 29 tries, 11 lost boards | 19 tries, 6 lost boards |
 
 **The diamond wheel** (`roll` in the place file, `src/minigames/roll.ts`): he turns a round maze a quarter turn at a time, left or right. Everything loose falls until something stops it. The diamond has to land in its hole before the battery is empty.
 
