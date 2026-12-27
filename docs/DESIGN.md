@@ -562,6 +562,7 @@ The first frame on its own is easier: putting pieces anywhere wins it about 1 ti
 - He always does the last piece himself, or the last two if it takes more than two.
 - Towers are made at random, from something that was built (`shadowDeal.ts`). They are only used if there are few ways to do it, none of them with fewer pieces, and no two pieces are the same. `luck` keeps out the ones where the obvious way works too often. A hard one takes about 0.1 seconds on a fast computer, so the next one is made while he plays.
 - The walls draw their shadows themselves (`ShadowWall`), so a shadow always covers exactly the squares it should.
+- **The place around it:** a sandy hill on the same moon that he visits, with its black trees, its land and its planet behind (`shadowHill.ts`, `shadowValley.ts`). The camera looks almost level, so that he sees the horizon and both suns above it. The hill with the puzzle leans toward him instead (`TILT`), so that he sees the floor from above. When both suns are down, the wild glimmers on the rocks glow too, and the trees shake when he wins.
 
 `shadow.test.ts` plays them. How often each player gets through a whole run without a sunset (20 towers for each level, 25 games on each):
 

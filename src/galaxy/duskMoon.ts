@@ -106,7 +106,7 @@ function layRock([x, z, size]: [number, number, number]): Mesh {
 }
 
 /** Where glimmers sit on the front of a rock. */
-function seats(rock: Mesh, size: number): Object3D[] {
+export function seats(rock: Mesh, size: number): Object3D[] {
   const spots = size > 1.2 ? [[-0.34, 0.12, 0.34], [0.08, 0.3, 0.3], [0.36, -0.06, 0.32]] : [[-0.12, 0.16, 0.34]]
   return spots.map(([x, y, big]) => {
     const seat = new Object3D()

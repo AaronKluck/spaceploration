@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
 import type { Board, Piece } from './shadowBoard'
-import { ABOVE } from './shadowModels'
+import { ABOVE } from './shadowWall'
 
 /** The walls are this far behind the last squares, so that what he builds hides less of them. */
 export const GAP = 1.35
@@ -9,11 +9,19 @@ const APART = [2.4, 3.1]
 /** The free part of a screen, from -1 to 1: left, right, bottom, top. */
 export type Room = [left: number, right: number, bottom: number, top: number]
 
+/** A flat stone: its middle, and how far it reaches sideways and toward us. */
+export interface Slab {
+  at: Vector3
+  wide: number
+  deep: number
+}
+
+/** Everything is measured on the hill. */
 export interface Places {
   /** Where each loose piece waits. */
   slots: Vector3[]
-  /** The two rocks: their middles, and how far they reach sideways and toward us. */
-  rocks: { at: Vector3; wide: number; deep: number }[]
+  /** Under the floor, and under the loose pieces. */
+  slabs: [Slab, Slab]
   /** Everything he has to see fits between these. */
   corners: Vector3[]
   room: Room
@@ -36,7 +44,7 @@ export function placesFor({ size, tall, pieces }: Board, isTall: boolean): Place
   const walls = [new Vector3(-side, 0, back), new Vector3(side, 0, back), new Vector3(-side, tall + ABOVE, back), new Vector3(0, tall + ABOVE, back - side), new Vector3(0, 0, front)]
   return {
     slots,
-    rocks: [
+    slabs: [
       { at: new Vector3(0, 0, back), wide: side + 0.6, deep: side + 0.6 },
       { at: tray.setY(-0.04), wide: ((inRow - 1) / 2) * APART[0] + 1.75, deep: ((rows - 1) / 2) * APART[1] + 1.75 },
     ],

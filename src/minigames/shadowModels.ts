@@ -1,17 +1,13 @@
-import { BoxGeometry, CircleGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, Object3D, PlaneGeometry, SphereGeometry, type BufferGeometry } from 'three'
+import { BoxGeometry, CanvasTexture, CircleGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PlaneGeometry, type BufferGeometry, type Sprite } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { once } from '../core/once'
-import { grain, paint, solid } from '../world/paint'
-import { edit, NOISE } from '../world/shading'
-import type { Picture, Piece } from './shadowBoard'
+import { paint, solid } from '../world/paint'
+import { cloud } from '../world/props'
+import type { Piece } from './shadowBoard'
 
 /** Easy to tell apart, and none of them looks like a glimmer. */
 const PAINTS = ['#f2b01e', '#1f6fe0', '#2aa35a', '#e8582a', '#12a3a8']
-/** The widest wall. */
-const MOST = 4
-/** How much of the wall is left above the highest picture. */
-export const ABOVE = 0.55
 
 /** One piece, made of blocks. The middle of the box around it is at 0. */
 export function pieceModel(piece: Piece, number: number): Group {
@@ -27,58 +23,25 @@ export function pieceModel(piece: Piece, number: number): Group {
     }
     return blocks
   })
-  return new Group().add(solid(mergeGeometries(shapes.map((shape) => (shape.index ? shape.toNonIndexed() : shape))), paint(PAINTS[number % PAINTS.length])))
+  const under = piece.map(({ x, y }) => new PlaneGeometry(2.1, 2.1).rotateX(-Math.PI / 2).translate(x - (wide - 1) / 2, 0.035, y - (deep - 1) / 2))
+  return new Group().add(solid(mergeGeometries(shapes.map((shape) => (shape.index ? shape.toNonIndexed() : shape))), paint(PAINTS[number % PAINTS.length])), dim(mergeGeometries(under)))
 }
 
-/** A wall of ice with a picture on it. It draws the shadow itself, so that it covers exactly the squares it should. */
-export class ShadowWall {
-  readonly mesh: Mesh
-  private readonly goal = { value: Array<number>(MOST).fill(0) }
-  private readonly now = { value: Array<number>(MOST).fill(0) }
-  private readonly size = { value: 3 }
-  /** How strong the sun shines on it, from 0 to 1. Without sun there is no shadow. */
-  readonly shine = { value: 0 }
+/** The soft dark spot where something stands. */
+function dim(shape: BufferGeometry): Mesh {
+  const mesh = new Mesh(shape, once('shadow-dim', () => new MeshBasicMaterial({ map: softSquare(), color: '#2a1238', transparent: true, opacity: 0.55, depthWrite: false })))
+  mesh.raycast = () => undefined
+  return mesh
+}
 
-  constructor(name: string, light: string) {
-    const material = edit(new MeshPhysicalMaterial({ color: light, roughness: 0.6, bumpMap: grain(), bumpScale: 1.2 }), 'shadow-wall', {
-      uniforms: { goal: this.goal, now: this.now, size: this.size, shine: this.shine },
-      vertex: ['varying vec2 vAt;', 'vAt = position.xy;'],
-      head: `varying vec2 vAt; uniform float goal[${MOST}], now[${MOST}], size, shine; ${NOISE}
-        float highAt(float list[${MOST}], float x) { return x < 0.0 || x >= size ? 0.0 : list[int(x)]; }`,
-      color: `
-        vec2 at = vec2(vAt.x + size / 2.0, vAt.y);
-        float crack = smoothstep(0.03, 0.0, abs(noise(vec3(at * 1.1, 3.0)) - 0.5));
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.45, 0.6, 0.8), crack * 0.35);
-        float dark = 0.0;
-        for (int i = 0; i < 4; i++) {
-          vec2 near = at + (vec2(mod(float(i), 2.0), floor(float(i) / 2.0)) - 0.5) * 0.03;
-          dark += smoothstep(0.015, -0.015, near.y - highAt(now, near.x)) * 0.25;
-        }
-        dark *= shine;
-        float wanted = step(at.y, highAt(goal, at.x));
-        diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.72, 0.05, 0.08), vec3(0.05, 0.03, 0.12), wanted), dark * mix(0.8, 0.9, wanted));
-        vec2 edge = abs(fract(at) - 0.5);
-        float line = smoothstep(0.42, 0.45, max(edge.x, edge.y)) * wanted;
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.36, 0.14, 0.75), line * (1.0 - dark * 0.6));
-        totalEmissiveRadiance += vec3(0.1, 0.75, 0.7) * line * dark * 0.6;`,
-    })
-    this.mesh = new Mesh(new PlaneGeometry(1, 1), material)
-    this.mesh.name = name
-  }
-
-  /** `goal` goes from left to right, the way we see it. */
-  lay(goal: Picture, tall: number): void {
-    this.size.value = goal.length
-    goal.forEach((high, i) => (this.goal.value[i] = high))
-    this.now.value.fill(0)
-    this.mesh.geometry.dispose()
-    this.mesh.geometry = new PlaneGeometry(goal.length + 0.5, tall + ABOVE).translate(0, (tall + ABOVE) / 2, 0)
-  }
-
-  /** The shadow grows and shrinks to this. */
-  update(now: Picture, k: number): void {
-    now.forEach((high, i) => (this.now.value[i] += (high - this.now.value[i]) * k))
-  }
+function softSquare(): CanvasTexture {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 64
+  const c = canvas.getContext('2d')!
+  // Many thin squares, one inside the other, get denser toward the middle.
+  c.fillStyle = 'rgba(255, 255, 255, 0.13)'
+  for (let i = 0; i < 20; i++) c.fillRect(i, i, 64 - i * 2, 64 - i * 2)
+  return new CanvasTexture(canvas)
 }
 
 /** The squares of the floor, some of them green under the piece he holds. */
@@ -101,8 +64,14 @@ export const ghostTile = (): Mesh => new Mesh(once('shadow-tile', () => new Plan
 /** Nothing can stand here, and it throws no shadow. */
 export const puddle = (): Mesh => new Mesh(once('shadow-puddle', () => new CircleGeometry(0.4, 26).rotateX(-Math.PI / 2)), once('shadow-water', () => new MeshPhysicalMaterial({ color: '#1f6f9c', roughness: 0.08, clearcoat: 1 })))
 
-/** Soft balls that hide a sun. */
-export function cloud(): Object3D {
-  const puffs = [[0, 0, 0.8], [-0.75, -0.15, 0.6], [0.8, -0.1, 0.65], [0.35, 0.4, 0.6], [-0.35, 0.35, 0.62], [1.35, -0.3, 0.4], [-1.3, -0.3, 0.42]].map(([x, y, size]) => new SphereGeometry(size, 18, 12).translate(x, y, 0))
-  return new Mesh(once('shadow-cloud', () => mergeGeometries(puffs)), once('shadow-cloud-skin', () => new MeshPhysicalMaterial({ color: '#efe2ee', roughness: 1, emissive: '#6d5470', emissiveIntensity: 0.55 })))
+/** A soft cloud that hides a sun. */
+export function sunCloud(): Sprite {
+  const sprite = cloud()
+  sprite.material = once('shadow-cloud', () => {
+    const material = sprite.material.clone()
+    material.color.set('#f7d3dc')
+    material.opacity = 1
+    return material
+  })
+  return sprite
 }

@@ -1,34 +1,34 @@
 import { Group, Mesh, Object3D, PerspectiveCamera, Plane, Vector3, type Raycaster } from 'three'
 import { calm } from '../core/engine'
-import { once } from '../core/once'
-import { quality } from '../core/quality'
 import { Glimmers } from '../galaxy/glimmer'
 import { Puffs } from '../world/effects'
-import { drum, paint, solid } from '../world/paint'
-import { roughen } from '../world/terrain'
 import { built, fits, moved, partsAt, picturesOf, turned, type Board, type Put, type State } from './shadowBoard'
-import { fitCamera } from './shadowCamera'
-import { ghostTile, lane, puddle, ShadowWall, tile } from './shadowModels'
+import { fitCamera, TILT } from './shadowCamera'
+import { ShadowHill } from './shadowHill'
+import { ghostTile, lane, puddle, tile } from './shadowModels'
 import { ShadowPieces } from './shadowPieces'
 import { GAP, placesFor } from './shadowPlaces'
 import { ShadowSky } from './shadowSky'
+import { ShadowValley } from './shadowValley'
+import { ShadowWall } from './shadowWall'
 
 /** A piece snaps in from this many squares away. */
 const REACH = 0.95
-const FINGER = new Plane(new Vector3(0, 1, 0), 0)
+const FINGER = new Plane(new Vector3(0, Math.cos(TILT), Math.sin(TILT)), 0)
 /** A finger hides what is under it, so the piece floats a bit farther back. */
 const LIFT = matchMedia('(pointer: coarse)').matches ? 0.9 : 0
 
-/** The floor between the two walls, with the pieces beside it, on rocks high above the land, under two suns. */
+/** The floor between the two walls, with the pieces beside it, on a hill of the moon with two suns. */
 export class ShadowStage {
-  readonly camera = new PerspectiveCamera(17, 1, 0.1, 200)
+  readonly camera = new PerspectiveCamera(17, 1, 1, 400)
   readonly sky = new ShadowSky()
+  private readonly hill = new ShadowHill()
+  private readonly valley = new ShadowValley()
   /** Turned on its corner, so that he sees both walls. */
   private readonly table = new Group()
   /** What belongs to one tower: the squares, the puddles, the glimmers and the pieces. */
   private round = new Group()
   private readonly walls = { gold: new ShadowWall('gold', '#f3e2c4'), red: new ShadowWall('red', '#efc6c4') }
-  private readonly rocks = [rock(), rock()]
   private readonly ghosts: Mesh[] = Array.from({ length: 4 }, ghostTile)
   private readonly puffs = new Puffs(90)
   private glimmers!: Glimmers
@@ -39,13 +39,17 @@ export class ShadowStage {
   private slots: Vector3[] = []
   private layout = ''
   private readonly spot = new Vector3()
+  /** Until the wind brings the next seed. */
+  private seed = 0
 
   constructor() {
     this.table.rotation.y = -Math.PI / 4
     this.walls.red.mesh.rotation.y = Math.PI / 2
     for (const ghost of this.ghosts) ghost.visible = false
     this.table.add(this.walls.gold.mesh, this.walls.red.mesh, ...this.ghosts)
-    this.sky.suns.scene.add(this.table, ...this.rocks, this.puffs.mesh)
+    this.hill.group.rotation.x = TILT
+    this.hill.group.add(this.table)
+    this.sky.suns.scene.add(this.hill.group, this.valley.group, this.puffs.mesh)
   }
 
   /** A new tower. The pieces of the last one go away. */
@@ -105,8 +109,10 @@ export class ShadowStage {
     this.state = state
   }
 
-  /** The glimmers dance in their shadows. */
+  /** The glimmers dance in their shadows, and the trees with them. */
   cheer(): void {
+    this.hill.cheer()
+    this.valley.cheer()
     const at = new Vector3()
     for (const { mesh } of [this.walls.gold, this.walls.red]) {
       for (let i = 0; i < 5; i++) {
@@ -185,14 +191,13 @@ export class ShadowStage {
     if (layout === this.layout) return
     this.layout = layout
     const isTall = innerWidth < innerHeight
-    const { slots, rocks, corners, room } = placesFor(this.board, isTall)
-    this.table.updateMatrixWorld()
-    this.slots = slots.map((at) => this.table.worldToLocal(at))
-    rocks.forEach(({ at, wide, deep }, i) => {
-      this.rocks[i].position.copy(at)
-      this.rocks[i].scale.set(wide, 1, deep)
-    })
-    fitCamera(this.camera, corners, room)
+    const { slots, slabs, corners, room } = placesFor(this.board, isTall)
+    this.hill.group.updateMatrixWorld()
+    const onHill = (at: Vector3): Vector3 => this.hill.group.localToWorld(at)
+    this.slots = slots.map((at) => this.table.worldToLocal(onHill(at)))
+    this.hill.place(slabs, isTall)
+    fitCamera(this.camera, corners.map(onHill), room)
+    this.valley.place(this.camera, isTall)
     this.sky.place(this.camera, isTall)
     this.settle()
   }
@@ -218,10 +223,22 @@ export class ShadowStage {
     inShade.forEach((isDark, i) => (this.glimmers.dark[i] = isDark || sky.isNight ? 1 : 0))
   }
 
+  /** Seeds of the black trees float by. */
+  private blow(dt: number): void {
+    this.seed -= dt
+    if (this.seed > 0 || calm.matches) return
+    this.seed = 0.45
+    const from = this.spot.set((Math.random() - 0.7) * 24, Math.random() * 6 - 2, (Math.random() - 0.5) * 8)
+    this.puffs.add(from, new Vector3(0.7 + Math.random() * 0.5, 0.15, 0), 0.16, 7, Math.random() < 0.5 ? '#fff0c8' : '#ffc4e6')
+  }
+
   update(dt: number): void {
+    this.blow(dt)
     this.arrange()
     this.settle(dt)
     this.sky.update(dt, this.camera)
+    this.hill.update(dt, this.sky.suns.night)
+    this.valley.update(dt)
     this.shine(dt)
     this.glimmers.update(dt)
     this.puffs.update(dt)
@@ -242,10 +259,4 @@ function seats(goal: number[], turn: number, at: (column: number, high: number) 
       return seat
     }),
   )
-}
-
-/** A flat rock, 1 to each side, that goes down into the mist. */
-function rock(): Mesh {
-  const shape = once('shadow-rock', () => roughen(drum(1, -3.4, -0.02, 0.05, quality.light ? 40 : 72), 0.035, 3.2))
-  return solid(shape, paint('#7a6590', 'rock'))
 }

@@ -2,8 +2,16 @@ import { Vector3, type PerspectiveCamera } from 'three'
 import type { Room } from './shadowPlaces'
 
 /** Looking down this steeply, he sees both walls and the whole floor. */
-const FROM = new Vector3(0, Math.sin(0.74), Math.cos(0.74))
+const STEEP = 0.74
+/** The camera itself hardly looks down, so that he sees the horizon and the suns above it. */
+const DOWN = 0.076
+/** So the hill with the puzzle leans toward him by the rest. */
+export const TILT = STEEP - DOWN
+const FROM = new Vector3(0, Math.sin(DOWN), Math.cos(DOWN))
 const [LOOK, ASIDE, UP] = [new Vector3(), new Vector3(), new Vector3()]
+
+/** Everything behind the hill is this much bigger and farther away, so that it is never in front of it, and always looks the same. */
+export const farBy = (camera: PerspectiveCamera): number => (camera.position.length() + 12) / 66
 
 /** Moves the camera so that all of these points fill the free part of the screen. */
 export function fitCamera(camera: PerspectiveCamera, points: Vector3[], [left, right, bottom, top]: Room): void {
