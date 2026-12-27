@@ -546,6 +546,7 @@ export const TUG_LINES = {
   meet: line('tug-meet', 'Where do your lines meet? Tap there, and press Look! But think first, because you only have a few looks.'),
   // The closest world always pulls the hardest, if they are about as heavy.
   planet: line('tug-planet', 'Look, a big planet that we can see! It tugs on ice too. So which balls did the hidden world tug?'),
+  toPlanet: line('tug-to-planet', 'That line goes to the big planet! So the planet tugged this one. Try the other balls!'),
   next: line('tug-next', 'Here is a trickier map! What can you find?'),
   found: line('tug-found', 'There it is! You found a hidden world!'),
   nothing: line('tug-nothing', 'Only stars there! Look at your lines again.'),

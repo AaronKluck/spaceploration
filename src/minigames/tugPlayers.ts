@@ -1,11 +1,14 @@
 /** Pretend players, for testing that finding a hidden world needs thought. */
 import type { StarMap } from '../content/place'
-import { TugRound } from './tugRound'
+import { pencilLine, TugRound } from './tugRound'
 import { along, angleTo, between, far, lineOf, MAP, meet, onMap, right, type Ice, type Line, type Point } from './tugSky'
 
 type Random = () => number
 /** Drops his probes first, if he has any, and then says where to look, one try after another. */
 type Player = (round: TugRound, random: Random) => Point[]
+
+/** A child's line is off by up to this much, but mostly by less. */
+const CROOKED = (20 * Math.PI) / 180
 
 const anywhere = (random: Random): Point => ({ x: (random() * 2 - 1) * MAP.x, y: (random() * 2 - 1) * MAP.y })
 const three = (pick: () => Point): Point[] => [pick(), pick(), pick()]
@@ -110,6 +113,18 @@ export const crossesAll: Player = (round, random) => {
   const spots = crossings(round.sky.ice.map(lineOf)).sort(() => random() - 0.5)
   return [0, 1, 2].map((i) => spots[i] ?? anywhere(random))
 }
+
+/** Draws one crooked line after another, in any order, and looks as soon as two of them meet. He does not know what the big planet tugged. */
+export const beginner =
+  (helps: boolean): Player =>
+  (round, random) => {
+    dropAnywhere(round, random)
+    const { ice, planet } = round.sky
+    const wobble = () => (random() + random() - 1) * CROOKED
+    const lines = [...ice].sort(() => random() - 0.5).map((ball) => pencilLine(ball, lineOf(ball).angle + wobble(), planet, helps))
+    const spots = lines.flatMap((line, i) => lines.slice(0, i).flatMap((other) => meet(line, other) ?? [])).filter((p) => onMap(p))
+    return [0, 1, 2].map((i) => spots[i] ?? anywhere(random))
+  }
 
 /** Looks right next to the ice. */
 export const looksAtIce: Player = (round, random) => {

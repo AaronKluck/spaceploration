@@ -14,6 +14,11 @@ const COLD_RING = 0.15
 const GLINT = 0.9
 /** His pencil slides over to the real direction if it is this close. */
 const SNAP = 0.15
+/** More stars than this, and the map helps him less with his lines. */
+const HELPS_UNTIL = 1
+const SNAP_HELP = 0.35
+/** A line to the big planet stops under its edge. */
+const UNDER_PLANET = 0.5
 /** Closer to a ball of ice or its ring than this, he draws a line. Anywhere else, he moves the telescope. */
 const GRAB = 0.75
 
@@ -105,8 +110,20 @@ export function iceUnder(at: Point, ice: Ice[]): Ice | undefined {
   return ice.filter((ball) => near(ball) < GRAB).sort((a, b) => near(a) - near(b))[0]
 }
 
+/** With one star, arrows show the tugs from the start, crooked lines are fine, and lines to the big planet stop there. */
+export const helpsWithLines = (stars: number): boolean => stars <= HELPS_UNTIL
+
+/** The line he gets when he draws from this ball by hand. */
+export function pencilLine(ice: Ice, drawn: number, planet: Point | undefined, helps: boolean): Line {
+  const line = straighten(ice, drawn, helps ? SNAP_HELP : SNAP)
+  const goesToPlanet = ice.by === 'planet' && line.angle === lineOf(ice).angle
+  if (!helps || !planet || !goesToPlanet) return line
+  // Past the planet it would cross other lines, and those places mean nothing.
+  return { ...line, long: far(ice.home, planet) - UNDER_PLANET }
+}
+
 /** Straightens a line that he drew by hand, if it is nearly right. */
-export function straighten(ice: Ice, drawn: number): Line {
+export function straighten(ice: Ice, drawn: number, snap = SNAP): Line {
   const line = lineOf(ice)
-  return between(line.angle, drawn) < SNAP ? line : { from: ice.home, angle: drawn }
+  return between(line.angle, drawn) < snap ? line : { from: ice.home, angle: drawn }
 }

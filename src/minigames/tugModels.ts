@@ -232,7 +232,7 @@ export function arrow(from: Point, to: Point): Group {
   return g
 }
 
-/** A line on the chart, from a ring to the edge. */
+/** A line on the chart, from a ring to the edge, or to where it stops. */
 export class PencilLine {
   readonly mesh: Mesh<BufferGeometry, MeshBasicMaterial>
 
@@ -243,11 +243,11 @@ export class PencilLine {
     this.mesh.raycast = () => undefined
   }
 
-  draw({ from, angle }: Line, color = '#fff3d0'): void {
+  draw({ from, angle, long }: Line, color = '#fff3d0'): void {
     this.mesh.position.x = from.x
     this.mesh.position.y = from.y
     this.mesh.rotation.z = angle
-    this.mesh.scale.x = toEdge(from, angle)
+    this.mesh.scale.x = long ?? toEdge(from, angle)
     this.mesh.material.color.set(color)
   }
 }

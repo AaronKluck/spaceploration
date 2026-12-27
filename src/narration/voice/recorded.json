@@ -5356,5 +5356,11 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "tug-to-planet": {
+    "text": "That line goes to the big planet! So the planet tugged this one. Try the other balls!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }
