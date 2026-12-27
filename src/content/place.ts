@@ -155,6 +155,8 @@ export interface Crater {
   stuck?: number
   /** Half window, half mirror: they split the light into two beams, and each beam has its own ice. */
   halves?: number
+  /** For beginners: sending the light to as much ice as he can with every next mirror always works. */
+  gentle?: boolean
 }
 
 /** Fold a sheet of space until all the stars of one color meet, without letting a black hole touch one. */

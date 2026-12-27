@@ -1,6 +1,6 @@
 import type { Crater } from '../content/place'
 import { allSpots, bounce, colOf, IN, litBy, nextSpot, rowOf, SIZE, trace, type Board, type Light, type Mirrors, type Path, type Spot, type Turn, type Way } from './mirrorBoard'
-import { solutions } from './mirrorThinking'
+import { followsIce, solutions } from './mirrorThinking'
 
 /** Makes craters that can always be worked out by looking. */
 
@@ -34,7 +34,7 @@ export function deal(crater: Crater, misses = 0, wholeWay = false): Deal {
   for (;;) {
     const plan = makePlan(crater)
     const board = plan && fill(plan)
-    if (!board) continue
+    if (!board || (crater.gentle && !followsIce(board))) continue
     const { answer } = plan
     return { board, answer, preview: wholeWay ? Infinity : 1 + misses, hint: showsHint ? [...answer.keys()].at(-1) : undefined }
   }
