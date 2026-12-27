@@ -366,29 +366,30 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 **Mirrors** (`src/minigames/mirrors.ts`): a Sun catcher on the crater wall sends a beam onto the dark floor. He puts down a few mirrors so that one flash touches all the ice.
 
 - One tap puts a mirror on a square, the next one turns it, and the next takes it away. Rocks stop the light. Ice lets it through.
-- A thin light always shows the way up to the second mirror. After that he has to work it out himself. Then he presses Shine! and the real light runs along the mirrors.
-- There are three flashes for each crater, so the ice stays cold. After a flash the thin light remembers the whole way, until he moves a mirror.
+- With one or two stars, a thin light always shows the whole way (`WHOLE_WAY_UNTIL` in `mirrorDeal.ts`). With three, it stops at the second mirror, and after that he has to work it out himself. Then he presses Shine! and the real light runs along the mirrors.
+- There are three flashes for each crater, so the ice stays cold. With three stars, the thin light remembers the whole way after a flash, until he moves a mirror.
 - The craters of each star are the `levels` in the place file. Every mirror is needed, and a crater never has fewer mirrors than the one before:
-  - One star, three craters: one, two and three mirrors.
+  - One star, three craters: one, two and three mirrors. Sending the light to as much ice as he can with every next mirror always works (`gentle`).
   - Two stars, five craters: some mirrors are frozen stuck, so he has to plan around them. It starts with one mirror of his own and one stuck, and ends with four and one.
   - Three stars, seven craters: half mirrors let some light through and bounce the rest, and every beam has its own ice at the end. First one half mirror alone, then two, then more mirrors and stuck ones around them.
 - Losing costs only the crater he is on. If he leaves, he comes back to a fresh crater with as many mirrors.
 - In the long runs, Heart says each long line once, and a short one after that. The new kind of mirror is explained once, at the start.
-- Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater, and the thin light shows one more bounce for every miss. After as many misses as there are mirrors, a yellow ring marks a square for a mirror.
+- Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater. With one or two stars, a yellow ring now marks a square for a mirror. With three, the thin light shows one more bounce for every miss, and the ring comes after as many misses as there are mirrors.
 - The mirrors are our own idea. Never say or suggest that a real robot did this.
 - Only for worlds with real ice in craters that are always dark.
 
 | Pretend player (4,000 games), a whole run without losing a crater | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks all the way (500 games) | 100% | 100% | 100% |
-| Plans one mirror at a time | 41% | 8% | 8% |
+| Plans one mirror at a time | 100% | 8% | 8% |
+| The same, but looks at the thin light, and tries up to four ways before each flash | 100% | 28% | cannot see it |
 | Puts mirrors in the light without looking ahead | 0% | 0% | 0% |
 | Taps at random | 0% | 0% | 0% |
 
 | To finish a run, losses and all | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks all the way | 9 taps, 3 flashes | 18 taps, 5 flashes | 22 taps, 7 flashes |
-| Plans one mirror at a time, on average | 25 taps, 8 flashes, 1 lost crater | 67 taps, 19 flashes, 4 lost craters | 71 taps, 21 flashes, 4 lost craters |
+| Plans one mirror at a time, on average | 9 taps, 3 flashes | 67 taps, 19 flashes, 4 lost craters | 71 taps, 21 flashes, 4 lost craters |
 
 That second player never uses the help after a loss, so a child should lose less often than that.
 
