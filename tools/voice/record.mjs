@@ -42,6 +42,9 @@ const SOUNDS_LIKE = {
 }
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
 
+/** No spelling fixes "Ta-da", which came out as two separate words. These are Kokoro's own sounds: a quick "tuh", then a long "daaah". */
+const TA_DA = { wrong: 'tˈɑːdˈɑː', right: 'tədˈɑːɑːɑː' }
+
 const work = mkdtempSync(join(tmpdir(), 'voices-'))
 const { everyLine, TRUTH } = await loadScript()
 const recorded = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {}
@@ -56,6 +59,7 @@ console.log(`${todo.length} of ${jobs.length} lines to record`)
 
 if (todo.length) {
   const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'fp32', device: 'cpu' })
+  fixTaDa(tts)
   for (const { line, entry } of todo) {
     await record(tts, line, entry)
     recorded[line.id] = entry
@@ -82,6 +86,12 @@ async function loadScript() {
   const contents = `export { everyLine } from './src/content/script'; export { TRUTH } from './src/content/truth'`
   await build({ stdin: { contents, resolveDir: process.cwd() }, bundle: true, format: 'esm', outfile })
   return import(outfile)
+}
+
+/** Kokoro turns text into sounds, then the sounds into numbers. This steps in between the two. */
+function fixTaDa(tts) {
+  const toNumbers = tts.tokenizer
+  tts.tokenizer = (sounds, options) => toNumbers(sounds.replace(TA_DA.wrong, TA_DA.right), options)
 }
 
 /** Says the whole line at once: Kokoro sounds odd on very short pieces. (It cuts off after about 500 sounds.) */
