@@ -26,13 +26,15 @@ export class FoldStage {
   private readonly tiles = new FoldTiles()
   private readonly lines = new FoldLines()
   private readonly things = new FoldThings()
-  private readonly preview = new FoldPreview()
+  private readonly preview: FoldPreview
   private readonly bend: Bend = { sheet: { left: 0, right: 0, top: 0, bottom: 0, stars: [], holes: [] }, angle: 0 }
   private move?: Move
   private isOpen = true
   private clock = 0
 
-  constructor(scene: Scene) {
+  /** `showsRows`: a green line shows when stars line up. */
+  constructor(scene: Scene, showsRows: boolean) {
+    this.preview = new FoldPreview(showsRows)
     this.board.add(this.tiles.mesh, this.lines.group, this.things.group, this.preview.group)
     scene.add(this.board)
   }

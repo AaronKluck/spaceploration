@@ -13,7 +13,7 @@ import { fitSheet } from './foldCamera'
 import { deal, draft, showsHint, type Deal } from './foldDeal'
 import { FoldGate } from './foldGate'
 import { FoldPanel } from './foldPanel'
-import { fold, isSolved, sameCrease, TRIES, trouble, type Crease, type Sheet } from './foldRules'
+import { fold, isSolved, linedUp, meetings, sameCrease, TRIES, trouble, type Crease, type Sheet } from './foldRules'
 import { FoldStage } from './foldStage'
 import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
@@ -21,6 +21,8 @@ import { keepRun, runAt } from './puzzleStars'
 const SPARKS = ['#ffe9a0', '#ffffff', '#8ff0ff']
 /** How long he sees the stars behind the gate. */
 const LOOK = 5200
+/** Up to this many stars, a green line shows when a fold lines stars up. */
+const ROWS_UNTIL = 1
 
 /** Fold a sheet of space until all the stars of each color touch. Every finished sheet lights up more of the giant gate. */
 export function foldScreen(place: Sight, rules: FoldRules, stars: number): Screen {
@@ -30,7 +32,7 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
   light(scene, 12, new Vector3(-6, 9, 9)).castShadow = false
   const camera = new PerspectiveCamera(30, 1, 0.1, 400)
   const gate = new FoldGate()
-  const stage = new FoldStage(scene)
+  const stage = new FoldStage(scene, stars <= ROWS_UNTIL)
   const puffs = new Puffs(90)
   scene.add(gate.body, puffs.mesh)
   const panel = new FoldPanel(place, pressFold, () => openAgain())
@@ -91,11 +93,15 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
     play('tap')
     stage.choose(crease)
     showButtons()
-    if (isFirstTime()) teach(meets(crease) ? FOLD_LINES.press : FOLD_LINES.two)
+    if (isFirstTime()) teach(lessonFor(crease))
   }
 
-  /** Does this fold finish the sheet? */
-  const meets = (crease: Crease): boolean => isSolved(fold(sheets.at(-1)!, crease))
+  /** What to say about the line he picked. */
+  function lessonFor(crease: Crease): Line {
+    const sheet = sheets.at(-1)!
+    if (meetings(sheet, crease).length) return FOLD_LINES.press
+    return linedUp(sheet, crease).length ? FOLD_LINES.row : FOLD_LINES.two
+  }
 
   // ---------- A fold ----------
 
@@ -263,7 +269,9 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
 
   /** What is new on this map. */
   function explainNew(): void {
-    if (maps[done].folds > maps[Math.max(0, done - 1)].folds) later(600, () => teach(FOLD_LINES.three))
+    const [map, before] = [maps[done], maps[Math.max(0, done - 1)]]
+    if (map.folds > before.folds) later(600, () => teach(map.gentle ? FOLD_LINES.green : FOLD_LINES.three))
+    else if (stars === 1 && map.gold > before.gold) later(600, () => teach(FOLD_LINES.more))
   }
 
   /** Explains one thing, once. */

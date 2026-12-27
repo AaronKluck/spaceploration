@@ -4620,7 +4620,7 @@
     "pitch": 1
   },
   "fold-two": {
-    "text": "You need two folds! With the first one, line the stars up. Then press Fold!",
+    "text": "You need two folds! First, line the stars up. Look for a green line!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -5335,6 +5335,24 @@
   },
   "map-stars": {
     "text": "You have a warp drive now! It can take you all the way to another star. Tap “To the stars!”",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-green": {
+    "text": "Whoa, three folds! Look for something green every time!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-row": {
+    "text": "A green line! Now the stars are in a row. Press Fold!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-more": {
+    "text": "Look, more stars! They all have to touch!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
