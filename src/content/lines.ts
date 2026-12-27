@@ -515,6 +515,7 @@ export const RING_LINES = {
 export const ROLL_LINES = {
   how: line('roll-how', 'Tap an arrow to turn the wheel! Everything inside tumbles down. Get the diamond into the blue hole!'),
   battery: line('roll-battery', 'Every turn uses battery. So think about where things will fall, before you turn!'),
+  dots: line('roll-dots', 'Look at the dots! They show where things will roll when you tap an arrow.'),
   peek: line('roll-peek', 'You can also drag the wheel a little, just to peek. Let go, and it rolls back!'),
   hot: line('roll-hot', 'Watch out for the orange hole! It is so hot that diamonds are gone in a puff!'),
   two: line('roll-two', 'Now there are two diamonds. You need them both!'),

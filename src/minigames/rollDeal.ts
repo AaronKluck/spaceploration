@@ -1,6 +1,6 @@
 import type { Wheel } from '../content/place'
 import { insideOf, isWon, startOf, tumble, turn, WAYS, type Board, type Kind, type Spot, type Thing, type Way } from './rollBoard'
-import { luck, shortest } from './rollThinking'
+import { dotsWin, luck, shortest } from './rollThinking'
 
 type Random = () => number
 
@@ -53,12 +53,13 @@ function shuffled({ size, walls, hot = 0, diamonds, rocks = 0, bubbles = 0 }: Wh
 
 /** The answer, if this board is a good one. */
 function check(wheel: Wheel, board: Board): Way[] | undefined {
-  const { turns } = wheel
+  const { turns, gentle } = wheel
   const start = startOf(board)
   const answer = shortest(board, start, turns)
   if (answer?.length !== turns || new Set(answer).size < 2) return undefined
   if (WAYS.some((way) => canSpin(board, way, turns + SPARE.most))) return undefined
   if (luck(board, start, turns + SPARE.first) > LUCKIEST) return undefined
+  if (gentle && !dotsWin(board, start, turns + SPARE.first)) return undefined
   return needsAll(wheel, board) ? answer : undefined
 }
 

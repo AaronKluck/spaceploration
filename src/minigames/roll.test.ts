@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import type { RollRules, Wheel } from '../content/place'
 import { places } from '../content/places'
-import { isWon, startOf, tumble, turn, type Board, type State, type Thing, type Way } from './rollBoard'
+import { isWon, keyOf, startOf, tumble, turn, type Board, type State, type Thing, type Way } from './rollBoard'
 import { batteryFor, deal, type Deal } from './rollDeal'
 import { peeker, planner, spinner, tapper, wins, type Player } from './rollPlayers'
-import { luck, shortest } from './rollThinking'
+import { dotsWin, goodLooks, luck, shortest } from './rollThinking'
 
 const { levels } = places.uranus.puzzle as RollRules
 const WHEELS = levels.flatMap((wheels, star) => wheels.map((wheel, i) => ({ star: star + 1, number: i + 1, wheel })))
@@ -44,6 +44,10 @@ describe.each(WHEELS)('wheel $number for star $star', ({ wheel }) => {
     expect(winRate(wheel, spinner)).toBe(0)
   })
 
+  it.runIf(wheel.gentle)('is always won by following the dots, if it is for beginners', () => {
+    expect(dealsOf(wheel).every(({ board, answer }) => dotsWin(board, startOf(board), answer.length + 2))).toBe(true)
+  })
+
   it('is dealt fairly', () => {
     for (const { board, answer } of dealsOf(wheel)) {
       expect(answer).toHaveLength(wheel.turns)
@@ -72,6 +76,12 @@ describe('a whole run', () => {
     const [one, two, three] = [1, 2, 3].map((star) => run(star, peeker))
     expect(two).toBeLessThan(one)
     expect(three).toBeLessThan(two)
+  })
+
+  it('is for beginners only with one star', () => {
+    expect(levels.map((wheels) => wheels.filter((w) => w.gentle).length)).toEqual([3, 0, 0])
+    const chance = (star: number) => levels[star - 1].reduce((all, wheel) => (all * dealsOf(wheel).filter(({ board, answer }) => dotsWin(board, startOf(board), answer.length + 2)).length) / DEALS, 1)
+    expect(Math.max(chance(2), chance(3))).toBeLessThan(0.05)
   })
 
   it('has more wheels for more stars, and every star brings something new', () => {
@@ -133,6 +143,17 @@ describe('the rules', () => {
     expect(tumble(b, startOf(b)).falls[0].end).toBe('wrong')
     const c = board([diamond(1, 1)], { chimney: at(3, 1) })
     expect(tumble(c, startOf(c)).falls[0].end).toBe('wrong')
+  })
+
+  it('following the dots brings things home, stays off the hot hole, and does not go back', () => {
+    const hot = board([diamond(4, 2)], { box: at(4, 3), hot: new Set([at(4, 1)]) })
+    expect(goodLooks(hot, startOf(hot), [])).toEqual(['right'])
+    const empty = board([diamond(4, 2)])
+    expect(goodLooks(empty, startOf(empty), [])).toEqual(['left', 'right'])
+    expect(goodLooks(empty, startOf(empty), [keyOf(empty, play(empty, 'left'))])).toEqual(['right'])
+    // Only the wall is next to it, so there are no dots.
+    const stuck = board([diamond(4, 2)], { walls: new Set([at(4, 1), at(4, 3)]) })
+    expect(goodLooks(stuck, startOf(stuck), [])).toEqual([])
   })
 
   it('knows exactly how likely luck is', () => {

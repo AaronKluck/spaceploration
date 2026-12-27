@@ -422,7 +422,9 @@ These players turn the rings in their heads without mistakes, so three stars is 
   - One star: hot holes that burn a diamond. More than one diamond later on.
   - Two stars: stinky bubbles, which float up while everything else falls down. They have to get out of their own green hole.
   - Three stars: loose rocks. They get in the way, but a rock in a hot hole closes it. It sinks in, glows, and cools down to a flat stone lid that other things can roll over. The last three wheels have bubbles too.
-- The battery has two turns more than the shortest way. After a loss he gets the same wheel again, with one more turn (five at most). After two losses the first good turn glows, and after three they all do.
+- The battery has two turns more than the shortest way. After a loss he gets the same wheel again, with one more turn (five at most). After one loss with one star, or two with more, the first good turn glows, and after another they all do (`HINT_AFTER`).
+- **Dots show where everything will roll,** for both arrows, and a pale copy shows where it stops. A red cross means it would be lost. With one star they are always there, with two stars after a loss, and with three never (`AHEAD_AFTER`). He can drag the wheel a little to peek with any number of stars, but hardly anybody finds that.
+- **With one star, following the dots always wins** (`gentle`), as long as he does not go back to how things were. So the right turn is never one where nothing rolls, because that one has no dots. With more stars it never is enough.
 - "Retry" starts the same wheel over at any time. Early on that costs nothing, but after half the battery it counts as a loss, so that he still gets help.
 - Wheels are made at random, and only used if there is a way, and if turning in the same direction all the time never wins (`rollDeal.ts`).
 - Scientists think that diamonds could rain there, and nobody has seen it. So Heart says "could". The wheel is our own idea.
@@ -432,8 +434,11 @@ These players turn the rings in their heads without mistakes, so three stars is 
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Plans ahead | 100% | 100% | 100% |
-| Looks one turn ahead | 5% | 0.9% | 0.0004% |
-| Taps at random | 0.2% | 0.00006% | 0% |
+| Follows the dots, and does not go back | 100% | 4% | 0.03% |
+| Grabs what is one turn away | 7% | 0.9% | 0.0004% |
+| Taps at random | 0.15% | 0.00006% | 0% |
+
+How often a child loses on the way to one star, if he slips 1 time in 5: about 7 times before there were dots, and 1 to 3 times now.
 
 **Be a detective!** (`kind: 'tug'`): a star map lies on a table. Balls of ice should be in their dotted rings, but a hidden world tugs them out. He draws a line from each ring through its ice, and the hidden world is where the lines meet. Then he points the telescope there and looks. That is how Neptune [was found](https://science.nasa.gov/neptune/neptune-facts/) in 1846.
 

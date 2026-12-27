@@ -11,14 +11,17 @@ import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
-import { isWon, startOf, turn, type End, type Kind, type State, type Way } from './rollBoard'
+import { isWon, startOf, turn, WAYS, type End, type Kind, type State, type Way } from './rollBoard'
 import { batteryFor, deal, tryDeal, type Deal } from './rollDeal'
 import { RollPanel, roomForWheel } from './rollPanel'
 import { RollStage } from './rollStage'
 import { shortest } from './rollThinking'
 
+// The numbers in these two are for one, two and three stars.
+/** After this many misses, he sees where everything will roll. Before that, he can still drag the wheel to peek. */
+const AHEAD_AFTER = [0, 1, Infinity]
 /** After this many misses, the first turn glows, and one miss later every turn does. */
-const FIRST_HINT = 2
+const HINT_AFTER = [1, 2, 2]
 /** Milliseconds of each frame for making the next wheel. The biggest wheels take many tries. */
 const DEALING = 5
 
@@ -28,6 +31,7 @@ const LAMP = new Vector3(-3, 5, 11)
 /** Turn a wheel, so that everything in it tumbles to where it belongs, before the battery is empty. More `stars` are harder. */
 export function rollScreen(place: Sight, rules: RollRules, stars: number): Screen {
   const wheels = rules.levels[stars - 1]
+  const [aheadAfter, hintAfter] = [AHEAD_AFTER[stars - 1], HINT_AFTER[stars - 1]]
   const { scene, sky } = sceneIn('space', 90)
   // No stars down here.
   sky.mesh.removeFromParent()
@@ -65,11 +69,12 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
     panel.showBattery(battery, batteryFor(round, misses))
     panel.busy = false
     panel.hint(hint())
+    stage.showAhead(misses < aheadAfter ? [] : WAYS)
   }
 
   function hint(): Way | undefined {
     const isFirst = battery === batteryFor(round, misses)
-    if (misses < FIRST_HINT || (misses === FIRST_HINT && !isFirst)) return undefined
+    if (misses < hintAfter || (misses === hintAfter && !isFirst)) return undefined
     return shortest(round.board, state, battery)?.[0]
   }
 
@@ -159,10 +164,16 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
 
   function again(): void {
     startOver()
-    say(misses < FIRST_HINT ? ROLL_LINES.more : misses === FIRST_HINT ? ROLL_LINES.first : ROLL_LINES.all)
+    say(helpNow())
   }
 
   // ---------- What to say ----------
+
+  function helpNow(): Line {
+    if (misses > hintAfter) return ROLL_LINES.all
+    if (misses === hintAfter) return ROLL_LINES.first
+    return misses === aheadAfter ? ROLL_LINES.dots : ROLL_LINES.more
+  }
 
   /** The thing in this wheel that he has not seen in this run. */
   function newsFor(index: number): Line | undefined {
@@ -185,14 +196,19 @@ export function rollScreen(place: Sight, rules: RollRules, stars: number): Scree
 
   /** The first time here, it explains the wheel, one thing at a time. */
   function introduce(): void {
-    if (stars > 1) return tell(newsFor(done) ?? ROLL_LINES.next)
+    if (stars > 1) return tellAll([newsFor(done) ?? ROLL_LINES.next, ROLL_LINES.peek])
     const { intro } = puzzleLines(place)!
     say(intro)
     if (save.earned.includes(rules.reward)) return
-    const { how, battery: few, peek } = ROLL_LINES
-    let wait = speakingTime(intro.text)
-    for (const line of [how, few, peek]) {
-      later(wait, () => !done && !misses && tell(line))
+    const { how, dots, battery: few } = ROLL_LINES
+    tellAll([how, dots, few], speakingTime(intro.text))
+  }
+
+  /** One after another, as long as he is still on his first try. */
+  function tellAll(lines: Line[], wait = 0): void {
+    const now = done
+    for (const line of lines) {
+      later(wait, () => done === now && !misses && tell(line))
       wait += speakingTime(line.text) + 1200
     }
   }

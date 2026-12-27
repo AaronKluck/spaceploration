@@ -144,9 +144,9 @@ export const uranus: Sight = {
     intro: 'Scientists think it could rain diamonds deep inside Uranus! No robot can go down there yet. So let’s imagine one, and catch some!',
     levels: [
       [
-        { size: 5, turns: 3, walls: 4, diamonds: 1 },
-        { size: 5, turns: 4, walls: 4, diamonds: 1, hot: 2 },
-        { size: 5, turns: 5, walls: 4, diamonds: 2, hot: 2 },
+        { size: 5, turns: 3, walls: 4, diamonds: 1, gentle: true },
+        { size: 5, turns: 4, walls: 4, diamonds: 1, hot: 2, gentle: true },
+        { size: 5, turns: 5, walls: 4, diamonds: 2, hot: 2, gentle: true },
       ],
       // Two stars: bubbles float up while everything else falls down, so he has to think both ways at once.
       [

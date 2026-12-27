@@ -1,10 +1,11 @@
-import { Group, MathUtils, Mesh, Object3D, PerspectiveCamera, Plane, Scene, Vector3, type Raycaster } from 'three'
+import { Group, MathUtils, Object3D, PerspectiveCamera, Plane, Scene, Vector3, type Raycaster } from 'three'
 import { calm } from '../core/engine'
 import { Puffs } from '../world/effects'
-import { rimOf, startOf, turned, tumble, type Board, type End, type Fall, type Kind, type Spot, type State, type Way } from './rollBoard'
+import { rimOf, startOf, type Board, type End, type Fall, type Kind, type Spot, type State, type Way } from './rollBoard'
 import { deepInside } from './rollDeep'
 import { HotHole } from './rollHotHole'
-import { armModel, BACK, crossModel, ghostModel, GLOW, placeOf, thingModel, wheelModel } from './rollModels'
+import { armModel, BACK, GLOW, placeOf, thingModel, wheelModel } from './rollModels'
+import { RollPreview } from './rollPreview'
 
 const QUARTER = Math.PI / 2
 /** The wheel always looks this big, from its middle to its rim, however many squares it has. */
@@ -42,7 +43,9 @@ export class RollStage {
   private holes: Group[] = []
   private things: Loose[] = []
   private readonly puffs = new Puffs(120)
-  private readonly ghosts = new Group()
+  /** Where things would roll, and the ways he sees that for without touching the wheel. */
+  private readonly ahead = new RollPreview()
+  private ways: Way[] = []
   /** How far around it is now, and where it is going. Each quarter to the right takes some away. */
   private angle = 0
   private aim = 0
@@ -74,7 +77,7 @@ export class RollStage {
     this.arm.scale.copy(this.wheel.scale)
     this.scene.add(this.wheel, this.arm)
     this.things = board.things.map(({ kind }) => ({ kind, model: thingModel(kind), landed: true }))
-    this.wheel.add(...this.hot.values(), ...this.things.map(({ model }) => model), this.ghosts)
+    this.wheel.add(...this.hot.values(), ...this.things.map(({ model }) => model), this.ahead.group)
     this.angle = this.aim = 0
     this.reset(startOf(board))
   }
@@ -84,7 +87,7 @@ export class RollStage {
     this.state = state
     this.falls = this.after = this.falling = undefined
     this.held = undefined
-    this.hidePeek()
+    this.preview()
     // Around the short way, so that the picture always matches the squares.
     this.aim = -state.down * QUARTER
     this.angle = MathUtils.euclideanModulo(this.angle - this.aim + Math.PI, Math.PI * 2) - Math.PI + this.aim
@@ -96,13 +99,19 @@ export class RollStage {
     for (const hole of this.hot.values()) hole.open()
   }
 
+  /** Shows where everything would roll after a turn each of these ways, until the next turn. */
+  showAhead(ways: Way[]): void {
+    this.ways = ways
+    this.preview()
+  }
+
   get moving(): boolean {
     return !!this.falls
   }
 
   /** Turns the wheel, and then lets things tumble the way the rules say. */
   turn(way: Way, after: State, falls: Fall[]): void {
-    this.hidePeek()
+    this.ahead.hide()
     this.held = undefined
     this.aim -= way === 'right' ? QUARTER : -QUARTER
     this.after = after
@@ -131,14 +140,14 @@ export class RollStage {
     const way = Math.abs(by) < PEEK ? undefined : by < 0 ? 'right' : 'left'
     if (way === this.held.way) return
     this.held.way = way
-    this.peek(way)
+    this.preview()
   }
 
   /** Which way he turned it, or nothing if it rolls back. */
   drop(): Way | undefined {
     const { held } = this
     this.held = undefined
-    this.hidePeek()
+    if (held) this.preview()
     if (!held || Math.abs(this.angle - held.rest) < ENOUGH) return undefined
     return this.angle < held.rest ? 'right' : 'left'
   }
@@ -150,23 +159,10 @@ export class RollStage {
     return at && far > 0.5 && (this.held || far < RADIUS * 1.35) ? Math.atan2(at.y, at.x) : undefined
   }
 
-  /** Shows where everything would stop after this turn. */
-  private peek(way: Way | undefined): void {
-    this.hidePeek()
-    if (!way) return
-    const { falls } = tumble(this.board, { ...this.state, down: turned(this.state.down, way) })
-    falls.forEach(({ steps, end }, i) => {
-      if (new Set(steps).size < 2) return
-      const at = this.at(steps.at(-1)!)
-      const isBad = end === 'burned' || end === 'wrong'
-      const ghost: Mesh = isBad ? crossModel() : ghostModel(this.things[i].kind)
-      ghost.position.copy(at).setZ(isBad ? 0.5 : 0.1)
-      this.ghosts.add(ghost)
-    })
-  }
-
-  private hidePeek(): void {
-    this.ghosts.clear()
+  /** While he holds the wheel, only the way he turns it counts. */
+  private preview(): void {
+    if (this.held?.way) return this.ahead.show(this.board, this.state, [this.held.way])
+    this.ahead.show(this.board, this.state, this.ways)
   }
 
   // ---------- Every frame ----------
@@ -193,7 +189,8 @@ export class RollStage {
     this.wheel.rotation.z = this.angle
     if (this.falling !== undefined) this.fall(dt)
     for (const { model, kind } of this.things) this.pose(model, kind)
-    for (const upright of [...this.ghosts.children, ...this.holes]) upright.rotation.z = -this.angle
+    for (const home of this.holes) home.rotation.z = -this.angle
+    this.ahead.update(this.clock, this.angle)
     for (const hole of this.hot.values()) hole.update(dt)
   }
 

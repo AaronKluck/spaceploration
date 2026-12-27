@@ -286,6 +286,8 @@ export interface Wheel {
   plug?: boolean
   /** Stinky bubbles. They float up when everything else falls down, and have a hole of their own. */
   bubbles?: number
+  /** For beginners: it is enough to follow the dots, which show where the next turn leads. */
+  gentle?: boolean
 }
 
 /** Find a world that nobody can see, from the way it tugs on balls of ice. Neptune was really found like that. */

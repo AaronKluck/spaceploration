@@ -4822,5 +4822,11 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "roll-dots": {
+    "text": "Look at the dots! They show where things will roll when you tap an arrow.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }
