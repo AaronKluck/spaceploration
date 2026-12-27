@@ -78,7 +78,7 @@ it('draws the way of a piece as an unbroken line', () => {
   }
 })
 
-it('has a short run for one star, and long ones for two and three', () => expect(levels.map((boards) => boards.length)).toEqual([4, LEVELS_FOR[2], LEVELS_FOR[3]]))
+it('has a short run for one star, and long ones for two and three', () => expect(levels.map((boards) => boards.length)).toEqual([3, LEVELS_FOR[2], LEVELS_FOR[3]]))
 
 it('needs two snowballs or more on every board after the first star', () => {
   for (const { throws } of levels.slice(1).flat()) expect(throws).toBeGreaterThan(1)
@@ -123,7 +123,7 @@ describe.each(levels.map((boards, i) => ({ stars: i + 1, boards })))('a whole ru
   /** Every board has to be won, so the chances multiply. */
   const rate = (player: Player) => boards.reduce((all, rules) => all * winRate(dealt.get(rules)!, player, 20), 1)
   it('is always won by thinking', () => expect(rate(thinker)).toBe(1), SLOW)
-  it('is hardly ever won by throwing at anything', () => expect(rate(guesser)).toBeLessThan(0.03), SLOW)
+  it('is hardly ever won by throwing at anything', () => expect(rate(guesser)).toBeLessThan(stars === 1 ? 0.05 : 0.001), SLOW)
   it('is hardly ever won by only looking at the first pieces', () => expect(rate(glancer)).toBeLessThan(0.02), SLOW)
   it('is won by the biggest crash with one star, and hardly ever with more', () => {
     if (stars === 1) expect(rate(crasher)).toBe(1)

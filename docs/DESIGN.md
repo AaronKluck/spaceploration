@@ -392,14 +392,14 @@ That second player never uses the help after a loss, so a child should lose less
 - He taps a chunk, and four arrows and dotted lines show where its pieces go, one crash after another, each in its own color. An orange ring means that a chunk breaks, and a blue one that it only cracks. Then he presses Throw! There is no timing at all.
 - **Every star shows the whole chain, and from two stars on he always needs two snowballs or more.** With the whole chain in sight, one snowball is only a search for the right chunk. With two, he has to think about which ice will be left, and the biggest crash is never the best start. An earlier version showed fewer steps with more stars, but that only meant more tracing in his head, not more planning.
 - Two chances on each board. Then he sees how it could have gone and gets a new one. After one lost board with one star, or two in a row with more, a ring shows where to start (`HINT_AFTER`). A loss never takes a finished board away.
-- One star: four boards, the last with two snowballs. The first one is small and teaches that pieces also fly between the rings: the only chunk that works is in the middle ring, and hits ice on both sides of it. When he picks a chunk there, Heart says that pieces fly four ways. On the last one, the biggest crash is a good start (`bigFirst`). With more stars it never is. Two stars: five boards with two snowballs and small moons, which never break and bounce the pieces back. Three stars: seven boards where the rings turn after every snowball, the inner ones faster, as the real ones do. "Next turn?" is a switch: while it is on, the rings stand where they will be after the next snowball, and he can tap chunks there to see their arrows and lines. He cannot throw until he switches it off.
+- One star: three boards, the last with two snowballs. The first one is small and teaches that pieces also fly between the rings: the only chunk that works is in the middle ring, and hits ice on both sides of it. When he picks a chunk there, Heart says that pieces fly four ways. On the last one, the biggest crash is a good start (`bigFirst`). With more stars it never is. Two stars: five boards with two snowballs and small moons, which never break and bounce the pieces back. Three stars: seven boards where the rings turn after every snowball, the inner ones faster, as the real ones do. "Next turn?" is a switch: while it is on, the rings stand where they will be after the next snowball, and he can tap chunks there to see their arrows and lines. He cannot throw until he switches it off.
 - Boards are dealt at random, and only used if they need every snowball and a guess is unlikely to work (`ringDeal.ts`).
 
 | Pretend player, all boards in a row, none lost | One star | Two stars | Three stars |
 |---|---|---|---|
 | Follows every chain to its end, for all the snowballs | 100% | 100% | 100% |
 | Takes the biggest crash, which the dotted lines show, but does not think about the next snowball | 100% | 0% | 0% |
-| Throws at anything | 0.5% | 0.0001% | 0% |
+| Throws at anything | 2% | 0.0001% | 0% |
 
 With one star it is enough to look carefully before he throws. With more, throwing at anything wins about 1 board in 14, and 1 in 34 of the last one with three snowballs.
 
@@ -407,7 +407,7 @@ How long a whole run takes with the help after a loss, for players who slip now 
 
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
-| Always takes the biggest crash, slips 1 time in 5 | 5 tries, 0.2 lost boards | 24 tries, 9 lost boards | 39 tries, 15 lost boards |
+| Always takes the biggest crash, slips 1 time in 5 | 4 tries, 0.2 lost boards | 24 tries, 9 lost boards | 39 tries, 15 lost boards |
 | Thinks about the next snowball half the time, slips 1 time in 10 | | 11 tries, 2 lost boards | 16 tries, 3 lost boards |
 | Always thinks about the next snowball, slips 1 time in 10 | | 6 tries, 0.1 lost boards | 8 tries, 0.2 lost boards |
 
