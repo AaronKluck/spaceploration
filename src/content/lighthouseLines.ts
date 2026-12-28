@@ -4,7 +4,6 @@ const ship = (id: string, text: string): Line => ({ id: `ship-lighthouse-${id}`,
 
 /** What the warp ship says on the deck around the pulsar. */
 export const LIGHTHOUSE_LINES = {
-  intro: ship('intro', 'See the bright beam? It turns one step every time we move. Get to the green door, and don’t let the beam catch you!'),
   steps: ship('steps', 'Tap a white ring to go there. It is always dark behind a wall, so hide there!'),
   wait: ship('wait', 'You can stay where you are, too! Press Wait, and let the beam go by.'),
   cross: ship('cross', 'See the red cross? The beam would catch us there.'),

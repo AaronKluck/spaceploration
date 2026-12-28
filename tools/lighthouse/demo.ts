@@ -3,7 +3,7 @@ import '@fontsource/andika/700.css'
 import '../../src/style.css'
 import '../../src/galaxy/galaxy.css'
 import './demo.css'
-import type { StopId } from '../../src/content/stops'
+import { stops, type LighthouseRules } from '../../src/content/stops'
 import { el } from '../../src/core/dom'
 import { run, show, step } from '../../src/core/engine'
 import { wakeSound } from '../../src/core/sound'
@@ -48,7 +48,7 @@ addEventListener('error', (e) => problem(e.message))
 addEventListener('unhandledrejection', (e) => problem(e.reason))
 addEventListener('pointerdown', wakeSound)
 
-const play = (stars: number): void => show(() => lighthouseScreen({ id: 'lighthouse-demo' as StopId }, LEVELS, stars, (ui) => ui.append(menu('You made it!')), IDEAS[chosen].make()))
+const play = (stars: number): void => show(() => lighthouseScreen(stops.crab, { ...(stops.crab.imagined.puzzle as LighthouseRules), levels: LEVELS }, stars, IDEAS[chosen].make(), (ui) => ui.append(menu('You made it!'))))
 
 const animals = (): void =>
   show(() =>

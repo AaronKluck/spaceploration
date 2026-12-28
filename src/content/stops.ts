@@ -1,6 +1,7 @@
 import type { PartKind } from '../builder/rules'
 import { alphaCentauri } from './alphaCentauri'
 import { cancri } from './cancri'
+import { crab } from './crab'
 import { kepler16 } from './kepler16'
 import type { Prize, Told } from './place'
 import { trappist1 } from './trappist1'
@@ -10,7 +11,7 @@ import { trappist1 } from './trappist1'
  * read it and never ask which stop they are at.
  */
 
-export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16'
+export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16' | 'crab'
 
 /** Something real there: a star, a planet, or a planet that is only a maybe. */
 export interface Thing {
@@ -28,8 +29,8 @@ export interface Thing {
 }
 
 export type Look =
-  /** Its color, from the darkest spots to the brightest. */
-  | { kind: 'star'; colors: [string, string, string] }
+  /** Its color, from the darkest spots to the brightest. A few are not round balls of fire, and have a model of their own. */
+  | { kind: 'star'; colors: [string, string, string]; model?: 'pulsar' | 'cloud' }
   /** Nobody has seen it, so it is only a gray ball with lines, like an empty map. */
   | { kind: 'unseen' }
   /** Nobody is sure that it is there. */
@@ -180,7 +181,7 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl'
+export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl' | 'diamond'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {
@@ -256,11 +257,13 @@ export interface Stop {
   seenAll: string
   /** How much fits on a wide screen, across and up, for a stop with only a few things close together. */
   room?: [wide: number, tall: number]
+  /** What is all around, if it is not only dark space. */
+  sky?: 'crab'
   things: Thing[]
   imagined: Imagined
 }
 
-export const stops = { alphaCentauri, trappist1, cancri, kepler16 } satisfies Record<StopId, Stop>
+export const stops = { alphaCentauri, trappist1, cancri, kepler16, crab } satisfies Record<StopId, Stop>
 
 /** Everything at a stop that is not made up: what is really there, and what scientists think about the made-up things. */
 export function factsAt({ things, imagined }: Stop): StarFact[] {

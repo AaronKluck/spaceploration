@@ -11,7 +11,7 @@ const flow = { value: 0 }
 /** All of this is much brighter than white, so that it also glows with full detail. */
 export const BRIGHT = '2.2'
 
-const VERTEX = `varying vec2 vAt; varying vec3 vPart, vSide, vEye;
+export const GLOW_VERTEX = `varying vec2 vAt; varying vec3 vPart, vSide, vEye;
   void main() {
     vAt = uv; vPart = position; vSide = normalize(normalMatrix * normal);
     vec4 p = modelViewMatrix * vec4(position, 1.0);
@@ -19,13 +19,14 @@ const VERTEX = `varying vec2 vAt; varying vec3 vPart, vSide, vEye;
     gl_Position = projectionMatrix * p;
   }`
 
-function glowing(code: string, uniforms: Record<string, IUniform> = {}, head = ''): ShaderMaterial {
+/** Only light, on top of what is behind it. `code` sets `gl_FragColor`, by `vAt` (the uv), `vPart` (the place), `vSide` and `vEye`. */
+export function glowing(code: string, uniforms: Record<string, IUniform> = {}, head = ''): ShaderMaterial {
   return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
     blending: AdditiveBlending,
     uniforms: { flow, ...uniforms },
-    vertexShader: VERTEX,
+    vertexShader: GLOW_VERTEX,
     fragmentShader: `uniform float flow; varying vec2 vAt; varying vec3 vPart, vSide, vEye; ${head}
       void main() { ${code}
         gl_FragColor.rgb *= ${BRIGHT};
@@ -66,7 +67,7 @@ export class Pulsar {
       once('pulsar-ball', () => new SphereGeometry(1, 40, 28)),
       once('pulsar-skin', () => new ShaderMaterial({
         uniforms: { flow },
-        vertexShader: VERTEX,
+        vertexShader: GLOW_VERTEX,
         fragmentShader: `uniform float flow; varying vec3 vPart, vSide, vEye; ${NOISE}
           void main() {
             vec3 at = normalize(vPart);
@@ -121,9 +122,9 @@ export function wisps(near: number, far: number): Mesh {
     new RingGeometry(near, far, 96, 1).rotateX(-Math.PI / 2),
     glowing(`
       float r = length(vPart.xz), turn = atan(vPart.z, vPart.x);
-      float t = (r - near) / (far - near);
-      float bend = texture2D(rough, vec2(turn * 0.4775, r * 0.03 - flow * 0.004)).r;
-      float fine = texture2D(rough, vec2(turn * 1.432, r * 0.09 - flow * 0.02)).r;
+      float t = clamp((r - near) / (far - near), 0.0, 1.0);
+      float bend = textureLod(rough, vec2(turn * 0.4775, r * 0.03 - flow * 0.004), 1.0).r;
+      float fine = textureLod(rough, vec2(turn * 1.432, r * 0.09 - flow * 0.02), 1.0).r;
       float wave = r * 1.05 - flow * 0.55 + bend * 7.0;
       float crest = pow(0.5 + 0.5 * sin(wave), 5.0) * (0.35 + fine * 0.9);
       float side = 0.7 + 0.3 * sin(turn + 0.7);

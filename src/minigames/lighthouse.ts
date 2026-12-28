@@ -1,5 +1,6 @@
+import { imaginedLines } from '../content/galaxyLines'
 import { LIGHTHOUSE_CHEERS, LIGHTHOUSE_LINES, LIGHTHOUSE_OOPS } from '../content/lighthouseLines'
-import type { DeckRules, Stop } from '../content/stops'
+import type { LighthouseRules, Stop } from '../content/stops'
 import { later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
 import type { Crosser } from '../galaxy/crosser'
@@ -11,6 +12,7 @@ import { deal, DealAhead } from './lighthouseDeal'
 import { LighthousePanel } from './lighthousePanel'
 import { LighthouseStage } from './lighthouseStage'
 import { wayFrom } from './lighthouseThinking'
+import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 
 const TRIES = 3
@@ -24,8 +26,8 @@ const WORK = 3
 const HELP = { next: 1, crosses: 2, good: 3 }
 
 /** Cross the deck to the green door. The beam turns one notch with every step. More `stars` are harder. */
-export function lighthouseScreen(stop: Pick<Stop, 'id'>, levels: DeckRules[][], stars: number, celebrate: (ui: HTMLElement) => void, crosser?: Crosser): Screen {
-  const decks = levels[stars - 1]
+export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: number, crosser?: Crosser, celebrate = (ui: HTMLElement): void => givePrize(ui, stop, rules, 'Across the deck again!', stars)): Screen {
+  const decks = rules.levels[stars - 1]
   const stage = new LighthouseStage(crosser)
   const panel = new LighthousePanel(stop, { wait: () => tap(state.at), retry })
 
@@ -222,8 +224,9 @@ export function lighthouseScreen(stop: Pick<Stop, 'id'>, levels: DeckRules[][], 
 
   later(500, () => {
     if (stars > 1) return explain()
-    tell(LIGHTHOUSE_LINES.intro)
-    later(speakingTime(LIGHTHOUSE_LINES.intro.text), () => hasMoved || tell(LIGHTHOUSE_LINES.steps))
+    const { puzzle: intro } = imaginedLines(stop)
+    tell(intro)
+    later(speakingTime(intro.text), () => hasMoved || tell(LIGHTHOUSE_LINES.steps))
   })
 
   return {

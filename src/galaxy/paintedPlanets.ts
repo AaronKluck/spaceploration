@@ -4,6 +4,7 @@ import { once } from '../core/once'
 import { bakeBall } from '../world/bake'
 import { halo } from '../world/planets'
 import { caught, lava, mushballs } from './cancriPlanets'
+import { diamond } from './diamond'
 import { floater } from './floater'
 import { pearl } from './pearl'
 import { tail } from './tail'
@@ -18,7 +19,7 @@ export interface Painted {
 }
 
 /** Each is made the first time he imagines it. The ideas behind them are in the stop's own file. */
-const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball, lava, caught, mushballs, cooker, shadow, flip, forest, lights, bulge, airsnow, pearl }
+const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball, lava, caught, mushballs, cooker, shadow, flip, forest, lights, bulge, airsnow, pearl, diamond }
 
 export const paintedPlanet = (look: PaintedLook): Painted => MAKERS[look]()
 

@@ -4,7 +4,7 @@ import { note, noiseAt, play, soundTime } from '../core/sound'
 import { crabSky } from '../galaxy/crabSky'
 import { wisps } from '../galaxy/pulsar'
 import type { Crosser } from '../galaxy/crosser'
-import { glintback } from '../galaxy/glintback'
+import { flumbrella } from '../galaxy/flumbrella'
 import { WarpShip } from '../galaxy/warpShip'
 import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
@@ -61,7 +61,7 @@ export class LighthouseStage {
   private isDancing = false
   private time = 0
 
-  constructor(private readonly crosser: Crosser = glintback()) {
+  constructor(private readonly crosser: Crosser = flumbrella()) {
     this.helper = crosser.group
     this.helper.scale.setScalar(SIZE)
     // From the usual sky, only what shiny things reflect.
@@ -103,7 +103,7 @@ export class LighthouseStage {
     })
     placeOf(deck.door, TOP + 0.02, this.door.position)
     this.carts = deck.carts.map((spot) => ({ group: new Group(), spot }))
-    this.deckParts.add(...this.carts.map(({ group }) => group))
+    for (const { group } of this.carts) this.deckParts.add(group)
     this.reset()
   }
 
