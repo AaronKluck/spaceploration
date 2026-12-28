@@ -5705,12 +5705,6 @@
     "speed": 1.1,
     "pitch": 0.88
   },
-  "ship-drums-intro": {
-    "text": "Hear that? Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
   "ship-drums-steps": {
     "text": "Pull a planet onto the wheel. Turn it, until all its dots line up with circles. Then press Play!",
     "voice": "am_santa",
@@ -5821,6 +5815,282 @@
   },
   "ship-drums-hear": {
     "text": "Every planet has its own drum. Tap a planet to hear it, and then listen for it in the song!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-blind": {
+    "text": "Now you only hear the star, and I won’t tell you what fits. Count the circles first, and then press Play!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-flares": {
+    "text": "Whoosh, a flare! It hides a beat, so nobody can see how dark it gets there. Any planet could go there. Or none!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-stops": {
+    "text": "Now it gets tricky, captain. The band stops at the very first wrong beat!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-spot": {
+    "text": "Careful! One circle is a trick. It is only a dark spot on the star. So one circle stays empty!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-trappist1": {
+    "text": "We made it! This star is called TRAPPIST-1. It is tiny, but it has seven planets, and every one of them is about as big as Earth! Tap each thing to find out more.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-trappist1-all": {
+    "text": "You found out everything we showed you here! And nobody has ever seen these planets. People only saw their star get a little bit darker, again and again.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-star": {
+    "text": "This red star is tiny! It is only a little bit bigger than Jupiter. And it is much cooler than our Sun.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-dips": {
+    "text": "Every time a planet flies in front of this star, the star gets a tiny bit darker. That is how people found seven planets here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-b": {
+    "text": "This planet races around its star. A year there takes only a day and a half! You would have a birthday again before the cake is gone.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-c": {
+    "text": "A big space telescope felt how warm this planet is. By day it is nearly hot enough to boil water! But it has no thick air around it to keep it warm at night.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-d": {
+    "text": "This is one of the little ones. It is smaller than Earth, and it weighs less than half as much.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-e": {
+    "text": "This planet is just far enough from its star that it is not too hot, and not too cold. And it is almost as big as Earth!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-air": {
+    "text": "Scientists think that this planet could have air like ours, or maybe none at all. Nobody knows yet! They look at it again and again with a big space telescope to find out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-f": {
+    "text": "This planet is almost exactly as big as Earth, and almost exactly as heavy, too!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-g": {
+    "text": "While this planet goes around three times, the one before it goes around four times. All seven fit together like that, almost like the beats in a song!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-h": {
+    "text": "This is the planet farthest from its star. But even this one is much closer to its star than Mercury is to our Sun! So all seven are packed close together.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-cooker": {
+    "text": "Scientists think that a star like this one could warm up the planets close to it, deep inside. Some kitchen stoves work the same way! There might be melted rock down there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-shadow": {
+    "text": "Scientists think that the planets here pass in front of each other all the time. With a really big telescope, we might even see it from here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-flip": {
+    "text": "Scientists think that a planet like this could keep one side to its star for a very long time, and then slowly start to turn. They tried it out in a computer.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-riders": {
+    "text": "Scientists think that rocks could fly from planet to planet much faster here than near our Sun, because the planets are so close. If anything tiny lived on one, it might ride along. But nobody has found life there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-forest": {
+    "text": "Scientists think that plants near a red star might not be green. They could even live on a kind of light that our eyes can’t see!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-lights": {
+    "text": "Scientists think that there could be an ocean under the ice here, even though it is so far from its star. The planet stays warm inside! But nobody knows if anything swims in it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-bulge": {
+    "text": "Scientists think that the planets here could tug on each other as they fly past, like our Moon tugs on our sea. This one might feel it the most!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-airsnow": {
+    "text": "Scientists think that some of the air on planets like this one could freeze. The whole planet might be covered with frozen air!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-paint": {
+    "text": "Seven planets! That took a lot of paint, captain. I still have some on my nose! Tap a planet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-cooker": {
+    "text": "This star is a giant magnet, and it spins and spins. That cooks the planet from the inside, like a pot on the stove! Look, the rock down there is melting!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-shadow": {
+    "text": "Whoosh! The planet next door races past, right in front of the sun. Its shadow runs over the ground, faster than a jet! And a few days later, whoosh, here it comes again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-flip": {
+    "text": "One side is all desert, and the other side is all ice. They stay like that for years and years. And then, flop! The planet turns around. The ice melts, the desert freezes, and everybody has to unpack the other socks!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-riders": {
+    "text": "When a big rock crashes here, little rocks fly off and land on the next planet. And tiny living things ride along! So the same critters live on all my planets. Hold on tight!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-forest": {
+    "text": "That dark ring is a forest! Its leaves drink every bit of light, even the kind that you can’t see. So they are black, and very, very shiny.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-lights": {
+    "text": "This planet has a roof of ice, and a deep, dark ocean under it. See the lights? Something down there is glowing, and it swims in giant swirls. I think they are playing tag!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-bulge": {
+    "text": "Here comes the planet next door! It pulls so hard that the whole ocean climbs up into a mountain. And the mountain runs all the way around the planet after it. Surf’s up, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-airsnow": {
+    "text": "It is so cold here that the air freezes, and falls down as snow! On the warm side it turns back into air, and blows around again. So a snowball here is made of nothing but frozen wind!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-planets": {
+    "text": "Those are all seven, captain! Now let’s visit the one with the dark forest! Bring your dancing boots!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-hello": {
+    "text": "Here we are, in the dark forest! Look up, captain! See all those worlds in the sky? Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-all": {
+    "text": "That is my whole forest, captain! But the band has lost its beat! Every drummer follows its own planet. Quick, let’s find out who passes the sun, and when!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "trappist1-sky": {
+    "text": "These planets are really close together. So if you stood on one of them, the next one would sometimes look bigger in the sky than our Moon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-sky": {
+    "text": "So there are six whole worlds in my sky! Can you count them all? And when one of them flies in front of the sun, it gets dark, and everybody starts to drum!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "trappist1-dish": {
+    "text": "On Earth, young sunflowers turn their heads to follow the Sun, from morning until evening. At night they turn back again, and wait for the next morning.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-dish": {
+    "text": "But here the sun never moves! So my dishleaves all look the same way, for ever and ever. When a shadow comes, they fold up. And when the sun is back, plop, plop, plop, they open again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "trappist1-band": {
+    "text": "People turned these seven planets into real music! Every time a planet goes around, it plays a note. And when one passes the next one, there is a drum.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-band": {
+    "text": "And here is my band! The drumbler drums on its own head. The boomsack goes boom. The clapperling claps with three heads. And the chimeling goes ting! Every one of them plays for its own planet.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-puzzle": {
+    "text": "Let’s fly out a bit, captain! From here we can see all of them. Every time a planet flies in front of the sun, it gets dark, and its drummer plays. But who plays when?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "drums-trappist1-1": {
+    "text": "You found out which planets fly past, and when!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "drums-trappist1-2": {
+    "text": "That is really how people found these seven planets. They watched the star, and it got a tiny bit darker, again and again, like a beat!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-gift": {
+    "text": "And here is a jar of starlight for you, captain! A red one! Shake it, and it goes boom chicka boom!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88

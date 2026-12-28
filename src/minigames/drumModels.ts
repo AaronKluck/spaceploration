@@ -120,7 +120,7 @@ export class Slices {
   blink = 0
   private readonly looks: { color: Color; see: number }[]
 
-  constructor(private readonly dark: number[]) {
+  constructor(private readonly dark: (number | undefined)[]) {
     const wide = (Math.PI * 2) / BEATS
     this.flashes = dark.map(() => 0)
     this.looks = dark.map((n) => ({ color: new Color(n ? '#0d0524' : '#b3602c'), see: n ? 0.85 : 0.78 }))
@@ -142,7 +142,7 @@ export class Slices {
     this.slices.forEach(({ material }, i) => {
       const flash = (this.flashes[i] = Math.max(0, this.flashes[i] - dt * 2.6))
       material.color.copy(this.looks[i].color).lerp(FLASH, flash * 0.55)
-      if (!this.dark[i]) material.color.lerp(BLINK, this.blink)
+      if (this.dark[i] === 0) material.color.lerp(BLINK, this.blink)
       material.opacity = MathUtils.lerp(this.looks[i].see, 0.85, flash * 0.6)
     })
   }
@@ -168,6 +168,8 @@ export class Hole {
   blink = 0
   private drum?: Drum
   private isMissing = false
+  /** It turned out to be only a spot on the star. */
+  isSpot = false
 
   constructor(beat: number, step: number) {
     this.ring = new Mesh(once('drum-hole', () => new TorusGeometry(0.2, 0.035, 10, 32)), once('drum-hole-rim', () => flat('#d8ccff')))
@@ -191,6 +193,7 @@ export class Hole {
   }
 
   update(dt: number): void {
+    this.ring.visible = !this.isSpot
     this.ring.material = this.isMissing
       ? once('drum-hole-missing', () => flat('#ff4b5c'))
       : this.blink > 0.35
@@ -199,7 +202,7 @@ export class Hole {
     this.bump = Math.max(0, this.bump - dt * 3)
     this.size = MathUtils.damp(this.size, this.drum ? 0.19 : 0, 14, dt)
     this.fill.scale.setScalar(Math.max(0.001, this.size))
-    this.group.scale.setScalar(1 + Math.max(Math.sin(this.bump * Math.PI) * 0.5, this.blink * 0.75))
+    this.group.scale.setScalar(1 + Math.max(Math.sin(this.bump * Math.PI) * 0.5, this.blink * 0.75) - (this.isSpot ? 0.35 : 0))
   }
 }
 

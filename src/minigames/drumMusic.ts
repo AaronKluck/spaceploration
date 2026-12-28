@@ -41,6 +41,12 @@ const SOUNDS: Record<Drum, (at: number, loud: number) => void> = { e: ting, f: c
 
 export const hit = (drum: Drum, at: number, loud: number): void => SOUNDS[drum](at, loud)
 
+/** The star gets darker, or it has a flare and nobody can see. This says how many circles there are, and not whose. */
+export function starSound(circles: number | undefined, at: number, loud: number): void {
+  if (circles === undefined) return noiseAt(at, 500, 2200, 0.3, 'bandpass', 0.9 * loud)
+  if (circles) note(at, circles > 1 ? 330 : 247, circles > 1 ? 300 : 225, 0.12 + circles * 0.05, 'triangle', (0.25 + circles * 0.13) * loud)
+}
+
 export const bonk = (at: number): void => {
   note(at, 190, 120, 0.2, 'sawtooth', 0.2)
   note(at, 203, 128, 0.2, 'square', 0.12)

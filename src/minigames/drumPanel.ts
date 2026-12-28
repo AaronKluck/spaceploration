@@ -1,4 +1,6 @@
+import type { Stop } from '../content/stops'
 import { el, icon } from '../core/dom'
+import { go } from '../core/router'
 import { marks } from './marks'
 
 const PLANET = '<circle cx="12" cy="12" r="6.500"/><path d="M2 15c4 3.500 16 .5 20-6" fill="none" stroke-width="2.400"/>'
@@ -13,10 +15,10 @@ export class DrumPanel {
   private readonly start: HTMLButtonElement
   private readonly tools: HTMLElement
 
-  constructor(leave: () => void, start: () => void) {
+  constructor(stop: Pick<Stop, 'id'>, start: () => void) {
     this.start = el('button', { class: 'go big drum-start', onclick: start }, 'Play!')
     this.tools = el('div', { class: 'drum-tools' }, el('div', { class: 'drum-counts' }, this.songs, this.on, this.tries), this.start)
-    this.ui = el('div', { class: 'screen drums' }, el('button', { class: 'round top-left', label: 'Back', onclick: leave }, icon('back')), this.tools)
+    this.ui = el('div', { class: 'screen drums' }, el('div', { class: 'pretend' }), el('button', { class: 'round top-left', label: 'Back to the forest', onclick: () => go({ name: 'imagined', id: stop.id }) }, icon('back')), this.tools)
   }
 
   showSongs(done: number, total: number): void {

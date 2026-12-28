@@ -2,7 +2,7 @@
 
 Where the game could go once he has the warp drive from the alien ruins.
 
-The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri and 55 Cancri are built, and he has not tried them yet.
+The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri, TRAPPIST-1 and 55 Cancri are built, and he has not tried them yet.
 
 ## Decided and open
 
@@ -102,12 +102,33 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 
 ### 2. TRAPPIST-1
 
-- **We know:** [seven planets](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/), all about as big as Earth, and all closer to their star than Mercury is to the Sun. A year on the nearest takes 1.5 days, and on the farthest 19 (Exoplanet Archive). Their years [fit together like beats in music](https://arxiv.org/abs/1703.04166). From one planet, the next could look [bigger than our Moon](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/).
-- **Scientists think:** one side always faces the star. The [inner planets](https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/) have little or no air.
-- **Nobody knows:** if planet e has air. After four looks, [both answers are equally likely](https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/), and Webb is looking 15 more times. **This could change soon.**
-- **Wow:** six other worlds hanging in the sky, some bigger than the Moon.
-- **To visit:** three planets, the way he visits moons now: b (hot), e (in the middle) and h (cold).
-- **Puzzle: planet drums.** People found these planets because the star gets a tiny bit darker each time one passes in front. He sees and hears the dips as drum beats: one planet every 2 beats, another every 3. From the mixed-up rhythm he works out which planets are playing.
+**Built.** Checked again on 2026-12-28. All its texts and sources are in `src/content/trappist1.ts`.
+
+- **We know:** [seven planets](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/), all about as big as Earth, and all closer to their star than Mercury is to the Sun. The star is [only a little bigger than Jupiter](https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-webb-revealing-about-the-trappist-1-system/). A year on the nearest planet takes 1.5 days, and on the farthest 19 ([Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1)). Their years [fit together like beats in music](https://arxiv.org/abs/1703.04166), and people [made music out of them](https://www.system-sounds.com/trappist-sounds/). From one planet, the next would sometimes look [bigger than our Moon](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/). Planets b and c have [no thick air](https://arxiv.org/abs/2509.02128).
+- **Nobody knows:** if planet e has air. After four looks, [both answers fit](https://arxiv.org/abs/2509.05407), and Webb is looking 15 more times. **This could change soon.** The line that says so is the fact `trappist1-air`.
+- **What he taps:** the star (two facts) and all seven planets (one fact each, two on e). Seven are a lot, so there is little to hear at each one.
+- **To visit:** the dark forest on planet e, in the ring between day and night. Six other worlds hang in its sky. Black leaves like dishes all look at the red sun. When a world passes in front of it, it gets dark, the leaves fold up, and the animals drum.
+- **The painted planets:** one wonder each, and two on e:
+
+| Planet | What the ship says | Where the idea comes from |
+|---|---|---|
+| b | The star is a magnet and cooks it from the inside, like a stove | [Induction heating](https://arxiv.org/abs/1710.08761) could melt rock deep inside the inner planets |
+| c | The shadow of the planet next door races over the ground | The planets [pass in front of each other](https://arxiv.org/abs/1711.05739) more than once a day |
+| d | Day and night trade places | A planet that is locked to its star [could start to turn now and then](https://arxiv.org/abs/2303.14546) |
+| e | Rocks fly to the next planet, with tiny riders | [Life could travel on rocks](https://arxiv.org/abs/1704.01411) much more easily here than near our Sun |
+| | A black forest | Plants near red stars [might not be green](https://www.nasa.gov/news-release/nasa-nasa-predicts-non-green-plants-on-other-planets/). That page does not say black. The black is ours |
+| f | Lights swim under the ice | There [could be an ocean](https://arxiv.org/abs/2605.26694) under its ice |
+| g | A mountain of water follows the planet next door | The planets [could tug on each other](https://arxiv.org/abs/1809.08166), and g would feel it the most. A [later study](https://arxiv.org/abs/1903.04501) says the star's own tug is stronger |
+| h | It snows air | Some of its air [could freeze](https://arxiv.org/abs/1707.06927) and cover the whole planet |
+
+- **The planet band:** four made-up animals, and each one drums for its own planet. The **drumbler** (g, bongos) mixes a sea urchin, a cicada's drum skin, a brittle star and an axolotl's gills. The **boomsack** (h, boom) mixes a worm snail's corkscrew shell, a grouse's air sacks, a sea anemone and a sea slug. The **clapperling** (f, clap) mixes a starfish, a sea urchin's pincers, a tree frog's toes and an octopus's suckers. Its first version clapped with shells and looked like clams. The **chimeling** (e, ting) is a living arch: an inchworm, a sea slug's horns, a glass sponge and a gecko's toes.
+- **Puzzle: planet drums.** People found these planets because the star gets a tiny bit darker each time one passes in front. He sees and hears the dips as drum beats, and works out who passes when. The rules and numbers are in [DESIGN.md](DESIGN.md#mini-games).
+- **Careful:**
+  - The star and the worlds in the sky are drawn about six times as big as they would look. At their real size, a world there would be as small as our Moon is for us.
+  - From planet e, only b, c and d pass in front of the star. The puzzle's planets are e, f, g and h, because their years fit 2, 3, 4 and 6 beats. That is why the ship flies out first.
+  - Never say that one side *always* faces the star. Most scientists think so, but nobody has proven it.
+  - Do not say that any of these planets has water, air or life, or that b and c are covered in lava.
+  - No real picture shows more than a few dots of light. Every nice picture of these planets is a drawing.
 
 ### 3. 55 Cancri
 
@@ -247,7 +268,7 @@ The stops and the rules at the top are decided. Everything else here is a propos
 |---|---|
 | Ruins | A session of its own. He earns the warp drive |
 | 1. Alpha Centauri | Flare shelter. Built |
-| 2. TRAPPIST-1 | Planet drums |
+| 2. TRAPPIST-1 | Planet drums. Built |
 | 3. 55 Cancri | The floor is lava. Built |
 | 4. Kepler-16 | Two shadows |
 | 5. Betelgeuse | Star furnace |
@@ -283,7 +304,7 @@ Direction is for a map seen from above, with our Sun in the middle: 0° points a
 | Flare shelter | How odd shapes fit together | None. The first one where he builds a whole thing out of pieces. **Built** | Packing puzzles |
 | Star mobile | Heavy and light, near and far | None | Seesaws and hanging mobiles |
 | Flare ferry | What to carry first, and who can't be left alone together | Rover route: he plans steps there too, but about places | River-crossing riddles |
-| Planet drums | Patterns in numbers, by ear and eye | Be a detective: that one is about lines and places | Mastermind |
+| Planet drums | Patterns in numbers, by ear and eye | Be a detective: that one is about lines and places. **Built** | Mastermind |
 | The floor is lava | A way that never crosses itself | Rover route: there the ground stays, and he plans moves blind. **Built** | One-line puzzles, melting-ice games |
 | Two shadows | Shapes in 3D | Flare shelter: he builds there too, but flat | Shadow puzzles, building blocks |
 | Star furnace | Keeping space free while pieces join | Diamond wheel: things slide there too, but never join | 2048 and Threes |
@@ -297,7 +318,7 @@ What each star could add:
 | Flare shelter | Fit the pieces | He turns them, and one is too many | He also flips them over |
 | Star mobile | One bar | A bar that hangs from another bar | Things he has to weigh first |
 | Flare ferry | Three passengers | Bigger ones that need two seats | A guard who keeps the peace |
-| Planet drums | Two planets | Three, and beats that fall together | One planet starts late |
+| Planet drums | One planet, then two | Three, and flares that hide some beats | A circle that is only a spot on the star, and four planets |
 | The floor is lava | Single stones | Stones that hold twice | Jets that push him one stone on |
 | Two shadows | Few blocks, simple pictures | Fewer blocks than he would like | One sun moves, so three pictures |
 | Star furnace | Make carbon | Make silicon, with iron in the way | Make iron at the right place, then boom |
@@ -307,7 +328,7 @@ What each star could add:
 **Risks:**
 
 - **Star furnace is the riskiest for "random clicking must fail".** Swiping at random gets surprisingly far in games like it. It needs a move limit, and the pretend players have to prove it.
-- **Planet drums** must work without sound too, so every beat is also a dot on a line. It is the most like schoolwork (it is really counting in twos and threes), so it needs the most fun around it.
+- **Planet drums** works without sound too, because every beat is also a circle on the wheel. It is the most like schoolwork (it is really counting in twos and threes), so it has animals that drum, and a party after every song.
 - **Echo helpers** is the hardest to explain to a child who doesn't read. Try it on him early.
 - **Two shadows** needs fingers on 3D blocks on a tablet. Try that first.
 

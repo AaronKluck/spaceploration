@@ -6,8 +6,10 @@ import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { BEATS, DRUMS, drumsAt, EVERY, firstFor, type Drum, type State } from './drumBoard'
+import { DrumBand } from './drumBand'
 import type { Song } from './drumDeal'
-import { angleOf, COLOR, Crosses, DrumModel, hand, Hole, passer, plate, RIM, RING, Slices, spotAt, Timer } from './drumModels'
+import { angleOf, COLOR, DrumModel, hand, passer, plate, RIM, RING, spotAt, Timer } from './drumModels'
+import { DrumRim } from './drumRim'
 
 /** His finger may be this far outside the rim and still be on the wheel. */
 const REACH = RIM + 0.75
@@ -32,9 +34,6 @@ const TALL: Layout = {
   wheel: new Vector3(0, 1.6, 0),
   slot: (i, count) => new Vector3((i - (count - 1) / 2) * 2.45, -4.9, 0),
 }
-
-/** What the ship talks about: every circle, the spots with two, or the ones without any. */
-export type Part = 'circles' | 'twice' | 'none'
 
 /** What a finger found. */
 export interface Touch {
@@ -61,13 +60,12 @@ export class DrumStage {
   private readonly fire: MeshBasicMaterial
   private readonly hand = hand()
   private readonly passers = [passer(), passer(), passer()]
-  private readonly crosses = new Crosses()
   private readonly models: Record<Drum, DrumModel>
   private readonly plates = DRUMS.map(plate)
   private readonly timer = new Timer()
-  private slices?: Slices
-  private readonly rim = new Group()
-  private holes: Hole[][] = []
+  /** The marks of this song on the wheel. */
+  rim!: DrumRim
+  private readonly band = new DrumBand()
   private song!: Song
   private state: State = {}
   private held?: Held
@@ -76,8 +74,6 @@ export class DrumStage {
   private shakes: Partial<Record<Drum, number>> = {}
   /** How long the planets still dance. */
   private party = 0
-  private part?: Part
-  private blinking = 0
   private readonly spot = new Vector3()
 
   constructor() {
@@ -87,68 +83,21 @@ export class DrumStage {
     this.fire = ball.material = ball.material.clone()
     this.star.scale.setScalar(1.02)
     this.models = Object.fromEntries(DRUMS.map((drum) => [drum, new DrumModel(drum)])) as Record<Drum, DrumModel>
-    this.wheel.add(this.star, this.hand, this.rim, this.crosses.group, ...this.passers)
-    this.scene.add(this.wheel, this.puffs.mesh, this.timer.ring, ...this.plates, ...DRUMS.map((drum) => this.models[drum].group))
+    this.wheel.add(this.star, this.hand, ...this.passers)
+    this.scene.add(this.wheel, this.puffs.mesh, this.timer.ring, this.band.group, ...this.plates, ...DRUMS.map((drum) => this.models[drum].group))
   }
 
   lay(song: Song, state: State): void {
     this.song = song
-    this.slices?.dispose()
-    this.slices?.group.removeFromParent()
-    this.slices = new Slices(song.dark)
-    this.wheel.add(this.slices.group)
-    this.rim.clear()
-    this.holes = song.dark.map((dark, beat) => Array.from({ length: dark }, (_, i) => new Hole(beat, i)))
-    this.rim.add(...this.holes.flat().map(({ group }) => group))
-    this.blinkAt()
+    this.rim?.dispose()
+    this.rim = new DrumRim(song)
+    this.wheel.add(this.rim.group)
     this.isLaid = false
     this.show(state)
   }
 
   show(state: State): void {
     this.state = state
-  }
-
-  /** Fills the holes on these beats, and marks what is wrong there. */
-  judge(beats: Set<number>, last?: Drum): void {
-    const wrong: Vector3[] = []
-    this.holes.forEach((holes, beat) => {
-      const here = beats.has(beat) ? drumsAt(this.state, beat) : []
-      holes.forEach((hole, i) => hole.show(here[i], beats.has(beat) && !here[i]))
-    })
-    for (const beat of beats) {
-      const here = drumsAt(this.state, beat)
-      // The one he moved last is the one in the way.
-      const tooMany = [...here].sort((a, b) => Number(a === last) - Number(b === last)).slice(this.song.dark[beat])
-      wrong.push(...tooMany.map((drum) => spotAt(angleOf(beat), RING[drum])))
-    }
-    this.crosses.show(wrong)
-  }
-
-  /** The same, without red holes: he is still trying things out. */
-  preview(last?: Drum): void {
-    this.judge(new Set(this.song.dark.keys()), last)
-    this.holes.forEach((holes, beat) => {
-      const here = drumsAt(this.state, beat)
-      holes.forEach((hole, i) => hole.show(here[i]))
-    })
-  }
-
-  clearMarks(): void {
-    this.judge(new Set())
-  }
-
-  /** This part of the wheel blinks, until something else does. */
-  blinkAt(part?: Part): void {
-    this.part = part
-    this.blinking = 0
-  }
-
-  private blink(dt: number): void {
-    this.blinking += dt
-    const now = calm.matches ? 0.7 : (1 - Math.cos(this.blinking * 5)) / 2
-    this.slices!.blink = this.part === 'none' ? now : 0
-    for (const holes of this.holes) for (const hole of holes) hole.blink = this.part === 'circles' || (this.part === 'twice' && holes.length > 1) ? now : 0
   }
 
   // ---------- Touching ----------
@@ -205,8 +154,13 @@ export class DrumStage {
 
   /** The hand is on this beat. */
   beat(beat: number): void {
-    this.slices?.flash(beat)
+    this.rim.flash(beat)
     for (const drum of drumsAt(this.state, beat)) this.models[drum].bump(Math.floor(beat / EVERY[drum]))
+  }
+
+  /** The drummer of this planet plays, if its planet is on the wheel. */
+  drum(drum: Drum): void {
+    this.band.hit(drum)
   }
 
   /** This planet plays all by itself. */
@@ -218,10 +172,6 @@ export class DrumStage {
   playing(drum?: Drum, seconds = 0): void {
     this.timer.start(drum, seconds)
     if (drum) this.timer.ring.position.copy(this.slot(this.song.tray.indexOf(drum)))
-  }
-
-  jump(beat: number): void {
-    for (const hole of this.holes[beat]) hole.jump()
   }
 
   /** Sparks on the rim, in the color of the planets that play there. */
@@ -239,31 +189,45 @@ export class DrumStage {
     const layout = this.camera.aspect < 1 ? TALL : WIDE
     if (layout !== this.layout) this.isLaid = false
     this.layout = layout
-    const far = distanceFor(this.camera, ...layout.fit)
-    // A long phone has room left over. Everything moves down a bit there, away from the speech bubble.
-    const spare = 2 * far * Math.tan(MathUtils.degToRad(this.camera.fov / 2)) - layout.fit[1]
-    this.camera.position.set(0, layout === TALL ? Math.min(1.3, spare * 0.22) : 0, far)
+    this.frame(layout)
     this.wheel.position.copy(layout.wheel)
     this.party = Math.max(0, this.party - dt)
     this.hand.rotation.z = -angleOf(now)
     this.darken(now)
     this.star.rotation.y += dt * 0.15
-    this.blink(dt)
+    this.rim.update(dt)
     this.timer.update(dt)
-    this.slices?.update(dt)
-    for (const hole of this.holes.flat()) hole.update(dt)
+    this.band.update(dt, (drum) => this.plateOf(drum))
     DRUMS.forEach((drum) => this.move(drum, dt, now))
     this.isLaid = true
     this.puffs.update(dt)
   }
 
-  /** The planets cross the star, and it gets darker. */
+  /** Two or three circles on one beat need more room around the wheel. */
+  private frame(layout: Layout): void {
+    const more = this.rim.most - 1
+    const [wide, high] = [layout.fit[0] + more * 0.7, layout.fit[1] + more * 0.9]
+    const far = distanceFor(this.camera, wide, high)
+    // A long phone has room left over. Everything moves down a bit there, away from the speech bubble.
+    const spare = 2 * far * Math.tan(MathUtils.degToRad(this.camera.fov / 2)) - high
+    this.camera.position.set(0, layout === TALL ? Math.min(1.3, spare * 0.22) : more * 0.3, far)
+  }
+
+  /** The empty plate of a planet that is on the wheel. */
+  private plateOf(drum: Drum): Vector3 | undefined {
+    const i = this.song.tray.indexOf(drum)
+    const isAway = this.held?.drum === drum ? this.held.isOnWheel : this.state[drum] !== undefined
+    return i >= 0 && isAway ? this.slot(i) : undefined
+  }
+
+  /** The planets cross the star, and it gets darker. In a flare, it gets brighter. */
   private darken(now: number): void {
     const near = Math.round(now)
     const off = now - near
-    const dark = this.song.dark[((near % BEATS) + BEATS) % BEATS]
-    const shade = dark * MathUtils.smoothstep(0.5 - Math.abs(off), 0, 0.35)
-    this.fire.color.copy(FULL).multiplyScalar(1 - shade * 0.32)
+    const circles = this.song.seen[((near % BEATS) + BEATS) % BEATS]
+    const dark = circles ?? 0
+    const middle = MathUtils.smoothstep(0.5 - Math.abs(off), 0, 0.35)
+    this.fire.color.copy(FULL).multiplyScalar(1 - (circles ?? -2.5) * middle * 0.32)
     this.passers.forEach((one, i) => {
       one.visible = i < dark
       one.scale.setScalar(i ? 0.2 : 0.26)

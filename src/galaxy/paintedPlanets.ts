@@ -6,6 +6,8 @@ import { halo } from '../world/planets'
 import { caught, lava, mushballs } from './cancriPlanets'
 import { floater } from './floater'
 import { tail } from './tail'
+import { airsnow, bulge, lights } from './trappistIces'
+import { cooker, flip, forest, shadow } from './trappistRocks'
 
 /** A planet of radius 1, the way it could look. Its +x side always faces its star. */
 export interface Painted {
@@ -15,7 +17,7 @@ export interface Painted {
 }
 
 /** Each is made the first time he imagines it. The ideas behind them are in the stop's own file. */
-const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball, lava, caught, mushballs }
+const MAKERS: Record<PaintedLook, () => Painted> = { balloons, magnet, eyeball, lava, caught, mushballs, cooker, shadow, flip, forest, lights, bulge, airsnow }
 
 export const paintedPlanet = (look: PaintedLook): Painted => MAKERS[look]()
 

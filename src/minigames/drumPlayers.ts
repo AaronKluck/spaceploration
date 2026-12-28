@@ -1,6 +1,7 @@
 /** Pretend players for the planet drums. They only see what he sees. */
-import { drumsIn, EVERY, fits, isWon, placed, type State } from './drumBoard'
-import type { Song } from './drumDeal'
+import { drumsIn, EVERY, isWon, placed, type State } from './drumBoard'
+import { ways, type Song } from './drumDeal'
+import { fewest, openings } from './drumThinking'
 
 type Random = () => number
 export type Player = (song: Song, random: Random) => State
@@ -18,18 +19,26 @@ export const guesser: Player = (song, random) => {
   return state
 }
 
-/** Turns one planet after the other until it fits, and never thinks about the next one. */
-export const fitter: Player = (song, random) => {
+/** Goes on with one of these until the wheel is full. If nothing fits any more, it only guesses. */
+const steps = (choices: typeof openings): Player => (song, random) => {
   let state: State = {}
   while (drumsIn(state).length < count(song)) {
-    const free = song.tray.filter((drum) => state[drum] === undefined)
-    const good = free.flatMap((drum) => Array.from({ length: EVERY[drum] }, (_, first) => ({ drum, first }))).filter(({ drum, first }) => fits(song.dark, state, drum, first))
-    if (!good.length) return guesser(song, random)
-    const { drum, first } = pick(good, random)
+    const next = choices(song, state).flatMap(({ drum, firsts }) => firsts.map((first) => ({ drum, first })))
+    if (!next.length) return guesser(song, random)
+    const { drum, first } = pick(next, random)
     state = placed(state, drum, first)
   }
   return state
 }
+
+/** Turns one planet after the other until it fits, and never thinks about the next one. */
+export const fitter = steps(openings)
+
+/** Starts with the planet that has the fewest places left. */
+export const careful = steps(fewest)
+
+/** Knows every way that goes with what it sees, and there is only one. */
+export const thinker: Player = (song) => ways(song)[0]
 
 /** Plays one song until it is right, or until the tries are gone. */
 export function wins(song: Song, player: Player, tries: number, random: Random): boolean {

@@ -113,4 +113,23 @@
     transform: scale(0.66);
     transform-origin: bottom right;
   }
+
+  /* Smaller, so that they never cover the wheel. */
+  .song-count,
+  .drums-on,
+  .drum-tries {
+    gap: 5px;
+    padding: 7px 11px 9px;
+  }
+
+  .song-count i {
+    width: 15px;
+    height: 15px;
+  }
+
+  .drums-on svg,
+  .drum-tries svg {
+    width: 23px;
+    height: 23px;
+  }
 }
