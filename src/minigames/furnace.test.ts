@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest'
-import type { Core } from '../content/stops'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { stops, type Core, type FurnaceRules } from '../content/stops'
 import { dice } from './dice'
-import { after, isWon, startOf, type Board, type Move, type State } from './furnaceBoard'
+import { after, isWon, movesFrom, startOf, type Board, type Move, type State } from './furnaceBoard'
 import { deal, read, written } from './furnaceDeal'
-import { careful, chance, guesser, looker } from './furnacePlayers'
+import { careful, chance, guesser, looker, type Player } from './furnacePlayers'
 import { FurnaceMind } from './furnaceThinking'
 
 const star = (text: string, goal: number, burps = 0): Board => read({ lanes: 0, deep: 3, stuff: [], goal, burps, spare: 0 }, text)
@@ -62,5 +62,65 @@ describe('an easy star', () => {
 
   it('has a way that works', () => {
     for (const board of boards) expect(isWon(board, go(board, ...new FurnaceMind(board).way(startOf(board)))!)).toBe(true)
+  })
+})
+
+const { levels } = stops.betelgeuse.imagined.puzzle as FurnaceRules
+const LEVELS = levels.flatMap((cores, star) => cores.map((rules, i) => ({ star: star + 1, number: i + 1, rules })))
+const DEALS = 8
+
+/** Every test uses the same boards. */
+const dealt = new Map<Core, Board[]>()
+beforeAll(() => {
+  const random = dice(11)
+  for (const { rules } of LEVELS) dealt.set(rules, rules.made?.map((text) => read(rules, text)) ?? Array.from({ length: DEALS }, () => deal(rules, random)))
+}, 60_000)
+
+const rate = (rules: Core, player: Player): number => dealt.get(rules)!.reduce((sum, board) => sum + chance(board, player), 0) / dealt.get(rules)!.length
+const run = (cores: Core[], player: Player): number => cores.reduce((all, rules) => all * rate(rules, player), 1)
+
+describe.each(LEVELS)('level $number for star $star', ({ star, rules }) => {
+  it('is always won by thinking it through, and hardly ever by moving things anywhere', () => {
+    expect(rate(rules, careful(looker))).toBeCloseTo(1)
+    // The hand shows how to do the very first one.
+    if (!rules.covered) expect(rate(rules, guesser)).toBeLessThan(star === 1 ? 0.2 : 0.12)
+  }, 30_000)
+
+  it('is dealt fairly', () => {
+    const all = [...rules.stuff, ...Array<number>(rules.lumps ?? 0).fill(6)].sort()
+    for (const board of dealt.get(rules)!) {
+      expect(board.lanes.flat().sort()).toEqual(all)
+      expect([board.lanes.length, board.goal, board.burps]).toEqual([rules.lanes, rules.goal, rules.burps ?? 0])
+      expect(Math.max(...board.lanes.map((lane) => lane.length))).toBeLessThanOrEqual(rules.deep)
+    }
+  })
+})
+
+describe('a whole run', () => {
+  it('is never won by moving things anywhere', () => {
+    for (const cores of levels) expect(run(cores, guesser)).toBeLessThan(0.01)
+  }, 30_000)
+
+  it('gets harder for somebody who looks one step ahead', () => {
+    const [one, two, three] = levels.map((cores) => run(cores, looker))
+    expect(one).toBeGreaterThan(0.4)
+    expect(two).toBeLessThan(0.05)
+    expect(three).toBeLessThan(0.001)
+  }, 30_000)
+
+  it('has more levels for more stars, and every star brings something new', () => {
+    expect(levels.map((cores) => cores.length)).toEqual([3, 5, 7])
+    expect(levels[0].some(({ lumps, burps }) => lumps || burps)).toBe(false)
+    expect(levels[1].some(({ lumps }) => lumps) && !levels[1].some(({ burps }) => burps)).toBe(true)
+    expect(levels[2].some(({ burps }) => burps) && levels[2].at(-1)!.goal).toBe(6)
+  })
+
+  it('starts with one where he has to move something out of the way, and then the next move is a squeeze', () => {
+    for (const board of dealt.get(levels[0][0])!) {
+      const start = startOf(board)
+      expect(movesFrom(board, start).some((move) => after(board, start, move)!.made.length)).toBe(false)
+      const next = after(board, start, new FurnaceMind(board).best(start)!)!.state
+      expect(after(board, next, new FurnaceMind(board).best(next)!)!.made.length).toBeGreaterThan(0)
+    }
   })
 })

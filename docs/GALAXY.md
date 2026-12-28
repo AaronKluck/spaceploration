@@ -162,20 +162,18 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 
 ### 5. Betelgeuse
 
-Checked again on 2026-12-28. Being built: the puzzle has a demo, and the rest comes after the user has tried it.
+**Built.** Checked again on 2026-12-28. All its texts and sources are in `src/content/betelgeuse.ts`. It needs the jar from Kepler-16.
 
-- **We know:** a red star about [700 times as wide as the Sun](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/). In our solar system it would reach past Jupiter's orbit, and [more than 400 million Suns](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/) would fit inside. It is cooler than the Sun, and only about 10 million years old. In 2019 it [burped out a piece of itself](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/) that weighed several times as much as our Moon. That turned into dust, and the star got 60% darker for some months. It will explode one day. He can see it in the winter sky, in Orion.
-- **Scientists think:** a smaller star goes around it about every six years. In January 2026 Hubble's team reported [its wake](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/), and in July 2026 ESO showed [a picture of the star itself](https://www.eso.org/public/news/eso2611/), taken in December 2024. It weighs two to three times as much as the Sun, more than anybody expected. The team says there is "very little space left for doubt", but wants to see it once more, on the other side. So it is still "Scientists think". NASA calls it Siwarha, and ESO calls it Betelgeuse B.
-- **Nobody knows:** exactly when it will explode. NASA says in about 100,000 years. One team thinks that it is [much closer to its end](https://arxiv.org/abs/2306.00287), and others [disagree](https://arxiv.org/abs/2306.05600). Nobody knows exactly how far away it is, either: NASA says 650 in one place and 700 in another, and a [2020 study](https://arxiv.org/abs/2006.09837) says about 550. I found no newer number.
+- **We know:** a red star about [700 times as wide as the Sun](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/). [More than 400 million Suns](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/) would fit inside. It is only about 10 million years old. In 2019 it [burped out a piece of itself](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/) that weighed several times as much as our Moon. That turned into dust, and the star got 60% darker for some months. It will explode one day, and it is [too far away to hurt anybody](https://earthsky.org/brightest-stars/betelgeuse-will-explode-someday/). He can see it in the winter sky, in Orion.
+- **Scientists think:** a smaller star goes around it about every six years. In January 2026 Hubble's team reported [its wake](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/), and in July 2026 ESO showed [a picture of the star itself](https://www.eso.org/public/news/eso2611/), taken in December 2024. The team says there is "very little space left for doubt", but wants to see it once more, on the other side. So it is a `maybe`. If they see it again, it can become a `star`, and then something else has to carry the painted side.
+- **Nobody knows:** exactly when it will explode. NASA says in about 100,000 years. One team thinks that it is [much closer to its end](https://arxiv.org/abs/2306.00287), and others [disagree](https://arxiv.org/abs/2306.05600). Nobody knows exactly how far away it is, either: NASA says 650 in one place and 700 in another, and a [2020 study](https://arxiv.org/abs/2006.09837) says about 550. The game uses 650, and Heart says that nobody knows exactly.
+- **Careful with Jupiter:** NASA's page says the star would reach past Jupiter's orbit. That does not fit its own number: 700 times as wide as the Sun ends between Mars and Jupiter. Only its outer gas, [in radio light](https://www.eso.org/public/images/potw1726a/), reaches that far. So the game says that it would swallow Mercury to Mars, and that its gas reaches about as far as Jupiter.
 - **Real pictures:** [ALMA's](https://www.eso.org/public/images/potw1726a/) shows its lumpy surface, in radio light. ESO's picture of the small star is new, and nobody has asked the user about using it.
-- **Wow:** the biggest explosion of all is waiting inside it.
-- **To visit:** no planets are known there. He stops at an invented alien watching post.
-- **Puzzle: the star furnace.** Big stars really do squeeze [light stuff into heavier stuff](https://science.nasa.gov/universe/stars/): hydrogen into helium, then carbon, oxygen, silicon, and at last iron. Iron gives nothing back, so the star falls in and explodes.
-  - **How it works now:** he sees the star cut open, with four lanes from the middle to the edge. Only the outermost piece of a lane can move. Two of the same get squeezed into the next heavier one, until everything is one piece. Every move costs one flame, and a squeeze gives it back. With no flames left, the star falls in.
-  - **Why not like 2048:** in a simulation, swiping the whole board at random won 13 to 72% of the boards, even with a move limit. With lanes and flames, moving things at random wins about 0.4% of the runs for one star.
-  - **More stars:** lumps of iron get in the way with two. With three, there is one piece too many, and the star has to burp one out, as the real one did in 2019. He also makes iron, which gives no flame back.
-  - **Not true:** two of a kind always make the next one here. Real stars need more than two for some steps, and there are other kinds in between.
-- **Careful:** the real star has not exploded. The big bang happens in an alien machine that shows the future, and Heart says so.
+- **What the ship paints** (`src/galaxy/post.ts`): no planet is known there, so it paints the little star, with an invented watching post beside it. The big star [once ate another one](https://arxiv.org/abs/2005.04172). The post sips gas from it through a straw, as in [star lifting](https://arxiv.org/abs/2210.02338). It hangs on a sail that light holds up, as in [Robert Forward's patent](https://patents.google.com/patent/US5183225A/en).
+- **To visit: the watching post** (`src/galaxy/postWorld.ts`, `watchPost.ts`). Nobody is home, and there are only signs of them: three chairs, for somebody with two heads, somebody like a blob, and five little ones. The star fills the sky (`giantStar.ts`). It has the paths of our planets drawn on it, at their true distances for a star 764 times as wide as the Sun. The dots for the planets are much too big.
+- **The later-machine** shows the star explode, and then everything runs backward. Heart has said just before that the real star is still there.
+- **Twistles** (`src/galaxy/twistle.ts`) swim in the star. Two physicists wrote that [threads with beads on them](https://www.lehman.cuny.edu/news/2020/Intelligent-Life-in-Stars.php) could be alive in there.
+- **Puzzle: the star furnace.** See `DESIGN.md`. Big stars really do squeeze [light stuff into heavier stuff](https://science.nasa.gov/universe/stars/): hydrogen into helium, then carbon, oxygen, silicon, and at last iron. **Not true:** two of a kind always make the next one here. Real stars need more than two for some steps, and there are other kinds in between.
 
 ### 6. The Crab pulsar
 
@@ -281,13 +279,13 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | 2. TRAPPIST-1 | Planet drums. Built |
 | 3. 55 Cancri | The floor is lava. Built |
 | 4. Kepler-16 | Two shadows. Built |
-| 5. Betelgeuse | Star furnace |
+| 5. Betelgeuse | Star furnace. Built |
 | 6. Crab pulsar | The lighthouse |
 | 7. Sagittarius A* | Echo helpers |
 
 **What he wins (proposed):** a jar of that star's light. It is made up, looks different for every star, and stands on a shelf in the ship. The ship drinks some of it to jump to the next stars. It is the same small thing to build at every stop, and he can collect all seven.
 
-- **Always farther.** 4, 40, 41, 245, about 700, 6,500 and 27,000 light-years. The order teaches the distances by itself.
+- **Always farther.** 4, 40, 41, 245, 650, 6,500 and 27,000 light-years. The order teaches the distances by itself.
 - **From home, and for each jump.** All other distances in this document are from Earth. The jumps are our own calculation, from where each star is in the sky and how far away it is. The game works them out by itself (`src/galaxy/distance.ts`):
 
 | Stop | Light-years from home | This jump | Direction | Up or down |
@@ -296,11 +294,11 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | 2. TRAPPIST-1 | 40 | 42 | 70° | -57° |
 | 3. 55 Cancri | 41 | 77 | 197° | 38° |
 | 4. Kepler-16 | 245 | 250 | 83° | 17° |
-| 5. Betelgeuse | About 700 | 840 | 200° | -9° |
-| 6. Crab pulsar | 6,500 | 5,800 | 185° | -6° |
+| 5. Betelgeuse | 650 | 800 | 200° | -9° |
+| 6. Crab pulsar | 6,500 | 5,900 | 185° | -6° |
 | 7. Sagittarius A* | 27,000 | 33,000 | 0° | 0° |
 
-Direction is for a map seen from above, with our Sun in the middle: 0° points at the center of the galaxy, and it counts counterclockwise. If he goes to 55 Cancri before TRAPPIST-1, that first jump is 43, and Kepler-16 is then 240 away. Betelgeuse's distance is uncertain: at 550 light-years, the jump is only 700. The Crab is almost exactly the opposite way from Sagittarius A*, so the last jump goes back past our Sun.
+Direction is for a map seen from above, with our Sun in the middle: 0° points at the center of the galaxy, and it counts counterclockwise. If he goes to 55 Cancri before TRAPPIST-1, that first jump is 43, and Kepler-16 is then 240 away. Betelgeuse's distance is uncertain: at 550 light-years, the jump is only 700, and at 700 it is 850. The Crab is almost exactly the opposite way from Sagittarius A*, so the last jump goes back past our Sun.
 
 - **It splits once.** After Alpha Centauri he can go to TRAPPIST-1 or 55 Cancri first, and needs both for Kepler-16, as with Mars and Venus.
 - **Side trips open** as soon as he can jump that far. They are never needed.

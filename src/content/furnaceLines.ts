@@ -3,8 +3,8 @@ import { ship } from './galaxyLines'
 
 /** What the warp ship says while he squeezes a star. */
 export const FURNACE_LINES = {
-  intro: ship('furnace-intro', 'This is a star furnace! Stars squeeze light things into heavier ones. Can you squeeze everything into one piece?'),
-  steps: ship('furnace-steps', 'Take the outside piece of a lane, and drag it onto one that looks the same. Squish! They turn into something heavier!'),
+  steps: ship('furnace-steps', 'Only the outside one of each lane can move. Watch the hand! Take it off, and put it in another lane.'),
+  squish: ship('furnace-squish', 'Now two of the same are on the outside! Drag one onto the other. Squish! They turn into something heavier!'),
   heat: ship('furnace-heat', 'See the flames? Every move costs one. But a squeeze makes heat, so you get it right back!'),
   cross: ship('furnace-cross', 'Look out for the red cross! If you put it there, you will get stuck.'),
   lumps: ship('furnace-lumps', 'The gray lumps are iron. Nobody can squeeze iron! They are only in the way.'),
@@ -14,6 +14,7 @@ export const FURNACE_LINES = {
   cold: ship('furnace-cold', 'Brrr! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.'),
   another: ship('furnace-another', 'Poof again! This one is stubborn. Here is another star!'),
   hint: ship('furnace-hint', 'The yellow ring shows a good move!'),
+  boom: ship('furnace-boom', 'Iron all the way! Now watch out, captain. Three, two, one... kaboom!'),
   next: ship('furnace-next', 'Everything in one piece! Look how bright it is! Come along, there is another star!'),
 } satisfies Record<string, Line>
 

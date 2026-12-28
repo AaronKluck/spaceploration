@@ -1,5 +1,6 @@
 import type { PartKind } from '../builder/rules'
 import { alphaCentauri } from './alphaCentauri'
+import { betelgeuse } from './betelgeuse'
 import { cancri } from './cancri'
 import { kepler16 } from './kepler16'
 import type { Prize, Told } from './place'
@@ -10,7 +11,7 @@ import { trappist1 } from './trappist1'
  * read it and never ask which stop they are at.
  */
 
-export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16'
+export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16' | 'betelgeuse'
 
 /** Something real there: a star, a planet, or a planet that is only a maybe. */
 export interface Thing {
@@ -160,6 +161,8 @@ export interface Core {
   /** More heat than the best way takes, and the least heat that the best way has to take. */
   spare: number
   least?: number
+  /** Nothing can be squeezed before he has moved something out of the way. */
+  covered?: true
   /** Squeezing whatever he can always works, if he stays away from the red crosses. */
   gentle?: true
   /** How often someone may win who looks one step ahead, and who moves things anywhere, from 0 to 1. */
@@ -187,7 +190,7 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl'
+export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl' | 'post'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {
@@ -239,7 +242,7 @@ export interface Imagined {
   things: MadeUp[]
   /** The words on the button to the puzzle. */
   call: string
-  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules
+  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules | FurnaceRules
   /** What the ship says when it hands him the prize. */
   gift: string
   /**
@@ -267,7 +270,7 @@ export interface Stop {
   imagined: Imagined
 }
 
-export const stops = { alphaCentauri, trappist1, cancri, kepler16 } satisfies Record<StopId, Stop>
+export const stops = { alphaCentauri, trappist1, cancri, kepler16, betelgeuse } satisfies Record<StopId, Stop>
 
 /** Everything at a stop that is not made up: what is really there, and what scientists think about the made-up things. */
 export function factsAt({ things, imagined }: Stop): StarFact[] {

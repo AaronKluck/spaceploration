@@ -1,5 +1,5 @@
 import type { Core } from '../content/stops'
-import { IRON, type Board, type Piece } from './furnaceBoard'
+import { after, IRON, movesFrom, startOf, type Board, type Piece } from './furnaceBoard'
 import { careful, chance, guesser, looker } from './furnacePlayers'
 import { heatFor } from './furnaceThinking'
 
@@ -24,6 +24,8 @@ export function tryDeal(rules: Core, random: Random): Board | undefined {
   const least = heatFor(plain, MOST_HEAT)
   if (least === undefined || least < (rules.least ?? 0)) return undefined
   const board = { ...plain, heat: least + spare }
+  const start = startOf(board)
+  if (rules.covered && movesFrom(board, start).some((move) => after(board, start, move)!.made.length)) return undefined
   if (chance(board, guesser) > guess) return undefined
   if (rules.gentle) return chance(board, careful(looker)) > 0.999 ? board : undefined
   return chance(board, looker) <= luck ? board : undefined

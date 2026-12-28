@@ -26,6 +26,12 @@ export class FurnaceMind {
     return can
   }
 
+  /** The next move of a way that wastes no heat. */
+  best(state: State): Move | undefined {
+    for (let heat = 0; heat <= state.heat; heat++) if (this.canWin({ ...state, heat })) return this.way({ ...state, heat })[0]
+    return undefined
+  }
+
   /** One way to win from here. */
   way(state: State): Move[] {
     if (isWon(this.board, state)) return []

@@ -16,6 +16,9 @@ import { FurnaceMind } from './furnaceThinking'
 import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 
+/** Milliseconds until the ship says "one" before the last star explodes. */
+const COUNTDOWN = 2700
+
 /** After this many losses with the same star, a long run goes back one, and he gets another star. */
 const TRIES = 3
 
@@ -39,6 +42,8 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
   let over: number | 'out' | undefined
   const heard = new Set<Line>()
   const help = (): number => 3 - stars + losses
+  /** In the first star of all, a hand shows every move. */
+  const isLesson = (): boolean => stars === 1 && !done
   begin()
 
   function begin(): void {
@@ -61,8 +66,9 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
 
   /** Which piece to take, or where to put the one he has. */
   function showGood(): void {
-    const good = help() >= HELP.good ? mind.way(state)[0] : undefined
+    const good = isLesson() || help() >= HELP.good ? mind.best(state) : undefined
     if (!good) return
+    if (isLesson() && selected === undefined) stage.teach(good)
     if (selected === undefined) stage.hint(good.from)
     else if (selected === good.from && good.to !== 'out') stage.hint(good.to)
   }
@@ -109,7 +115,7 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
       if (isWon(board, state)) return win()
       ready()
       if (!movesFrom(board, state).length) return lose()
-      if (!result.made.length && to !== 'out') tell(FURNACE_LINES.heat)
+      if (!result.made.length && to !== 'out') tell(isLesson() ? FURNACE_LINES.squish : FURNACE_LINES.heat)
     })
   }
 
@@ -141,7 +147,7 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
       stage.glow(board.goal)
       play('fanfare')
     })
-    if (done === cores.length) return later(2400, celebrate)
+    if (done === cores.length) return stars === 3 ? later(1200, explode) : later(2400, celebrate)
     const cheer = cheerFor(done)
     later(700, () => say(cheer))
     later(900 + speakingTime(cheer.text), () => {
@@ -151,6 +157,13 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
       const news = newsFor(done)
       if (news) tell(news)
     })
+  }
+
+  /** The last star of all is full of iron, so it does what big stars do. */
+  function explode(): void {
+    panel.hideTools()
+    say(FURNACE_LINES.boom)
+    later(COUNTDOWN, () => stage.boom(celebrate))
   }
 
   function celebrate(): void {

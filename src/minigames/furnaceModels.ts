@@ -84,15 +84,18 @@ export function cutStar() {
       ${NOISE}
       void main() {
         float r = length(vAt);
-        vec2 way = vAt / max(r, 0.001);
-        // Betelgeuse is not quite round: big bubbles push out its edge.
-        float lump = noise(vec3(way * 1.7, time * 0.12)) * 0.34 + noise(vec3(way * 4.2, time * 0.2)) * 0.14;
-        float rim = edge - 0.42 + lump;
-        float boil = noise(vec3(vAt * 1.5 + way * -time * 0.25, time * 0.16)) * 0.6 + noise(vec3(vAt * 3.7, time * 0.3)) * 0.4;
-        float far = r / edge;
-        vec3 c = mix(vec3(1.0, 0.82, 0.42), vec3(0.98, 0.4, 0.09), smoothstep(0.08, 0.5, far + (boil - 0.5) * 0.24));
-        c = mix(c, vec3(0.74, 0.13, 0.04), smoothstep(0.45, 0.95, far + (boil - 0.5) * 0.3));
-        c = mix(c, vec3(1.0, 0.97, 0.85), smoothstep(0.62, 0.3, r + (boil - 0.5) * 0.3));
+        // A ball: what is near its edge turns away from us, so it is darker and squeezed together.
+        vec2 q = vAt / edge;
+        float deep = sqrt(max(0.0, 1.0 - dot(q, q)));
+        float spin = time * 0.05;
+        vec3 on = vec3(q.x * cos(spin) - deep * sin(spin), q.y, q.x * sin(spin) + deep * cos(spin));
+        float boil = noise(on * 4.2 + time * 0.05) * 0.5 + noise(on * 10.0 - time * 0.09) * 0.32 + noise(on * 24.0) * 0.18;
+        vec3 c = mix(vec3(0.66, 0.1, 0.03), vec3(0.97, 0.36, 0.08), smoothstep(0.3, 0.56, boil));
+        c = mix(c, vec3(1.0, 0.7, 0.3), smoothstep(0.55, 0.78, boil) * 0.8);
+        c *= mix(vec3(0.34, 0.16, 0.16), vec3(1.0), pow(deep, 0.7));
+        // The hot middle shines through.
+        c = mix(c, vec3(1.0, 0.84, 0.46), smoothstep(2.1, 0.3, r) * 0.75);
+        c = mix(c, vec3(1.0, 0.97, 0.85), smoothstep(0.62, 0.3, r));
         // Lanes, from the hot middle to the edge.
         float step = 6.2831853 / lanes;
         float nearest = floor((turn - atan(vAt.y, vAt.x)) / step + 0.5);
@@ -111,10 +114,9 @@ export function cutStar() {
         float slot = abs(fract(along - 1.2 + 0.5) - 0.5);
         c *= 1.0 - 0.28 * lane * smoothstep(0.42, 0.3, length(vec2(slot, side)));
         c = mix(c * vec3(0.34, 0.2, 0.26), c, 0.12 + 0.88 * heat);
-        c += vec3(1.0, 0.8, 0.5) * flash * (1.0 - far * 0.6);
-        c += vec3(1.0, 0.45, 0.12) * smoothstep(0.35, 0.0, rim - r) * (0.2 + 0.6 * heat);
-        float shine = exp(-max(0.0, r - rim) * 2.2) * 0.5 * (0.3 + 0.7 * heat + flash);
-        float solid = smoothstep(0.05, -0.05, r - rim);
+        c += vec3(1.0, 0.8, 0.5) * flash * (0.4 + 0.6 * deep);
+        float shine = exp(-max(0.0, r - edge) * 2.0) * 0.55 * (0.3 + 0.7 * heat + flash);
+        float solid = smoothstep(0.03, -0.03, r - edge);
         gl_FragColor = vec4(mix(vec3(1.0, 0.3, 0.08), c, solid), max(solid, shine * smoothstep(edge * 1.35, edge, r)));
       }`,
   })
