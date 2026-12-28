@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri and Kepler-16 are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16 and the Crab pulsar are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -180,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava and the two shadows have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava, the two shadows and the lighthouse have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -285,6 +285,7 @@ For every star:
 | Planet drums | TRAPPIST-1 | People found its planets because the star gets a bit darker each time one passes, again and again, like a beat |
 | The floor is lava | 55 Cancri | The skin of a lava lake grows on top, breaks and sinks |
 | Two shadows | Kepler-16 | It has two suns, so everything there would have two shadows |
+| The lighthouse | Crab pulsar | Its beams sweep around like the light of a lighthouse, and behind something you are safe |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -623,6 +624,27 @@ No child has tried it yet.
 | Puts the biggest piece first, where it fits best, three tries | | 12% | 0.001% |
 | The same, one try | | 0.8% | under 0.001% |
 | Puts pieces anywhere | 0.02% | under 0.001% | 0% |
+
+**The lighthouse** (`kind: 'lighthouse'` in the stop's file, `src/minigames/lighthouse.ts`): a round deck lies around the pulsar. A flumbrella hops from plate to plate to the green door. Each time it moves, the beam turns one notch. In the light it gets blown back to the start. Behind a wall it is always dark.
+
+- **The rules** (`lighthouseBoard.ts`): 12 slices and 3 or 4 rings. First it moves, then the beam turns. It is caught if it is in the light at either moment. The door is safe. Waiting is a step, too.
+- Light goes over gaps, but nobody can walk there. Gaps stay dark under the beam: the plates light up by themselves (`LIT_PLATE` in `lighthouseBeam.ts`), and the glow in the air is thin over the deck. In the first demo the beam was painted on top, and the user could not see the gaps.
+- The only shadows on the deck are the ones from the pulsar. Shadows from any other lamp would look like places to hide.
+- **One star, three decks:** one beam. Stripes show where it goes next, and a red cross is on every plate where it would get him. Going toward the door always works if he stays off the crosses (`gentle`).
+- **Two stars, five decks:** two beams, so one comes around twice as often. He only sees the stripes.
+- **Three stars, seven decks:** there are walls on wheels, and the shade moves with them. He always has to push one. There are no stripes.
+- **Three tries for each deck.** After the third he sees a way that works and gets a new deck with more help: stripes, then crosses, then a yellow ring on a good plate. For two and three stars he also goes back one deck. Starting over costs a try.
+- Decks are made at random (`lighthouseDeal.ts`), and only used if the shortest way is as long as it should be and running to the door does not work. `luck` keeps out the ones where looking one step ahead is enough. The hardest take about 0.2 seconds on a fast computer, so the next one is made while he plays.
+- **Never quick:** a notch takes almost half a second, however fast he taps.
+
+`lighthouse.test.ts` plays them. How often each player gets through a whole run with three tries for each deck, worked out exactly for 10 decks of each kind:
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Goes toward the door, and never where the light is or comes next | 100% | under 0.1% | under 0.1% |
+| Goes anywhere, but never where the light is or comes next | 6% | under 0.1% | under 0.1% |
+| Taps anywhere | under 0.1% | 0% | 0% |
+| Runs straight to the door | 0% | 0% | 0% |
 
 ### Two maps
 
