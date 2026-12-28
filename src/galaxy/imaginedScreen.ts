@@ -98,12 +98,9 @@ export function imaginedScreen(id: StopId): Screen {
     quiet()
     const more = el('button', { class: 'go imagine', onclick: () => pretending() }, cards ? 'Let’s imagine!' : 'Tell me more!')
     card.open(thing.name, badge(thing.real.level), el('p', {}, real.text), more)
-    card.showPhoto(thing.real)
     speak(real)
     mark()
     function pretending(): void {
-      // The photo is only about the real part, and now he can see his world again.
-      card.hidePhoto()
       const half = el('div', { class: 'made-up' }, !!cards && badge('madeUp'), el('p', {}, pretend.text))
       more.replaceWith(half)
       half.scrollIntoView({ block: 'end', behavior: 'smooth' })

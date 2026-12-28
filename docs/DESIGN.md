@@ -168,7 +168,7 @@ Every fact in a photo mission has a real picture, and so do other facts where on
 - Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
 - `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
 - `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
-- Made-up things never have a photo, and a test checks that.
+- Made-up things never have a photo, and a test checks that. Neither does anything imagined at another star: see `GALAXY.md`.
 - Some facts cannot be photographed, such as a hidden ocean. If a photo mission fact has no good picture, leave `photo` out and add the fact to `MISSING` in `src/places/photos.test.ts`, with the reason.
 - A world's photos load when he gets there, not when the game starts.
 

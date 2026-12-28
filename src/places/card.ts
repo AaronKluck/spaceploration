@@ -31,7 +31,7 @@ export class Card {
     this.panel.replaceChildren(el('header', {}, el('h2', {}, title), close), ...inside.filter((n) => !!n))
     this.panel.hidden = false
     this.fact = undefined
-    this.hidePhoto()
+    this.print.hide()
   }
 
   /** The ruins have one badge for everything that is made up there, so only what is real gets its own. */
@@ -39,21 +39,12 @@ export class Card {
     const { title, level, text } = fact
     this.open(title, level !== 'madeUp' && badge(level), el('p', {}, text), button)
     this.fact = fact
-    this.showPhoto(fact)
-  }
-
-  /** The photo of a fact, beside whatever the card shows now. Nothing happens if it has none. */
-  showPhoto(fact: Told): void {
     this.print.show(fact)
-  }
-
-  hidePhoto(): void {
-    this.print.hide()
   }
 
   close(): void {
     this.panel.hidden = true
-    this.hidePhoto()
+    this.print.hide()
     this.closed()
   }
 }

@@ -7,14 +7,6 @@ const WEBB = 'https://www.jpl.nasa.gov/news/nasas-webb-hints-at-possible-atmosph
 const WEBB_DRAWING = 'https://science.nasa.gov/asset/webb/super-earth-exoplanet-55-cancri-e-artists-concept/'
 const FIFTH = 'https://www.jpl.nasa.gov/news/scientists-discover-record-fifth-planet-orbiting-nearby-star/'
 
-const HAWAII = 'https://pubs.usgs.gov/dds/dds-80/album.html'
-const LAVA_LAKE = 'https://pubs.usgs.gov/publication/sir20185008'
-const GLASS_HAIR = 'https://pubs.usgs.gov/publication/pp1867D/full'
-const nasaPage = (id: string): string => `https://images.nasa.gov/details/${id}`
-const journal = (name: string): string => `https://science.nasa.gov/photojournal/${name}/`
-/** Its own photos are in the public domain, and its reports say so. */
-const usgs = (credit: string, page: string) => ({ credit, page, terms: page })
-
 /** One infrared picture shows both of these stars. In the color version, the brightest red dot is only a ghost from the camera. */
 const bothStars = (note: string): Photo => ({
   real: 'photo',
@@ -25,11 +17,7 @@ const bothStars = (note: string): Photo => ({
   terms: 'https://skyview.gsfc.nasa.gov/current/cgi/moreinfo.pl?survey=2MASS-H',
 })
 
-/**
- * For each fact with a real picture. Nobody has photographed the planets here, so all but the two stars are from closer to
- * home, and their notes say so. A phone has less room for "Could it be?", so those notes are extra short. Nothing official
- * shows purple life: the lakes full of tiny living things are pink or red.
- */
+/** For each fact with a real picture. Nobody has photographed the planets here. */
 const PHOTOS: Record<string, Photo> = {
   a: bothStars('Big one'),
   b: bothStars('Small one'),
@@ -39,67 +27,7 @@ const PHOTOS: Record<string, Photo> = {
     note: 'Another dish, just as big',
     alt: 'A giant white radio dish on a tall base, under a blue sky. The hills behind it look small.',
     credit: 'NASA/JPL-Caltech',
-    page: journal('tracks-of-a-giant'),
-  },
-  hot: {
-    real: 'photo',
-    note: 'Melted rock on Earth',
-    alt: 'Bright red melted rock bubbles up higher than a person. Someone with a yellow helmet stands in front and watches.',
-    ...usgs('C.R. Thornber, U.S. Geological Survey', HAWAII),
-  },
-  lava: {
-    real: 'photo',
-    note: 'A lava lake on Earth',
-    alt: 'A round lake of lava at night. Bright yellow cracks run all over it, and orange smoke rises.',
-    ...usgs('Matt Patrick, U.S. Geological Survey', LAVA_LAKE),
-  },
-  tide: {
-    real: 'photo',
-    note: 'A splash on Earth',
-    alt: 'Glowing lava splashes against the steep rock at the edge of a lava lake.',
-    ...usgs('U.S. Geological Survey', LAVA_LAKE),
-  },
-  clouds: {
-    real: 'photo',
-    note: 'Before it flew',
-    alt: 'The Webb space telescope from above, with its giant golden mirror made of many six-sided pieces. People in white suits look tiny next to it.',
-    credit: 'NASA/Goddard/Chris Gunn',
-    page: nasaPage('GSFC_20171208_Archive_e000368'),
-  },
-  dust: {
-    real: 'photo',
-    note: 'On the moon Io',
-    alt: 'Jupiter’s moon Io in black and white. At the top, a volcano blows a big round cloud of dust far out into space.',
-    credit: 'NASA/JHUAPL/SwRI',
-    page: journal('tvashtars-plume'),
-  },
-  caught: {
-    real: 'photos',
-    note: 'Neptune’s Triton',
-    alt: 'Neptune’s moon Triton, with pink ice and bumpy ground. The rest of it is missing.',
-    credit: 'NASA/JPL/USGS',
-    page: journal('global-color-mosaic-of-triton'),
-  },
-  white: {
-    real: 'photo',
-    note: 'Clouds on Earth',
-    alt: 'A giant flat white cloud, high above many small puffy white clouds and the blue ocean.',
-    credit: 'NASA',
-    page: nasaPage('iss016e027426'),
-  },
-  mushballs: {
-    real: 'photo',
-    note: 'Our Jupiter, stronger colors',
-    alt: 'Two giant storms on Jupiter. Little white clouds stick up out of the round one.',
-    credit: 'Kevin M. Gill (CC BY), NASA/JPL-Caltech/SwRI/MSSS',
-    page: journal('giant-storms-and-high-clouds'),
-    terms: 'https://creativecommons.org/licenses/by/3.0/',
-  },
-  hair: {
-    real: 'photo',
-    note: 'The coin is one cent',
-    alt: 'Shiny golden threads of glass that look just like a pile of blond hair, with a small coin on top.',
-    ...usgs('Don Swanson, U.S. Geological Survey', GLASS_HAIR),
+    page: 'https://science.nasa.gov/photojournal/tracks-of-a-giant/',
   },
 }
 
@@ -168,6 +96,11 @@ export const cancri: Stop = {
       facts: [
         // 17 hours and 41 minutes.
         fact('known', 'year', 'A birthday every day', 'This planet is called Janssen. It is so close to its star that a year there is shorter than one day here. You would have a birthday every single day!', ARCHIVE),
+        {
+          // Every 17.7 hours. The star loses about a third of a thousandth of its light.
+          ...fact('known', 'dims', 'How do we know?', 'Nobody can see this planet. But whenever it goes past its star, the star gets a tiny bit dimmer. That happens about every eighteen hours, again and again! So people know that a planet is there!', 'https://arxiv.org/abs/1104.5230'),
+          drawing: { shows: 'dims', star: '#ffb52e', note: 'The real star dims much less', alt: 'A small planet goes past a yellow star. The star gets dimmer, and a line below it dips down and comes back up.' },
+        },
         // About 1,540 degrees Celsius.
         fact('known', 'hot', 'Hot enough to melt rock', 'The day side of this planet is about fifteen hundred degrees hot. That is hot enough to melt rock!', WEBB),
         fact('think', 'lava', 'The floor is lava!', 'Scientists think that the ground there could be one big ocean of lava. Then the floor would really be lava!', WEBB),
