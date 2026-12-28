@@ -1,4 +1,4 @@
-import { AdditiveBlending, CatmullRomCurve3, Color, Group, Mesh, PlaneGeometry, RingGeometry, ShaderMaterial, SphereGeometry, TubeGeometry, Vector3, type BufferGeometry, type IUniform } from 'three'
+import { AdditiveBlending, CatmullRomCurve3, Group, Mesh, PlaneGeometry, RingGeometry, ShaderMaterial, SphereGeometry, TubeGeometry, Vector3, type BufferGeometry, type IUniform } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { calm } from '../core/engine'
 import { once } from '../core/once'
@@ -7,6 +7,9 @@ import { NOISE } from '../world/shading'
 
 /** Seconds, for everything that flows here. It stands nearly still for anyone who wants less motion. */
 const flow = { value: 0 }
+
+/** All of this is much brighter than white, so that it also glows with full detail. */
+export const BRIGHT = '2.2'
 
 const VERTEX = `varying vec2 vAt; varying vec3 vPart, vSide, vEye;
   void main() {
@@ -25,6 +28,8 @@ function glowing(code: string, uniforms: Record<string, IUniform> = {}, head = '
     vertexShader: VERTEX,
     fragmentShader: `uniform float flow; varying vec2 vAt; varying vec3 vPart, vSide, vEye; ${head}
       void main() { ${code}
+        gl_FragColor.rgb *= ${BRIGHT};
+        #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   })
@@ -71,7 +76,8 @@ export class Pulsar {
             float rim = pow(1.0 - clamp(dot(vSide, vEye), 0.0, 1.0), 2.0);
             vec3 color = mix(vec3(0.33, 0.56, 1.0), vec3(0.78, 0.9, 1.0), cracks * 0.8);
             color = mix(color, vec3(1.25, 1.2, 1.35), max(pole, rim * 0.8));
-            gl_FragColor = vec4(color, 1.0);
+            gl_FragColor = vec4(color * color * ${BRIGHT} * 0.75, 1.0);
+            #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }`,
       })),
@@ -131,4 +137,3 @@ export function wisps(near: number, far: number): Mesh {
 }
 
 export { flow as pulsarFlow }
-export const PULSAR_BLUE = new Color('#8fc2ff')

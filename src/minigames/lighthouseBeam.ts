@@ -1,6 +1,6 @@
 import { AdditiveBlending, Group, Mesh, NormalBlending, RingGeometry, ShaderMaterial, type Blending } from 'three'
 import { once } from '../core/once'
-import { Pulsar, pulsarFlow } from '../galaxy/pulsar'
+import { BRIGHT, Pulsar, pulsarFlow } from '../galaxy/pulsar'
 import { grain } from '../world/paint'
 import { SLICES } from './lighthouseBoard'
 import { EDGES, SLICE, TOP } from './lighthousePlaces'
@@ -119,6 +119,8 @@ const FLOOR = `
     vec3 color = mix(vec3(1.0, 0.45, 0.3), vec3(0.86, 0.95, 1.0), on);
     gl_FragColor = vec4(color, max(on * 0.42, soon * 0.75));
     if (gl_FragColor.a < 0.01) discard;
+    gl_FragColor.rgb *= mix(1.0, ${BRIGHT}, on);
+    #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`
 
@@ -135,6 +137,7 @@ const AIR = `
     float on = smoothstep(0.5, 0.2, side) * open(way, far);
     float fade = mix(0.42, 0.3, smoothstep(0.0, edge, far)) * (1.0 - smoothstep(edge, ${FAR}.0, far));
     vec3 color = mix(vec3(0.35, 0.55, 1.0), vec3(0.75, 0.95, 1.0), core);
-    gl_FragColor = vec4(color * on * fade * (0.55 + streaks * 0.75 + core * 0.35), 1.0);
+    gl_FragColor = vec4(color * on * fade * (0.55 + streaks * 0.75 + core * 0.35) * ${BRIGHT}, 1.0);
+    #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`

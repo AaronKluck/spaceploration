@@ -54,7 +54,7 @@ export function doorModel(): Group {
       side: DoubleSide,
       blending: AdditiveBlending,
       vertexShader: 'varying float high; void main() { high = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'varying float high; void main() { gl_FragColor = vec4(vec3(0.1, 0.85, 0.5) * pow(1.0 - high, 1.6) * 0.5, 1.0); }',
+      fragmentShader: 'varying float high; void main() { gl_FragColor = vec4(vec3(0.1, 0.85, 0.5) * pow(max(0.0, 1.0 - high), 1.6) * 0.5, 1.0); }',
     })),
   )
   shine.renderOrder = 3
