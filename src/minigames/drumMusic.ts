@@ -22,10 +22,10 @@ function clap(at: number, loud: number): void {
   noiseAt(at + 0.04, 1500, 1000, 0.13, 'bandpass', 1.6 * loud)
 }
 
-/** A spring: up, and down again. */
-function boing(at: number, loud: number): void {
-  note(at, 170, 520, 0.13, 'triangle', 0.65 * loud)
-  note(at + 0.11, 500, 230, 0.26, 'triangle', 0.6 * loud)
+/** Two hooves on a road, the second one lower: clip, clop. */
+function hooves(at: number, loud: number): void {
+  note(at, 1050, 880, 0.07, 'sine', 0.58 * loud)
+  note(at + 0.13, 700, 580, 0.09, 'sine', 0.65 * loud)
 }
 
 /** The biggest drum there is. The knock at the start is what a small speaker can play of it. */
@@ -36,7 +36,7 @@ function boom(at: number, loud: number): void {
 }
 
 /** Every planet has a different kind of sound, and not only a different note, so that he can tell them apart in a song. */
-const SOUNDS: Record<Drum, (at: number, loud: number) => void> = { e: ting, f: clap, g: boing, h: boom }
+export const SOUNDS: Record<Drum, (at: number, loud: number) => void> = { e: ting, f: clap, g: hooves, h: boom }
 
 export const hit = (drum: Drum, at: number, loud: number): void => SOUNDS[drum](at, loud)
 
