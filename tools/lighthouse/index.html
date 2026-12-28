@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lighthouse demo</title>
+    <meta name="claude:search" content="A small 3D puzzle demo. A pulsar in the middle of a round deck sweeps its beam one notch with every step, and you hide behind walls on the way to a green door." />
+  </head>
+  <body>
+    <canvas id="stage" aria-label="The game picture"></canvas>
+    <main id="ui"></main>
+    <button id="bubble" type="button" aria-live="polite"></button>
+    <div id="veil" class="on" aria-hidden="true"></div>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>

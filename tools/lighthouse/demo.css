@@ -1,0 +1,17 @@
+/* There is nowhere to go back to on this page. */
+.lighthouse .top-left {
+  display: none;
+}
+
+.problem {
+  position: fixed;
+  z-index: 9;
+  inset: auto 10px 10px;
+  padding: 8px;
+  color: #fff;
+  background: #a01020;
+}
+
+body {
+  background: #0d0e30;
+}
