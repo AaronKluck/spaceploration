@@ -16,7 +16,7 @@ const EDGE = Math.sqrt(27) / 2
 /** How far out the picture goes, how far away we are, and where the glowing gas begins and ends. */
 const REACH = 15
 const AWAY = 32
-const GAS = { from: 2.7, to: 11.5 }
+const GAS = { from: 2.7, to: 11.8 }
 /** The table: how many ways of the light, and how many spots on each. */
 const [WAYS, SPOTS] = [512, 256]
 /** Half a turn is straight past the hole. Light can go around farther than that. */
@@ -61,7 +61,7 @@ const paths = (): DataTexture =>
     return table
   })
 
-/** Streaks of gas around the hole, in red, and finer ones in green. It repeats both ways. */
+/** Streaks of gas around the hole, in red, finer ones in green, and hot clumps in blue. It repeats both ways. */
 const streaks = (): CanvasTexture =>
   once('black-hole-streaks', () => {
     const [wide, tall] = [512, 256]
@@ -80,11 +80,13 @@ const streaks = (): CanvasTexture =>
       }
     }
     const [a, b, d, e] = [layer(5, 14, 1), layer(11, 38, 2), layer(24, 84, 3), layer(40, 128, 4)]
+    const [f, g] = [layer(12, 5, 5), layer(27, 13, 6)]
     for (let y = 0; y < tall; y++) {
       for (let x = 0; x < wide; x++) {
         const big = a(x, y) * 0.5 + b(x, y) * 0.32 + d(x, y) * 0.18
         const small = b(x, y) * 0.3 + d(x, y) * 0.35 + e(x, y) * 0.35
-        image.data.set([big * 255, small * 255, 0, 255], (y * wide + x) * 4)
+        const clump = f(x, y) * 0.68 + g(x, y) * 0.32
+        image.data.set([big * 255, small * 255, clump * 255, 255], (y * wide + x) * 4)
       }
     }
     c.putImageData(image, 0, 0)
@@ -162,7 +164,7 @@ export class BlackHole {
     this.look(look)
   }
 
-  look({ above = 9, lean = -14 }: HoleLook): void {
+  look({ above = 10, lean = -14 }: HoleLook): void {
     const [a, b] = [(above * Math.PI) / 180, (lean * Math.PI) / 180]
     this.gas.value.set(-Math.sin(b) * Math.cos(a), Math.cos(b) * Math.cos(a), Math.sin(a))
   }
@@ -194,29 +196,33 @@ const SHADER = /* glsl */ `
   vec4 glowAt(float way, float turn, float miss, vec3 side) {
     float u = pathAt(way, turn).r;
     float r = 1.0 / max(u, 0.001);
-    float there = smoothstep(${GAS.from.toFixed(2)}, ${(GAS.from + 0.45).toFixed(2)}, r) * smoothstep(${GAS.to.toFixed(2)}, ${(GAS.to * 0.52).toFixed(2)}, r);
+    // It hides what is behind it nearly up to its edges.
+    float there = smoothstep(${GAS.from.toFixed(2)}, ${(GAS.from + 0.3).toFixed(2)}, r) * smoothstep(${GAS.to.toFixed(2)}, ${(GAS.to * 0.93).toFixed(2)}, r);
     if (there <= 0.0) return vec4(0.0);
     vec3 spot = cos(turn) * vec3(0.0, 0.0, 1.0) + sin(turn) * side;
     vec3 x = normalize(cross(gas, vec3(0.0, 0.0, 1.0))), y = cross(gas, x);
     float around = atan(dot(spot, y), dot(spot, x)) / 6.2831853;
     // The gas near the hole is faster. Two pictures take turns, or it would wind up more and more.
-    float speed = 0.62 * pow(r / 3.0, -1.5);
-    vec2 clock = fract(time / 9.0 + vec2(0.0, 0.5));
+    float speed = 1.25 * pow(r / 3.0, -1.5);
+    vec2 clock = fract(time / 6.5 + vec2(0.0, 0.5));
     float high = log(r) * 1.15;
     // Both ends of the picture meet at the back, so the size of a dot is measured without that jump.
     vec2 dx = vec2(0.0, dFdx(high)), dy = vec2(0.0, dFdy(high));
-    vec2 one = textureGrad(streaks, vec2(around - clock.x * speed * 1.4, high), dx, dy).rg;
-    vec2 two = textureGrad(streaks, vec2(around - clock.y * speed * 1.4 + 0.37, high + 0.31), dx, dy).rg;
-    vec2 grain = mix(one, two, abs(clock.x * 2.0 - 1.0));
-    float thick = smoothstep(0.26, 0.74, grain.x) * 0.75 + grain.y * 0.45;
+    vec3 one = textureGrad(streaks, vec2(around - (clock.x - 0.5) * speed, high), dx, dy).rgb;
+    vec3 two = textureGrad(streaks, vec2(around - (clock.y - 0.5) * speed + 0.37, high + 0.31), dx, dy).rgb;
+    vec3 grain = mix(one, two, abs(clock.x * 2.0 - 1.0));
+    float thick = smoothstep(0.3, 0.7, grain.x) * 0.55 + grain.y * 0.35;
+    // Hot clumps and dark gaps, so that he can see it go around.
+    float clump = smoothstep(0.5, 0.74, grain.z);
+    thick = thick * mix(0.35, 1.15, smoothstep(0.28, 0.56, grain.z)) + clump * 1.5;
     // Gas that comes toward us looks brighter, and gas that flies away looks darker.
     float spin = -miss * dot(cross(vec3(0.0, 0.0, 1.0), side), gas);
     float shift = sqrt(1.0 - 1.5 / r) / (1.0 - sqrt(0.5 / (r * r * r)) * spin);
-    float heat = pow(3.2 / r, 1.25) * pow(shift, 2.4) * (0.35 + thick) * bright;
+    float heat = pow(3.2 / r, 1.25) * pow(shift, 2.4) * (0.22 + thick) * bright;
     vec3 color = mix(vec3(0.62, 0.07, 0.012), vec3(1.0, 0.33, 0.05), smoothstep(0.05, 0.5, heat));
     color = mix(color, vec3(1.0, 0.72, 0.34), smoothstep(0.4, 1.3, heat));
     color = mix(color, vec3(1.0, 0.95, 0.86), smoothstep(1.2, 2.6, heat));
-    return vec4(color * (0.25 + heat * 1.5), there * clamp(0.25 + thick * 0.85, 0.0, 1.0));
+    return vec4(color * (0.12 + heat * 1.6), there);
   }
 
   void main() {

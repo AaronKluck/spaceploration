@@ -8,7 +8,7 @@ export const GAP = 1.32
 export const LOFT = 4.6
 
 /** Room around the station, how steeply we look down, and where the hole and the ship are, in half screens from the middle. */
-const WIDE = { pitch: 47, beside: 3.4, above: 4.3, down: -1.5, hole: { x: -0.1, y: 0.56, size: 0.3 }, ship: { x: 0.8, y: 0.42, size: 0.026 }, aside: 0 }
+const WIDE = { pitch: 47, beside: 3.4, above: 4.3, down: -1.5, hole: { x: -0.1, y: 0.53, size: 0.25 }, ship: { x: 0.8, y: 0.42, size: 0.026 }, aside: 0 }
 /** A phone held sideways: the station is up and to the left, away from the buttons. */
 const LOW = { ...WIDE, above: 3.7, down: -0.8, aside: 1.7 }
 const TALL = { pitch: 55, beside: 0.5, above: 7, down: -1.1, hole: { x: 0, y: 0.6, size: 0.15 }, ship: { x: 0.62, y: 0.33, size: 0.015 }, aside: 0 }

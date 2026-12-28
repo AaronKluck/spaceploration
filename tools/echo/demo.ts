@@ -5,7 +5,7 @@ import '../../src/galaxy/galaxy.css'
 import './demo.css'
 import { PerspectiveCamera } from 'three'
 import type { Station } from '../../src/minigames/echoDeal'
-import { el } from '../../src/core/dom'
+import { el, icon } from '../../src/core/dom'
 import { run, show, step, type Screen } from '../../src/core/engine'
 import { setRoutes } from '../../src/core/router'
 import { wakeSound } from '../../src/core/sound'
@@ -33,7 +33,10 @@ const HARD: Station[] = [
 ]
 const rules = { kind: 'echo', levels: [EASY, EASY, HARD] } as unknown as EchoRules
 
-function menu(): Screen {
+const menu = (): Screen => holeScreen(false)
+
+/** The black hole, with or without the menu in front of it. */
+function holeScreen(isAlone: boolean): Screen {
   hush()
   quiet()
   const { scene } = sceneIn('space', 90)
@@ -45,15 +48,17 @@ function menu(): Screen {
     wakeSound()
     show(() => echoScreen({ id: 'echo-demo' as never }, rules, stars))
   }
-  const ui = el('div', { class: 'demo-menu' }, el('section', { class: 'panel' }, el('h2', {}, 'Two of you'),
+  const back = el('div', { class: 'screen' }, el('button', { class: 'round top-left', label: 'Back', onclick: () => show(menu) }, icon('back')))
+  const ui = isAlone ? back : el('div', { class: 'demo-menu' }, el('section', { class: 'panel' }, el('h2', {}, 'Two of you'),
     el('button', { class: 'go', onclick: open(1) }, 'One star', el('span', {}, 'Three easy stations, for him')),
-    el('button', { onclick: open(3) }, 'Three stars', el('span', {}, 'Three hard ones, for you'))))
+    el('button', { onclick: open(3) }, 'Three stars', el('span', {}, 'Three hard ones, for you')),
+    el('button', { onclick: () => show(() => holeScreen(true)) }, 'Just look', el('span', {}, 'Only the black hole'))))
   return {
     scene, camera, ui,
     update(dt) {
       const isTall = camera.aspect < 1
       camera.position.z = isTall ? 34 : 20
-      hole.mesh.position.set(0, isTall ? 5.6 : 0, 0)
+      hole.mesh.position.set(0, isTall && !isAlone ? 5.6 : 0, 0)
       hole.update(dt)
     },
   }
