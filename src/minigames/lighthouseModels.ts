@@ -3,7 +3,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { once } from '../core/once'
 import { grain, paint, solid } from '../world/paint'
+import { edit } from '../world/shading'
 import { roughen } from '../world/terrain'
+import { BEAM_HEAD, beamLight, LIT_PLATE } from './lighthouseBeam'
 import { EDGES, middleOf, SLICE, TOP } from './lighthousePlaces'
 
 /** Room between two plates. */
@@ -30,7 +32,15 @@ function arc(inner: number, outer: number, seam: number, tall: number, bevel: nu
 
 export const plateShape = (ring: number): BufferGeometry => once(`deck-plate-${ring}`, () => arc(EDGES[ring], EDGES[ring + 1], SEAM + 0.02, 0.2, 0.02).translate(0, TOP, 0))
 
-export const plateSkin = (): MeshPhysicalMaterial => once('deck-plate-skin', () => new MeshPhysicalMaterial({ roughness: 0.55, metalness: 0.25, clearcoat: 0.2, bumpMap: grain(), bumpScale: 2 }))
+export const plateSkin = (): MeshPhysicalMaterial =>
+  once('deck-plate-skin', () =>
+    edit(new MeshPhysicalMaterial({ roughness: 0.55, metalness: 0.25, clearcoat: 0.2, bumpMap: grain(), bumpScale: 2 }), 'deck-plate', {
+      uniforms: beamLight,
+      vertex: ['varying vec2 vFloor;', 'vFloor = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xz;'],
+      head: `varying vec2 vFloor; ${BEAM_HEAD}`,
+      color: LIT_PLATE,
+    }),
+  )
 
 /** Where the light stops in front of a wall. */
 export const wallFront = (ring: number): number => middleOf(ring) - ((EDGES[ring + 1] - EDGES[ring]) * THICK) / 2
@@ -44,7 +54,7 @@ export const wallModel = (ring: number, number: number): Mesh => {
 
 /** The way out: a round hatch with a green glow. */
 export function doorModel(): Group {
-  const glow = new Mesh(once('deck-door-glow', () => new CylinderGeometry(0.3, 0.3, 0.05, 40)), new MeshBasicMaterial({ color: '#4dffb0' }))
+  const glow = new Mesh(once('deck-door-glow', () => new CylinderGeometry(0.3, 0.3, 0.05, 40)), new MeshBasicMaterial({ color: '#10d87a' }))
   const rim = solid(once('deck-door-rim', () => new TorusGeometry(0.36, 0.075, 14, 48).rotateX(-Math.PI / 2)), paint('#2f9e6a'))
   const shine = new Mesh(
     once('deck-door-shine', () => new CylinderGeometry(0.5, 0.3, 1.5, 32, 1, true).translate(0, 0.75, 0)),

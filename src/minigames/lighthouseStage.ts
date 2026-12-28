@@ -58,7 +58,8 @@ export class LighthouseStage {
     day.castShadow = false
     const shine = new PointLight('#9cc8ff', 26, 14, 1.4)
     shine.position.y = 0.9
-    const far = wisps(1.5, 30)
+    // They start past the deck, so that the gaps in it are dark.
+    const far = wisps(4.6, 30)
     far.position.y = -2.4
     this.scene.add(new HemisphereLight('#9db4ff', '#3a1c4c', 1.25), shine, far, this.deckParts, this.beam.group, this.helper, this.door, this.puffs.mesh, this.ship.group, ...this.rings, ...this.crosses, this.good)
   }
