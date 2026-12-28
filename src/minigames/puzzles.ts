@@ -3,6 +3,7 @@ import { stops, type Stop } from '../content/stops'
 import type { Screen } from '../core/engine'
 import { balloonScreen } from './balloon'
 import { digScreen } from './dig'
+import { drumScreen } from './drums'
 import { flybyScreen } from './flyby'
 import { foldScreen } from './fold'
 import { lavaScreen } from './lava'
@@ -54,5 +55,7 @@ function stopPuzzle(stop: Stop, stars: number): Screen {
       return shelterScreen(stop, puzzle, stars)
     case 'lava':
       return lavaScreen(stop, puzzle, stars)
+    case 'drums':
+      return drumScreen(stop, puzzle, stars)
   }
 }
