@@ -52,17 +52,6 @@
   }
 }
 
-.picks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.ways .picks button[aria-pressed='true'] {
-  background: #ffd23e;
-  box-shadow: 0 5px 0 #c99a10;
-}
-
 .problem {
   position: fixed;
   inset: auto 0 0;

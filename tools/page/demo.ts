@@ -11,7 +11,7 @@ import { play, wakeSound } from '../../src/core/sound'
 import { drumScreen } from '../../src/minigames/drums'
 import { hush } from '../../src/narration/narrator'
 import { save } from '../../src/save/save'
-import { yellowButtons } from './yellow'
+
 
 const sound = document.querySelector<HTMLButtonElement>('#sound')!
 const draw = (): void => sound.replaceChildren(icon(save.sound ? 'sound' : 'mute'))
@@ -30,8 +30,7 @@ const start = (): void =>
       stars: 1,
       done: 0,
       intro: DRUM_LINES.intro,
-      // Back to the choice of sounds.
-      leave: () => location.reload(),
+      leave: start,
       keep: () => undefined,
       won(ui) {
         play('fanfare')
@@ -43,7 +42,7 @@ const start = (): void =>
 const menu = el(
   'div',
   { class: 'ways' },
-  el('section', { class: 'panel' }, el('h2', {}, 'Planet drums'), el('p', {}, 'Pick a sound for the yellow planet. A tap plays it, and the game uses the last one you tapped. The arrow in the game brings you back here.'), yellowButtons(), el('button', { class: 'go', onclick: () => (wakeSound(), menu.remove(), start()) }, el('b', {}, 'Start'))),
+  el('section', { class: 'panel' }, el('h2', {}, 'Planet drums'), el('p', {}, 'A first try at the puzzle for TRAPPIST-1, one star. Turn the sound on!'), el('button', { class: 'go', onclick: () => (wakeSound(), menu.remove(), start()) }, el('b', {}, 'Start'))),
 )
 document.body.append(menu)
 document.querySelector('#veil')!.classList.remove('on')
