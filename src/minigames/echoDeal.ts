@@ -1,0 +1,104 @@
+import { boardOf, type Board, type Kind, type Tile } from './echoBoard'
+import { chance, guesser, watcher } from './echoPlayers'
+import { EchoMind } from './echoThinking'
+
+type Random = () => number
+
+/** Steps at random may not win more often than this. */
+const GUESSING = 0.1
+
+export interface Station {
+  /** The most tiles across and down. */
+  size: { wide: number; tall: number }
+  tiles: number
+  /** How many colors of doors. */
+  doors: number
+  /** How many steps his echo is behind him. A second echo is twice as late. */
+  late: number
+  echoes?: number
+  /** How many plates of the first color have to be held at the same time. */
+  plates?: number
+  /** How many times the fewest steps he gets. */
+  spare: number
+  /** The straight way to the goal goes over the plate, and the door opens just as he gets there. */
+  straight?: true
+  /** Somebody who only thinks about the next door always wins. */
+  gentle?: true
+  /** How often somebody like that may win on the others, from 0 to 1. */
+  luck?: number
+  /** He has to wait for his echo, or go a longer way, at least this many steps. */
+  wait?: number
+}
+
+export function deal(rules: Station, random: Random = Math.random): Board {
+  for (;;) {
+    const made = tryDeal(rules, random)
+    if (made) return made
+  }
+}
+
+export function tryDeal(rules: Station, random: Random): Board | undefined {
+  const { doors, late, echoes = 1, plates = 1 } = rules
+  const cells = lump(rules, random)
+  if (!cells) return undefined
+  const [start, goal, ...rest] = shuffled(cells.map((_, i) => i), random)
+  const special = new Map<number, { kind: Kind; color?: number }>([[goal, { kind: 'goal' }]])
+  for (let color = 0; color < doors; color++) {
+    special.set(rest.pop()!, { kind: 'door', color })
+    for (let i = 0; i < (color ? 1 : plates); i++) special.set(rest.pop()!, { kind: 'plate', color })
+  }
+  const tiles = cells.map(([x, y], i): Tile => ({ x, y, kind: 'floor', ...special.get(i) }))
+  const all = Array.from({ length: echoes }, (_, i) => late * (i + 1))
+  const board = boardOf(tiles, start, all, 0)
+  // The goal is the end of the way, and every door is between two sides.
+  if (board.next[goal].length > 1) return undefined
+  if (tiles.some(({ kind }, i) => kind === 'door' && (board.next[i].length !== 2 || board.next[i].some((n) => tiles[n].kind === 'door')))) return undefined
+  // Every door has to matter, and he can't do it without his echoes.
+  if (tiles.some(({ kind }, i) => kind === 'door' && walk(board, (n) => n !== i) < Infinity)) return undefined
+  if (new EchoMind({ ...board, late: [] }).shortest < Infinity) return undefined
+  if (echoes > 1 && all.some((one) => new EchoMind({ ...board, late: [one] }).shortest < Infinity)) return undefined
+  const { shortest } = new EchoMind(board)
+  if (shortest === Infinity) return undefined
+  const straight = walk(board, () => true)
+  if (rules.straight ? shortest !== straight || !isForced(board) : shortest === straight) return undefined
+  board.steps = Math.ceil(shortest * rules.spare)
+  if (chance(board, guesser) > GUESSING) return undefined
+  const odds = chance(board, watcher)
+  if (rules.gentle ? odds < 0.999 : odds > (rules.luck ?? 1)) return undefined
+  return board
+}
+
+/** How far it is to the goal if every door were open. */
+function walk({ next, start, goal }: Board, isFree: (tile: number) => boolean): number {
+  const seen = new Set([start])
+  let edge = [start]
+  for (let steps = 0; edge.length; steps++) {
+    if (edge.includes(goal)) return steps
+    edge = edge.flatMap((i) => next[i]).filter((i) => !seen.has(i) && isFree(i) && !!seen.add(i))
+  }
+  return Infinity
+}
+
+/** There is no way around the plates. */
+const isForced = (board: Board): boolean => board.tiles.every(({ kind }, i) => kind !== 'plate' || walk(board, (n) => n !== i) === Infinity)
+
+/** Squares that all touch, and fill the whole width and height. */
+function lump({ size: { wide, tall }, tiles }: Station, random: Random): [number, number][] | undefined {
+  const all = Array.from({ length: wide * tall }, (_, i): [number, number] => [i % wide, Math.floor(i / wide)])
+  const cells = [all[Math.floor(random() * all.length)]]
+  while (cells.length < tiles) {
+    const edge = all.filter(([x, y]) => !cells.some(([a, b]) => a === x && b === y) && cells.some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) === 1))
+    cells.push(edge[Math.floor(random() * edge.length)])
+  }
+  const isFull = [wide, tall].every((most, i) => new Set(cells.map((at) => at[i])).size === most)
+  return isFull ? cells : undefined
+}
+
+function shuffled<T>(list: T[], random: Random): T[] {
+  const out = [...list]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}

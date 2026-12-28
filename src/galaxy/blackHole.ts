@@ -1,0 +1,251 @@
+import { CanvasTexture, DataTexture, DataUtils, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, NormalBlending, PlaneGeometry, RepeatWrapping, RGFormat, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three'
+import { calm } from '../core/engine'
+import { once } from '../core/once'
+
+/**
+ * A black hole that bends light the way a real one does, close to NASA's simulations:
+ * https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/
+ * Following light around a black hole is slow. But the hole is round, so all light that passes at the same distance takes
+ * the same way. Those ways are worked out once, in `paths`, and every dot of the picture only looks its own one up.
+ *
+ * All distances are in units of the hole's own radius (its event horizon).
+ */
+
+/** Light that passes closer than this falls in, so this is how big the dark ball looks. */
+const EDGE = Math.sqrt(27) / 2
+/** How far out the picture goes, how far away we are, and where the glowing gas begins and ends. */
+const REACH = 15
+const AWAY = 32
+const GAS = { from: 2.7, to: 11.5 }
+/** The table: how many ways of the light, and how many spots on each. */
+const [WAYS, SPOTS] = [512, 256]
+/** Half a turn is straight past the hole. Light can go around farther than that. */
+const TURN = Math.PI * 2
+
+/** Finer near the edge of the dark ball, where the light goes around the hole. `s` goes from -1 to 1. */
+const missBy = (s: number): number => (s < 0 ? EDGE - EDGE * s * s : EDGE + (REACH * 1.45 - EDGE) * s * s)
+
+/**
+ * For every way of the light: how close it is to the hole after each bit of its turn (1 is at the hole, and 0 is far away),
+ * and into which direction it leaves in the end.
+ */
+const paths = (): DataTexture =>
+  once('black-hole-paths', () => {
+    const data = new Uint16Array(WAYS * SPOTS * 2)
+    const fine = 6
+    const step = TURN / (SPOTS - 1) / fine
+    for (let i = 0; i < WAYS; i++) {
+      const miss = Math.max(0.02, missBy(((i + 0.5) / WAYS) * 2 - 1))
+      let u = 1 / AWAY
+      let v = Math.sqrt(Math.max(0, 1 / miss ** 2 - u * u + u ** 3))
+      let out = TURN
+      const near: number[] = []
+      for (let n = 0; n < SPOTS * fine; n++) {
+        if (n % fine === 0) near.push(u)
+        if (u <= 0 || u >= 1) continue
+        // Einstein's bent light: u'' = 1.5 u² - u.
+        const half = v + (1.5 * u * u - u) * (step / 2)
+        const next = u + half * step
+        v = half + (1.5 * next * next - next) * (step / 2)
+        if (next <= 0) out = (n + u / (u - next)) * step
+        u = Math.min(1, Math.max(0, next))
+      }
+      near.forEach((one, n) => {
+        data[(n * WAYS + i) * 2] = DataUtils.toHalfFloat(one)
+        data[(n * WAYS + i) * 2 + 1] = DataUtils.toHalfFloat(out)
+      })
+    }
+    const table = new DataTexture(data, WAYS, SPOTS, RGFormat, HalfFloatType)
+    table.minFilter = table.magFilter = LinearFilter
+    table.needsUpdate = true
+    return table
+  })
+
+/** Streaks of gas around the hole, in red, and finer ones in green. It repeats both ways. */
+const streaks = (): CanvasTexture =>
+  once('black-hole-streaks', () => {
+    const [wide, tall] = [512, 256]
+    const canvas = document.createElement('canvas')
+    canvas.width = wide
+    canvas.height = tall
+    const c = canvas.getContext('2d')!
+    const image = c.createImageData(wide, tall)
+    const layer = (across: number, up: number, seed: number) => {
+      const spot = (x: number, y: number) => Math.abs(Math.sin((x % across) * 127.1 + (y % up) * 311.7 + seed * 74.7) * 43758.5453) % 1
+      const ease = (t: number) => t * t * (3 - 2 * t)
+      return (x: number, y: number) => {
+        const [a, b] = [(x / wide) * across, (y / tall) * up]
+        const [i, j, p, q] = [Math.floor(a), Math.floor(b), ease(a % 1), ease(b % 1)]
+        return (spot(i, j) * (1 - p) + spot(i + 1, j) * p) * (1 - q) + (spot(i, j + 1) * (1 - p) + spot(i + 1, j + 1) * p) * q
+      }
+    }
+    const [a, b, d, e] = [layer(5, 14, 1), layer(11, 38, 2), layer(24, 84, 3), layer(40, 128, 4)]
+    for (let y = 0; y < tall; y++) {
+      for (let x = 0; x < wide; x++) {
+        const big = a(x, y) * 0.5 + b(x, y) * 0.32 + d(x, y) * 0.18
+        const small = b(x, y) * 0.3 + d(x, y) * 0.35 + e(x, y) * 0.35
+        image.data.set([big * 255, small * 255, 0, 255], (y * wide + x) * 4)
+      }
+    }
+    c.putImageData(image, 0, 0)
+    return repeating(new CanvasTexture(canvas))
+  })
+
+/** The crowd of stars behind it. In the middle of the galaxy there are very many. */
+const crowd = (): CanvasTexture =>
+  once('black-hole-crowd', () => {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 1024
+    const c = canvas.getContext('2d')!
+    c.fillStyle = '#0b0a20'
+    c.fillRect(0, 0, 1024, 1024)
+    let seed = 7
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    const glow = (x: number, y: number, r: number, color: string, alpha: number) => {
+      for (const [dx, dy] of [0, -1024, 1024].flatMap((one) => [0, -1024, 1024].map((two) => [one, two]))) {
+        if (Math.abs(x + dx - 512) > 512 + r || Math.abs(y + dy - 512) > 512 + r) continue
+        const paint = c.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r)
+        paint.addColorStop(0, color)
+        paint.addColorStop(1, `${color}00`)
+        c.globalAlpha = alpha
+        c.fillStyle = paint
+        c.fillRect(x + dx - r, y + dy - r, r * 2, r * 2)
+      }
+    }
+    for (let i = 0; i < 26; i++) glow(random() * 1024, random() * 1024, 90 + random() * 190, ['#4a3fa8', '#1f6fb0', '#8a3f78'][i % 3], 0.2)
+    for (let i = 0; i < 1500; i++) glow(random() * 1024, random() * 1024, 1.3 + random() ** 8 * 6, ['#ffffff', '#ffe0b0', '#bcd6ff', '#ffc890'][i % 4], 0.35 + random() * 0.65)
+    c.globalAlpha = 1
+    return repeating(new CanvasTexture(canvas))
+  })
+
+function repeating(texture: CanvasTexture): CanvasTexture {
+  texture.wrapS = texture.wrapT = RepeatWrapping
+  texture.minFilter = LinearMipmapLinearFilter
+  texture.anisotropy = 4
+  return texture
+}
+
+export interface HoleLook {
+  /** How far we look down on the gas, in degrees. 0 is right from the side. */
+  above?: number
+  /** How far it leans to one side, in degrees. */
+  lean?: number
+}
+
+/** The black hole, with its gas and the stars behind it. `radius` is how big the dark ball looks. It always faces the camera. */
+export class BlackHole {
+  readonly mesh: Mesh<PlaneGeometry, ShaderMaterial>
+  private readonly gas = { value: new Vector3() }
+  private readonly time = { value: 40 }
+  private readonly bright = { value: 1 }
+
+  constructor(radius: number, look: HoleLook = {}) {
+    const stars = crowd()
+    stars.colorSpace = SRGBColorSpace
+    const material = new ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: NormalBlending,
+      uniforms: { paths: { value: paths() }, streaks: { value: streaks() }, crowd: { value: stars }, gas: this.gas, time: this.time, bright: this.bright, size: { value: (radius / EDGE) * REACH } },
+      vertexShader: `
+        uniform float size;
+        varying vec2 at;
+        void main() {
+          at = position.xy * ${REACH.toFixed(1)};
+          gl_Position = projectionMatrix * (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0) + vec4(position.xy * size, 0.0, 0.0));
+        }`,
+      fragmentShader: SHADER,
+    })
+    this.mesh = new Mesh(new PlaneGeometry(2, 2), material)
+    this.mesh.frustumCulled = false
+    this.mesh.renderOrder = -7
+    this.look(look)
+  }
+
+  look({ above = 9, lean = -14 }: HoleLook): void {
+    const [a, b] = [(above * Math.PI) / 180, (lean * Math.PI) / 180]
+    this.gas.value.set(-Math.sin(b) * Math.cos(a), Math.cos(b) * Math.cos(a), Math.sin(a))
+  }
+
+  /** Brighter for a moment, when gas flares up. 1 is normal. */
+  shine(bright: number): void {
+    this.bright.value = bright
+  }
+
+  update(dt: number): void {
+    this.time.value += calm.matches ? dt * 0.15 : dt
+  }
+}
+
+const SHADER = /* glsl */ `
+  uniform sampler2D paths, streaks, crowd;
+  uniform vec3 gas;
+  uniform float time, bright;
+  varying vec2 at;
+
+  const float EDGE = ${EDGE.toFixed(5)};
+  const float FAR = ${(REACH * 1.45).toFixed(3)};
+
+  vec2 pathAt(float way, float turn) {
+    return texture2D(paths, vec2(way, (turn / ${TURN.toFixed(6)} * ${(SPOTS - 1).toFixed(1)} + 0.5) / ${SPOTS.toFixed(1)})).rg;
+  }
+
+  /** Glowing gas where the light goes through its flat ring. How solid it is goes into the last number. */
+  vec4 glowAt(float way, float turn, float miss, vec3 side) {
+    float u = pathAt(way, turn).r;
+    float r = 1.0 / max(u, 0.001);
+    float there = smoothstep(${GAS.from.toFixed(2)}, ${(GAS.from + 0.45).toFixed(2)}, r) * smoothstep(${GAS.to.toFixed(2)}, ${(GAS.to * 0.52).toFixed(2)}, r);
+    if (there <= 0.0) return vec4(0.0);
+    vec3 spot = cos(turn) * vec3(0.0, 0.0, 1.0) + sin(turn) * side;
+    vec3 x = normalize(cross(gas, vec3(0.0, 0.0, 1.0))), y = cross(gas, x);
+    float around = atan(dot(spot, y), dot(spot, x)) / 6.2831853;
+    // The gas near the hole is faster. Two pictures take turns, or it would wind up more and more.
+    float speed = 0.62 * pow(r / 3.0, -1.5);
+    vec2 clock = fract(time / 9.0 + vec2(0.0, 0.5));
+    float high = log(r) * 1.15;
+    // Both ends of the picture meet at the back, so the size of a dot is measured without that jump.
+    vec2 dx = vec2(0.0, dFdx(high)), dy = vec2(0.0, dFdy(high));
+    vec2 one = textureGrad(streaks, vec2(around - clock.x * speed * 1.4, high), dx, dy).rg;
+    vec2 two = textureGrad(streaks, vec2(around - clock.y * speed * 1.4 + 0.37, high + 0.31), dx, dy).rg;
+    vec2 grain = mix(one, two, abs(clock.x * 2.0 - 1.0));
+    float thick = smoothstep(0.26, 0.74, grain.x) * 0.75 + grain.y * 0.45;
+    // Gas that comes toward us looks brighter, and gas that flies away looks darker.
+    float spin = -miss * dot(cross(vec3(0.0, 0.0, 1.0), side), gas);
+    float shift = sqrt(1.0 - 1.5 / r) / (1.0 - sqrt(0.5 / (r * r * r)) * spin);
+    float heat = pow(3.2 / r, 1.25) * pow(shift, 2.4) * (0.35 + thick) * bright;
+    vec3 color = mix(vec3(0.62, 0.07, 0.012), vec3(1.0, 0.33, 0.05), smoothstep(0.05, 0.5, heat));
+    color = mix(color, vec3(1.0, 0.72, 0.34), smoothstep(0.4, 1.3, heat));
+    color = mix(color, vec3(1.0, 0.95, 0.86), smoothstep(1.2, 2.6, heat));
+    return vec4(color * (0.25 + heat * 1.5), there * clamp(0.25 + thick * 0.85, 0.0, 1.0));
+  }
+
+  void main() {
+    float miss = length(at);
+    if (miss > ${REACH.toFixed(1)}) discard;
+    vec2 way2 = at / max(miss, 0.0001);
+    vec3 side = vec3(way2, 0.0);
+    float way = 0.5 + 0.5 * (miss < EDGE ? -sqrt((EDGE - miss) / EDGE) : sqrt((miss - EDGE) / (FAR - EDGE)));
+
+    // The stars behind it, with their light bent around the hole.
+    float out_ = pathAt(way, 0.0).g;
+    float dot_ = fwidth(miss);
+    float open = smoothstep(EDGE - dot_, EDGE + dot_, miss);
+    float turned = out_ - 3.14159265;
+    vec2 look = way2 * turned * 0.62;
+    vec3 color = textureGrad(crowd, look + vec2(0.31, 0.44), dFdx(at) * 0.03, dFdy(at) * 0.03).rgb * open * 1.25;
+
+    // The light crosses the flat ring of gas once in front of the hole or behind it, and again on its way around.
+    float first = atan(gas.z, -dot(side, gas));
+    vec4 back = glowAt(way, first + 3.14159265, miss, side);
+    vec4 front = glowAt(way, first, miss, side);
+    color = mix(color, back.rgb, back.a);
+    color = mix(color, front.rgb, front.a);
+    // Light that went around even more often is one thin line.
+    float line = (miss - EDGE - 0.035) / max(0.03, dot_);
+    color += vec3(1.0, 0.62, 0.3) * exp(-line * line) * 0.9 * (1.0 - front.a) * bright;
+
+    float edge = 1.0 - smoothstep(${(REACH * 0.55).toFixed(2)}, ${REACH.toFixed(1)}, miss);
+    gl_FragColor = vec4(color, edge);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }`

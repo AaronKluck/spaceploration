@@ -1,0 +1,70 @@
+/** A station in space where he sees himself from a few steps ago. The rules only, without any pictures. */
+
+/** A `plate` holds a door open as long as somebody stands on it. */
+export type Kind = 'floor' | 'plate' | 'door' | 'goal'
+
+export interface Tile {
+  x: number
+  y: number
+  kind: Kind
+  /** Which plates and doors belong together. */
+  color?: number
+}
+
+export interface Board {
+  tiles: Tile[]
+  start: number
+  goal: number
+  /** The tiles next to every tile. */
+  next: number[][]
+  /** How many steps every echo is behind him. Light that goes around twice comes later. */
+  late: number[]
+  /** How many steps he has. */
+  steps: number
+}
+
+/** Where he has been, from now back to where his last echo is. */
+export type Trail = number[]
+
+const WAYS = [[1, 0], [0, 1], [-1, 0], [0, -1]]
+
+export function boardOf(tiles: Tile[], start: number, late: number[], steps: number): Board {
+  const find = (x: number, y: number): number => tiles.findIndex((one) => one.x === x && one.y === y)
+  const next = tiles.map(({ x, y }) => WAYS.map(([dx, dy]) => find(x + dx, y + dy)).filter((i) => i >= 0))
+  return { tiles, start, goal: tiles.findIndex(({ kind }) => kind === 'goal'), next, late, steps }
+}
+
+/** He has been standing there for a while, so his echoes are there too. */
+export const startOf = ({ start, late }: Board): Trail => Array<number>(Math.max(0, ...late) + 1).fill(start)
+
+/** Everybody who can stand on a plate: he and his echoes. */
+export const standing = ({ late }: Board, trail: Trail): number[] => [trail[0], ...late.map((steps) => trail[steps])]
+
+/** A door is open while somebody stands on every plate of its color. */
+export function isOpen({ tiles }: Board, there: number[], door: number): boolean {
+  const { color } = tiles[door]
+  return tiles.every((tile, i) => tile.kind !== 'plate' || tile.color !== color || there.includes(i))
+}
+
+/** Where he can be after the next step. Staying where he is counts as one, too. Echoes are only light, so nobody is ever in the way. */
+export function movesFrom(board: Board, trail: Trail): number[] {
+  const there = standing(board, trail)
+  return [...board.next[trail[0]].filter((i) => board.tiles[i].kind !== 'door' || isOpen(board, there, i)), trail[0]]
+}
+
+/** His echoes only move when he does. */
+export const after = (trail: Trail, to: number): Trail => [to, ...trail.slice(0, -1)]
+
+export const isWon = ({ goal }: Board, [at]: Trail): boolean => at === goal
+
+/** In how many steps an echo opens this door, if it is on its way there already. 0 is now. */
+export function opensIn(board: Board, trail: Trail, door: number): number | undefined {
+  const longest = Math.min(...board.late)
+  let ahead = trail
+  for (let steps = 0; steps <= longest; steps++) {
+    // Only what is certain already: where he goes himself does not count.
+    if (isOpen(board, standing(board, ahead).slice(steps ? 1 : 0), door)) return steps
+    ahead = after(ahead, -1)
+  }
+  return undefined
+}
