@@ -13,6 +13,7 @@ import { badge } from '../places/badge'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import { darkForestWorld } from './darkForest'
+import { duskWorld } from './duskMoon'
 import './galaxy.css'
 import { lavaShoreWorld } from './lavaShore'
 import { distanceFor, Pins } from './pins'
@@ -22,7 +23,7 @@ import { WarpShip } from './warpShip'
 import type { World } from './world'
 
 /** Every stop has its own. */
-const WORLDS: Record<StopId, () => World> = { alphaCentauri: shoreWorld, trappist1: darkForestWorld, cancri: lavaShoreWorld }
+const WORLDS: Record<StopId, () => World> = { alphaCentauri: shoreWorld, trappist1: darkForestWorld, cancri: lavaShoreWorld, kepler16: duskWorld }
 
 /** The made-up world on one of the painted planets, and the way to the puzzle. It has a pink edge the whole time. */
 export function imaginedScreen(id: StopId): Screen {

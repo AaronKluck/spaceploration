@@ -6094,5 +6094,323 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-shadow-steps": {
+    "text": "Drag a piece onto the floor! Look at the walls. A glimmer wakes up when a shadow covers it.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-turning": {
+    "text": "Tap a piece to turn it! From one side it can look wide, and from the other side thin.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-sinking": {
+    "text": "Every piece you put down takes a bit of time, and the suns go down. Be done before both of them are gone!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-clouds": {
+    "text": "Now there are clouds in front of the suns. Build first, and think of the shadows in your head! Then tap Shine!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-taken": {
+    "text": "See the puddles on the floor? Nothing can stand there. You have to build around them!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-extra": {
+    "text": "I brought one piece too many. Which one don’t you need?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-big": {
+    "text": "Oops, too much shadow! The red squares want to stay in the light.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-look": {
+    "text": "Not yet! Look at both walls. Then move a piece, and the clouds come back.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-sunset": {
+    "text": "One sunset, and another sunset! Now it is dark, and all the glimmers wake up. Tomorrow we try again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-morning": {
+    "text": "Good morning, two suns! I put one piece in its place for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-again": {
+    "text": "Good morning! Here is a new one, and I put a piece in its place for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-next": {
+    "text": "Both shadows fit! Look how the glimmers glow! Come along, there is another wall!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-1": {
+    "text": "Two suns, two shadows, and one clever captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-2": {
+    "text": "Ooh, they glow! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-3": {
+    "text": "Wide from here, thin from there! Perfect!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-4": {
+    "text": "Not one glimmer left asleep!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-5": {
+    "text": "My own shadow is clapping! Both of them!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-6": {
+    "text": "Wiggle, wiggle! They love the dark!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-oops-1": {
+    "text": "Hmm, not quite!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-oops-2": {
+    "text": "Almost! One of the walls is not happy.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-oops-3": {
+    "text": "Oopsie! Try turning a piece.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-oops-4": {
+    "text": "That is a funny shadow! But it does not fit yet.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-kepler16": {
+    "text": "We made it! This is Kepler-16. Look, there are two suns! Everything here is real, but it is much farther apart than it looks. Tap each thing to find out what people know!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-kepler16-all": {
+    "text": "You found out everything we showed you here! All of that is real. And nobody has ever seen a picture of this planet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-b": {
+    "text": "This sun is small and red. You would need five of them to weigh as much as our Sun!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-hide": {
+    "text": "The two suns go around each other in forty-one days. Seen from Earth, one goes right in front of the other. Then it gets a bit darker!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-first": {
+    "text": "This planet goes around two suns at once! It was the very first planet like that where people were sure.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-cold": {
+    "text": "It is about as big as Saturn, and very cold. One time around both suns takes two hundred and twenty-nine days. That is one year here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-shadows": {
+    "text": "If you could stand on the ground somewhere here, you would have two shadows! A dark one from the big sun, and a fainter one from the small red sun.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-twice": {
+    "text": "First, people saw the planet pass in front of its suns. Ten years later, other people saw it tug on the big sun, so that it wobbles a little. So it is really there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-half": {
+    "text": "Scientists think that about half of this planet could be rock, and the other half gas. But you could not stand on it. There is no ground, only clouds.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-a": {
+    "text": "This is the bigger one of the two suns. But it is still a bit lighter than our own Sun!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-wobble": {
+    "text": "Scientists think that another planet with two suns could wobble a lot, like a spinning top. Its summers and winters might be all mixed up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-fire": {
+    "text": "Scientists think that a moon with volcanoes could be flying around another giant planet. They found a big cloud there, and something has to make it. But nobody has seen that moon.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-moon": {
+    "text": "Scientists think that a moon as heavy as Earth could stay with this planet, and it might even be warm enough for water. But nobody has found a moon there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-paint": {
+    "text": "Nobody has a picture of this planet. So here is mine! I even gave it two moons. Tap it!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-wobble": {
+    "text": "Whoa, look at it wobble! Two suns pull on it, first one and then the other. So it goes around like a spinning top!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-fire": {
+    "text": "The tiny moon is full of volcanoes! They puff and puff, and all that gas makes a golden cloud behind it, like a scarf.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-moon": {
+    "text": "And here comes the big moon! Do you see the two dark spots on the clouds? Those are both its shadows, one for each sun!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-planets": {
+    "text": "That is my planet, captain! Now let’s go down to the big moon. Bring your shadow. Bring both!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-hello": {
+    "text": "Welcome to the big moon, captain! Two suns, so everything has two shadows. Even my nose! Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-all": {
+    "text": "The glimmers want to sleep in the shade, but there is not enough of it. Let’s build them some shadows!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "kepler16-sunsets": {
+    "text": "Here, two suns go down at the end of the day! If you could watch from somewhere near this planet, you would see one sunset, and then another one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-suns": {
+    "text": "Watch this! There goes the big one, and the shadows get long. Now the little red one. Good night, suns! And see what glows in the dark!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "kepler16-black": {
+    "text": "Scientists think that plants under two suns could be black or gray. A black leaf drinks up all the light it can get. But nobody has ever found a plant out there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-tree": {
+    "text": "These are pagoda trees! They are black from top to bottom, and they have a roof for every sunny day. Shake, shake, shake!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "kepler16-warm": {
+    "text": "Scientists think that a big moon here could be warm enough for life, but only if it had thick air, like a blanket. So far, the only life we know about is on Earth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-glimmer": {
+    "text": "Those are glimmers! They do not like the light, so they live on the shady side of the rocks. In the sun they snap shut. In the dark they open up and glow!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-puzzle": {
+    "text": "The glimmers on these two walls need shade! One sun shines on each wall. Build something with two shadows, so that every glimmer is in the dark!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "shadows-kepler16-1": {
+    "text": "You thought about two suns at once, and both shadows fit!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "shadows-kepler16-2": {
+    "text": "The same thing can have a wide shadow from one side, and a thin one from the other. Try it at home with a flashlight and a book!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "shadows-kepler16-3": {
+    "text": "And if you ever stand under two suns, look down. You will have two shadows, a dark one and a fainter one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-gift": {
+    "text": "And this is for you, captain! Starlight from two suns, all in one jar. Shake it, and it turns pink!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1 and 55 Cancri are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri and Kepler-16 are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -180,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums and the floor is lava have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava and the two shadows have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -284,6 +284,7 @@ For every star:
 | Flare shelter | Alpha Centauri | Its little red star has big flares, and something in between can keep living things safe |
 | Planet drums | TRAPPIST-1 | People found its planets because the star gets a bit darker each time one passes, again and again, like a beat |
 | The floor is lava | 55 Cancri | The skin of a lava lake grows on top, breaks and sinks |
+| Two shadows | Kepler-16 | It has two suns, so everything there would have two shadows |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -600,6 +601,28 @@ No child has tried it yet.
 | Hops anywhere, but never on a red cross | 74%, 44% | 21%, 7% | 32%, 5% |
 | Goes to the nearest little one | 23%, 33% | 12%, 0.2% | 3%, 0.2% |
 | Hops anywhere | 17%, 9% | 10%, 1% | 11%, 1% |
+
+**Two shadows** (`kind: 'shadows'` in the stop's file, `src/minigames/shadows.ts`): two suns shine on one floor, and each throws a shadow on its own wall. Glimmers sleep on both walls and need shade. He drags pieces onto the floor and turns them, until the two shadows fill both pictures exactly.
+
+- **Why pieces, and not loose blocks:** the first demo had single blocks. A simulation showed that the obvious way (highest first, where it fills the most) wins 80 to 100% of those, however big they are. With posts, walls, stairs and corners, turning matters: stairs look like stairs from one sun, and like a plain tower from the other.
+- A glimmer in a shadow opens and glows. A shadow outside of a picture is red. Lanes on the floor show which row belongs to which part of a wall. The gold sun and the gold wall belong together, and so do the red ones.
+- **One star, three towers:** he sees the shadows all the time, and wins as soon as both fit. Every piece he puts down makes both suns sink a bit. He has four times as many as it takes. Taking a piece off and turning it are free. When they are used up, he sees two sunsets, and the next day the same tower starts over with one piece in its place.
+- **Two stars, five towers:** clouds hide the suns, so he has to picture the shadows. "Shine!" opens the clouds, three times for each tower. After the third miss come the sunsets. He loses the last tower he finished, and gets a new one with a piece in its place. Later there are puddles where nothing can stand.
+- **Three stars, seven towers:** the same with corners, a bigger floor, and later one piece too many.
+- He always does the last piece himself, or the last two if it takes more than two.
+- Towers are made at random, from something that was built (`shadowDeal.ts`). They are only used if there are few ways to do it, none of them with fewer pieces, and no two pieces are the same. `luck` keeps out the ones where the obvious way works too often. A hard one takes about 0.1 seconds on a fast computer, so the next one is made while he plays.
+- The walls draw their shadows themselves (`ShadowWall`), so a shadow always covers exactly the squares it should.
+- **The place around it:** a sandy hill on the same moon that he visits, with its black trees, its land and its planet behind (`shadowHill.ts`, `shadowValley.ts`). The camera looks almost level, so that he sees the horizon and both suns above it. The hill with the puzzle leans toward him instead (`TILT`), so that he sees the floor from above. When both suns are down, the wild glimmers on the rocks glow too, and the trees shake when he wins.
+
+`shadow.test.ts` plays them. How often each player gets through a whole run without a sunset (20 towers for each level, 25 games on each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks it through | 100% | 100% | 100% |
+| Sees the shadows and looks one step ahead | 95% | | |
+| Puts the biggest piece first, where it fits best, three tries | | 12% | 0.001% |
+| The same, one try | | 0.8% | under 0.001% |
+| Puts pieces anywhere | 0.02% | under 0.001% | 0% |
 
 ### Two maps
 

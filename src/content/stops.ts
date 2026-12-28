@@ -1,6 +1,7 @@
 import type { PartKind } from '../builder/rules'
 import { alphaCentauri } from './alphaCentauri'
 import { cancri } from './cancri'
+import { kepler16 } from './kepler16'
 import type { Prize, Told } from './place'
 import { trappist1 } from './trappist1'
 
@@ -9,7 +10,7 @@ import { trappist1 } from './trappist1'
  * read it and never ask which stop they are at.
  */
 
-export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri'
+export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16'
 
 /** Something real there: a star, a planet, or a planet that is only a maybe. */
 export interface Thing {
@@ -116,6 +117,34 @@ export interface LavaRules extends Prize {
   levels: Field[][]
 }
 
+export type PieceKind = 'post' | 'wall' | 'stairs' | 'corner'
+
+/** Something to build, so that its two shadows fill two pictures. */
+export interface Tower {
+  /** Squares across and down on the floor, and how high the walls are. */
+  size: number
+  tall: number
+  /** The pieces it takes. */
+  kinds: PieceKind[]
+  /** Pieces too many. */
+  extra?: number
+  /** Squares with a puddle, where nothing can stand. */
+  taken?: number
+  /** The most ways to do it. */
+  ways?: number
+  /** At most how often the obvious way may work, from 0 to 1. */
+  luck?: number
+  /** False if every piece is the right way around already. */
+  isTurned?: boolean
+}
+
+/** Build one thing whose shadows from two suns fill two pictures. */
+export interface ShadowRules extends Prize {
+  kind: 'shadows'
+  /** One tower after another, for every star. */
+  levels: Tower[][]
+}
+
 /** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */
 export interface MadeUp {
   /** Also names its model in the made-up world, such as src/galaxy/shore.ts. */
@@ -127,7 +156,7 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow'
+export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {
@@ -179,7 +208,7 @@ export interface Imagined {
   things: MadeUp[]
   /** The words on the button to the puzzle. */
   call: string
-  puzzle: ShelterRules | LavaRules | DrumRules
+  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules
   /** What the ship says when it hands him the prize. */
   gift: string
   /**
@@ -201,11 +230,13 @@ export interface Stop {
   /** What Heart says when he arrives, and when he has seen everything real. */
   welcome: string
   seenAll: string
+  /** How much fits on a wide screen, across and up, for a stop with only a few things close together. */
+  room?: [wide: number, tall: number]
   things: Thing[]
   imagined: Imagined
 }
 
-export const stops = { alphaCentauri, trappist1, cancri } satisfies Record<StopId, Stop>
+export const stops = { alphaCentauri, trappist1, cancri, kepler16 } satisfies Record<StopId, Stop>
 
 /** Everything at a stop that is not made up: what is really there, and what scientists think about the made-up things. */
 export function factsAt({ things, imagined }: Stop): StarFact[] {

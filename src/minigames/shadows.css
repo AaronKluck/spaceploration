@@ -1,0 +1,98 @@
+/* ---------- Two shadows ---------- */
+
+.shadows .pretend {
+  pointer-events: none;
+}
+
+.shadow-tools {
+  position: absolute;
+  right: calc(var(--edge) + 6px);
+  bottom: 24px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.wall-count,
+.two-suns {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 12px;
+}
+
+/* Two walls with a corner between them, for every tower he has to build. */
+.wall-count i {
+  width: 24px;
+  height: 24px;
+  background: #d8cfb9;
+  clip-path: polygon(0 18%, 50% 0, 100% 18%, 100% 82%, 50% 62%, 0 82%);
+}
+
+.wall-count i.now {
+  background: #f08a1c;
+}
+
+.wall-count i.got {
+  background: #2f9e4f;
+}
+
+.two-suns {
+  background: #3a1c4f;
+  box-shadow: 0 5px 0 #23102f;
+}
+
+/* A golden sun, with a small red one beside it. */
+.two-suns i {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle at 40% 45%, #6d4a80 45%, transparent 48%), radial-gradient(circle at 84% 76%, #6d4a80 17%, transparent 20%);
+}
+
+.two-suns i.on {
+  background: radial-gradient(circle at 40% 45%, #fff0c0 10%, #ffc24a 45%, transparent 48%), radial-gradient(circle at 84% 76%, #ff6a3c 17%, transparent 20%);
+}
+
+.two-suns.low i.on {
+  animation: beat 0.7s ease-in-out infinite;
+}
+
+.shadow-tools button:disabled {
+  opacity: 0.45;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .shadow-tools {
+    right: 0;
+    left: 0;
+    bottom: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
+  }
+
+  .shadow-tools .big {
+    min-height: 58px;
+    padding: 6px 30px 10px;
+  }
+
+  .shadows .wall-count,
+  .shadows .two-suns {
+    gap: 5px;
+    padding: 7px 10px 8px;
+  }
+
+  .wall-count i,
+  .two-suns i {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .shadow-tools {
+    bottom: 12px;
+    transform: scale(0.68);
+    transform-origin: bottom right;
+  }
+}

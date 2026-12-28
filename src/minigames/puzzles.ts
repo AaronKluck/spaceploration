@@ -13,6 +13,7 @@ import { ringScreen } from './ringCrash'
 import { rollScreen } from './roll'
 import { roverScreen } from './rover'
 import { shelterScreen } from './shelter'
+import { shadowScreen } from './shadows'
 import { slingshotScreen } from './slingshot'
 import { tugScreen } from './tug'
 
@@ -57,5 +58,7 @@ function stopPuzzle(stop: Stop, stars: number): Screen {
       return lavaScreen(stop, puzzle, stars)
     case 'drums':
       return drumScreen(stop, puzzle, stars)
+    case 'shadows':
+      return shadowScreen(stop, puzzle, stars)
   }
 }
