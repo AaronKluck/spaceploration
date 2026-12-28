@@ -24,6 +24,7 @@ const SHIP = { voice: 'am_santa', speed: 1.1, pitch: 0.88 }
 /** Words Kokoro reads wrong, spelled the way they sound. To record a line again after a change here, take it out of recorded.json. */
 const SOUNDS_LIKE = {
   Io: 'Ioh',
+  'TRAPPIST-1': 'Trappist One',
   Pele: 'Pellay',
   Hooray: 'Hurray',
   Mimas: 'Mymus',

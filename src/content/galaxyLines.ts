@@ -3,7 +3,7 @@ import type { Stop } from './stops'
 
 const line = (id: string, text: string): Line => ({ id, text })
 /** The warp ship says silly and made-up things, and never anything that sounds like a fact. */
-const ship = (id: string, text: string): Line => ({ id: `ship-${id}`, text, by: 'ship' })
+export const ship = (id: string, text: string): Line => ({ id: `ship-${id}`, text, by: 'ship' })
 
 /** What Heart says about the stars. Only what is real. */
 export const GALAXY_LINES = {

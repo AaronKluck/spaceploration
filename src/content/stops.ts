@@ -1,14 +1,16 @@
 import type { PartKind } from '../builder/rules'
 import { alphaCentauri } from './alphaCentauri'
 import { cancri } from './cancri'
+import { kepler16 } from './kepler16'
 import type { Prize, Told } from './place'
+import { trappist1 } from './trappist1'
 
 /**
  * Stops at other stars. Each one is plain data in a file of its own, like alphaCentauri.ts. The screens in src/galaxy/
  * read it and never ask which stop they are at.
  */
 
-export type StopId = 'alphaCentauri' | 'cancri'
+export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16'
 
 /** Something real there: a star, a planet, or a planet that is only a maybe. */
 export interface Thing {
@@ -67,6 +69,30 @@ export interface ShelterRules extends Prize {
   levels: Cover[][]
 }
 
+/** One song for the planet drums: which planets pass in front of the star, and when? */
+export interface DrumSong {
+  /** How many planets are playing, and how many more he has to leave out. A song for one planet is always the triangle, to learn how it works. */
+  play: number
+  extra?: number
+  /** Two planets pass at the same time somewhere. */
+  twice?: boolean
+  /** Every planet that fits is in the right place, so he never has to take one back. There are no such songs for three planets. */
+  gentle?: boolean
+  /** Beats that a flare hides, so nobody can see how dark it gets there. */
+  hidden?: number
+  /** One circle is no planet at all, but only a dark spot on the star. */
+  spot?: boolean
+  /** How often someone may get it right on one try who looks one step ahead, from 0 to 1. */
+  luck?: number
+}
+
+/** Find out which planets pass in front of the star, and when. */
+export interface DrumRules extends Prize {
+  kind: 'drums'
+  /** One song after another, for every star. */
+  levels: DrumSong[][]
+}
+
 /** Stones in a lava sea. Each one sinks when he hops off. */
 export interface Field {
   /** The most stones across and down. */
@@ -91,6 +117,34 @@ export interface LavaRules extends Prize {
   levels: Field[][]
 }
 
+export type PieceKind = 'post' | 'wall' | 'stairs' | 'corner'
+
+/** Something to build, so that its two shadows fill two pictures. */
+export interface Tower {
+  /** Squares across and down on the floor, and how high the walls are. */
+  size: number
+  tall: number
+  /** The pieces it takes. */
+  kinds: PieceKind[]
+  /** Pieces too many. */
+  extra?: number
+  /** Squares with a puddle, where nothing can stand. */
+  taken?: number
+  /** The most ways to do it. */
+  ways?: number
+  /** At most how often the obvious way may work, from 0 to 1. */
+  luck?: number
+  /** False if every piece is the right way around already. */
+  isTurned?: boolean
+}
+
+/** Build one thing whose shadows from two suns fill two pictures. */
+export interface ShadowRules extends Prize {
+  kind: 'shadows'
+  /** One tower after another, for every star. */
+  levels: Tower[][]
+}
+
 /** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */
 export interface MadeUp {
   /** Also names its model in the made-up world, such as src/galaxy/shore.ts. */
@@ -102,7 +156,7 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs'
+export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {
@@ -154,7 +208,7 @@ export interface Imagined {
   things: MadeUp[]
   /** The words on the button to the puzzle. */
   call: string
-  puzzle: ShelterRules | LavaRules
+  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules
   /** What the ship says when it hands him the prize. */
   gift: string
   /**
@@ -176,11 +230,13 @@ export interface Stop {
   /** What Heart says when he arrives, and when he has seen everything real. */
   welcome: string
   seenAll: string
+  /** How much fits on a wide screen, across and up, for a stop with only a few things close together. */
+  room?: [wide: number, tall: number]
   things: Thing[]
   imagined: Imagined
 }
 
-export const stops = { alphaCentauri, cancri } satisfies Record<StopId, Stop>
+export const stops = { alphaCentauri, trappist1, cancri, kepler16 } satisfies Record<StopId, Stop>
 
 /** Everything at a stop that is not made up: what is really there, and what scientists think about the made-up things. */
 export function factsAt({ things, imagined }: Stop): StarFact[] {

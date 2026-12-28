@@ -36,7 +36,9 @@ const WAYS: Way[] = [
   { key: '.ruins', name: 'Fly to the ruins', about: 'Something beeps past Pluto. Tap “???” on the map.', pieces: 12, told: HEARD },
   { key: '.door', name: 'Inside the ruins', about: 'Already there, with all 15 pieces for the secret door.', pieces: 15, told: HEARD, isThere: true },
   { key: '.alpha', name: 'Alpha Centauri', about: 'Right to the nearest star, with the warp ship.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'alphaCentauri' },
-  { key: '.cancri', name: '55 Cancri', about: 'New! Right to the lava planet, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'cancri' },
+  { key: '.trappist', name: 'TRAPPIST-1', about: 'New! Right to the seven planets, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'trappist1' },
+  { key: '.cancri', name: '55 Cancri', about: 'Right to the lava planet, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'cancri' },
+  { key: '.kepler16', name: 'Kepler-16', about: 'New! The planet with two suns, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'kepler16' },
 ]
 
 /** On a phone there is no other way to see what went wrong. */
