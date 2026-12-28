@@ -6412,5 +6412,137 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-furnace-steps": {
+    "text": "Take the outside piece of a lane, and drag it onto one that looks the same. Squish! They turn into something heavier!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-heat": {
+    "text": "See the flames? Every move costs one. But a squeeze makes heat, so you get it right back!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cross": {
+    "text": "Look out for the red cross! If you put it there, you will get stuck.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-lumps": {
+    "text": "The gray lumps are iron. Nobody can squeeze iron! They are only in the way.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-burps": {
+    "text": "There is one piece too many in this star! It can burp one out. Drag it all the way outside. Which one don’t you need?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-iron": {
+    "text": "Now we make iron! But iron gives no heat back, so keep one flame for the last squeeze!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-full": {
+    "text": "That lane is full!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cold": {
+    "text": "Brrr! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-another": {
+    "text": "Poof again! This one is stubborn. Here is another star!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-hint": {
+    "text": "The yellow ring shows a good move!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-next": {
+    "text": "Everything in one piece! Look how bright it is! Come along, there is another star!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-1": {
+    "text": "Squish, squash, done!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-2": {
+    "text": "Ooh, that one is heavy! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-3": {
+    "text": "Squeezed like a lemon!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-4": {
+    "text": "Hot, hot, hot! Well done, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-5": {
+    "text": "Not one crumb left over!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-6": {
+    "text": "I want one of those in my kitchen!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-oops-1": {
+    "text": "Poof! All cold!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-oops-2": {
+    "text": "Brrr! Somebody get me a blanket!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-oops-3": {
+    "text": "Oopsie! Out went the light!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-oops-4": {
+    "text": "Flop! Like a cake in the oven!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-intro": {
+    "text": "This is a star furnace! Stars squeeze light things into heavier ones. Can you squeeze everything into one piece?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

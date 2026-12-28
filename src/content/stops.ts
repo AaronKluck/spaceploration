@@ -145,6 +145,37 @@ export interface ShadowRules extends Prize {
   levels: Tower[][]
 }
 
+/** One star to squeeze, until everything in it is one piece. The kinds count from 1, hydrogen, to 6, iron. */
+export interface Core {
+  lanes: number
+  /** How many pieces fit into a lane. */
+  deep: number
+  /** What is in it, and what it all becomes. */
+  stuff: number[]
+  goal: number
+  /** Lumps of iron that are only in the way. */
+  lumps?: number
+  /** Pieces too many, which the star has to burp out. */
+  burps?: number
+  /** More heat than the best way takes, and the least heat that the best way has to take. */
+  spare: number
+  least?: number
+  /** Squeezing whatever he can always works, if he stays away from the red crosses. */
+  gentle?: true
+  /** How often someone may win who looks one step ahead, and who moves things anywhere, from 0 to 1. */
+  luck?: number
+  guess?: number
+  /** Stars made in advance, because good ones for this take too long to find on a tablet. See `written` in furnaceDeal.ts. */
+  made?: string[]
+}
+
+/** Squeeze light things into heavier ones before the star gets cold. */
+export interface FurnaceRules extends Prize {
+  kind: 'furnace'
+  /** One star after another, for every star he plays for. */
+  levels: Core[][]
+}
+
 /** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */
 export interface MadeUp {
   /** Also names its model in the made-up world, such as src/galaxy/shore.ts. */
