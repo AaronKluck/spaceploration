@@ -6412,5 +6412,125 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-echo-intro": {
+    "text": "See the shiny crystal? Walk to it, captain! Tap the tile next to you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-two": {
+    "text": "Whoa, there are two of you! The golden one is your echo. It does everything you do, but four steps later!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-plate": {
+    "text": "Click! As long as somebody stands on that button, its gate is open.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-closed": {
+    "text": "That gate is closed. Somebody has to stand on the button with the same shape!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-opened": {
+    "text": "Ha! Your echo stepped on the button, and opened the gate for you! Go, go, go!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-wait": {
+    "text": "You are faster than your echo! Tap Wait, and let it catch up.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-shapes": {
+    "text": "Two gates and two buttons! Look at the shapes, to see which ones belong together.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-dark": {
+    "text": "Uh-oh, your lamp is empty! I will beam you back, and we try again.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-again": {
+    "text": "All right, back to the start!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-watch": {
+    "text": "That was a tricky one. Watch, this is a way! Then I have a new one for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-hint": {
+    "text": "I will help you a bit. The yellow ring shows a good step!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-1": {
+    "text": "You and you make a great team!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-2": {
+    "text": "High five! And high five again, a bit later!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-3": {
+    "text": "Hee hee! You held the gate open for yourself!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-4": {
+    "text": "Wow, captain! And wow, other captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-5": {
+    "text": "Click, whoosh, and through! Twice!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-6": {
+    "text": "I can’t tell which one of you is smarter!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-oops-1": {
+    "text": "Oopsie, all dark again! Beam up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-oops-2": {
+    "text": "Too many steps! Beam up, both of you!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-oops-3": {
+    "text": "Lights out! Once more!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

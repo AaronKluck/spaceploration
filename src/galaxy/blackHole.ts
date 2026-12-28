@@ -152,7 +152,7 @@ export class BlackHole {
         varying vec2 at;
         void main() {
           at = position.xy * ${REACH.toFixed(1)};
-          gl_Position = projectionMatrix * (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0) + vec4(position.xy * size, 0.0, 0.0));
+          gl_Position = projectionMatrix * (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0) + vec4(position.xy * size * length(modelMatrix[0].xyz), 0.0, 0.0));
         }`,
       fragmentShader: SHADER,
     })

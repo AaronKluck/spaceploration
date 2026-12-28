@@ -37,35 +37,75 @@ export function deal(rules: Station, random: Random = Math.random): Board {
   }
 }
 
+/** Makes the next station a little at a time while he plays. */
+export class DealAhead {
+  private made?: Board
+
+  constructor(private readonly rules: Station) {}
+
+  work(ms: number): void {
+    const end = performance.now() + ms
+    while (!this.made && performance.now() < end) this.made = tryDeal(this.rules, Math.random)
+  }
+
+  finish(): Board {
+    return this.made ?? deal(this.rules)
+  }
+}
+
 export function tryDeal(rules: Station, random: Random): Board | undefined {
   const { doors, late, echoes = 1, plates = 1 } = rules
   const cells = lump(rules, random)
   if (!cells) return undefined
-  const [start, goal, ...rest] = shuffled(cells.map((_, i) => i), random)
-  const special = new Map<number, { kind: Kind; color?: number }>([[goal, { kind: 'goal' }]])
-  for (let color = 0; color < doors; color++) {
-    special.set(rest.pop()!, { kind: 'door', color })
-    for (let i = 0; i < (color ? 1 : plates); i++) special.set(rest.pop()!, { kind: 'plate', color })
+  // The goal is the end of the way, and he walks straight through a gate, never around a corner. Picking from the right
+  // tiles is much faster than trying all of them.
+  const plain = boardOf(cells.map(([x, y]): Tile => ({ x, y, kind: 'floor' })), 0, [], 0)
+  const any = shuffled(cells.map((_, i) => i), random)
+  const goal = any.find((i) => plain.next[i].length === 1)
+  if (goal === undefined) return undefined
+  const gates = any.filter((i) => i !== goal && isStraight(plain, i) && !isJoined(plain, i)).slice(0, doors)
+  if (gates.length < doors || gates.some((i) => plain.next[i].some((n) => gates.includes(n)))) return undefined
+  const [start, ...rest] = any.filter((i) => i !== goal && !gates.includes(i))
+  // On the first station, the echo steps on the plate just when he gets to the gate.
+  if (rules.straight) {
+    const plate = rest.findIndex((i) => walk({ ...plain, start: i, goal: gates[0] }, () => true) === late + 1)
+    if (plate < 0) return undefined
+    rest.push(...rest.splice(plate, 1))
   }
+  const special = new Map<number, { kind: Kind; color?: number }>([[goal, { kind: 'goal' }]])
+  gates.forEach((gate, color) => {
+    special.set(gate, { kind: 'door', color })
+    for (let i = 0; i < (color ? 1 : plates); i++) special.set(rest.pop()!, { kind: 'plate', color })
+  })
   const tiles = cells.map(([x, y], i): Tile => ({ x, y, kind: 'floor', ...special.get(i) }))
   const all = Array.from({ length: echoes }, (_, i) => late * (i + 1))
   const board = boardOf(tiles, start, all, 0)
-  // The goal is the end of the way, and every door is between two sides.
-  if (board.next[goal].length > 1) return undefined
-  if (tiles.some(({ kind }, i) => kind === 'door' && (board.next[i].length !== 2 || board.next[i].some((n) => tiles[n].kind === 'door')))) return undefined
   // Every door has to matter, and he can't do it without his echoes.
   if (tiles.some(({ kind }, i) => kind === 'door' && walk(board, (n) => n !== i) < Infinity)) return undefined
+  if (rules.straight && !isForced(board)) return undefined
   if (new EchoMind({ ...board, late: [] }).shortest < Infinity) return undefined
   if (echoes > 1 && all.some((one) => new EchoMind({ ...board, late: [one] }).shortest < Infinity)) return undefined
   const { shortest } = new EchoMind(board)
   if (shortest === Infinity) return undefined
   const straight = walk(board, () => true)
-  if (rules.straight ? shortest !== straight || !isForced(board) : shortest === straight) return undefined
+  if (rules.straight ? shortest !== straight : shortest === straight) return undefined
   board.steps = Math.ceil(shortest * rules.spare)
   if (chance(board, guesser) > GUESSING) return undefined
   const odds = chance(board, watcher)
   if (rules.gentle ? odds < 0.999 : odds > (rules.luck ?? 1)) return undefined
   return board
+}
+
+const isStraight = ({ tiles, next }: Board, i: number): boolean => {
+  const [a, b, c] = next[i].map((n) => tiles[n])
+  return !!b && !c && (a.x === b.x || a.y === b.y)
+}
+
+/** All the other tiles still touch without this one. */
+function isJoined({ next }: Board, gone: number): boolean {
+  const seen = new Set([gone, next[gone][0]])
+  for (const i of seen) if (i !== gone) for (const n of next[i]) seen.add(n)
+  return seen.size === next.length
 }
 
 /** How far it is to the goal if every door were open. */

@@ -1,0 +1,129 @@
+/* ---------- Two of him on a station ---------- */
+
+.echo .pretend {
+  pointer-events: none;
+}
+
+.echo-tools {
+  position: absolute;
+  right: calc(var(--edge) + 6px);
+  bottom: 24px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.station-count {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 12px;
+}
+
+/* A crystal for every station. */
+.station-count i {
+  width: 18px;
+  height: 26px;
+  background: #d8cfb9;
+  clip-path: polygon(50% 0, 100% 42%, 50% 100%, 0 42%);
+}
+
+.station-count i.now {
+  background: #f08a1c;
+}
+
+.station-count i.got {
+  background: #2a9fe0;
+}
+
+/* How much light is left in his lamp. */
+.lamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 46px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.lamp b {
+  position: absolute;
+  inset: 7px;
+  background: linear-gradient(90deg, #ffb300, #ffe066) left / var(--full, 100%) 100% no-repeat #d8cfb9;
+  border-radius: 14px;
+  transition: background-size 0.25s;
+}
+
+.lamp span {
+  position: relative;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lamp.low b {
+  background-image: linear-gradient(90deg, #ff5a36, #ff9a5c);
+}
+
+.echo-wait {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.echo-wait svg {
+  width: 26px;
+  height: 26px;
+}
+
+.echo-wait.hint {
+  outline: 5px solid #ffe14a;
+}
+
+.echo-tools button:disabled {
+  opacity: 0.45;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .echo-tools {
+    right: 10px;
+    left: 10px;
+    bottom: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .echo .echo-tools button {
+    min-height: 48px;
+    padding: 2px 20px 6px;
+  }
+
+  .echo .beams,
+  .station-count {
+    gap: 5px;
+    padding: 9px 10px 10px;
+  }
+
+  .station-count i {
+    width: 14px;
+    height: 20px;
+  }
+
+  .echo .beams i {
+    width: 16px;
+    height: 19px;
+  }
+
+  .lamp {
+    width: 118px;
+    height: 42px;
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .echo-tools {
+    bottom: 12px;
+    transform: scale(0.72);
+    transform-origin: bottom right;
+  }
+}
