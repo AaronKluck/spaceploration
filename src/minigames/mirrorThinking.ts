@@ -1,4 +1,4 @@
-import { bounce, canHoldMirror, IN, nextSpot, type Board, type Mirrors, type Spot, type Turn, type Way } from './mirrorBoard'
+import { bounce, canHoldMirror, IN, isSolved, litBy, nextSpot, trace, type Board, type Mirrors, type Spot, type Turn, type Way } from './mirrorBoard'
 
 /** How a clever player thinks: follow the light from the Sun, and try a mirror in each place it crosses. */
 
@@ -51,4 +51,23 @@ export function solutions(board: Board, mostMirrors = board.mirrors, enough = In
 
   follow({ spot: board.entry, way: IN }, [])
   return [...found.values()]
+}
+
+/** Where the next mirror can go: on any beam, after the last mirror it hits. */
+export const lastPart = (board: Board, mirrors: Mirrors): Spot[] =>
+  trace(board, mirrors).flatMap(({ spots, bounces }) => spots.slice((bounces.at(-1) ?? -1) + 1).filter((s) => canHoldMirror(board, s) && !mirrors.has(s)))
+
+/** Every way to put down one more mirror that sends the light to as much ice as possible right now. */
+export function towardIce(board: Board, mirrors: Mirrors): Mirrors[] {
+  const tries = lastPart(board, mirrors).flatMap((s) => (['\\', '/'] as const).map((turn) => new Map(mirrors).set(s, turn)))
+  const score = (m: Mirrors) => litBy(board, trace(board, m)).length
+  const best = Math.max(...tries.map(score))
+  return tries.filter((m) => score(m) === best)
+}
+
+/** Does it always work to go for as much ice as possible with every next mirror? */
+export function followsIce(board: Board, mirrors: Mirrors = new Map()): boolean {
+  if (isSolved(board, mirrors)) return true
+  const next = mirrors.size < board.mirrors ? towardIce(board, mirrors) : []
+  return next.length > 0 && next.every((m) => followsIce(board, m))
 }

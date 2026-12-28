@@ -61,36 +61,6 @@ export const SHELTER_OOPS = [
   ship('shelter-oops-4', 'Yikes! That tickles!'),
 ]
 
-/** The planet drums, at TRAPPIST-1. */
-export const DRUM_LINES = {
-  intro: ship('drums-intro', 'Hear that? Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!'),
-  circles: ship('drums-circles', 'See the circles around the edge? Every circle needs a planet!'),
-  none: ship('drums-none', 'And where there is no circle, no planet goes there!'),
-  steps: ship('drums-steps', 'Pull a planet onto the wheel. Turn it, until all its dots line up with circles. Then press Play!'),
-  hear: ship('drums-hear', 'Every planet has its own drum. Tap a planet to hear it, and then listen for it in the song!'),
-  twice: ship('drums-twice', 'Look, two circles together! That means two planets go there, on the very same beat.'),
-  extra: ship('drums-extra', 'One of these planets is not playing in this song. Tap them, listen, and find out which one!'),
-  full: ship('drums-full', 'The wheel is full! Take a planet off first.'),
-  wrong: ship('drums-wrong', 'Bonk! Every circle needs a planet, and no circle means no planet. Turn one, and play it again!'),
-  answer: ship('drums-answer', 'Oopsie! Listen, this is how it goes!'),
-  help: ship('drums-help', 'Here is a new song, and I put one planet on for you!'),
-} satisfies Record<string, Line>
-
-export const DRUM_CHEERS = [
-  ship('drums-cheer-1', 'Boom chicka boom! What a band!'),
-  ship('drums-cheer-2', 'Ha! My engines are dancing!'),
-  ship('drums-cheer-3', 'That is it, captain! Shake your boots!'),
-  ship('drums-cheer-4', 'Woo hoo! Turn it up!'),
-  ship('drums-cheer-5', 'Every single beat! Hee hee!'),
-  ship('drums-cheer-6', 'Encore! Encore!'),
-]
-
-export const DRUM_OOPS = [
-  ship('drums-oops-1', 'Bonk! That one tickled my ears!'),
-  ship('drums-oops-2', 'Oopsie! Look for the red spots!'),
-  ship('drums-oops-3', 'Almost! Try another spot!'),
-]
-
 /** Sorting the cards at the end of a stop. */
 export const SORT_LINES = {
   intro: line('sort-intro', 'You saw real things, and made-up things. Can you tell which is which?'),

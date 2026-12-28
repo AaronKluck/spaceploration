@@ -1,4 +1,4 @@
-import { DRUM_LINES } from '../content/galaxyLines'
+import { DRUM_LINES } from '../content/drumLines'
 import type { DrumSong } from '../content/stops'
 import type { Line } from '../narration/narrator'
 import type { Part } from './drumStage'

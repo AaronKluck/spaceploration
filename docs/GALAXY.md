@@ -2,7 +2,7 @@
 
 Where the game could go once he has the warp drive from the alien ruins.
 
-The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri is built, and he has not tried it yet.
+The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri and 55 Cancri are built, and he has not tried them yet.
 
 ## Decided and open
 
@@ -111,13 +111,20 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 
 ### 3. 55 Cancri
 
-- **We know:** [five planets](https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc) around a star like our Sun, and two more around a small star that travels with it. The innermost of the five, planet e, is [almost twice as wide as Earth](https://www.jpl.nasa.gov/news/nasas-webb-hints-at-possible-atmosphere-surrounding-rocky-exoplanet/), and about 1,540 °C hot on its day side. A year there takes less than 18 hours.
-- **Scientists think:** the ground is an ocean of lava, and gas from it makes the air. A [2026 study](https://arxiv.org/abs/2606.11866) saw the light of that gas change from visit to visit, and nobody is sure why. It is not published in a journal yet, and its authors ask for no news stories before that, so keep it out of the game until then.
-- **Nobody knows:** if there is any solid ground, and what the volcanoes look like.
-- **Wow:** the floor really is lava, and he has a birthday every day.
-- **To visit:** the lava planet. A robot lands there, as on Venus.
-- **Puzzle: the floor is lava.** Every stone he steps off sinks. He needs a way over all the stones, and picks things up before they are gone.
-- **Careful:** "the diamond planet" is an old idea about this one. I found no current support for it, so leave it out.
+**Built.** Checked again on 2026-12-27. All its texts and sources are in `src/content/cancri.ts`.
+
+- **We know:** [five planets](https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc) around a star [almost as big as our Sun, and a little cooler](https://science.nasa.gov/asset/webb/super-earth-exoplanet-55-cancri-e-artists-concept/). They have names: Janssen (e), Galileo (b), Brahe (c), Harriot (f) and Lipperhey (d). Janssen is [almost twice as wide as Earth](https://www.jpl.nasa.gov/news/nasas-webb-hints-at-possible-atmosphere-surrounding-rocky-exoplanet/), and about 1,540 °C hot on its day side. A year there takes less than 18 hours. A red dwarf about 1,065 times as far away as Earth is from the Sun travels along, and has [two planets of its own](https://arxiv.org/abs/2510.11523). In 2003, people sent a [radio message](https://arxiv.org/abs/physics/0610031) there. It arrives in 2044.
+- **Scientists think:** Janssen has an ocean of lava, and gas from it makes the air. The lava may [slosh against a shore](https://arxiv.org/abs/2601.07080) where day meets night, there may be [clouds of lava drops](https://science.nasa.gov/asset/webb/super-earth-exoplanet-55-cancri-e-artists-concept/) that don't last, and volcanoes may blow [patchy dust around the star](https://arxiv.org/abs/2407.12898). A moon of Harriot [might have pools of water](https://www.jpl.nasa.gov/news/scientists-discover-record-fifth-planet-orbiting-nearby-star/).
+- **Nobody knows:** if there is any solid ground.
+- **What he taps:** both stars, and three of the five planets: Janssen, Harriot and Lipperhey. People know little more about Galileo and Brahe than how heavy they are.
+- **The ship's planets:** Janssen with its sloshing lava, its clouds and its ring of dust. Harriot, which caught a planet and keeps it as a moon with [purple seas](https://astrobiology.nasa.gov/news/was-life-on-the-early-earth-purple/). Lipperhey, all white clouds, where it hails [mushballs](https://www.jpl.nasa.gov/news/shallow-lightning-and-mushballs-reveal-ammonia-to-nasas-juno-scientists).
+- **To visit:** the shore of the lava ocean, between day and night. A sun [more than sixty times as wide as ours](https://science.nasa.gov/asset/webb/super-earth-exoplanet-55-cancri-e-artists-concept/) pulls up a wave of lava, and glass grows there like grass. On Earth, volcanoes really make [threads of glass](https://www.usgs.gov/observatories/hvo/news/volcano-watch-peles-hairs-a-beautiful-hazard-island-hawaii).
+- **Puzzle: the floor is lava.** Every stone sinks when the made-up animal hops off. It picks up its little ones and brings them home. The rules and numbers are in [DESIGN.md](DESIGN.md#mini-games).
+- **Careful:**
+  - "The diamond planet" is an old idea with no current support.
+  - "Three turns for every two years, so it rains lava every evening" is not supported by [what Webb saw](https://arxiv.org/abs/2407.12898).
+  - A [2026 study](https://arxiv.org/abs/2606.11866) of changing gas light was still not in a journal on 2026-12-27, and its authors ask for no news stories before that. Keep it out of the game until then.
+  - Chemists call life in melted rock [not plausible](https://pmc.ncbi.nlm.nih.gov/articles/PMC7345352/), and the game says that nothing like us could live there.
 
 ### 4. Kepler-16
 
@@ -241,7 +248,7 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | Ruins | A session of its own. He earns the warp drive |
 | 1. Alpha Centauri | Flare shelter. Built |
 | 2. TRAPPIST-1 | Planet drums |
-| 3. 55 Cancri | The floor is lava |
+| 3. 55 Cancri | The floor is lava. Built |
 | 4. Kepler-16 | Two shadows |
 | 5. Betelgeuse | Star furnace |
 | 6. Crab pulsar | The lighthouse |
@@ -277,7 +284,7 @@ Direction is for a map seen from above, with our Sun in the middle: 0° points a
 | Star mobile | Heavy and light, near and far | None | Seesaws and hanging mobiles |
 | Flare ferry | What to carry first, and who can't be left alone together | Rover route: he plans steps there too, but about places | River-crossing riddles |
 | Planet drums | Patterns in numbers, by ear and eye | Be a detective: that one is about lines and places | Mastermind |
-| The floor is lava | A way that never crosses itself | Rover route: there the ground stays, and he plans moves blind | One-line puzzles, melting-ice games |
+| The floor is lava | A way that never crosses itself | Rover route: there the ground stays, and he plans moves blind. **Built** | One-line puzzles, melting-ice games |
 | Two shadows | Shapes in 3D | Flare shelter: he builds there too, but flat | Shadow puzzles, building blocks |
 | Star furnace | Keeping space free while pieces join | Diamond wheel: things slide there too, but never join | 2048 and Threes |
 | The lighthouse | Where to be at which moment | Flyby: there he plans pictures, and nothing can catch him | Turn-based sneaking games |
@@ -337,7 +344,7 @@ Badges alone will not do it. A six-year-old remembers the picture and the story,
 
 **After Alpha Centauri, go easy on it.** The user wants it said much less often from then on, because he gets the idea. Later stops keep the curtain, the pink edge, the ship's voice, “Let's imagine!” on the button that flips, and one badge above the painted planets. They leave out `cards`, and then the made-up world has no badges and no sorting. Nobody says “made up”, “imagine” or “pretend” there, not even the ship (`stops.test.ts` checks). “Warp is made up” only shows on the first jump. What is real still has its badge, and “Scientists think” is still said out loud.
 
-**Real photos at a stop** follow the rules in `DESIGN.md`. A `photo` can go with what is really there, and with "Could it be?". One from closer to home, such as a flare on our Sun or green lights on Earth, says so in its note. At Alpha Centauri, the two big stars and Proxima have one. There is no real picture of Proxima's planets or of its flares, so those have none. Webb's picture of the maybe-planet is left out on purpose: it is a blurry red ring that says nothing without its labels.
+**Real photos at a stop** follow the rules in `DESIGN.md`. A `photo` can go with what is really there, and with "Could it be?". One from closer to home, such as a flare on our Sun or green lights on Earth, says so in its note. At Alpha Centauri, the two big stars and Proxima have one. There is no real picture of Proxima's planets or of its flares, so those have none. Webb's picture of the maybe-planet is left out on purpose: it is a blurry red ring that says nothing without its labels. At 55 Cancri, one infrared picture shows both stars. The rest is from closer to home, such as a lava lake and glass hair in Hawaii. A purple sea has none, because real lakes full of tiny living things are pink or red.
 
 **Real pictures** exist for HR 8799, Betelgeuse, Wolf-Rayet 140, the Crab, Sagittarius A* and PDS 70. They belong before the curtain. Two things need care:
 
@@ -444,7 +451,7 @@ To add a stop:
 
 ## Not checked
 
-- No child has tried a puzzle yet. The flare shelter has pretend players in its tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
+- No child has tried a puzzle yet. The flare shelter and the floor is lava have pretend players in their tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
 - Webb was going to look for the planet at Alpha Centauri A [again in August 2026](https://en.wikipedia.org/wiki/Alpha_Centauri_Ab). I found no result.
 - The pictures were found through their official pages. Nobody has looked at each one to see if it is clear enough for a photo card.
 - Some sources are news pages or preprints and not the final papers: SS 433 (a reprint of the observatory's own release), 55 Cancri in 2026, and Proxima c. Hawking's bet and the sunset-ring idea come from magazine and society pages.

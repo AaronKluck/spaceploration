@@ -1,4 +1,4 @@
-import { DRUM_CHEERS, DRUM_LINES, DRUM_OOPS } from '../content/galaxyLines'
+import { DRUM_CHEERS, DRUM_LINES, DRUM_OOPS } from '../content/drumLines'
 import type { DrumSong } from '../content/stops'
 import { later, type Screen } from '../core/engine'
 import { play, soundTime } from '../core/sound'

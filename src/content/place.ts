@@ -155,6 +155,8 @@ export interface Crater {
   stuck?: number
   /** Half window, half mirror: they split the light into two beams, and each beam has its own ice. */
   halves?: number
+  /** For beginners: sending the light to as much ice as he can with every next mirror always works. */
+  gentle?: boolean
 }
 
 /** Fold a sheet of space until all the stars of one color meet, without letting a black hole touch one. */
@@ -175,6 +177,8 @@ export interface SpaceMap {
   blue?: number
   /** Black holes. They must never touch a star. */
   holes?: number
+  /** For beginners: every fold that lines stars up, or brings them together, leads to a way that works. */
+  gentle?: boolean
   /** Of the first folds that look best right now, at most this many can still end well. From 0 to 1. The lower, the more he has to plan. */
   tricky?: number
 }

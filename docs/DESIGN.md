@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri is built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri and 55 Cancri are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -164,7 +164,7 @@ Failed launches never destroy a design. He gets it back immediately.
 
 Every fact in a photo mission has a real picture, and so do other facts where one fits, such as the first people on the Moon. It pops up with its card as if his own picture just developed. It shows again whenever he opens that fact, and a tap fills the screen with it. The first time, a voice says that it is a real photo.
 
-- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 4 MB.
+- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 6 MB. Each one only loads when it is shown.
 - Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
 - `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
 - `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
@@ -180,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space and the flare shelter have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter and the floor is lava have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -282,6 +282,7 @@ For every star:
 | Flyby | Pluto | New Horizons was too fast to stop, so people planned every picture long before |
 | Fold space | Ruins | Made up. [Physicists have written about it](https://ntrs.nasa.gov/citations/20110015936), but nobody knows how to build it |
 | Flare shelter | Alpha Centauri | Its little red star has big flares, and something in between can keep living things safe |
+| The floor is lava | 55 Cancri | The skin of a lava lake grows on top, breaks and sinks |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -366,29 +367,30 @@ It earns the gravity slingshot. Europa's digging earns an ice-melting robot, whi
 **Mirrors** (`src/minigames/mirrors.ts`): a Sun catcher on the crater wall sends a beam onto the dark floor. He puts down a few mirrors so that one flash touches all the ice.
 
 - One tap puts a mirror on a square, the next one turns it, and the next takes it away. Rocks stop the light. Ice lets it through.
-- A thin light always shows the way up to the second mirror. After that he has to work it out himself. Then he presses Shine! and the real light runs along the mirrors.
-- There are three flashes for each crater, so the ice stays cold. After a flash the thin light remembers the whole way, until he moves a mirror.
+- With one or two stars, a thin light always shows the whole way (`WHOLE_WAY_UNTIL` in `mirrorDeal.ts`). With three, it stops at the second mirror, and after that he has to work it out himself. Then he presses Shine! and the real light runs along the mirrors.
+- There are three flashes for each crater, so the ice stays cold. With three stars, the thin light remembers the whole way after a flash, until he moves a mirror.
 - The craters of each star are the `levels` in the place file. Every mirror is needed, and a crater never has fewer mirrors than the one before:
-  - One star, three craters: one, two and three mirrors.
+  - One star, three craters: one, two and three mirrors. Sending the light to as much ice as he can with every next mirror always works (`gentle`).
   - Two stars, five craters: some mirrors are frozen stuck, so he has to plan around them. It starts with one mirror of his own and one stuck, and ends with four and one.
   - Three stars, seven craters: half mirrors let some light through and bounce the rest, and every beam has its own ice at the end. First one half mirror alone, then two, then more mirrors and stuck ones around them.
 - Losing costs only the crater he is on. If he leaves, he comes back to a fresh crater with as many mirrors.
 - In the long runs, Heart says each long line once, and a short one after that. The new kind of mirror is explained once, at the start.
-- Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater, and the thin light shows one more bounce for every miss. After as many misses as there are mirrors, a yellow ring marks a square for a mirror.
+- Out of flashes: the ice steams, the mirrors whirl, and he sees a way that works. Then he gets a new crater. With one or two stars, a yellow ring now marks a square for a mirror. With three, the thin light shows one more bounce for every miss, and the ring comes after as many misses as there are mirrors.
 - The mirrors are our own idea. Never say or suggest that a real robot did this.
 - Only for worlds with real ice in craters that are always dark.
 
 | Pretend player (4,000 games), a whole run without losing a crater | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks all the way (500 games) | 100% | 100% | 100% |
-| Plans one mirror at a time | 41% | 8% | 8% |
+| Plans one mirror at a time | 100% | 8% | 8% |
+| The same, but looks at the thin light, and tries up to four ways before each flash | 100% | 28% | cannot see it |
 | Puts mirrors in the light without looking ahead | 0% | 0% | 0% |
 | Taps at random | 0% | 0% | 0% |
 
 | To finish a run, losses and all | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks all the way | 9 taps, 3 flashes | 18 taps, 5 flashes | 22 taps, 7 flashes |
-| Plans one mirror at a time, on average | 25 taps, 8 flashes, 1 lost crater | 67 taps, 19 flashes, 4 lost craters | 71 taps, 21 flashes, 4 lost craters |
+| Plans one mirror at a time, on average | 9 taps, 3 flashes | 67 taps, 19 flashes, 4 lost craters | 71 taps, 21 flashes, 4 lost craters |
 
 That second player never uses the help after a loss, so a child should lose less often than that.
 
@@ -503,24 +505,24 @@ Test it with two pretend players: one that follows the clues should always be ab
 
 **Folding space** (`fold` in the place file) is about seeing a mirror image in his head. A sheet of space hangs in the giant gate. He folds it along its lines, as often as the counter says, until all the stars of one color lie on top of each other. The smaller part always flips onto the bigger one, so there is only one thing to choose: the line.
 
-- **Looking is free.** When he taps a line, the smaller part lifts a little, dots lead from everything on it to where it would land, and rings show what would touch: green for stars that meet, red for trouble. Only the Fold! button folds. Mirror images are hard at six, so the game does that part for him, and he has to find the right order.
+- **Looking is free.** When he taps a line, the smaller part lifts a little, dots lead from everything on it to where it would land, and rings show what would touch: green for stars that meet, red for trouble. With one star, a faint green line also joins stars that would land in one row or column (`ROWS_UNTIL` in `fold.ts`). Only the Fold! button folds. Mirror images are hard at six, so the game does that part for him, and he has to find the right order.
 - He has three tries for a sheet. A try is gone when the folds run out, when something goes wrong, or when he unfolds the sheet to start over, so pressing everything does not work.
 - After three tries he sees a way that works, and gets a new sheet. In a long run, he also goes back one. Each loss brings more help: the first line glows on his last try, after the next loss on the last two, and then right away.
 - Every finished sheet lights more lamps on the gate.
 - The levels:
-  - One star, three sheets: two folds, two on a bigger sheet, and then three.
+  - One star, three sheets: two stars and two folds, then three stars, and then four stars and three folds. Folding wherever something green shows always works (`gentle` on the last sheet, and the others cannot go wrong).
   - Two stars, five sheets: also black holes, which swallow any star they touch. The first sheet needs two folds, and the others three.
   - Three stars, seven sheets, all with three folds: also blue stars, and still black holes. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
 
 A sheet is made backwards, from folds that work, so it can always be solved (`src/minigames/foldDeal.ts`). It never works with fewer folds than he has, and every sheet with black holes has at least one that closes a way. `tricky` says how many of the first folds that look best can still end well.
 
-**No sheet can be solved by folding in only one direction.** The first version had many like that, and two quick folds the same way were too easy. Sideways folds never change a row, and folds up or down never change a column, so stars that belong together have to be apart in both. That also means that the order of the two directions never matters. With one fold each way, the answer is always halfway between the stars, once sideways and once up or down. So most sheets need three folds: two in one direction, which have to be planned, and one in the other. The three with only two folds are there to learn on: the first two for one star, and the first one with black holes.
+**No sheet can be solved by folding in only one direction.** The first version had many like that, and two quick folds the same way were too easy. Sideways folds never change a row, and folds up or down never change a column, so stars that belong together have to be apart in both. That also means that the order of the two directions never matters. With one fold each way, the answer is always halfway between the stars, once sideways and once up or down. So most sheets need three folds: two in one direction, which have to be planned, and one in the other. Lining two stars up first can then be a mistake, and that made the old third sheet for one star a trap. The three with only two folds are there to learn on: the first two for one star, and the first one with black holes.
 
 | Pretend player, a whole run without losing a sheet | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks to the end | 100% | 100% | 100% |
-| Tries out every line, but only ever looks one fold ahead | 7% | 1% | 0.6% |
-| The same, but always folds halfway between two stars when he can | 55% | 16% | 3% |
+| Tries out every line, but only ever looks one fold ahead | 65% | 1% | 0.6% |
+| The same, but always folds halfway between two stars when he can | 100% | 16% | 3% |
 | Presses anything | 0.03% | 0% | 0% |
 
 **The flare shelter** (`kind: 'shelter'` in the stop's file, `src/minigames/shelter.ts`): a flare is coming, and the made-up shell walkers need a shield. He drags odd-shaped pieces into a frame until no hole is left.
@@ -550,6 +552,31 @@ A sheet is made backwards, from folds that work, so it can always be solved (`sr
 | The same, ten times as many | 13% | 0.03% | under 0.001% |
 
 The first frame on its own is easier: putting pieces anywhere wins it about 1 time in 7 at once, and 3 times in 4 with ten times as many pieces.
+
+**The floor is lava** (`kind: 'lava'` in the stop's file, `src/minigames/lava.ts`): a glasshopper, a made-up animal, hops from stone to stone in a sea of lava. It picks up all its little ones and goes home. Each stone sinks when it hops off, so the way must never cross itself.
+
+- He taps a stone right next to it. White rings show the ones it can reach. Home only opens when everybody is there.
+- He has three tries for each field. When somebody can't be reached any more, or there is no stone left, the ship beams everybody back to the start. After the third time, the glasshopper shows a way. Then there is a new field, and with two or three stars he also goes back one. "Retry" costs a try, too.
+- Help gets smaller with every star, and grows again when he loses:
+  - One star: a red cross marks every stone that would leave somebody behind, before he hops.
+  - Two stars: he hears it right after a wrong hop. Crosses come after one lost try.
+  - Three stars: he only finds out when he is stuck. After one lost try he hears it right after a wrong hop, and after two he sees the crosses.
+  - A yellow ring shows a good stone: with one star after one lost try, and with two stars after two.
+- Every star is a row of fields, three, five and seven, and each star brings something new:
+  - One star: every stone holds once. Hopping to the nearest little one always works, if he stays away from the crosses.
+  - Two stars: some stones have a white top and hold twice.
+  - Three stars: little volcanoes throw it one stone further, and never sink.
+- Fields are made at random (`lavaDeal.ts`), and only used if the pretend players win them rarely enough. White tops and volcanoes are always needed.
+
+`lava.test.ts` plays them. How often each player wins one try, worked out exactly, on the first and the last field of each star (20 fields each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks to the end | 100% | 100% | 100% |
+| Goes to the nearest little one, but never on a red cross | 100%, 100% | 14%, 0.2% | 3%, 0.2% |
+| Hops anywhere, but never on a red cross | 74%, 44% | 21%, 7% | 32%, 5% |
+| Goes to the nearest little one | 23%, 33% | 12%, 0.2% | 3%, 0.2% |
+| Hops anywhere | 17%, 9% | 10%, 1% | 11%, 1% |
 
 ### Two maps
 

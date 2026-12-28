@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import type { Crater } from '../content/place'
 import { places } from '../content/places'
 import { bounce, firstPart, isSolved, litBy, nextSpot, spotAt, tapSpot, trace, type Board, type Mirrors } from './mirrorBoard'
-import { deal, needsEveryBeam } from './mirrorDeal'
-import { follower, guesser, oneStep, thinker, winRate, wins, type Player } from './mirrorPlayers'
-import { solutions } from './mirrorThinking'
+import { deal, needsEveryBeam, showsWholeWay } from './mirrorDeal'
+import { follower, guesser, looker, oneStep, thinker, winRate, wins, type Player } from './mirrorPlayers'
+import { followsIce, solutions } from './mirrorThinking'
 import { LEVELS_FOR } from './puzzleStars'
 
 const GAMES = 400
@@ -24,14 +24,16 @@ describe.each(levels.map((craters, i) => ({ stars: i + 1, craters })))('the mirr
   it('is always won by thinking', () => expect(winRateAll(craters, thinker)).toBe(1))
   it('is lost by tapping at random', () => expect(winRateAll(craters, guesser)).toBeLessThan(0.02))
   it('is nearly always lost by putting mirrors in the light without looking where it goes next', () => expect(winRateAll(craters, follower)).toBeLessThan(0.05))
-  it('is lost about half the time by only planning one mirror at a time, and more often for more stars', () => {
-    expect(winRateAll(craters, oneStep)).toBeGreaterThan(stars === 1 ? 0.25 : 0.01)
-    expect(winRateAll(craters, oneStep)).toBeLessThan(stars === 1 ? 0.75 : 0.25)
+  it.runIf(stars === 2)('is lost less often by looking at the thin light before every flash', () => expect(winRateAll(craters, looker)).toBeGreaterThan(0.18))
+  it.runIf(stars === 1)('is always won by a beginner who sends the light to more ice with every mirror', () => expect(winRateAll(craters, oneStep)).toBe(1))
+  it.runIf(stars > 1)('is usually lost by only planning one mirror at a time without looking', () => {
+    expect(winRateAll(craters, oneStep)).toBeGreaterThan(0.01)
+    expect(winRateAll(craters, oneStep)).toBeLessThan(0.25)
   })
 })
 
 describe.each([{ mirrors: 1 }, ...levels.flat()])('a crater with %o', (crater) => {
-  const { mirrors, stuck = 0, halves = 0 } = crater
+  const { mirrors, stuck = 0, halves = 0, gentle } = crater
   it('is lost by tapping at random', () => expect(winRate(crater, guesser, GAMES)).toBeLessThan(mirrors === 1 ? 0.12 : 0.05))
 
   it('is dealt fairly', () => {
@@ -41,6 +43,7 @@ describe.each([{ mirrors: 1 }, ...levels.flat()])('a crater with %o', (crater) =
       expect([answer.size, board.stuck.size, board.halves.size]).toEqual([mirrors, stuck, halves])
       expect(board.ice.size).toBe(Math.max(2, mirrors) + halves)
       expect(solutions(board, mirrors - 1)).toEqual([])
+      if (gentle) expect(followsIce(board)).toBe(true)
       const pieces = [...answer.keys(), ...board.ice, ...board.rocks, ...board.stuck.keys(), ...board.halves.keys()]
       expect(new Set(pieces).size).toBe(pieces.length)
     }
@@ -72,6 +75,12 @@ describe.each([{ mirrors: 1 }, ...levels.flat()])('a crater with %o', (crater) =
       expect(hint !== undefined && answer.has(hint)).toBe(misses >= mirrors)
     }
   })
+})
+
+it('shows the whole way for one and two stars, but not for three', () => expect([1, 2, 3].map(showsWholeWay)).toEqual([true, true, false]))
+it('shows where a mirror goes after the first miss, if he already sees the whole way', () => {
+  const deals = [0, 1, 2].map((misses) => deal({ mirrors: 3 }, misses, true))
+  expect(deals.map(({ preview, hint, answer }) => [preview, hint !== undefined && answer.has(hint)])).toEqual([[Infinity, false], [Infinity, true], [Infinity, true]])
 })
 
 describe('light', () => {

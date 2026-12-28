@@ -11,7 +11,7 @@ import { explorer } from '../world/props'
 import { sceneIn } from '../world/sky'
 import { canHoldMirror, firstPart, isSolved, litBy, tapSpot, trace, type Mirrors, type Spot } from './mirrorBoard'
 import { MirrorCamera } from './mirrorCamera'
-import { deal, FLASHES } from './mirrorDeal'
+import { deal, FLASHES, showsWholeWay } from './mirrorDeal'
 import { MirrorEffects } from './mirrorEffects'
 import { MirrorLight } from './mirrorLight'
 import { MirrorPanel } from './mirrorPanel'
@@ -45,7 +45,8 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   /** How many craters he has won. */
   let done = start
   let misses = 0
-  let round = deal(craters[done])
+  const freshCrater = () => deal(craters[done], misses, showsWholeWay(stars))
+  let round = freshCrater()
   let mirrors: Mirrors = new Map()
   let flashes = FLASHES
   let state: 'setting' | 'shining' | 'won' | 'lost' = 'setting'
@@ -205,7 +206,7 @@ export function mirrorScreen(place: Place, rules: MirrorRules, stars: number): S
   }
 
   function nextCrater(): void {
-    round = deal(craters[done], misses)
+    round = freshCrater()
     begin()
   }
 

@@ -4620,7 +4620,7 @@
     "pitch": 1
   },
   "fold-two": {
-    "text": "You need two folds! With the first one, line the stars up. Then press Fold!",
+    "text": "You need two folds! First, line the stars up. Look for a green line!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -5338,6 +5338,372 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "fold-green": {
+    "text": "Whoa, three folds! Look for something green every time!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-row": {
+    "text": "A green line! Now the stars are in a row. Press Fold!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-more": {
+    "text": "Look, more stars! They all have to touch!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-lava-steps": {
+    "text": "Tap a stone next to it, and it hops there. But every stone sinks when it hops off! So think before you hop.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-home": {
+    "text": "That is everybody! Now hop home, to the big green stone!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-not-yet": {
+    "text": "Not home yet! Somebody is still waiting.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cross": {
+    "text": "See the red cross? If we hop there, somebody gets left behind.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cut-off": {
+    "text": "Uh-oh! Now we can’t get to everybody. I will beam you back, and we try again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-stuck": {
+    "text": "Oopsie, no more stones! Beam up, everybody!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-again": {
+    "text": "All right, back to the start!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-watch": {
+    "text": "That was a tricky one. Watch, this was a way! Then I have new stones for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-hint": {
+    "text": "I will help you a bit. The yellow ring shows a good stone!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-thick": {
+    "text": "Look, some stones have a white top! They hold two times.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-jets": {
+    "text": "See the little volcanoes? Hop on one, and whoosh! It throws you one stone further!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-1": {
+    "text": "Everybody is home! Look at them bounce!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-2": {
+    "text": "Hot, hot, hot! But we did it! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-3": {
+    "text": "Boing, boing, home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-4": {
+    "text": "Not one little one left behind!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-5": {
+    "text": "Wow, captain! You looked ahead!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-6": {
+    "text": "Ha! Too slow, lava!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-1": {
+    "text": "Oopsie! Somebody is all alone there. Again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-2": {
+    "text": "Glub, glub! There goes our stone. Again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-3": {
+    "text": "Eek! No way across. Beam up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-cancri": {
+    "text": "We made it! This star is called 55 Cancri, and it has five planets. I will show you three of them. One is so hot that rock melts there! Tap each thing to find out more.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-cancri-all": {
+    "text": "You found out everything we showed you here! And nobody has ever seen these planets. People found them because they tug on their star.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-paint": {
+    "text": "I painted these, too! Careful, captain, the little one is still hot. Ouch, ouch, ouch! Tap a planet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-planets": {
+    "text": "Those are all my planets, captain! Now let’s go to the hot one! Bring a hat!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-hello": {
+    "text": "Here we are, at the lava ocean! Stay on the rocks, captain, and don’t dip your toes in! Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-all": {
+    "text": "That is my whole shore, captain! But look, the stones out there are sinking, and the little ones are still on them! Quick, let’s bring them home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-puzzle": {
+    "text": "Look, a glasshopper! It is made of glass, and so are its little ones. Help it pick them all up and bring them home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "lava-cancri-1": {
+    "text": "You brought every little one home!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "lava-cancri-2": {
+    "text": "On Earth, some volcanoes have a lake of lava inside. A dark skin of rock grows on top, breaks, and sinks back down!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-gift": {
+    "text": "And here is a jar of starlight for you, captain! Careful, it is still warm!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-a": {
+    "text": "This star is almost as big as our Sun, only a little bit cooler. It was the first star, after our own Sun, where people found five planets!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-letter": {
+    "text": "People sent a message to this star with a giant radio dish! It flies as fast as light, and it is still on its way. It gets there in the year 2044. You will be a grown-up by then!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-year": {
+    "text": "This planet is called Janssen. It is so close to its star that a year there is shorter than one day here. You would have a birthday every single day!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-hot": {
+    "text": "The day side of this planet is about fifteen hundred degrees hot. That is hot enough to melt rock!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-lava": {
+    "text": "Scientists think that the ground there could be one big ocean of lava. Then the floor would really be lava!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-f": {
+    "text": "This planet is called Harriot. It is just far enough from its star that it is not too hot, and not too cold. But it is much heavier than Earth, more like Saturn.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-d": {
+    "text": "This giant is called Lipperhey, and it is heavier than three Jupiters! It was the first planet people ever found that is as far from its star as Jupiter is from our Sun.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-b": {
+    "text": "This little red star travels along with the big one. But it is really, really far from it. Even light takes about six days to get from one to the other!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-tide": {
+    "text": "Scientists think that there could be giant waves of lava. They would slosh against the shore, right where the day ends and the night begins.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-clouds": {
+    "text": "Scientists think that there could be clouds of tiny lava drops, and that they don’t last long. A big space telescope looked at this planet, and it was different every time!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-dust": {
+    "text": "Scientists think that volcanoes there could blow dust into space, and make a big, patchy cloud of it around the star. But that is only one idea. Nobody is sure.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-caught": {
+    "text": "Scientists think that a giant planet could catch a whole planet, and keep it as a moon. They tried it out in a computer. But nobody has found a moon here yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-purple": {
+    "text": "Scientists think that a moon here might have water. And they think that the first life on Earth might have been purple, long before there was anything green!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-white": {
+    "text": "Scientists think that a giant planet this far from its star could have white clouds made of water, like the ones in our sky.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-mushballs": {
+    "text": "Scientists think that storms on Jupiter could make mushballs: slush inside, and a shell of ice outside. That is really what they call them!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-tide": {
+    "text": "The whole ocean is lava! It sloshes back and forth, like water in a bathtub. Slosh! It runs up over the land, and slosh, it runs back again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-clouds": {
+    "text": "The clouds here are not made of water. They are made of tiny drops of lava! They get thicker and thicker, and then, poof, they are gone again. I forgot my lava umbrella!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-dust": {
+    "text": "These volcanoes are so strong that their dust flies right out into space! It goes all the way around the star. Achoo!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-caught": {
+    "text": "See the big moon? It used to be a planet all by itself. Then it came too close, and gotcha! The giant caught it, and now it is a moon!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-purple": {
+    "text": "The sea on this moon is purple, like grape juice! It is full of tiny living things, and every one of them is purple.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-white": {
+    "text": "This giant is white all over, like a snowball! But it is not snow. It is all clouds, and there is no ground under them. None at all!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-mushballs": {
+    "text": "It hails here, but not with little hailstones. With mushballs! They are balls of slush with ice around them. The storm throws them up, and splat, they fall back down. I painted them extra big!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-sun": {
+    "text": "This planet is very, very close to its star. So its sun looks more than sixty times as wide as our Sun looks to us!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-sun": {
+    "text": "It fills up half the sky! And when it pulls on the lava, the whole ocean comes up. Feet up, everybody! Here comes the lava!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-hair": {
+    "text": "On Earth, some volcanoes make threads of glass, as thin as hair! They come from drops of lava that fly through the air and get pulled long and thin. The wind carries them away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-hair": {
+    "text": "Here the glass grows out of the ground, like grass! And when the hot wind blows, it rings like a thousand tiny bells. Listen!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-hopper": {
+    "text": "Scientists think that nothing like us could ever live in melted rock. But two of them once wondered: what if something very, very different could?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-hopper": {
+    "text": "Glasshoppers can! They are made of glass, and they love it hot. They warm their feet on the stones, and when a stone sinks, boing, they hop to the next one!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   },
   "ship-drums-intro": {
     "text": "Hear that? Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!",

@@ -131,7 +131,7 @@ export const mercury: Place = {
     // The mirrors are our own idea. Nobody has done this, so never say that a real robot did.
     intro: 'The Sun never shines into this crater, and there is ice inside! What if we bounce some sunlight in, with mirrors?',
     levels: [
-      [{ mirrors: 1 }, { mirrors: 2 }, { mirrors: 3 }],
+      [{ mirrors: 1 }, { mirrors: 2, gentle: true }, { mirrors: 3, gentle: true }],
       // Stuck mirrors are new.
       [{ mirrors: 1, stuck: 1 }, { mirrors: 2, stuck: 1 }, { mirrors: 2, stuck: 2 }, { mirrors: 3, stuck: 2 }, { mirrors: 4, stuck: 1 }],
       // Half mirrors are new.

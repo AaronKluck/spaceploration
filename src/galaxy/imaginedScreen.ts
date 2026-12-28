@@ -13,6 +13,7 @@ import { badge } from '../places/badge'
 import { Card } from '../places/card'
 import { remember, save } from '../save/save'
 import './galaxy.css'
+import { lavaShoreWorld } from './lavaShore'
 import { distanceFor, Pins } from './pins'
 import { shoreWorld } from './shore'
 import { sortCards } from './sortCards'
@@ -20,7 +21,7 @@ import { WarpShip } from './warpShip'
 import type { World } from './world'
 
 /** Every stop has its own. */
-const WORLDS: Record<StopId, () => World> = { alphaCentauri: shoreWorld }
+const WORLDS: Record<StopId, () => World> = { alphaCentauri: shoreWorld, cancri: lavaShoreWorld }
 
 /** The made-up world on one of the painted planets, and the way to the puzzle. It has a pink edge the whole time. */
 export function imaginedScreen(id: StopId): Screen {
@@ -97,9 +98,12 @@ export function imaginedScreen(id: StopId): Screen {
     quiet()
     const more = el('button', { class: 'go imagine', onclick: () => pretending() }, cards ? 'Let’s imagine!' : 'Tell me more!')
     card.open(thing.name, badge(thing.real.level), el('p', {}, real.text), more)
+    card.showPhoto(thing.real)
     speak(real)
     mark()
     function pretending(): void {
+      // The photo is only about the real part, and now he can see his world again.
+      card.hidePhoto()
       const half = el('div', { class: 'made-up' }, !!cards && badge('madeUp'), el('p', {}, pretend.text))
       more.replaceWith(half)
       half.scrollIntoView({ block: 'end', behavior: 'smooth' })

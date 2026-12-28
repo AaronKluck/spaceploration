@@ -86,6 +86,8 @@ const effects = {
     tone(330, 262, 0.78, 0.7, 'sawtooth', 0.16)
   },
   sparkle: () => [784, 988, 1319].forEach((f, i) => tone(f, f, i * 0.07, 0.22, 'sine', 0.35)),
+  /** Many tiny glass bells. */
+  chimes: () => Array.from({ length: 22 }, (_, i) => [1319, 1568, 1760, 2093, 2349, 2637][(i * 5) % 6]).forEach((f, i) => tone(f, f, i * 0.13 + ((i * 7) % 5) * 0.03, 0.5, 'sine', 0.1)),
   fanfare: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, f, i * 0.13, 0.3, 'triangle', 0.45)),
 }
 
