@@ -6412,5 +6412,11 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "cancri-dims": {
+    "text": "Nobody can see this planet. But whenever it goes past its star, the star gets a tiny bit dimmer. That happens about every eighteen hours, again and again! So people know that a planet is there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

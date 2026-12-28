@@ -35,6 +35,12 @@ it('has a photo for every fact in the photo mission, or lists it as missing', ()
 
 it('never has a photo of anything made up', () => expect(facts.filter((f) => f.level === 'madeUp' && f.photo)).toEqual([]))
 
+it('never has a photo or a drawing behind the curtain, where planets are imagined', () => {
+  const known = Object.values(stops).flatMap(({ things }) => things.flatMap((thing) => thing.facts.map(({ id }) => id)))
+  const shown = Object.values(stops).flatMap(factsAt).filter((f) => f.photo || f.drawing)
+  expect(shown.map(({ id }) => id).filter((id) => !known.includes(id))).toEqual([])
+})
+
 it('has a file for every photo, and a photo for every file', () => {
   expect(Object.keys(files).sort()).toEqual(withPhoto.map(fileOf).sort())
 })

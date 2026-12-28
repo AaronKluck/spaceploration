@@ -1049,13 +1049,16 @@ body.dragging * {
   --words: 76px;
 }
 
-.print img {
+.print :is(img, .drawing) {
   display: block;
   margin-bottom: 5px;
   width: 100%;
   height: auto;
   background: #000;
   border-radius: 4px;
+}
+
+.print img {
   animation: develop 1.6s ease-out;
 }
 
@@ -1128,7 +1131,7 @@ body.dragging * {
   transform: none;
 }
 
-.big-print img {
+.big-print :is(img, .drawing) {
   flex: 1;
   width: 100%;
   min-height: 0;
@@ -1144,6 +1147,14 @@ body.dragging * {
   color: #7fe0a3;
 }
 
+.print .drawn {
+  color: #5a3fc0;
+}
+
+.big-print .drawn {
+  color: #c4b5ff;
+}
+
 .big-print .line-icon {
   position: absolute;
   top: 24px;
@@ -1154,6 +1165,79 @@ body.dragging * {
   padding: 10px;
   background: rgb(27 17 71 / 75%);
   border-radius: 50%;
+}
+
+/* ---------- Drawings of how people found something out ---------- */
+
+.dimming {
+  opacity: 0.6;
+}
+
+.drawing :is(.dimming, .passing, .dipping) {
+  animation: 6s linear infinite;
+}
+
+.drawing .dimming {
+  animation-name: dimming;
+}
+
+.drawing .passing {
+  animation-name: passing;
+}
+
+.drawing .dipping {
+  animation-name: dipping;
+}
+
+.wobbling {
+  transform: rotate(-35deg);
+  animation: wobbling 7s linear infinite;
+}
+
+/* The planet touches the edge of the star at 34.8%, and is all the way in front of it at 40.8%. */
+@keyframes dimming {
+  0%,
+  34.8%,
+  65.2%,
+  100% {
+    opacity: 1;
+  }
+  40.8%,
+  59.2% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes passing {
+  from {
+    transform: translateX(-214px);
+  }
+  to {
+    transform: translateX(214px);
+  }
+}
+
+/* The same moments as the corners of the line below the star. */
+@keyframes dipping {
+  0%,
+  34.8%,
+  65.2%,
+  100% {
+    transform: translateY(-40px);
+  }
+  40.8%,
+  59.2% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes wobbling {
+  from {
+    transform: rotate(-35deg);
+  }
+  to {
+    transform: rotate(325deg);
+  }
 }
 
 /* ---------- Photo mission ---------- */
@@ -3370,7 +3454,8 @@ body:has(.rover .remote:not([hidden])) #bubble {
   .spot .plus,
   .reward,
   .print,
-  .print img {
+  .print img,
+  .drawing :is(.dimming, .passing, .dipping, .wobbling) {
     animation: none;
   }
 
