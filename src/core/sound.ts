@@ -36,13 +36,13 @@ function tone(from: number, to: number, at: number, length: number, type: Oscill
   osc.stop(t + length + 0.05)
 }
 
-function hiss(length: number, from: number, to: number, volume: number): void {
-  const t = ctx!.currentTime
+function hiss(length: number, from: number, to: number, volume: number, at = 0, type: BiquadFilterType = 'lowpass'): void {
+  const t = ctx!.currentTime + at
   const source = ctx!.createBufferSource()
   source.buffer = noise
   source.loop = true
   const filter = ctx!.createBiquadFilter()
-  filter.type = 'lowpass'
+  filter.type = type
   filter.frequency.setValueAtTime(from, t)
   filter.frequency.exponentialRampToValueAtTime(to, t + length)
   const gain = ctx!.createGain()
@@ -99,6 +99,11 @@ export const soundTime = (): number | undefined => (ready() ? ctx!.currentTime :
 /** One note at a moment on that clock, so that music stays even when the picture stutters. It slides if it ends somewhere else. */
 export function note(at: number, from: number, to: number, length: number, type: OscillatorType, volume: number): void {
   if (ready()) tone(from, to, Math.max(0, at - ctx!.currentTime), length, type, volume)
+}
+
+/** The same for a noise without a pitch, like a clap. The filter slides from one pitch to the other. */
+export function noiseAt(at: number, from: number, to: number, length: number, type: BiquadFilterType, volume: number): void {
+  if (ready()) hiss(length, from, to, volume, Math.max(0, at - ctx!.currentTime), type)
 }
 
 let engine: GainNode | null = null

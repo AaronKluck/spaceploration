@@ -1,38 +1,44 @@
-import { note, soundTime } from '../core/sound'
-import { BEATS, EVERY, type Drum } from './drumBoard'
+import { noiseAt, note, soundTime } from '../core/sound'
+import type { Drum } from './drumBoard'
 
 /** Seconds for one beat. Once around the wheel is four of them and a bit. */
 export const BEAT = 0.36
 /** Sounds are ordered this much ahead of time, so that they are never late. */
 const AHEAD = 0.12
 
-/**
- * Every planet has its own little tune, all from the same five notes, so that any of them sound good together. `ring` is a second
- * note above the first, and it makes each planet sound like a different thing: a bell, a wooden bar, a horn, and a big drum.
- */
-const TUNES: Record<Drum, { notes: number[]; type: OscillatorType; length: number; volume: number; ring: [times: number, length: number, volume: number] }> = {
-  e: { notes: [1047, 1175, 1319, 1175, 1047, 880], type: 'sine', length: 0.35, volume: 0.26, ring: [2.76, 0.18, 0.12] },
-  f: { notes: [523, 440, 587, 440], type: 'triangle', length: 0.14, volume: 0.5, ring: [4, 0.04, 0.25] },
-  g: { notes: [262, 294, 220], type: 'sawtooth', length: 0.3, volume: 0.17, ring: [1.007, 0.3, 0.12] },
-  h: { notes: [131, 98], type: 'sine', length: 0.6, volume: 0.8, ring: [2, 0.25, 0.4] },
-}
 /** Joins in when he gets a song right, twice around the wheel. */
 const LEAD = [1047, 0, 1175, 1319, 0, 1047, 880, 0, 1047, 784, 0, 0, 1047, 0, 1175, 1319, 0, 1568, 1319, 0, 1175, 1047, 0, 0]
 const BASS = [131, 0, 0, 165, 0, 0, 98, 0, 0, 110, 0, 0]
 
-/** The planet hits its drum. `beat` counts on from song to song. */
-export function hit(drum: Drum, beat: number, at: number, loud: number): void {
-  const { notes, type, length, volume, ring } = TUNES[drum]
-  const pitch = notes[Math.floor((beat % BEATS) / EVERY[drum])]
-  // The big drum falls, like a real one.
-  note(at, pitch * (drum === 'h' ? 1.6 : 1), pitch * 0.985, length, type, volume * loud)
-  note(at, pitch * ring[0], pitch * ring[0], ring[1], drum === 'g' ? 'sawtooth' : 'sine', ring[2] * loud)
+/** A small bell: high, and it rings on. */
+function ting(at: number, loud: number): void {
+  note(at, 2093, 2090, 0.7, 'sine', 0.24 * loud)
+  note(at, 5776, 5770, 0.35, 'sine', 0.1 * loud)
 }
 
-/** The star gets darker: a soft thump, and a deeper one for two planets. */
-export function thump(dark: number, at: number, loud: number): void {
-  note(at, dark > 1 ? 120 : 150, 42, 0.16 + dark * 0.06, 'sine', (0.35 + dark * 0.2) * loud)
+/** Two hands: only noise, and very short. */
+function clap(at: number, loud: number): void {
+  for (const late of [0, 0.013, 0.027]) noiseAt(at + late, 1500, 1300, 0.02, 'bandpass', 1.6 * loud)
+  noiseAt(at + 0.04, 1500, 1000, 0.13, 'bandpass', 1.6 * loud)
 }
+
+/** A spring: up, and down again. */
+function boing(at: number, loud: number): void {
+  note(at, 170, 520, 0.13, 'triangle', 0.65 * loud)
+  note(at + 0.11, 500, 230, 0.26, 'triangle', 0.6 * loud)
+}
+
+/** The biggest drum there is. The knock at the start is what a small speaker can play of it. */
+function boom(at: number, loud: number): void {
+  note(at, 150, 42, 0.6, 'sine', loud)
+  note(at, 520, 110, 0.22, 'triangle', 0.75 * loud)
+  noiseAt(at, 1100, 100, 0.16, 'lowpass', 1.3 * loud)
+}
+
+/** Every planet has a different kind of sound, and not only a different note, so that he can tell them apart in a song. */
+const SOUNDS: Record<Drum, (at: number, loud: number) => void> = { e: ting, f: clap, g: boing, h: boom }
+
+export const hit = (drum: Drum, at: number, loud: number): void => SOUNDS[drum](at, loud)
 
 export const bonk = (at: number): void => {
   note(at, 190, 120, 0.2, 'sawtooth', 0.2)

@@ -5340,7 +5340,7 @@
     "pitch": 1
   },
   "ship-drums-intro": {
-    "text": "Hear that? Thump! Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!",
+    "text": "Hear that? Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88

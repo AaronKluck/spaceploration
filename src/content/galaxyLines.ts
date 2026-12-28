@@ -63,7 +63,7 @@ export const SHELTER_OOPS = [
 
 /** The planet drums, at TRAPPIST-1. */
 export const DRUM_LINES = {
-  intro: ship('drums-intro', 'Hear that? Thump! Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!'),
+  intro: ship('drums-intro', 'Hear that? Every time a planet flies in front of the star, the star gets darker. Every planet plays its own beat!'),
   circles: ship('drums-circles', 'See the circles around the edge? Every circle needs a planet!'),
   none: ship('drums-none', 'And where there is no circle, no planet goes there!'),
   steps: ship('drums-steps', 'Pull a planet onto the wheel. Turn it, until all its dots line up with circles. Then press Play!'),

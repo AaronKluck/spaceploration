@@ -6,7 +6,7 @@ import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './drums.css'
 import { BEATS, beatsOf, darkness, drumsAt, drumsIn, EVERY, isWon, placed, wrongBeats, type Drum, type State } from './drumBoard'
 import { deal, openingOf } from './drumDeal'
-import { band, BEAT, Beats, bonk, hit, thump } from './drumMusic'
+import { band, BEAT, Beats, bonk, hit } from './drumMusic'
 import { DrumPanel } from './drumPanel'
 import { DrumStage } from './drumStage'
 import { newsFor, RULES, type Told } from './drumTalk'
@@ -123,7 +123,7 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
   }
 
   function strike(drum: Drum, beat: number): void {
-    hit(drum, beat, soundTime() ?? 0, 1)
+    hit(drum, soundTime() ?? 0, 1)
     stage.sing(drum, beat)
   }
 
@@ -150,17 +150,15 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
     const here = drumsAt(state, beat)
     if (mode === 'show') {
       if (count >= BEATS) return
-      const isRight = here.length === song.dark[beat]
-      if (!isRight) bonk(at)
-      if (song.dark[beat]) thump(song.dark[beat], at, 1)
-      if (isRight) for (const drum of here) hit(drum, beat, at, 1)
+      if (here.length !== song.dark[beat]) bonk(at)
+      else for (const drum of here) hit(drum, at, 1)
       return
     }
     if (solo) return
-    const loud = hushed > 0 && mode !== 'party' ? 0.4 : 1
-    if (song.dark[beat]) thump(song.dark[beat], at, loud * 0.6)
+    // The rest of the band needs some room too.
+    const loud = mode === 'party' ? 0.8 : hushed > 0 ? 0.4 : 1
     // He hears who belongs here, and louder once that planet is in its place.
-    for (const drum of drumsAt(song.answer, beat)) hit(drum, beat, at, here.includes(drum) ? loud : loud * 0.7)
+    for (const drum of drumsAt(song.answer, beat)) hit(drum, at, here.includes(drum) ? loud : loud * 0.7)
     if (mode === 'party') band(count, at)
   }
 
