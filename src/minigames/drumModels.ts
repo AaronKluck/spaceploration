@@ -268,3 +268,24 @@ export function plate(): Mesh {
   one.add(note)
   return one
 }
+
+const TIMER_STEPS = 72
+
+/** A bright ring around a planet beside the wheel. It runs out like a clock while the planet plays. */
+export class Timer {
+  readonly ring = new Mesh(new RingGeometry(1.14, 1.3, TIMER_STEPS, 1, Math.PI / 2), flat('#ffffff'))
+  private seconds = 0
+  private left = 0
+
+  start(drum?: Drum, seconds = 0): void {
+    this.seconds = this.left = seconds
+    if (drum) this.ring.material.color.set(COLOR[drum])
+  }
+
+  update(dt: number): void {
+    this.left = Math.max(0, this.left - dt)
+    this.ring.visible = this.left > 0
+    // Every step of the ring is two triangles.
+    if (this.ring.visible) this.ring.geometry.setDrawRange(0, Math.ceil((this.left / this.seconds) * TIMER_STEPS) * 6)
+  }
+}

@@ -7,7 +7,7 @@ import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { BEATS, DRUMS, drumsAt, EVERY, firstFor, type Drum, type State } from './drumBoard'
 import type { Song } from './drumDeal'
-import { angleOf, COLOR, Crosses, DrumModel, hand, Hole, passer, plate, RIM, RING, Slices, spotAt } from './drumModels'
+import { angleOf, COLOR, Crosses, DrumModel, hand, Hole, passer, plate, RIM, RING, Slices, spotAt, Timer } from './drumModels'
 
 /** His finger may be this far outside the rim and still be on the wheel. */
 const REACH = RIM + 0.75
@@ -64,6 +64,7 @@ export class DrumStage {
   private readonly crosses = new Crosses()
   private readonly models: Record<Drum, DrumModel>
   private readonly plates = DRUMS.map(plate)
+  private readonly timer = new Timer()
   private slices?: Slices
   private readonly rim = new Group()
   private holes: Hole[][] = []
@@ -87,7 +88,7 @@ export class DrumStage {
     this.star.scale.setScalar(1.02)
     this.models = Object.fromEntries(DRUMS.map((drum) => [drum, new DrumModel(drum)])) as Record<Drum, DrumModel>
     this.wheel.add(this.star, this.hand, this.rim, this.crosses.group, ...this.passers)
-    this.scene.add(this.wheel, this.puffs.mesh, ...this.plates, ...DRUMS.map((drum) => this.models[drum].group))
+    this.scene.add(this.wheel, this.puffs.mesh, this.timer.ring, ...this.plates, ...DRUMS.map((drum) => this.models[drum].group))
   }
 
   lay(song: Song, state: State): void {
@@ -209,8 +210,14 @@ export class DrumStage {
   }
 
   /** This planet plays all by itself. */
-  sing(drum: Drum, count: number): void {
-    this.models[drum].bump(count % (BEATS / EVERY[drum]))
+  sing(drum: Drum, beat: number): void {
+    this.models[drum].bump(beat / EVERY[drum])
+  }
+
+  /** A ring around this planet runs out while it plays, or goes away. */
+  playing(drum?: Drum, seconds = 0): void {
+    this.timer.start(drum, seconds)
+    if (drum) this.timer.ring.position.copy(this.slot(this.song.tray.indexOf(drum)))
   }
 
   jump(beat: number): void {
@@ -242,6 +249,7 @@ export class DrumStage {
     this.darken(now)
     this.star.rotation.y += dt * 0.15
     this.blink(dt)
+    this.timer.update(dt)
     this.slices?.update(dt)
     for (const hole of this.holes.flat()) hole.update(dt)
     DRUMS.forEach((drum) => this.move(drum, dt, now))

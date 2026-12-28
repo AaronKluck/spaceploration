@@ -4,7 +4,7 @@ import { later, type Screen } from '../core/engine'
 import { play, soundTime } from '../core/sound'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './drums.css'
-import { BEATS, darkness, drumsAt, drumsIn, EVERY, isWon, placed, wrongBeats, type Drum, type State } from './drumBoard'
+import { BEATS, beatsOf, darkness, drumsAt, drumsIn, EVERY, isWon, placed, wrongBeats, type Drum, type State } from './drumBoard'
 import { deal, openingOf } from './drumDeal'
 import { band, BEAT, Beats, bonk, hit, thump } from './drumMusic'
 import { DrumPanel } from './drumPanel'
@@ -44,8 +44,8 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
   /** Beats of this show that he has heard. */
   let judged = new Set<number>()
   let hushed = 0
-  /** The planet that plays all by itself now. */
-  let solo: { drum: Drum } | undefined
+  /** There while a planet plays all by itself, and a new one for every tap. */
+  let solo: object | undefined
   const heard = new Set<Line>()
   /** With one star, he sees at once what fits. */
   const sees = stars === 1
@@ -85,6 +85,7 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
 
   function change(drum: Drum, first?: number): void {
     if (state[drum] === first) return
+    endSolo()
     const isNew = state[drum] === undefined || first === undefined
     state = placed(state, drum, first)
     last = drum
@@ -107,22 +108,23 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
     play('thunk')
   }
 
-  /** The music stops for a moment, and he hears only this planet, at its own speed. */
+  /** The music stops, and he hears only this planet, once around the wheel at its own speed. Another tap starts it over. */
   function playAlone(drum: Drum): void {
-    if (solo?.drum === drum) return
-    const mine = (solo = { drum })
+    const mine = (solo = {})
     quiet()
-    const wait = EVERY[drum] * BEAT * 1000
-    const times = drum === 'h' ? 2 : 3
-    for (let i = 0; i < times; i++) later(i * wait, () => solo === mine && strike(drum, i))
-    later(times * wait, () => {
-      if (solo === mine) solo = undefined
-    })
+    stage.playing(drum, BEATS * BEAT)
+    for (const beat of beatsOf(drum, 0)) later(beat * BEAT * 1000, () => solo === mine && strike(drum, beat))
+    later(BEATS * BEAT * 1000, () => solo === mine && endSolo())
   }
 
-  function strike(drum: Drum, count: number): void {
-    hit(drum, count * EVERY[drum], soundTime() ?? 0, 1)
-    stage.sing(drum, count)
+  function endSolo(): void {
+    solo = undefined
+    stage.playing()
+  }
+
+  function strike(drum: Drum, beat: number): void {
+    hit(drum, beat, soundTime() ?? 0, 1)
+    stage.sing(drum, beat)
   }
 
   // ---------- The show ----------
@@ -131,7 +133,7 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
   function start(): void {
     if (mode !== 'ready') return
     mode = 'show'
-    solo = undefined
+    endSolo()
     shows++
     panel.wait()
     quiet()
@@ -155,10 +157,10 @@ export function drumScreen({ songs, stars, intro, leave, keep, won, ...run }: Dr
       return
     }
     if (solo) return
-    const loud = mode === 'party' ? 1 : hushed > 0 ? 0.18 : 0.5
+    const loud = hushed > 0 && mode !== 'party' ? 0.4 : 1
     if (song.dark[beat]) thump(song.dark[beat], at, loud * 0.6)
     // He hears who belongs here, and louder once that planet is in its place.
-    for (const drum of drumsAt(song.answer, beat)) hit(drum, beat, at, here.includes(drum) ? loud : loud * 0.6)
+    for (const drum of drumsAt(song.answer, beat)) hit(drum, beat, at, here.includes(drum) ? loud : loud * 0.7)
     if (mode === 'party') band(count, at)
   }
 
