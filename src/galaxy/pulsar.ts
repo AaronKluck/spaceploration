@@ -11,11 +11,11 @@ const flow = { value: 0 }
 /** All of this is much brighter than white, so that it also glows with full detail. */
 export const BRIGHT = '2.2'
 
-export const GLOW_VERTEX = `varying vec2 vAt; varying vec3 vPart, vSide, vEye;
+export const GLOW_VERTEX = `varying vec2 vAt; varying vec3 vPart, vSide, vEye; varying float vFar;
   void main() {
     vAt = uv; vPart = position; vSide = normalize(normalMatrix * normal);
     vec4 p = modelViewMatrix * vec4(position, 1.0);
-    vEye = normalize(-p.xyz);
+    vEye = normalize(-p.xyz); vFar = length(p.xyz);
     gl_Position = projectionMatrix * p;
   }`
 

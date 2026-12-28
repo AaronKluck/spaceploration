@@ -9,7 +9,7 @@ import type { Painted } from './paintedPlanets'
 import { glowing } from './pulsar'
 
 /** How far away the moon and the station are. When he looks at it, the pulsar is on the left, so -z is on our side. */
-const [MOON, STATION] = [1.75, 1.5]
+const [MOON, STATION] = [1.75, 1.72]
 
 /**
  * A heavy planet under very thick air. The light of the pulsar, from +x, makes the top of the clouds glow. One moon is a
@@ -25,8 +25,8 @@ export function diamond(): Painted {
   const moon = new Mesh(gemShape(), gemSkin())
   moon.scale.setScalar(0.27)
   const station = stationModel()
-  station.scale.setScalar(0.2)
-  station.position.set(-STATION, 0.42, -0.35)
+  station.scale.setScalar(0.36)
+  station.position.set(-STATION, -0.35, -0.45)
   let time = 0
   return {
     group: new Group().add(planet, halo('#6fd0ff', 0.75, 1.22, true), halo('#ff9a5a', 0.35, 1.1, true), rainbows, moon, station),

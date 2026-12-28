@@ -52,11 +52,12 @@ const beamSkin = () => {
     float far = clamp((abs(vPart.x) - 0.8) / 13.0, 0.0, 1.0);
     float middle = pow(abs(dot(normalize(vSide), normalize(vEye))), 2.4);
     float streaks = noise(vec3(abs(vPart.x) * 0.55 - flow * 2.2, vPart.yz * 1.6));
-    float fade = pow(1.0 - far, 1.7) * smoothstep(0.0, 0.03, far);
+    // Never bright right in front of us, or it would light up the whole screen on its way past.
+    float fade = pow(1.0 - far, 1.7) * smoothstep(0.0, 0.03, far) * smoothstep(2.0, 5.5, vFar);
     vec3 color = mix(vec3(0.5, 0.8, 1.0), vec3(0.12, 0.24, 1.0), far);
     gl_FragColor = vec4(color * middle * fade * (0.16 + streaks * 0.36), 1.0);`,
     {},
-    NOISE,
+    `varying float vFar; ${NOISE}`,
   )
   skin.side = DoubleSide
   return skin
