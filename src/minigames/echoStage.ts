@@ -239,9 +239,8 @@ export class EchoStage {
       model.rotation.z = isMoving ? Math.sin(this.t * Math.PI * 2) * 0.13 : 0
       const around = Math.atan2(Math.sin(one.turn - model.rotation.y), Math.cos(one.turn - model.rotation.y))
       model.rotation.y += around * (1 - Math.exp(-16 * dt)) + (this.dancing ? dt * 7 : 0)
-      // While they are at the same spot, only a glow around him shows that there are two.
-      const near = i ? model.position.distanceTo(this.him.model.position) : 9
-      model.scale.setScalar(i ? 1.16 + MathUtils.clamp(1 - near, 0, 1) * 0.16 : 1.16)
+      // While they are at the same spot, he only sees himself. Then his echo steps out of him.
+      if (i) model.visible = model.position.distanceTo(this.him.model.position) > 0.2
     })
     this.placeDots()
     if (!wasWalking || this.t < 1) return
@@ -290,7 +289,10 @@ export class EchoStage {
   }
 }
 
-const walker = (model: Group): Walker => ({ model, from: new Vector3(), to: new Vector3(), turn: 0 })
+function walker(model: Group): Walker {
+  model.scale.setScalar(1.16)
+  return { model, from: new Vector3(), to: new Vector3(), turn: 0 }
+}
 
 function isInside(part: Object3D, whole: Object3D): boolean {
   for (let node: Object3D | null = part; node; node = node.parent) if (node === whole) return true
