@@ -218,11 +218,16 @@ const SHADER = /* glsl */ `
     // Gas that comes toward us looks brighter, and gas that flies away looks darker.
     float spin = -miss * dot(cross(vec3(0.0, 0.0, 1.0), side), gas);
     float shift = sqrt(1.0 - 1.5 / r) / (1.0 - sqrt(0.5 / (r * r * r)) * spin);
-    float heat = pow(3.2 / r, 1.25) * pow(shift, 2.4) * (0.22 + thick) * bright;
-    vec3 color = mix(vec3(0.62, 0.07, 0.012), vec3(1.0, 0.33, 0.05), smoothstep(0.05, 0.5, heat));
-    color = mix(color, vec3(1.0, 0.72, 0.34), smoothstep(0.4, 1.3, heat));
-    color = mix(color, vec3(1.0, 0.95, 0.86), smoothstep(1.2, 2.6, heat));
-    return vec4(color * (0.12 + heat * 1.6), there);
+    float push = pow(shift, 2.4);
+    float heat = pow(3.2 / r, 1.35) * push * (0.22 + thick) * bright;
+    // Yellow close to the hole, then orange, then dark red. Clumps change that only a little.
+    float near = 1.0 - (r - ${GAS.from.toFixed(2)}) / ${(GAS.to - GAS.from).toFixed(2)};
+    near += (min(thick, 1.4) - 0.75) * 0.26 + (push - 1.0) * 0.1;
+    vec3 color = mix(vec3(0.42, 0.018, 0.006), vec3(0.95, 0.11, 0.012), smoothstep(0.02, 0.38, near));
+    color = mix(color, vec3(1.0, 0.31, 0.03), smoothstep(0.3, 0.66, near));
+    color = mix(color, vec3(1.0, 0.56, 0.07), smoothstep(0.64, 1.0, near));
+    color = mix(color, vec3(1.0, 0.9, 0.6), smoothstep(1.3, 3.0, heat));
+    return vec4(color * (0.08 + heat * 1.6), there);
   }
 
   void main() {
