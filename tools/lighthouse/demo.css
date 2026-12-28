@@ -15,3 +15,32 @@
 body {
   background: #0d0e30;
 }
+
+.reward .choices {
+  display: grid;
+  gap: 12px;
+}
+
+.reward .choices button:not(.go) {
+  background: #d9e9ff;
+  box-shadow: 0 5px 0 #9dbbe6;
+}
+
+.line-hint {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  left: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.line-title {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  left: 20px;
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+}

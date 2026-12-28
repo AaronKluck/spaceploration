@@ -11,6 +11,7 @@ export const LIGHTHOUSE_LINES = {
   caught: ship('caught', 'Whoosh! The beam blew us away! Back to the start.'),
   watch: ship('watch', 'That was a tricky one. Watch, this was a way! Then I have a new deck for you.'),
   two: ship('two', 'Uh-oh, now there are two beams! So one comes around twice as often. Look where they go next!'),
+  push: ship('push', 'Ooh, the green wall is on wheels! Tap the arrow, and we push it. Then the shade moves, too!'),
   hint: ship('hint', 'I will help you a bit. The yellow ring shows a good step!'),
   again: ship('again', 'All right, back to the start!'),
 } satisfies Record<string, Line>

@@ -145,6 +145,30 @@ export interface ShadowRules extends Prize {
   levels: Tower[][]
 }
 
+/** A round deck to cross while a beam turns. */
+export interface DeckRules {
+  /** Rings around the pulsar, 3 or 4. */
+  rings: number
+  beams: 1 | 2
+  /** Walls that stop the light, gaps that he can't cross, and walls that he can push. */
+  walls: number
+  gaps: number
+  carts?: number
+  /** Steps of the shortest way: at least, and at most. */
+  steps: [number, number]
+  /** Going toward the door always works, if he stays out of the light. */
+  gentle?: true
+  /** How often someone may win who only looks one step ahead, from 0 to 1. */
+  luck?: number
+}
+
+/** Cross the deck behind the walls, while the beam of a pulsar turns one notch with every step. */
+export interface LighthouseRules extends Prize {
+  kind: 'lighthouse'
+  /** One deck after another, for every star. */
+  levels: DeckRules[][]
+}
+
 /** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */
 export interface MadeUp {
   /** Also names its model in the made-up world, such as src/galaxy/shore.ts. */
@@ -208,7 +232,7 @@ export interface Imagined {
   things: MadeUp[]
   /** The words on the button to the puzzle. */
   call: string
-  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules
+  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules | LighthouseRules
   /** What the ship says when it hands him the prize. */
   gift: string
   /**

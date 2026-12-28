@@ -1,20 +1,7 @@
+import type { DeckRules } from '../content/stops'
 import { isShady, SLICES, startOf, stepsFrom, type Deck } from './lighthouseBoard'
 import { chance, dodger, guesser, looker, runner } from './lighthousePlayers'
 import { stepsToDoor, wayFrom } from './lighthouseThinking'
-
-export interface DeckRules {
-  rings: number
-  beams: 1 | 2
-  rocks: number
-  holes: number
-  loose?: number
-  /** Steps of the shortest way: at least, and at most. */
-  steps: [number, number]
-  /** Going toward the door always works, if he stays out of the light. */
-  gentle?: true
-  /** How often someone may win who only looks one step ahead, from 0 to 1. */
-  luck?: number
-}
 
 type Random = () => number
 
@@ -61,17 +48,21 @@ export function tryDeal(rules: DeckRules, random: Random): Deck | undefined {
   const start = Math.floor(random() * rings) * SLICES + FRONT
   all.splice(all.indexOf(start), 1)
   const [door] = take(1)
-  const loose = take(rules.loose ?? 0).sort((a, b) => a - b)
-  const deck: Deck = { rings, beams, beam: Math.floor(random() * SLICES), start, door, loose, rocks: take(rules.rocks), holes: take(rules.holes) }
+  const carts = take(rules.carts ?? 0).sort((a, b) => a - b)
+  const deck: Deck = { rings, beams, beam: Math.floor(random() * SLICES), start, door, carts, walls: take(rules.walls), gaps: take(rules.gaps) }
   const first = startOf(deck)
   // He starts in the dark, and the door is where the light can get to it.
   if (!isShady(deck, first, start) || isShady(deck, first, door)) return undefined
-  if (!stepsToDoor(deck, first).has(start) && !loose.length) return undefined
-  const way = wayFrom(deck, first)
-  if (!way || way.length < rules.steps[0] || way.length > rules.steps[1]) return undefined
-  if (loose.length && wayFrom({ ...deck, rocks: [...deck.rocks, ...loose], loose: [] }, { ...first, loose: [] })) return undefined
+  if (!stepsToDoor(deck, first).has(start) && !carts.length) return undefined
+  // The quickest checks come first.
   if (stepsFrom(deck, first).length < 3) return undefined
-  if (chance(deck, runner) > HASTY || chance(deck, guesser) > GUESSING) return undefined
-  if (rules.gentle) return chance(deck, looker) > 0.999 ? deck : undefined
-  return chance(deck, looker) <= luck && chance(deck, dodger) <= Math.max(luck, 0.2) ? deck : undefined
+  // Walls that he can push are always needed.
+  if (carts.length && wayFrom({ ...deck, walls: [...deck.walls, ...carts], carts: [] }, { ...first, carts: [] })) return undefined
+  const way = wayFrom(deck, first, rules.steps[1])
+  if (!way || way.length < rules.steps[0] || chance(deck, runner) > HASTY) return undefined
+  const looks = chance(deck, looker)
+  if (rules.gentle ? looks < 0.999 : looks > luck) return undefined
+  // There are too many ways to push walls around to work out how lucky a guess can be, but the test plays them.
+  if (carts.length) return deck
+  return chance(deck, guesser) <= GUESSING && (rules.gentle || chance(deck, dodger) <= Math.max(luck, 0.2)) ? deck : undefined
 }

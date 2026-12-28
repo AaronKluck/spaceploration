@@ -1,4 +1,4 @@
-import { AdditiveBlending, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, RingGeometry, ShaderMaterial, Shape, SphereGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three'
+import { AdditiveBlending, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, RingGeometry, ShaderMaterial, Shape, ShapeGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { once } from '../core/once'
@@ -36,7 +36,7 @@ export const plateSkin = (): MeshPhysicalMaterial =>
   once('deck-plate-skin', () =>
     edit(new MeshPhysicalMaterial({ roughness: 0.55, metalness: 0.25, clearcoat: 0.2, bumpMap: grain(), bumpScale: 2 }), 'deck-plate', {
       uniforms: beamLight,
-      vertex: ['varying vec2 vFloor;', 'vFloor = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xz;'],
+      vertex: ['varying vec2 vFloor;', 'vFloor = (instanceMatrix * vec4(transformed, 1.0)).xz;'],
       head: `varying vec2 vFloor; ${BEAM_HEAD}`,
       color: LIT_PLATE,
     }),
@@ -51,6 +51,22 @@ export const wallModel = (ring: number, number: number): Mesh => {
   const shape = once(`deck-wall-${ring}-${number % 3}`, () => roughen(arc(middleOf(ring) - half, middleOf(ring) + half, 0.0, WALL, 0.05).translate(0, WALL + TOP, 0), 0.09, 2.6, (number % 3) * 4 + ring))
   return solid(shape, once('deck-wall-skin', () => new MeshPhysicalMaterial({ color: '#bd8257', roughness: 0.7, bumpMap: grain(), bumpScale: 6 })))
 }
+
+/** A wall on wheels that he can push. It is as wide as its slice, too. */
+export const cartModel = (ring: number): Mesh => {
+  const half = ((EDGES[ring + 1] - EDGES[ring]) * THICK) / 2
+  const shape = once(`deck-cart-${ring}`, () => arc(middleOf(ring) - half, middleOf(ring) + half, 0.02, WALL * 0.86, 0.07).translate(0, WALL + TOP, 0))
+  const skin = once('deck-cart-skin', () => new MeshPhysicalMaterial({ color: '#7be0d0', emissive: '#0c6a66', emissiveIntensity: 0.5, roughness: 0.2, clearcoat: 1, metalness: 0.1 }))
+  return solid(shape, skin)
+}
+
+/** On top of a wall that he can push now. It points along x. */
+export const pushMark = (): Mesh =>
+  flat('push', '#ffffff', () => {
+    const arrow = new Shape()
+    ;[[-0.3, -0.09], [0.02, -0.09], [0.02, -0.24], [0.34, 0], [0.02, 0.24], [0.02, 0.09], [-0.3, 0.09]].forEach(([x, y], i) => (i ? arrow.lineTo(x, y) : arrow.moveTo(x, y)))
+    return new ShapeGeometry(arrow).rotateX(-Math.PI / 2)
+  })
 
 /** The way out: a round hatch with a green glow. */
 export function doorModel(): Group {
@@ -87,18 +103,4 @@ export function crossMark(): Group {
   const [white, red] = [flat('cross-white', '#fffffe', () => bars(0.08)), flat('cross-red', '#e0142c', () => bars(0))]
   red.renderOrder = 7
   return new Group().add(white, red)
-}
-
-/** Stands in for whoever crosses the deck in the end. */
-export function helperModel(): Group {
-  const body = solid(once('helper-body', () => new SphereGeometry(0.26, 32, 24)), '#ff8f2e')
-  body.position.y = 0.33
-  const lens = solid(once('helper-lens', () => new SphereGeometry(0.13, 24, 16)), '#1c2340')
-  lens.position.set(0, 0.38, 0.18)
-  const feet = [0, 1, 2].map((i) => {
-    const foot = solid(once('helper-foot', () => new SphereGeometry(0.075, 16, 12)), '#7a3d10')
-    foot.position.set(Math.sin(i * 2.09) * 0.17, 0.06, Math.cos(i * 2.09) * 0.17)
-    return foot
-  })
-  return new Group().add(body, lens, ...feet)
 }

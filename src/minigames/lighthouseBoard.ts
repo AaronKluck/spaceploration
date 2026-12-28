@@ -12,18 +12,18 @@ export interface Deck {
   door: number
   /** The slice where the first beam starts. */
   beam: number
-  /** Rocks that stay where they are, and holes that he can't cross but light can. */
-  rocks: number[]
-  holes: number[]
+  /** Rocks that stay where they are, and gaps that he can't cross but light can. */
+  walls: number[]
+  gaps: number[]
   /** Rocks that he can push, where they are at the start. */
-  loose: number[]
+  carts: number[]
 }
 
 export interface State {
   at: number
   /** The slice with the first beam in it. */
   beam: number
-  loose: number[]
+  carts: number[]
 }
 
 export type Way = 'in' | 'out' | 'back' | 'on' | 'wait'
@@ -41,7 +41,7 @@ export const ringOf = (spot: number): number => Math.floor(spot / SLICES)
 export const sliceOf = (spot: number): number => spot % SLICES
 const turned = (slice: number, by: number): number => (slice + by + SLICES) % SLICES
 
-export const startOf = ({ start, beam, loose }: Deck): State => ({ at: start, beam, loose })
+export const startOf = ({ start, beam, carts }: Deck): State => ({ at: start, beam, carts })
 
 /** The spot next to this one, or none past the edge. */
 function next({ rings }: Deck, spot: number, way: Way): number | undefined {
@@ -52,11 +52,11 @@ function next({ rings }: Deck, spot: number, way: Way): number | undefined {
   return to < 0 || to >= rings ? undefined : to * SLICES + slice
 }
 
-export const isRock = (deck: Deck, state: State, spot: number): boolean => deck.rocks.includes(spot) || state.loose.includes(spot)
+export const isWall = (deck: Deck, state: State, spot: number): boolean => deck.walls.includes(spot) || state.carts.includes(spot)
 
 /** The first ring in this slice that the light does not get past, or the number of rings. */
 export function reach(deck: Deck, state: State, slice: number): number {
-  for (let ring = 0; ring < deck.rings; ring++) if (isRock(deck, state, ring * SLICES + slice)) return ring
+  for (let ring = 0; ring < deck.rings; ring++) if (isWall(deck, state, ring * SLICES + slice)) return ring
   return deck.rings
 }
 
@@ -71,17 +71,17 @@ export const isLit = (deck: Deck, state: State, spot: number, beam = state.beam)
 export function stepsFrom(deck: Deck, state: State): Step[] {
   return WAYS.flatMap((way): Step[] => {
     const to = next(deck, state.at, way)
-    if (to === undefined || deck.rocks.includes(to) || deck.holes.includes(to)) return []
-    if (!state.loose.includes(to)) return [{ way, to }]
+    if (to === undefined || deck.walls.includes(to) || deck.gaps.includes(to)) return []
+    if (!state.carts.includes(to)) return [{ way, to }]
     const on = next(deck, to, way)
-    if (on === undefined || isRock(deck, state, on) || deck.holes.includes(on) || on === deck.door) return []
+    if (on === undefined || isWall(deck, state, on) || deck.gaps.includes(on) || on === deck.door) return []
     return [{ way, to, push: { from: to, to: on } }]
   })
 }
 
 /** He moves first, and then the beam turns. */
 export function moved(state: State, { to, push }: Step): State {
-  return { ...state, at: to, loose: push ? state.loose.map((spot) => (spot === push.from ? push.to : spot)).sort((a, b) => a - b) : state.loose }
+  return { ...state, at: to, carts: push ? state.carts.map((spot) => (spot === push.from ? push.to : spot)).sort((a, b) => a - b) : state.carts }
 }
 
 export const turnedOn = (state: State): State => ({ ...state, beam: turned(state.beam, 1) })

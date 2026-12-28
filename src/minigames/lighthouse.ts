@@ -1,12 +1,13 @@
 import { LIGHTHOUSE_CHEERS, LIGHTHOUSE_LINES, LIGHTHOUSE_OOPS } from '../content/lighthouseLines'
-import type { Stop } from '../content/stops'
+import type { DeckRules, Stop } from '../content/stops'
 import { later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
+import type { Crosser } from '../galaxy/crosser'
 import '../galaxy/galaxy.css'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './lighthouse.css'
 import { after, isCaught, isLit, isWon, moved, startOf, stepsFrom, type State, type Step } from './lighthouseBoard'
-import { deal, DealAhead, type DeckRules } from './lighthouseDeal'
+import { deal, DealAhead } from './lighthouseDeal'
 import { LighthousePanel } from './lighthousePanel'
 import { LighthouseStage } from './lighthouseStage'
 import { wayFrom } from './lighthouseThinking'
@@ -23,9 +24,9 @@ const WORK = 3
 const HELP = { next: 1, crosses: 2, good: 3 }
 
 /** Cross the deck to the green door. The beam turns one notch with every step. More `stars` are harder. */
-export function lighthouseScreen(stop: Pick<Stop, 'id'>, levels: DeckRules[][], stars: number, celebrate: (ui: HTMLElement) => void): Screen {
+export function lighthouseScreen(stop: Pick<Stop, 'id'>, levels: DeckRules[][], stars: number, celebrate: (ui: HTMLElement) => void, crosser?: Crosser): Screen {
   const decks = levels[stars - 1]
-  const stage = new LighthouseStage()
+  const stage = new LighthouseStage(crosser)
   const panel = new LighthousePanel(stop, { wait: () => tap(state.at), retry })
 
   let done = Math.min(runAt(stop.id, stars), decks.length - 1)
@@ -61,6 +62,13 @@ export function lighthouseScreen(stop: Pick<Stop, 'id'>, levels: DeckRules[][], 
     tries = TRIES
     stage.lay(deck)
     begin()
+    explain()
+  }
+
+  /** What is new on this deck. */
+  function explain(): void {
+    if (deck.carts.length) tell(LIGHTHOUSE_LINES.push)
+    else if (deck.beams === 2) tell(LIGHTHOUSE_LINES.two)
   }
 
   function ready(): void {
@@ -177,7 +185,10 @@ export function lighthouseScreen(stop: Pick<Stop, 'id'>, levels: DeckRules[][], 
       ahead = nextOne()
     }
     newDeck()
-    if (help() >= HELP.good) tell(LIGHTHOUSE_LINES.hint)
+    if (help() >= HELP.good && !heard.has(LIGHTHOUSE_LINES.hint)) {
+      quiet()
+      tell(LIGHTHOUSE_LINES.hint)
+    }
   }
 
   /** Starting over costs a try, or he could just try everything. */
@@ -210,7 +221,7 @@ export function lighthouseScreen(stop: Pick<Stop, 'id'>, levels: DeckRules[][], 
   }
 
   later(500, () => {
-    if (stars > 1) return tell(LIGHTHOUSE_LINES.two)
+    if (stars > 1) return explain()
     tell(LIGHTHOUSE_LINES.intro)
     later(speakingTime(LIGHTHOUSE_LINES.intro.text), () => hasMoved || tell(LIGHTHOUSE_LINES.steps))
   })
