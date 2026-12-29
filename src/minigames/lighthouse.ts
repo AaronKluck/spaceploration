@@ -6,7 +6,7 @@ import { play } from '../core/sound'
 import '../galaxy/galaxy.css'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './lighthouse.css'
-import { after, isCaught, isLit, isWon, moved, startOf, stepsFrom, type State, type Step } from './lighthouseBoard'
+import { after, isCaught, isLit, isWon, moved, startOf, stepsFrom, type Deck, type State, type Step } from './lighthouseBoard'
 import { deal, DealAhead } from './lighthouseDeal'
 import { LighthousePanel } from './lighthousePanel'
 import { LighthouseStage } from './lighthouseStage'
@@ -20,7 +20,8 @@ const WORK = 3
 
 /**
  * What the game shows him. With one star he sees where the beam goes next, and a cross wherever it would get him. With two
- * he only sees where it goes next, and with three he works that out himself. Every deck he loses adds one more.
+ * he only sees where it goes next, and with three he works that out himself. Every loss adds one more, but only for that
+ * deck, also when he comes back to it later.
  */
 const HELP = { next: 1, crosses: 2, good: 3 }
 
@@ -31,7 +32,8 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
   const panel = new LighthousePanel(stop, { wait: () => tap(state.at), retry })
 
   let done = Math.min(runAt(stop.id, stars), decks.length - 1)
-  let losses = 0
+  /** How often he lost each deck. */
+  const losses = decks.map(() => 0)
   let tries = TRIES
   let deck = deal(decks[done])
   let ahead = nextOne()
@@ -41,7 +43,7 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
   let next: number | undefined
   let hasMoved = false
   const heard = new Set<Line>()
-  const help = (): number => 3 - stars + losses
+  const help = (): number => 3 - stars + losses[done]
   stage.lay(deck)
   begin()
 
@@ -58,7 +60,7 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
     ready()
   }
 
-  function newDeck(made = deal(decks[done], deck)): void {
+  function newDeck(made: Deck): void {
     deck = made
     tries = TRIES
     stage.lay(deck)
@@ -81,7 +83,8 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
     const here = marks.find(({ step }) => step.way === 'wait')
     stage.mark(marks.filter((one) => one !== here), help() >= HELP.next)
     panel.canWait(true, !!here?.isTrap, !!here?.isGood)
-    if (marks.some((one) => one.isTrap)) tell(heard.has(LIGHTHOUSE_LINES.cross) ? LIGHTHOUSE_LINES.wait : LIGHTHOUSE_LINES.cross)
+    if (good) tell(LIGHTHOUSE_LINES.hint)
+    else if (marks.some((one) => one.isTrap)) tell(heard.has(LIGHTHOUSE_LINES.cross) ? LIGHTHOUSE_LINES.wait : LIGHTHOUSE_LINES.cross)
     const tapped = next
     next = undefined
     if (tapped !== undefined) tap(tapped)
@@ -120,7 +123,6 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
 
   function won(): void {
     done++
-    losses = 0
     keepRun(stop.id, stars, done)
     panel.showDecks(done, decks.length)
     panel.canRetry(false)
@@ -137,17 +139,20 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
     later(Math.max(2400, speakingTime(cheer.text)), () => {
       const made = ahead!.finish()
       ahead = nextOne()
-      newDeck(made)
       quiet()
+      newDeck(made)
     })
   }
 
   function lose(): void {
     useTry()
-    const line = tries ? oopsFor(LIGHTHOUSE_LINES.caught) : LIGHTHOUSE_LINES.watch
+    const line = tries ? oopsFor(isReminded() ? LIGHTHOUSE_LINES.wait : LIGHTHOUSE_LINES.caught) : LIGHTHOUSE_LINES.watch
     stage.blowAway(() => later(tries ? 500 : speakingTime(line.text) * 0.6, () => (tries ? begin() : showWay())))
     later(350, () => shipSays(line))
   }
+
+  /** With two stars, his second miss reminds him that he can wait. */
+  const isReminded = (): boolean => stars === 2 && tries === 1 && !heard.has(LIGHTHOUSE_LINES.wait)
 
   function useTry(): void {
     tries--
@@ -157,6 +162,7 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
 
   /** A way that works, and then a new deck. In a long run he also goes back one. */
   function showWay(): void {
+    ahead = new DealAhead(decks[oneBack()], deck)
     begin()
     mode = 'busy'
     stage.mark([], true)
@@ -178,18 +184,15 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
     later(600, () => walk(wayFrom(deck, state)!))
   }
 
+  const oneBack = (): number => (stars > 1 ? Math.max(0, done - 1) : done)
+
   function afterLoss(): void {
-    losses++
-    if (stars > 1 && done) {
-      done--
-      keepRun(stop.id, stars, done)
-      ahead = nextOne()
-    }
-    newDeck()
-    if (help() >= HELP.good && !heard.has(LIGHTHOUSE_LINES.hint)) {
-      quiet()
-      tell(LIGHTHOUSE_LINES.hint)
-    }
+    losses[done]++
+    done = oneBack()
+    if (stars > 1) keepRun(stop.id, stars, done)
+    const made = ahead!.finish()
+    ahead = nextOne()
+    newDeck(made)
   }
 
   /** Starting over costs a try, or he could just try everything. */

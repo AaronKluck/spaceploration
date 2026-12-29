@@ -195,7 +195,8 @@ export interface DeckRules {
   steps: [number, number]
   /** Going toward the door always works, if he stays out of the light. */
   gentle?: true
-  /** How often someone may win who only looks one step ahead, from 0 to 1. */
+  /** How often that has to work at least, and at most, from 0 to 1. */
+  fair?: number
   luck?: number
 }
 

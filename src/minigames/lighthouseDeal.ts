@@ -29,7 +29,11 @@ export function deal(rules: DeckRules | Deck[], last?: Deck): Deck {
 export class DealAhead {
   private made?: Deck
 
-  constructor(private readonly rules: DeckRules | Deck[]) {}
+  /** `last` is the deck he had before, so that he does not get it again. */
+  constructor(
+    private readonly rules: DeckRules | Deck[],
+    private readonly last?: Deck,
+  ) {}
 
   work(ms: number): void {
     if (Array.isArray(this.rules)) return
@@ -38,7 +42,7 @@ export class DealAhead {
   }
 
   finish(): Deck {
-    return this.made ?? deal(this.rules)
+    return this.made ?? deal(this.rules, this.last)
   }
 }
 
@@ -77,9 +81,9 @@ export function isDeep(deck: Deck, { steps: [least, most] }: DeckRules): boolean
 export const isForRunners = (deck: Deck): boolean => chance(deck, runner) > HASTY
 
 /** With `gentle`, looking one step ahead always works. Nothing simpler does, however easy the deck is. */
-function isHardToGuess(deck: Deck, { gentle, luck = 1 }: DeckRules): boolean {
+function isHardToGuess(deck: Deck, { gentle, fair = 0, luck = 1 }: DeckRules): boolean {
   if (isForRunners(deck)) return false
   const looks = chance(deck, looker)
-  if (gentle ? looks < 0.999 : looks > luck) return false
+  if (gentle ? looks < 0.999 : looks < fair || looks > luck) return false
   return chance(deck, guesser) <= GUESSING && (!!gentle || chance(deck, dodger) <= Math.max(luck, 0.2))
 }

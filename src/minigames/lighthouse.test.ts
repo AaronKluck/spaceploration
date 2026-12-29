@@ -86,8 +86,14 @@ describe('a whole run', () => {
 
   it('for one star is not won by only staying out of the light', () => expect(run(1, dodger)).toBeLessThan(0.2))
 
-  it('for two or three stars takes a plan', () => {
-    for (const star of [2, 3]) for (const player of [dodger, looker]) expect(run(star, player)).toBeLessThan(0.01)
+  it('for two stars takes more than looking one step ahead, but that often helps on every deck', () => {
+    for (const rules of levels[1]) expect(rate(rules, looker)).toBeGreaterThan(0.1)
+    expect(run(2, looker)).toBeLessThan(0.6)
+    expect(run(2, dodger)).toBeLessThan(0.02)
+  }, 20_000)
+
+  it('for three stars takes a plan', () => {
+    for (const player of [dodger, looker]) expect(run(3, player)).toBeLessThan(0.01)
   }, 20_000)
 
   it('gets harder with every star for somebody who thinks a few steps ahead', () => {
