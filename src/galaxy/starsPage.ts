@@ -1,5 +1,5 @@
 import { Group, Object3D, PerspectiveCamera } from 'three'
-import { GALAXY_LINES, SHIP_LINES } from '../content/galaxyLines'
+import { GALAXY_LINES, JAR_LINES, SHIP_LINES } from '../content/galaxyLines'
 import { stops, type StopId } from '../content/stops'
 import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
@@ -15,7 +15,7 @@ import './galaxy.css'
 import { distanceFor, namePin, Pins } from './pins'
 import { RealStars } from './realStars'
 import { star, thingModel, type Model } from './star'
-import { canWarpTo } from './unlock'
+import { canWarpTo, nextJarAt } from './unlock'
 import { WarpShip } from './warpShip'
 
 type Spot = [x: number, y: number]
@@ -79,7 +79,10 @@ export function starsPage(fromHome = false): Screen {
     if (id === 'sun') return namePin('Our Sun', tap, 'Our Sun')
     if (!isStop(id)) return withClass(namePin('A star for later', tap, el('span', { class: 'who' }, icon('lock'), '???')), 'locked')
     const { name, lightYears } = stops[id]
-    const pin = namePin(name, tap, name, el('small', {}, `${Math.round(lightYears).toLocaleString('en-US')} light-years`), starsAt(id) > 0 && starRow(id))
+    const isLocked = !canWarpTo(id)
+    const title = el('span', { class: 'who' }, isLocked && icon('lock'), name)
+    const pin = namePin(name, tap, title, el('small', {}, `${Math.round(lightYears).toLocaleString('en-US')} light-years`), starsAt(id) > 0 && starRow(id))
+    if (isLocked) return withClass(pin, 'locked')
     return save.stops.includes(id) ? pin : withClass(pin, 'hint')
   }
 
@@ -94,7 +97,12 @@ export function starsPage(fromHome = false): Screen {
       return go(id === save.shipAt ? { name: 'stop', id } : { name: 'warp', to: id })
     }
     play(id === 'sun' ? 'tap' : 'thunk')
-    say(id === 'sun' ? GALAXY_LINES.sun : GALAXY_LINES.later)
+    say(id === 'sun' ? GALAXY_LINES.sun : tooFar())
+  }
+
+  function tooFar(): Line {
+    const from = nextJarAt()
+    return from && from in JAR_LINES ? JAR_LINES[from as keyof typeof JAR_LINES] : GALAXY_LINES.later
   }
 
   function shipSays(line: Line): void {

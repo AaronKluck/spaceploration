@@ -7648,5 +7648,41 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "galaxy-jar-alphaCentauri": {
+    "text": "That star is still too far away! First, win the jar of starlight at Alpha Centauri.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-jar-trappist1": {
+    "text": "That star is still too far away! First, win the jar of starlight at TRAPPIST-1.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-jar-cancri": {
+    "text": "That star is still too far away! First, win the jar of starlight at 55 Cancri.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-jar-kepler16": {
+    "text": "That star is still too far away! First, win the jar of starlight at Kepler-16.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-jar-betelgeuse": {
+    "text": "That star is still too far away! First, win the jar of starlight at Betelgeuse.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "galaxy-jar-crab": {
+    "text": "That star is still too far away! First, win the jar of starlight at the Crab pulsar.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }

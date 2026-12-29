@@ -54,13 +54,6 @@
   }
 }
 
-/* A phone held sideways: beside the Sun, below Earth and Mars. */
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  [data-view='easy'] .views {
-    left: 21vw;
-  }
-}
-
 /* A drawing of one piece: metal, with a glowing line. */
 .reward .piece-picture {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23221b4d'/%3E%3Cg transform='rotate(-28 50 50)'%3E%3Cpath d='M12 34l70-3 7 11-6 9 5 14-74 2 5-12-8-9z' fill='%232d5169'/%3E%3Cpath d='M13 31l70-3 6 11-6 9 5 13-73 2 5-11-8-9z' fill='%236ba0bf'/%3E%3Cpath d='M18 47h64M30 36v7M42 51v7M50 51v5M64 35v8M73 51v6' stroke='%23a8fff0' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
