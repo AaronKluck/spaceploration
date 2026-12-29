@@ -89,7 +89,7 @@ const rainbowSkin = () => {
 const gemShape = () => once('gem', () => new IcosahedronGeometry(1, 1).toNonIndexed())
 
 /** Every face has its own color of the rainbow, which changes as it turns. */
-export const gemSkin = (): MeshPhysicalMaterial =>
+const gemSkin = (): MeshPhysicalMaterial =>
   once('gem-skin', () =>
     edit(new MeshPhysicalMaterial({ color: '#dff4ff', roughness: 0.06, metalness: 0.1, clearcoat: 1, flatShading: true, envMapIntensity: 3 }), 'gem', {
       vertex: ['varying vec3 vPart;', 'vPart = position;'],

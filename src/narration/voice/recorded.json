@@ -5177,12 +5177,6 @@
     "speed": 1.1,
     "pitch": 0.88
   },
-  "ship-alphaCentauri-glow": {
-    "text": "Something lives in the water, and it glows when a flare comes. Look! The whole edge of the ocean lights up!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
   "ship-alphaCentauri-planets": {
     "text": "Those are all my planets, captain! Now let’s land on the eyeball one!",
     "voice": "am_santa",
@@ -6629,12 +6623,6 @@
     "speed": 1.1,
     "pitch": 0.88
   },
-  "ship-crab-hello": {
-    "text": "Hello? Anybody home? No, they left long ago! But somebody small lives here now. Hold on tight when the beam comes by. Tap around!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
   "ship-crab-all": {
     "text": "One flumbrella wants to go home to the other side! But the way goes right around the pulsar. Let’s help it across, from shade to shade!",
     "voice": "am_santa",
@@ -6642,7 +6630,7 @@
     "pitch": 0.88
   },
   "crab-compass": {
-    "text": "In twenty seventeen, people tried something new on the space station. They watched four blinking pulsars to find out where the station was. And it worked!",
+    "text": "In 2017, people tried something new on the space station. They watched four blinking pulsars to find out where the station was. And it worked!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -6654,19 +6642,13 @@
     "pitch": 0.88
   },
   "crab-fungus": {
-    "text": "Scientists think that some black molds on Earth might get energy from dangerous rays that hurt other living things. In a lab, they even grew faster!",
+    "text": "Scientists think that some black molds on Earth might eat dangerous rays, like the ones in this beam! That could give them energy. In a lab, they even grew faster.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
-  "ship-crab-fungus": {
-    "text": "These are beamcaps! Everybody else hides from the beam, but they love it. Here it comes. Open wide! Mmm, breakfast!",
-    "voice": "am_santa",
-    "speed": 1.1,
-    "pitch": 0.88
-  },
   "crab-bears": {
-    "text": "Water bears are animals so small that you can hardly see them. Some of them flew through open space for twelve days, with no air at all. And a lot of them lived!",
+    "text": "Can an animal live out in space, with no air? That is very hard! But on Earth there are tiny animals called water bears. Some of them flew through open space for twelve days, and a lot of them lived!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -6703,6 +6685,24 @@
   },
   "ship-crab-gift": {
     "text": "And this is for you, captain! Starlight from the fastest spinner of our whole trip. Careful, it makes the jar wobble!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-alphaCentauri-glow": {
+    "text": "Something lives in the water, and it glows when a flare comes. Look! The whole edge of the ocean lights up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-hello": {
+    "text": "Hello? Anybody home? No, they left long ago! But somebody small lives here now. Hold on tight when the beam comes by. Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-fungus": {
+    "text": "These are beamcaps! Everybody else hides from the beam, but they love it. Here it comes. Open wide! Mmm, breakfast!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88

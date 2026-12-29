@@ -10,7 +10,6 @@ import { sceneIn } from '../world/sky'
 import { Beamcaps } from './beamcaps'
 import { livePulsar } from './crabModels'
 import { crabSky } from './crabSky'
-import type { Crosser } from './crosser'
 import { diamond } from './diamond'
 import { flumbrella } from './flumbrella'
 import { StarCompass } from './starCompass'
@@ -48,7 +47,7 @@ export function stationWorld(): World {
   const caps = new Beamcaps()
   caps.group.position.set(2.05, 0.32, -0.6)
   const herd = HERD.map(([x, z, size], i) => {
-    const one: Crosser = flumbrella()
+    const one = flumbrella()
     one.group.position.set(x, 0, z)
     one.group.scale.setScalar(size)
     return { one, x, z, way: i * 1.7, tuck: 0 }

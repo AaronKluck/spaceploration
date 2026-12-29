@@ -1,7 +1,6 @@
 import { BufferAttribute, BufferGeometry, DoubleSide, Group, MathUtils, Mesh, SphereGeometry } from 'three'
 import { calm } from '../core/engine'
 import { once } from '../core/once'
-import type { Crosser } from './crosser'
 import { flesh } from './flesh'
 import { Noodle } from './noodle'
 
@@ -9,11 +8,18 @@ const RIBS = 9
 const ALONG = 8
 const FEET = 5
 
+/** About 0.7 tall, on y = 0, and it goes toward +z. */
+export interface Flumbrella {
+  group: Group
+  /** `tuck` is 1 while it hides from the light, and `go` is 1 while it moves. */
+  update(dt: number, tuck: number, go: number): void
+}
+
 /**
  * A made-up animal that brings its own shade. It mixes a frilled lizard's frill, a cuttlefish's skin, a sea urchin's tube
  * feet and a peacock mantis shrimp's eyes. The frill is up like an umbrella when it goes, and folds around it when it hides.
  */
-export function flumbrella(): Crosser {
+export function flumbrella(): Flumbrella {
   const group = new Group()
   const skin = flesh('flumbrella-skin', '0.6, 1.0, 0.9', { color: '#1e9c8a' }, 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.85, 0.3), step(0.62, noise(vPart * 26.0)) * 0.8);')
   const frill = new Mesh(new BufferGeometry(), flesh('flumbrella-frill', '1.0, 0.8, 0.5', { color: '#ff7a3c', side: DoubleSide, emissive: '#7a1c3c', emissiveIntensity: 0.4 }, `

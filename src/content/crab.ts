@@ -133,19 +133,19 @@ export const crab: Stop = {
       {
         id: 'compass',
         name: 'The star compass',
-        real: fact('known', 'compass', 'Finding the way with pulsars', 'In twenty seventeen, people tried something new on the space station. They watched four blinking pulsars to find out where the station was. And it worked!', FIND_THE_WAY),
+        real: fact('known', 'compass', 'Finding the way with pulsars', 'In 2017, people tried something new on the space station. They watched four blinking pulsars to find out where the station was. And it worked!', FIND_THE_WAY),
         pretend: 'This is their old compass! Every little light on it is a pulsar, and each one blinks in its own way. It still works! Look, this line goes all the way to your house!',
       },
       {
         id: 'fungus',
         name: 'Beamcaps',
-        real: fact('think', 'fungus', 'Black mushrooms', 'Scientists think that some black molds on Earth might get energy from dangerous rays that hurt other living things. In a lab, they even grew faster!', 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000457'),
+        real: fact('think', 'fungus', 'Black mushrooms', 'Scientists think that some black molds on Earth might eat dangerous rays, like the ones in this beam! That could give them energy. In a lab, they even grew faster.', 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000457'),
         pretend: 'These are beamcaps! Everybody else hides from the beam, but they love it. Here it comes. Open wide! Mmm, breakfast!',
       },
       {
         id: 'crosser',
         name: 'Flumbrellas',
-        real: fact('known', 'bears', 'Tough little animals', 'Water bears are animals so small that you can hardly see them. Some of them flew through open space for twelve days, with no air at all. And a lot of them lived!', 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space'),
+        real: fact('known', 'bears', 'Tough little animals', 'Can an animal live out in space, with no air? That is very hard! But on Earth there are tiny animals called water bears. Some of them flew through open space for twelve days, and a lot of them lived!', 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space'),
         pretend: 'Those are flumbrellas! They bring their own shade. When the beam comes, they fold up all around, and nobody is home. When it is gone, pop! Out they come!',
       },
     ],

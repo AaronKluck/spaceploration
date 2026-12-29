@@ -3,7 +3,6 @@ import { LIGHTHOUSE_CHEERS, LIGHTHOUSE_LINES, LIGHTHOUSE_OOPS } from '../content
 import type { LighthouseRules, Stop } from '../content/stops'
 import { later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
-import type { Crosser } from '../galaxy/crosser'
 import '../galaxy/galaxy.css'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './lighthouse.css'
@@ -26,9 +25,9 @@ const WORK = 3
 const HELP = { next: 1, crosses: 2, good: 3 }
 
 /** Cross the deck to the green door. The beam turns one notch with every step. More `stars` are harder. */
-export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: number, crosser?: Crosser, celebrate = (ui: HTMLElement): void => givePrize(ui, stop, rules, 'Across the deck again!', stars)): Screen {
+export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: number): Screen {
   const decks = rules.levels[stars - 1]
-  const stage = new LighthouseStage(crosser)
+  const stage = new LighthouseStage()
   const panel = new LighthousePanel(stop, { wait: () => tap(state.at), retry })
 
   let done = Math.min(runAt(stop.id, stars), decks.length - 1)
@@ -130,7 +129,7 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
     if (done === decks.length) {
       return later(2200, () => {
         panel.hideTools()
-        celebrate(panel.ui)
+        givePrize(panel.ui, stop, rules, 'Across the deck again!', stars)
       })
     }
     const cheer = LIGHTHOUSE_CHEERS[(done + stars) % LIGHTHOUSE_CHEERS.length]

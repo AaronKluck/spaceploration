@@ -3,7 +3,6 @@ import { calm } from '../core/engine'
 import { note, noiseAt, play, soundTime } from '../core/sound'
 import { crabSky } from '../galaxy/crabSky'
 import { wisps } from '../galaxy/pulsar'
-import type { Crosser } from '../galaxy/crosser'
 import { flumbrella } from '../galaxy/flumbrella'
 import { WarpShip } from '../galaxy/warpShip'
 import { Puffs } from '../world/effects'
@@ -42,7 +41,8 @@ export class LighthouseStage {
   /** One set of plates for each ring, and the spots that they are on. */
   private plates: { mesh: InstancedMesh; spots: number[] }[] = []
   private carts: { group: Group; spot: number }[] = []
-  private readonly helper: Group
+  private readonly crosser = flumbrella()
+  private readonly helper = this.crosser.group
   /** 1 while it hides from the light. */
   private tuck = 0
   private readonly door = doorModel()
@@ -61,8 +61,7 @@ export class LighthouseStage {
   private isDancing = false
   private time = 0
 
-  constructor(private readonly crosser: Crosser = flumbrella()) {
-    this.helper = crosser.group
+  constructor() {
     this.helper.scale.setScalar(SIZE)
     // From the usual sky, only what shiny things reflect.
     this.scene.clear()
@@ -81,21 +80,8 @@ export class LighthouseStage {
 
   lay(deck: Deck): void {
     this.deck = deck
-    for (const { mesh } of this.plates) mesh.dispose()
-    this.plates = []
     this.deckParts.clear()
-    const o = new Object3D()
-    for (let ring = 0; ring < deck.rings; ring++) {
-      const spots = Array.from({ length: SLICES }, (_, slice) => ring * SLICES + slice).filter((spot) => !deck.gaps.includes(spot))
-      const plates = new InstancedMesh(plateShape(ring), plateSkin(), spots.length)
-      spots.forEach((spot, i) => {
-        o.rotation.y = sliceOf(spot) * SLICE
-        o.updateMatrix()
-        plates.setMatrixAt(i, o.matrix)
-      })
-      this.plates.push({ mesh: plates, spots })
-      this.deckParts.add(plates)
-    }
+    this.layPlates(deck)
     deck.walls.forEach((spot, i) => {
       const wall = wallModel(ringOf(spot), i)
       wall.rotation.y = sliceOf(spot) * SLICE
@@ -105,6 +91,22 @@ export class LighthouseStage {
     this.carts = deck.carts.map((spot) => ({ group: new Group(), spot }))
     for (const { group } of this.carts) this.deckParts.add(group)
     this.reset()
+  }
+
+  private layPlates(deck: Deck): void {
+    for (const { mesh } of this.plates) mesh.dispose()
+    const o = new Object3D()
+    this.plates = Array.from({ length: deck.rings }, (_, ring) => {
+      const spots = Array.from({ length: SLICES }, (_, slice) => ring * SLICES + slice).filter((spot) => !deck.gaps.includes(spot))
+      const mesh = new InstancedMesh(plateShape(ring), plateSkin(), spots.length)
+      spots.forEach((spot, i) => {
+        o.rotation.y = sliceOf(spot) * SLICE
+        o.updateMatrix()
+        mesh.setMatrixAt(i, o.matrix)
+      })
+      this.deckParts.add(mesh)
+      return { mesh, spots }
+    })
   }
 
   /** Where it is dark, and how far the light gets. This changes when he pushes a wall. */

@@ -38,31 +38,45 @@ export class DealAhead {
 }
 
 export function tryDeal(rules: DeckRules, random: Random): Deck | undefined {
-  const { rings, beams, luck = 1 } = rules
+  const deck = anyDeck(rules, random)
+  return isFair(deck) && isDeep(deck, rules) && isHardToGuess(deck, rules) ? deck : undefined
+}
+
+function anyDeck({ rings, beams, walls, gaps, carts = 0 }: DeckRules, random: Random): Deck {
   const all = Array.from({ length: rings * SLICES }, (_, i) => i)
   for (let i = all.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
     ;[all[i], all[j]] = [all[j], all[i]]
   }
-  const take = (count: number): number[] => all.splice(0, count)
   const start = Math.floor(random() * rings) * SLICES + FRONT
   all.splice(all.indexOf(start), 1)
+  const take = (count: number): number[] => all.splice(0, count)
   const [door] = take(1)
-  const carts = take(rules.carts ?? 0).sort((a, b) => a - b)
-  const deck: Deck = { rings, beams, beam: Math.floor(random() * SLICES), start, door, carts, walls: take(rules.walls), gaps: take(rules.gaps) }
+  return { rings, beams, beam: Math.floor(random() * SLICES), start, door, carts: take(carts).sort((a, b) => a - b), walls: take(walls), gaps: take(gaps) }
+}
+
+/** He starts in the dark with somewhere to go, and the door is where the light can get to it. */
+function isFair(deck: Deck): boolean {
   const first = startOf(deck)
-  // He starts in the dark, and the door is where the light can get to it.
-  if (!isShady(deck, first, start) || isShady(deck, first, door)) return undefined
-  if (!stepsToDoor(deck, first).has(start) && !carts.length) return undefined
-  // The quickest checks come first.
-  if (stepsFrom(deck, first).length < 3) return undefined
-  // Walls that he can push are always needed.
-  if (carts.length && wayFrom({ ...deck, walls: [...deck.walls, ...carts], carts: [] }, { ...first, carts: [] })) return undefined
-  const way = wayFrom(deck, first, rules.steps[1])
-  if (!way || way.length < rules.steps[0] || chance(deck, runner) > HASTY) return undefined
+  if (!isShady(deck, first, deck.start) || isShady(deck, first, deck.door)) return false
+  return stepsFrom(deck, first).length >= 3 && (deck.carts.length > 0 || stepsToDoor(deck, first).has(deck.start))
+}
+
+/** The way is as long as it should be, and walls that he can push are always needed. */
+function isDeep(deck: Deck, { steps: [least, most] }: DeckRules): boolean {
+  const { walls, carts } = deck
+  const stuck = { ...deck, walls: [...walls, ...carts], carts: [] }
+  if (carts.length && wayFrom(stuck, startOf(stuck))) return false
+  const way = wayFrom(deck, startOf(deck), most)
+  return !!way && way.length >= least
+}
+
+/** With `gentle`, looking one step ahead always works. Nothing simpler does, however easy the deck is. */
+function isHardToGuess(deck: Deck, { gentle, luck = 1 }: DeckRules): boolean {
+  if (chance(deck, runner) > HASTY) return false
   const looks = chance(deck, looker)
-  if (rules.gentle ? looks < 0.999 : looks > luck) return undefined
+  if (gentle ? looks < 0.999 : looks > luck) return false
   // There are too many ways to push walls around to work out how lucky a guess can be, but the test plays them.
-  if (carts.length) return deck
-  return chance(deck, guesser) <= GUESSING && (rules.gentle || chance(deck, dodger) <= Math.max(luck, 0.2)) ? deck : undefined
+  if (deck.carts.length) return true
+  return chance(deck, guesser) <= GUESSING && (!!gentle || chance(deck, dodger) <= Math.max(luck, 0.2))
 }

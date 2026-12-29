@@ -52,7 +52,7 @@ function next({ rings }: Deck, spot: number, way: Way): number | undefined {
   return to < 0 || to >= rings ? undefined : to * SLICES + slice
 }
 
-export const isWall = (deck: Deck, state: State, spot: number): boolean => deck.walls.includes(spot) || state.carts.includes(spot)
+const isWall = (deck: Deck, state: State, spot: number): boolean => deck.walls.includes(spot) || state.carts.includes(spot)
 
 /** The first ring in this slice that the light does not get past, or the number of rings. */
 export function reach(deck: Deck, state: State, slice: number): number {
