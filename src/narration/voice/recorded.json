@@ -7499,6 +7499,132 @@
     "speed": 1.1,
     "pitch": 0.88
   },
+  "ship-duck-sagittariusA-home": {
+    "text": "Do you want to fly home now? Tap the big yellow button!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-go": {
+    "text": "Time to fly home, captain! But first, one time around the black hole. Wheee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-bye": {
+    "text": "Bye-bye, black hole! Warp drive on!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-crab": {
+    "text": "Bye, Crab! Keep on blinking!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-betelgeuse": {
+    "text": "Bye, Betelgeuse, you giant!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-kepler16": {
+    "text": "Bye, Kepler-16! Bye, both suns!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-cancri": {
+    "text": "Bye, 55 Cancri! Ouch, hot!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-trappist1": {
+    "text": "Bye, TRAPPIST-1! Bye bye bye bye bye bye bye!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-alphaCentauri": {
+    "text": "Bye, Alpha Centauri! Almost home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-home-sun": {
+    "text": "There it is! Our own Sun!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "home-earth": {
+    "text": "And there is Earth! Welcome home, captain!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-home-night": {
+    "text": "What a clear night! Look, your jars still glow. Tap the button, and find your stars!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "home-there": {
+    "text": "There they are! You have been to all of these places.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "home-old": {
+    "text": "Their light flies for a very long time to get here. The light from Alpha Centauri takes more than four years!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "home-mammoths": {
+    "text": "And the light from around the black hole takes twenty-seven thousand years. When it left, mammoths still walked on Earth!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "home-back": {
+    "text": "So when you look up at night, you look back in time!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "home-find": {
+    "text": "You can find Betelgeuse yourself, on a winter evening. For most of the others, you need a telescope.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-tour-look": {
+    "text": "All your puzzles are still here! See the little stars under the names? They show how many you have won.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-tour-two": {
+    "text": "Go back to a puzzle, and pick two stars. That one is trickier!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-tour-three": {
+    "text": "And then pick three stars! That one is super tricky. Can you win them all?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "puzzle-tour-far": {
+    "text": "And see this button? It takes you back to the other stars. You can play all of their puzzles again, too!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
   "ship-drums-dots": {
     "text": "Here is a trick! Start with the planet that has the most dots. It fits in the fewest places!",
     "voice": "am_santa",

@@ -26,6 +26,7 @@ import { canVisit, finished, flownTo, isPlace, missing, nextPlaces, startFor } f
 import { meltProbe } from './meltProbe'
 import { hasEnough, hearsRuins, piecesFound, seeksCrossing } from './pieces'
 import { progressOn } from './progress'
+import { puzzleTour } from './puzzleTour'
 import { RealMap } from './realMap'
 import { RealScale } from './realScale'
 import { STAR_MAP_SEEN } from './starMap'
@@ -82,7 +83,7 @@ function lockedLine(id: keyof typeof LOCKED_LINES): Line {
 }
 
 /** Pick where to go, or see how big space really is. */
-export function map(travelTo?: PlaceId, around?: Cluster): Screen {
+export function map(travelTo?: PlaceId, around?: Cluster, isHome = false): Screen {
   const { scene, sky } = sceneIn('space', 200)
   const camera = new PerspectiveCamera(38, 1, 0.1, 500)
   light(scene, 14).castShadow = false
@@ -160,7 +161,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
     el(
       'div',
       { class: 'views' },
-      hasWarp() && el('button', { class: `only-easy go ${seeksStars() ? 'hint' : ''}`, onclick: () => go({ name: 'stars', fromHome: true }) }, 'To the stars!'),
+      hasWarp() && el('button', { class: `to-stars only-easy go ${seeksStars() ? 'hint' : ''}`, onclick: () => go({ name: 'stars', fromHome: true }) }, 'To the stars!'),
       piecesFound() > 0 && starMapButton(),
       el('button', { class: 'only-easy', onclick: () => setView('real') }, 'Show the real size'),
       el('button', { class: 'only-real', onclick: () => setView('zoomed') }, 'Zoom in on Earth'),
@@ -269,6 +270,7 @@ export function map(travelTo?: PlaceId, around?: Cluster): Screen {
   }
 
   if (travelTo) startTrip(travelTo)
+  else if (isHome) puzzleTour(ui, () => tapped)
   else sayWhereNext()
 
   // ---------- Every frame ----------

@@ -31,4 +31,5 @@ export const DUCK_LINES = {
   spaghetti: ship('spaghetti', 'Duck spaghetti!'),
   middle: heart('middle', 'And what is in the middle? Nobody knows yet. Maybe you will find out one day!'),
   box: ship('box', 'Don’t worry about the duck, captain. I have a whole box of them!'),
+  home: ship('home', 'Do you want to fly home now? Tap the big yellow button!'),
 } satisfies Record<string, Line>

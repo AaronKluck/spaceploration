@@ -22,7 +22,7 @@ type Spot = [x: number, y: number]
 type StarColors = [string, string, string]
 
 /** Everything on the page, the nearest first. Close together, and not to scale. */
-const ON_THE_PAGE: { id: 'sun' | StopId | `later${number}`; wide: Spot; tall: Spot; stars: { at: Spot; size: number; colors: StarColors; model?: 'blackHole' }[] }[] = [
+export const ON_THE_PAGE: { id: 'sun' | StopId | `later${number}`; wide: Spot; tall: Spot; stars: { at: Spot; size: number; colors: StarColors; model?: 'blackHole' }[] }[] = [
   { id: 'sun', wide: [-6.1, -1.5], tall: [-1.6, -3.3], stars: [{ at: [0, 0], size: 0.62, colors: ['#f08a1d', '#ffc94d', '#fff0b8'] }] },
   {
     id: 'alphaCentauri',

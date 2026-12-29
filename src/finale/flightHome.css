@@ -1,0 +1,243 @@
+.flight-home > :is(.home-far, .home-stars, .home-light-up, .home-note, .pins) {
+  display: none;
+}
+
+/* ---------- His jars ---------- */
+
+.home-jars {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  display: flex;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+.home-jars img {
+  width: clamp(38px, min(9vw, 11vh), 70px);
+  opacity: 0.6;
+  filter: grayscale(1) brightness(0.45);
+  transition:
+    filter 0.5s,
+    opacity 0.5s;
+}
+
+.home-jars img.lit {
+  opacity: 1;
+  filter: drop-shadow(0 0 14px #ffe9a8);
+  animation: jar-lights-up 0.7s cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+
+@keyframes jar-lights-up {
+  40% {
+    scale: 1.45;
+    translate: 0 -10px;
+  }
+}
+
+/* ---------- On the way ---------- */
+
+.flight-home:is([data-part='past'], [data-part='arrive']) .home-far {
+  position: absolute;
+  bottom: calc(40px + clamp(42px, min(10vw, 12vh), 77px));
+  left: 0;
+  right: 0;
+  display: block;
+  margin: 0;
+  font-size: 20px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 8px #000;
+}
+
+.home-far b {
+  display: block;
+  font-size: 52px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.flight-home[data-part='past'] .pins {
+  display: block;
+}
+
+.flight-home .pin {
+  pointer-events: none;
+}
+
+/* A white flash as the warp drive starts, and darkness on the way down to the ground. */
+.flight-home::after {
+  position: absolute;
+  inset: 0;
+  background: #0b0a24;
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.flight-home[data-part='past']::after {
+  background: #dff3ff;
+  animation: home-flash 0.9s ease-out;
+}
+
+.flight-home[data-part='night']::after {
+  animation: home-flash 1.4s ease-out;
+}
+
+.flight-home.fades::after {
+  opacity: 1;
+  transition: opacity 0.8s;
+}
+
+@keyframes home-flash {
+  from {
+    opacity: 1;
+  }
+}
+
+/* ---------- The sky at home ---------- */
+
+.flight-home[data-part='night'] .home-light-up {
+  position: absolute;
+  bottom: calc(44px + clamp(42px, min(10vw, 12vh), 77px));
+  left: 50%;
+  display: block;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.flight-home:is([data-part='sky'], [data-part='end']) .home-stars {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.flight-home[data-part='sky'] .home-note {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  display: block;
+  font-size: 15px;
+  color: #cfd6ff;
+}
+
+.home-star {
+  position: absolute;
+  top: calc(var(--wy) * 1%);
+  left: calc(var(--wx) * 1%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.home-star.on {
+  opacity: 1;
+}
+
+.home-star > i,
+.home-spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  background:
+    radial-gradient(closest-side, #fff 14%, #ffe9a8aa 24%, #ffe9a800),
+    linear-gradient(90deg, #fff0 10%, #fffc 50%, #fff0 90%) center / 100% 2px no-repeat,
+    linear-gradient(#fff0 10%, #fffc 50%, #fff0 90%) center / 2px 100% no-repeat;
+  pointer-events: none;
+}
+
+.home-star .pin {
+  --r: 14px;
+}
+
+.home-star .pin .name {
+  transition:
+    scale 0.3s,
+    background 0.3s;
+}
+
+/* The one that Heart talks about. */
+.home-star.look {
+  z-index: 1;
+}
+
+.home-star.look > i {
+  scale: 2;
+}
+
+.home-star.look .pin .name {
+  background: #ffe9a0;
+  scale: 1.12;
+}
+
+.flight-home .home-end {
+  position: absolute;
+  bottom: calc(34px + clamp(42px, min(10vw, 12vh), 77px));
+  left: 50%;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  width: min(360px, calc(100vw - 40px));
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+@media (max-aspect-ratio: 1) {
+  .home-star {
+    top: calc(var(--ty) * 1%);
+    left: calc(var(--tx) * 1%);
+  }
+
+  .flight-home[data-part='sky'] .home-note {
+    right: 0;
+    bottom: calc(24px + clamp(42px, min(10vw, 12vh), 77px));
+    left: 0;
+    text-align: center;
+  }
+}
+
+/* A phone: what is said covers the top. */
+@media (max-width: 600px) {
+  .home-star {
+    top: calc(var(--ty) * 0.8% + 17%);
+  }
+}
+
+@media (max-height: 480px) {
+  .home-star {
+    top: calc(var(--wy) * 0.8% + 60px);
+  }
+
+  .home-jars {
+    bottom: 10px;
+  }
+
+  .flight-home:is([data-part='past'], [data-part='arrive']) .home-far {
+    right: auto;
+    bottom: 12px;
+    left: 24px;
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .home-far b {
+    font-size: 34px;
+  }
+
+  .flight-home[data-part='night'] .home-light-up {
+    bottom: calc(24px + clamp(42px, min(10vw, 12vh), 77px));
+  }
+
+  .flight-home[data-part='sky'] .home-note {
+    right: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-jars img.lit {
+    animation: none !important;
+  }
+}

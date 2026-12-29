@@ -341,6 +341,14 @@ export const PUZZLE_STAR_LINES = {
   again: line('puzzle-stars-again', 'You did it again! Hooray!'),
 } satisfies Record<string, Line>
 
+/** On the map, when he comes home from the last star: every puzzle can be played again, and in a trickier way. */
+export const PUZZLE_TOUR_LINES = {
+  look: line('puzzle-tour-look', 'All your puzzles are still here! See the little stars under the names? They show how many you have won.'),
+  two: line('puzzle-tour-two', 'Go back to a puzzle, and pick two stars. That one is trickier!'),
+  three: line('puzzle-tour-three', 'And then pick three stars! That one is super tricky. Can you win them all?'),
+  far: line('puzzle-tour-far', 'And see this button? It takes you back to the other stars. You can play all of their puzzles again, too!'),
+} satisfies Record<string, Line>
+
 /** Bouncing sunlight into a dark crater. */
 export const MIRROR_LINES = {
   stuck: line('mirror-stuck', 'Blue mirrors are frozen stuck! They never turn, but light still bounces off them.'),

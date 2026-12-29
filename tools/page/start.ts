@@ -25,6 +25,8 @@ interface Way {
   to?: StopId
   /** He has won the jar there already. */
   hasJar?: boolean
+  /** He has been to every star, and flies home from the last one. */
+  fliesHome?: boolean
 }
 
 /** He has found where the lines cross, so his dish hears the ruins. */
@@ -45,6 +47,7 @@ const WAYS: Way[] = [
   { key: '.crab', name: 'The Crab pulsar', about: 'New! The spinning star in its glowing cloud, and the lighthouse puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'crab' },
   { key: '.sagittarius', name: 'Sagittarius A*', about: 'New! The giant black hole, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'sagittariusA' },
   { key: '.duck', name: 'The duck and the black hole', about: 'New! The same place, with the jar won. Tap “Drop the duck!”', pieces: MOONS.length, told: HEARD, isThere: true, to: 'sagittariusA', hasJar: true },
+  { key: '.home', name: 'The flight home', about: 'New! Past all his stars, and back to the planets.', pieces: MOONS.length, told: HEARD, isThere: true, fliesHome: true },
 ]
 
 /** On a phone there is no other way to see what went wrong. */
@@ -67,7 +70,7 @@ function ahead({ pieces, told = [], isThere }: Way) {
 }
 
 function start(way: Way): void {
-  const { key, pieces, isThere, to, hasJar } = way
+  const { key, pieces, isThere, to, hasJar, fliesHome } = way
   const name = `spaceploration.v1${key}`
   ;(globalThis as { saveKey?: string }).saveKey = name
   let text: string | null = null
@@ -79,8 +82,19 @@ function start(way: Way): void {
   Object.assign(save, text || !pieces ? parseProgress(text) : ahead(way))
   if (to) for (const prize of [WARP_DRIVE, ...((stops[to] as Stop).requires ?? [])]) remember(save.earned, prize)
   if (to && hasJar) remember(save.earned, stops[to].imagined.puzzle.reward)
+  if (fliesHome) {
+    for (const [id, { imagined }] of Object.entries(stops)) {
+      remember(save.stops, id as StopId)
+      remember(save.earned, imagined.puzzle.reward)
+    }
+    remember(save.earned, WARP_DRIVE)
+  }
   store()
   menu.remove()
+  if (fliesHome) {
+    wakeSound()
+    return go({ name: 'flightHome' })
+  }
   if (!to) return go(isThere ? { name: 'place', id: 'ruins' } : { name: 'title' })
   wakeSound()
   go({ name: 'warp', to })
