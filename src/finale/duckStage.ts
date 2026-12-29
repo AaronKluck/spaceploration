@@ -1,14 +1,15 @@
-import { DirectionalLight, Group, HemisphereLight, MathUtils, PerspectiveCamera, Scene, Vector3 } from 'three'
+import { Group, HemisphereLight, MathUtils, PerspectiveCamera, Scene, Vector3 } from 'three'
 import { calm, renderer } from '../core/engine'
 import { once } from '../core/once'
 import { WarpShip } from '../galaxy/warpShip'
 import { reflections } from '../world/sky'
 import { CloseHole } from './closeHole'
+import { lightsAtHole, widen } from './closeUp'
 import { Duck } from './duck'
 import { SWAY } from './duckCues'
 import { PullPicture } from './pullPicture'
 
-const { clamp, degToRad, lerp, radToDeg } = MathUtils
+const { degToRad, lerp } = MathUtils
 
 /** The way in: a bit above the glowing gas. */
 const WAY_IN = new Vector3(0, Math.sin(0.25), Math.cos(0.25))
@@ -47,16 +48,8 @@ export class DuckStage {
     this.film.scale.setScalar(0.5)
     this.pulls.group.position.z = BESIDE_US
     // These all move with the camera.
-    this.camera.add(...this.lights(), this.ship.group, this.film, this.noodle.group, this.pulls.group)
+    this.camera.add(...lightsAtHole(), this.ship.group, this.film, this.noodle.group, this.pulls.group)
     this.scene.add(this.camera, this.hole.mesh, this.duck.group, new HemisphereLight('#b8c4ff', '#ff9a50', 0.7))
-  }
-
-  private lights(): (DirectionalLight | DirectionalLight['target'])[] {
-    const key = new DirectionalLight('#fff0d8', 2.6)
-    key.position.set(-3, 5, 6)
-    const gas = new DirectionalLight('#ff8a3c', 1.8)
-    gas.position.set(3, -3, -3)
-    return [key, key.target, gas, gas.target]
   }
 
   /** Puts the camera at this distance. It looks at the hole, or higher by some degrees. */
@@ -64,10 +57,7 @@ export class DuckStage {
     this.camera.position.copy(WAY_IN).multiplyScalar(r)
     this.camera.lookAt(HOLE)
     this.camera.rotateX(degToRad(higher))
-    // A tall screen shows more above and below, so that enough fits across.
-    const tall = clamp(1 / this.camera.aspect, 1, 1.6)
-    this.camera.fov = 2 * radToDeg(Math.atan(Math.tan(degToRad(fov / 2)) * tall))
-    this.camera.updateProjectionMatrix()
+    widen(this.camera, fov)
   }
 
   /** `turn` goes from the hole to the lens, and `into` from where we are into the lens. */
