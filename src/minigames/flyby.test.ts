@@ -4,7 +4,7 @@ import { pluto } from '../content/pluto'
 import { aimAt, apart, heartAngle, isTooClose, MOONS, moonAngle, moonAt, ORBITS, probeAt, sightAlong, troubleWith, type Board, type Wish } from './flybyBoard'
 import { deal } from './flybyDeal'
 import { emptyPlan, flyPlan, inPicture, missingFrom, shotsIn } from './flybyPlan'
-import { beginner, dabbler, hurrier, planner, robotsNeeded, tapper, type Player } from './flybyPlayers'
+import { beginner, counter, dabbler, hurrier, planner, robotsNeeded, tapper, type Player } from './flybyPlayers'
 import { FlybyRound, ROBOTS } from './flybyRules'
 import { luckOfHurrying, optionsOf, solutions } from './flybyThinking'
 import { dice } from './dice'
@@ -52,10 +52,10 @@ describe.each([1, 2, 3])('pretend players in the run for star %i', (stars) => {
     expect(wholeRun(stars, tapper)).toBeLessThan(0.001)
   })
   it.runIf(stars > 1)('hardly ever win if they take whatever they see first', () => {
-    expect(wholeRun(stars, hurrier)).toBeLessThan(0.01)
+    expect(wholeRun(stars, hurrier)).toBeLessThan([0.06, 0.01][stars - 2])
   })
   it.runIf(stars > 1)('win a lot less if they know the rules, but do not think ahead', () => {
-    expect(wholeRun(stars, dabbler)).toBeLessThan([0.1, 0.05][stars - 2])
+    expect(wholeRun(stars, dabbler)).toBeLessThan([0.3, 0.05][stars - 2])
   })
 })
 
@@ -63,8 +63,22 @@ describe('a beginner in the run for one star', () => {
   it('always wins by going from stop to stop, and taking any picture in the light', () => {
     expect(wholeRun(1, hurrier)).toBe(1)
   })
+  it('always wins like that with the picture that is planned for him after a loss, too', () => {
+    for (const flight of levels[0])
+      for (const { board, answer } of roundsOf(flight)) expect(answer.findIndex(Boolean)).toBe(optionsOf(board).findIndex((options) => options.length > 0))
+  })
   it('usually wins, even if one picture in five is in the dark', () => {
     expect(wholeRun(1, beginner)).toBeGreaterThan(0.75)
+  })
+})
+
+describe('the run for two stars', () => {
+  it('is usually won flight by flight by someone who starts with whoever has the fewest dots', () => {
+    for (const flight of levels[1]) expect(winRate(flight, counter)).toBeGreaterThan(0.6)
+  })
+  it('starts with a flight that forgives going from stop to stop, but later ones do not', () => {
+    expect(winRate(levels[1][0], hurrier)).toBeGreaterThan(0.75)
+    for (const flight of levels[1].slice(3)) expect(winRate(flight, hurrier)).toBeLessThan(0.5)
   })
 })
 
@@ -186,14 +200,12 @@ describe('a run', () => {
     round.aim(stop, undefined)
     expect(round.bad.size).toBe(0)
   })
-  it('helps more after each lost flight', () => {
+  it('plans one picture for him after a lost flight', () => {
     const round = start(1)
-    expect([round.showsFaces, round.gift]).toEqual([false, undefined])
+    expect(round.gift).toBeUndefined()
     lose(round)
     round.again()
-    expect([round.at, round.showsFaces, round.gift]).toEqual([0, true, undefined])
-    lose(round)
-    round.again()
+    expect(round.at).toBe(0)
     expect(round.plan[round.gift!]).toBe(round.answer[round.gift!])
     expect(shotsIn(round.plan)).toBe(1)
   })
@@ -203,9 +215,10 @@ describe('a run', () => {
     // Right away, so leaving is not a way around it.
     expect([round.at, round.kept]).toEqual([2, 1])
     round.again()
-    expect([round.at, round.kept, round.showsFaces]).toEqual([1, 1, false])
+    expect([round.at, round.kept, round.gift]).toEqual([1, 1, undefined])
     pass(round)
-    expect([round.at, round.showsFaces]).toEqual([2, true])
+    expect(round.at).toBe(2)
+    expect(round.gift).toBeDefined()
   })
   it('never goes back in the short run, or before the first flight', () => {
     for (const round of [start(1, 1), start(3)]) {

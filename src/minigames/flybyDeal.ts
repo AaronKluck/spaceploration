@@ -31,7 +31,8 @@ export function deal(flyby: Flyby, random = Math.random): Deal {
     if (!best || off < best.off) best = { board, off }
   }
   if (!best) throw new Error('No way to get every picture')
-  return { board: best.board, answer: pick(solutions(best.board, PLENTY), random) }
+  // The first plan found takes a picture at every stop where it can, as a beginner does. So its first picture never gets in his way.
+  return { board: best.board, answer: pick(solutions(best.board, flyby.gentle ? 1 : PLENTY), random) }
 }
 
 /** How far the luck of someone in a hurry is from what this flight asks for. */
