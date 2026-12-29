@@ -16,6 +16,8 @@ const GLOW: Record<StopId, [string, string]> = {
   trappist1: ['#e0301a', '#ffc2a0'],
   cancri: ['#ffc21f', '#fff6c8'],
   kepler16: ['#e0486a', '#ffd06a'],
+  betelgeuse: ['#d8260c', '#ff9a4a'],
+  crab: ['#3f7fff', '#e6f4ff'],
   sagittariusA: ['#f0761a', '#fff0a8'],
 }
 

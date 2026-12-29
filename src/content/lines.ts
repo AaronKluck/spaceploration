@@ -369,7 +369,8 @@ export const FOLD_LINES = {
   row: line('fold-row', 'A green line! Now the stars are in a row. Press Fold!'),
   more: line('fold-more', 'Look, more stars! They all have to touch!'),
   green: line('fold-green', 'Whoa, three folds! Look for something green every time!'),
-  three: line('fold-three', 'Whoa, three folds! Plan the whole way before you start.'),
+  plan: line('fold-plan', 'This sheet is trickier! Green is not always the best way now. Plan before you start!'),
+  closer: line('fold-closer', 'When nothing is green, bring the stars closer together! Then look for green again.'),
   holes: line('fold-holes', 'Watch out for black holes! If one touches a star, it gobbles it up. A red ring warns you!'),
   blue: line('fold-blue', 'Gold stars belong together, and so do blue stars. But gold and blue must never touch!'),
   gulp: line('fold-gulp', 'Gulp! The black hole ate a star! Good thing that you can unfold it again.'),
@@ -546,6 +547,7 @@ export const TUG_LINES = {
   meet: line('tug-meet', 'Where do your lines meet? Tap there, and press Look! But think first, because you only have a few looks.'),
   // The closest world always pulls the hardest, if they are about as heavy.
   planet: line('tug-planet', 'Look, a big planet that we can see! It tugs on ice too. So which balls did the hidden world tug?'),
+  toPlanet: line('tug-to-planet', 'That line goes to the big planet! So the planet tugged this one. Try the other balls!'),
   next: line('tug-next', 'Here is a trickier map! What can you find?'),
   found: line('tug-found', 'There it is! You found a hidden world!'),
   nothing: line('tug-nothing', 'Only stars there! Look at your lines again.'),
@@ -594,6 +596,7 @@ export const FLYBY_LINES = {
   lost: line('flyby-lost', 'Oh no, that was our last robot! Look, this plan works. Now try with new moons!'),
   lostShort: line('flyby-lost-short', 'That was our last robot! Look, this plan works.'),
   backOne: line('flyby-back-one', 'That was our last robot! Look, this plan works. Now we go back one flight.'),
-  faces: line('flyby-faces', 'Now the little dots show who the robot can see from each stop!'),
+  dots: line('flyby-dots', 'See the little dots under each moon? There is one for each stop. A bright dot means that the robot can see it from there!'),
+  rare: line('flyby-rare', 'Look at the little dots! Who has the fewest bright ones? Plan that one first!'),
   glow: line('flyby-glow', 'One picture is already planned for you. Can you find the others?'),
 } satisfies Record<string, Line>

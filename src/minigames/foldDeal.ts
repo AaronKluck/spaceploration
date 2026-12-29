@@ -1,5 +1,5 @@
 import type { SpaceMap } from '../content/place'
-import { creasesOf, fold, isSolved, landing, linedUp, luck, meetings, sameCell, solutions, TRIES, trouble, type Cell, type Crease, type Sheet, type Star, type StarColor } from './foldRules'
+import { creasesOf, fold, greenFolds, isSolved, landing, luck, safeFolds, sameCell, solutions, TRIES, trouble, type Cell, type Crease, type Sheet, type Star, type StarColor } from './foldRules'
 
 export interface Deal {
   sheet: Sheet
@@ -104,10 +104,10 @@ function isFair({ sheet, folds }: Deal, { holes, tricky, gentle }: SpaceMap): bo
   return !holes || holesMatter(sheet, folds)
 }
 
-/** Does he always finish in time if every fold makes something green: a ring where stars meet, or a line between stars in a row? */
+/** Does he always finish in time if every fold makes something green? */
 export function followsGreen(sheet: Sheet, folds: number): boolean {
   if (isSolved(sheet)) return true
-  const green = creasesOf(sheet).filter((crease) => meetings(sheet, crease).length || linedUp(sheet, crease).length)
+  const green = greenFolds(sheet)
   return folds > 0 && green.length > 0 && green.every((crease) => followsGreen(fold(sheet, crease), folds - 1))
 }
 
@@ -126,7 +126,7 @@ export function temptingShare(sheet: Sheet, folds: number): number {
 
 /** The safe folds that bring the most stars together right now. */
 export function temptations(sheet: Sheet): Crease[] {
-  const safe = creasesOf(sheet).map((crease) => ({ crease, after: fold(sheet, crease) })).filter(({ after }) => !trouble(after).length)
+  const safe = safeFolds(sheet).map((crease) => ({ crease, after: fold(sheet, crease) }))
   const fewest = Math.min(...safe.map(({ after }) => after.stars.length))
   return safe.filter(({ after }) => after.stars.length === fewest).map(({ crease }) => crease)
 }

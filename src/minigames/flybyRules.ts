@@ -15,8 +15,8 @@ export class FlybyRound {
   /** The last robot is past, and something is still missing. */
   over = false
   private dealt!: Deal
-  /** Times he ran out of robots at each flight. Each one brings more help there. */
-  private readonly losses: number[]
+  /** The flights where he ran out of robots before. */
+  private readonly lostAt = new Set<number>()
 
   constructor(
     readonly flights: Flyby[],
@@ -26,7 +26,6 @@ export class FlybyRound {
     private readonly backOne = false,
     private readonly random = Math.random,
   ) {
-    this.losses = flights.map(() => 0)
     this.next()
   }
 
@@ -48,14 +47,9 @@ export class FlybyRound {
     return this.dealt.answer
   }
 
-  /** After one lost box, he sees who is in sight from every stop. */
-  get showsFaces(): boolean {
-    return this.losses[this.at] > 0
-  }
-
-  /** After two, one picture is planned for him. It is the hardest one to think of: the first. */
+  /** After a lost box, one picture is planned for him. It is the hardest one to think of: the first. */
   get gift(): number | undefined {
-    return this.losses[this.at] > 1 ? this.answer.findIndex(Boolean) : undefined
+    return this.lostAt.has(this.at) ? this.answer.findIndex(Boolean) : undefined
   }
 
   get filmLeft(): number {
@@ -98,7 +92,7 @@ export class FlybyRound {
 
   /** After he ran out of robots. */
   again(): void {
-    this.losses[this.at]++
+    this.lostAt.add(this.at)
     if (this.goesBackOne) this.at--
     this.next()
   }

@@ -27,7 +27,7 @@ const ON_THE_PAGE: { id: 'sun' | StopId | `later${number}`; wide: Spot; tall: Sp
   {
     id: 'alphaCentauri',
     wide: [-2.9, 0.9],
-    tall: [1.1, -1.7],
+    tall: [1.1, -1.55],
     stars: [
       { at: [-0.42, 0.12], size: 0.56, colors: ['#f2a93b', '#ffdc7a', '#fff6d2'] },
       { at: [0.5, -0.12], size: 0.45, colors: ['#d9701c', '#f9a640', '#ffd98c'] },
@@ -36,11 +36,11 @@ const ON_THE_PAGE: { id: 'sun' | StopId | `later${number}`; wide: Spot; tall: Sp
   },
   // The next stops, in the order of docs/GALAXY.md. When one is built, it gets its own id here.
   { id: 'trappist1', wide: [-0.1, -2.1], tall: [-1.7, -0.5], stars: [{ at: [0, 0], size: 0.24, colors: ['#8f1408', '#d63a1a', '#ff8d55'] }] },
-  { id: 'cancri', wide: [1.1, 1.5], tall: [1.6, 0.7], stars: [{ at: [0, 0], size: 0.4, colors: ['#d9801a', '#ffb52e', '#ffe9a8'] }] },
-  { id: 'kepler16', wide: [2.7, -0.9], tall: [-1.5, 1.4], stars: [{ at: [-0.18, 0], size: 0.34, colors: ['#d97a20', '#ffb04d', '#ffe0a0'] }, { at: [0.36, 0.16], size: 0.17, colors: ['#8f1408', '#dd3a16', '#ff8a4a'] }] },
-  { id: 'later4', wide: [4.5, 1.7], tall: [1.3, 2.7], stars: [{ at: [0, 0], size: 0.8, colors: ['#8a1a06', '#e2491a', '#ffa35c'] }] },
-  { id: 'later5', wide: [5, -1.9], tall: [-1.7, 3.2], stars: [{ at: [0, 0], size: 0.16, colors: ['#7fb8ff', '#cfe6ff', '#ffffff'] }] },
-  { id: 'sagittariusA', wide: [6.2, 0.1], tall: [1.25, -3.6], stars: [{ at: [0, 0], size: 0.24, colors: ['#8a1a06', '#ff9a2e', '#fff1b8'], model: 'blackHole' }] },
+  { id: 'cancri', wide: [1.1, 1.5], tall: [1.6, 0.9], stars: [{ at: [0, 0], size: 0.4, colors: ['#d9801a', '#ffb52e', '#ffe9a8'] }] },
+  { id: 'kepler16', wide: [2.4, -1.1], tall: [-1.5, 1.4], stars: [{ at: [-0.18, 0], size: 0.34, colors: ['#d97a20', '#ffb04d', '#ffe0a0'] }, { at: [0.36, 0.16], size: 0.17, colors: ['#8f1408', '#dd3a16', '#ff8a4a'] }] },
+  { id: 'betelgeuse', wide: [3.5, 1.8], tall: [1.3, 3.5], stars: [{ at: [0, 0], size: 0.8, colors: ['#8a1a06', '#e2491a', '#ffa35c'] }] },
+  { id: 'crab', wide: [5.2, -2], tall: [-1.7, 3.2], stars: [{ at: [0, 0], size: 0.16, colors: ['#7fb8ff', '#cfe6ff', '#ffffff'] }] },
+  { id: 'sagittariusA', wide: [6.2, 0.1], tall: [1.25, -3.75], stars: [{ at: [0, 0], size: 0.24, colors: ['#8a1a06', '#ff9a2e', '#fff1b8'], model: 'blackHole' }] },
 ]
 
 const isStop = (id: string): id is StopId => id in stops

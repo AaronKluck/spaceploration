@@ -113,6 +113,9 @@ export function troubleWith(board: Board, wish: Wish, stop: number): Trouble | u
   return undefined
 }
 
+/** For every stop: whether the probe can see it from there. */
+export const sightsOf = (board: Board, wish: Wish): boolean[] => Array.from({ length: board.stops }, (_, stop) => !troubleWith(board, wish, stop))
+
 /** How far the line of sight stays away from something. */
 function missedBy(from: Spot, to: Spot, thing: Spot): number {
   const off = apart(bearing(from, to), bearing(from, thing))

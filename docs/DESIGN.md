@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16 and Sagittarius A* are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse, the Crab pulsar and Sagittarius A* are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -164,11 +164,11 @@ Failed launches never destroy a design. He gets it back immediately.
 
 Every fact in a photo mission has a real picture, and so do other facts where one fits, such as the first people on the Moon. It pops up with its card as if his own picture just developed. It shows again whenever he opens that fact, and a tap fills the screen with it. The first time, a voice says that it is a real photo.
 
-- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 6 MB. Each one only loads when it is shown.
-- Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
-- `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
-- `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
-- Made-up things never have a photo, and a test checks that.
+- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 10 MB, so still only add a photo that shows something. Each one only loads when it is shown.
+- Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. From ESO, only [potw1726a](https://www.eso.org/public/images/potw1726a/), [eso2003c](https://www.eso.org/public/images/eso2003c/) and [eso2611b](https://www.eso.org/public/images/eso2611b/), all for Betelgeuse: ask the user before taking any other. Open and look at each one: it must clearly show what the fact talks about.
+- `real` says what it is, and the label comes from it: a photo, many photos joined, radar, radio, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
+- `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`, and then the credit also says that we changed the picture to fit. ESO's [terms](https://www.eso.org/public/outreach/copyright/) ask for that, and for its credit line word for word.
+- Made-up things never have a photo, and a test checks that. Neither does anything imagined at another star: see `GALAXY.md`.
 - Some facts cannot be photographed, such as a hidden ocean. If a photo mission fact has no good picture, leave `photo` out and add the fact to `MISSING` in `src/places/photos.test.ts`, with the reason.
 - A world's photos load when he gets there, not when the game starts.
 
@@ -180,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava and the two shadows have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava, the two shadows, the star furnace, the lighthouse and the echo helpers have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -285,6 +285,8 @@ For every star:
 | Planet drums | TRAPPIST-1 | People found its planets because the star gets a bit darker each time one passes, again and again, like a beat |
 | The floor is lava | 55 Cancri | The skin of a lava lake grows on top, breaks and sinks |
 | Two shadows | Kepler-16 | It has two suns, so everything there would have two shadows |
+| Star furnace | Betelgeuse | Big stars squeeze light stuff into heavier stuff, until there is iron in the middle and they explode |
+| The lighthouse | Crab pulsar | Its beams sweep around like the light of a lighthouse, and behind something you are safe |
 | Echo helpers | Sagittarius A* | Light can fly around a black hole before it gets away, so the same light could come twice |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
@@ -452,7 +454,8 @@ How often a child loses on the way to one star, if he slips 1 time in 5: about 7
 
 - He has three looks for each map, or two on one star once the big planet is there (`looks`). A near miss shows a glint on the side where the world is. A loss costs only the map he is on, and he sees the answer before he tries a new one.
 - His pencil snaps to the right line when he is close, so a wobbly finger is fine.
-- After a loss, the telescope sees more, and arrows show the tugs. After two, some lines are drawn for him. After three, all of them are.
+- **With one star, the map helps with the lines** (`HELPS_UNTIL` in `tugRound.ts`). Arrows show the tugs from the start, and the pencil snaps from twice as far away. A line from ice that the big planet tugged turns brown and stops at the planet. Before, it went on to the edge and crossed other lines there, and he had no way to know that those places mean nothing.
+- After a loss, the telescope sees more, and arrows show the tugs with two and three stars, too. After two, some lines are drawn for him. After three, all of them are.
 - Each star is a list of maps in the place file (`levels`):
   - **One star, three maps:** two lines cross. Then a big planet that he can see tugs on ice too, so that ice is no clue. On the last map it tugs on three of the five balls.
   - **Two stars, five maps:** there is not enough ice, so he drops probes of his own and watches which way they go. A probe too close to the big planet is wasted.
@@ -467,20 +470,21 @@ How often a child loses on the way to one star, if he slips 1 time in 5: about 7
 | Taps anywhere | at most 1% | at most 1% | at most 1% |
 | Looks at the ice, or between it | at most 2% | at most 2% | at most 2% |
 | Follows only one line | at most 15% | at most 15% | at most 15% |
+| Draws crooked lines and looks where they first meet | at least 93%, and at most 45% without the help | | |
 | Looks where the world is tonight, or forgets the clouds | | | 0% |
 
-A player who draws every line right and tries every place where two of them cross wins one star about 37% of the time. With two stars that drops below 20%.
+With one star, a child who draws every line and looks where they meet should win. With two stars, a player who draws every line right and tries every place where two of them cross wins less than 20% of the time.
 
 **The flyby** (`flyby` in the place file) is about planning everything before it happens. New Horizons was too fast to stop at Pluto, so [people had planned every picture](https://science.nasa.gov/blogs/new-horizons/2016/04/22/pluto-flyby-the-story-of-a-lifetime/) long before. He plans one flight past Pluto and its five moons, presses Go! and watches what the robot gets.
 
-- **He can look ahead as much as he likes.** The film under the board has one square for each stop. Going to a stop shows where all the moons will be by then. Closer moons are faster, as they [really are](https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html).
+- **He can look ahead as much as he likes.** The film under the board has one square for each stop. Going to a stop shows where all the moons will be by then. Little dots under each moon on the list, one for each stop, are bright where the robot can see it. He could find that out by going through all the stops, but that is only work, not a puzzle. Closer moons are faster, as they [really are](https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html).
 - **One picture at each stop.** He taps a moon to plan its picture there. The light shows what the camera can see from that stop: not too far, and not behind Pluto or Charon. A tap on a photo on the film takes it out, and goes to that stop. To look at a stop and keep its photo, he slides or taps the stop on the board. The camera's yellow beam reaches over everything in the picture he planned, and each moon in it gets a thick green ring. The heart's arc turns green too. A thin pale ring only means that he could get that one from here.
 - **The camera turns slowly.** The more time since the last picture, the wider the light. A picture he has planned already makes the light narrower at the stops around it.
 - He may plan a bad picture. Then it comes out as he planned it: blurry, a tiny dot, the back of Pluto, or something big in the way. With one star, that photo turns red as soon as he plans it, and its moon gets no check mark (`WARNS_UNTIL` in `flyby.ts`).
-- He has three robots for the same moons, and his plan stays, so he can fix what went wrong. After the last one he sees a plan that works, and gets new moons. For two and three stars he also goes back one flight. Next time at that flight, small faces under the film show who is in sight from every stop. After another loss, the first picture is planned for him too.
+- He has three robots for the same moons, and his plan stays, so he can fix what went wrong. After the last one he sees a plan that works, and gets new moons. For two and three stars he also goes back one flight. Next time at that flight, the first picture is planned for him.
 - The board always has all five moons. The stars (`levels` in the place file):
   - One star, three flights: a camera that turns as fast as it wants, then the slow one, then pictures of all five moons. Going from stop to stop and tapping any moon with a ring always works (`gentle`), as long as he takes a picture wherever he can.
-  - Two stars, five flights: also the heart. It has to look at the robot, and it is always on the side away from Charon, as on the [real Pluto](https://www.nasa.gov/solar-system/five-years-after-new-horizons-historic-flyby-here-are-10-cool-things-we-learned-about-pluto/). So one tells him where the other is.
+  - Two stars, five flights: also the heart. It has to look at the robot, and it is always on the side away from Charon, as on the [real Pluto](https://www.nasa.gov/solar-system/five-years-after-new-horizons-historic-flyby-here-are-10-cool-things-we-learned-about-pluto/). So one tells him where the other is. Going from stop to stop often fails here, so Heart tells him to start with whoever has the fewest bright dots. Every board has many plans that work (`ways`), so he can fix a plan that does not. With only two or three such plans, pretend children who went from stop to stop got stuck on the first flight.
   - Three stars, seven flights: not enough film. Two or more moons have to be in one picture, so he has to find out when they line up. Before that, two things he wants never fit in one picture, because nobody has told him about it yet.
 - Every board is dealt at random, and checked: a few plans work, hurrying seldom does (`luck`) except with one star, and nothing is so close that he could not see it.
 - **Not to scale:** the orbits are squeezed together, and the moons are bigger and much faster than they really are. The order, the speeds compared to each other, and Charon and the heart are right.
@@ -490,9 +494,10 @@ How often pretend players finish a whole run without ever losing a flight (60 bo
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks it all through | 100% | 100% | 100% |
-| Knows what the light means, but does not look ahead | 75% | 1.8% | 0.9% |
-| Takes the best picture at every stop, from first to last | 100% | 0% | 0% |
-| The same, but one picture in five is in the dark, and he only fixes that after the flight | 80% | not measured | not measured |
+| Starts with whoever has the fewest bright dots, and only fixes what went wrong | not measured | 42% | not measured |
+| Knows what the light means, but does not look ahead | 75% | 22% | 0.9% |
+| Takes the best picture at every stop, from first to last | 100% | 2.3% | 0% |
+| The same, but one picture in five is in the dark, and he only fixes that after the flight | 80% | 0.1% | not measured |
 | Taps at random | practically never | practically never | practically never |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.
@@ -508,13 +513,13 @@ Test it with two pretend players: one that follows the clues should always be ab
 
 **Folding space** (`fold` in the place file) is about seeing a mirror image in his head. A sheet of space hangs in the giant gate. He folds it along its lines, as often as the counter says, until all the stars of one color lie on top of each other. The smaller part always flips onto the bigger one, so there is only one thing to choose: the line.
 
-- **Looking is free.** When he taps a line, the smaller part lifts a little, dots lead from everything on it to where it would land, and rings show what would touch: green for stars that meet, red for trouble. With one star, a faint green line also joins stars that would land in one row or column (`ROWS_UNTIL` in `fold.ts`). Only the Fold! button folds. Mirror images are hard at six, so the game does that part for him, and he has to find the right order.
+- **Looking is free.** When he taps a line, the smaller part lifts a little, dots lead from everything on it to where it would land, and rings show what would touch: green for stars that meet, red for trouble. With one and two stars, a faint green line also joins stars that would land in one row or column (`ROWS_UNTIL` in `fold.ts`). Only the Fold! button folds. Mirror images are hard at six, so the game does that part for him, and he has to find the right order.
 - He has three tries for a sheet. A try is gone when the folds run out, when something goes wrong, or when he unfolds the sheet to start over, so pressing everything does not work.
 - After three tries he sees a way that works, and gets a new sheet. In a long run, he also goes back one. Each loss brings more help: the first line glows on his last try, after the next loss on the last two, and then right away.
 - Every finished sheet lights more lamps on the gate.
 - The levels:
   - One star, three sheets: two stars and two folds, then three stars, and then four stars and three folds. Folding wherever something green shows always works (`gentle` on the last sheet, and the others cannot go wrong).
-  - Two stars, five sheets: also black holes, which swallow any star they touch. The first sheet needs two folds, and the others three.
+  - Two stars, five sheets: also black holes, which swallow any star they touch. The first sheet needs two folds, and the others three. The second one is still `gentle`. After that, following green is not always enough: on the last two sheets, there is always a moment when nothing is green. Then he has to bring the stars closer together first. Nobody would guess that, so Heart says it when a try fails that way, and it costs only that try.
   - Three stars, seven sheets, all with three folds: also blue stars, and still black holes. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
 
 A sheet is made backwards, from folds that work, so it can always be solved (`src/minigames/foldDeal.ts`). It never works with fewer folds than he has, and every sheet with black holes has at least one that closes a way. `tricky` says how many of the first folds that look best can still end well.
@@ -525,7 +530,8 @@ A sheet is made backwards, from folds that work, so it can always be solved (`sr
 |---|---|---|---|
 | Thinks to the end | 100% | 100% | 100% |
 | Tries out every line, but only ever looks one fold ahead | 65% | 1% | 0.6% |
-| The same, but always folds halfway between two stars when he can | 100% | 16% | 3% |
+| The same, but always folds halfway between two stars when he can | 100% | 19% | 3% |
+| The same, and brings the stars closer when nothing is green | 100% | 100% | 18% |
 | Presses anything | 0.03% | 0% | 0% |
 
 **The flare shelter** (`kind: 'shelter'` in the stop's file, `src/minigames/shelter.ts`): a flare is coming, and the made-up shell walkers need a shield. He drags odd-shaped pieces into a frame until no hole is left.
@@ -624,6 +630,48 @@ No child has tried it yet.
 | Puts the biggest piece first, where it fits best, three tries | | 12% | 0.001% |
 | The same, one try | | 0.8% | under 0.001% |
 | Puts pieces anywhere | 0.02% | under 0.001% | 0% |
+
+**The star furnace** (`kind: 'furnace'` in the stop's file, `src/minigames/furnace.ts`): he sees a star cut open, with four lanes from the middle to the edge. Only the outermost piece of a lane can move, to the outside end of another lane. Two of the same get squeezed into the next heavier one, and on and on if that fits the one below. When everything is one piece, he wins. Every move costs one flame, and a squeeze gives it back. Without flames he can still squeeze. The star falls in as soon as that can't win anymore, or he would drag pieces that all jump back. If it still can, a drag that needs a flame shakes the flames, and the ship says why.
+
+- **Why not like 2048:** in a simulation, swiping the whole board at random won 13 to 72% of the boards, even with a move limit.
+- **The first star of all is a lesson.** The user did not see at first that only the outermost piece moves. So a hand takes it off and carries it to another lane, again and again, until he does it himself (`furnaceHand.ts`), and then it shows the squeeze. Nothing can be squeezed at the start there (`covered`), or he would miss the other half. In every star, the pieces that he can take are bigger than the ones under them, and move a little.
+- **One star, three stars to squeeze:** when he takes a piece, he sees what it would turn into, and a red cross where he would get stuck.
+- **Two stars, five:** he only sees what it would turn into. Lumps of iron are in the way, and nobody can squeeze those.
+- **Three stars, seven:** no help. Some have one piece too many, and he has to burp the right one out. Later he makes iron, which gives no flame back. After the last one the star falls in and explodes, as real ones do when they are full of iron.
+- After a loss he gets the same star again with one more kind of help. The first time the flames run out, he also gets one more flame, but never a second one for the same star. After the third loss he gets another star, and in a long run he goes back one. "Retry" counts as a loss, but gives no flame.
+- The big ones take too long to find on a tablet, so they are ready-made (`made` in `src/content/furnaceCores.ts`).
+
+`furnace.test.ts` plays them. How often each player gets through a whole run without a loss (worked out exactly, for up to 24 boards of each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Looks one step ahead, and never where he would get stuck | 100% | 100% | 100% |
+| Looks one step ahead | 72% | 0.06% | under 0.001% |
+| Moves things anywhere | 0.5% | under 0.001% | 0% |
+
+For one star he sees where he would get stuck, so the first row is the one that counts. On its own, a hard star for three stars is won by the second player 2 to 9% of the time.
+
+**The lighthouse** (`kind: 'lighthouse'` in the stop's file, `src/minigames/lighthouse.ts`): a round deck lies around the pulsar. A flumbrella hops from plate to plate to the green door. Each time it moves, the beam turns one notch. In the light it gets blown back to the start. Behind a wall it is always dark.
+
+- **The rules** (`lighthouseBoard.ts`): 12 slices and 3 or 4 rings. First it moves, then the beam turns. It is caught if it is in the light at either moment. The door is safe. Waiting is a step, too.
+- Light goes over gaps, but nobody can walk there. Gaps stay dark under the beam: the plates light up by themselves (`LIT_PLATE` in `lighthouseBeam.ts`), and the glow in the air is thin over the deck. In the first demo the beam was painted on top, and the user could not see the gaps.
+- The only shadows on the deck are the ones from the pulsar. Shadows from any other lamp would look like places to hide.
+- **One star, three decks:** one beam. Stripes show where it goes next, and a red cross is on every plate where it would get him. Going toward the door always works if he stays off the crosses (`gentle`).
+- **Two stars, five decks:** two beams, so one comes around twice as often. He only sees the stripes.
+- **Three stars, seven decks:** there are walls on wheels, and the shade moves with them. There are no stripes. He needs the shade of every one of them where he pushed it to. If a wall could vanish as soon as he pushes it and there were still a way, the deck is not used. At first the only rule was that he had to push, and the user found that he just shoved walls aside, and that three stars was easier than two. Then almost every deck was solved with the same move, so now each of the seven has an idea of its own (`FIND` in `lighthouseFind.ts`). After the first deck there is no way without it: roll a wall against the beam, push it inward, use one wall twice, roll it along with the beam, inward and then along, two walls, and two walls with one along.
+- **Three tries for each deck.** After the third he sees a way that works and gets a new deck with more help: stripes, then crosses, then a yellow ring on a good plate. For two and three stars he also goes back one deck. Starting over costs a try.
+- Decks are made at random (`lighthouseDeal.ts`), and only used if the shortest way is as long as it should be and running to the door does not work. `luck` keeps out the ones where looking one step ahead is enough. The hardest take about 0.2 seconds on a fast computer, so the next one is made while he plays. Good decks with walls on wheels take up to 20 seconds to find, so `node tools/decks.mjs` finds 20 of each kind before (`lighthouseFind.ts`) and stores them in `src/content/crabDecks.json`. He never gets the same one twice in a row.
+- **Never quick:** a notch takes almost half a second, however fast he taps.
+
+`lighthouse.test.ts` plays them. How often each player gets through a whole run with three tries for each deck, worked out exactly for 10 decks of each kind, or all 20 stored ones:
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Goes toward the door, and never where the light is or comes next | 100% | under 0.1% | under 0.1% |
+| Thinks three steps ahead, and pushes walls | 100% | 81% | under 0.1% |
+| Goes anywhere, but never where the light is or comes next | 6% | under 0.1% | under 0.1% |
+| Taps anywhere | under 0.1% | 0% | 0% |
+| Runs straight to the door | 0% | 0% | 0% |
 
 **Echo helpers** (`kind: 'echo'` in the stop's file, `src/minigames/echo.ts`): he walks over the tiles of a station to a crystal. A golden echo of him does the same, always a few steps behind. A gate is only open while somebody stands on the button that belongs to it. So he steps on a button, walks on, and is at the gate when his echo gets to the button.
 

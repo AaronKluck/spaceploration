@@ -1,7 +1,10 @@
 import type { PartKind } from '../builder/rules'
 import type { Station } from '../minigames/echoDeal'
+import type { Deck } from '../minigames/lighthouseBoard'
 import { alphaCentauri } from './alphaCentauri'
+import { betelgeuse } from './betelgeuse'
 import { cancri } from './cancri'
+import { crab } from './crab'
 import { kepler16 } from './kepler16'
 import type { Prize, Told } from './place'
 import { sagittariusA } from './sagittariusA'
@@ -12,7 +15,7 @@ import { trappist1 } from './trappist1'
  * read it and never ask which stop they are at.
  */
 
-export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16' | 'sagittariusA'
+export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16' | 'betelgeuse' | 'crab' | 'sagittariusA'
 
 /** Something real there: a star, a planet, or a planet that is only a maybe. */
 export interface Thing {
@@ -31,7 +34,7 @@ export interface Thing {
 
 export type Look =
   /** Its color, from the darkest spots to the brightest. A few are not round balls of fire, and have a model of their own. */
-  | { kind: 'star'; colors: [string, string, string]; model?: 'blackHole' }
+  | { kind: 'star'; colors: [string, string, string]; model?: 'pulsar' | 'cloud' | 'blackHole' }
   /** Nobody has seen it, so it is only a gray ball with lines, like an empty map. */
   | { kind: 'unseen' }
   /** Nobody is sure that it is there. */
@@ -147,6 +150,63 @@ export interface ShadowRules extends Prize {
   levels: Tower[][]
 }
 
+/** One star to squeeze, until everything in it is one piece. The kinds count from 1, hydrogen, to 6, iron. */
+export interface Core {
+  lanes: number
+  /** How many pieces fit into a lane. */
+  deep: number
+  /** What is in it, and what it all becomes. */
+  stuff: number[]
+  goal: number
+  /** Lumps of iron that are only in the way. */
+  lumps?: number
+  /** Pieces too many, which the star has to burp out. */
+  burps?: number
+  /** More heat than the best way takes, and the least heat that the best way has to take. */
+  spare: number
+  least?: number
+  /** Nothing can be squeezed before he has moved something out of the way. */
+  covered?: true
+  /** Squeezing whatever he can always works, if he stays away from the red crosses. */
+  gentle?: true
+  /** How often someone may win who looks one step ahead, and who moves things anywhere, from 0 to 1. */
+  luck?: number
+  guess?: number
+  /** Stars made in advance, because good ones for this take too long to find on a tablet. See `written` in furnaceDeal.ts. */
+  made?: string[]
+}
+
+/** Squeeze light things into heavier ones before the star gets cold. */
+export interface FurnaceRules extends Prize {
+  kind: 'furnace'
+  /** One star after another, for every star he plays for. */
+  levels: Core[][]
+}
+
+/** A round deck to cross while a beam turns. */
+export interface DeckRules {
+  /** Rings around the pulsar, 3 or 4. */
+  rings: number
+  beams: 1 | 2
+  /** Walls that stop the light, gaps that he can't cross, and walls that he can push. */
+  walls: number
+  gaps: number
+  carts?: number
+  /** Steps of the shortest way: at least, and at most. */
+  steps: [number, number]
+  /** Going toward the door always works, if he stays out of the light. */
+  gentle?: true
+  /** How often someone may win who only looks one step ahead, from 0 to 1. */
+  luck?: number
+}
+
+/** Cross the deck behind the walls, while the beam of a pulsar turns one notch with every step. */
+export interface LighthouseRules extends Prize {
+  kind: 'lighthouse'
+  /** One deck after another, for every star. Each is made while he plays, or is one of these decks. */
+  levels: (DeckRules | Deck[])[][]
+}
+
 /** Walk to the crystal with the help of his own echoes. */
 export interface EchoRules extends Prize {
   kind: 'echo'
@@ -165,7 +225,7 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl' | 'station'
+export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl' | 'post' | 'diamond' | 'station'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {
@@ -217,7 +277,7 @@ export interface Imagined {
   things: MadeUp[]
   /** The words on the button to the puzzle. */
   call: string
-  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules | EchoRules
+  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules | FurnaceRules | LighthouseRules | EchoRules
   /** What the ship says when it hands him the prize. */
   gift: string
   /**
@@ -241,13 +301,15 @@ export interface Stop {
   seenAll: string
   /** How much fits on a wide screen, across and up, for a stop with only a few things close together. */
   room?: [wide: number, tall: number]
+  /** What is all around, if it is not only dark space. */
+  sky?: 'crab'
   things: Thing[]
   imagined: Imagined
   /** Something to watch, once he has won the jar: the button that starts it the first time, and the one to see it again. */
   finale?: { surprise: string; again: string }
 }
 
-export const stops = { alphaCentauri, trappist1, cancri, kepler16, sagittariusA } satisfies Record<StopId, Stop>
+export const stops = { alphaCentauri, trappist1, cancri, kepler16, betelgeuse, crab, sagittariusA } satisfies Record<StopId, Stop>
 
 /** Everything at a stop that is not made up: what is really there, and what scientists think about the made-up things. */
 export function factsAt({ things, imagined }: Stop): StarFact[] {

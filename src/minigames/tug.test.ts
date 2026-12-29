@@ -3,8 +3,8 @@ import { sameEveryTime } from '../builder/pretendPlayers'
 import { neptune } from '../content/neptune'
 import type { TugRules } from '../content/place'
 import { dealSky } from './tugDeal'
-import { crossesAll, detective, followsOne, forgetsClouds, forgetsNights, guesser, looksAtIce, looksBetween, winRate } from './tugPlayers'
-import { iceUnder, LOOKS, straighten, TugRound } from './tugRound'
+import { beginner, crossesAll, detective, followsOne, forgetsClouds, forgetsNights, guesser, looksAtIce, looksBetween, winRate } from './tugPlayers'
+import { helpsWithLines, iceUnder, LOOKS, pencilLine, straighten, TugRound } from './tugRound'
 import { along, angleTo, far, lineOf, meet, onMap, right, tug, tugsTonight } from './tugSky'
 import { LEVELS_FOR } from './puzzleStars'
 
@@ -26,6 +26,7 @@ describe('tugs', () => {
     expect(meet(right, { from: { x: 0, y: -2 }, angle: Math.PI / 2 })).toMatchObject({ x: expect.closeTo(0), y: expect.closeTo(0) })
     expect(meet(right, { from: { x: 0, y: -2 }, angle: -Math.PI / 2 })).toBeUndefined()
     expect(meet(right, { from: { x: -2, y: 1 }, angle: 0 })).toBeUndefined()
+    expect(meet({ ...right, long: 1.5 }, { from: { x: 0, y: -2 }, angle: Math.PI / 2 })).toBeUndefined()
   })
 })
 
@@ -117,6 +118,21 @@ describe('one run', () => {
     expect(angleTo(ice.home, along(lineOf(ice), 3))).toBeCloseTo(angle)
   })
 
+  it('straightens more, and stops lines at the big planet, but only with help', () => {
+    const { ice, planet } = new TugRound(first, 2, sameEveryTime()).sky
+    const [hidden, wrong] = (['hidden', 'planet'] as const).map((by) => ice.find((b) => b.by === by)!)
+    const crooked = lineOf(hidden).angle + 0.3
+    expect(pencilLine(hidden, crooked, planet, true)).toEqual(lineOf(hidden))
+    expect(pencilLine(hidden, crooked, planet, false).angle).toBe(crooked)
+    const line = pencilLine(wrong, lineOf(wrong).angle, planet, true)
+    expect(far(along(line, line.long!), planet!)).toBeCloseTo(0.5)
+    expect(pencilLine(wrong, lineOf(wrong).angle, planet, false).long).toBeUndefined()
+    // A line that is really wrong does not tell him anything.
+    expect(pencilLine(wrong, lineOf(wrong).angle + 1, planet, true).long).toBeUndefined()
+  })
+
+  it('helps with the lines only on one star', () => expect([1, 2, 3].map(helpsWithLines)).toEqual([true, false, false]))
+
   it('knows which ball is under his finger', () => {
     const [ice, other] = start().sky.ice
     expect(iceUnder(ice.home, [other, ice])).toBe(ice)
@@ -171,7 +187,10 @@ describe('pretend players', () => {
 
   it('may draw a bit crooked, as long as they think', () => expect(rate(detective(5))).toBeGreaterThan(0.98))
 
-  it('cannot count on one star by trying every place where lines cross', () => expect(rate(crossesAll, first, 1000)).toBeLessThan(0.45))
+  it('nearly always win one star by drawing crooked lines and looking where they meet, but only with help', () => {
+    expect(rate(beginner(true), first, 1000)).toBeGreaterThan(0.93)
+    expect(rate(beginner(false), first, 1000)).toBeLessThan(0.45)
+  })
 
   it('need to choose good spots for their probes', () => expect(rate(crossesAll, second)).toBeLessThan(0.2))
 

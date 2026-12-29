@@ -1,3 +1,4 @@
+import type { Photo } from './place'
 import { starlight } from './starlight'
 import type { PieceKind, StarFact, Stop, Tower } from './stops'
 
@@ -8,8 +9,27 @@ const TWO_SHADOWS = 'https://science.nasa.gov/exoplanets/other-stars-other-world
 const BLACK_PLANTS = 'https://phys.org/news/2011-04-black-trees-blossom-world-suns.html'
 const MOON = 'https://arxiv.org/abs/1201.2302'
 
-/** There is no real picture of anything here, so no fact has one. */
-const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `kepler16-${id}`, title, level, text, source, checked: '2026-12-27' })
+/** For each fact with a real picture. Nobody has photographed the planet, or the two suns apart. */
+const PHOTOS: Record<string, Photo> = {
+  // Three infrared pictures, put together with colors.
+  a: {
+    real: 'photo',
+    note: '2 suns in 1 dot. Colors added.',
+    alt: 'A bright orange dot in a black sky, with two smaller dots close above it and many more around.',
+    credit: '2MASS/UMass/IPAC-Caltech/NASA/NSF',
+    page: 'https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=289.0758,51.7574&Survey=2MASS-H&Size=0.1&Pixels=600&Return=GIF',
+    terms: 'https://skyview.gsfc.nasa.gov/current/cgi/moreinfo.pl?survey=2MASS-H',
+  },
+  twice: {
+    real: 'photo',
+    note: 'The telescope that found it',
+    alt: 'The Kepler space telescope stands in a big white room. It is much taller than the people in white suits around it.',
+    credit: 'NASA/Troy Cryder',
+    page: 'https://images.nasa.gov/details/KSC-2009-1432',
+  },
+}
+
+const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `kepler16-${id}`, title, level, text, source, checked: '2026-12-27', photo: PHOTOS[id] })
 
 const [POST, WALL, STAIRS, CORNER]: PieceKind[] = ['post', 'wall', 'stairs', 'corner']
 

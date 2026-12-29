@@ -1,3 +1,4 @@
+import type { Photo } from './place'
 import { starlight } from './starlight'
 import type { DrumSong, StarFact, Stop } from './stops'
 
@@ -5,7 +6,27 @@ const ARCHIVE = 'https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1'
 const JPL = 'https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/'
 const WEBB = 'https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-webb-revealing-about-the-trappist-1-system/'
 
-const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `trappist1-${id}`, title, level, text, source, checked: '2026-12-28' })
+/** For each fact with a real picture. Nobody has photographed the planets here. */
+const PHOTOS: Record<string, Photo> = {
+  // Three infrared pictures, put together with colors.
+  star: {
+    real: 'photo',
+    note: 'The orange dot. Colors added.',
+    alt: 'One orange dot in a black sky, with a few smaller yellow dots around it.',
+    credit: '2MASS/UMass/IPAC-Caltech/NASA/NSF',
+    page: 'https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=346.6223,-5.0414&Survey=2MASS-H&Size=0.1&Pixels=600&Return=GIF',
+    terms: 'https://skyview.gsfc.nasa.gov/current/cgi/moreinfo.pl?survey=2MASS-H',
+  },
+  c: {
+    real: 'photo',
+    note: 'The telescope, before it flew',
+    alt: 'The Webb space telescope from above, with its giant golden mirror made of many six-sided pieces. People in white suits look tiny next to it.',
+    credit: 'NASA/Goddard/Chris Gunn',
+    page: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000368',
+  },
+}
+
+const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `trappist1-${id}`, title, level, text, source, checked: '2026-12-28', photo: PHOTOS[id] })
 
 /**
  * One star: he sees at once what fits. First only a triangle, to see how dots and circles line up. Then two planets that
@@ -59,7 +80,10 @@ export const trappist1: Stop = {
       facts: [
         // About 12 percent as wide as the Sun.
         fact('known', 'star', 'A tiny red star', 'This red star is tiny! It is only a little bit bigger than Jupiter. And it is much cooler than our Sun.', WEBB),
-        fact('known', 'dips', 'The star that blinks', 'Every time a planet flies in front of this star, the star gets a tiny bit darker. That is how people found seven planets here!', JPL),
+        {
+          ...fact('known', 'dips', 'The star that blinks', 'Every time a planet flies in front of this star, the star gets a tiny bit darker. That is how people found seven planets here!', JPL),
+          drawing: { shows: 'dims', star: '#dd3a16', note: 'The real star dims much less', alt: 'A small planet goes past a red star. The star gets dimmer, and a line below it dips down and comes back up.' },
+        },
       ],
     },
     {

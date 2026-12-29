@@ -162,24 +162,33 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 
 ### 5. Betelgeuse
 
-- **We know:** a red star about [700 times as wide as the Sun](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/). In our solar system it would reach past Jupiter's orbit. In 2019 it got 60% darker, because it burped out a cloud of dust. It will explode one day. He can see it in the winter sky, in Orion.
-- **Scientists think:** the explosion is about 100,000 years away. A small star, Siwarha, goes around it every six years. In January 2026 Hubble's team reported [firm evidence](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/) of its wake.
-- **Nobody knows:** exactly when it will explode, or how far away it is. NASA says 650 in one place and 700 in another, and a [2020 study](https://www.universetoday.com/articles/wow-betelgeuse-might-be-25-closer-than-previously-believed) said about 550.
-- **Real pictures:** [ALMA's](https://www.eso.org/public/images/potw1726a/) shows its lumpy surface, in radio light.
-- **Wow:** the biggest explosion of all is waiting inside it.
-- **To visit:** no planets are known there. He stops at an invented alien watching post.
-- **Puzzle: the star furnace.** Big stars really do squeeze [light stuff into heavier stuff](https://science.nasa.gov/universe/stars/): hydrogen into helium, then carbon, oxygen, silicon, and at last iron. Iron gives nothing back, so the star falls in and explodes. He slides pieces together to make heavier ones, and iron blocks get in the way. The end is the explosion.
-- **Careful:** the real star has not exploded. The big bang happens in an alien machine that shows the future, and Heart says so.
+**Built.** Checked again on 2026-12-28. All its texts and sources are in `src/content/betelgeuse.ts`. It needs the jar from Kepler-16.
+
+- **We know:** a red star about [700 times as wide as the Sun](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/). [More than 400 million Suns](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/) would fit inside. It is only about 10 million years old. In 2019 it [burped out a piece of itself](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/) that weighed several times as much as our Moon. That turned into dust, and the star got 60% darker for some months. It will explode one day, and it is [too far away to hurt anybody](https://earthsky.org/brightest-stars/betelgeuse-will-explode-someday/). He can see it in the winter sky, in Orion.
+- **Scientists think:** a smaller star goes around it about every six years. In January 2026 Hubble's team reported [its wake](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/), and in July 2026 ESO showed [a picture of the star itself](https://www.eso.org/public/news/eso2611/), taken in December 2024. The team says there is "very little space left for doubt", but wants to see it once more, on the other side. So it is a `maybe`. If they see it again, it can become a `star`, and then something else has to carry the painted side.
+- **Nobody knows:** exactly when it will explode. NASA says in about 100,000 years. One team thinks that it is [much closer to its end](https://arxiv.org/abs/2306.00287), and others [disagree](https://arxiv.org/abs/2306.05600). Nobody knows exactly how far away it is, either: NASA says 650 in one place and 700 in another, and a [2020 study](https://arxiv.org/abs/2006.09837) says about 550. The game uses 650, and Heart says that nobody knows exactly.
+- **Careful with Jupiter:** NASA's page says the star would reach past Jupiter's orbit. That does not fit its own number: 700 times as wide as the Sun ends between Mars and Jupiter. Only its outer gas, [in radio light](https://www.eso.org/public/images/potw1726a/), reaches that far. So the game says that it would swallow Mercury to Mars, and that its gas reaches about as far as Jupiter.
+- **Real pictures**, four in the game: [ALMA's](https://www.eso.org/public/images/potw1726a/) shows the lumpy hot gas around it, in radio light. ESO's [two from 2019](https://www.eso.org/public/images/eso2003c/) show it before and after the burp. An astronaut's [photo of Orion](https://images.nasa.gov/details/sts054-97-018) shows it as an orange dot. ESO's [picture of the small star](https://www.eso.org/public/images/eso2611b/) has the big one taken out, with a ring where it was.
+- **What the ship paints** (`src/galaxy/post.ts`, and `sail.ts` for its golden sail): no planet is known there, so it paints the little star, with an invented watching post beside it. The big star [once ate another one](https://arxiv.org/abs/2005.04172). The post sips gas from it through a straw, as in [star lifting](https://arxiv.org/abs/2210.02338). It hangs on a sail that light holds up, as in [Robert Forward's patent](https://patents.google.com/patent/US5183225A/en).
+- **To visit: the watching post** (`src/galaxy/postWorld.ts`, `watchPost.ts`). Nobody is home, and there are only signs of them: three chairs, for somebody with two heads, somebody like a blob, and five little ones. The star fills the sky (`giantStar.ts`). It has the paths of our planets drawn on it, at their true distances for a star 764 times as wide as the Sun. The dots for the planets are much too big.
+- **The later-machine** shows the star explode, and then everything runs backward. Heart has said just before that the real star is still there.
+- **Twistles** (`src/galaxy/twistle.ts`) swim in the star. Two physicists wrote that [threads with beads on them](https://www.lehman.cuny.edu/news/2020/Intelligent-Life-in-Stars.php) could be alive in there.
+- **Puzzle: the star furnace.** See `DESIGN.md`. Big stars really do squeeze [light stuff into heavier stuff](https://science.nasa.gov/universe/stars/): hydrogen into helium, then carbon, oxygen, silicon, and at last iron. **Not true:** two of a kind always make the next one here. Real stars need more than two for some steps, and there are other kinds in between.
 
 ### 6. The Crab pulsar
 
-- **We know:** people in China saw this star explode in 1054. What is left in the middle [spins 30 times a second](https://science.nasa.gov/missions/hubble/hubble-captures-the-beating-heart-of-the-crab-nebula), weighs as much as the Sun and is only a few miles wide. Its beams sweep around like a lighthouse. Bright wisps fly away from it at half the speed of light. NASA [found its way with pulsars](https://www.nasa.gov/universe/nasa-team-first-to-demonstrate-x-ray-navigation-in-space/) in 2017, though not with this one.
-- **Scientists think:** the wisps come from a shock wave.
-- **Nobody knows:** what is deep inside it.
-- **Real pictures:** many, and even [movies made from real ones](https://www.nasa.gov/image-article/crab-walks-through-time/).
-- **Wow:** as heavy as the Sun, and as small as a city.
-- **To visit:** an invented station in the cloud. Nobody could land.
-- **Puzzle: the lighthouse.** The beam turns one notch with each of his moves. He gets across by being behind something whenever it comes around.
+**Built.** All its texts and sources are in `src/content/crab.ts`, checked on 2026-12-28.
+
+- **We know:** people in China saw this star explode in 1054, [by day for almost a month](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/). What is left in the middle [spins 30 times a second](https://science.nasa.gov/missions/hubble/hubble-captures-the-beating-heart-of-the-crab-nebula), weighs as much as the Sun and is as small as a city. A sugar cube of it would weigh [as much as a mountain](https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html). Its beams sweep around like a lighthouse. He can see the cloud with a small telescope, best in January. NASA [found its way with pulsars](https://www.nasa.gov/universe/nasa-team-first-to-demonstrate-x-ray-navigation-in-space/) in 2017, though not with this one.
+- **Scientists think:** the bright ripples come from a wind that crashes into the gas. They race away at half the speed of light.
+- **Maybe a planet:** something seems to tug on the pulsar about every 568 days. If it is a planet, it is [more than three times as heavy as Earth](https://arxiv.org/abs/astro-ph/0303582). The authors themselves want proof first, and planets at pulsars have been claimed before and then were not there. So all its facts are only "Scientists think", and it is drawn as an empty yellow ball. This is what makes the stop fit the pattern: the ship has something to paint. At another pulsar, people really found [the first planets outside our solar system](https://www.jpl.nasa.gov/news/nasas-spitzer-finds-hints-of-planet-birth-around-dead-star/).
+- **Real pictures, four in the game:** the pulsar between its ripples (`crab-left`) and the cloud (`crab-gas`), both from Hubble; the same ripples eight weeks apart (`crab-ripples`), two dated pictures from [Hubble's movie](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/); and the cloud among the stars, taken from Earth (`crab-telescope`). That last one is infrared (2MASS) and brightened: in a small telescope, the cloud is a much fainter gray smudge. The maybe-planet has none, because nobody has seen it.
+- **Wow:** the pulsar itself (`src/galaxy/pulsar.ts`, `crabModels.ts`): cracks of light, the lines of its magnet, two sweeping beams, two crooked jets, and ripples that roll outward. He is inside the cloud, so it is all around him (`crabSky.ts`).
+- **Safe light:** the real one would flash far too quickly. Here one turn takes 11 seconds, 18 on the station, and a notch of the puzzle's beam almost half a second. Brightness changes softly, never on the whole screen, and everything slows down for anyone who wants less motion. Heart says out loud that it is slowed down.
+- **The painted planet** (`src/galaxy/diamond.ts`) has air [a million times thicker than ours](https://www.cam.ac.uk/research/news/habitable-planets-could-exist-around-pulsars), which would keep it warm. Its moon is one diamond, like the [planet at another pulsar](https://www.mpg.de/4406441/diamond-planet), and throws rainbows on the clouds. A round station floats behind it.
+- **The old station** (`src/galaxy/oldStation.ts`): somebody built it and left long ago. There are only signs of them: doors that are too low and wide for us, writing that nobody can read, and a star compass that still works. A beam comes by every nine seconds. **Beamcaps** open up for it: they eat light, as [some black molds might](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000457). **Flumbrellas** fold up until it is gone. They mix a frilled lizard, a cuttlefish, a sea urchin and a mantis shrimp. The real half asks whether an animal can live out in space, and answers with water bears, which [lived through 12 days in open space](https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space).
+- **Puzzle: the lighthouse.** See `DESIGN.md`.
+- **Needs** the jar from Betelgeuse.
 
 ### 7. Sagittarius A*
 
@@ -201,7 +210,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
   - The cues in `duckCues.ts` fit the recordings. A test complains if a new recording is too long for its place.
   - **Not built:** a flight home, once around the black hole and past the stars he visited. Without clocks: the duck has shown slow time already, and the warp drive is made up, so realistic times would mean nothing.
 - **Left out:** "almost 3% of the speed of light" for S2. ESO's own speed in the same text gives a bit over 2%, so he hears that it could fly around the Earth in six seconds (our own calculation from 25 million kilometers per hour).
-- **Built.** It needs the jar from Kepler-16 for now, and the one from the Crab once that is there.
+- **Built.** It needs the jar from the Crab.
 
 ## Side trips
 
@@ -287,13 +296,13 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | 2. TRAPPIST-1 | Planet drums. Built |
 | 3. 55 Cancri | The floor is lava. Built |
 | 4. Kepler-16 | Two shadows. Built |
-| 5. Betelgeuse | Star furnace |
-| 6. Crab pulsar | The lighthouse |
+| 5. Betelgeuse | Star furnace. Built |
+| 6. Crab pulsar | The lighthouse. Built |
 | 7. Sagittarius A* | Echo helpers. Built |
 
 **What he wins (proposed):** a jar of that star's light. It is made up, looks different for every star, and stands on a shelf in the ship. The ship drinks some of it to jump to the next stars. It is the same small thing to build at every stop, and he can collect all seven.
 
-- **Always farther.** 4, 40, 41, 245, about 700, 6,500 and 27,000 light-years. The order teaches the distances by itself.
+- **Always farther.** 4, 40, 41, 245, 650, 6,500 and 27,000 light-years. The order teaches the distances by itself.
 - **From home, and for each jump.** All other distances in this document are from Earth. The jumps are our own calculation, from where each star is in the sky and how far away it is. The game works them out by itself (`src/galaxy/distance.ts`):
 
 | Stop | Light-years from home | This jump | Direction | Up or down |
@@ -302,11 +311,11 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | 2. TRAPPIST-1 | 40 | 42 | 70° | -57° |
 | 3. 55 Cancri | 41 | 77 | 197° | 38° |
 | 4. Kepler-16 | 245 | 250 | 83° | 17° |
-| 5. Betelgeuse | About 700 | 840 | 200° | -9° |
-| 6. Crab pulsar | 6,500 | 5,800 | 185° | -6° |
+| 5. Betelgeuse | 650 | 800 | 200° | -9° |
+| 6. Crab pulsar | 6,500 | 5,900 | 185° | -6° |
 | 7. Sagittarius A* | 27,000 | 33,000 | 0° | 0° |
 
-Direction is for a map seen from above, with our Sun in the middle: 0° points at the center of the galaxy, and it counts counterclockwise. If he goes to 55 Cancri before TRAPPIST-1, that first jump is 43, and Kepler-16 is then 240 away. Betelgeuse's distance is uncertain: at 550 light-years, the jump is only 700. The Crab is almost exactly the opposite way from Sagittarius A*, so the last jump goes back past our Sun.
+Direction is for a map seen from above, with our Sun in the middle: 0° points at the center of the galaxy, and it counts counterclockwise. If he goes to 55 Cancri before TRAPPIST-1, that first jump is 43, and Kepler-16 is then 240 away. Betelgeuse's distance is uncertain: at 550 light-years, the jump is only 700, and at 700 it is 850. The Crab is almost exactly the opposite way from Sagittarius A*, so the last jump goes back past our Sun.
 
 - **It splits once.** After Alpha Centauri he can go to TRAPPIST-1 or 55 Cancri first, and needs both for Kepler-16, as with Mars and Venus.
 - **Side trips open** as soon as he can jump that far. They are never needed.
@@ -338,7 +347,7 @@ What each star could add:
 | The floor is lava | Single stones | Stones that hold twice | Jets that push him one stone on |
 | Two shadows | Few blocks, simple pictures | Fewer blocks than he would like | One sun moves, so three pictures |
 | Star furnace | Make carbon | Make silicon, with iron in the way | Make iron at the right place, then boom |
-| The lighthouse | One beam | Two beams | Walls that he pushes |
+| The lighthouse | One beam | Two beams | Walls that he pushes, to hide behind |
 | Echo helpers | One echo and one gate, then two | Gates that need him and his echo at the same time | Two echoes, one behind the other |
 
 **Risks:**
@@ -381,7 +390,9 @@ Badges alone will not do it. A six-year-old remembers the picture and the story,
 
 **After Alpha Centauri, go easy on it.** The user wants it said much less often from then on, because he gets the idea. Later stops keep the curtain, the pink edge, the ship's voice, “Let's imagine!” on the button that flips, and one badge above the painted planets. They leave out `cards`, and then the made-up world has no badges and no sorting. Nobody says “made up”, “imagine” or “pretend” there, not even the ship (`stops.test.ts` checks). “Warp is made up” only shows on the first jump. What is real still has its badge, and “Scientists think” is still said out loud.
 
-**Real photos at a stop** follow the rules in `DESIGN.md`. A `photo` can go with what is really there, and with "Could it be?". One from closer to home, such as a flare on our Sun or green lights on Earth, says so in its note. At Alpha Centauri, the two big stars and Proxima have one. There is no real picture of Proxima's planets or of its flares, so those have none. Webb's picture of the maybe-planet is left out on purpose: it is a blurry red ring that says nothing without its labels. At 55 Cancri, one infrared picture shows both stars. The rest is from closer to home, such as a lava lake and glass hair in Hawaii. A purple sea has none, because real lakes full of tiny living things are pink or red.
+**Photos at a stop show only what we know.** The user decided this on 2026-12-28. A `photo` shows the real thing itself, or the telescope or dish that the fact is about, so most facts have none, and that is fine. Nothing behind the curtain has a picture, not even at "Could it be?", and `photos.test.ts` checks that. No stand-ins from closer to home either, such as a lava lake in Hawaii for a planet that nobody has seen. Alpha Centauri has its two big stars and Proxima. Webb's picture of the maybe-planet is left out on purpose: it is a blurry red ring that says nothing without its labels. 55 Cancri has its two stars in one infrared picture, and a radio dish like the one that sent the message. TRAPPIST-1 has its star as one orange dot, and the Webb telescope, which felt how warm planet c is. Kepler-16 has both suns in one dot, and the Kepler telescope that found the planet.
+
+**A moving drawing can show how people found out.** `drawing` on a fact pops up where a photo would, and it says "Drawing". There are two (`src/places/drawing.ts`): the star `dims` when a planet goes past it (Janssen, and the seven of TRAPPIST-1), and it `wobbles` when a planet tugs on it (Proxima b). Both show far more than really happens, so the `note` says so. The fact itself has to explain it out loud. With reduced motion they stand still at the moment that matters.
 
 **Real pictures** exist for HR 8799, Betelgeuse, Wolf-Rayet 140, the Crab, Sagittarius A* and PDS 70. They belong before the curtain. Two things need care:
 
@@ -482,13 +493,13 @@ To add a stop:
 ## Weak spots in the plan as a whole
 
 - **It is big.** Each new puzzle in our solar system took a session of its own and many rounds of fixing. Seven more is as much again.
-- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are seven from good sources, and no pictures. Without the photo hunt, landing and digging, a stop is also shorter than a planet, and more depends on its one puzzle.
+- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are seven from good sources, and no picture of the planet. Without the photo hunt, landing and digging, a stop is also shorter than a planet, and more depends on its one puzzle.
 - **Only three of the seven main stops have a known planet with ground.** Kepler-16, Betelgeuse, the Crab and Sagittarius A* need an invented place for the puzzle.
 - **He is six and a half now.** The last stops may come a year or more from now, so their puzzles can be harder than today's, and should not be designed yet.
 
 ## Not checked
 
-- No child has tried a puzzle yet. The flare shelter, the planet drums, the floor is lava and the two shadows have pretend players in their tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
+- No child has tried a puzzle yet. The flare shelter, the planet drums, the floor is lava, the two shadows and the lighthouse have pretend players in their tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
 - Webb was going to look for the planet at Alpha Centauri A [again in August 2026](https://en.wikipedia.org/wiki/Alpha_Centauri_Ab). I found no result.
 - The pictures were found through their official pages. Nobody has looked at each one to see if it is clear enough for a photo card.
 - Some sources are news pages or preprints and not the final papers: SS 433 (a reprint of the observatory's own release), 55 Cancri in 2026, and Proxima c. Hawking's bet and the sunset-ring idea come from magazine and society pages.

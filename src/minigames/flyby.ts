@@ -8,7 +8,7 @@ import { isSaying, quiet, say, speakingTime, type Line } from '../narration/narr
 import { save } from '../save/save'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
-import { aimAt, troubleWith, type Wish } from './flybyBoard'
+import { aimAt, sightsOf, troubleWith, type Wish } from './flybyBoard'
 import { FlybyCamera } from './flybyCamera'
 import { FlybyFlight, inFrontOf } from './flybyFlight'
 import { FlybyPanel } from './flybyPanel'
@@ -69,13 +69,11 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
     // What went wrong is still missing.
     const planned = new Set(plan.flatMap((wish, stop) => (wish && !bad.has(stop) ? [wish, ...got[stop]] : [])))
     stage.show(plan, now, bad)
-    panel.showWishes(board.wishes, planned)
+    panel.showWishes(board.wishes, planned, (wish) => sightsOf(board, wish))
     panel.showRolls(round.filmLeft, board.film, board.stops)
-    panel.showFilm({ plan, now, got, bad, gift, faces: round.showsFaces ? facesFrom() : undefined })
+    panel.showFilm({ plan, now, got, bad, gift })
     panel.readyToGo(shotsIn(plan) > 0, planned.size === board.wishes.length)
   }
-
-  const facesFrom = (): Wish[][] => round.plan.map((_, stop) => round.board.wishes.filter((wish) => !troubleWith(round.board, wish, stop)))
 
   // ---------- Planning ----------
 
@@ -212,8 +210,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   function startOver(): void {
     round.again()
     begin()
-    if (round.gift !== undefined) say(FLYBY_LINES.glow)
-    else if (round.showsFaces) say(FLYBY_LINES.faces)
+    say(round.gift === undefined ? FLYBY_LINES.rare : FLYBY_LINES.glow)
   }
 
   /** Says it in full once. After that, the short way will do. */
@@ -225,24 +222,34 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   // ---------- The first time ----------
 
   function introduce(): void {
-    if (stars > 1) return say(stars === 2 ? FLYBY_LINES.heart : FLYBY_LINES.two)
+    if (stars === 2) return introduceHeart()
+    if (stars > 2) return say(FLYBY_LINES.two)
     say(puzzleLines(place)!.intro)
     if (save.earned.includes(rules.reward)) return
-    const { how, stops, go: press } = FLYBY_LINES
+    const { how, stops, dots, go: press } = FLYBY_LINES
     let wait = speakingTime(rules.intro)
-    later(wait, () => teach(how))
-    later((wait += speakingTime(how.text) + 1500), () => teach(stops))
-    later(wait + speakingTime(stops.text) + 1500, () => teach(press))
+    for (const line of [how, stops, dots, press]) {
+      later(wait, () => teach(line))
+      wait += speakingTime(line.text) + 1500
+    }
+  }
+
+  function introduceHeart(): void {
+    const { heart, dots } = FLYBY_LINES
+    say(heart)
+    later(speakingTime(heart.text) + 1000, () => teach(dots))
   }
 
   /** Explains one thing, unless he already found out by himself. */
   function teach(line: Line): void {
-    if (state === 'planning' && round.at === start && !round.showsFaces && round.robots === ROBOTS) say(line)
+    if (state === 'planning' && round.at === start && round.gift === undefined && round.robots === ROBOTS) say(line)
   }
 
-  /** What is new in the next flights for one star. */
+  /** What is new in the next flights for one star, and how to look ahead for two. */
   function teachLevel(): void {
-    if (stars === 1 && state === 'planning') say(round.at === 1 ? FLYBY_LINES.turn : FLYBY_LINES.all)
+    if (state !== 'planning') return
+    if (stars === 1) say(round.at === 1 ? FLYBY_LINES.turn : FLYBY_LINES.all)
+    if (stars === 2 && round.at === 1) say(FLYBY_LINES.rare)
   }
   later(500, introduce)
 

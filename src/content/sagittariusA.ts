@@ -14,8 +14,7 @@ export const sagittariusA: Stop = {
   name: 'Sagittarius A*',
   lightYears: 27_000,
   direction: { around: 0, up: 0 },
-  // The Crab pulsar comes before this one, once it is here.
-  requires: [starlight('kepler16').reward],
+  requires: [starlight('crab').reward],
   welcome: 'We made it! This is Sagittarius A*, the giant black hole in the middle of our galaxy! Everything here is real, but not the real sizes. Tap each thing to find out what people know!',
   seenAll: 'You found out everything we showed you here! All of that is real. You know more about black holes now than most grown-ups!',
   room: [7.6, 4.4],

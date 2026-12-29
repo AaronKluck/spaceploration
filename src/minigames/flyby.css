@@ -91,6 +91,8 @@
   position: relative;
   display: grid;
   flex: 0 1 62px;
+  /* A long name does not make it wider than the others. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1px;
   justify-items: center;
   min-width: 0;
@@ -124,6 +126,28 @@
   background: #1c8a49;
   border-radius: 50%;
   stroke-width: 4;
+}
+
+/* One dot for each stop, like the film. */
+.flyby .wish .dots {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 3px;
+  background: #2b1d57;
+  border-radius: 6px;
+}
+
+.flyby .wish .dots i {
+  flex: 1;
+  height: 9px;
+  background: #57489a;
+  border-radius: 3px;
+}
+
+.flyby .wish .dots i.on {
+  background: #ffd84d;
 }
 
 /* ---------- The film: one picture for each stop ---------- */
@@ -268,20 +292,6 @@
   transform: scale(0.2);
 }
 
-.flyby .faces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
-  justify-content: center;
-  margin-top: 4px;
-}
-
-.flyby .faces img {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-}
-
 .flyby .last-row {
   display: flex;
   gap: 14px;
@@ -351,10 +361,6 @@ body:has(.flyby .remote:not([hidden])) #bubble {
     font-size: 23px;
   }
 
-  .flyby .faces {
-    display: none;
-  }
-
   .flyby .moon-names i {
     font-size: 12px;
   }
@@ -396,7 +402,9 @@ body:has(.flyby .remote:not([hidden])) #bubble {
     padding-block: 5px 9px;
   }
 
+  /* Below the round buttons, also on a wide tablet. */
   body:has(.flyby .remote:not([hidden])) #bubble {
+    top: 92px;
     left: 50%;
     max-width: calc(100vw - 32px);
   }

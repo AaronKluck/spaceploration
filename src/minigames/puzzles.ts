@@ -7,7 +7,9 @@ import { drumScreen } from './drums'
 import { echoScreen } from './echo'
 import { flybyScreen } from './flyby'
 import { foldScreen } from './fold'
+import { furnaceScreen } from './furnace'
 import { lavaScreen } from './lava'
+import { lighthouseScreen } from './lighthouse'
 import { mirrorScreen } from './mirrors'
 import { isStop, nextStarAt, type PuzzleId } from './puzzleStars'
 import { ringScreen } from './ringCrash'
@@ -61,6 +63,10 @@ function stopPuzzle(stop: Stop, stars: number): Screen {
       return drumScreen(stop, puzzle, stars)
     case 'shadows':
       return shadowScreen(stop, puzzle, stars)
+    case 'furnace':
+      return furnaceScreen(stop, puzzle, stars)
+    case 'lighthouse':
+      return lighthouseScreen(stop, puzzle, stars)
     case 'echo':
       return echoScreen(stop, puzzle, stars)
   }

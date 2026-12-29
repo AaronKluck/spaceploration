@@ -64,9 +64,9 @@ export const ruins: Sight = {
       ],
       [
         { size: 5, folds: 2, gold: 2, holes: 3 },
-        { size: 6, folds: 3, gold: 3, holes: 3 },
-        { size: 5, folds: 3, gold: 2, holes: 2 },
+        { size: 6, folds: 3, gold: 3, holes: 3, gentle: true },
         { size: 6, folds: 3, gold: 3, holes: 4 },
+        { size: 5, folds: 3, gold: 2, holes: 2 },
         { size: 6, folds: 3, gold: 2, holes: 5 },
       ],
       [
