@@ -1,4 +1,5 @@
 import crabDecks from './crabDecks.json'
+import type { Photo } from './place'
 import { starlight } from './starlight'
 import type { LighthouseRules, StarFact, Stop } from './stops'
 
@@ -12,7 +13,43 @@ const TUG = 'https://arxiv.org/abs/astro-ph/0303582'
 const ASHES = 'https://www.jpl.nasa.gov/news/nasas-spitzer-finds-hints-of-planet-birth-around-dead-star/'
 const FIND_THE_WAY = 'https://www.nasa.gov/universe/nasa-team-first-to-demonstrate-x-ray-navigation-in-space/'
 
-const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `crab-${id}`, title, level, text, source, checked: '2026-12-28' })
+/** For each fact with a real picture. Nobody has seen the planet, if there is one. */
+const PHOTOS: Record<string, Photo> = {
+  // The pulsar is exactly in the middle. The other bright star has nothing to do with it.
+  left: {
+    real: 'photo',
+    note: 'Right star. Colors added.',
+    alt: 'Two bright white stars close together, with glowing blue rings and wisps of orange gas around them. The pulsar is the right one, in the middle.',
+    credit: 'NASA, ESA, J. Hester, M. Weisskopf',
+    page: 'https://science.nasa.gov/asset/hubble/core-of-the-crab-nebula/',
+  },
+  gas: {
+    real: 'photos',
+    note: 'Colors added.',
+    alt: 'A big round cloud in a black sky. Orange and green threads of gas are wrapped around a blue glow.',
+    credit: 'NASA, ESA, J. Hester, A. Loll',
+    page: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e002159',
+  },
+  // Two of the ten pictures in Hubble's movie: September 6 and October 30, 2005.
+  ripples: {
+    real: 'photos',
+    note: 'Same place, 8 weeks later',
+    alt: 'The same place twice, in black and white. The stars stay where they are, but the bright ripples around the pulsar have moved.',
+    credit: 'NASA, ESA, J. Hester',
+    page: CLOUD,
+  },
+  // Infrared, and the whole picture is brightened. In a small telescope, the cloud is a faint gray smudge.
+  telescope: {
+    real: 'photo',
+    note: 'From Earth, in invisible light',
+    alt: 'A gray, fuzzy cloud in the middle of many small stars, in black and white.',
+    credit: '2MASS/UMass/IPAC-Caltech/NASA/NSF',
+    page: 'https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=83.6331,22.0145&Survey=2MASS-J&Size=0.4&Pixels=600&Return=GIF',
+    terms: 'https://skyview.gsfc.nasa.gov/current/cgi/moreinfo.pl?survey=2MASS-J',
+  },
+}
+
+const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `crab-${id}`, title, level, text, source, checked: '2026-12-28', photo: PHOTOS[id] })
 
 /**
  * With one star, one beam turns, and he sees where it goes next. For two there are two beams, so one comes around twice as
