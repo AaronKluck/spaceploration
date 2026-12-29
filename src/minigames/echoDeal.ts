@@ -1,5 +1,5 @@
 import { boardOf, type Board, type Kind, type Tile } from './echoBoard'
-import { chance, guesser, thinker, watcher } from './echoPlayers'
+import { chance, guesser, hurrier, thinker, watcher } from './echoPlayers'
 import { lateFor } from './echoShelf'
 import { EchoMind } from './echoThinking'
 
@@ -23,6 +23,8 @@ export interface Station {
   spare: number
   /** The straight way to the goal goes over the plate, and the door opens just as he gets there. */
   straight?: true
+  /** The doors may open just as he gets there, even if he has not noticed his echo yet. */
+  byItself?: true
   /** Somebody who only thinks about the next door always wins. */
   gentle?: true
   /** How often somebody like that may win on the others, from 0 to 1. */
@@ -59,6 +61,7 @@ export function tryDeal(rules: Station, random: Random): Board | undefined {
   const tiles = cells.map(([x, y], i): Tile => ({ x, y, kind: 'floor', ...special.get(i) }))
   const all = lateFor(rules)
   const board = boardOf(tiles, start, all, 0)
+  if (gates.some((gate) => isOpenedAlone(board, gate))) return undefined
   // Every door has to matter, and he can't do it without his echoes.
   if (tiles.some(({ kind }, i) => kind === 'door' && walk(board, (n) => n !== i) < Infinity)) return undefined
   if (rules.straight && !isForced(board)) return undefined
@@ -70,6 +73,7 @@ export function tryDeal(rules: Station, random: Random): Board | undefined {
   if (rules.straight ? shortest !== straight : shortest === straight) return undefined
   board.steps = Math.ceil(shortest * rules.spare)
   if (chance(board, guesser) > GUESSING) return undefined
+  if (!rules.byItself && chance(board, hurrier) > GUESSING) return undefined
   const odds = chance(board, watcher)
   if (rules.gentle ? odds < 0.999 : odds > (rules.luck ?? 1)) return undefined
   if (rules.think && chance(board, thinker(rules.think)) > 0.34) return undefined
@@ -79,6 +83,12 @@ export function tryDeal(rules: Station, random: Random): Board | undefined {
 const isStraight = ({ tiles, next }: Board, i: number): boolean => {
   const [a, b, c] = next[i].map((n) => tiles[n])
   return !!b && !c && (a.x === b.x || a.y === b.y)
+}
+
+/** Its only plate is right beside it, so he can step from there into the door, without any echo. */
+export function isOpenedAlone({ tiles, next }: Board, door: number): boolean {
+  const plates = tiles.flatMap(({ kind, color }, i) => (kind === 'plate' && color === tiles[door].color ? [i] : []))
+  return plates.length === 1 && next[door].includes(plates[0])
 }
 
 /** All the other tiles still touch without this one. */

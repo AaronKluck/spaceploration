@@ -25,10 +25,12 @@ const LIGHTS = 18
 /** The deck of the golden station. Whoever built it is asleep, far away. The ids of the things are the ones in src/content/sagittariusA.ts. */
 export function goldenStationWorld(): World {
   const { scene } = sceneIn('space', 95)
-  light(scene, 7, new Vector3(-4, 8, 7)).color.set('#ffe6cc')
-  // The gas shines from behind, so everything has a warm edge.
+  const sun = light(scene, 7, new Vector3(-4, 8, 7))
+  sun.color.set('#ffe6cc')
+  // The gas shines from behind, so everything has a warm edge. It comes from the side, or the floor would shine into his eyes.
   const glow = new DirectionalLight('#ff9a45', 1.3)
-  glow.position.copy(HOLE)
+  glow.position.set(-30, 14, -20)
+  const bright = { sun: sun.intensity, glow: glow.intensity }
   const hole = new BlackHole(BALL, { above: 11, lean: MathUtils.radToDeg(LEAN) })
   hole.mesh.position.copy(HOLE)
   const catcher = ring()
@@ -73,14 +75,16 @@ export function goldenStationWorld(): World {
   )
   head.rotation.x = 0.13
   lamp.add(head)
-  const beads = new InstancedMesh(new SphereGeometry(1, 10, 8), new MeshBasicMaterial({ color: '#ffe08a', transparent: true, blending: AdditiveBlending, depthWrite: false, depthTest: false, toneMapped: false }), LIGHTS)
+  const beads = new InstancedMesh(new SphereGeometry(1, 10, 8), new MeshBasicMaterial({ color: '#ffe9b4', transparent: true, blending: AdditiveBlending, depthWrite: false, depthTest: false, toneMapped: false }), LIGHTS)
   beads.frustumCulled = false
   beads.renderOrder = 7
   /** Seconds since the flash, and how much of his echo is there. */
   let flash = Infinity
   const echo = ghostModel()
-  echo.position.set(-0.78, 0, 0.95)
+  echo.position.set(0.92, 0, 0.5)
   let echoUp = 0
+  /** Everything else gets darker while the light is on its way, so that he sees it, and then his echo. */
+  let dark = 0
 
   // ---------- The glove, and its ball ----------
 
@@ -135,7 +139,6 @@ export function goldenStationWorld(): World {
     update(dt) {
       hole.update(dt)
       catcher.group.rotation.z += dt * (calm.matches ? 0.01 : 0.03)
-      catcher.lamps(0.9)
       gem.userData.gem.rotation.y += dt
       puffs.update(dt)
       moveClocks(dt)
@@ -176,15 +179,24 @@ export function goldenStationWorld(): World {
     }
     beads.instanceMatrix.needsUpdate = true
     const isHere = t > 1 && t < 2.6
+    darken(t < 2.6 ? 1 : 0, dt)
     if (isHere && echoUp === 0) {
       play('chimes')
-      puffs.burst(echo.position.clone().setY(0.6), 16, 1, 0.12, ['#ffe08a', '#ff9d14'], 1.2)
+      puffs.burst(echo.position.clone().setY(0.9), 16, 1, 0.12, ['#ffe08a', '#ff9d14'], 1.2)
     }
     echoUp = isHere ? MathUtils.damp(echoUp, 1, 6, dt) : Math.max(0, echoUp - dt * 2)
     echo.visible = echoUp > 0.01
-    echo.scale.setScalar(Math.max(0.01, echoUp) * 1.15)
-    echo.rotation.y = 0.25 + Math.sin(flash * 5) * 0.3
-    echo.position.y = calm.matches ? 0 : Math.abs(Math.sin(flash * 5)) * 0.12
+    echo.scale.setScalar(Math.max(0.01, echoUp) * 1.25)
+    echo.rotation.y = -0.1 + Math.sin(flash * 5) * 0.3
+    echo.position.y = calm.matches ? 0.3 : 0.3 + Math.abs(Math.sin(flash * 5)) * 0.12
+  }
+
+  function darken(goal: number, dt: number): void {
+    dark = MathUtils.damp(dark, goal, 3, dt)
+    hole.shine(1 - 0.7 * dark)
+    catcher.lamps(0.9 - 0.7 * dark)
+    sun.intensity = bright.sun * (1 - 0.65 * dark)
+    glow.intensity = bright.glow * (1 - 0.8 * dark)
   }
 
   function moveBall(dt: number): void {

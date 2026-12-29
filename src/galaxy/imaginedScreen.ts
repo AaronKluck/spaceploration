@@ -148,6 +148,7 @@ export function imaginedScreen(id: StopId): Screen {
 
   const target = new Vector3(0, 1.75, 0)
   let distance = 0
+  let turn = 0
 
   return {
     scene: world.scene,
@@ -171,7 +172,10 @@ export function imaginedScreen(id: StopId): Screen {
       target.y += (y - target.y) * k
       // Only the look goes down, never the camera, or it would sink into the ground.
       camera.position.set(target.x, 2, distance)
-      camera.lookAt(target.x, target.y, 0)
+      // On a small screen the card covers more than that, so he also looks a bit to the side. Half of the card is 195 pixels.
+      const aside = isReading && !isTall ? Math.max(0, 195 / innerWidth - 0.14) * seen * camera.aspect : 0
+      turn += (aside - turn) * k
+      camera.lookAt(target.x + turn, target.y, 0)
       ship.group.position.set(target.x + (isTall ? 1.1 : seen * camera.aspect * 0.29), target.y + seen * (isTall ? 0.3 : 0.27), 0)
       ship.update(dt, 0)
       world.update(dt)

@@ -629,18 +629,19 @@ No child has tried it yet.
 
 - He taps the tile next to him. White rings show where he can go, and yellow dots where his echo goes next. "Wait" also counts as a step. Tapping himself does nothing.
 - **He can't just try things:** his lamp has light for a fixed number of steps. When it is empty, he is beamed back to the start. After three times he sees a way that works, and gets a new station. With two or three stars he also loses the last one he finished. "Retry" costs a try too.
-- **One star, three stations:** one gate, then two. On the first one the gate opens by itself if he keeps walking. A number over a gate says in how many steps it opens, and after he loses, a yellow ring shows a good step.
+- **One star, three stations:** one gate, then two. On the first one the gate opens by itself if he keeps walking. On the third one that never happens, so he has to notice his echo (`byItself` in `echoLevels.ts`). A number over a gate says in how many steps it opens, and after he loses, a yellow ring shows a good step.
 - **Two stars, five stations:** two kinds of buttons and gates, with a different color and shape. Later, gates that need him and his echo at the same time.
-- **Three stars, seven stations:** less light to spare, echoes that are farther behind, and stations with two echoes.
+- **Three stars, seven stations:** less light to spare, echoes that are farther behind, and stations with two echoes. All of them have two colors of gates. He goes back one when he loses, and that station should not be a lot easier.
+- **A button is never beside a gate that it opens alone.** He could step straight through, without his echo.
 - **Stations are picked ahead of time,** because good hard ones take long to find: 24 for every place, and each can also be mirrored (`echoStations.ts`). `npm run echo-stations` picks new ones after a change to `echoLevels.ts`. A test checks every one of them.
 
 `echo.test.ts` plays them. The numbers are exact, not tried out: how likely each player is to finish a whole run without using up three tries on any station.
 
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
-| Steps anywhere | 0.003% | under 0.001% | 0% |
-| Hurries to the crystal, and doesn't think about his echo | 18% | 0.02% | 0% |
-| Only thinks about the next gate | 100% | 0.004% | 0% |
+| Steps anywhere | 0.001% | under 0.001% | 0% |
+| Hurries to the crystal, and doesn't think about his echo | 0% | 0% | 0% |
+| Only thinks about the next gate | 100% | 0% | 0% |
 
 ### Two maps
 

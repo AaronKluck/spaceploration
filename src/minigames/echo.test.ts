@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { after, isOpen, meant, movesFrom, opensIn, standing, startOf, boardOf, type Board, type Tile } from './echoBoard'
+import { isOpenedAlone } from './echoDeal'
 import { ECHO_LEVELS } from './echoLevels'
 import { chance, guesser, hurrier, thinker, watcher } from './echoPlayers'
 import { lateFor, pack, unpack } from './echoShelf'
@@ -43,6 +44,20 @@ it('has three, five and seven stations, and enough different ones for each', () 
   for (const all of ECHO_STATIONS.flat()) expect(new Set(all).size).toBeGreaterThanOrEqual(8)
 })
 
+it('has two colors of gates on every station with three stars, also on the one he goes back to', () => {
+  for (const [place] of ECHO_LEVELS[2].entries()) for (const { tiles } of boardsOf(2, place)) expect(tiles.filter(({ kind }) => kind === 'door')).toHaveLength(2)
+})
+
+it('notices a button right beside its gate, unless the gate needs two', () => {
+  const beside = (rows: string): boolean => {
+    const board = unpack(`9 ${rows}`, [4])
+    return isOpenedAlone(board, board.tiles.findIndex(({ kind }) => kind === 'door'))
+  }
+  expect(beside('SaAG')).toBe(true)
+  expect(beside('Sa.AG')).toBe(false)
+  expect(beside('aSaAG')).toBe(false)
+})
+
 it('reads a station the way it was written, also in a mirror', () => {
   const [text] = ECHO_STATIONS[1][0]
   expect(pack(unpack(text, [4]))).toBe(text)
@@ -53,17 +68,28 @@ it('reads a station the way it was written, also in a mirror', () => {
   }
 })
 
-it.each(places)('can be won, but not by guessing or without the echo: $name', ({ star, place }) => {
-  const boards = boardsOf(star, place)
-  for (const board of boards) {
+it.each(places)('can be won, but not without the echo: $name', ({ star, place }) => {
+  for (const board of boardsOf(star, place)) {
     expect(new EchoMind({ ...board, late: [] }).shortest).toBe(Infinity)
     expect(new EchoMind(board).shortest).toBeLessThanOrEqual(board.steps)
   }
-  expect(mean(boards.map((board) => chance(board, guesser)))).toBeLessThan(0.03)
+})
+
+// With a second echo there is a lot to work out, so this one gets more time.
+it.each(places)('is hardly ever won by guessing: $name', { timeout: 30_000 }, ({ star, place }) => {
+  expect(mean(boardsOf(star, place).map((board) => chance(board, guesser)))).toBeLessThan(0.03)
 })
 
 it.each(places.filter(({ rules }) => rules.gentle))('is always won by somebody who only looks at the next gate: $name', ({ star, place }) => {
   for (const board of boardsOf(star, place)) expect(chance(board, watcher)).toBeCloseTo(1)
+})
+
+it.each(places)('never has a button beside the gate that it opens alone: $name', ({ star, place }) => {
+  for (const board of boardsOf(star, place)) expect(board.tiles.some(({ kind }, i) => kind === 'door' && isOpenedAlone(board, i))).toBe(false)
+})
+
+it.each(places.filter(({ rules }) => !rules.byItself))('is seldom won by somebody who has not noticed his echo: $name', ({ star, place }) => {
+  for (const board of boardsOf(star, place)) expect(chance(board, hurrier)).toBeLessThanOrEqual(0.1)
 })
 
 it('is won by everybody on the very first station, even before he has noticed his echo', () => {
