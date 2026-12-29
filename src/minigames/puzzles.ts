@@ -4,6 +4,7 @@ import type { Screen } from '../core/engine'
 import { balloonScreen } from './balloon'
 import { digScreen } from './dig'
 import { drumScreen } from './drums'
+import { echoScreen } from './echo'
 import { flybyScreen } from './flyby'
 import { foldScreen } from './fold'
 import { furnaceScreen } from './furnace'
@@ -66,5 +67,7 @@ function stopPuzzle(stop: Stop, stars: number): Screen {
       return furnaceScreen(stop, puzzle, stars)
     case 'lighthouse':
       return lighthouseScreen(stop, puzzle, stars)
+    case 'echo':
+      return echoScreen(stop, puzzle, stars)
   }
 }

@@ -1,4 +1,5 @@
 import type { PartKind } from '../builder/rules'
+import type { Station } from '../minigames/echoDeal'
 import type { Deck } from '../minigames/lighthouseBoard'
 import { alphaCentauri } from './alphaCentauri'
 import { betelgeuse } from './betelgeuse'
@@ -6,6 +7,7 @@ import { cancri } from './cancri'
 import { crab } from './crab'
 import { kepler16 } from './kepler16'
 import type { Prize, Told } from './place'
+import { sagittariusA } from './sagittariusA'
 import { trappist1 } from './trappist1'
 
 /**
@@ -13,7 +15,7 @@ import { trappist1 } from './trappist1'
  * read it and never ask which stop they are at.
  */
 
-export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16' | 'betelgeuse' | 'crab'
+export type StopId = 'alphaCentauri' | 'trappist1' | 'cancri' | 'kepler16' | 'betelgeuse' | 'crab' | 'sagittariusA'
 
 /** Something real there: a star, a planet, or a planet that is only a maybe. */
 export interface Thing {
@@ -32,7 +34,7 @@ export interface Thing {
 
 export type Look =
   /** Its color, from the darkest spots to the brightest. A few are not round balls of fire, and have a model of their own. */
-  | { kind: 'star'; colors: [string, string, string]; model?: 'pulsar' | 'cloud' }
+  | { kind: 'star'; colors: [string, string, string]; model?: 'pulsar' | 'cloud' | 'blackHole' }
   /** Nobody has seen it, so it is only a gray ball with lines, like an empty map. */
   | { kind: 'unseen' }
   /** Nobody is sure that it is there. */
@@ -205,6 +207,13 @@ export interface LighthouseRules extends Prize {
   levels: (DeckRules | Deck[])[][]
 }
 
+/** Walk to the crystal with the help of his own echoes. */
+export interface EchoRules extends Prize {
+  kind: 'echo'
+  /** One station after another, for every star. Always all of `ECHO_LEVELS`, because their boards are picked ahead of time. */
+  levels: Station[][]
+}
+
 /** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */
 export interface MadeUp {
   /** Also names its model in the made-up world, such as src/galaxy/shore.ts. */
@@ -216,7 +225,7 @@ export interface MadeUp {
 }
 
 /** How a painted planet looks. Each one is a model in src/galaxy/paintedPlanets.ts. */
-export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl' | 'post' | 'diamond'
+export type PaintedLook = 'balloons' | 'magnet' | 'eyeball' | 'lava' | 'caught' | 'mushballs' | 'cooker' | 'shadow' | 'flip' | 'forest' | 'lights' | 'bulge' | 'airsnow' | 'pearl' | 'post' | 'diamond' | 'station'
 
 /** A planet that nobody has seen, the way the warp ship imagines it. */
 export interface PaintedPlanet {
@@ -268,7 +277,7 @@ export interface Imagined {
   things: MadeUp[]
   /** The words on the button to the puzzle. */
   call: string
-  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules | FurnaceRules | LighthouseRules
+  puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules | FurnaceRules | LighthouseRules | EchoRules
   /** What the ship says when it hands him the prize. */
   gift: string
   /**
@@ -298,7 +307,7 @@ export interface Stop {
   imagined: Imagined
 }
 
-export const stops = { alphaCentauri, trappist1, cancri, kepler16, betelgeuse, crab } satisfies Record<StopId, Stop>
+export const stops = { alphaCentauri, trappist1, cancri, kepler16, betelgeuse, crab, sagittariusA } satisfies Record<StopId, Stop>
 
 /** Everything at a stop that is not made up: what is really there, and what scientists think about the made-up things. */
 export function factsAt({ things, imagined }: Stop): StarFact[] {

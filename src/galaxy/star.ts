@@ -3,10 +3,11 @@ import type { Look } from '../content/stops'
 import { once } from '../core/once'
 import { bakeBall } from '../world/bake'
 import { halo } from '../world/planets'
+import { liveHole } from './blackHole'
 import { gasCloud, livePulsar } from './crabModels'
 
-/** Some models move by themselves. */
-export type Model = Object3D & { update?: (dt: number) => void }
+/** Some models move by themselves. `flare` goes from 0 to 1, and is there while a star here flashes. */
+export type Model = Object3D & { update?: (dt: number, flare: number) => void }
 
 const ball = () => once('galaxy-ball', () => new SphereGeometry(1, 48, 32))
 
@@ -48,7 +49,7 @@ const grid = (fill: string, line: string, see: number): Texture =>
     { width: 512, head: 'uniform vec3 fill, line; uniform float see;', uniforms: { fill: { value: new Color(fill) }, line: { value: new Color(line) }, see: { value: see } } },
   )
 
-const MODELS = { pulsar: livePulsar, cloud: gasCloud }
+const MODELS = { pulsar: livePulsar, cloud: gasCloud, blackHole: liveHole }
 
 export function thingModel(look: Look): Model {
   if (look.kind === 'star') return look.model ? MODELS[look.model]() : star(look.colors)

@@ -322,6 +322,25 @@
   box-shadow: 0 5px 0 #4f9c6c;
 }
 
+/* On a tablet held upright, the card goes below the things it is about. */
+@media (min-width: 601px) and (max-aspect-ratio: 1/1) {
+  .imagined .card {
+    top: auto;
+    right: 0;
+    bottom: 40px;
+    left: 0;
+    width: min(560px, calc(100vw - 2 * var(--edge)));
+    margin-inline: auto;
+  }
+}
+
+/* On a phone, the real part makes room for what happens now. He has heard it already. */
+@media (max-width: 600px), (max-height: 480px) {
+  .imagined .card:has(.made-up) > p {
+    display: none;
+  }
+}
+
 .imagined .corner .big {
   display: grid;
   place-content: center;
@@ -367,6 +386,13 @@
 /* On an upright tablet, the name goes above the buttons. */
 @media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
   .stop .heading {
+    bottom: 124px;
+  }
+}
+
+/* A long name doesn't fit beside two buttons there either. */
+@media (min-width: 601px) and (max-width: 1400px) and (min-height: 481px) {
+  .imagined:has(.corner .big:not([hidden]) ~ .big:not([hidden])) .heading {
     bottom: 124px;
   }
 }
