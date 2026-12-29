@@ -7,13 +7,13 @@ const EASY: Station[] = [
   { size: { wide: 5, tall: 4 }, tiles: 13, doors: 2, late: 4, spare: 2.2, gentle: true },
 ]
 
-/** Two stars: two gates in one walk, and then gates that need him and his echo on two buttons at the same time. */
+/** Two stars: two gates in one walk, and then gates that need him and his echo on two buttons at the same time. All the hard ones have a trick, and the ship tells him. */
 const MIDDLE: Station[] = [
   { size: { wide: 5, tall: 4 }, tiles: 13, doors: 2, late: 4, spare: 1.8, gentle: true },
-  { size: { wide: 5, tall: 4 }, tiles: 12, doors: 1, plates: 2, late: 3, spare: 2 },
-  { size: { wide: 5, tall: 4 }, tiles: 13, doors: 2, late: 4, spare: 1.7, luck: 0.4, think: 5 },
-  { size: { wide: 5, tall: 4 }, tiles: 13, doors: 1, plates: 2, late: 4, spare: 1.7, luck: 0.4, think: 5 },
-  { size: { wide: 5, tall: 4 }, tiles: 14, doors: 2, plates: 2, late: 3, spare: 1.7, luck: 0.4, think: 5 },
+  { size: { wide: 5, tall: 4 }, tiles: 12, doors: 1, plates: 2, late: 3, spare: 2, trick: true },
+  { size: { wide: 5, tall: 4 }, tiles: 13, doors: 2, late: 4, spare: 1.7, luck: 0.4, think: 5, trick: true },
+  { size: { wide: 5, tall: 4 }, tiles: 13, doors: 1, plates: 2, late: 4, spare: 1.7, luck: 0.4, think: 5, trick: true },
+  { size: { wide: 5, tall: 4 }, tiles: 14, doors: 2, plates: 2, late: 3, spare: 1.7, luck: 0.4, think: 5, trick: true },
 ]
 
 /** Three stars: few steps to spare, and later a second echo. All have two colors of gates, because he goes back one when he loses, and that should not be a lot easier. */

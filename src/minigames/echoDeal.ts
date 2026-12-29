@@ -1,5 +1,5 @@
-import { boardOf, type Board, type Kind, type Tile } from './echoBoard'
-import { chance, guesser, hurrier, thinker, watcher } from './echoPlayers'
+import { boardOf, platesOf, type Board, type Kind, type Tile } from './echoBoard'
+import { chance, guesser, hurrier, thinker, tricky, watcher } from './echoPlayers'
 import { lateFor } from './echoShelf'
 import { EchoMind } from './echoThinking'
 
@@ -31,6 +31,8 @@ export interface Station {
   luck?: number
   /** Somebody who knows all the rules, but only thinks this many steps ahead, loses most of the time. */
   think?: number
+  /** Somebody who follows the ship's trick nearly always wins. */
+  trick?: true
 }
 
 /** Tries to make one station at random. Most of them are no good, and then it returns nothing. */
@@ -76,6 +78,7 @@ export function tryDeal(rules: Station, random: Random): Board | undefined {
   if (!rules.byItself && chance(board, hurrier) > GUESSING) return undefined
   const odds = chance(board, watcher)
   if (rules.gentle ? odds < 0.999 : odds > (rules.luck ?? 1)) return undefined
+  if (rules.trick && chance(board, tricky) < 0.9) return undefined
   if (rules.think && chance(board, thinker(rules.think)) > 0.34) return undefined
   return board
 }
@@ -86,9 +89,9 @@ const isStraight = ({ tiles, next }: Board, i: number): boolean => {
 }
 
 /** Its only plate is right beside it, so he can step from there into the door, without any echo. */
-export function isOpenedAlone({ tiles, next }: Board, door: number): boolean {
-  const plates = tiles.flatMap(({ kind, color }, i) => (kind === 'plate' && color === tiles[door].color ? [i] : []))
-  return plates.length === 1 && next[door].includes(plates[0])
+export function isOpenedAlone(board: Board, door: number): boolean {
+  const plates = platesOf(board, door)
+  return plates.length === 1 && board.next[door].includes(plates[0])
 }
 
 /** All the other tiles still touch without this one. */

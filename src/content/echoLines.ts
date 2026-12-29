@@ -11,6 +11,8 @@ export const ECHO_LINES = {
   shapes: ship('echo-shapes', 'Two gates and two buttons! Look at the shapes, to see which ones belong together.'),
   both: ship('echo-both', 'Look, two buttons for one gate! Somebody has to stand on each of them at the same time.'),
   three: ship('echo-three', 'Light can go around a black hole twice! So now you have two echoes, and the second one is even later.'),
+  pair: ship('echo-pair', 'Here is a trick! First step on the button that is far from the gate. Then stand on the one right beside the gate, and wait for your echo!'),
+  order: ship('echo-order', 'Here is a trick! Step on both buttons before you go, and start with the one for the first gate. Then your echo opens both gates for you!'),
   dark: ship('echo-dark', 'Uh-oh, your lamp is empty! I will beam you back, and we try again.'),
   again: ship('echo-again', 'All right, back to the start!'),
   watch: ship('echo-watch', 'That was a tricky one. Watch, this is a way! Then I have a new one for you.'),

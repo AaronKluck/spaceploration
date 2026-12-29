@@ -57,14 +57,22 @@ export const after = (trail: Trail, to: number): Trail => [to, ...trail.slice(0,
 
 export const isWon = ({ goal }: Board, [at]: Trail): boolean => at === goal
 
-/** In how many steps an echo opens this door, if it is on its way there already. 0 is now. */
-export function opensIn(board: Board, trail: Trail, door: number): number | undefined {
+/** Which buttons open this door. */
+export const platesOf = ({ tiles }: Board, door: number): number[] => tiles.flatMap(({ kind, color }, i) => (kind === 'plate' && color === tiles[door].color ? [i] : []))
+
+/** One of its doors needs two buttons at the same time. */
+export const hasPair = (board: Board): boolean => board.tiles.some(({ kind }, i) => kind === 'door' && platesOf(board, i).length > 1)
+
+/**
+ * In how many steps an echo opens this door, if it is on its way there already. 0 is now. Where he goes himself is not
+ * certain, so it does not count, unless `him` is the tile where he waits.
+ */
+export function opensIn(board: Board, trail: Trail, door: number, him = -1): number | undefined {
   const longest = Math.min(...board.late)
   let ahead = trail
   for (let steps = 0; steps <= longest; steps++) {
-    // Only what is certain already: where he goes himself does not count.
-    if (isOpen(board, standing(board, ahead).slice(steps ? 1 : 0), door)) return steps
-    ahead = after(ahead, -1)
+    if (isOpen(board, standing(board, ahead), door)) return steps
+    ahead = after(ahead, him)
   }
   return undefined
 }

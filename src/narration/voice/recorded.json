@@ -7660,5 +7660,17 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-echo-pair": {
+    "text": "Here is a trick! First step on the button that is far from the gate. Then stand on the one right beside the gate, and wait for your echo!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-order": {
+    "text": "Here is a trick! Step on both buttons before you go, and start with the one for the first gate. Then your echo opens both gates for you!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }
