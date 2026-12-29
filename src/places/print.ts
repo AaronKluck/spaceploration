@@ -5,10 +5,14 @@ import { drawing } from './drawing'
 const files = import.meta.glob<string>('../photos/*.webp', { eager: true, query: '?url', import: 'default' })
 const pictures = new Map<string, HTMLImageElement>()
 
+/** This many letters of a credit fit on one line under the smallest photo. */
+const ONE_LINE = 40
+
 const LABELS: Record<Photo['real'], string> = {
   photo: 'REAL photo!',
   photos: 'REAL photos, joined',
   radar: 'REAL radar picture',
+  radio: 'REAL radio picture',
   heat: 'REAL heat picture',
   model: '3D, from real pictures',
 }
@@ -32,8 +36,13 @@ function picture(file: string, alt: string): HTMLImageElement {
 function words({ photo, drawing: drawn }: Told): Node[] {
   if (drawn) return [el('b', { class: 'drawn' }, 'Drawing'), el('em', {}, drawn.note)]
   if (!photo) return []
-  const { real, note, credit } = photo
-  return [el('b', {}, LABELS[real]), ...(note ? [el('em', {}, note)] : []), el('small', {}, credit)]
+  return [el('b', {}, LABELS[photo.real]), ...(photo.note ? [el('em', {}, photo.note)] : []), creditOf(photo)]
+}
+
+/** Many terms ask us to say that a picture was changed. All of them were made smaller, and most were cut. */
+function creditOf({ credit, terms }: Photo): HTMLElement {
+  const text = terms ? `${credit} · Changed to fit` : credit
+  return el('small', { class: text.length > ONE_LINE ? 'long' : '' }, text)
 }
 
 /** A real photo or a drawing that pops up beside a card, like a picture that just came out of his camera. A tap fills the screen with it. */

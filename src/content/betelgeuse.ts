@@ -1,4 +1,5 @@
 import { CORES } from './furnaceCores'
+import type { Photo } from './place'
 import { starlight } from './starlight'
 import type { StarFact, Stop } from './stops'
 
@@ -6,7 +7,39 @@ const NASA = 'https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-st
 const HUBBLE = 'https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/'
 const ESO = 'https://www.eso.org/public/news/eso2611/'
 
-const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `betelgeuse-${id}`, title, level, text, source, checked: '2026-12-28' })
+const ESO_TERMS = 'https://www.eso.org/public/outreach/copyright/'
+
+/** For each fact with a real picture. The two from ESO are the only ones from there: see "Real photos" in DESIGN.md. */
+const PHOTOS: Record<string, Photo> = {
+  // This is gas around the star, so it looks bigger here than the star that the fact is about.
+  size: {
+    real: 'radio',
+    note: 'Its hot gas. Colors added.',
+    alt: 'A big, lumpy orange ball in a black sky, with a bright white spot on one side.',
+    credit: 'ALMA (ESO/NAOJ/NRAO)/E. O’Gorman/P. Kervella',
+    page: 'https://www.eso.org/public/images/potw1726a/',
+    terms: ESO_TERMS,
+  },
+  burp: {
+    real: 'photos',
+    note: 'Same star. Colors added.',
+    alt: 'The star in January 2019, round and bright, and in December 2019, when its lower half is much darker.',
+    credit: 'ESO/M. Montargès et al.',
+    page: 'https://www.eso.org/public/images/eso2003c/',
+    terms: ESO_TERMS,
+  },
+  // Taken from the Space Shuttle. Turned so that Orion stands up, and blurred and brightened so that a phone shows the stars.
+  // They are all where the star catalog says.
+  far: {
+    real: 'photo',
+    note: 'Orange dot. Stars made bigger.',
+    alt: 'The stars of Orion in a black sky. Betelgeuse is the orange one at the top left. Three blue stars stand in a row in the middle.',
+    credit: 'NASA',
+    page: 'https://images.nasa.gov/details/sts054-97-018',
+  },
+}
+
+const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `betelgeuse-${id}`, title, level, text, source, checked: '2026-12-28', photo: PHOTOS[id] })
 
 export const betelgeuse: Stop = {
   id: 'betelgeuse',

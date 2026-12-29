@@ -1098,6 +1098,15 @@ body.dragging * {
   text-overflow: ellipsis;
 }
 
+.print:has(.long) {
+  --words: 90px;
+}
+
+/* Some terms want to see the whole credit. */
+.print .long {
+  white-space: normal;
+}
+
 .print b {
   font-size: 16px;
   font-weight: 700;
