@@ -47,8 +47,8 @@ it('has a file for every photo, and a photo for every file', () => {
 
 it('says for every photo what is in it, whose it is and where it comes from', () => {
   const official = /^https:\/\/([a-z.]+\.)?(nasa\.gov|esa\.int|usgs\.gov|esahubble\.org|esawebb\.org|jaxa\.jp|stsci\.edu)\//
-  // From ESO, the user approved only these three.
-  const eso = ['potw1726a', 'eso2003c', 'eso2611b'].map((id) => `https://www.eso.org/public/images/${id}/`)
+  // From ESO, the user approved only these four.
+  const eso = ['potw1726a', 'eso2003c', 'eso2611b', 'eso2208-eht-mwa'].map((id) => `https://www.eso.org/public/images/${id}/`)
   const incomplete = withPhoto.filter(({ photo: { alt, credit, page } }) => alt.length < 20 || !credit || !(official.test(page) || eso.includes(page)))
   expect(incomplete.map((f) => f.id)).toEqual([])
 })

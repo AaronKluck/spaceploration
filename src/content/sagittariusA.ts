@@ -25,6 +25,15 @@ const PHOTOS: Record<string, Photo> = {
     credit: 'NASA/JPL-Caltech',
     page: 'https://science.nasa.gov/photojournal/the-milky-way-center-aglow-with-dust/',
   },
+  // From ESO, which the user approved: see "Real photos" in DESIGN.md. It is an average of many pictures made from the same radio light.
+  picture: {
+    real: 'radio',
+    note: 'Glowing gas. Colors added.',
+    alt: 'A blurry orange ring with three brighter spots, around a dark middle. The dark middle is the shadow of the black hole.',
+    credit: 'EHT Collaboration',
+    page: 'https://www.eso.org/public/images/eso2208-eht-mwa/',
+    terms: 'https://www.eso.org/public/outreach/copyright/',
+  },
   // Infrared, with colors added. ESA wants the whole credit. weic2617e shows where the black hole is.
   tracks: {
     real: 'photo',
