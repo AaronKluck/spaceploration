@@ -1,5 +1,5 @@
 /** Pretend players, to test that the flyby is a fair puzzle. */
-import { aimAt, troubleWith, type Wish } from './flybyBoard'
+import { aimAt, sightsOf, troubleWith, type Wish } from './flybyBoard'
 import { canPoint, inPicture, missingFrom, type Plan } from './flybyPlan'
 import { ROBOTS, type FlybyRound } from './flybyRules'
 import { solutions } from './flybyThinking'
@@ -59,6 +59,25 @@ export const beginner =
       const left = missingFrom(round.board, round.plan).filter((wish) => !round.plan.includes(wish))
       const open = random() < 0.2 ? left : left.filter((wish) => isLit(round, stop, wish))
       if (!round.plan[stop] && round.filmLeft && open.length) round.aim(stop, pick(open, random))
+    }
+  }
+
+/**
+ * Counts the bright dots under each moon, and starts with whoever has the fewest. He taps it wherever it has a ring, and does not
+ * think about how far the camera turns. After a flight, he only fixes what went wrong.
+ */
+export const counter =
+  (random: () => number): Player =>
+  (round) => {
+    round.bad.forEach((stop) => round.aim(stop, undefined))
+    const dots = (wish: Wish) => sightsOf(round.board, wish).filter(Boolean).length
+    const free = (wish: Wish) => [...round.plan.keys()].filter((stop) => !round.plan[stop] && isLit(round, stop, wish))
+    for (;;) {
+      const left = missingFrom(round.board, round.plan).filter((wish) => !round.plan.includes(wish) && free(wish).length)
+      if (!round.filmLeft || !left.length) return
+      const fewest = Math.min(...left.map(dots))
+      const wish = pick(left.filter((one) => dots(one) === fewest), random)
+      round.aim(pick(free(wish), random), wish)
     }
   }
 

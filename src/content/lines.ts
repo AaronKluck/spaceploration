@@ -595,6 +595,7 @@ export const FLYBY_LINES = {
   lost: line('flyby-lost', 'Oh no, that was our last robot! Look, this plan works. Now try with new moons!'),
   lostShort: line('flyby-lost-short', 'That was our last robot! Look, this plan works.'),
   backOne: line('flyby-back-one', 'That was our last robot! Look, this plan works. Now we go back one flight.'),
-  faces: line('flyby-faces', 'Now the little dots show who the robot can see from each stop!'),
+  dots: line('flyby-dots', 'See the little dots under each moon? There is one for each stop. A bright dot means that the robot can see it from there!'),
+  rare: line('flyby-rare', 'Look at the little dots! Who has the fewest bright ones? Plan that one first!'),
   glow: line('flyby-glow', 'One picture is already planned for you. Can you find the others?'),
 } satisfies Record<string, Line>

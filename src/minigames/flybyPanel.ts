@@ -25,8 +25,6 @@ export interface FilmView {
   /** Everything in each planned picture. */
   got: Wish[][]
   bad: ReadonlySet<number>
-  /** Who the camera can see from each stop, for extra help. */
-  faces?: Wish[][]
   /** A stop whose picture is planned for him. */
   gift?: number
 }
@@ -74,11 +72,13 @@ export class FlybyPanel {
     this.robots.setAttribute('aria-label', `Robots left: ${left} of ${ROBOTS}`)
   }
 
-  showWishes(wishes: readonly Wish[], got: ReadonlySet<Wish>): void {
+  /** With `sightsOf`, there is a dot under each one for every stop: bright if the robot can see it from there. */
+  showWishes(wishes: readonly Wish[], got: ReadonlySet<Wish>, sightsOf?: (wish: Wish) => boolean[]): void {
     this.wishes.replaceChildren(
-      ...wishes.map((wish) =>
-        el('button', { class: got.has(wish) ? 'wish got' : 'wish', label: NAMES[wish], onclick: () => this.actions.ask(wish) }, this.photo(wish), el('span', {}, NAMES[wish]), got.has(wish) && icon('check')),
-      ),
+      ...wishes.map((wish) => {
+        const parts = [this.photo(wish), el('span', {}, NAMES[wish]), sightsOf && dots(sightsOf(wish)), got.has(wish) && icon('check')]
+        return el('button', { class: got.has(wish) ? 'wish got' : 'wish', label: NAMES[wish], onclick: () => this.actions.ask(wish) }, ...parts)
+      }),
     )
   }
 
@@ -96,11 +96,8 @@ export class FlybyPanel {
   }
 
   showFilm(view: FilmView): void {
-    const { plan, faces } = view
-    this.film.style.setProperty('--stops', `${plan.length}`)
-    this.film.replaceChildren(
-      ...plan.map((_, stop) => el('div', { class: 'cell' }, this.stopButton(stop, view), faces && el('div', { class: 'faces' }, ...faces[stop].map((face) => this.photo(face))))),
-    )
+    this.film.style.setProperty('--stops', `${view.plan.length}`)
+    this.film.replaceChildren(...view.plan.map((_, stop) => this.stopButton(stop, view)))
   }
 
   /** Go wakes up once there is something to send, and glows when the plan has it all. */
@@ -170,6 +167,8 @@ export class FlybyPanel {
     return img
   }
 }
+
+const dots = (bright: boolean[]): HTMLElement => el('span', { class: 'dots' }, ...bright.map((on) => el('i', { class: on ? 'on' : '' })))
 
 /** A row of little drawings, the first ones bright. */
 function drawings(drawing: string, bright: number, total: number): Element[] {

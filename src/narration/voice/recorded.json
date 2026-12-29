@@ -4229,12 +4229,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "flyby-faces": {
-    "text": "Now the little dots show who the robot can see from each stop!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "flyby-glow": {
     "text": "One picture is already planned for you. Can you find the others?",
     "voice": "af_heart",
@@ -6745,6 +6739,18 @@
   },
   "tug-to-planet": {
     "text": "That line goes to the big planet! So the planet tugged this one. Try the other balls!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-rare": {
+    "text": "Look at the little dots! Who has the fewest bright ones? Plan that one first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-dots": {
+    "text": "See the little dots under each moon? There is one for each stop. A bright dot means that the robot can see it from there!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

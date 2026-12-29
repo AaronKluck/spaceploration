@@ -479,10 +479,10 @@ With one star, a child who draws every line and looks where they meet should win
 - **One picture at each stop.** He taps a moon to plan its picture there. The light shows what the camera can see from that stop: not too far, and not behind Pluto or Charon. A tap on a photo on the film takes it out, and goes to that stop. To look at a stop and keep its photo, he slides or taps the stop on the board. The camera's yellow beam reaches over everything in the picture he planned, and each moon in it gets a thick green ring. The heart's arc turns green too. A thin pale ring only means that he could get that one from here.
 - **The camera turns slowly.** The more time since the last picture, the wider the light. A picture he has planned already makes the light narrower at the stops around it.
 - He may plan a bad picture. Then it comes out as he planned it: blurry, a tiny dot, the back of Pluto, or something big in the way. With one star, that photo turns red as soon as he plans it, and its moon gets no check mark (`WARNS_UNTIL` in `flyby.ts`).
-- He has three robots for the same moons, and his plan stays, so he can fix what went wrong. After the last one he sees a plan that works, and gets new moons. For two and three stars he also goes back one flight. Next time at that flight, small faces under the film show who is in sight from every stop. After another loss, the first picture is planned for him too.
+- He has three robots for the same moons, and his plan stays, so he can fix what went wrong. After the last one he sees a plan that works, and gets new moons. For two and three stars he also goes back one flight. Next time at that flight, little dots under each moon on the list, one for each stop, are bright where the robot can see it. After another loss, the first picture is planned for him too. With two stars, he has the dots from the start (`DOTS_AT` in `flyby.ts`), so the first loss already brings the planned picture.
 - The board always has all five moons. The stars (`levels` in the place file):
   - One star, three flights: a camera that turns as fast as it wants, then the slow one, then pictures of all five moons. Going from stop to stop and tapping any moon with a ring always works (`gentle`), as long as he takes a picture wherever he can.
-  - Two stars, five flights: also the heart. It has to look at the robot, and it is always on the side away from Charon, as on the [real Pluto](https://www.nasa.gov/solar-system/five-years-after-new-horizons-historic-flyby-here-are-10-cool-things-we-learned-about-pluto/). So one tells him where the other is.
+  - Two stars, five flights: also the heart. It has to look at the robot, and it is always on the side away from Charon, as on the [real Pluto](https://www.nasa.gov/solar-system/five-years-after-new-horizons-historic-flyby-here-are-10-cool-things-we-learned-about-pluto/). So one tells him where the other is. Going from stop to stop often fails here, so Heart tells him to start with whoever has the fewest bright dots. Every board has many plans that work (`ways`), so he can fix a plan that does not. With only two or three such plans, pretend children who went from stop to stop got stuck on the first flight.
   - Three stars, seven flights: not enough film. Two or more moons have to be in one picture, so he has to find out when they line up. Before that, two things he wants never fit in one picture, because nobody has told him about it yet.
 - Every board is dealt at random, and checked: a few plans work, hurrying seldom does (`luck`) except with one star, and nothing is so close that he could not see it.
 - **Not to scale:** the orbits are squeezed together, and the moons are bigger and much faster than they really are. The order, the speeds compared to each other, and Charon and the heart are right.
@@ -492,9 +492,10 @@ How often pretend players finish a whole run without ever losing a flight (60 bo
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks it all through | 100% | 100% | 100% |
-| Knows what the light means, but does not look ahead | 75% | 1.8% | 0.9% |
-| Takes the best picture at every stop, from first to last | 100% | 0% | 0% |
-| The same, but one picture in five is in the dark, and he only fixes that after the flight | 80% | not measured | not measured |
+| Starts with whoever has the fewest bright dots, and only fixes what went wrong | not measured | 42% | not measured |
+| Knows what the light means, but does not look ahead | 75% | 22% | 0.9% |
+| Takes the best picture at every stop, from first to last | 100% | 2.3% | 0% |
+| The same, but one picture in five is in the dark, and he only fixes that after the flight | 80% | 0.1% | not measured |
 | Taps at random | practically never | practically never | practically never |
 
 **Every activity is a small puzzle.** If tapping at random works, it is not finished. This covers minigames, rocket building and exploring.

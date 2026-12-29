@@ -150,13 +150,13 @@ export const pluto: Place = {
         { stops: 6, turn: 75, wishes: ['charon', 'styx', 'nix', 'hydra'], film: 4, gentle: true, ways: 10 },
         { stops: 7, turn: 85, wishes: ['charon', 'styx', 'nix', 'kerberos', 'hydra'], film: 5, gentle: true, ways: 10 },
       ],
-      // The heart is new. It only counts when it faces the robot.
+      // The heart is new. It only counts when it faces the robot. Many plans work, so he can fix one that does not.
       [
-        { stops: 6, turn: 75, wishes: ['heart', 'charon', 'nix'], film: 3, luck: 0.25, ways: 2 },
-        { stops: 6, turn: 75, wishes: ['heart', 'styx', 'kerberos', 'hydra'], film: 4, luck: 0.2, ways: 2 },
-        { stops: 6, turn: 75, wishes: ['heart', 'charon', 'nix', 'kerberos'], film: 4, luck: 0.15, ways: 2 },
-        { stops: 7, turn: 75, wishes: ['heart', 'charon', 'styx', 'nix', 'hydra'], film: 5, luck: 0.12, ways: 2 },
-        { stops: 8, turn: 90, wishes: ['heart', 'charon', 'styx', 'nix', 'kerberos', 'hydra'], film: 6, luck: 0.15, ways: 2 },
+        { stops: 6, turn: 75, wishes: ['heart', 'charon', 'nix'], film: 3, luck: 0.5, ways: 5 },
+        { stops: 6, turn: 75, wishes: ['heart', 'styx', 'kerberos', 'hydra'], film: 4, luck: 0.35, ways: 12 },
+        { stops: 6, turn: 75, wishes: ['heart', 'charon', 'nix', 'kerberos'], film: 4, luck: 0.35, ways: 5 },
+        { stops: 7, turn: 90, wishes: ['heart', 'charon', 'styx', 'nix', 'hydra'], film: 5, luck: 0.2, ways: 16 },
+        { stops: 8, turn: 110, wishes: ['heart', 'charon', 'styx', 'nix', 'kerberos', 'hydra'], film: 6, luck: 0.15, ways: 20 },
       ],
       // Two moons in one picture are new.
       [
