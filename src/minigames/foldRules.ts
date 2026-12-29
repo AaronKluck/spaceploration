@@ -85,6 +85,9 @@ function joined(stars: Star[]): Star[] {
 export const trouble = ({ stars, holes }: Sheet): Cell[] =>
   stars.filter((star) => holes.some((hole) => sameCell(hole, star)) || stars.some((other) => other.color !== star.color && sameCell(other, star)))
 
+/** Every fold that does not go wrong right away. */
+export const safeFolds = (sheet: Sheet): Crease[] => creasesOf(sheet).filter((crease) => !trouble(fold(sheet, crease)).length)
+
 /** Squares where this fold brings stars of one color together, safely. */
 export function meetings(sheet: Sheet, crease: Crease): Cell[] {
   const after = fold(sheet, crease)
@@ -100,6 +103,9 @@ export function linedUp(sheet: Sheet, crease: Crease): [Cell, Cell][] {
   const landed = wereApart.map(([a, b]): [Cell, Cell] => [landing(sheet, crease, a), landing(sheet, crease, b)])
   return landed.filter(([a, b]) => a[along] === b[along] && !sameCell(a, b))
 }
+
+/** The safe folds that show something green: a ring where stars meet, or a line between stars in a row. */
+export const greenFolds = (sheet: Sheet): Crease[] => safeFolds(sheet).filter((crease) => meetings(sheet, crease).length || linedUp(sheet, crease).length)
 
 /** Solved when all the stars of each color are one star. */
 export const isSolved = (sheet: Sheet): boolean => !trouble(sheet).length && new Set(sheet.stars.map((s) => s.color)).size === sheet.stars.length

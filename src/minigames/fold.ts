@@ -13,7 +13,7 @@ import { fitSheet } from './foldCamera'
 import { deal, draft, showsHint, type Deal } from './foldDeal'
 import { FoldGate } from './foldGate'
 import { FoldPanel } from './foldPanel'
-import { fold, isSolved, linedUp, meetings, sameCrease, TRIES, trouble, type Crease, type Sheet } from './foldRules'
+import { fold, greenFolds, isSolved, linedUp, meetings, sameCrease, TRIES, trouble, type Crease, type Sheet } from './foldRules'
 import { FoldStage } from './foldStage'
 import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
@@ -22,7 +22,7 @@ const SPARKS = ['#ffe9a0', '#ffffff', '#8ff0ff']
 /** How long he sees the stars behind the gate. */
 const LOOK = 5200
 /** Up to this many stars, a green line shows when a fold lines stars up. */
-const ROWS_UNTIL = 1
+const ROWS_UNTIL = 2
 
 /** Fold a sheet of space until all the stars of each color touch. Every finished sheet lights up more of the giant gate. */
 export function foldScreen(place: Sight, rules: FoldRules, stars: number): Screen {
@@ -129,7 +129,7 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
       for (const star of after.stars.filter((s) => s.count > 1)) sparkle(star, 8)
     }
     if (isSolved(after)) return later(500, win)
-    if (folds.length === round.folds) return later(700, () => miss(FOLD_LINES.out))
+    if (folds.length === round.folds) return later(700, () => miss(wasStuck() ? FOLD_LINES.closer : FOLD_LINES.out))
     letHimChoose()
   }
 
@@ -149,7 +149,7 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
     state = 'over'
     used++
     if (used === TRIES) return lose()
-    remind(why, FOLD_LINES.again)
+    remind(why, why === FOLD_LINES.closer ? why : FOLD_LINES.again)
     unfold(startTry)
   }
 
@@ -158,8 +158,11 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
     if (state !== 'choosing' || !folds.length) return
     stage.open = false
     showButtons()
-    miss(FOLD_LINES.again)
+    miss(wasStuck() ? FOLD_LINES.closer : FOLD_LINES.again)
   }
+
+  /** Did he get to a sheet where nothing is green, with a fold to spare to change that? With three stars, he has to find that out himself. */
+  const wasStuck = (): boolean => stars === 2 && sheets.some((sheet, i) => round.folds - i > 1 && !greenFolds(sheet).length)
 
   /** Every fold opens again, the last one first. */
   function unfold(end: () => void): void {
@@ -270,7 +273,8 @@ export function foldScreen(place: Sight, rules: FoldRules, stars: number): Scree
   /** What is new on this map. */
   function explainNew(): void {
     const [map, before] = [maps[done], maps[Math.max(0, done - 1)]]
-    if (map.folds > before.folds) later(600, () => teach(map.gentle ? FOLD_LINES.green : FOLD_LINES.three))
+    if (map.folds > before.folds) later(600, () => teach(FOLD_LINES.green))
+    else if (before.gentle && !map.gentle) later(600, () => teach(FOLD_LINES.plan))
     else if (stars === 1 && map.gold > before.gold) later(600, () => teach(FOLD_LINES.more))
   }
 

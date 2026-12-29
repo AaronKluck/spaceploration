@@ -4619,12 +4619,6 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "fold-three": {
-    "text": "Whoa, three folds! Plan the whole way before you start.",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "fold-holes": {
     "text": "Watch out for black holes! If one touches a star, it gobbles it up. A red ring warns you!",
     "voice": "af_heart",
@@ -7360,5 +7354,17 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "fold-closer": {
+    "text": "When nothing is green, bring the stars closer together! Then look for green again.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "fold-plan": {
+    "text": "This sheet is trickier! Green is not always the best way now. Plan before you start!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
   }
 }
