@@ -11,6 +11,7 @@ export const FURNACE_LINES = {
   burps: ship('furnace-burps', 'There is one piece too many in this star! It can burp one out. Drag it all the way outside. Which one don’t you need?'),
   iron: ship('furnace-iron', 'Now we make iron! But iron gives no heat back, so keep one flame for the last squeeze!'),
   full: ship('furnace-full', 'That lane is full!'),
+  empty: ship('furnace-empty', 'That needs a flame, and they are all gone! But a squeeze still works.'),
   cold: ship('furnace-cold', 'Ooh, so cold! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.'),
   another: ship('furnace-another', 'Poof again! This one is stubborn. Here is another star!'),
   hint: ship('furnace-hint', 'The yellow ring shows a good move!'),

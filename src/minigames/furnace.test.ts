@@ -41,6 +41,12 @@ describe('the rules', () => {
     expect(go(board, { from: 1, to: 'out' }, { from: 0, to: 'out' })).toBeUndefined()
   })
 
+  it('is over without flames when the last squeezes lead nowhere, but not while they can still win', () => {
+    const isStuck = (text: string, goal: number): boolean => new FurnaceMind(star(text, goal)).isStuck(startOf(star(text, goal)))
+    expect(movesFrom(star('121 2 2 0', 4), startOf(star('121 2 2 0', 4))).length).toBeGreaterThan(0)
+    expect([isStuck('121 2 2 0', 4), isStuck('121 2 2 6', 4), isStuck('2 2 0', 3)]).toEqual([true, false, false])
+  })
+
   it('can write a star down and read it again', () => {
     const board = star('136 - 45 3', 6, 1)
     expect(star(written(board), 6, 1)).toEqual(board)

@@ -6730,5 +6730,11 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-furnace-empty": {
+    "text": "That needs a flame, and they are all gone! But a squeeze still works.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

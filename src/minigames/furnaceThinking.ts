@@ -26,6 +26,11 @@ export class FurnaceMind {
     return can
   }
 
+  /** Nothing moves anymore. Or the flames are gone, and the squeezes that are left can't win: then he would drag pieces around, and they would all jump back. */
+  isStuck(state: State): boolean {
+    return !movesFrom(this.board, state).length || (!state.heat && !this.canWin(state))
+  }
+
   /** The next move of a way that wastes no heat. */
   best(state: State): Move | undefined {
     for (let heat = 0; heat <= state.heat; heat++) if (this.canWin({ ...state, heat })) return this.way({ ...state, heat })[0]

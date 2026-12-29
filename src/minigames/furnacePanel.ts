@@ -50,6 +50,11 @@ export class FurnacePanel {
     this.flames.setAttribute('aria-label', `Flames left: ${heat} of ${total}`)
   }
 
+  /** There is no flame left for what he tried. */
+  shakeHeat(): void {
+    this.flames.animate({ transform: ['none', 'translateX(-9px)', 'translateX(9px)', 'translateX(-6px)', 'none'] }, 450)
+  }
+
   canRetry(can: boolean): void {
     this.retry.disabled = !can
   }

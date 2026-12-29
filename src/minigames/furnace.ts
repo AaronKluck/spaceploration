@@ -7,7 +7,7 @@ import '../galaxy/galaxy.css'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import { remember, save } from '../save/save'
 import './furnace.css'
-import { after, isWon, movesFrom, startOf, type State } from './furnaceBoard'
+import { after, isWon, movesFrom, startOf, type Move, type State } from './furnaceBoard'
 import { deal } from './furnaceDeal'
 import type { Mark } from './furnaceMarks'
 import { FurnacePanel } from './furnacePanel'
@@ -108,7 +108,7 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
     const from = selected
     if (from === undefined || to === undefined || to === from) return letGo()
     const result = after(board, state, { from, to })
-    if (!result) return refuse(to)
+    if (!result) return refuse({ from, to })
     mode = 'busy'
     selected = undefined
     quiet()
@@ -116,16 +116,21 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
       state = result.state
       if (isWon(board, state)) return win()
       ready()
-      if (!movesFrom(board, state).length) return lose()
+      if (mind.isStuck(state)) return lose()
       if (!result.made.length && to !== 'out') tell(isLesson() ? FURNACE_LINES.squish : FURNACE_LINES.heat)
     })
   }
 
-  function refuse(to: number | 'out'): void {
+  /** The lane is full, or there is no flame left for it. */
+  function refuse(move: Move): void {
     letGo()
-    if (to === 'out') return
-    stage.shake(to)
+    if (move.to === 'out') return
     play('beep')
+    if (after(board, { ...state, heat: 1 }, move)) {
+      panel.shakeHeat()
+      return say(FURNACE_LINES.empty)
+    }
+    stage.shake(move.to)
     tell(FURNACE_LINES.full)
   }
 
