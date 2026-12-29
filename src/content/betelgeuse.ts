@@ -9,8 +9,17 @@ const ESO = 'https://www.eso.org/public/news/eso2611/'
 
 const ESO_TERMS = 'https://www.eso.org/public/outreach/copyright/'
 
-/** For each fact with a real picture. The two from ESO are the only ones from there: see "Real photos" in DESIGN.md. */
+/** For each fact with a real picture. The three from ESO are the only ones from there: see "Real photos" in DESIGN.md. */
 const PHOTOS: Record<string, Photo> = {
+  // Its colors are added too. The ring and the cross are drawn on.
+  companion: {
+    real: 'photo',
+    note: 'Ring: big star removed',
+    alt: 'A bright yellow dot with a white cross around it, among many blurry yellow spots. A white ring beside it shows where the big star was.',
+    credit: 'ESO/M. Montargès et al.',
+    page: 'https://www.eso.org/public/images/eso2611b/',
+    terms: ESO_TERMS,
+  },
   // This is gas around the star, so it looks bigger here than the star that the fact is about.
   size: {
     real: 'radio',

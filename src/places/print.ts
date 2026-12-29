@@ -6,7 +6,7 @@ const files = import.meta.glob<string>('../photos/*.webp', { eager: true, query:
 const pictures = new Map<string, HTMLImageElement>()
 
 /** This many letters of a credit fit on one line under the smallest photo. */
-const ONE_LINE = 40
+const ONE_LINE = 28
 
 const LABELS: Record<Photo['real'], string> = {
   photo: 'REAL photo!',
