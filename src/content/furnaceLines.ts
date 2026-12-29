@@ -14,6 +14,8 @@ export const FURNACE_LINES = {
   empty: ship('furnace-empty', 'That needs a flame, and they are all gone! But a squeeze still works.'),
   cold: ship('furnace-cold', 'Ooh, so cold! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.'),
   another: ship('furnace-another', 'Poof again! This one is stubborn. Here is another star!'),
+  layers: ship('furnace-layers', 'Here is a trick! Keep the heavy ones deep inside, and the light ones outside. Real stars do that, too!'),
+  layersIron: ship('furnace-layers-iron', 'Here is a trick! Heavy ones go deep inside, and light ones go outside. And iron is the heaviest of all!'),
   hint: ship('furnace-hint', 'The yellow ring shows a good move!'),
   boom: ship('furnace-boom', 'Iron all the way! Now watch out, captain. Three, two, one... kaboom!'),
   next: ship('furnace-next', 'Everything in one piece! Look how bright it is! Come along, there is another star!'),

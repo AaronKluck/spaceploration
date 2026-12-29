@@ -640,7 +640,7 @@ No child has tried it yet.
 - **Why not like 2048:** in a simulation, swiping the whole board at random won 13 to 72% of the boards, even with a move limit.
 - **The first star of all is a lesson.** The user did not see at first that only the outermost piece moves. So a hand takes it off and carries it to another lane, again and again, until he does it himself (`furnaceHand.ts`), and then it shows the squeeze. Nothing can be squeezed at the start there (`covered`), or he would miss the other half. In every star, the pieces that he can take are bigger than the ones under them, and move a little.
 - **One star, three stars to squeeze:** when he takes a piece, he sees what it would turn into, and a red cross where he would get stuck.
-- **Two stars, five:** he only sees what it would turn into. Lumps of iron are in the way, and nobody can squeeze those.
+- **Two stars, five:** he only sees what it would turn into. Lumps of iron are in the way, and nobody can squeeze those. After the first loss with every star, the ship tells him a trick: keep the heavy ones deep inside, and the light ones outside. Real stars have their heaviest stuff in the middle, too. The trick is not much use for three stars.
 - **Three stars, seven:** no help. Some have one piece too many, and he has to burp the right one out. Later he makes iron, which gives no flame back. After the last one the star falls in and explodes, as real ones do when they are full of iron.
 - After a loss he gets the same star again with one more kind of help. The first time the flames run out, he also gets one more flame, but never a second one for the same star. After the third loss he gets another star, and in a long run he goes back one. "Retry" counts as a loss, but gives no flame.
 - The big ones take too long to find on a tablet, so they are ready-made (`made` in `src/content/furnaceCores.ts`).
@@ -650,6 +650,7 @@ No child has tried it yet.
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Looks one step ahead, and never where he would get stuck | 100% | 100% | 100% |
+| Looks one step ahead, and knows the trick | 100% | 54% | 0.001% |
 | Looks one step ahead | 72% | 0.06% | under 0.001% |
 | Moves things anywhere | 0.5% | under 0.001% | 0% |
 

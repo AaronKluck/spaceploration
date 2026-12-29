@@ -7684,5 +7684,17 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ship-furnace-layers": {
+    "text": "Here is a trick! Keep the heavy ones deep inside, and the light ones outside. Real stars do that, too!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-layers-iron": {
+    "text": "Here is a trick! Heavy ones go deep inside, and light ones go outside. And iron is the heaviest of all!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }
