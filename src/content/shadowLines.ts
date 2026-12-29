@@ -11,9 +11,12 @@ export const SHADOW_LINES = {
   extra: ship('shadow-extra', 'I brought one piece too many. Which one don’t you need?'),
   tooBig: ship('shadow-big', 'Oops, too much shadow! The red squares want to stay in the light.'),
   look: ship('shadow-look', 'Not yet! Look at both walls. Then move a piece, and the clouds come back.'),
+  tallest: ship('shadow-tallest', 'Here is a trick! Start with the tallest piece. It goes where the glimmers reach the highest, on both walls!'),
   sunset: ship('shadow-sunset', 'One sunset, and another sunset! Now it is dark, and all the glimmers wake up. Tomorrow we try again!'),
   morning: ship('shadow-morning', 'Good morning, two suns! I put one piece in its place for you.'),
   again: ship('shadow-again', 'Good morning! Here is a new one, and I put a piece in its place for you.'),
+  fresh: ship('shadow-fresh', 'Good morning, two suns! Here is a new one for you.'),
+  helped: ship('shadow-helped', 'Here is a new one, and I put a piece in its place for you.'),
   next: ship('shadow-next', 'Both shadows fit! Look how the glimmers glow! Come along, there is another wall!'),
 } satisfies Record<string, Line>
 

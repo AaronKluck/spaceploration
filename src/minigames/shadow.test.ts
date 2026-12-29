@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { stops, type ShadowRules, type Tower } from '../content/stops'
-import { fits, isWon, moved, picturesOf, startOf, turned, type Board, type Piece, type State } from './shadowBoard'
+import { fits, isWon, moved, partsAt, picturesOf, startOf, turned, type Board, type Piece, type State } from './shadowBoard'
 import { deal, movesFor, openingOf, SHINES, type Deal } from './shadowDeal'
-import { guesser, looker, playLive, thinker, type Player } from './shadowPlayers'
+import { guesser, looker, playLive, tallestFirst, thinker, type Player } from './shadowPlayers'
 import { answers, looksLike, nextTurn } from './shadowThinking'
 
 const { levels } = stops.kepler16.imagined.puzzle as ShadowRules
@@ -42,6 +42,14 @@ describe.each(TOWERS)('tower $number for star $star', ({ star, rules }) => {
     expect(star === 1 ? liveRate(rules, true) : winRate(rules, guesser, SHINES)).toBeLessThan(0.15)
   }, 20_000)
 
+  it('has its tallest pieces where both pictures are the highest, as the ship says', () => {
+    for (const { board, answer } of dealt.get(rules)!) {
+      const tallest = answer.flatMap((put, i) => (put ? partsAt(board.pieces[i], put) : [])).filter(({ high }) => high === rules.tall)
+      expect(tallest.length).toBeGreaterThan(0)
+      for (const { x, y } of tallest) expect([board.gold[x], board.red[y]]).toEqual([rules.tall, rules.tall])
+    }
+  })
+
   it('is dealt fairly', () => {
     for (const { board, answer } of dealt.get(rules)!) {
       expect(isWon(board, answer)).toBe(true)
@@ -67,6 +75,11 @@ describe('a whole run', () => {
   it('for three stars is rarely won with the first idea', () => {
     for (const rules of levels[2]) expect(winRate(rules, looker, 1)).toBeLessThan(0.35)
     expect(chance(levels[2].map((rules) => winRate(rules, looker, SHINES)))).toBeLessThan(0.05)
+  }, 30_000)
+
+  it('for two stars is won much more often by starting with the tallest piece', () => {
+    const run = (player: Player): number => chance(levels[1].map((rules) => winRate(rules, player, SHINES)))
+    expect(run(tallestFirst)).toBeGreaterThan(run(looker) * 2)
   }, 30_000)
 
   it('has more towers for more stars, and every star brings something new', () => {

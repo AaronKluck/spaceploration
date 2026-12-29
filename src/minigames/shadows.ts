@@ -27,9 +27,10 @@ export function shadowScreen(stop: Stop, rules: ShadowRules, stars: number): Scr
   const stage = new ShadowStage()
   const panel = new ShadowPanel(stop, isLive ? undefined : shine)
 
-  /** How many towers he has finished, and how many sunsets he has seen since the last one. Each brings more help. */
+  /** How many towers he has finished. */
   let done = Math.min(runAt(stop.id, stars), towers.length - 1)
-  let sunsets = 0
+  /** How many sunsets he has seen at each tower. Each brings more help there, also when he comes back to it later. */
+  const sunsets = towers.map(() => 0)
   let round = deal(towers[done])
   let ahead = nextOne()
   let state: State = []
@@ -46,7 +47,7 @@ export function shadowScreen(stop: Stop, rules: ShadowRules, stars: number): Scr
   }
 
   function begin(): void {
-    state = openingOf(round, sunsets)
+    state = openingOf(round, sunsets[done])
     left = total()
     mode = 'build'
     stage.lay(round.board, state)
@@ -71,7 +72,7 @@ export function shadowScreen(stop: Stop, rules: ShadowRules, stars: number): Scr
   // ---------- Moving pieces ----------
 
   /** The ship's own pieces stay where they are. */
-  const isFixed = (piece: number): boolean => !!openingOf(round, sunsets)[piece]
+  const isFixed = (piece: number): boolean => !!openingOf(round, sunsets[done])[piece]
 
   function tap(piece: number | undefined): void {
     if (piece === undefined || mode === 'wait') return
@@ -131,15 +132,21 @@ export function shadowScreen(stop: Stop, rules: ShadowRules, stars: number): Scr
       mode = 'look'
       showSuns()
       misses++
-      say(heard.has(SHADOW_LINES.look) ? SHADOW_OOPS[misses % SHADOW_OOPS.length] : SHADOW_LINES.look)
-      heard.add(SHADOW_LINES.look)
+      const line = whyNot()
+      heard.add(line)
+      say(line)
     })
+  }
+
+  /** With two stars, his second miss at a tower gets him a trick. */
+  function whyNot(): Line {
+    const long = stars === 2 && left === 1 ? SHADOW_LINES.tallest : SHADOW_LINES.look
+    return heard.has(long) ? SHADOW_OOPS[misses % SHADOW_OOPS.length] : long
   }
 
   function win(): void {
     mode = 'wait'
     done++
-    sunsets = 0
     keepRun(stop.id, stars, done)
     panel.showWalls(done, towers.length)
     panel.canShine(false)
@@ -156,7 +163,7 @@ export function shadowScreen(stop: Stop, rules: ShadowRules, stars: number): Scr
       ahead = nextOne()
       begin()
       quiet()
-      const news = newsFor(done)
+      const news = sunsets[done] ? SHADOW_LINES.helped : newsFor(done)
       if (news) tell(news)
     })
   }
@@ -175,11 +182,12 @@ export function shadowScreen(stop: Stop, rules: ShadowRules, stars: number): Scr
     later(1500, () => (stage.sky.suns.up.red = 0))
     later(1900, () => say(SHADOW_LINES.sunset))
     later(2600 + speakingTime(SHADOW_LINES.sunset.text), () => {
-      sunsets++
+      sunsets[done]++
       if (!isLive) goBack()
       begin()
       play('tweet')
-      say(isLive ? SHADOW_LINES.morning : SHADOW_LINES.again)
+      if (isLive) say(SHADOW_LINES.morning)
+      else say(sunsets[done] ? SHADOW_LINES.again : SHADOW_LINES.fresh)
     })
   }
 

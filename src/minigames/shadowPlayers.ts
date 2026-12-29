@@ -1,6 +1,6 @@
 /** Pretend players for the two shadows. They only see what he sees. */
 import { isWon, moved, startOf, type Board, type State } from './shadowBoard'
-import { answers, bestPut, buildObvious, putsFor } from './shadowThinking'
+import { answers, bestPut, buildObvious, buildTallest, putsFor } from './shadowThinking'
 
 type Random = () => number
 /** Builds everything before it has seen a shadow. */
@@ -16,6 +16,9 @@ export const guesser: Player = (board, random) => board.pieces.reduce<State>((st
 
 /** Never lets a shadow get out of a picture, and puts the biggest piece first, but does not think ahead. */
 export const looker: Player = buildObvious
+
+/** The same, but starts with the tallest piece, as the ship tells him. */
+export const tallestFirst: Player = buildTallest
 
 /**
  * Sees the shadows on the walls all the time, and gives up after this many moves. It takes any piece, and puts it where it

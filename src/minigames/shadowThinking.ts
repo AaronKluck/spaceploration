@@ -53,9 +53,16 @@ export function filled(board: Board, state: State): number {
 
 const volume = (piece: Piece): number => piece.reduce((sum, { high }) => sum + high, 0)
 
+const height = (piece: Piece): number => Math.max(...piece.map(({ high }) => high))
+
 /** The obvious way, without thinking ahead: the biggest piece first, and always where it fills the most of both pictures. */
-export function buildObvious(board: Board, random: () => number): State {
-  const order = board.pieces.map((_, i) => i).sort((a, b) => volume(board.pieces[b]) - volume(board.pieces[a]))
+export const buildObvious = (board: Board, random: () => number): State => buildFrom(board, volume, random)
+
+/** The trick that the ship tells him: the tallest piece first. */
+export const buildTallest = (board: Board, random: () => number): State => buildFrom(board, height, random)
+
+function buildFrom(board: Board, size: (piece: Piece) => number, random: () => number): State {
+  const order = board.pieces.map((_, i) => i).sort((a, b) => size(board.pieces[b]) - size(board.pieces[a]))
   return order.reduce((state, piece) => (isWon(board, state) ? state : bestPut(board, state, piece, random)), startOf(board))
 }
 

@@ -7630,5 +7630,23 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-shadow-tallest": {
+    "text": "Here is a trick! Start with the tallest piece. It goes where the glimmers reach the highest, on both walls!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-fresh": {
+    "text": "Good morning, two suns! Here is a new one for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-helped": {
+    "text": "Here is a new one, and I put a piece in its place for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

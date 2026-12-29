@@ -616,7 +616,8 @@ No child has tried it yet.
 - **Why pieces, and not loose blocks:** the first demo had single blocks. A simulation showed that the obvious way (highest first, where it fills the most) wins 80 to 100% of those, however big they are. With posts, walls, stairs and corners, turning matters: stairs look like stairs from one sun, and like a plain tower from the other.
 - A glimmer in a shadow opens and glows. A shadow outside of a picture is red. Lanes on the floor show which row belongs to which part of a wall. The gold sun and the gold wall belong together, and so do the red ones.
 - **One star, three towers:** he sees the shadows all the time, and wins as soon as both fit. Every piece he puts down makes both suns sink a bit. He has four times as many as it takes. Taking a piece off and turning it are free. When they are used up, he sees two sunsets, and the next day the same tower starts over with one piece in its place.
-- **Two stars, five towers:** clouds hide the suns, so he has to picture the shadows. "Shine!" opens the clouds, three times for each tower. After the third miss come the sunsets. He loses the last tower he finished, and gets a new one with a piece in its place. Later there are puddles where nothing can stand.
+- **Two stars, five towers:** clouds hide the suns, so he has to picture the shadows. "Shine!" opens the clouds, three times for each tower. After the third miss come the sunsets. He loses the last tower he finished, and gets a new one. Every tower keeps its own help: one piece is in its place already when he comes back to it. Later there are puddles where nothing can stand.
+- After his second miss at a tower with two stars, the ship tells him a trick: start with the tallest piece, and put it where both pictures are the highest. That is always right, because its shadow would get out of the picture anywhere else. In a simulation it helped a child who often gets the shadows wrong more than easier towers did.
 - **Three stars, seven towers:** the same with corners, a bigger floor, and later one piece too many.
 - He always does the last piece himself, or the last two if it takes more than two.
 - Towers are made at random, from something that was built (`shadowDeal.ts`). They are only used if there are few ways to do it, none of them with fewer pieces, and no two pieces are the same. `luck` keeps out the ones where the obvious way works too often. A hard one takes about 0.1 seconds on a fast computer, so the next one is made while he plays.
@@ -631,6 +632,7 @@ No child has tried it yet.
 | Sees the shadows and looks one step ahead | 95% | | |
 | Puts the biggest piece first, where it fits best, three tries | | 12% | 0.001% |
 | The same, one try | | 0.8% | under 0.001% |
+| Puts the tallest piece first, where it fits best, three tries | | 51% | 8% |
 | Puts pieces anywhere | 0.02% | under 0.001% | 0% |
 
 **The star furnace** (`kind: 'furnace'` in the stop's file, `src/minigames/furnace.ts`): he sees a star cut open, with four lanes from the middle to the edge. Only the outermost piece of a lane can move, to the outside end of another lane. Two of the same get squeezed into the next heavier one, and on and on if that fits the one below. When everything is one piece, he wins. Every move costs one flame, and a squeeze gives it back. Without flames he can still squeeze. The star falls in as soon as that can't win anymore, or he would drag pieces that all jump back. If it still can, a drag that needs a flame shakes the flames, and the ship says why.
