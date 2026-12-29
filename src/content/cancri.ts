@@ -43,11 +43,11 @@ const FIELDS: Field[][] = [
     { size: MIDDLE, stones: 12, babies: 4, gentle: true },
   ],
   [
-    { size: SMALL, stones: 9, babies: 3, thick: 1, luck: 0.4 },
-    { size: MIDDLE, stones: 12, babies: 4, luck: 0.25 },
-    { size: MIDDLE, stones: 12, babies: 4, thick: 2, luck: 0.25 },
-    { size: BIG, stones: 15, babies: 5, thick: 2, luck: 0.2 },
-    { size: BIG, stones: 16, babies: 6, thick: 3, luck: 0.15 },
+    { size: SMALL, stones: 9, babies: 3, thick: 1, fair: 0.5, luck: 0.9 },
+    { size: MIDDLE, stones: 12, babies: 4, fair: 0.35, luck: 0.7 },
+    { size: MIDDLE, stones: 12, babies: 4, thick: 2, fair: 0.3, luck: 0.7 },
+    { size: BIG, stones: 15, babies: 5, thick: 2, fair: 0.2, luck: 0.6 },
+    { size: BIG, stones: 16, babies: 6, thick: 3, fair: 0.15, luck: 0.5 },
   ],
   [
     { size: MIDDLE, stones: 11, babies: 3, jets: 1, luck: 0.35 },

@@ -109,7 +109,8 @@ export interface Field {
   jets?: number
   /** Going to the nearest little one always works, if he stays away from the red crosses. */
   gentle?: true
-  /** How often someone may win who looks one hop ahead, from 0 to 1. */
+  /** How often that has to work at least, and at most, from 0 to 1. */
+  fair?: number
   luck?: number
 }
 

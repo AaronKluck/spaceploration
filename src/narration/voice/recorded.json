@@ -7054,5 +7054,11 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ship-lava-lonely": {
+    "text": "Here is a trick! Hop to the lonely stones first, with only a few stones around them. Later, we can’t get there!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }
