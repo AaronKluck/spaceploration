@@ -52,10 +52,10 @@ export const wallModel = (ring: number, number: number): Mesh => {
   return solid(shape, once('deck-wall-skin', () => new MeshPhysicalMaterial({ color: '#bd8257', roughness: 0.7, bumpMap: grain(), bumpScale: 6 })))
 }
 
-/** A wall on wheels that he can push. It is as wide as its slice, too. */
+/** A wall on wheels that he can push. Two side by side still look like two. */
 export const cartModel = (ring: number): Mesh => {
   const half = ((EDGES[ring + 1] - EDGES[ring]) * THICK) / 2
-  const shape = once(`deck-cart-${ring}`, () => arc(middleOf(ring) - half, middleOf(ring) + half, 0.02, WALL * 0.86, 0.07).translate(0, WALL + TOP, 0))
+  const shape = once(`deck-cart-${ring}`, () => arc(middleOf(ring) - half, middleOf(ring) + half, 0.12, WALL * 0.86, 0.07).translate(0, WALL + TOP, 0))
   const skin = once('deck-cart-skin', () => new MeshPhysicalMaterial({ color: '#7be0d0', emissive: '#0c6a66', emissiveIntensity: 0.5, roughness: 0.2, clearcoat: 1, metalness: 0.1 }))
   return solid(shape, skin)
 }

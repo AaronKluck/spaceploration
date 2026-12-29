@@ -1,4 +1,5 @@
 import type { PartKind } from '../builder/rules'
+import type { Deck } from '../minigames/lighthouseBoard'
 import { alphaCentauri } from './alphaCentauri'
 import { cancri } from './cancri'
 import { crab } from './crab'
@@ -166,8 +167,8 @@ export interface DeckRules {
 /** Cross the deck behind the walls, while the beam of a pulsar turns one notch with every step. */
 export interface LighthouseRules extends Prize {
   kind: 'lighthouse'
-  /** One deck after another, for every star. */
-  levels: DeckRules[][]
+  /** One deck after another, for every star. Each is made while he plays, or is one of these decks. */
+  levels: (DeckRules | Deck[])[][]
 }
 
 /** Something in the made-up world. Every invented thing hangs on something real, and he hears that part first. */

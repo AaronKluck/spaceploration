@@ -3,7 +3,7 @@ import { isShady, SLICES, startOf, stepsFrom, type Deck } from './lighthouseBoar
 import { chance, dodger, guesser, looker, runner } from './lighthousePlayers'
 import { stepsToDoor, wayFrom } from './lighthouseThinking'
 
-type Random = () => number
+export type Random = () => number
 
 /** The slice closest to us. He always starts there. */
 const FRONT = 9
@@ -13,10 +13,14 @@ const GUESSING = 0.08
 /** Running straight to the door may not either. */
 const HASTY = 0.01
 
-/** A new deck that needs thought. */
-export function deal(rules: DeckRules, random: Random = Math.random): Deck {
+/** A new deck that needs thought: a stored one, but not the same as `last`, or one made right now. */
+export function deal(rules: DeckRules | Deck[], last?: Deck): Deck {
+  if (Array.isArray(rules)) {
+    const others = rules.filter((deck) => deck !== last)
+    return others[Math.floor(Math.random() * others.length)]
+  }
   for (;;) {
-    const made = tryDeal(rules, random)
+    const made = tryDeal(rules, Math.random)
     if (made) return made
   }
 }
@@ -25,9 +29,10 @@ export function deal(rules: DeckRules, random: Random = Math.random): Deck {
 export class DealAhead {
   private made?: Deck
 
-  constructor(private readonly rules: DeckRules) {}
+  constructor(private readonly rules: DeckRules | Deck[]) {}
 
   work(ms: number): void {
+    if (Array.isArray(this.rules)) return
     const end = performance.now() + ms
     while (!this.made && performance.now() < end) this.made = tryDeal(this.rules, Math.random)
   }
@@ -42,7 +47,7 @@ export function tryDeal(rules: DeckRules, random: Random): Deck | undefined {
   return isFair(deck) && isDeep(deck, rules) && isHardToGuess(deck, rules) ? deck : undefined
 }
 
-function anyDeck({ rings, beams, walls, gaps, carts = 0 }: DeckRules, random: Random): Deck {
+export function anyDeck({ rings, beams, walls, gaps, carts = 0 }: DeckRules, random: Random): Deck {
   const all = Array.from({ length: rings * SLICES }, (_, i) => i)
   for (let i = all.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
@@ -56,17 +61,14 @@ function anyDeck({ rings, beams, walls, gaps, carts = 0 }: DeckRules, random: Ra
 }
 
 /** He starts in the dark with somewhere to go, and the door is where the light can get to it. */
-function isFair(deck: Deck): boolean {
+export function isFair(deck: Deck): boolean {
   const first = startOf(deck)
   if (!isShady(deck, first, deck.start) || isShady(deck, first, deck.door)) return false
-  return stepsFrom(deck, first).length >= 3 && (deck.carts.length > 0 || stepsToDoor(deck, first).has(deck.start))
+  return stepsFrom(deck, first).length >= 3 && stepsToDoor(deck).has(deck.start)
 }
 
-/** The way is as long as it should be, and walls that he can push are always needed. */
-function isDeep(deck: Deck, { steps: [least, most] }: DeckRules): boolean {
-  const { walls, carts } = deck
-  const stuck = { ...deck, walls: [...walls, ...carts], carts: [] }
-  if (carts.length && wayFrom(stuck, startOf(stuck))) return false
+/** The way is as long as it should be. */
+export function isDeep(deck: Deck, { steps: [least, most] }: DeckRules): boolean {
   const way = wayFrom(deck, startOf(deck), most)
   return !!way && way.length >= least
 }
@@ -76,7 +78,5 @@ function isHardToGuess(deck: Deck, { gentle, luck = 1 }: DeckRules): boolean {
   if (chance(deck, runner) > HASTY) return false
   const looks = chance(deck, looker)
   if (gentle ? looks < 0.999 : looks > luck) return false
-  // There are too many ways to push walls around to work out how lucky a guess can be, but the test plays them.
-  if (deck.carts.length) return true
   return chance(deck, guesser) <= GUESSING && (!!gentle || chance(deck, dodger) <= Math.max(luck, 0.2))
 }

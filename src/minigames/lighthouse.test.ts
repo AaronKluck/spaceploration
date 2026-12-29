@@ -1,11 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { stops, type DeckRules, type LighthouseRules } from '../content/stops'
+import { stops, type LighthouseRules } from '../content/stops'
 import { after, beamsAt, isCaught, isLit, isWon, moved, SLICES, sliceOf, startOf, stepsFrom, type Deck } from './lighthouseBoard'
-import { tryDeal } from './lighthouseDeal'
-import { chance, dodger, guesser, looker, runner, type Player } from './lighthousePlayers'
+import { isDeep, isFair, tryDeal } from './lighthouseDeal'
+import { FIND, isWorthPushing } from './lighthouseFind'
+import { chance, dodger, guesser, looker, planner, runner, type Player } from './lighthousePlayers'
 import { wayFrom } from './lighthouseThinking'
 
 const { levels } = stops.crab.imagined.puzzle as LighthouseRules
+type Rules = (typeof levels)[number][number]
 const ALL = levels.flatMap((decks, star) => decks.map((rules, i) => ({ star: star + 1, number: i + 1, rules })))
 const DEALS = 5
 const TRIES = 3
@@ -16,13 +18,13 @@ function dice(seed: number): () => number {
   return () => (n = (n * 48271) % 2147483647) / 2147483647
 }
 
-const dealt = new Map<DeckRules, Deck[]>()
+const dealt = new Map<Rules, Deck[]>()
 beforeAll(() => {
   const random = dice(29)
   for (const { rules } of ALL) {
-    const decks: Deck[] = []
+    const decks: Deck[] = Array.isArray(rules) ? rules.slice(0, DEALS) : []
     while (decks.length < DEALS) {
-      const deck = tryDeal(rules, random)
+      const deck = !Array.isArray(rules) && tryDeal(rules, random)
       if (deck) decks.push(deck)
     }
     dealt.set(rules, decks)
@@ -30,13 +32,15 @@ beforeAll(() => {
 }, 90_000)
 
 /** How often this player gets to the door, on one try. */
-const rate = (rules: DeckRules, player: Player): number => dealt.get(rules)!.reduce((all, deck) => all + chance(deck, player), 0) / DEALS
+const rate = (rules: Rules, player: Player): number => dealt.get(rules)!.reduce((all, deck) => all + chance(deck, player), 0) / DEALS
 /** And with all three tries. */
-const winRate = (rules: DeckRules, player: Player): number => 1 - (1 - rate(rules, player)) ** TRIES
+const winRate = (rules: Rules, player: Player): number => 1 - (1 - rate(rules, player)) ** TRIES
 
-describe.each(ALL)('deck $number for star $star', ({ rules }) => {
+describe.each(ALL)('deck $number for star $star', ({ number, rules: made }) => {
+  const rules = Array.isArray(made) ? FIND[number - 1] : made
+
   it('has a way that works, and it is as long as it should be', () => {
-    for (const deck of dealt.get(rules)!) {
+    for (const deck of dealt.get(made)!) {
       const way = wayFrom(deck, startOf(deck))!
       expect(way.length).toBeGreaterThanOrEqual(rules.steps[0])
       expect(way.length).toBeLessThanOrEqual(rules.steps[1])
@@ -50,21 +54,28 @@ describe.each(ALL)('deck $number for star $star', ({ rules }) => {
   })
 
   it('is hardly ever won by tapping anything, or by running straight to the door', () => {
-    expect(winRate(rules, guesser)).toBeLessThan(0.15)
-    expect(winRate(rules, runner)).toBeLessThan(0.05)
+    expect(winRate(made, guesser)).toBeLessThan(0.15)
+    expect(winRate(made, runner)).toBeLessThan(0.05)
   }, 20_000)
 
   it('is dealt fairly', () => {
-    for (const deck of dealt.get(rules)!) {
+    for (const deck of dealt.get(made)!) {
       const first = startOf(deck)
       expect([deck.walls.length, deck.gaps.length, deck.carts.length]).toEqual([rules.walls, rules.gaps, rules.carts ?? 0])
       expect(new Set([...deck.walls, ...deck.gaps, ...deck.carts, deck.start, deck.door]).size).toBe(rules.walls + rules.gaps + (rules.carts ?? 0) + 2)
       expect(isLit(deck, first, deck.start)).toBe(false)
-      // Walls on wheels are never only for show.
-      if (deck.carts.length) expect(wayFrom({ ...deck, walls: [...deck.walls, ...deck.carts], carts: [] }, { ...first, carts: [] })).toBeUndefined()
     }
   })
 })
+
+it('needs the shade of every wall that he can push, and never only has it in his way', () => {
+  const found = levels[2] as Deck[][]
+  expect(found.length).toBe(FIND.length)
+  found.forEach((decks, i) => {
+    expect(new Set(decks.map((deck) => JSON.stringify(deck))).size).toBeGreaterThan(9)
+    for (const deck of decks) expect([isFair(deck), isDeep(deck, FIND[i]), isWorthPushing(deck)]).toEqual([true, true, true])
+  })
+}, 60_000)
 
 describe('a whole run', () => {
   const run = (star: number, player: Player): number => levels[star - 1].reduce((all, rules) => all * winRate(rules, player), 1)
@@ -78,6 +89,13 @@ describe('a whole run', () => {
   it('for two or three stars takes a plan', () => {
     for (const star of [2, 3]) for (const player of [dodger, looker]) expect(run(star, player)).toBeLessThan(0.01)
   }, 20_000)
+
+  it('gets harder with every star for somebody who thinks a few steps ahead', () => {
+    for (const ahead of [3, 4]) {
+      const [one, two, three] = [1, 2, 3].map((star) => run(star, planner(ahead)))
+      expect([one > two, two > three * 3]).toEqual([true, true])
+    }
+  }, 30_000)
 })
 
 it('stops the light at a wall, and moves the shade with a wall that he pushes', () => {

@@ -58,7 +58,7 @@ export function lighthouseScreen(stop: Stop, rules: LighthouseRules, stars: numb
     ready()
   }
 
-  function newDeck(made = deal(decks[done])): void {
+  function newDeck(made = deal(decks[done], deck)): void {
     deck = made
     tries = TRIES
     stage.lay(deck)

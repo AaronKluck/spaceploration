@@ -331,7 +331,7 @@ What each star could add:
 | The floor is lava | Single stones | Stones that hold twice | Jets that push him one stone on |
 | Two shadows | Few blocks, simple pictures | Fewer blocks than he would like | One sun moves, so three pictures |
 | Star furnace | Make carbon | Make silicon, with iron in the way | Make iron at the right place, then boom |
-| The lighthouse | One beam | Two beams | Walls that he pushes |
+| The lighthouse | One beam | Two beams | Walls that he pushes, to hide behind |
 | Echo helpers | One echo | Two echoes | Echoes that run slower near the hole |
 
 **Risks:**

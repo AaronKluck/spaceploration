@@ -1,5 +1,6 @@
+import crabDecks from './crabDecks.json'
 import { starlight } from './starlight'
-import type { DeckRules, StarFact, Stop } from './stops'
+import type { LighthouseRules, StarFact, Stop } from './stops'
 
 const HUBBLE = 'https://science.nasa.gov/missions/hubble/hubble-captures-the-beating-heart-of-the-crab-nebula'
 const CLOUD = 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/'
@@ -15,9 +16,9 @@ const fact = (level: StarFact['level'], id: string, title: string, text: string,
 
 /**
  * With one star, one beam turns, and he sees where it goes next. For two there are two beams, so one comes around twice as
- * often. For three he also pushes walls. `luck` keeps out the decks where he only has to look one step ahead.
+ * often. For three he also needs the shade of walls that he pushes. `luck` keeps out the decks where he only has to look one step ahead.
  */
-const DECKS: DeckRules[][] = [
+const DECKS: LighthouseRules['levels'] = [
   [
     { rings: 3, beams: 1, walls: 7, gaps: 3, steps: [5, 7], gentle: true },
     { rings: 3, beams: 1, walls: 7, gaps: 6, steps: [8, 11], gentle: true },
@@ -30,15 +31,8 @@ const DECKS: DeckRules[][] = [
     { rings: 4, beams: 2, walls: 10, gaps: 10, steps: [13, 20], luck: 0.05 },
     { rings: 4, beams: 2, walls: 10, gaps: 12, steps: [16, 28], luck: 0.03 },
   ],
-  [
-    { rings: 3, beams: 1, walls: 5, gaps: 6, carts: 1, steps: [6, 13], luck: 0.4 },
-    { rings: 3, beams: 2, walls: 5, gaps: 5, carts: 1, steps: [7, 14], luck: 0.2 },
-    { rings: 3, beams: 2, walls: 4, gaps: 6, carts: 2, steps: [9, 18], luck: 0.1 },
-    { rings: 4, beams: 2, walls: 8, gaps: 10, carts: 1, steps: [11, 20], luck: 0.05 },
-    { rings: 4, beams: 2, walls: 7, gaps: 10, carts: 2, steps: [12, 22], luck: 0.05 },
-    { rings: 4, beams: 2, walls: 7, gaps: 11, carts: 2, steps: [14, 26], luck: 0.03 },
-    { rings: 4, beams: 2, walls: 7, gaps: 12, carts: 2, steps: [16, 30], luck: 0.03 },
-  ],
+  // These have walls on wheels. It takes too long to find good ones while he plays, so tools/decks.mjs did it before.
+  crabDecks,
 ]
 
 /** What is left of a star that blew up, in the middle of its glowing cloud. */
