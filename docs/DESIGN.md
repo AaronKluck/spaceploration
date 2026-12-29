@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri and Kepler-16 are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16 and Betelgeuse are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -180,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava and the two shadows have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava, the two shadows and the star furnace have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -285,6 +285,7 @@ For every star:
 | Planet drums | TRAPPIST-1 | People found its planets because the star gets a bit darker each time one passes, again and again, like a beat |
 | The floor is lava | 55 Cancri | The skin of a lava lake grows on top, breaks and sinks |
 | Two shadows | Kepler-16 | It has two suns, so everything there would have two shadows |
+| Star furnace | Betelgeuse | Big stars squeeze light stuff into heavier stuff, until there is iron in the middle and they explode |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -623,6 +624,26 @@ No child has tried it yet.
 | Puts the biggest piece first, where it fits best, three tries | | 12% | 0.001% |
 | The same, one try | | 0.8% | under 0.001% |
 | Puts pieces anywhere | 0.02% | under 0.001% | 0% |
+
+**The star furnace** (`kind: 'furnace'` in the stop's file, `src/minigames/furnace.ts`): he sees a star cut open, with four lanes from the middle to the edge. Only the outermost piece of a lane can move, to the outside end of another lane. Two of the same get squeezed into the next heavier one, and on and on if that fits the one below. When everything is one piece, he wins. Every move costs one flame, and a squeeze gives it back. Without flames he can still squeeze. The star falls in as soon as that can't win anymore, or he would drag pieces that all jump back. If it still can, a drag that needs a flame shakes the flames, and the ship says why.
+
+- **Why not like 2048:** in a simulation, swiping the whole board at random won 13 to 72% of the boards, even with a move limit.
+- **The first star of all is a lesson.** The user did not see at first that only the outermost piece moves. So a hand takes it off and carries it to another lane, again and again, until he does it himself (`furnaceHand.ts`), and then it shows the squeeze. Nothing can be squeezed at the start there (`covered`), or he would miss the other half. In every star, the pieces that he can take are bigger than the ones under them, and move a little.
+- **One star, three stars to squeeze:** when he takes a piece, he sees what it would turn into, and a red cross where he would get stuck.
+- **Two stars, five:** he only sees what it would turn into. Lumps of iron are in the way, and nobody can squeeze those.
+- **Three stars, seven:** no help. Some have one piece too many, and he has to burp the right one out. Later he makes iron, which gives no flame back. After the last one the star falls in and explodes, as real ones do when they are full of iron.
+- After a loss he gets the same star again with one more kind of help. The first time the flames run out, he also gets one more flame, but never a second one for the same star. After the third loss he gets another star, and in a long run he goes back one. "Retry" counts as a loss, but gives no flame.
+- The big ones take too long to find on a tablet, so they are ready-made (`made` in `src/content/furnaceCores.ts`).
+
+`furnace.test.ts` plays them. How often each player gets through a whole run without a loss (worked out exactly, for up to 24 boards of each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Looks one step ahead, and never where he would get stuck | 100% | 100% | 100% |
+| Looks one step ahead | 72% | 0.06% | under 0.001% |
+| Moves things anywhere | 0.5% | under 0.001% | 0% |
+
+For one star he sees where he would get stuck, so the first row is the one that counts. On its own, a hard star for three stars is won by the second player 2 to 9% of the time.
 
 ### Two maps
 
