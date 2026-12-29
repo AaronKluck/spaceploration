@@ -1,0 +1,107 @@
+/* ---------- The lighthouse ---------- */
+
+.lighthouse .pretend {
+  pointer-events: none;
+}
+
+.deck-tools {
+  position: absolute;
+  right: calc(var(--edge) + 6px);
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.deck-count,
+.deck-tries {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 12px;
+}
+
+/* A door for every deck. */
+.deck-count i {
+  width: 24px;
+  height: 24px;
+  background: #d8cfb9;
+  border-radius: 50%;
+}
+
+.deck-count i.now {
+  background: #f08a1c;
+}
+
+.deck-count i.got {
+  background: #2f9e4f;
+}
+
+.deck-tries i {
+  width: 20px;
+  height: 26px;
+  background: #d8cfb9;
+  border-radius: 50% 50% 40% 40%;
+}
+
+.deck-tries i.on {
+  background: linear-gradient(#ff5fb4, #ffb3dc);
+}
+
+.deck-wait {
+  position: relative;
+  min-width: 128px;
+  min-height: 78px;
+  font-size: 26px;
+}
+
+.deck-wait.good {
+  outline: 5px solid #ffe14a;
+  outline-offset: 3px;
+}
+
+.deck-wait.bad::after {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  content: '×';
+  background: #e0142c;
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+.deck-tools button:disabled {
+  opacity: 0.45;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .deck-tools {
+    right: 0;
+    left: 0;
+    bottom: 22px;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+  }
+
+  .deck-wait {
+    order: 1;
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .deck-tools {
+    bottom: 12px;
+    transform: scale(0.72);
+    transform-origin: bottom right;
+  }
+}

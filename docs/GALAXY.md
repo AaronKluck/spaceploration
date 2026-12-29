@@ -177,13 +177,18 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 
 ### 6. The Crab pulsar
 
-- **We know:** people in China saw this star explode in 1054. What is left in the middle [spins 30 times a second](https://science.nasa.gov/missions/hubble/hubble-captures-the-beating-heart-of-the-crab-nebula), weighs as much as the Sun and is only a few miles wide. Its beams sweep around like a lighthouse. Bright wisps fly away from it at half the speed of light. NASA [found its way with pulsars](https://www.nasa.gov/universe/nasa-team-first-to-demonstrate-x-ray-navigation-in-space/) in 2017, though not with this one.
-- **Scientists think:** the wisps come from a shock wave.
-- **Nobody knows:** what is deep inside it.
-- **Real pictures:** many, and even [movies made from real ones](https://www.nasa.gov/image-article/crab-walks-through-time/).
-- **Wow:** as heavy as the Sun, and as small as a city.
-- **To visit:** an invented station in the cloud. Nobody could land.
-- **Puzzle: the lighthouse.** The beam turns one notch with each of his moves. He gets across by being behind something whenever it comes around.
+**Built.** All its texts and sources are in `src/content/crab.ts`, checked on 2026-12-28.
+
+- **We know:** people in China saw this star explode in 1054, [by day for almost a month](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/). What is left in the middle [spins 30 times a second](https://science.nasa.gov/missions/hubble/hubble-captures-the-beating-heart-of-the-crab-nebula), weighs as much as the Sun and is as small as a city. A sugar cube of it would weigh [as much as a mountain](https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html). Its beams sweep around like a lighthouse. He can see the cloud with a small telescope, best in January. NASA [found its way with pulsars](https://www.nasa.gov/universe/nasa-team-first-to-demonstrate-x-ray-navigation-in-space/) in 2017, though not with this one.
+- **Scientists think:** the bright ripples come from a wind that crashes into the gas. They race away at half the speed of light.
+- **Maybe a planet:** something seems to tug on the pulsar about every 568 days. If it is a planet, it is [more than three times as heavy as Earth](https://arxiv.org/abs/astro-ph/0303582). The authors themselves want proof first, and planets at pulsars have been claimed before and then were not there. So all its facts are only "Scientists think", and it is drawn as an empty yellow ball. This is what makes the stop fit the pattern: the ship has something to paint. At another pulsar, people really found [the first planets outside our solar system](https://www.jpl.nasa.gov/news/nasas-spitzer-finds-hints-of-planet-birth-around-dead-star/).
+- **Real pictures:** many, and even [movies made from real ones](https://www.nasa.gov/image-article/crab-walks-through-time/). None are in the game yet. They fit the facts `crab-left` (the pulsar in the middle), `crab-gas` (the whole cloud), `crab-ripples` (the movie, or two pictures of the ripples) and `crab-telescope`.
+- **Wow:** the pulsar itself (`src/galaxy/pulsar.ts`, `crabModels.ts`): cracks of light, the lines of its magnet, two sweeping beams, two crooked jets, and ripples that roll outward. He is inside the cloud, so it is all around him (`crabSky.ts`).
+- **Safe light:** the real one would flash far too quickly. Here one turn takes 11 seconds, 18 on the station, and a notch of the puzzle's beam almost half a second. Brightness changes softly, never on the whole screen, and everything slows down for anyone who wants less motion. Heart says out loud that it is slowed down.
+- **The painted planet** (`src/galaxy/diamond.ts`) has air [a million times thicker than ours](https://www.cam.ac.uk/research/news/habitable-planets-could-exist-around-pulsars), which would keep it warm. Its moon is one diamond, like the [planet at another pulsar](https://www.mpg.de/4406441/diamond-planet), and throws rainbows on the clouds. A round station floats behind it.
+- **The old station** (`src/galaxy/oldStation.ts`): somebody built it and left long ago. There are only signs of them: doors that are too low and wide for us, writing that nobody can read, and a star compass that still works. A beam comes by every nine seconds. **Beamcaps** open up for it: they eat light, as [some black molds might](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000457). **Flumbrellas** fold up until it is gone. They mix a frilled lizard, a cuttlefish, a sea urchin and a mantis shrimp. The real half asks whether an animal can live out in space, and answers with water bears, which [lived through 12 days in open space](https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space).
+- **Puzzle: the lighthouse.** See `DESIGN.md`.
+- **Needs** the jar from Betelgeuse.
 
 ### 7. Sagittarius A*
 
@@ -280,7 +285,7 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | 3. 55 Cancri | The floor is lava. Built |
 | 4. Kepler-16 | Two shadows. Built |
 | 5. Betelgeuse | Star furnace. Built |
-| 6. Crab pulsar | The lighthouse |
+| 6. Crab pulsar | The lighthouse. Built |
 | 7. Sagittarius A* | Echo helpers |
 
 **What he wins (proposed):** a jar of that star's light. It is made up, looks different for every star, and stands on a shelf in the ship. The ship drinks some of it to jump to the next stars. It is the same small thing to build at every stop, and he can collect all seven.
@@ -330,7 +335,7 @@ What each star could add:
 | The floor is lava | Single stones | Stones that hold twice | Jets that push him one stone on |
 | Two shadows | Few blocks, simple pictures | Fewer blocks than he would like | One sun moves, so three pictures |
 | Star furnace | Make carbon | Make silicon, with iron in the way | Make iron at the right place, then boom |
-| The lighthouse | One beam | Two beams | Walls that he pushes |
+| The lighthouse | One beam | Two beams | Walls that he pushes, to hide behind |
 | Echo helpers | One echo | Two echoes | Echoes that run slower near the hole |
 
 **Risks:**
@@ -482,7 +487,7 @@ To add a stop:
 
 ## Not checked
 
-- No child has tried a puzzle yet. The flare shelter, the planet drums, the floor is lava and the two shadows have pretend players in their tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
+- No child has tried a puzzle yet. The flare shelter, the planet drums, the floor is lava, the two shadows and the lighthouse have pretend players in their tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
 - Webb was going to look for the planet at Alpha Centauri A [again in August 2026](https://en.wikipedia.org/wiki/Alpha_Centauri_Ab). I found no result.
 - The pictures were found through their official pages. Nobody has looked at each one to see if it is clear enough for a photo card.
 - Some sources are news pages or preprints and not the final papers: SS 433 (a reprint of the observatory's own release), 55 Cancri in 2026, and Proxima c. Hawking's bet and the sunset-ring idea come from magazine and society pages.

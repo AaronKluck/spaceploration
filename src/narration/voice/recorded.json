@@ -6754,5 +6754,299 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ship-lighthouse-steps": {
+    "text": "Tap a white ring to go there. It is always dark behind a wall, so hide there!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-wait": {
+    "text": "You can stay where you are, too! Press Wait, and let the beam go by.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-cross": {
+    "text": "See the red cross? The beam would catch us there.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-caught": {
+    "text": "Whoosh! The beam blew us away! Back to the start.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-watch": {
+    "text": "That was a tricky one. Watch, this was a way! Then I have a new deck for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-two": {
+    "text": "Uh-oh, now there are two beams! So one comes around twice as often. Look where they go next!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-push": {
+    "text": "Ooh, the green wall is on wheels! Tap the arrow, and we push it. Then the shade moves, too!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-hint": {
+    "text": "I will help you a bit. The yellow ring shows a good step!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-again": {
+    "text": "All right, back to the start!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-cheer-1": {
+    "text": "Peekaboo, beam! Missed us!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-cheer-2": {
+    "text": "In the door! Quick as a shadow!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-cheer-3": {
+    "text": "Hee hee! It looked everywhere, and we were behind the wall!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-cheer-4": {
+    "text": "You waited for just the right moment, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-oops-1": {
+    "text": "Whoosh! There we go again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-oops-2": {
+    "text": "Wheee! Too bright! Back we go.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lighthouse-oops-3": {
+    "text": "Oopsie! It saw us!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-crab": {
+    "text": "Wow, we are inside a cloud! A star blew up here, and this is what is left. The little star in the middle is a pulsar. It really spins so fast that you couldn’t see it turn, so we show it much, much slower. Tap each thing!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-crab-all": {
+    "text": "You found out everything we showed you here! And all of it started with one star that blew up.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-left": {
+    "text": "A big star blew up, and this is the middle of it! It weighs about as much as our Sun, but it is only a few miles wide. That is as small as a city!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-spin": {
+    "text": "This pulsar spins thirty times every second! We show it very, very slowly here. The real one is much too fast for our eyes.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-lighthouse": {
+    "text": "Two beams shine out of the pulsar. Each time it spins, a beam sweeps over Earth. So from far away it seems to blink, just like a lighthouse!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-sugar": {
+    "text": "Everything in a pulsar is squeezed together very hard. A piece as small as a sugar cube would weigh as much as a mountain!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-gas": {
+    "text": "All this glowing gas used to be inside the star! When the star blew up, the gas flew out in every direction. Now it is a cloud called the Crab Nebula.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-day": {
+    "text": "People in China saw this star blow up almost a thousand years ago. It was so bright that they could see it even in the daytime, for almost a month!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-telescope": {
+    "text": "You can see this cloud from Earth! You only need a small telescope and a dark night. The best time to look is January.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-ripples": {
+    "text": "Scientists think that a wind blows out of the pulsar and crashes into the gas. That could make the bright ripples that you see here. They race away half as fast as light!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-tug": {
+    "text": "Scientists think that a planet could be here, because something seems to tug on the pulsar a little. It would be more than three times as heavy as Earth. But nobody has seen it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-first": {
+    "text": "Scientists think that there might be no planet here after all. But at another pulsar, people really did find some. Those were the very first planets ever found at another star!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-blanket": {
+    "text": "Scientists think that a planet at a pulsar could stay warm, if its air were a million times thicker than ours. Then the air would catch the dangerous light. But nobody has found air like that.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-diamond": {
+    "text": "Scientists think that a planet at another pulsar could be like one huge diamond! It is squeezed so hard that a lot of it should be crystal. But nobody has been there to look.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-way": {
+    "text": "Scientists think that spaceships could find their way with pulsars one day. Each one blinks in its own way, so you can tell which one it is. That is why somebody might like to stop here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-crab-paint": {
+    "text": "Nobody has ever seen this planet. So here is mine! It has a moon that sparkles. Tap it!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-blanket": {
+    "text": "This planet is wrapped in air like a big, fat blanket! The beam crashes into it and makes it warm. Way down at the bottom, it is as dark as the deepest sea.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-moon": {
+    "text": "And that moon is one gigantic diamond! When the light hits it, it throws rainbows all over the clouds.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-station": {
+    "text": "Look, there is something round behind the planet! It is an old station. Somebody built it a long, long time ago, and then they left.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-planets": {
+    "text": "That is my planet, captain! And now, off to the old station. Quick, before the beam comes around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-all": {
+    "text": "One flumbrella wants to go home to the other side! But the way goes right around the pulsar. Let’s help it across, from shade to shade!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "crab-compass": {
+    "text": "In 2017, people tried something new on the space station. They watched four blinking pulsars to find out where the station was. And it worked!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-crab-compass": {
+    "text": "This is their old compass! Every little light on it is a pulsar, and each one blinks in its own way. It still works! Look, this line goes all the way to your house!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "crab-fungus": {
+    "text": "Scientists think that some black molds on Earth might eat dangerous rays, like the ones in this beam! That could give them energy. In a lab, they even grew faster.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "crab-bears": {
+    "text": "Can an animal live out in space, with no air? That is very hard! But on Earth there are tiny animals called water bears. Some of them flew through open space for twelve days, and a lot of them lived!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-crab-crosser": {
+    "text": "Those are flumbrellas! They bring their own shade. When the beam comes, they fold up all around, and nobody is home. When it is gone, pop! Out they come!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-puzzle": {
+    "text": "See the bright beam? It turns one step every time we move. Get the flumbrella to the green door, and don’t let the beam catch it!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "lighthouse-crab-1": {
+    "text": "You looked at where the beam is, and at where it goes next. So you always knew when to hide!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "lighthouse-crab-2": {
+    "text": "A lighthouse works like that, too. The light is always on, but you only see it when it turns to you. Try it at home with a flashlight, and turn around slowly!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "lighthouse-crab-3": {
+    "text": "The real beams go around thirty times every second. Nobody could hop that fast!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-crab-gift": {
+    "text": "And this is for you, captain! Starlight from the fastest spinner of our whole trip. Careful, it makes the jar wobble!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-hello": {
+    "text": "Hello? Anybody home? No, they left long ago! But somebody small lives here now. Hold on tight when the beam comes by. Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-crab-fungus": {
+    "text": "These are beamcaps! Everybody else hides from the beam, but they love it. Here it comes. Open wide! Mmm, breakfast!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

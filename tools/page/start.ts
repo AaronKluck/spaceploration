@@ -40,6 +40,7 @@ const WAYS: Way[] = [
   { key: '.cancri', name: '55 Cancri', about: 'Right to the lava planet, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'cancri' },
   { key: '.kepler16', name: 'Kepler-16', about: 'The planet with two suns, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'kepler16' },
   { key: '.betelgeuse', name: 'Betelgeuse', about: 'New! The giant star, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'betelgeuse' },
+  { key: '.crab', name: 'The Crab pulsar', about: 'New! The spinning star in its glowing cloud, and the lighthouse puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'crab' },
 ]
 
 /** On a phone there is no other way to see what went wrong. */

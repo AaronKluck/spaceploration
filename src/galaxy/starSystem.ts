@@ -6,8 +6,9 @@ import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { paintedPlanet, type Painted } from './paintedPlanets'
+import { crabSky } from './crabSky'
 import { distanceFor, Pins, type Pin } from './pins'
-import { thingModel } from './star'
+import { thingModel, type Model } from './star'
 import { WarpShip } from './warpShip'
 import { Zap } from './zap'
 
@@ -23,7 +24,7 @@ interface Shown {
   thing: Thing
   /** Holds the real model, and the painted one once he has imagined it. */
   holder: Group
-  real: Object3D
+  real: Model
   painted?: Painted
   pin: Pin
   angle: number
@@ -53,6 +54,7 @@ export class StarSystem {
     private readonly stop: Stop,
     look: (thing: Thing) => void,
   ) {
+    if (stop.sky) this.scene.clear().add(crabSky(90))
     light(this.scene, 8)
     this.shown = stop.things.map((thing, i) => {
       const real = thingModel(thing.look)
@@ -128,6 +130,7 @@ export class StarSystem {
     const isTall = this.camera.aspect < 1
     this.placeThings(dt, isTall)
     this.flare = Math.max(0, this.flare - dt)
+    for (const { real } of this.shown) if (real.visible) real.update?.(dt)
     if (this.isPainted) for (const { painted } of this.shown) painted?.update(dt, Math.min(1, this.flare))
     if (this.zapper) this.zap.update(dt, ...this.gapOf(this.zapper))
     this.puffs.update(dt)

@@ -26,7 +26,7 @@ it('gives every fact its own name, and starts it with the name of its stop', () 
 
 it('lets the ship tell only silly and made-up things, and Heart never', () => {
   for (const { id, by } of everyLine()) expect(id.startsWith('ship-')).toBe(by === 'ship')
-  const invented = /shell walker|puffletop|glasshopper|dishlea|drumbler|boomsack|clapperling|chimeling|glimmer|pagoda|twistle|later-machine|watching post/i
+  const invented = /shell walker|puffletop|glasshopper|dishlea|drumbler|boomsack|clapperling|chimeling|glimmer|pagoda|twistle|later-machine|watching post|flumbrella|beamcap/i
   // She may ask about them, and say that they are made up.
   expect(everyLine().filter(({ by, text }) => !by && invented.test(text) && !/^Do shell walkers|made up/.test(text)).map(({ id }) => id)).toEqual([])
 })

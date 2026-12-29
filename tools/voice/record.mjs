@@ -39,6 +39,8 @@ const SOUNDS_LIKE = {
   Arrokoth: 'Arrow-coth',
   // It spells Shh out, letter by letter. Twice makes one long sound.
   Shh: 'Schh schh',
+  // Or it says it like more than one life.
+  lives: 'livz',
 }
 const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
 
@@ -49,6 +51,8 @@ const MISREAD = new RegExp(`\\b(${Object.keys(SOUNDS_LIKE).join('|')})\\b`, 'g')
  * the "dah" from 'tədˈɑːː' at speed 0.7. Recording that line again gives a shorter "dah".
  */
 const TA_DA = { wrong: 'tˈɑːdˈɑː', right: 'tədˈɑː' }
+/** "Mmm" came out as the names of the letters. */
+const MMM = { wrong: 'ˌɛmˌɛmˈɛm', right: 'ˈmmmm' }
 
 const work = mkdtempSync(join(tmpdir(), 'voices-'))
 const { everyLine } = await loadScript()
@@ -64,7 +68,7 @@ console.log(`${todo.length} of ${jobs.length} lines to record`)
 
 if (todo.length) {
   const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'fp32', device: 'cpu' })
-  fixTaDa(tts)
+  fixSounds(tts)
   for (const { line, entry } of todo) {
     await record(tts, line, entry)
     recorded[line.id] = entry
@@ -94,9 +98,9 @@ async function loadScript() {
 }
 
 /** Kokoro turns text into sounds, then the sounds into numbers. This steps in between the two. */
-function fixTaDa(tts) {
+function fixSounds(tts) {
   const toNumbers = tts.tokenizer
-  tts.tokenizer = (sounds, options) => toNumbers(sounds.replace(TA_DA.wrong, TA_DA.right), options)
+  tts.tokenizer = (sounds, options) => toNumbers(sounds.replace(TA_DA.wrong, TA_DA.right).replace(MMM.wrong, MMM.right), options)
 }
 
 /** Says the whole line at once: Kokoro sounds odd on very short pieces. (It cuts off after about 500 sounds.) */
