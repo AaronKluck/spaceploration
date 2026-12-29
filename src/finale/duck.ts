@@ -30,6 +30,10 @@ const DIAL = (): BufferGeometry[] => [new CircleGeometry(0.235, 40).rotateX(-0.1
 const GOLD = (): BufferGeometry[] => [new TorusGeometry(0.24, 0.035, 12, 48).rotateX(-0.12).translate(0, 0.13, 0.715)]
 const GLASS = (): BufferGeometry[] => [new CircleGeometry(0.06, 64).translate(0, 1.22, 0.445)]
 
+const SHINE = 0.6
+/** At this much of its light it is all red. With less, it only gets darker. */
+const ALL_RED = 0.13
+
 /** How far the picture is pulled apart. All parts of the duck share this. */
 interface Pull {
   long: { value: number }
@@ -43,8 +47,11 @@ interface Pull {
 export class Duck {
   readonly group = new Group()
   private readonly pull: Pull = { long: { value: 0 }, wave: { value: 0 } }
-  private readonly paints: { color: Color; emissive: Color; own: Color }[] = []
-  private readonly hands = [0.15, 0.09].map((long, i) => new Mesh(new CapsuleGeometry(0.018 + i * 0.007, long, 4, 10).translate(0, long / 2, 0), new MeshBasicMaterial({ color: '#2b1d57' })))
+  private readonly paints: { material: MeshPhysicalMaterial; own: Color }[] = []
+  private readonly ink = new MeshBasicMaterial()
+  /** How bright it is. The rest of its light does not get to us. */
+  private bright = 1
+  private readonly hands = [0.15, 0.09].map((long, i) => new Mesh(new CapsuleGeometry(0.018 + i * 0.007, long, 4, 10).translate(0, long / 2, 0), this.ink))
   private readonly face = new Group()
   private readonly lamp = new MeshBasicMaterial({ color: '#ff3b30', toneMapped: false })
 
@@ -58,6 +65,7 @@ export class Duck {
     this.face.rotation.x = -0.12
     this.face.add(...this.hands)
     this.stretch(0, 0)
+    this.light(1)
     const lamp = new Mesh(new SphereGeometry(0.03, 12, 8), this.lamp)
     lamp.position.set(0.1, 1.33, 0.3)
     lamp.visible = hasCamera
@@ -65,8 +73,8 @@ export class Duck {
   }
 
   private paint(color: string): MeshPhysicalMaterial {
-    const material = new MeshPhysicalMaterial({ color, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: color, emissiveIntensity: 0.3 })
-    this.paints.push({ color: material.color, emissive: material.emissive, own: material.color.clone() })
+    const material = new MeshPhysicalMaterial({ color, roughness: 0.32, clearcoat: SHINE, clearcoatRoughness: 0.25, emissive: color, emissiveIntensity: 0.3 })
+    this.paints.push({ material, own: material.color.clone() })
     // The feet are pulled harder than the head, so it gets longer from the bottom, and thinner.
     return edit(material, 'duck-noodle', {
       uniforms: { pulled: this.pull.long, wave: this.pull.wave },
@@ -82,14 +90,20 @@ export class Duck {
   clock(turns: number): void {
     this.hands[0].rotation.z = -turns * Math.PI * 2
     this.hands[1].rotation.z = (-turns * Math.PI * 2) / 12
-    this.lamp.color.setRGB(turns % 0.25 < 0.125 ? 1.4 : 0.15, 0.05, 0.05)
+    this.lamp.color.setRGB(turns % 0.25 < 0.125 ? 1.4 : 0.15, 0.05, 0.05).multiplyScalar(this.bright)
   }
 
-  /** Its light gets redder and darker. 1 is normal, and 0 is gone. */
+  /** Its light gets redder, and then darker until nothing is left. 1 is normal, and 0 is gone. */
   light(power: number): void {
-    for (const { color, emissive, own } of this.paints) {
-      color.setRGB(own.r * power ** 0.5, own.g * power ** 1.5, own.b * power ** 2.2)
-      emissive.copy(color)
+    const red = Math.max(ALL_RED, power)
+    this.bright = Math.min(1, power / ALL_RED) ** 0.6
+    this.ink.color.set('#2b1d57').multiplyScalar(this.bright)
+    for (const { material, own } of this.paints) {
+      material.color.setRGB(own.r * red ** 0.5, own.g * red ** 1.5, own.b * red ** 2.2).multiplyScalar(this.bright)
+      material.emissive.copy(material.color)
+      // What it mirrors gets darker too.
+      material.specularIntensity = this.bright
+      material.clearcoat = SHINE * this.bright
     }
   }
 

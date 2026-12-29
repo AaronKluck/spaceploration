@@ -84,7 +84,7 @@ export class DuckStage {
     group.lookAt(this.camera.position)
     if (out < 1) group.position.lerp(this.ship.group.getWorldPosition(this.spot), 1 - out)
     group.scale.setScalar(DUCK_SIZE * lerp(0.1, 1, out))
-    this.duck.light(clamp(light, 0.13, 1))
+    this.duck.light(light)
   }
 
   /** The bill of the duck that carries the camera, at the bottom of the picture. */

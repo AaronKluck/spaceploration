@@ -65,15 +65,15 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
       },
     },
     drop: {
-      long: 24.6,
-      lines: [[1, LINES.clocks], [12.4, LINES.still], [19.4, LINES.stuck], [22.9, LINES.camera]],
+      long: 25.8,
+      lines: [[1, LINES.clocks], [10.4, LINES.still], [15, LINES.dark], [20.8, LINES.where], [23.4, LINES.camera]],
       begin() {
         duckAt = DUCK_AT
         shipTime = duckTime = 0.1
         play('pop')
       },
       update(t, _, dt) {
-        duckAt = seenStep(duckAt, dt * 2.1 * smoothstep(t, 1, 2.5))
+        duckAt = seenStep(duckAt, dt * 1.6 * smoothstep(t, 1, 2.5))
         shipTime += dt * 0.4
         duckTime += dt * 0.4 * slowed(duckAt)
         stage.look(SHIP_AT, lerp(50, 38, smoothstep(t, 3, 12)), -3 * (1 - smoothstep(t, 0, 4)))
