@@ -4,6 +4,7 @@ import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
+import { starsAt } from '../minigames/puzzleStars'
 import { hush, quiet, say, speak, speakingTime, type Line } from '../narration/narrator'
 import { badge } from '../places/badge'
 import { Card } from '../places/card'
@@ -17,9 +18,9 @@ const CLOSED = 650
 
 /**
  * Another star, in two ways. First what is really there, told by Heart. Then the same planets, painted by the warp ship:
- * behind a curtain, with a pink edge. `isPainted` starts with the second one.
+ * behind a curtain, with a pink edge. `isPainted` starts with the second one, and `isBack` without a greeting.
  */
-export function stopScreen(id: StopId, isPainted = false): Screen {
+export function stopScreen(id: StopId, isPainted = false, isBack = false): Screen {
   const stop: Stop = stops[id]
   const { imagined } = stop
   const lines = imaginedLines(stop)
@@ -58,6 +59,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   const count = el('p', { class: 'progress' })
   const size = el('p', { class: 'not-real-size' }, 'Not the real sizes')
   const next = el('button', { class: 'big', onclick: () => go({ name: 'stars' }) }, 'Where next?')
+  const again = !!stop.finale && starsAt(id) > 0 && el('button', { class: 'big finale', onclick: () => go({ name: 'finale', id }) }, stop.finale.again)
   const visitButton = el('button', { class: 'big', onclick: visit }, imagined.visit)
   /** One button for both ways, always in the corner, so that he can flip back and forth without looking for it. */
   const flipper = el('button', { class: 'big flipper', onclick: flip })
@@ -69,7 +71,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     edge,
     el('button', { class: 'round top-left', label: 'Back to the stars', onclick: () => go({ name: 'stars' }) }, icon('back')),
     el('div', { class: 'heading' }, label, title, count, size),
-    el('div', { class: 'corner' }, next, visitButton, flipper),
+    el('div', { class: 'corner' }, again, next, visitButton, flipper),
     card.root,
   )
 
@@ -90,6 +92,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
     flipper.textContent = isPainted ? 'What we know' : 'Let’s imagine!'
     edge.hidden = visitButton.hidden = !isPainted
     next.hidden = size.hidden = isPainted
+    if (again) again.hidden = isPainted
     title.textContent = isPainted ? imagined.painted : stop.name
     label.replaceChildren(...(isPainted ? [badge('madeUp')] : []))
     mark()
@@ -202,7 +205,7 @@ export function stopScreen(id: StopId, isPainted = false): Screen {
   }
 
   show()
-  if (!isPainted)
+  if (!isPainted && !isBack)
     later(500, () => {
       if (at || flipping) return
       say(SHIP_LINES.there)

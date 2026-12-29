@@ -1,0 +1,232 @@
+.duck-fall > :is(.fall-clocks, .duck-cam, .fall-map, .fall-left) {
+  position: absolute;
+  display: none;
+  margin: 0;
+  pointer-events: none;
+}
+
+.duck-fall[data-part='drop'] .fall-clocks {
+  bottom: 28px;
+  left: 50%;
+  display: flex;
+  gap: 40px;
+  transform: translateX(-50%);
+}
+
+.fall-clock {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  margin: 0;
+  font-weight: 700;
+  font-size: 22px;
+  color: #fff;
+  text-shadow: 0 2px 8px #000;
+}
+
+.fall-clock span {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  background: #fff8e6;
+  border: 9px solid #e08a2c;
+  border-radius: 50%;
+}
+
+.fall-clock i {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 8px;
+  height: 34px;
+  margin-left: -4px;
+  background: #2b1d57;
+  border-radius: 4px;
+  transform-origin: 50% 100%;
+}
+
+.duck-fall[data-part='ride'] .duck-cam,
+.duck-fall[data-part='inside'] .duck-cam {
+  inset: 18px;
+  display: block;
+}
+
+.duck-cam p {
+  position: absolute;
+  right: 6px;
+  bottom: 152px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 22px;
+  color: #fff;
+  text-shadow: 0 2px 6px #000;
+}
+
+.duck-cam p::before {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 9px;
+  background: #ff3b30;
+  border-radius: 50%;
+  content: '';
+  animation: duck-cam-on 1.2s infinite steps(2);
+}
+
+@keyframes duck-cam-on {
+  to {
+    opacity: 0;
+  }
+}
+
+.duck-cam i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  border: solid #ffffffd9;
+  border-width: 5px 0 0 5px;
+}
+
+/* A white flash as we go into the camera. */
+.duck-fall[data-part='ride']::after {
+  position: absolute;
+  inset: 0;
+  background: #dff3ff;
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+  animation: into-camera 0.9s ease-out;
+}
+
+@keyframes into-camera {
+  from {
+    opacity: 1;
+  }
+}
+
+/* The back button is there. */
+.duck-cam i:first-of-type {
+  display: none;
+}
+
+.duck-cam i:nth-of-type(2) {
+  right: 0;
+  left: auto;
+  rotate: 90deg;
+}
+
+.duck-cam i:nth-of-type(3) {
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  rotate: 180deg;
+}
+
+.duck-cam i:nth-of-type(4) {
+  top: auto;
+  bottom: 0;
+  rotate: 270deg;
+}
+
+/* A dark ball, and a yellow dot that falls onto it. One step is how big the ball looks. */
+.duck-fall:is([data-part='ride'], [data-part='inside'], [data-part='why'], [data-part='noodle']) .fall-map {
+  --one: 26px;
+  right: 46px;
+  bottom: 46px;
+  display: block;
+  width: calc(var(--one) * 2);
+  height: calc(var(--one) * 2);
+}
+
+.fall-map span {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  border: 3px solid #ff9a3d;
+  border-radius: 50%;
+}
+
+.fall-map i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  background: #ffc81a;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  transform: translateY(calc(var(--far) * var(--one) * -1));
+}
+
+.duck-fall:is([data-part='inside'], [data-part='why'], [data-part='noodle']) .fall-left {
+  bottom: 40px;
+  left: 46px;
+  display: block;
+  font-weight: 700;
+  font-size: 22px;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px #000;
+}
+
+.fall-left b {
+  display: block;
+  font-size: 58px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.fall-left small {
+  display: block;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.duck-fall .let-go {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.duck-fall .fall-end {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  width: min(420px, calc(100vw - 40px));
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-height: 480px) {
+  .fall-clock span {
+    width: 72px;
+    height: 72px;
+    border-width: 7px;
+  }
+
+  .fall-clock i {
+    height: 22px;
+  }
+
+  .duck-fall[data-part='drop'] .fall-clocks {
+    bottom: 12px;
+    left: 24px;
+    transform: none;
+  }
+
+  .fall-left b {
+    font-size: 40px;
+  }
+
+  .duck-fall:is([data-part='inside'], [data-part='why'], [data-part='noodle']) .fall-left {
+    bottom: 20px;
+  }
+}

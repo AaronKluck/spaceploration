@@ -60,7 +60,7 @@ const day = (): Texture =>
   )
 
 /** Deep space with faint colorful gas. */
-const space = (): Texture =>
+export const space = (): Texture =>
   once('sky-space', () =>
     bakeBall(
       `

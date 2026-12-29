@@ -7043,6 +7043,318 @@
     "speed": 1.1,
     "pitch": 0.88
   },
+  "ship-echo-two": {
+    "text": "Whoa, there are two of you! The golden one is your echo. It does everything you do, but four steps later!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-plate": {
+    "text": "Click! As long as somebody stands on that button, its gate is open.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-closed": {
+    "text": "That gate is closed. Somebody has to stand on the button with the same shape!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-opened": {
+    "text": "Ha! Your echo stepped on the button, and opened the gate for you! Go, go, go!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-wait": {
+    "text": "You are faster than your echo! Tap Wait, and let it catch up.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-shapes": {
+    "text": "Two gates and two buttons! Look at the shapes, to see which ones belong together.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-dark": {
+    "text": "Uh-oh, your lamp is empty! I will beam you back, and we try again.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-again": {
+    "text": "All right, back to the start!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-watch": {
+    "text": "That was a tricky one. Watch, this is a way! Then I have a new one for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-hint": {
+    "text": "I will help you a bit. The yellow ring shows a good step!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-1": {
+    "text": "You and you make a great team!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-2": {
+    "text": "High five! And high five again, a bit later!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-3": {
+    "text": "Hee hee! You held the gate open for yourself!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-4": {
+    "text": "Wow, captain! And wow, other captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-5": {
+    "text": "Click, whoosh, and through! Twice!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-cheer-6": {
+    "text": "I can’t tell which one of you is smarter!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-oops-1": {
+    "text": "Oopsie, all dark again! Beam up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-oops-2": {
+    "text": "Too many steps! Beam up, both of you!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-oops-3": {
+    "text": "Lights out! Once more!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-both": {
+    "text": "Look, two buttons for one gate! Somebody has to stand on each of them at the same time.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-three": {
+    "text": "Light can go around a black hole twice! So now you have two echoes, and the second one is even later.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-sagittariusA": {
+    "text": "We made it! This is Sagittarius A*, the giant black hole in the middle of our galaxy! Everything here is real, but not the real sizes. Tap each thing to find out what people know!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-sagittariusA-all": {
+    "text": "You found out everything we showed you here! All of that is real. You know more about black holes now than most grown-ups!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-race": {
+    "text": "This star is called S2. It races around the black hole once in sixteen years. When it comes close, it is so fast that it could fly around the whole Earth in six seconds!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-tracks": {
+    "text": "For many years, people watched stars like this one. All of them fly around something very heavy that nobody could see. What could that be? A black hole!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-planet": {
+    "text": "Scientists think that there could be planets near the black hole, too. Nobody has found one yet. But they did find two baby stars there, dancing around each other!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-heavy": {
+    "text": "This is a giant black hole. It weighs as much as four million Suns! It sits right in the middle of our galaxy.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-dark": {
+    "text": "A black hole is a lot of stuff, squeezed into a very small place. It pulls so hard that not even light can get out again. That is why the ball in the middle is black!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-pull": {
+    "text": "A black hole does not suck everything in! Only what comes very, very close can fall in. Farther away, stars just fly around it, as Earth flies around our Sun.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-picture": {
+    "text": "From Earth, this black hole looks as tiny as a doughnut on the Moon! So people pointed eight telescopes all over the world at it, together. And they got a real picture!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-flash": {
+    "text": "The hot gas around it flickers all the time. And five or six times a day, there is a really big flash!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-sun": {
+    "text": "Scientists think that the glowing gas around a very calm black hole could warm a planet, a bit like a sun. But everything would have to be just right, so there may be no planet like that.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-trash": {
+    "text": "Scientists think that very clever builders could get energy from a black hole that spins. They drop something in, one half falls down, and the other half comes back faster. But nobody can do that yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "sagittariusA-sleep": {
+    "text": "Scientists think that very old, clever beings might sleep until space is much colder, because their machines would work better then. Maybe that is why we have never met anybody!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-sagittariusA-paint": {
+    "text": "Look what I found, captain! A whole station, right beside the black hole! Somebody very clever built that. Tap it!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-sagittariusA-sun": {
+    "text": "There is no sun here! So whoever built this uses the glowing ring. Warm feet, all day long, and it never gets dark!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-sagittariusA-trash": {
+    "text": "Watch this! They throw their trash at the black hole, whoosh! And the black hole gives them a big push of energy for it. That is how all the lamps shine!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-sagittariusA-sleep": {
+    "text": "Do you know why nobody is home? They all went to bed, far away from here! And they set the alarm clock for a billion billion years. Good night!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-sagittariusA-planets": {
+    "text": "I rang the bell three times, and nobody came. Let’s tiptoe in, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-sagittariusA-hello": {
+    "text": "Hello? Hello? Nobody home! But look at that view, captain! And don’t worry, the black hole can’t get us here. Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-sagittariusA-all": {
+    "text": "See the walkways out there, with the crystal at the end? The gates only open if somebody helps you. Good thing you have an echo!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sagittariusA-slow": {
+    "text": "Close to a black hole, time really runs slower! If you flew close to one and back in six hours, you would come home thirty-six minutes younger than your friends.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-sagittariusA-clock": {
+    "text": "They had two clocks! One is up here. The other one hangs on a long, long rope, close to the black hole. Down it goes, and look how slowly it ticks! Now it is late, forever!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sagittariusA-around": {
+    "text": "Light can fly around a black hole, sometimes more than once, before it gets away. That makes the thin, bright ring around the dark ball!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-sagittariusA-lamp": {
+    "text": "Say cheese! The lamp flashes, and your light runs once around the black hole. And a bit later, there you are again, all in gold! That is your echo, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "sagittariusA-orbit": {
+    "text": "From far away, a black hole pulls just like a star that is as heavy. So you could fly around it, round and round, and nothing bad would happen!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-sagittariusA-glove": {
+    "text": "A glove with seven fingers! Who had a hand like that? They played catch with the black hole! You throw the ball, it flies all the way around, and... catch!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-sagittariusA-puzzle": {
+    "text": "See the shiny crystal? Walk to it, captain! Tap the tile next to you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "echo-sagittariusA-1": {
+    "text": "You and your echo helped each other, and every gate opened!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "echo-sagittariusA-2": {
+    "text": "Light can take different ways around a black hole. So the same flash could come to us two times, the second one a bit later. Nobody has caught an echo like that yet, but people are looking!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "echo-sagittariusA-3": {
+    "text": "And from the middle of our galaxy, light takes twenty-seven thousand years to get home. You came a very, very long way!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-sagittariusA-gift": {
+    "text": "And this is for you, captain! Light that ran all the way around a black hole, in one jar. Careful, it still wants to run in circles!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
   "fold-closer": {
     "text": "When nothing is green, bring the stars closer together! Then look for green again.",
     "voice": "af_heart",
@@ -7054,6 +7366,132 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ship-duck-sagittariusA-invite": {
+    "text": "Wait, captain! I have one more surprise for you! Tap the big button!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-duck-sagittariusA-close": {
+    "text": "Hold on tight, captain! We are flying really close to the black hole!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-duck-sagittariusA-meet": {
+    "text": "That is close enough! This is my bravest duck. It has a clock and a camera. Let it go!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-clocks": {
+    "text": "Look at both clocks! Close to a black hole, time runs slower. So we see the duck get slower and slower, and redder and redder.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-still": {
+    "text": "Now it almost stands still! From out here, we never see it fall in.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-dark": {
+    "text": "And it gets darker and darker, because less and less of its light gets out to us.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-where": {
+    "text": "Oh no! Where is my duck?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-camera": {
+    "text": "Still falling! For the duck, everything goes on. Let’s look through its camera!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-math": {
+    "text": "No picture can ever get out of a black hole. But scientists worked out with math what the duck would see.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-arcs": {
+    "text": "The black hole bends the light of all the stars around it. So they turn into long, bright arcs!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-edge": {
+    "text": "Here comes the edge! Three, two, one...",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-inside": {
+    "text": "That was the edge! There was no bump at all. But now the duck can never come back.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-back": {
+    "text": "Look back! You can still see the stars outside.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-stop": {
+    "text": "Stop the clock! Something strange is about to happen!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-closer": {
+    "text": "The closer you get to something big, the harder it pulls on you.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-earth": {
+    "text": "Your feet are closer to Earth than your head. So Earth pulls them a tiny bit harder! But it is so tiny that you never feel it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-steep": {
+    "text": "But near the middle of a black hole, gravity gets stronger super fast. From head to feet, it is a giant difference!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-noodle": {
+    "text": "So its feet get pulled much harder than its head! And the duck gets longer, and longer, and longer!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-spaghetti": {
+    "text": "Duck spaghetti!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-middle": {
+    "text": "And what is in the middle? Nobody knows yet. Maybe you will find out one day!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-box": {
+    "text": "Don’t worry about the duck, captain. I have a whole box of them!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   },
   "ship-lava-lonely": {
     "text": "Here is a trick! Hop to the lonely stones first, with only a few stones around them. Later, we can’t get there!",

@@ -85,7 +85,7 @@ export function stationWorld(): World {
     update(dt) {
       time += dt
       if (hurry && pulsar.facing() > 0.75) hurry = false
-      pulsar.update!(hurry ? dt * 3 : dt)
+      pulsar.update!(hurry ? dt * 3 : dt, 0)
       const here = pulsar.facing()
       beam.intensity = 0.7 + here * (calm.matches ? 1 : 2.6)
       deckLight.value = here

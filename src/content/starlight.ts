@@ -18,6 +18,7 @@ const GLOW: Record<StopId, [string, string]> = {
   kepler16: ['#e0486a', '#ffd06a'],
   betelgeuse: ['#d8260c', '#ff9a4a'],
   crab: ['#3f7fff', '#e6f4ff'],
+  sagittariusA: ['#f0761a', '#fff0a8'],
 }
 
 /** A picture of the jar, for an `img`. */

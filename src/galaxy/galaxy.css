@@ -217,6 +217,11 @@
   .stop .heading {
     bottom: 116px;
   }
+
+  /* The buttons need two rows. */
+  .stop:has(.finale:not([hidden])) .heading {
+    bottom: 194px;
+  }
 }
 
 @media (max-height: 480px) {
@@ -322,6 +327,25 @@
   box-shadow: 0 5px 0 #4f9c6c;
 }
 
+/* On a tablet held upright, the card goes below the things it is about. */
+@media (min-width: 601px) and (max-aspect-ratio: 1/1) {
+  .imagined .card {
+    top: auto;
+    right: 0;
+    bottom: 40px;
+    left: 0;
+    width: min(560px, calc(100vw - 2 * var(--edge)));
+    margin-inline: auto;
+  }
+}
+
+/* On a phone, the real part makes room for what happens now. He has heard it already. */
+@media (max-width: 600px), (max-height: 480px) {
+  .imagined .card:has(.made-up) > p {
+    display: none;
+  }
+}
+
 .imagined .corner .big {
   display: grid;
   place-content: center;
@@ -343,7 +367,17 @@
     gap: 10px;
   }
 
-  .stop .corner .big:not(:only-child) {
+  /* A third button gets a row of its own above them. */
+  .stop .corner:has(.finale) {
+    flex-wrap: wrap;
+  }
+
+  .stop .corner .finale {
+    flex: 0 0 100%;
+    max-width: none;
+  }
+
+  .stop .corner .big:not(:only-child, .finale) {
     flex: 1;
     min-width: 0;
     max-width: 50%;
@@ -369,12 +403,35 @@
   .stop .heading {
     bottom: 124px;
   }
+
+  .stop:has(.finale:not([hidden])) .heading {
+    bottom: 220px;
+  }
+}
+
+/* A long name doesn't fit beside two buttons there either. */
+@media (min-width: 601px) and (max-width: 1400px) and (min-height: 481px) {
+  .imagined:has(.corner .big:not([hidden]) ~ .big:not([hidden])) .heading {
+    bottom: 124px;
+  }
+}
+
+/* Neither does any name beside three. */
+@media (min-width: 901px) and (max-width: 1400px) and (min-height: 481px) {
+  .stop:has(.finale:not([hidden]) ~ .flipper:not([hidden])) .heading {
+    bottom: 124px;
+  }
 }
 
 /* The name and two buttons share one row. */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .stop .corner {
     gap: 10px;
+  }
+
+  /* A third button goes above the other two, or it would cover the name. */
+  .stop .corner:has(.finale) {
+    max-width: 380px;
   }
 
   .stop .corner .big {

@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse and the Crab pulsar are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16, Betelgeuse, the Crab pulsar and Sagittarius A* are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -165,7 +165,7 @@ Failed launches never destroy a design. He gets it back immediately.
 Every fact in a photo mission has a real picture, and so do other facts where one fits, such as the first people on the Moon. It pops up with its card as if his own picture just developed. It shows again whenever he opens that fact, and a tap fills the screen with it. The first time, a voice says that it is a real photo.
 
 - A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 10 MB, so still only add a photo that shows something. Each one only loads when it is shown.
-- Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. From ESO, only [potw1726a](https://www.eso.org/public/images/potw1726a/), [eso2003c](https://www.eso.org/public/images/eso2003c/) and [eso2611b](https://www.eso.org/public/images/eso2611b/), all for Betelgeuse: ask the user before taking any other. Open and look at each one: it must clearly show what the fact talks about.
+- Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. From ESO, only [potw1726a](https://www.eso.org/public/images/potw1726a/), [eso2003c](https://www.eso.org/public/images/eso2003c/) and [eso2611b](https://www.eso.org/public/images/eso2611b/) for Betelgeuse, and [eso2208-eht-mwa](https://www.eso.org/public/images/eso2208-eht-mwa/), the picture of the black hole Sagittarius A*: ask the user before taking any other. Open and look at each one: it must clearly show what the fact talks about.
 - `real` says what it is, and the label comes from it: a photo, many photos joined, radar, radio, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
 - `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`, and then the credit also says that we changed the picture to fit. ESO's [terms](https://www.eso.org/public/outreach/copyright/) ask for that, and for its credit line word for word.
 - Made-up things never have a photo, and a test checks that. Neither does anything imagined at another star: see `GALAXY.md`.
@@ -180,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava, the two shadows, the star furnace and the lighthouse have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava, the two shadows, the star furnace, the lighthouse and the echo helpers have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -287,6 +287,7 @@ For every star:
 | Two shadows | Kepler-16 | It has two suns, so everything there would have two shadows |
 | Star furnace | Betelgeuse | Big stars squeeze light stuff into heavier stuff, until there is iron in the middle and they explode |
 | The lighthouse | Crab pulsar | Its beams sweep around like the light of a lighthouse, and behind something you are safe |
+| Echo helpers | Sagittarius A* | Light can fly around a black hole before it gets away, so the same light could come twice |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -672,6 +673,24 @@ For one star he sees where he would get stuck, so the first row is the one that 
 | Goes anywhere, but never where the light is or comes next | 6% | under 0.1% | under 0.1% |
 | Taps anywhere | under 0.1% | 0% | 0% |
 | Runs straight to the door | 0% | 0% | 0% |
+
+**Echo helpers** (`kind: 'echo'` in the stop's file, `src/minigames/echo.ts`): he walks over the tiles of a station to a crystal. A golden echo of him does the same, always a few steps behind. A gate is only open while somebody stands on the button that belongs to it. So he steps on a button, walks on, and is at the gate when his echo gets to the button.
+
+- He taps the tile next to him. White rings show where he can go, and yellow dots where his echo goes next. "Wait" also counts as a step. Tapping himself does nothing.
+- **He can't just try things:** his lamp has light for a fixed number of steps. When it is empty, he is beamed back to the start. After three times he sees a way that works, and gets a new station. With two or three stars he also loses the last one he finished. "Retry" costs a try too.
+- **One star, three stations:** one gate, then two. On the first one the gate opens by itself if he keeps walking. On the third one that never happens, so he has to notice his echo (`byItself` in `echoLevels.ts`). A number over a gate says in how many steps it opens, and after he loses, a yellow ring shows a good step.
+- **Two stars, five stations:** two kinds of buttons and gates, with a different color and shape. Later, gates that need him and his echo at the same time.
+- **Three stars, seven stations:** less light to spare, echoes that are farther behind, and stations with two echoes. All of them have two colors of gates. He goes back one when he loses, and that station should not be a lot easier.
+- **A button is never beside a gate that it opens alone.** He could step straight through, without his echo.
+- **Stations are picked ahead of time,** because good hard ones take long to find: 24 for every place, and each can also be mirrored (`echoStations.ts`). `npm run echo-stations` picks new ones after a change to `echoLevels.ts`. A test checks every one of them.
+
+`echo.test.ts` plays them. The numbers are exact, not tried out: how likely each player is to finish a whole run without using up three tries on any station.
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Steps anywhere | 0.001% | under 0.001% | 0% |
+| Hurries to the crystal, and doesn't think about his echo | 0% | 0% | 0% |
+| Only thinks about the next gate | 100% | 0% | 0% |
 
 ### Two maps
 
