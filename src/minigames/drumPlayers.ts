@@ -37,6 +37,9 @@ export const fitter = steps(openings)
 /** Starts with the planet that has the fewest places left. */
 export const careful = steps(fewest)
 
+/** The trick that the ship tells him: starts with the planet that has the most dots, and leaves out the ones that fit nowhere. */
+export const mostDots = steps((song, state) => openings(song, state).slice(0, 1))
+
 /** Knows every way that goes with what it sees, and there is only one. */
 export const thinker: Player = (song) => ways(song)[0]
 

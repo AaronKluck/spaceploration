@@ -7498,5 +7498,11 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-drums-dots": {
+    "text": "Here is a trick! Start with the planet that has the most dots. It fits in the fewest places!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

@@ -4,7 +4,7 @@ import { SONGS } from '../content/trappist1'
 import { dice } from './dice'
 import { beatsOf, darkness, drumsAt, drumsIn, DRUMS, EVERY, firstFor, fits, isWon, placed, wrongBeats } from './drumBoard'
 import { deal, openingOf, ways, type Song } from './drumDeal'
-import { careful, fitter, guesser, thinker, wins, type Player } from './drumPlayers'
+import { careful, fitter, guesser, mostDots, thinker, wins, type Player } from './drumPlayers'
 
 const TRIES = 3
 const ALL = SONGS.flatMap((songs, star) => songs.map((rules, i) => ({ star: star + 1, number: i + 1, rules })))
@@ -56,8 +56,17 @@ describe('more stars', () => {
   it('are never won by guessing', () => expect(Math.max(run(2, guesser), run(3, guesser))).toBeLessThan(0.001))
 
   it('are seldom won without thinking ahead', () => {
-    expect(run(2, fitter)).toBeLessThan(0.2)
+    expect(run(2, fitter)).toBeLessThan(0.45)
     expect(run(3, careful)).toBeLessThan(0.05)
+  })
+
+  it('let someone win a song with two stars now and then who turns any planet until it fits', () => {
+    for (const rules of SONGS[1]) expect(winRate(rules, fitter, 1)).toBeGreaterThan(0.2)
+  })
+
+  it('let someone who starts with the most dots win two stars, but not three', () => {
+    for (const rules of SONGS[1]) expect(winRate(rules, mostDots)).toBeGreaterThan(0.65)
+    expect(run(3, mostDots)).toBeLessThan(0.05)
   })
 
   it('let someone who looks one step ahead win two stars', () => {

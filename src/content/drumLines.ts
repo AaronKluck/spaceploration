@@ -16,6 +16,7 @@ export const DRUM_LINES = {
   spot: ship('spot', 'Careful! One circle is a trick. It is only a dark spot on the star. So one circle stays empty!'),
   full: ship('full', 'The wheel is full! Take a planet off first.'),
   wrong: ship('wrong', 'Bonk! Every circle needs a planet, and no circle means no planet. Turn one, and play it again!'),
+  dots: ship('dots', 'Here is a trick! Start with the planet that has the most dots. It fits in the fewest places!'),
   answer: ship('answer', 'Oopsie! Listen, this is how it goes!'),
   help: ship('help', 'Here is a new song, and I put one planet on for you!'),
 } satisfies Record<string, Line>
