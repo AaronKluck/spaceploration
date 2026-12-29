@@ -217,6 +217,11 @@
   .stop .heading {
     bottom: 116px;
   }
+
+  /* The buttons need two rows. */
+  .stop:has(.finale:not([hidden])) .heading {
+    bottom: 194px;
+  }
 }
 
 @media (max-height: 480px) {
@@ -374,7 +379,17 @@
     gap: 10px;
   }
 
-  .stop .corner .big:not(:only-child) {
+  /* A third button gets a row of its own above them. */
+  .stop .corner:has(.finale) {
+    flex-wrap: wrap;
+  }
+
+  .stop .corner .finale {
+    flex: 0 0 100%;
+    max-width: none;
+  }
+
+  .stop .corner .big:not(:only-child, .finale) {
     flex: 1;
     min-width: 0;
     max-width: 50%;
@@ -400,12 +415,21 @@
   .stop .heading {
     bottom: 124px;
   }
+
+  .stop:has(.finale:not([hidden])) .heading {
+    bottom: 220px;
+  }
 }
 
 /* The name and two buttons share one row. */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .stop .corner {
     gap: 10px;
+  }
+
+  /* A third button goes above the other two, or it would cover the name. */
+  .stop .corner:has(.finale) {
+    max-width: 380px;
   }
 
   .stop .corner .big {

@@ -23,6 +23,8 @@ interface Way {
   isThere?: boolean
   /** Starts with a warp to this star. */
   to?: StopId
+  /** He has won the jar there already. */
+  hasJar?: boolean
 }
 
 /** He has found where the lines cross, so his dish hears the ruins. */
@@ -40,6 +42,7 @@ const WAYS: Way[] = [
   { key: '.cancri', name: '55 Cancri', about: 'Right to the lava planet, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'cancri' },
   { key: '.kepler16', name: 'Kepler-16', about: 'The planet with two suns, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'kepler16' },
   { key: '.sagittarius', name: 'Sagittarius A*', about: 'New! The giant black hole, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'sagittariusA' },
+  { key: '.duck', name: 'The duck and the black hole', about: 'New! The same place, with the jar won. Tap “Drop the duck!”', pieces: MOONS.length, told: HEARD, isThere: true, to: 'sagittariusA', hasJar: true },
 ]
 
 /** On a phone there is no other way to see what went wrong. */
@@ -62,7 +65,7 @@ function ahead({ pieces, told = [], isThere }: Way) {
 }
 
 function start(way: Way): void {
-  const { key, pieces, isThere, to } = way
+  const { key, pieces, isThere, to, hasJar } = way
   const name = `spaceploration.v1${key}`
   ;(globalThis as { saveKey?: string }).saveKey = name
   let text: string | null = null
@@ -73,6 +76,7 @@ function start(way: Way): void {
   }
   Object.assign(save, text || !pieces ? parseProgress(text) : ahead(way))
   if (to) for (const prize of [WARP_DRIVE, ...((stops[to] as Stop).requires ?? [])]) remember(save.earned, prize)
+  if (to && hasJar) remember(save.earned, stops[to].imagined.puzzle.reward)
   store()
   menu.remove()
   if (!to) return go(isThere ? { name: 'place', id: 'ruins' } : { name: 'title' })

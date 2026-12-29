@@ -1,11 +1,12 @@
 import { thumbnail } from '../builder/thumbnails'
+import { DUCK_LINES } from '../content/duckLines'
 import { PUZZLE_STAR_LINES, STAR_MAP_LINES } from '../content/lines'
 import type { Prize } from '../content/place'
 import { places, type PlaceId } from '../content/places'
 import { imaginedLines } from '../content/galaxyLines'
 import { puzzleLines } from '../content/script'
 import { jarPicture } from '../content/starlight'
-import { stops } from '../content/stops'
+import { stops, type Stop, type StopId } from '../content/stops'
 import { el } from '../core/dom'
 import { later } from '../core/engine'
 import { go } from '../core/router'
@@ -15,6 +16,9 @@ import { remember, save } from '../save/save'
 import { ENOUGH, hidesPiece, MOONS, piecesFound, piecesWanted } from '../travel/pieces'
 import { isStop, mostStarsAt, starsAfter, starsAt, winStarsAt, type PuzzleId } from './puzzleStars'
 import { starButton, starRow } from './starPicker'
+
+/** What he has seen, once he has watched the finale. */
+export const FINALE_SEEN = 'finale'
 
 /** Where the puzzle is: a place near our Sun, or a stop at another star. */
 type Where = { id: PuzzleId }
@@ -49,9 +53,14 @@ function showStars(ui: HTMLElement, place: Where, title: string, isMore: boolean
   say(line)
 }
 
+/** What waits for him after this prize, until he has watched it. */
+const surpriseAt = ({ id }: Where): string | undefined => (isStop(id) && !save.told.includes(FINALE_SEEN) ? (stops[id] as Stop).finale?.surprise : undefined)
+
 const hasMore = ({ id }: Where): boolean => starsAt(id) < mostStarsAt(id)
 
 function nextButtons(place: Where, stars: number): HTMLElement[] {
+  const surprise = surpriseAt(place)
+  if (surprise) return [el('button', { class: 'big go', onclick: () => go({ name: 'finale', id: place.id as StopId }) }, surprise)]
   const next = starsAfter(place.id, stars)
   const leave = el('button', { class: 'big go', onclick: () => go(isStop(place.id) ? { name: 'imagined', id: place.id } : { name: 'place', id: place.id }) }, 'Keep exploring!')
   if (!next) return [leave]
@@ -87,7 +96,7 @@ function pieceLine(found: number): Line {
 /** Each line lights up while it is read out. */
 function tell(place: Where, lines: HTMLElement[], i: number): void {
   if (!lines[0]?.isConnected) return
-  if (i >= lines.length) return void (hasMore(place) && say(PUZZLE_STAR_LINES.first))
+  if (i >= lines.length) return void (surpriseAt(place) ? say(DUCK_LINES.invite) : hasMore(place) && say(PUZZLE_STAR_LINES.first))
   const step = told(place)[i]
   lines[i].classList.add('on')
   say(step)

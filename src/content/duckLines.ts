@@ -1,7 +1,7 @@
 import type { Line } from '../narration/narrator'
 
-const heart = (id: string, text: string): Line => ({ id: `duck-${id}`, text })
-const ship = (id: string, text: string): Line => ({ id: `ship-duck-${id}`, text, by: 'ship' })
+const heart = (id: string, text: string): Line => ({ id: `duck-sagittariusA-${id}`, text })
+const ship = (id: string, text: string): Line => ({ id: `ship-duck-sagittariusA-${id}`, text, by: 'ship' })
 
 /**
  * What is said while the duck falls. Heart only says what is known:
@@ -10,6 +10,7 @@ const ship = (id: string, text: string): Line => ({ id: `ship-duck-${id}`, text,
  * https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/
  */
 export const DUCK_LINES = {
+  invite: ship('invite', 'Wait, captain! I have one more surprise for you! Tap the big button!'),
   close: ship('close', 'Hold on tight, captain! We are flying really close to the black hole!'),
   duck: ship('meet', 'That is close enough! This is my bravest duck. It has a clock and a camera. Let it go!'),
   clocks: heart('clocks', 'Look at both clocks! Close to a black hole, time runs slower. So we see the duck get slower and slower, and redder and redder.'),

@@ -5,6 +5,7 @@ import { WarpShip } from '../galaxy/warpShip'
 import { reflections } from '../world/sky'
 import { CloseHole } from './closeHole'
 import { Duck } from './duck'
+import { SWAY } from './duckCues'
 import { PullPicture } from './pullPicture'
 
 const { clamp, degToRad, lerp, radToDeg } = MathUtils
@@ -105,7 +106,7 @@ export class DuckStage {
     this.noodle.stretch(long, t * 2.6)
     group.scale.setScalar(0.92 * small)
     group.position.set(0, 1.15 * (1 - small) - 5 * gone, BESIDE_US)
-    group.rotation.y = -0.5 + Math.sin(t * 0.8) * 0.25
+    group.rotation.y = -0.5 + Math.sin(t * SWAY) * 0.25
   }
 
   /** Call this when everything is in its place. */

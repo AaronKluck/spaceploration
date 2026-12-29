@@ -2,21 +2,14 @@ import { MathUtils } from 'three'
 import { el, icon } from '../core/dom'
 import { calm, type Screen } from '../core/engine'
 import { play, rumble } from '../core/sound'
-import { hush, quiet, say, speakingTime, type Line } from '../narration/narrator'
-import { DUCK_LINES as LINES } from './duckLines'
+import { hush, quiet, say, speakingTime } from '../narration/narrator'
+import { BESIDE, CUES, PARTS, SLOW, type Part } from './duckCues'
 import { DuckPanel } from './duckPanel'
 import { DuckStage } from './duckStage'
 import { insideAt, LAST_SECONDS, ownFall, seenClock, seenStep } from './falling'
 
-/** The ship flies close, the duck falls as the ship sees it, back again and into its camera, its own way down, inside, why it gets pulled, and pulled long. */
-const PARTS = ['close', 'drop', 'rewind', 'ride', 'inside', 'why', 'noodle', 'end'] as const
-export type Part = (typeof PARTS)[number]
-
-interface Story {
-  /** In seconds. The next part comes by itself, unless it waits for him. */
-  long: number
-  /** What is said, and when. */
-  lines: [at: number, line: Line][]
+/** What happens in one part. When, and what is said, is in the cues. */
+interface Scenery {
   begin?(): void
   /** `t` is in seconds, and `part` goes from 0 to 1. */
   update(t: number, part: number, dt: number): void
@@ -24,8 +17,6 @@ interface Story {
 
 /** Where the ship stops, where the duck starts, and where its own film starts. */
 const [SHIP_AT, DUCK_AT, FILM_FROM] = [6.2, 4.7, 7]
-/** How much slower than real everything inside is, and how many of the last seconds we see from beside the duck. */
-const [SLOW, BESIDE] = [0.5, 6.4]
 /** We look this many degrees lower to see the hole below the duck. */
 const LOWER = 26
 /** How long the arrows are near the middle. */
@@ -37,10 +28,10 @@ const { clamp, lerp, smoothstep } = MathUtils
 const slowed = (r: number): number => Math.min(1, seenClock(r) / seenClock(DUCK_AT))
 
 /** A rubber duck falls into the black hole. First as the ship sees it, and then as the duck does. */
-export function duckFall(done: () => void, first: Part = 'close'): Screen {
+export function duckFall(done: () => void): Screen {
   const stage = new DuckStage()
   const panel = new DuckPanel(() => begin('drop'), el('button', { class: 'round top-left', label: 'Back', onclick: done }, icon('back')))
-  let name: Part = first
+  let name: Part = 'close'
   let time = 0
   let nextLine = 0
   let duckAt = DUCK_AT
@@ -55,10 +46,8 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
     return r
   }
 
-  const story: Record<Part, Story> = {
+  const story: Record<Part, Scenery> = {
     close: {
-      long: Infinity,
-      lines: [[0.8, LINES.close], [8, LINES.duck]],
       update(t) {
         const way = smoothstep(t, 0, 9)
         const sway = calm.matches ? 0 : Math.sin(t * 0.7) * 0.05 * way
@@ -69,8 +58,6 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
       },
     },
     drop: {
-      long: 25.8,
-      lines: [[1, LINES.clocks], [10.4, LINES.still], [15, LINES.dark], [20.8, LINES.where], [23.4, LINES.camera]],
       begin() {
         duckAt = DUCK_AT
         shipTime = duckTime = 0.1
@@ -89,8 +76,6 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
       },
     },
     rewind: {
-      long: 4.4,
-      lines: [],
       begin: () => play('robot'),
       update(t, _, dt) {
         const back = smoothstep(t, 0, 1.5)
@@ -103,8 +88,6 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
       },
     },
     ride: {
-      long: 24,
-      lines: [[0.6, LINES.math], [10.6, LINES.arcs], [19.6, LINES.edge]],
       update(t, part) {
         const r = ownFall(FILM_FROM, part)
         stage.look(r, 72, lerp(4, 46, smoothstep(part, 0.25, 1)))
@@ -114,32 +97,25 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
       },
     },
     inside: {
-      long: (LAST_SECONDS - BESIDE) / SLOW,
-      lines: [[0.3, LINES.inside], [8.2, LINES.back]],
       begin: () => play('ping'),
       update(t) {
-        stage.look(countDown(LAST_SECONDS - t * SLOW), 72, 46 + 60 * smoothstep(t, 6.8, 9.8))
+        stage.look(countDown(LAST_SECONDS - t * SLOW), 72, 46 + 60 * smoothstep(t, 6.4, 9.4))
         stage.placeFilm(t)
         rumble(0.15)
       },
     },
     why: {
-      // The duck has turned back and forth four times by then, so it does not jump.
-      long: 31.4,
-      lines: [[0.3, LINES.stop], [5, LINES.closer], [10.6, LINES.earth], [20.8, LINES.steep]],
       begin: () => play('thunk'),
       update(t, _, dt) {
-        stage.look(countDown(BESIDE, true), 60, 90 - LOWER * smoothstep(t, 20.5, 23))
+        stage.look(countDown(BESIDE, true), 60, 90 - LOWER * smoothstep(t, 17, 19.5))
         stage.placeNoodle(0, 0, t)
         // Earth comes closer and pulls harder, but almost the same on its head and its feet.
-        const near = smoothstep(t, 5, 10) * (1 - smoothstep(t, 20.5, 22.5))
-        const steep = smoothstep(t, 22, 29)
+        const near = smoothstep(t, 4.2, 8.6) * (1 - smoothstep(t, 17, 19))
+        const steep = smoothstep(t, 18.5, 23.5)
         stage.pulls.update(dt, near, 0.5 * near + PULLS.head * steep, 0.55 * near + PULLS.feet * steep ** 2)
       },
     },
     noodle: {
-      long: BESIDE / SLOW,
-      lines: [[0.4, LINES.noodle], [9.8, LINES.spaghetti]],
       begin: () => play('boing'),
       update(t, part, dt) {
         const arrows = 1 - smoothstep(t, 0, 2)
@@ -152,8 +128,6 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
       },
     },
     end: {
-      long: Infinity,
-      lines: [[1, LINES.middle], [9, LINES.box]],
       begin() {
         stage.hole.shine(0)
         rumble(0)
@@ -182,25 +156,26 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
     story[part].begin?.()
   }
 
-  function speakUp({ lines }: Story): void {
-    if (time < (lines[nextLine]?.[0] ?? Infinity)) return
-    const [, line] = lines[nextLine++]
+  function speakUp(): void {
+    const [at, line] = CUES[name].lines[nextLine] ?? [Infinity]
+    if (time < at) return
+    nextLine++
     say(line)
     if (line.by) stage.ship.talk(speakingTime(line.text) / 1000 - 1)
   }
 
-  begin(first)
+  begin('close')
   return {
     scene: stage.scene,
     camera: stage.camera,
     ui: panel.ui,
     update(dt) {
       time += dt
-      const now = story[name]
-      now.update(time, Math.min(1, time / now.long), dt)
-      speakUp(now)
+      const { long } = CUES[name]
+      story[name].update(time, Math.min(1, time / long), dt)
+      speakUp()
       stage.update(dt, name === 'close' ? clamp(1 - time / 9, 0, 1) : 0)
-      if (time >= now.long) begin(PARTS[PARTS.indexOf(name) + 1])
+      if (time >= long) begin(PARTS[PARTS.indexOf(name) + 1])
     },
     dispose() {
       rumble(0)

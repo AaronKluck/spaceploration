@@ -243,6 +243,8 @@ export interface Stop {
   room?: [wide: number, tall: number]
   things: Thing[]
   imagined: Imagined
+  /** Something to watch, once he has won the jar: the button that starts it the first time, and the one to see it again. */
+  finale?: { surprise: string; again: string }
 }
 
 export const stops = { alphaCentauri, trappist1, cancri, kepler16, sagittariusA } satisfies Record<StopId, Stop>
