@@ -40,11 +40,11 @@ export const SONGS: DrumSong[][] = [
     { play: 2, extra: 1, twice: true, gentle: true },
   ],
   [
-    { play: 2, extra: 1, twice: true },
-    { play: 3 },
-    { play: 3, hidden: 3, luck: 0.5 },
-    { play: 3, extra: 1, luck: 0.5 },
-    { play: 3, extra: 1, hidden: 3, luck: 0.5 },
+    { play: 2, extra: 1, twice: true, fair: 0.4 },
+    { play: 3, fair: 0.35 },
+    { play: 3, extra: 1, fair: 0.3 },
+    { play: 3, hidden: 2, fair: 0.3, luck: 0.8 },
+    { play: 3, extra: 1, hidden: 3, fair: 0.2, luck: 0.7 },
   ],
   [
     { play: 3, extra: 1, spot: true, luck: 0.5 },

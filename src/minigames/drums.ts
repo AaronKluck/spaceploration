@@ -28,12 +28,12 @@ export function drumScreen(stop: Stop, rules: DrumRules, stars: number): Screen 
   const stage = new DrumStage()
   const panel = new DrumPanel(stop, start)
   let done = Math.min(runAt(stop.id, stars), songs.length - 1)
-  /** Planets that the ship has put on, one more after every loss at the same song. */
-  let helped = 0
+  /** How often he lost each song. */
+  const losses = songs.map(() => 0)
   let tries = TRIES
   let shows = 0
   let song = deal(songs[done])
-  let state: State = openingOf(song, helped)
+  let state: State = openingOf(song, helped())
   let mode: 'ready' | 'show' | 'party' | 'answer' = 'ready'
   /** The planet he moved last. */
   let last: Drum | undefined
@@ -52,7 +52,7 @@ export function drumScreen(stop: Stop, rules: DrumRules, stars: number): Screen 
 
   function begin(): void {
     mode = 'ready'
-    state = openingOf(song, helped)
+    state = openingOf(song, helped())
     last = undefined
     stage.lay(song, state)
     panel.showSongs(done, songs.length)
@@ -72,6 +72,11 @@ export function drumScreen(stop: Stop, rules: DrumRules, stars: number): Screen 
     return drumsIn(song.answer).length
   }
 
+  /** Planets that the ship has put on, one for every loss at this song, also when he comes back to it later. */
+  function helped(): number {
+    return Math.min(losses[done], playing() - 1)
+  }
+
   function mark(): void {
     if (sees) stage.rim.preview(state, last)
     else stage.rim.judge(state, new Set())
@@ -79,7 +84,7 @@ export function drumScreen(stop: Stop, rules: DrumRules, stars: number): Screen 
 
   // ---------- Moving planets ----------
 
-  const isFixed = (drum: Drum): boolean => openingOf(song, helped)[drum] !== undefined
+  const isFixed = (drum: Drum): boolean => openingOf(song, helped())[drum] !== undefined
 
   function change(drum: Drum, first?: number): void {
     if (state[drum] === first) return
@@ -192,17 +197,21 @@ export function drumScreen(stop: Stop, rules: DrumRules, stars: number): Screen 
     if (!tries) return lose()
     mode = 'ready'
     showTools()
-    const line = !sees || heard.has(DRUM_LINES.wrong) ? DRUM_OOPS[shows % DRUM_OOPS.length] : DRUM_LINES.wrong
-    heard.add(DRUM_LINES.wrong)
+    const line = whyWrong()
+    heard.add(line)
     talk(line)
+  }
+
+  /** With two stars, his second miss gets him a trick. */
+  function whyWrong(): Line {
+    const long = sees ? DRUM_LINES.wrong : stars === 2 && tries === 1 ? DRUM_LINES.dots : undefined
+    return long && !heard.has(long) ? long : DRUM_OOPS[shows % DRUM_OOPS.length]
   }
 
   function win(): void {
     mode = 'party'
     stage.rim.blinkAt()
     done++
-    helped = 0
-    tries = TRIES
     keepRun(stop.id, stars, done)
     stage.rim.reveal(state)
     panel.showSongs(done, songs.length)
@@ -216,10 +225,16 @@ export function drumScreen(stop: Stop, rules: DrumRules, stars: number): Screen 
         panel.hideTools()
         return givePrize(panel.ui, stop, rules, 'The band is complete!', stars)
       }
-      song = deal(songs[done])
-      begin()
-      explain(newsFor(songs, done, stars))
+      nextSong(newsFor(songs, done, stars))
     })
+  }
+
+  function nextSong(news: Told[]): void {
+    song = deal(songs[done])
+    tries = TRIES
+    begin()
+    if (helped()) talk(DRUM_LINES.help)
+    else explain(news)
   }
 
   /** He sees and hears how it goes, and gets a new song. */
@@ -234,15 +249,10 @@ export function drumScreen(stop: Stop, rules: DrumRules, stars: number): Screen 
       play('sparkle')
     })
     later(1400 + speakingTime(DRUM_LINES.answer.text), () => {
-      tries = TRIES
-      helped++
+      losses[done]++
       // In a long run he also goes back one.
       if (stars > 1 && done) keepRun(stop.id, stars, --done)
-      song = deal(songs[done])
-      helped = Math.min(helped, playing() - 1)
-      begin()
-      if (helped) talk(DRUM_LINES.help)
-      else explain(rulesFor(stars))
+      nextSong(rulesFor(stars))
     })
   }
 

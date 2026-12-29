@@ -1,6 +1,6 @@
 import type { DrumSong } from '../content/stops'
 import { darkness, DRUMS, drumsIn, EVERY, fits, placed, type Drum, type State } from './drumBoard'
-import { luckOf } from './drumThinking'
+import { fewest, luckOf, openings } from './drumThinking'
 
 type Random = () => number
 
@@ -25,7 +25,7 @@ export function deal(rules: DrumSong, random: Random = Math.random): Song {
   }
 }
 
-function tryDeal({ play, extra = 0, twice, gentle, hidden = 0, spot, luck = 1 }: DrumSong, random: Random): Song | undefined {
+function tryDeal({ play, extra = 0, twice, gentle, hidden = 0, spot, fair = 0, luck = 1 }: DrumSong, random: Random): Song | undefined {
   // Never at the top, where it would need no turning.
   if (play === 1) return songOf({ g: 1 + Math.floor(random() * 3) }, ['g'])
   const mixed = shuffled([...DRUMS], random)
@@ -38,7 +38,7 @@ function tryDeal({ play, extra = 0, twice, gentle, hidden = 0, spot, luck = 1 }:
   for (const beat of beats.filter((one) => one !== song.spot).slice(0, hidden)) song.seen[beat] = undefined
   if (ways(song).length > 1) return undefined
   if (gentle && !isGentle(song)) return undefined
-  return luckOf(song) > luck ? undefined : song
+  return luckOf(song, fewest) > luck || luckOf(song, openings) < fair ? undefined : song
 }
 
 const songOf = (answer: State, tray: Drum[]): Song => ({ dark: darkness(answer), seen: darkness(answer), tray, answer })

@@ -87,6 +87,8 @@ export interface DrumSong {
   hidden?: number
   /** One circle is no planet at all, but only a dark spot on the star. */
   spot?: boolean
+  /** How often it works on one try, at least, to turn any planet until it fits, from 0 to 1. */
+  fair?: number
   /** How often someone may get it right on one try who looks one step ahead, from 0 to 1. */
   luck?: number
 }

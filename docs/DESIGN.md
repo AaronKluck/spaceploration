@@ -566,10 +566,10 @@ The first frame on its own is easier: putting pieces anywhere wins it about 1 ti
 
 - Four planets can play. Each has its own shape, color, drum and animal: every 2 beats (six dots, a bell), 3 (four dots, a clap), 4 (three dots, bongos) and 6 (two dots, a boom). Those are nearly the real years of e, f, g and h.
 - Tapping a planet plays only its own drum, once around. As soon as it is on the wheel, its animal hops onto the empty plate and drums along.
-- He has three tries for each song. After the third one the ship shows how it goes. Then there is a new song with one planet on the wheel already, and with two or three stars he also goes back one song.
+- He has three tries for each song. After the third one the ship shows how it goes. Then there is a new song with one planet on the wheel already, and with two or three stars he also goes back one song. Every song keeps its own help, also when he comes back to it later.
 - Every star is a row of songs, three, five and seven:
   - One star: circles light up at once when a dot fits, and he hears the whole song. The first song has only one planet, to show how dots and circles line up. Then there are two that meet on some beat, and then one more that is not playing.
-  - Two stars: he only hears the star get darker, and not who it is, and nothing shows what fits before "Play!". There are three planets. Flares hide three beats: nobody can see how dark it gets there.
+  - Two stars: he only hears the star get darker, and not who it is, and nothing shows what fits before "Play!". There are three planets after the first song. In the last two songs, flares hide two or three beats: nobody can see how dark it gets there. Turning any planet until it fits works often enough (`fair` in the stop's file). After his second miss, the ship tells him a trick: start with the planet that has the most dots, because it fits in the fewest places.
   - Three stars: one circle is a trick. It is only a dark spot on the star, so it stays empty. The band stops at the first wrong beat, so a wrong try tells him little. Some songs have all four planets.
 - Songs are made at random (`drumDeal.ts`), and only used if exactly one way is right, and if someone who thinks one step ahead can't be sure to find it (`luck` in the stop's file).
 
@@ -578,9 +578,10 @@ The first frame on its own is easier: putting pieces anywhere wins it about 1 ti
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks to the end | 100% | 100% | 100% |
-| Starts with the planet that has the fewest places left | 100%, 100%, row 100% | 100%, 76%, row 55% | 85%, 14%, row 0.4% |
-| Turns any planet until it fits | 100%, 100%, row 100% | 78%, 38%, row 7% | 48%, 23%, row 0.02% |
-| Guesses | 58%, 6%, row 1% | 10%, 2%, row 0% | 2%, 2%, row 0% |
+| Starts with the planet that has the fewest places left | 100%, 100%, row 100% | 100%, 84%, row 74% | 85%, 14%, row 0.4% |
+| Starts with the planet that has the most dots | 100%, 100%, row 100% | 100%, 79%, row 68% | 83%, 22%, row 0.5% |
+| Turns any planet until it fits | 100%, 100%, row 100% | 97%, 60%, row 34% | 48%, 23%, row 0.02% |
+| Guesses | 58%, 6%, row 1% | 7%, 1%, row 0% | 2%, 2%, row 0% |
 
 No child has tried it yet.
 
