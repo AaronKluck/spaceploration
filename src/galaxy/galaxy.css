@@ -416,6 +416,13 @@
   }
 }
 
+/* Neither does any name beside three. */
+@media (min-width: 901px) and (max-width: 1400px) and (min-height: 481px) {
+  .stop:has(.finale:not([hidden]) ~ .flipper:not([hidden])) .heading {
+    bottom: 124px;
+  }
+}
+
 /* The name and two buttons share one row. */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .stop .corner {
