@@ -3,7 +3,7 @@ import { stops, type Core, type FurnaceRules } from '../content/stops'
 import { dice } from './dice'
 import { after, isWon, movesFrom, startOf, type Board, type Move, type State } from './furnaceBoard'
 import { deal, read, written } from './furnaceDeal'
-import { careful, chance, guesser, looker, type Player } from './furnacePlayers'
+import { careful, chance, guesser, layerer, looker, type Player } from './furnacePlayers'
 import { FurnaceMind } from './furnaceThinking'
 
 const star = (text: string, goal: number, burps = 0): Board => read({ lanes: 0, deep: 3, stuff: [], goal, burps, spare: 0 }, text)
@@ -112,6 +112,11 @@ describe('a whole run', () => {
     expect(one).toBeGreaterThan(0.4)
     expect(two).toBeLessThan(0.05)
     expect(three).toBeLessThan(0.001)
+  }, 30_000)
+
+  it('is much easier for two stars with the trick, but not for three', () => {
+    for (const rules of levels[1]) expect(rate(rules, layerer)).toBeGreaterThan(0.7)
+    expect(run(levels[2], layerer)).toBeLessThan(0.01)
   }, 30_000)
 
   it('has more levels for more stars, and every star brings something new', () => {

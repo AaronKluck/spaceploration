@@ -27,6 +27,16 @@ export const looker: Player = (board, state, moves) => {
   )
 }
 
+/** Knows the trick: like the looker, but it keeps the heavy pieces inside and the light ones outside. */
+export const layerer: Player = (board, state, moves) => {
+  const liked = looker(board, state, moves)
+  const wrong = liked.map((move) => outOfOrder(after(board, state, move)!.state))
+  return liked.filter((_, i) => wrong[i] === Math.min(...wrong))
+}
+
+/** How many pieces have a lighter one somewhere under them. */
+const outOfOrder = ({ lanes }: State): number => lanes.flatMap((lane) => lane.filter((piece, i) => piece > Math.min(...lane.slice(0, i)))).length
+
 /** Never goes where a red cross would be. */
 export const careful = (player: Player): Player => {
   const minds = new WeakMap<Board, FurnaceMind>()

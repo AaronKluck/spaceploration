@@ -196,8 +196,14 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
       else if (isWarmed) warmUp()
       begin()
       play('sparkle')
-      if (help() >= HELP.good) tell(FURNACE_LINES.hint)
+      afterLoss()
     })
+  }
+
+  /** For two stars, the first loss with every star tells him a trick. It is not much use for three. */
+  function afterLoss(): void {
+    if (help() >= HELP.good) tell(FURNACE_LINES.hint)
+    else if (stars === 2) say(cores[done].lumps ? FURNACE_LINES.layersIron : FURNACE_LINES.layers)
   }
 
   /** In a long run, he loses the last star that he finished. */
