@@ -4,6 +4,10 @@ import '../../src/style.css'
 import '../../src/galaxy/galaxy.css'
 import './demo.css'
 import { PerspectiveCamera } from 'three'
+import { kepler16 } from '../../src/content/kepler16'
+import { GLOW } from '../../src/content/starlight'
+import { stops } from '../../src/content/stops'
+import { ECHO_LEVELS } from '../../src/minigames/echoLevels'
 import { el, icon } from '../../src/core/dom'
 import { run, show, step, type Screen } from '../../src/core/engine'
 import { setRoutes } from '../../src/core/router'
@@ -19,8 +23,12 @@ addEventListener('unhandledrejection', (e) => problem(e.reason))
 document.querySelector('#sound')!.remove()
 document.querySelector('#full')!.remove()
 
-const rules = { kind: 'echo' } as unknown as EchoRules
+// The end of the puzzle needs a stop to belong to. The real one comes later.
+const rules = { ...kepler16.imagined.puzzle, kind: 'echo', levels: ECHO_LEVELS, reward: 'echo-demo', rewardName: 'the crystal', steps: [] } as unknown as EchoRules
+Object.assign(stops, { 'echo-demo': { ...kepler16, id: 'echo-demo', imagined: { ...kepler16.imagined, puzzle: rules, gift: 'You did it, captain! And so did your echo!' } } })
+Object.assign(GLOW, { 'echo-demo': ['#ff9d2e', '#fff1b8'] })
 
+const puzzle = (stars = 1): Screen => echoScreen({ id: 'echo-demo' as never }, rules, stars)
 const menu = (): Screen => holeScreen(false)
 
 /** The black hole, with or without the menu in front of it. */
@@ -34,7 +42,7 @@ function holeScreen(isAlone: boolean): Screen {
   scene.add(hole.mesh)
   const open = (stars: number) => () => {
     wakeSound()
-    show(() => echoScreen({ id: 'echo-demo' as never }, rules, stars))
+    show(() => puzzle(stars))
   }
   const back = el('div', { class: 'screen' }, el('button', { class: 'round top-left', label: 'Back', onclick: () => show(menu) }, icon('back')))
   const ui = isAlone ? back : el('div', { class: 'demo-menu' }, el('section', { class: 'panel' }, el('h2', {}, 'Two of you'),
@@ -52,7 +60,7 @@ function holeScreen(isAlone: boolean): Screen {
     },
   }
 }
-setRoutes({ imagined: menu, puzzle: menu } as unknown as Parameters<typeof setRoutes>[0])
+setRoutes({ imagined: menu, puzzle: ({ stars }: { stars?: number }) => puzzle(stars) } as unknown as Parameters<typeof setRoutes>[0])
 show(menu)
 run()
 if (import.meta.env.DEV) Object.assign(window, { demo: { show, step, echoScreen, rules, menu } })

@@ -22,11 +22,13 @@ const HELP = { numbers: 2, good: 3 }
 
 export interface EchoRules extends Prize {
   kind: 'echo'
+  /** Always all of `ECHO_LEVELS`, because their stations are picked ahead of time. */
+  levels: typeof ECHO_LEVELS
 }
 
 /** He walks to the crystal, and his echo does the same a few steps later. Together they get through the gates. More `stars` are harder. */
 export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: number): Screen {
-  const stations = ECHO_LEVELS[stars - 1].length
+  const stations = rules.levels[stars - 1].length
   const stage = new EchoStage()
   const panel = new EchoPanel(stop, () => step(trail[0]), retry)
 
