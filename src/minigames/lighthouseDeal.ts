@@ -3,7 +3,7 @@ import { isShady, SLICES, startOf, stepsFrom, type Deck } from './lighthouseBoar
 import { chance, dodger, guesser, looker, runner } from './lighthousePlayers'
 import { stepsToDoor, wayFrom } from './lighthouseThinking'
 
-export type Random = () => number
+type Random = () => number
 
 /** The slice closest to us. He always starts there. */
 const FRONT = 9
@@ -73,9 +73,12 @@ export function isDeep(deck: Deck, { steps: [least, most] }: DeckRules): boolean
   return !!way && way.length >= least
 }
 
+/** Running straight to the door sometimes works. */
+export const isForRunners = (deck: Deck): boolean => chance(deck, runner) > HASTY
+
 /** With `gentle`, looking one step ahead always works. Nothing simpler does, however easy the deck is. */
 function isHardToGuess(deck: Deck, { gentle, luck = 1 }: DeckRules): boolean {
-  if (chance(deck, runner) > HASTY) return false
+  if (isForRunners(deck)) return false
   const looks = chance(deck, looker)
   if (gentle ? looks < 0.999 : looks > luck) return false
   return chance(deck, guesser) <= GUESSING && (!!gentle || chance(deck, dodger) <= Math.max(luck, 0.2))

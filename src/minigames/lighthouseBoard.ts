@@ -27,8 +27,8 @@ export interface State {
 }
 
 export type Way = 'in' | 'out' | 'back' | 'on' | 'wait'
-/** `on` goes the way the beam turns, and `back` against it. */
-const WAYS: Way[] = ['in', 'out', 'back', 'on', 'wait']
+/** `on` goes the way the beam turns, and `back` against it. Waiting comes first, so that the way we show him has no pointless hops. */
+const WAYS: Way[] = ['wait', 'in', 'out', 'back', 'on']
 
 export interface Step {
   way: Way

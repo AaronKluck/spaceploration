@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { stops, type LighthouseRules } from '../content/stops'
 import { after, beamsAt, isCaught, isLit, isWon, moved, SLICES, sliceOf, startOf, stepsFrom, type Deck } from './lighthouseBoard'
-import { isDeep, isFair, tryDeal } from './lighthouseDeal'
-import { FIND, isWorthPushing } from './lighthouseFind'
+import { isFair, tryDeal } from './lighthouseDeal'
+import { FIND, isGood } from './lighthouseFind'
 import { chance, dodger, guesser, looker, planner, runner, type Player } from './lighthousePlayers'
 import { wayFrom } from './lighthouseThinking'
 
@@ -68,12 +68,12 @@ describe.each(ALL)('deck $number for star $star', ({ number, rules: made }) => {
   })
 })
 
-it('needs the shade of every wall that he can push, and never only has it in his way', () => {
+it('needs the shade of every wall that he can push, and another idea on every deck', () => {
   const found = levels[2] as Deck[][]
   expect(found.length).toBe(FIND.length)
   found.forEach((decks, i) => {
     expect(new Set(decks.map((deck) => JSON.stringify(deck))).size).toBeGreaterThan(9)
-    for (const deck of decks) expect([isFair(deck), isDeep(deck, FIND[i]), isWorthPushing(deck)]).toEqual([true, true, true])
+    for (const deck of decks) expect([isFair(deck), isGood(deck, FIND[i])]).toEqual([true, true])
   })
 }, 60_000)
 
