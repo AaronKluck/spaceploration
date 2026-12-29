@@ -1,5 +1,5 @@
 /** Pretend players, for testing that folding space needs thought. Each says where to fold next. */
-import { creasesOf, fold, isSolved, sameCrease, solutions, trouble, TRIES, type Crease, type Sheet } from './foldRules'
+import { creasesOf, fold, greenFolds, isSolved, safeFolds, sameCrease, solutions, trouble, TRIES, type Crease, type Sheet } from './foldRules'
 import { temptations, type Deal } from './foldDeal'
 
 /** `before` are the first folds of the tries that went wrong. */
@@ -18,11 +18,22 @@ export const oneAhead: Player = (sheet, _, before) => best(sheet, temptations(sh
 
 /** The same, but also likes to bring stars into line: fold halfway between them one way, and then the other way. */
 export const liner: Player = (sheet, _, before) => {
-  const safe = creasesOf(sheet).filter((crease) => !trouble(fold(sheet, crease)).length)
+  const safe = safeFolds(sheet)
   const spread = (crease: Crease) => new Set(fold(sheet, crease).stars.flatMap(({ color, col, row }) => [`${color} col ${col}`, `${color} row ${row}`])).size
   const least = Math.min(...safe.map(spread))
   return best(sheet, safe.filter((crease) => spread(crease) === least), before)
 }
+
+/** Looks for something green, and brings the stars closer together when nothing is. */
+export const bringer: Player = (sheet, _, before) => {
+  const green = greenFolds(sheet)
+  const closer = safeFolds(sheet).filter((crease) => apart(fold(sheet, crease)) < apart(sheet))
+  return best(sheet, green.length ? green : closer, before)
+}
+
+/** How far stars of one color are from each other, all together. */
+const apart = ({ stars }: Sheet): number =>
+  stars.flatMap((a) => stars.filter((b) => b.color === a.color).map((b) => Math.abs(a.col - b.col) + Math.abs(a.row - b.row))).reduce((sum, far) => sum + far, 0)
 
 /** Wins right away if one fold can do that. Otherwise takes one of the lines he likes, but does not start the same way twice. */
 function best(sheet: Sheet, liked: Crease[], before: Crease[]): Crease {
@@ -30,7 +41,7 @@ function best(sheet: Sheet, liked: Crease[], before: Crease[]): Crease {
   const wins = all.find((crease) => isSolved(fold(sheet, crease)))
   if (wins) return wins
   const isNew = (crease: Crease) => !before.some((b) => sameCrease(b, crease))
-  const safe = all.filter((crease) => !trouble(fold(sheet, crease)).length)
+  const safe = safeFolds(sheet)
   return pick([liked.filter(isNew), safe.filter(isNew), safe, all].find((list) => list.length)!)
 }
 

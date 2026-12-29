@@ -192,7 +192,7 @@ export interface SpaceMap {
   blue?: number
   /** Black holes. They must never touch a star. */
   holes?: number
-  /** For beginners: every fold that lines stars up, or brings them together, leads to a way that works. */
+  /** For beginners: every safe fold that lines stars up, or brings them together, leads to a way that works. */
   gentle?: boolean
   /** Of the first folds that look best right now, at most this many can still end well. From 0 to 1. The lower, the more he has to plan. */
   tricky?: number

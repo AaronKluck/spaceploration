@@ -22,7 +22,7 @@ interface Mover {
   dot: Color
 }
 
-/** Shows what a fold would do before he makes it. A green ring means that stars meet, and a red one means trouble. For beginners, a green line means that stars line up. */
+/** Shows what a fold would do before he makes it. A green ring means that stars meet, and a red one means trouble. Until three stars, a green line means that stars line up. */
 export class FoldPreview {
   readonly group = new Group()
   private readonly ghosts = new Group()

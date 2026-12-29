@@ -512,13 +512,13 @@ Test it with two pretend players: one that follows the clues should always be ab
 
 **Folding space** (`fold` in the place file) is about seeing a mirror image in his head. A sheet of space hangs in the giant gate. He folds it along its lines, as often as the counter says, until all the stars of one color lie on top of each other. The smaller part always flips onto the bigger one, so there is only one thing to choose: the line.
 
-- **Looking is free.** When he taps a line, the smaller part lifts a little, dots lead from everything on it to where it would land, and rings show what would touch: green for stars that meet, red for trouble. With one star, a faint green line also joins stars that would land in one row or column (`ROWS_UNTIL` in `fold.ts`). Only the Fold! button folds. Mirror images are hard at six, so the game does that part for him, and he has to find the right order.
+- **Looking is free.** When he taps a line, the smaller part lifts a little, dots lead from everything on it to where it would land, and rings show what would touch: green for stars that meet, red for trouble. With one and two stars, a faint green line also joins stars that would land in one row or column (`ROWS_UNTIL` in `fold.ts`). Only the Fold! button folds. Mirror images are hard at six, so the game does that part for him, and he has to find the right order.
 - He has three tries for a sheet. A try is gone when the folds run out, when something goes wrong, or when he unfolds the sheet to start over, so pressing everything does not work.
 - After three tries he sees a way that works, and gets a new sheet. In a long run, he also goes back one. Each loss brings more help: the first line glows on his last try, after the next loss on the last two, and then right away.
 - Every finished sheet lights more lamps on the gate.
 - The levels:
   - One star, three sheets: two stars and two folds, then three stars, and then four stars and three folds. Folding wherever something green shows always works (`gentle` on the last sheet, and the others cannot go wrong).
-  - Two stars, five sheets: also black holes, which swallow any star they touch. The first sheet needs two folds, and the others three.
+  - Two stars, five sheets: also black holes, which swallow any star they touch. The first sheet needs two folds, and the others three. The second one is still `gentle`. After that, following green is not always enough: on the last two sheets, there is always a moment when nothing is green. Then he has to bring the stars closer together first. Nobody would guess that, so Heart says it when a try fails that way, and it costs only that try.
   - Three stars, seven sheets, all with three folds: also blue stars, and still black holes. Gold and blue each have to come together, but never touch. They have different shapes too, for anyone who cannot tell the colors apart.
 
 A sheet is made backwards, from folds that work, so it can always be solved (`src/minigames/foldDeal.ts`). It never works with fewer folds than he has, and every sheet with black holes has at least one that closes a way. `tricky` says how many of the first folds that look best can still end well.
@@ -529,7 +529,8 @@ A sheet is made backwards, from folds that work, so it can always be solved (`sr
 |---|---|---|---|
 | Thinks to the end | 100% | 100% | 100% |
 | Tries out every line, but only ever looks one fold ahead | 65% | 1% | 0.6% |
-| The same, but always folds halfway between two stars when he can | 100% | 16% | 3% |
+| The same, but always folds halfway between two stars when he can | 100% | 19% | 3% |
+| The same, and brings the stars closer when nothing is green | 100% | 100% | 18% |
 | Presses anything | 0.03% | 0% | 0% |
 
 **The flare shelter** (`kind: 'shelter'` in the stop's file, `src/minigames/shelter.ts`): a flare is coming, and the made-up shell walkers need a shield. He drags odd-shaped pieces into a frame until no hole is left.

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { FoldRules, SpaceMap } from '../content/place'
 import { places } from '../content/places'
 import { deal, followsGreen, holesMatter, showsHint, temptingShare } from './foldDeal'
-import { guesser, liner, oneAhead, thinker, wins } from './foldPlayers'
-import { creasesOf, flips, fold, isCovered, isSolved, landing, linedUp, meetings, solutions, trouble, type Crease, type Sheet, type Star } from './foldRules'
+import { bringer, guesser, liner, oneAhead, thinker, wins } from './foldPlayers'
+import { creasesOf, flips, fold, greenFolds, isCovered, isSolved, landing, linedUp, meetings, solutions, trouble, type Crease, type Sheet, type Star } from './foldRules'
 import { LEVELS_FOR } from './puzzleStars'
 
 const GAMES = 60
@@ -30,6 +30,11 @@ describe.each(levels.map((maps, i) => ({ stars: i + 1, maps })))('folding space,
     expect(winsRun(liner)).toBe(1)
     expect(deals.flat().every(({ sheet, folds }) => followsGreen(sheet, folds))).toBe(true)
   })
+  it.runIf(stars === 2)('is won by following green and then bringing the stars closer, for two stars', () => {
+    expect(winsRun(bringer)).toBeGreaterThan(0.9)
+    expect(deals.at(-1)!.some(({ sheet, folds }) => followsGreen(sheet, folds))).toBe(false)
+  })
+  it.runIf(stars === 3)('is often lost even by bringing the stars closer, for three stars', () => expect(winsRun(bringer)).toBeLessThan(0.5))
   it('can never be solved by folding in only one direction', () => {
     const isOneWay = (way: Crease[]) => way.every(({ along }) => along === way[0].along)
     const easy = deals.flat().filter(({ sheet, folds }) => solutions(sheet, folds).some(isOneWay))
@@ -47,6 +52,7 @@ describe.each(levels.map((maps, i) => ({ stars: i + 1, maps })))('folding space,
       const spots = [...sheet.stars, ...sheet.holes].map(({ col, row }) => `${col} ${row}`)
       expect(new Set(spots).size).toBe(spots.length)
       if (map.tricky) expect(temptingShare(sheet, folds)).toBeLessThanOrEqual(map.tricky)
+      if (map.gentle) expect(followsGreen(sheet, folds)).toBe(true)
       if (map.holes) expect(holesMatter(sheet, folds)).toBe(true)
     }
   })
@@ -99,6 +105,13 @@ describe('a fold', () => {
     expect(linedUp(sheet({ stars: [star(1, 1), star(2, 4, 'blue')] }), crease)).toEqual([])
     expect(linedUp(sheet({ stars: [star(1, 1), star(1, 4)] }), crease)).toEqual([])
     expect(linedUp(sheet({ stars: [star(1, 1), star(2, 1)] }), crease)).toEqual([])
+  })
+
+  it('is green when it brings stars together or into line, but not if a black hole gets one', () => {
+    const stars = [star(1, 1), star(2, 3)]
+    expect(greenFolds(sheet({ stars }))).toEqual([{ along: 'col', at: 2 }])
+    expect(greenFolds(sheet({ stars, holes: [{ col: 2, row: 1 }] }))).toEqual([])
+    expect(greenFolds(sheet({ stars: [star(1, 1), star(1, 3)] }))).toEqual([])
   })
 
   it('covers only squares that something lands on', () => {
