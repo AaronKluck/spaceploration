@@ -64,11 +64,11 @@ export const BODIES: Body[] = [
   { id: 'earth', name: 'Earth', easy: new Vector3(-2.7, -0.5, 0), easySize: 1.3, real: EARTH_REAL, realSize: real(6371), turn: 0.1, spin: 0.1 },
   { id: 'moon', name: places.moon.name, easy: new Vector3(0.1, 1.5, 0.3), easySize: 0.55, real: EARTH_REAL.clone().setX(EARTH_REAL.x + MOON_DISTANCE), realSize: real(1737), turn: -Math.PI / 2, spin: 0 },
   { id: 'mars', name: places.mars.name, easy: new Vector3(2.7, -0.7, 0.2), easySize: 0.9, real: fromSun(MARS_AU, 0.4), realSize: real(3390), turn: -0.4, spin: 0.1 },
-  { id: 'belt', name: 'Asteroid Belt', easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.9, real: fromSun(2.6, 0.45), realSize: real(470), turn: 0, spin: 0.04 },
+  { id: 'belt', name: 'Asteroid Belt', easy: new Vector3(5.7, 0.9, 0.2), easySize: 0.9, real: fromSun(2.6, 0.45), realSize: real(470), turn: 0, spin: 0.04 },
   { id: 'vesta', name: places.vesta.name, easy: new Vector3(4.6, 1.1, 0.2), easySize: 0.48, real: fromSun(2.36, -0.35), realSize: real(263), turn: 1.6, spin: 0.1 },
   { id: 'ceres', name: places.ceres.name, easy: new Vector3(5.7, -1.5, 0.2), easySize: 0.55, real: fromSun(2.77, 0.18), realSize: real(470), turn: 0.2, spin: 0.1 },
   { id: 'venus', name: places.venus.name, easy: new Vector3(-4.9, -2.1, 0.2), easySize: 0.75, real: fromSun(VENUS_AU, -1), realSize: real(6052), turn: 0.6, spin: -0.1 },
-  { id: 'mercury', name: places.mercury.name, easy: new Vector3(-4.6, 2.2, 0.2), easySize: 0.6, real: fromSun(MERCURY_AU, 2.9), realSize: real(2440), turn: 0.6, spin: 0.05 },
+  { id: 'mercury', name: places.mercury.name, easy: new Vector3(-5, 2.9, 0.2), easySize: 0.6, real: fromSun(MERCURY_AU, 2.9), realSize: real(2440), turn: 0.6, spin: 0.05 },
   { id: 'jupiter', name: places.jupiter.name, easy: new Vector3(9, 4, -3), easySize: 1.75, real: JUPITER_REAL, realSize: real(69_911), turn: -0.5, spin: 0.1 },
   { id: 'europa', name: places.europa.name, easy: new Vector3(6.4, 4.8, -1.6), easySize: 0.42, real: besideJupiter(671_000), realSize: real(1561), turn: -0.3, spin: 0 },
   { id: 'io', name: places.io.name, easy: new Vector3(6.5, 2.7, -1.6), easySize: 0.47, real: besideJupiter(421_800), realSize: real(1822), turn: 2.4, spin: 0 },
@@ -88,9 +88,9 @@ export const BODIES: Body[] = [
   { id: 'oberon', name: places.oberon.name, easy: new Vector3(11.17, -1.62, -2.02), easySize: 0.39, real: besideUranus(583_511), realSize: real(761), turn: -2.2, spin: 0 },
   { id: 'neptune', name: places.neptune.name, easy: new Vector3(12.7, -3, -3), easySize: 0.82, real: NEPTUNE_REAL, realSize: real(24_622), turn: 1.1, spin: 0.08 },
   { id: 'triton', name: places.triton.name, easy: new Vector3(14.6, -2.3, -2), easySize: 0.42, real: beside(NEPTUNE_REAL, 354_800), realSize: real(1353), turn: -1.6, spin: 0 },
-  { id: 'pluto', name: places.pluto.name, easy: new Vector3(6.9, -4.55, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
+  { id: 'pluto', name: places.pluto.name, easy: new Vector3(5.6, -2.7, 0), easySize: 0.42, real: fromSun(PLUTO_AU, 0.01), realSize: real(1188), turn: 1.5, spin: 0.05 },
   // Made up, so it is not on the real map. One of the icy worlds in the Kuiper Belt, with something on it.
-  { id: 'ruins', name: places.ruins.name, easy: new Vector3(9.2, -3.85, 0), easySize: 0.5, real: fromSun(45), realSize: real(20), turn: 0, spin: 0.15 },
+  { id: 'ruins', name: places.ruins.name, easy: new Vector3(8.6, -3.7, 0), easySize: 0.5, real: fromSun(45), realSize: real(20), turn: 0, spin: 0.15 },
 ]
 
 /** A world on the real map, and how long a real robot took to get there (or people, for the Moon). */

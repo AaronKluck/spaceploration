@@ -1,7 +1,8 @@
 import type { Line } from '../narration/narrator'
-import type { Stop } from './stops'
+import type { Stop, StopId } from './stops'
 
 const line = (id: string, text: string): Line => ({ id, text })
+const jarLine = (id: StopId, name: string): Line => line(`galaxy-jar-${id}`, `That star is still too far away! First, win the jar of starlight at ${name}.`)
 /** The warp ship says silly and made-up things, and never anything that sounds like a fact. */
 export const ship = (id: string, text: string): Line => ({ id: `ship-${id}`, text, by: 'ship' })
 
@@ -18,6 +19,16 @@ export const GALAXY_LINES = {
   later: line('galaxy-later', 'That star is still too far away. More stars are coming!'),
   real: line('galaxy-real', 'Back to what is real! This is what people know so far.'),
 } satisfies Record<string, Line>
+
+/** When he taps a star that is still too far away: where to win the next jar of starlight. */
+export const JAR_LINES: Record<Exclude<StopId, 'sagittariusA'>, Line> = {
+  alphaCentauri: jarLine('alphaCentauri', 'Alpha Centauri'),
+  trappist1: jarLine('trappist1', 'TRAPPIST-1'),
+  cancri: jarLine('cancri', '55 Cancri'),
+  kepler16: jarLine('kepler16', 'Kepler-16'),
+  betelgeuse: jarLine('betelgeuse', 'Betelgeuse'),
+  crab: jarLine('crab', 'the Crab pulsar'),
+}
 
 export const SHIP_LINES = {
   hello: ship('hello', 'Hello, captain! I am your warp ship! I am made up, but I am very, very fast. Hee hee!'),

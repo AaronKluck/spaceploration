@@ -25,6 +25,7 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **Alpha Centauri's puzzle is the flare shelter.** It is built.
 - **The warp ship's voice is "Santa, low"** (Kokoro `am_santa`, speed 1.1, pitch 0.88).
 - **He wins a jar of starlight at each stop,** for now. It is only a stand-in, and we can change it later.
+- **Stars that are still too far away** have a lock on the map. When he taps one, Heart says where to win the next jar (`nextJarAt` in `src/galaxy/unlock.ts`).
 - **The galaxy map shows our side of the disk,** with Sagittarius A* at the top and our Sun near the middle. Distances are squeezed so that every stop fits. See [The galaxy map](#the-galaxy-map).
 
 **Still open:**

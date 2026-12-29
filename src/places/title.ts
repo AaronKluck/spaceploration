@@ -1,7 +1,7 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { rocketModel } from '../builder/rocketModel'
 import { el } from '../core/dom'
-import type { Screen } from '../core/engine'
+import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play, wakeSound } from '../core/sound'
 import { save, startOver } from '../save/save'
@@ -10,6 +10,10 @@ import { planet } from '../world/planets'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { Turn } from './turn'
+
+/** How long "Start over" waits for his second press, in milliseconds. */
+const SURE_FOR = 5000
+const START_OVER = 'Start over'
 
 /** Earth with a rocket flying around it. He can drag to look from any side. */
 export function title(): Screen {
@@ -37,6 +41,7 @@ export function title(): Screen {
         if (!sure) {
           sure = true
           again.textContent = 'Erase everything? Tap again'
+          later(SURE_FOR, calmDown)
           return
         }
         startOver()
@@ -44,8 +49,12 @@ export function title(): Screen {
         playButton.textContent = 'Play'
       },
     },
-    'Start over',
+    START_OVER,
   )
+  function calmDown(): void {
+    sure = false
+    again.textContent = START_OVER
+  }
   const started = save.visited.length > 0 || save.design.stack.length > 0
   const playButton = el(
     'button',

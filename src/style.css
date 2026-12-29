@@ -792,6 +792,10 @@ body.dragging * {
   pointer-events: auto;
 }
 
+.real-circle.robot:active {
+  transform: translate(-50%, calc(-50% + 3px));
+}
+
 /* Up close, Earth and the Moon are really there. The circles only point at them. */
 .near-earth .real-circle {
   width: 26px;
@@ -948,6 +952,8 @@ body.dragging * {
 }
 
 .card {
+  /* The room above its title. */
+  --top: 18px;
   position: absolute;
   top: 100px;
   right: var(--edge);
@@ -960,12 +966,20 @@ body.dragging * {
   font-size: 21px;
 }
 
+/* Stays in sight when a long story scrolls, so that he can always close it. */
 .card header {
+  position: sticky;
+  /* Counted from inside the padding. */
+  top: calc(-1 * var(--top));
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 10px;
   width: 100%;
+  margin-top: calc(-1 * var(--top));
+  padding-top: var(--top);
+  background: var(--panel);
 }
 
 .card .close {
@@ -1348,6 +1362,21 @@ body.dragging * {
   flex-direction: column;
   align-items: center;
   padding: 12px 12px 8px;
+}
+
+/* Below the rocket button. */
+@media (min-width: 761px) {
+  .place:has(.fly-again:not([hidden])) .clue {
+    top: 174px;
+  }
+}
+
+/* A phone held sideways: beside it, because the name of the world is below. */
+@media (min-width: 761px) and (max-height: 480px) {
+  .place:has(.fly-again:not([hidden])) .clue {
+    top: 96px;
+    left: calc(var(--edge) + 72px);
+  }
 }
 
 .clue svg:first-child {
@@ -2363,11 +2392,31 @@ body:has(.reward) #bubble {
   }
 }
 
-/* A phone held sideways: the picture goes beside the story, so the button is in sight. */
+/* A low screen: the picture goes beside the story, so the button is in sight. */
+@media (max-height: 800px) and (min-aspect-ratio: 1/1) {
+  .reward {
+    grid-template-columns: 150px 1fr;
+    align-items: center;
+    gap: 10px 24px;
+    width: min(720px, calc(100vw - 2 * var(--edge)));
+    padding: 20px 32px 24px;
+  }
+
+  /* As many rows as the card with the most: a title, two texts and the buttons. */
+  .reward img {
+    grid-row: 1 / 5;
+  }
+
+  /* Only stars, without a picture. */
+  .reward:has(> .star-row) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A phone held sideways. */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .reward {
     grid-template-columns: 120px 1fr;
-    align-items: center;
     gap: 6px 20px;
     /* Room for the sound button on the right. */
     width: min(620px, calc(100vw - 200px));
@@ -2377,7 +2426,6 @@ body:has(.reward) #bubble {
   }
 
   .reward img {
-    grid-row: 1 / 4;
     width: 120px;
     height: 120px;
   }
@@ -2390,11 +2438,6 @@ body:has(.reward) #bubble {
     min-height: 52px;
     padding: 5px 26px 9px;
     font-size: 21px;
-  }
-
-  /* Only stars, without a picture. */
-  .reward:has(> .star-row) {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -3377,7 +3420,8 @@ body:has(.rover .remote:not([hidden])) #bubble {
     gap: 8px;
     width: 40vw;
     max-height: calc(100vh - 24px);
-    padding: 12px 18px 16px;
+    --top: 12px;
+    padding: var(--top) 18px 16px;
     font-size: 16px;
   }
 
@@ -3441,7 +3485,8 @@ body:has(.rover .remote:not([hidden])) #bubble {
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 12px 18px 16px;
+    --top: 12px;
+    padding: var(--top) 18px 16px;
   }
 
   .story .print-room:not([hidden]) + .card h2 {
