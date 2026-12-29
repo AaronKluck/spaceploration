@@ -2,7 +2,7 @@ import '../../src/main'
 import './start.css'
 import { WARP_DRIVE } from '../../src/content/place'
 import { places, type PlaceId, type Sight } from '../../src/content/places'
-import type { StopId } from '../../src/content/stops'
+import { stops, type Stop, type StopId } from '../../src/content/stops'
 import { el } from '../../src/core/dom'
 import { go } from '../../src/core/router'
 import { wakeSound } from '../../src/core/sound'
@@ -35,7 +35,11 @@ const WAYS: Way[] = [
   { key: '.map', name: 'Star map ready', about: 'The same, with 12 pieces. Tap “Star map”!', pieces: 12 },
   { key: '.ruins', name: 'Fly to the ruins', about: 'Something beeps past Pluto. Tap “???” on the map.', pieces: 12, told: HEARD },
   { key: '.door', name: 'Inside the ruins', about: 'Already there, with all 15 pieces for the secret door.', pieces: 15, told: HEARD, isThere: true },
-  { key: '.alpha', name: 'Alpha Centauri', about: 'New! Right to the nearest star, with the warp ship.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'alphaCentauri' },
+  { key: '.alpha', name: 'Alpha Centauri', about: 'Right to the nearest star, with the warp ship.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'alphaCentauri' },
+  { key: '.trappist', name: 'TRAPPIST-1', about: 'New! Right to the seven planets, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'trappist1' },
+  { key: '.cancri', name: '55 Cancri', about: 'Right to the lava planet, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'cancri' },
+  { key: '.kepler16', name: 'Kepler-16', about: 'The planet with two suns, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'kepler16' },
+  { key: '.betelgeuse', name: 'Betelgeuse', about: 'New! The giant star, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'betelgeuse' },
 ]
 
 /** On a phone there is no other way to see what went wrong. */
@@ -68,7 +72,7 @@ function start(way: Way): void {
     // It still works, but forgets.
   }
   Object.assign(save, text || !pieces ? parseProgress(text) : ahead(way))
-  if (to) remember(save.earned, WARP_DRIVE)
+  if (to) for (const prize of [WARP_DRIVE, ...((stops[to] as Stop).requires ?? [])]) remember(save.earned, prize)
   store()
   menu.remove()
   if (!to) return go(isThere ? { name: 'place', id: 'ruins' } : { name: 'title' })

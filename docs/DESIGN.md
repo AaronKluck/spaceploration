@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri is built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16 and Betelgeuse are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -164,11 +164,11 @@ Failed launches never destroy a design. He gets it back immediately.
 
 Every fact in a photo mission has a real picture, and so do other facts where one fits, such as the first people on the Moon. It pops up with its card as if his own picture just developed. It shows again whenever he opens that fact, and a tap fills the screen with it. The first time, a voice says that it is a real photo.
 
-- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 4 MB.
-- Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. Open and look at each one: it must clearly show what the fact talks about.
-- `real` says what it is, and the label comes from it: a photo, many photos joined, radar, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
-- `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`.
-- Made-up things never have a photo, and a test checks that.
+- A photo belongs to a fact: `photo` in `src/content/<world>.ts`, and the file `src/photos/<id of the fact>.webp`. It is four wide and three high, under 80 KB, and at most 960 pixels wide. All of them together should stay under about 6 MB. Each one only loads when it is shown.
+- Only official pictures (NASA, ESA with Hubble and Webb, USGS, JAXA), and never an artist's drawing. From ESO, only [potw1726a](https://www.eso.org/public/images/potw1726a/) and [eso2003c](https://www.eso.org/public/images/eso2003c/), both for Betelgeuse: ask the user before taking any other. Open and look at each one: it must clearly show what the fact talks about.
+- `real` says what it is, and the label comes from it: a photo, many photos joined, radar, radio, heat, or a 3D view made from real pictures. Only the first two are called photos. `note` says in a few words what else our eyes would not see, such as stronger colors, or what to look at.
+- `credit` is shown small under the photo. `page` is the official page, for parents. A picture that is not from NASA also needs `terms`, and then the credit also says that we changed the picture to fit. ESO's [terms](https://www.eso.org/public/outreach/copyright/) ask for that, and for its credit line word for word.
+- Made-up things never have a photo, and a test checks that. Neither does anything imagined at another star: see `GALAXY.md`.
 - Some facts cannot be photographed, such as a hidden ocean. If a photo mission fact has no good picture, leave `photo` out and add the fact to `MISSING` in `src/places/photos.test.ts`, with the reason.
 - A world's photos load when he gets there, not when the game starts.
 
@@ -180,7 +180,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **More stars, harder puzzles.** Winning a puzzle once gives one star and the prize, and that is all he needs to go on. He can come back and win a second and a third star, each in a harder version with something new in it. The rest of the game never asks for them.
 
-- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space and the flare shelter have them.
+- A puzzle has stars if its rules have `levels` with more than one entry: one for every star. The rover route on Mars, the balloon ride, the mirrors, the slingshot, the ring crash, the diamond wheel, the detective puzzle, the flyby, folding space, the flare shelter, the planet drums, the floor is lava, the two shadows and the star furnace have them.
 - He can play for any star he has, and for the next one. The button at the place shows his stars, and then he picks how tricky it should be. The prize panel offers one star more than he just played for, even if he has won that one before (`starsAfter`).
 - **Two stars take five levels, and three stars take seven**, in every puzzle with stars (`LEVELS_FOR`). One star stays short, so the way to the next world is never long. The levels build up: the new thing alone first, then with more around it.
 - A harder version should ask for more thinking, not faster fingers, and still help after a loss.
@@ -282,6 +282,10 @@ For every star:
 | Flyby | Pluto | New Horizons was too fast to stop, so people planned every picture long before |
 | Fold space | Ruins | Made up. [Physicists have written about it](https://ntrs.nasa.gov/citations/20110015936), but nobody knows how to build it |
 | Flare shelter | Alpha Centauri | Its little red star has big flares, and something in between can keep living things safe |
+| Planet drums | TRAPPIST-1 | People found its planets because the star gets a bit darker each time one passes, again and again, like a beat |
+| The floor is lava | 55 Cancri | The skin of a lava lake grows on top, breaks and sinks |
+| Two shadows | Kepler-16 | It has two suns, so everything there would have two shadows |
+| Star furnace | Betelgeuse | Big stars squeeze light stuff into heavier stuff, until there is iron in the middle and they explode |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -553,6 +557,95 @@ A sheet is made backwards, from folds that work, so it can always be solved (`sr
 | The same, ten times as many | 13% | 0.03% | under 0.001% |
 
 The first frame on its own is easier: putting pieces anywhere wins it about 1 time in 7 at once, and 3 times in 4 with ten times as many pieces.
+
+**Planet drums** (`kind: 'drums'` in the stop's file, `src/minigames/drums.ts`): a wheel of twelve beats goes around the star. White circles on its rim show how many planets pass in front of the star on each beat. He puts planets on the wheel and turns them until their dots fill every circle, and no dot is anywhere else. Then he presses "Play!".
+
+- Four planets can play. Each has its own shape, color, drum and animal: every 2 beats (six dots, a bell), 3 (four dots, a clap), 4 (three dots, bongos) and 6 (two dots, a boom). Those are nearly the real years of e, f, g and h.
+- Tapping a planet plays only its own drum, once around. As soon as it is on the wheel, its animal hops onto the empty plate and drums along.
+- He has three tries for each song. After the third one the ship shows how it goes. Then there is a new song with one planet on the wheel already, and with two or three stars he also goes back one song.
+- Every star is a row of songs, three, five and seven:
+  - One star: circles light up at once when a dot fits, and he hears the whole song. The first song has only one planet, to show how dots and circles line up. Then there are two that meet on some beat, and then one more that is not playing.
+  - Two stars: he only hears the star get darker, and not who it is, and nothing shows what fits before "Play!". There are three planets. Flares hide three beats: nobody can see how dark it gets there.
+  - Three stars: one circle is a trick. It is only a dark spot on the star, so it stays empty. The band stops at the first wrong beat, so a wrong try tells him little. Some songs have all four planets.
+- Songs are made at random (`drumDeal.ts`), and only used if exactly one way is right, and if someone who thinks one step ahead can't be sure to find it (`luck` in the stop's file).
+
+`drums.test.ts` plays them. How often each pretend player gets a song right within three tries, on the first and the last song of each star, and how often a whole row without losing once (1,500 songs each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks to the end | 100% | 100% | 100% |
+| Starts with the planet that has the fewest places left | 100%, 100%, row 100% | 100%, 76%, row 55% | 85%, 14%, row 0.4% |
+| Turns any planet until it fits | 100%, 100%, row 100% | 78%, 38%, row 7% | 48%, 23%, row 0.02% |
+| Guesses | 58%, 6%, row 1% | 10%, 2%, row 0% | 2%, 2%, row 0% |
+
+No child has tried it yet.
+
+**The floor is lava** (`kind: 'lava'` in the stop's file, `src/minigames/lava.ts`): a glasshopper, a made-up animal, hops from stone to stone in a sea of lava. It picks up all its little ones and goes home. Each stone sinks when it hops off, so the way must never cross itself.
+
+- He taps a stone right next to it. White rings show the ones it can reach. Home only opens when everybody is there.
+- He has three tries for each field. When somebody can't be reached any more, or there is no stone left, the ship beams everybody back to the start. After the third time, the glasshopper shows a way. Then there is a new field, and with two or three stars he also goes back one. "Retry" costs a try, too.
+- Help gets smaller with every star, and grows again when he loses:
+  - One star: a red cross marks every stone that would leave somebody behind, before he hops.
+  - Two stars: he hears it right after a wrong hop. Crosses come after one lost try.
+  - Three stars: he only finds out when he is stuck. After one lost try he hears it right after a wrong hop, and after two he sees the crosses.
+  - A yellow ring shows a good stone: with one star after one lost try, and with two stars after two.
+- Every star is a row of fields, three, five and seven, and each star brings something new:
+  - One star: every stone holds once. Hopping to the nearest little one always works, if he stays away from the crosses.
+  - Two stars: some stones have a white top and hold twice.
+  - Three stars: little volcanoes throw it one stone further, and never sink.
+- Fields are made at random (`lavaDeal.ts`), and only used if the pretend players win them rarely enough. White tops and volcanoes are always needed.
+
+`lava.test.ts` plays them. How often each player wins one try, worked out exactly, on the first and the last field of each star (20 fields each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks to the end | 100% | 100% | 100% |
+| Goes to the nearest little one, but never on a red cross | 100%, 100% | 14%, 0.2% | 3%, 0.2% |
+| Hops anywhere, but never on a red cross | 74%, 44% | 21%, 7% | 32%, 5% |
+| Goes to the nearest little one | 23%, 33% | 12%, 0.2% | 3%, 0.2% |
+| Hops anywhere | 17%, 9% | 10%, 1% | 11%, 1% |
+
+**Two shadows** (`kind: 'shadows'` in the stop's file, `src/minigames/shadows.ts`): two suns shine on one floor, and each throws a shadow on its own wall. Glimmers sleep on both walls and need shade. He drags pieces onto the floor and turns them, until the two shadows fill both pictures exactly.
+
+- **Why pieces, and not loose blocks:** the first demo had single blocks. A simulation showed that the obvious way (highest first, where it fills the most) wins 80 to 100% of those, however big they are. With posts, walls, stairs and corners, turning matters: stairs look like stairs from one sun, and like a plain tower from the other.
+- A glimmer in a shadow opens and glows. A shadow outside of a picture is red. Lanes on the floor show which row belongs to which part of a wall. The gold sun and the gold wall belong together, and so do the red ones.
+- **One star, three towers:** he sees the shadows all the time, and wins as soon as both fit. Every piece he puts down makes both suns sink a bit. He has four times as many as it takes. Taking a piece off and turning it are free. When they are used up, he sees two sunsets, and the next day the same tower starts over with one piece in its place.
+- **Two stars, five towers:** clouds hide the suns, so he has to picture the shadows. "Shine!" opens the clouds, three times for each tower. After the third miss come the sunsets. He loses the last tower he finished, and gets a new one with a piece in its place. Later there are puddles where nothing can stand.
+- **Three stars, seven towers:** the same with corners, a bigger floor, and later one piece too many.
+- He always does the last piece himself, or the last two if it takes more than two.
+- Towers are made at random, from something that was built (`shadowDeal.ts`). They are only used if there are few ways to do it, none of them with fewer pieces, and no two pieces are the same. `luck` keeps out the ones where the obvious way works too often. A hard one takes about 0.1 seconds on a fast computer, so the next one is made while he plays.
+- The walls draw their shadows themselves (`ShadowWall`), so a shadow always covers exactly the squares it should.
+- **The place around it:** a sandy hill on the same moon that he visits, with its black trees, its land and its planet behind (`shadowHill.ts`, `shadowValley.ts`). The camera looks almost level, so that he sees the horizon and both suns above it. The hill with the puzzle leans toward him instead (`TILT`), so that he sees the floor from above. When both suns are down, the wild glimmers on the rocks glow too, and the trees shake when he wins.
+
+`shadow.test.ts` plays them. How often each player gets through a whole run without a sunset (20 towers for each level, 25 games on each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Thinks it through | 100% | 100% | 100% |
+| Sees the shadows and looks one step ahead | 95% | | |
+| Puts the biggest piece first, where it fits best, three tries | | 12% | 0.001% |
+| The same, one try | | 0.8% | under 0.001% |
+| Puts pieces anywhere | 0.02% | under 0.001% | 0% |
+
+**The star furnace** (`kind: 'furnace'` in the stop's file, `src/minigames/furnace.ts`): he sees a star cut open, with four lanes from the middle to the edge. Only the outermost piece of a lane can move, to the outside end of another lane. Two of the same get squeezed into the next heavier one, and on and on if that fits the one below. When everything is one piece, he wins. Every move costs one flame, and a squeeze gives it back. Without flames he can still squeeze. The star falls in as soon as that can't win anymore, or he would drag pieces that all jump back. If it still can, a drag that needs a flame shakes the flames, and the ship says why.
+
+- **Why not like 2048:** in a simulation, swiping the whole board at random won 13 to 72% of the boards, even with a move limit.
+- **The first star of all is a lesson.** The user did not see at first that only the outermost piece moves. So a hand takes it off and carries it to another lane, again and again, until he does it himself (`furnaceHand.ts`), and then it shows the squeeze. Nothing can be squeezed at the start there (`covered`), or he would miss the other half. In every star, the pieces that he can take are bigger than the ones under them, and move a little.
+- **One star, three stars to squeeze:** when he takes a piece, he sees what it would turn into, and a red cross where he would get stuck.
+- **Two stars, five:** he only sees what it would turn into. Lumps of iron are in the way, and nobody can squeeze those.
+- **Three stars, seven:** no help. Some have one piece too many, and he has to burp the right one out. Later he makes iron, which gives no flame back. After the last one the star falls in and explodes, as real ones do when they are full of iron.
+- After a loss he gets the same star again with one more kind of help. The first time the flames run out, he also gets one more flame, but never a second one for the same star. After the third loss he gets another star, and in a long run he goes back one. "Retry" counts as a loss, but gives no flame.
+- The big ones take too long to find on a tablet, so they are ready-made (`made` in `src/content/furnaceCores.ts`).
+
+`furnace.test.ts` plays them. How often each player gets through a whole run without a loss (worked out exactly, for up to 24 boards of each):
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Looks one step ahead, and never where he would get stuck | 100% | 100% | 100% |
+| Looks one step ahead | 72% | 0.06% | under 0.001% |
+| Moves things anywhere | 0.5% | under 0.001% | 0% |
+
+For one star he sees where he would get stuck, so the first row is the one that counts. On its own, a hard star for three stars is won by the second player 2 to 9% of the time.
 
 ### Two maps
 

@@ -36,13 +36,13 @@ function tone(from: number, to: number, at: number, length: number, type: Oscill
   osc.stop(t + length + 0.05)
 }
 
-function hiss(length: number, from: number, to: number, volume: number): void {
-  const t = ctx!.currentTime
+function hiss(length: number, from: number, to: number, volume: number, at = 0, type: BiquadFilterType = 'lowpass'): void {
+  const t = ctx!.currentTime + at
   const source = ctx!.createBufferSource()
   source.buffer = noise
   source.loop = true
   const filter = ctx!.createBiquadFilter()
-  filter.type = 'lowpass'
+  filter.type = type
   filter.frequency.setValueAtTime(from, t)
   filter.frequency.exponentialRampToValueAtTime(to, t + length)
   const gain = ctx!.createGain()
@@ -86,11 +86,26 @@ const effects = {
     tone(330, 262, 0.78, 0.7, 'sawtooth', 0.16)
   },
   sparkle: () => [784, 988, 1319].forEach((f, i) => tone(f, f, i * 0.07, 0.22, 'sine', 0.35)),
+  /** Many tiny glass bells. */
+  chimes: () => Array.from({ length: 22 }, (_, i) => [1319, 1568, 1760, 2093, 2349, 2637][(i * 5) % 6]).forEach((f, i) => tone(f, f, i * 0.13 + ((i * 7) % 5) * 0.03, 0.5, 'sine', 0.1)),
   fanfare: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, f, i * 0.13, 0.3, 'triangle', 0.45)),
 }
 
 export function play(name: keyof typeof effects): void {
   if (ready()) effects[name]()
+}
+
+/** The clock of the sound card, in seconds. Nothing while there is no sound. */
+export const soundTime = (): number | undefined => (ready() ? ctx!.currentTime : undefined)
+
+/** One note at a moment on that clock, so that music stays even when the picture stutters. It slides if it ends somewhere else. */
+export function note(at: number, from: number, to: number, length: number, type: OscillatorType, volume: number): void {
+  if (ready()) tone(from, to, Math.max(0, at - ctx!.currentTime), length, type, volume)
+}
+
+/** The same for a noise without a pitch, like a clap. The filter slides from one pitch to the other. */
+export function noiseAt(at: number, from: number, to: number, length: number, type: BiquadFilterType, volume: number): void {
+  if (ready()) hiss(length, from, to, volume, Math.max(0, at - ctx!.currentTime), type)
 }
 
 let engine: GainNode | null = null

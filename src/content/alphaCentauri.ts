@@ -8,7 +8,6 @@ const ARCHIVE = 'https://exoplanetarchive.ipac.caltech.edu/overview/Proxima%20Ce
 const WEBB = 'https://www.jpl.nasa.gov/news/nasas-webb-finds-new-evidence-for-planet-around-closest-solar-twin/'
 
 const HUBBLE_TERMS = 'https://esahubble.org/copyright/'
-const nasaPage = (id: string): string => `https://images.nasa.gov/details/${id}`
 
 /** One picture shows both of these stars. */
 const bothStars = (side: 'left' | 'right'): Photo => ({
@@ -16,7 +15,7 @@ const bothStars = (side: 'left' | 'right'): Photo => ({
   note: `The ${side} one. Colors added.`,
   alt: `Two bright white stars side by side, with long rays. This one is on the ${side}.`,
   credit: 'ESA/NASA',
-  page: nasaPage('GSFC_20171208_Archive_e000214'),
+  page: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000214',
   terms: HUBBLE_TERMS,
 })
 
@@ -31,21 +30,6 @@ const PHOTOS: Record<string, Photo> = {
     credit: 'ESA/Hubble & NASA',
     page: 'https://esahubble.org/images/potw1343a/',
     terms: HUBBLE_TERMS,
-  },
-  // These two are close to home, and their notes say so.
-  zap: {
-    real: 'photo',
-    note: 'Our Sun, with added colors',
-    alt: 'A flare on our own Sun: a blinding white flash at its edge, with glowing gold loops around it.',
-    credit: 'NASA/SDO/Goddard/Wiessinger',
-    page: nasaPage('GSFC_20171208_Archive_e001057'),
-  },
-  aurora: {
-    real: 'photo',
-    note: 'Earth, from space',
-    alt: 'Green and red lights glow above the round edge of Earth at night, with stars behind them.',
-    credit: 'NASA',
-    page: nasaPage('iss072e159172'),
   },
 }
 
@@ -145,7 +129,10 @@ export const alphaCentauri: Stop = {
       around: { id: 'proxima', far: 2.15, seconds: 22 },
       facts: [
         fact('known', 'b-planet', 'As heavy as Earth', 'This is a real planet, about as heavy as Earth! A year here is only eleven days long, so you would have a birthday every eleven days.', ARCHIVE),
-        fact('known', 'wobble', 'Why is it gray?', 'Nobody has ever seen this planet, so we don’t know its colors. People found it because it tugs on its star, and that makes the star wobble a tiny bit.', ESO),
+        {
+          ...fact('known', 'wobble', 'Why is it gray?', 'Nobody has ever seen this planet, so we don’t know its colors. People found it because it tugs on its star, and that makes the star wobble a tiny bit.', ESO),
+          drawing: { shows: 'wobbles', star: '#dd3a16', note: 'The real wobble is tiny', alt: 'A gray planet goes around a red star, and the star wobbles around in a small circle.' },
+        },
         fact('think', 'facing', 'Always day, always night', 'Scientists think that one side of this planet could always face its star. Then it would be day there forever, and always night on the other side!', ESO),
       ],
     },

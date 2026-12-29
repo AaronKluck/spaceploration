@@ -5357,6 +5357,1392 @@
     "speed": 0.87,
     "pitch": 1
   },
+  "ship-lava-steps": {
+    "text": "Tap a stone next to it, and it hops there. But every stone sinks when it hops off! So think before you hop.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-home": {
+    "text": "That is everybody! Now hop home, to the big green stone!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-not-yet": {
+    "text": "Not home yet! Somebody is still waiting.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cross": {
+    "text": "See the red cross? If we hop there, somebody gets left behind.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cut-off": {
+    "text": "Uh-oh! Now we can’t get to everybody. I will beam you back, and we try again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-stuck": {
+    "text": "Oopsie, no more stones! Beam up, everybody!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-again": {
+    "text": "All right, back to the start!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-watch": {
+    "text": "That was a tricky one. Watch, this was a way! Then I have new stones for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-hint": {
+    "text": "I will help you a bit. The yellow ring shows a good stone!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-thick": {
+    "text": "Look, some stones have a white top! They hold two times.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-jets": {
+    "text": "See the little volcanoes? Hop on one, and whoosh! It throws you one stone further!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-1": {
+    "text": "Everybody is home! Look at them bounce!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-2": {
+    "text": "Hot, hot, hot! But we did it! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-3": {
+    "text": "Boing, boing, home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-4": {
+    "text": "Not one little one left behind!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-5": {
+    "text": "Wow, captain! You looked ahead!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-cheer-6": {
+    "text": "Ha! Too slow, lava!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-1": {
+    "text": "Oopsie! Somebody is all alone there. Again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-2": {
+    "text": "Glub, glub! There goes our stone. Again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-lava-oops-3": {
+    "text": "Eek! No way across. Beam up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-cancri": {
+    "text": "We made it! This star is called 55 Cancri, and it has five planets. I will show you three of them. One is so hot that rock melts there! Tap each thing to find out more.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-cancri-all": {
+    "text": "You found out everything we showed you here! And nobody has ever seen these planets. People found them because they tug on their star.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-paint": {
+    "text": "I painted these, too! Careful, captain, the little one is still hot. Ouch, ouch, ouch! Tap a planet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-planets": {
+    "text": "Those are all my planets, captain! Now let’s go to the hot one! Bring a hat!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-hello": {
+    "text": "Here we are, at the lava ocean! Stay on the rocks, captain, and don’t dip your toes in! Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-all": {
+    "text": "That is my whole shore, captain! But look, the stones out there are sinking, and the little ones are still on them! Quick, let’s bring them home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-puzzle": {
+    "text": "Look, a glasshopper! It is made of glass, and so are its little ones. Help it pick them all up and bring them home!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "lava-cancri-1": {
+    "text": "You brought every little one home!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "lava-cancri-2": {
+    "text": "On Earth, some volcanoes have a lake of lava inside. A dark skin of rock grows on top, breaks, and sinks back down!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-gift": {
+    "text": "And here is a jar of starlight for you, captain! Careful, it is still warm!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-a": {
+    "text": "This star is almost as big as our Sun, only a little bit cooler. It was the first star, after our own Sun, where people found five planets!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-letter": {
+    "text": "People sent a message to this star with a giant radio dish! It flies as fast as light, and it is still on its way. It gets there in the year 2044. You will be a grown-up by then!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-year": {
+    "text": "This planet is called Janssen. It is so close to its star that a year there is shorter than one day here. You would have a birthday every single day!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-hot": {
+    "text": "The day side of this planet is about fifteen hundred degrees hot. That is hot enough to melt rock!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-lava": {
+    "text": "Scientists think that the ground there could be one big ocean of lava. Then the floor would really be lava!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-f": {
+    "text": "This planet is called Harriot. It is just far enough from its star that it is not too hot, and not too cold. But it is much heavier than Earth, more like Saturn.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-d": {
+    "text": "This giant is called Lipperhey, and it is heavier than three Jupiters! It was the first planet people ever found that is as far from its star as Jupiter is from our Sun.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-b": {
+    "text": "This little red star travels along with the big one. But it is really, really far from it. Even light takes about six days to get from one to the other!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-tide": {
+    "text": "Scientists think that there could be giant waves of lava. They would slosh against the shore, right where the day ends and the night begins.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-clouds": {
+    "text": "Scientists think that there could be clouds of tiny lava drops, and that they don’t last long. A big space telescope looked at this planet, and it was different every time!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-dust": {
+    "text": "Scientists think that volcanoes there could blow dust into space, and make a big, patchy cloud of it around the star. But that is only one idea. Nobody is sure.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-caught": {
+    "text": "Scientists think that a giant planet could catch a whole planet, and keep it as a moon. They tried it out in a computer. But nobody has found a moon here yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-purple": {
+    "text": "Scientists think that a moon here might have water. And they think that the first life on Earth might have been purple, long before there was anything green!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-white": {
+    "text": "Scientists think that a giant planet this far from its star could have white clouds made of water, like the ones in our sky.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "cancri-mushballs": {
+    "text": "Scientists think that storms on Jupiter could make mushballs: slush inside, and a shell of ice outside. That is really what they call them!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-tide": {
+    "text": "The whole ocean is lava! It sloshes back and forth, like water in a bathtub. Slosh! It runs up over the land, and slosh, it runs back again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-clouds": {
+    "text": "The clouds here are not made of water. They are made of tiny drops of lava! They get thicker and thicker, and then, poof, they are gone again. I forgot my lava umbrella!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-dust": {
+    "text": "These volcanoes are so strong that their dust flies right out into space! It goes all the way around the star. Achoo!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-caught": {
+    "text": "See the big moon? It used to be a planet all by itself. Then it came too close, and gotcha! The giant caught it, and now it is a moon!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-purple": {
+    "text": "The sea on this moon is purple, like grape juice! It is full of tiny living things, and every one of them is purple.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-white": {
+    "text": "This giant is white all over, like a snowball! But it is not snow. It is all clouds, and there is no ground under them. None at all!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-cancri-mushballs": {
+    "text": "It hails here, but not with little hailstones. With mushballs! They are balls of slush with ice around them. The storm throws them up, and splat, they fall back down. I painted them extra big!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-sun": {
+    "text": "This planet is very, very close to its star. So its sun looks more than sixty times as wide as our Sun looks to us!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-sun": {
+    "text": "It fills up half the sky! And when it pulls on the lava, the whole ocean comes up. Feet up, everybody! Here comes the lava!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-hair": {
+    "text": "On Earth, some volcanoes make threads of glass, as thin as hair! They come from drops of lava that fly through the air and get pulled long and thin. The wind carries them away.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-hair": {
+    "text": "Here the glass grows out of the ground, like grass! And when the hot wind blows, it rings like a thousand tiny bells. Listen!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-hopper": {
+    "text": "Scientists think that nothing like us could ever live in melted rock. But two of them once wondered: what if something very, very different could?",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-cancri-hopper": {
+    "text": "Glasshoppers can! They are made of glass, and they love it hot. They warm their feet on the stones, and when a stone sinks, boing, they hop to the next one!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-steps": {
+    "text": "Pull a planet onto the wheel. Turn it, until all its dots line up with circles. Then press Play!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-twice": {
+    "text": "Look, two circles together! That means two planets go there, on the very same beat.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-extra": {
+    "text": "One of these planets is not playing in this song. Tap them, listen, and find out which one!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-full": {
+    "text": "The wheel is full! Take a planet off first.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-wrong": {
+    "text": "Bonk! Every circle needs a planet, and no circle means no planet. Turn one, and play it again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-answer": {
+    "text": "Oopsie! Listen, this is how it goes!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-help": {
+    "text": "Here is a new song, and I put one planet on for you!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-1": {
+    "text": "Boom chicka boom! What a band!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-2": {
+    "text": "Ha! My engines are dancing!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-3": {
+    "text": "That is it, captain! Shake your boots!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-4": {
+    "text": "Woo hoo! Turn it up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-5": {
+    "text": "Every single beat! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-cheer-6": {
+    "text": "Encore! Encore!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-oops-1": {
+    "text": "Bonk! That one tickled my ears!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-oops-2": {
+    "text": "Oopsie! Look for the red spots!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-oops-3": {
+    "text": "Almost! Try another spot!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-circles": {
+    "text": "See the circles around the edge? Every circle needs a planet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-none": {
+    "text": "And where there is no circle, no planet goes there!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-hear": {
+    "text": "Every planet has its own drum. Tap a planet to hear it, and then listen for it in the song!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-blind": {
+    "text": "Now you only hear the star, and I won’t tell you what fits. Count the circles first, and then press Play!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-flares": {
+    "text": "Whoosh, a flare! It hides a beat, so nobody can see how dark it gets there. Any planet could go there. Or none!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-stops": {
+    "text": "Now it gets tricky, captain. The band stops at the very first wrong beat!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-drums-spot": {
+    "text": "Careful! One circle is a trick. It is only a dark spot on the star. So one circle stays empty!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-trappist1": {
+    "text": "We made it! This star is called TRAPPIST-1. It is tiny, but it has seven planets, and every one of them is about as big as Earth! Tap each thing to find out more.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-trappist1-all": {
+    "text": "You found out everything we showed you here! And nobody has ever seen these planets. People only saw their star get a little bit darker, again and again.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-star": {
+    "text": "This red star is tiny! It is only a little bit bigger than Jupiter. And it is much cooler than our Sun.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-dips": {
+    "text": "Every time a planet flies in front of this star, the star gets a tiny bit darker. That is how people found seven planets here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-b": {
+    "text": "This planet races around its star. A year there takes only a day and a half! You would have a birthday again before the cake is gone.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-c": {
+    "text": "A big space telescope felt how warm this planet is. By day it is nearly hot enough to boil water! But it has no thick air around it to keep it warm at night.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-d": {
+    "text": "This is one of the little ones. It is smaller than Earth, and it weighs less than half as much.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-e": {
+    "text": "This planet is just far enough from its star that it is not too hot, and not too cold. And it is almost as big as Earth!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-air": {
+    "text": "Scientists think that this planet could have air like ours, or maybe none at all. Nobody knows yet! They look at it again and again with a big space telescope to find out.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-f": {
+    "text": "This planet is almost exactly as big as Earth, and almost exactly as heavy, too!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-g": {
+    "text": "While this planet goes around three times, the one before it goes around four times. All seven fit together like that, almost like the beats in a song!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-h": {
+    "text": "This is the planet farthest from its star. But even this one is much closer to its star than Mercury is to our Sun! So all seven are packed close together.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-cooker": {
+    "text": "Scientists think that a star like this one could warm up the planets close to it, deep inside. Some kitchen stoves work the same way! There might be melted rock down there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-shadow": {
+    "text": "Scientists think that the planets here pass in front of each other all the time. With a really big telescope, we might even see it from here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-flip": {
+    "text": "Scientists think that a planet like this could keep one side to its star for a very long time, and then slowly start to turn. They tried it out in a computer.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-riders": {
+    "text": "Scientists think that rocks could fly from planet to planet much faster here than near our Sun, because the planets are so close. If anything tiny lived on one, it might ride along. But nobody has found life there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-forest": {
+    "text": "Scientists think that plants near a red star might not be green. They could even live on a kind of light that our eyes can’t see!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-lights": {
+    "text": "Scientists think that there could be an ocean under the ice here, even though it is so far from its star. The planet stays warm inside! But nobody knows if anything swims in it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-bulge": {
+    "text": "Scientists think that the planets here could tug on each other as they fly past, like our Moon tugs on our sea. This one might feel it the most!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "trappist1-airsnow": {
+    "text": "Scientists think that some of the air on planets like this one could freeze. The whole planet might be covered with frozen air!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-paint": {
+    "text": "Seven planets! That took a lot of paint, captain. I still have some on my nose! Tap a planet!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-cooker": {
+    "text": "This star is a giant magnet, and it spins and spins. That cooks the planet from the inside, like a pot on the stove! Look, the rock down there is melting!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-shadow": {
+    "text": "Whoosh! The planet next door races past, right in front of the sun. Its shadow runs over the ground, faster than a jet! And a few days later, whoosh, here it comes again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-flip": {
+    "text": "One side is all desert, and the other side is all ice. They stay like that for years and years. And then, flop! The planet turns around. The ice melts, the desert freezes, and everybody has to unpack the other socks!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-riders": {
+    "text": "When a big rock crashes here, little rocks fly off and land on the next planet. And tiny living things ride along! So the same critters live on all my planets. Hold on tight!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-forest": {
+    "text": "That dark ring is a forest! Its leaves drink every bit of light, even the kind that you can’t see. So they are black, and very, very shiny.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-lights": {
+    "text": "This planet has a roof of ice, and a deep, dark ocean under it. See the lights? Something down there is glowing, and it swims in giant swirls. I think they are playing tag!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-bulge": {
+    "text": "Here comes the planet next door! It pulls so hard that the whole ocean climbs up into a mountain. And the mountain runs all the way around the planet after it. Surf’s up, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-airsnow": {
+    "text": "It is so cold here that the air freezes, and falls down as snow! On the warm side it turns back into air, and blows around again. So a snowball here is made of nothing but frozen wind!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-planets": {
+    "text": "Those are all seven, captain! Now let’s visit the one with the dark forest! Bring your dancing boots!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-hello": {
+    "text": "Here we are, in the dark forest! Look up, captain! See all those worlds in the sky? Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-all": {
+    "text": "That is my whole forest, captain! But the band has lost its beat! Every drummer follows its own planet. Quick, let’s find out who passes the sun, and when!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "trappist1-sky": {
+    "text": "These planets are really close together. So if you stood on one of them, the next one would sometimes look bigger in the sky than our Moon!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-sky": {
+    "text": "So there are six whole worlds in my sky! Can you count them all? And when one of them flies in front of the sun, it gets dark, and everybody starts to drum!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "trappist1-dish": {
+    "text": "On Earth, young sunflowers turn their heads to follow the Sun, from morning until evening. At night they turn back again, and wait for the next morning.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-dish": {
+    "text": "But here the sun never moves! So my dishleaves all look the same way, for ever and ever. When a shadow comes, they fold up. And when the sun is back, plop, plop, plop, they open again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "trappist1-band": {
+    "text": "People turned these seven planets into real music! Every time a planet goes around, it plays a note. And when one passes the next one, there is a drum.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-band": {
+    "text": "And here is my band! The drumbler drums on its own head. The boomsack goes boom. The clapperling claps with three heads. And the chimeling goes ting! Every one of them plays for its own planet.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-trappist1-puzzle": {
+    "text": "Let’s fly out a bit, captain! From here we can see all of them. Every time a planet flies in front of the sun, it gets dark, and its drummer plays. But who plays when?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "drums-trappist1-1": {
+    "text": "You found out which planets fly past, and when!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "drums-trappist1-2": {
+    "text": "That is really how people found these seven planets. They watched the star, and it got a tiny bit darker, again and again, like a beat!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-trappist1-gift": {
+    "text": "And here is a jar of starlight for you, captain! A red one! Shake it, and it goes boom chicka boom!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-steps": {
+    "text": "Drag a piece onto the floor! Look at the walls. A glimmer wakes up when a shadow covers it.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-turning": {
+    "text": "Tap a piece to turn it! From one side it can look wide, and from the other side thin.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-sinking": {
+    "text": "Every piece you put down takes a bit of time, and the suns go down. Be done before both of them are gone!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-clouds": {
+    "text": "Now there are clouds in front of the suns. Build first, and think of the shadows in your head! Then tap Shine!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-taken": {
+    "text": "See the puddles on the floor? Nothing can stand there. You have to build around them!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-extra": {
+    "text": "I brought one piece too many. Which one don’t you need?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-big": {
+    "text": "Oops, too much shadow! The red squares want to stay in the light.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-look": {
+    "text": "Not yet! Look at both walls. Then move a piece, and the clouds come back.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-sunset": {
+    "text": "One sunset, and another sunset! Now it is dark, and all the glimmers wake up. Tomorrow we try again!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-morning": {
+    "text": "Good morning, two suns! I put one piece in its place for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-again": {
+    "text": "Good morning! Here is a new one, and I put a piece in its place for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-next": {
+    "text": "Both shadows fit! Look how the glimmers glow! Come along, there is another wall!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-1": {
+    "text": "Two suns, two shadows, and one clever captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-2": {
+    "text": "Ooh, they glow! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-3": {
+    "text": "Wide from here, thin from there! Perfect!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-4": {
+    "text": "Not one glimmer left asleep!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-5": {
+    "text": "My own shadow is clapping! Both of them!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-cheer-6": {
+    "text": "Wiggle, wiggle! They love the dark!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-oops-1": {
+    "text": "Hmm, not quite!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-oops-2": {
+    "text": "Almost! One of the walls is not happy.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-oops-3": {
+    "text": "Oopsie! Try turning a piece.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-shadow-oops-4": {
+    "text": "That is a funny shadow! But it does not fit yet.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-kepler16": {
+    "text": "We made it! This is Kepler-16. Look, there are two suns! Everything here is real, but it is much farther apart than it looks. Tap each thing to find out what people know!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-kepler16-all": {
+    "text": "You found out everything we showed you here! All of that is real. And nobody has ever seen a picture of this planet!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-b": {
+    "text": "This sun is small and red. You would need five of them to weigh as much as our Sun!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-hide": {
+    "text": "The two suns go around each other in forty-one days. Seen from Earth, one goes right in front of the other. Then it gets a bit darker!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-first": {
+    "text": "This planet goes around two suns at once! It was the very first planet like that where people were sure.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-cold": {
+    "text": "It is about as big as Saturn, and very cold. One time around both suns takes two hundred and twenty-nine days. That is one year here!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-shadows": {
+    "text": "If you could stand on the ground somewhere here, you would have two shadows! A dark one from the big sun, and a fainter one from the small red sun.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-twice": {
+    "text": "First, people saw the planet pass in front of its suns. Ten years later, other people saw it tug on the big sun, so that it wobbles a little. So it is really there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-half": {
+    "text": "Scientists think that about half of this planet could be rock, and the other half gas. But you could not stand on it. There is no ground, only clouds.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-a": {
+    "text": "This is the bigger one of the two suns. But it is still a bit lighter than our own Sun!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-wobble": {
+    "text": "Scientists think that another planet with two suns could wobble a lot, like a spinning top. Its summers and winters might be all mixed up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-fire": {
+    "text": "Scientists think that a moon with volcanoes could be flying around another giant planet. They found a big cloud there, and something has to make it. But nobody has seen that moon.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "kepler16-moon": {
+    "text": "Scientists think that a moon as heavy as Earth could stay with this planet, and it might even be warm enough for water. But nobody has found a moon there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-paint": {
+    "text": "Nobody has a picture of this planet. So here is mine! I even gave it two moons. Tap it!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-wobble": {
+    "text": "Whoa, look at it wobble! Two suns pull on it, first one and then the other. So it goes around like a spinning top!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-fire": {
+    "text": "The tiny moon is full of volcanoes! They puff and puff, and all that gas makes a golden cloud behind it, like a scarf.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-moon": {
+    "text": "And here comes the big moon! Do you see the two dark spots on the clouds? Those are both its shadows, one for each sun!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-planets": {
+    "text": "That is my planet, captain! Now let’s go down to the big moon. Bring your shadow. Bring both!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-hello": {
+    "text": "Welcome to the big moon, captain! Two suns, so everything has two shadows. Even my nose! Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-all": {
+    "text": "The glimmers want to sleep in the shade, but there is not enough of it. Let’s build them some shadows!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "kepler16-sunsets": {
+    "text": "Here, two suns go down at the end of the day! If you could watch from somewhere near this planet, you would see one sunset, and then another one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-suns": {
+    "text": "Watch this! There goes the big one, and the shadows get long. Now the little red one. Good night, suns! And see what glows in the dark!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "kepler16-black": {
+    "text": "Scientists think that plants under two suns could be black or gray. A black leaf drinks up all the light it can get. But nobody has ever found a plant out there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-tree": {
+    "text": "These are pagoda trees! They are black from top to bottom, and they have a roof for every sunny day. Shake, shake, shake!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "kepler16-warm": {
+    "text": "Scientists think that a big moon here could be warm enough for life, but only if it had thick air, like a blanket. So far, the only life we know about is on Earth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-glimmer": {
+    "text": "Those are glimmers! They do not like the light, so they live on the shady side of the rocks. In the sun they snap shut. In the dark they open up and glow!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-kepler16-puzzle": {
+    "text": "The glimmers on these two walls need shade! One sun shines on each wall. Build something with two shadows, so that every glimmer is in the dark!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "shadows-kepler16-1": {
+    "text": "You thought about two suns at once, and both shadows fit!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "shadows-kepler16-2": {
+    "text": "The same thing can have a wide shadow from one side, and a thin one from the other. Try it at home with a flashlight and a book!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "shadows-kepler16-3": {
+    "text": "And if you ever stand under two suns, look down. You will have two shadows, a dark one and a fainter one.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-kepler16-gift": {
+    "text": "And this is for you, captain! Starlight from two suns, all in one jar. Shake it, and it turns pink!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "cancri-dims": {
+    "text": "Nobody can see this planet. But whenever it goes past its star, the star gets a tiny bit dimmer. That happens about every eighteen hours, again and again! So people know that a planet is there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-furnace-steps": {
+    "text": "Only the outside one of each lane can move. Watch the hand! Take it off, and put it in another lane.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-heat": {
+    "text": "See the flames? Every move costs one. But a squeeze makes heat, so you get it right back!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cross": {
+    "text": "Look out for the red cross! If you put it there, you will get stuck.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-lumps": {
+    "text": "The gray lumps are iron. Nobody can squeeze iron! They are only in the way.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-burps": {
+    "text": "There is one piece too many in this star! It can burp one out. Drag it all the way outside. Which one don’t you need?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-iron": {
+    "text": "Now we make iron! But iron gives no heat back, so keep one flame for the last squeeze!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-full": {
+    "text": "That lane is full!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cold": {
+    "text": "Ooh, so cold! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-another": {
+    "text": "Poof again! This one is stubborn. Here is another star!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-hint": {
+    "text": "The yellow ring shows a good move!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-next": {
+    "text": "Everything in one piece! Look how bright it is! Come along, there is another star!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-1": {
+    "text": "Squish, squash, done!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-2": {
+    "text": "Ooh, that one is heavy! Hee hee!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-3": {
+    "text": "Squeezed like a lemon!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-4": {
+    "text": "Hot, hot, hot! Well done, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-5": {
+    "text": "Not one crumb left over!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-cheer-6": {
+    "text": "I want one of those in my kitchen!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-oops-1": {
+    "text": "Poof! All cold!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-oops-2": {
+    "text": "So cold! Somebody get me a blanket!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-oops-3": {
+    "text": "Oopsie! Out went the light!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-oops-4": {
+    "text": "Flop! Like a cake in the oven!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-squish": {
+    "text": "Now two of the same are on the outside! Drag one onto the other. Squish! They turn into something heavier!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-boom": {
+    "text": "Iron all the way! Now watch out, captain. Three, two, one... kaboom!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "stop-betelgeuse": {
+    "text": "We made it! This is Betelgeuse, and it is gigantic! Everything here is real. Tap each thing to find out what people know!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "stop-betelgeuse-all": {
+    "text": "You found out everything we showed you here! On a winter evening, look for a bright orange star. That is Betelgeuse, so wave at it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-companion": {
+    "text": "Scientists think that a smaller star could be going around the big one. In a new picture they saw a little dot, right beside it! They want to look one more time, to be sure.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-wake": {
+    "text": "Scientists think that the little star might swim through the gas around the big one. It leaves a trail behind it, like a boat in the water!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-size": {
+    "text": "This is one of the biggest stars that people know. More than four hundred million Suns would fit inside!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-young": {
+    "text": "This star is about ten million years old. Our Sun is much older! But giant stars burn everything up much faster.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-burp": {
+    "text": "A few years ago, this star burped! It threw out a big piece of itself, heavier than our Moon. The piece turned into dust, and for some months the star looked much darker.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-far": {
+    "text": "Nobody knows exactly how far away it is. The light that we see from Earth left here more than five hundred years ago!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-end": {
+    "text": "Scientists think that it could take about a hundred thousand years until this star explodes. But nobody knows exactly.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-gulp": {
+    "text": "Scientists think that Betelgeuse could have swallowed a smaller star long ago. Then the big one would spin faster, as if somebody had pushed a merry-go-round.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-straw": {
+    "text": "Scientists think that very clever builders could take gas out of a star, so that it lasts longer. But nobody knows how to do that yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "betelgeuse-sail": {
+    "text": "Scientists think that something could hang in space on a huge, thin sail. Light pushes a tiny bit, and gravity pulls it back. But nobody has built one yet.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-betelgeuse-paint": {
+    "text": "Look, captain! Somebody built something, right beside the little star! Tap it!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-betelgeuse-gulp": {
+    "text": "The big star was very hungry once. So it ate another star! Gulp! And look, it still has to burp!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-betelgeuse-straw": {
+    "text": "See the golden thread? That is a straw! The watching post sips gas from the big star with it. Slurp!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-betelgeuse-sail": {
+    "text": "And it has no engine at all! It hangs on a giant golden sail. The starlight blows into it, and holds it up.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-betelgeuse-planets": {
+    "text": "I knocked, and nobody answers. Come on, let’s go in and have a look!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-betelgeuse-hello": {
+    "text": "Hello? Anybody home? No, they are all gone. But look at those chairs! Who sat in them? Tap around!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-betelgeuse-all": {
+    "text": "Look what they left behind, captain! A box full of tiny stars. Come on, let’s squeeze one!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "betelgeuse-swallow": {
+    "text": "If this star took the place of our Sun, it would swallow Mercury, Venus, Earth and Mars! And its gas would reach about as far as Jupiter.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-betelgeuse-rings": {
+    "text": "Somebody drew your planets on the star! Mercury, gulp! Venus, gulp! Earth, gulp! Mars, gulp! And Jupiter gets very warm toes. Our Sun is only the tiny dot in the middle!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "betelgeuse-still": {
+    "text": "One day this star will explode. But the real one is still there! And it is so far away that the explosion can’t hurt anybody on Earth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-betelgeuse-later": {
+    "text": "This is a later-machine! It shows what happens much, much later. Three, two, one... kaboom! Ooh, look at all the colors! And now backward again. Good as new!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "betelgeuse-alive": {
+    "text": "Scientists think that something could even be alive inside a star. Not like us, but made of long threads with beads on them! Nobody has ever found anything like that.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-betelgeuse-twistle": {
+    "text": "Twistles live in the star! They are all strings and beads, and they swim in fire as if it were a bathtub. Whee, look at them jump!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-betelgeuse-puzzle": {
+    "text": "This is a star furnace! Stars squeeze light things into heavier ones. Can you squeeze everything into one piece?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "furnace-betelgeuse-1": {
+    "text": "You squeezed light things into heavier ones. Big stars really do that, deep inside!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "furnace-betelgeuse-2": {
+    "text": "The last thing they make is iron. After that, a big star falls in, and then it explodes!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "furnace-betelgeuse-3": {
+    "text": "Much of the iron in your blood came from stars that exploded long ago. So a little bit of you was in a star once!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-betelgeuse-gift": {
+    "text": "And this is for you, captain! Light from a giant star, all in one jar. Hold it tight, or it burps!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-furnace-empty": {
+    "text": "That needs a flame, and they are all gone! But a squeeze still works.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
   "tug-to-planet": {
     "text": "That line goes to the big planet! So the planet tugged this one. Try the other balls!",
     "voice": "af_heart",

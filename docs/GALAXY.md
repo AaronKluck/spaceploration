@@ -2,7 +2,7 @@
 
 Where the game could go once he has the warp drive from the alien ruins.
 
-The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri is built, and he has not tried it yet.
+The first half is research with sources, checked on 2026-12-26. The second half is the plan. Alpha Centauri, TRAPPIST-1 and 55 Cancri are built, and he has not tried them yet.
 
 ## Decided and open
 
@@ -102,22 +102,50 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 
 ### 2. TRAPPIST-1
 
-- **We know:** [seven planets](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/), all about as big as Earth, and all closer to their star than Mercury is to the Sun. A year on the nearest takes 1.5 days, and on the farthest 19 (Exoplanet Archive). Their years [fit together like beats in music](https://arxiv.org/abs/1703.04166). From one planet, the next could look [bigger than our Moon](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/).
-- **Scientists think:** one side always faces the star. The [inner planets](https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/) have little or no air.
-- **Nobody knows:** if planet e has air. After four looks, [both answers are equally likely](https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/), and Webb is looking 15 more times. **This could change soon.**
-- **Wow:** six other worlds hanging in the sky, some bigger than the Moon.
-- **To visit:** three planets, the way he visits moons now: b (hot), e (in the middle) and h (cold).
-- **Puzzle: planet drums.** People found these planets because the star gets a tiny bit darker each time one passes in front. He sees and hears the dips as drum beats: one planet every 2 beats, another every 3. From the mixed-up rhythm he works out which planets are playing.
+**Built.** Checked again on 2026-12-28. All its texts and sources are in `src/content/trappist1.ts`.
+
+- **We know:** [seven planets](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/), all about as big as Earth, and all closer to their star than Mercury is to the Sun. The star is [only a little bigger than Jupiter](https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-webb-revealing-about-the-trappist-1-system/). A year on the nearest planet takes 1.5 days, and on the farthest 19 ([Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1)). Their years [fit together like beats in music](https://arxiv.org/abs/1703.04166), and people [made music out of them](https://www.system-sounds.com/trappist-sounds/). From one planet, the next would sometimes look [bigger than our Moon](https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/). Planets b and c have [no thick air](https://arxiv.org/abs/2509.02128).
+- **Nobody knows:** if planet e has air. After four looks, [both answers fit](https://arxiv.org/abs/2509.05407), and Webb is looking 15 more times. **This could change soon.** The line that says so is the fact `trappist1-air`.
+- **What he taps:** the star (two facts) and all seven planets (one fact each, two on e). Seven are a lot, so there is little to hear at each one.
+- **To visit:** the dark forest on planet e, in the ring between day and night. Six other worlds hang in its sky. Black leaves like dishes all look at the red sun. When a world passes in front of it, it gets dark, the leaves fold up, and the animals drum.
+- **The painted planets:** one wonder each, and two on e:
+
+| Planet | What the ship says | Where the idea comes from |
+|---|---|---|
+| b | The star is a magnet and cooks it from the inside, like a stove | [Induction heating](https://arxiv.org/abs/1710.08761) could melt rock deep inside the inner planets |
+| c | The shadow of the planet next door races over the ground | The planets [pass in front of each other](https://arxiv.org/abs/1711.05739) more than once a day |
+| d | Day and night trade places | A planet that is locked to its star [could start to turn now and then](https://arxiv.org/abs/2303.14546) |
+| e | Rocks fly to the next planet, with tiny riders | [Life could travel on rocks](https://arxiv.org/abs/1704.01411) much more easily here than near our Sun |
+| | A black forest | Plants near red stars [might not be green](https://www.nasa.gov/news-release/nasa-nasa-predicts-non-green-plants-on-other-planets/). That page does not say black. The black is ours |
+| f | Lights swim under the ice | There [could be an ocean](https://arxiv.org/abs/2605.26694) under its ice |
+| g | A mountain of water follows the planet next door | The planets [could tug on each other](https://arxiv.org/abs/1809.08166), and g would feel it the most. A [later study](https://arxiv.org/abs/1903.04501) says the star's own tug is stronger |
+| h | It snows air | Some of its air [could freeze](https://arxiv.org/abs/1707.06927) and cover the whole planet |
+
+- **The planet band:** four made-up animals, and each one drums for its own planet. The **drumbler** (g, bongos) mixes a sea urchin, a cicada's drum skin, a brittle star and an axolotl's gills. The **boomsack** (h, boom) mixes a worm snail's corkscrew shell, a grouse's air sacks, a sea anemone and a sea slug. The **clapperling** (f, clap) mixes a starfish, a sea urchin's pincers, a tree frog's toes and an octopus's suckers. Its first version clapped with shells and looked like clams. The **chimeling** (e, ting) is a living arch: an inchworm, a sea slug's horns, a glass sponge and a gecko's toes.
+- **Puzzle: planet drums.** People found these planets because the star gets a tiny bit darker each time one passes in front. He sees and hears the dips as drum beats, and works out who passes when. The rules and numbers are in [DESIGN.md](DESIGN.md#mini-games).
+- **Careful:**
+  - The star and the worlds in the sky are drawn about six times as big as they would look. At their real size, a world there would be as small as our Moon is for us.
+  - From planet e, only b, c and d pass in front of the star. The puzzle's planets are e, f, g and h, because their years fit 2, 3, 4 and 6 beats. That is why the ship flies out first.
+  - Never say that one side *always* faces the star. Most scientists think so, but nobody has proven it.
+  - Do not say that any of these planets has water, air or life, or that b and c are covered in lava.
+  - No real picture shows more than a few dots of light. Every nice picture of these planets is a drawing.
 
 ### 3. 55 Cancri
 
-- **We know:** [five planets](https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc) around a star like our Sun, and two more around a small star that travels with it. The innermost of the five, planet e, is [almost twice as wide as Earth](https://www.jpl.nasa.gov/news/nasas-webb-hints-at-possible-atmosphere-surrounding-rocky-exoplanet/), and about 1,540 °C hot on its day side. A year there takes less than 18 hours.
-- **Scientists think:** the ground is an ocean of lava, and gas from it makes the air. A [2026 study](https://arxiv.org/abs/2606.11866) saw the light of that gas change from visit to visit, and nobody is sure why. It is not published in a journal yet, and its authors ask for no news stories before that, so keep it out of the game until then.
-- **Nobody knows:** if there is any solid ground, and what the volcanoes look like.
-- **Wow:** the floor really is lava, and he has a birthday every day.
-- **To visit:** the lava planet. A robot lands there, as on Venus.
-- **Puzzle: the floor is lava.** Every stone he steps off sinks. He needs a way over all the stones, and picks things up before they are gone.
-- **Careful:** "the diamond planet" is an old idea about this one. I found no current support for it, so leave it out.
+**Built.** Checked again on 2026-12-27. All its texts and sources are in `src/content/cancri.ts`.
+
+- **We know:** [five planets](https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc) around a star [almost as big as our Sun, and a little cooler](https://science.nasa.gov/asset/webb/super-earth-exoplanet-55-cancri-e-artists-concept/). They have names: Janssen (e), Galileo (b), Brahe (c), Harriot (f) and Lipperhey (d). Janssen is [almost twice as wide as Earth](https://www.jpl.nasa.gov/news/nasas-webb-hints-at-possible-atmosphere-surrounding-rocky-exoplanet/), and about 1,540 °C hot on its day side. A year there takes less than 18 hours. A red dwarf about 1,065 times as far away as Earth is from the Sun travels along, and has [two planets of its own](https://arxiv.org/abs/2510.11523). In 2003, people sent a [radio message](https://arxiv.org/abs/physics/0610031) there. It arrives in 2044.
+- **Scientists think:** Janssen has an ocean of lava, and gas from it makes the air. The lava may [slosh against a shore](https://arxiv.org/abs/2601.07080) where day meets night, there may be [clouds of lava drops](https://science.nasa.gov/asset/webb/super-earth-exoplanet-55-cancri-e-artists-concept/) that don't last, and volcanoes may blow [patchy dust around the star](https://arxiv.org/abs/2407.12898). A moon of Harriot [might have pools of water](https://www.jpl.nasa.gov/news/scientists-discover-record-fifth-planet-orbiting-nearby-star/).
+- **Nobody knows:** if there is any solid ground.
+- **What he taps:** both stars, and three of the five planets: Janssen, Harriot and Lipperhey. People know little more about Galileo and Brahe than how heavy they are.
+- **The ship's planets:** Janssen with its sloshing lava, its clouds and its ring of dust. Harriot, which caught a planet and keeps it as a moon with [purple seas](https://astrobiology.nasa.gov/news/was-life-on-the-early-earth-purple/). Lipperhey, all white clouds, where it hails [mushballs](https://www.jpl.nasa.gov/news/shallow-lightning-and-mushballs-reveal-ammonia-to-nasas-juno-scientists).
+- **To visit:** the shore of the lava ocean, between day and night. A sun [more than sixty times as wide as ours](https://science.nasa.gov/asset/webb/super-earth-exoplanet-55-cancri-e-artists-concept/) pulls up a wave of lava, and glass grows there like grass. On Earth, volcanoes really make [threads of glass](https://www.usgs.gov/observatories/hvo/news/volcano-watch-peles-hairs-a-beautiful-hazard-island-hawaii).
+- **Puzzle: the floor is lava.** Every stone sinks when the made-up animal hops off. It picks up its little ones and brings them home. The rules and numbers are in [DESIGN.md](DESIGN.md#mini-games).
+- **Careful:**
+  - "The diamond planet" is an old idea with no current support.
+  - "Three turns for every two years, so it rains lava every evening" is not supported by [what Webb saw](https://arxiv.org/abs/2407.12898).
+  - A [2026 study](https://arxiv.org/abs/2606.11866) of changing gas light was still not in a journal on 2026-12-27, and its authors ask for no news stories before that. Keep it out of the game until then.
+  - Chemists call life in melted rock [not plausible](https://pmc.ncbi.nlm.nih.gov/articles/PMC7345352/), and the game says that nothing like us could live there.
 
 ### 4. Kepler-16
 
@@ -125,19 +153,27 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **Scientists think:** it is about half rock and half gas.
 - **Nobody knows:** if it has moons. Our own giant planets have many, so inventing one is fair.
 - **Wow:** two sunsets, and two shadows, one from each sun.
-- **To visit:** the planet from above, and an invented moon to land on.
-- **Puzzle: two shadows.** Two suns shine on a few blocks and throw one shadow on each wall. He builds one thing out of blocks whose two shadows match two pictures. A second idea is under [long shadows](#long-shadows-an-idea-for-kepler-16).
+- **To visit:** the painted planet from above, and an invented moon to land on, because the planet has no ground. The moon has no name.
+- **The painted planet** (`src/galaxy/pearl.ts`) has pale clouds with blue and rose. It wobbles like a top, as [another planet with two suns](https://arxiv.org/abs/1401.7275) could. A small moon full of volcanoes drags a golden cloud around it ([an idea from WASP-49 b](https://www.jpl.nasa.gov/news/does-distant-planet-host-volcanic-moon-like-jupiters-io/)). A moon [as heavy as Earth](https://arxiv.org/abs/1201.2302) throws two shadows on the clouds.
+- **The moon** (`src/galaxy/duskMoon.ts`): everything has two shadows. One sun goes down, and then the other. The trees are [black](https://phys.org/news/2011-04-black-trees-blossom-world-suns.html), with one roof above the other. **Glimmers** live in the shade: they shut in the light, and open and glow in the dark (`src/galaxy/glimmer.ts`).
+- **Puzzle: two shadows.** See `DESIGN.md`. A second idea, not used, is under [long shadows](#long-shadows-an-idea-not-used).
+- **Left out:** that the planet stopped passing in front of its suns in 2018, seen from Earth, and will start again around 2042. I only found it on Wikipedia and in a newspaper.
+- **Built.** It needs the jars from TRAPPIST-1 and 55 Cancri.
 
 ### 5. Betelgeuse
 
-- **We know:** a red star about [700 times as wide as the Sun](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/). In our solar system it would reach past Jupiter's orbit. In 2019 it got 60% darker, because it burped out a cloud of dust. It will explode one day. He can see it in the winter sky, in Orion.
-- **Scientists think:** the explosion is about 100,000 years away. A small star, Siwarha, goes around it every six years. In January 2026 Hubble's team reported [firm evidence](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/) of its wake.
-- **Nobody knows:** exactly when it will explode, or how far away it is. NASA says 650 in one place and 700 in another, and a [2020 study](https://www.universetoday.com/articles/wow-betelgeuse-might-be-25-closer-than-previously-believed) said about 550.
-- **Real pictures:** [ALMA's](https://www.eso.org/public/images/potw1726a/) shows its lumpy surface, in radio light.
-- **Wow:** the biggest explosion of all is waiting inside it.
-- **To visit:** no planets are known there. He stops at an invented alien watching post.
-- **Puzzle: the star furnace.** Big stars really do squeeze [light stuff into heavier stuff](https://science.nasa.gov/universe/stars/): hydrogen into helium, then carbon, oxygen, silicon, and at last iron. Iron gives nothing back, so the star falls in and explodes. He slides pieces together to make heavier ones, and iron blocks get in the way. The end is the explosion.
-- **Careful:** the real star has not exploded. The big bang happens in an alien machine that shows the future, and Heart says so.
+**Built.** Checked again on 2026-12-28. All its texts and sources are in `src/content/betelgeuse.ts`. It needs the jar from Kepler-16.
+
+- **We know:** a red star about [700 times as wide as the Sun](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/). [More than 400 million Suns](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/) would fit inside. It is only about 10 million years old. In 2019 it [burped out a piece of itself](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/) that weighed several times as much as our Moon. That turned into dust, and the star got 60% darker for some months. It will explode one day, and it is [too far away to hurt anybody](https://earthsky.org/brightest-stars/betelgeuse-will-explode-someday/). He can see it in the winter sky, in Orion.
+- **Scientists think:** a smaller star goes around it about every six years. In January 2026 Hubble's team reported [its wake](https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/), and in July 2026 ESO showed [a picture of the star itself](https://www.eso.org/public/news/eso2611/), taken in December 2024. The team says there is "very little space left for doubt", but wants to see it once more, on the other side. So it is a `maybe`. If they see it again, it can become a `star`, and then something else has to carry the painted side.
+- **Nobody knows:** exactly when it will explode. NASA says in about 100,000 years. One team thinks that it is [much closer to its end](https://arxiv.org/abs/2306.00287), and others [disagree](https://arxiv.org/abs/2306.05600). Nobody knows exactly how far away it is, either: NASA says 650 in one place and 700 in another, and a [2020 study](https://arxiv.org/abs/2006.09837) says about 550. The game uses 650, and Heart says that nobody knows exactly.
+- **Careful with Jupiter:** NASA's page says the star would reach past Jupiter's orbit. That does not fit its own number: 700 times as wide as the Sun ends between Mars and Jupiter. Only its outer gas, [in radio light](https://www.eso.org/public/images/potw1726a/), reaches that far. So the game says that it would swallow Mercury to Mars, and that its gas reaches about as far as Jupiter.
+- **Real pictures**, three in the game: [ALMA's](https://www.eso.org/public/images/potw1726a/) shows the lumpy hot gas around it, in radio light. ESO's [two from 2019](https://www.eso.org/public/images/eso2003c/) show it before and after the burp. An astronaut's [photo of Orion](https://images.nasa.gov/details/sts054-97-018) shows it as an orange dot. ESO's picture of the small star is new, and nobody has asked the user about using it.
+- **What the ship paints** (`src/galaxy/post.ts`, and `sail.ts` for its golden sail): no planet is known there, so it paints the little star, with an invented watching post beside it. The big star [once ate another one](https://arxiv.org/abs/2005.04172). The post sips gas from it through a straw, as in [star lifting](https://arxiv.org/abs/2210.02338). It hangs on a sail that light holds up, as in [Robert Forward's patent](https://patents.google.com/patent/US5183225A/en).
+- **To visit: the watching post** (`src/galaxy/postWorld.ts`, `watchPost.ts`). Nobody is home, and there are only signs of them: three chairs, for somebody with two heads, somebody like a blob, and five little ones. The star fills the sky (`giantStar.ts`). It has the paths of our planets drawn on it, at their true distances for a star 764 times as wide as the Sun. The dots for the planets are much too big.
+- **The later-machine** shows the star explode, and then everything runs backward. Heart has said just before that the real star is still there.
+- **Twistles** (`src/galaxy/twistle.ts`) swim in the star. Two physicists wrote that [threads with beads on them](https://www.lehman.cuny.edu/news/2020/Intelligent-Life-in-Stars.php) could be alive in there.
+- **Puzzle: the star furnace.** See `DESIGN.md`. Big stars really do squeeze [light stuff into heavier stuff](https://science.nasa.gov/universe/stars/): hydrogen into helium, then carbon, oxygen, silicon, and at last iron. **Not true:** two of a kind always make the next one here. Real stars need more than two for some steps, and there are other kinds in between.
 
 ### 6. The Crab pulsar
 
@@ -240,16 +276,16 @@ The stops and the rules at the top are decided. Everything else here is a propos
 |---|---|
 | Ruins | A session of its own. He earns the warp drive |
 | 1. Alpha Centauri | Flare shelter. Built |
-| 2. TRAPPIST-1 | Planet drums |
-| 3. 55 Cancri | The floor is lava |
-| 4. Kepler-16 | Two shadows |
-| 5. Betelgeuse | Star furnace |
+| 2. TRAPPIST-1 | Planet drums. Built |
+| 3. 55 Cancri | The floor is lava. Built |
+| 4. Kepler-16 | Two shadows. Built |
+| 5. Betelgeuse | Star furnace. Built |
 | 6. Crab pulsar | The lighthouse |
 | 7. Sagittarius A* | Echo helpers |
 
 **What he wins (proposed):** a jar of that star's light. It is made up, looks different for every star, and stands on a shelf in the ship. The ship drinks some of it to jump to the next stars. It is the same small thing to build at every stop, and he can collect all seven.
 
-- **Always farther.** 4, 40, 41, 245, about 700, 6,500 and 27,000 light-years. The order teaches the distances by itself.
+- **Always farther.** 4, 40, 41, 245, 650, 6,500 and 27,000 light-years. The order teaches the distances by itself.
 - **From home, and for each jump.** All other distances in this document are from Earth. The jumps are our own calculation, from where each star is in the sky and how far away it is. The game works them out by itself (`src/galaxy/distance.ts`):
 
 | Stop | Light-years from home | This jump | Direction | Up or down |
@@ -258,11 +294,11 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | 2. TRAPPIST-1 | 40 | 42 | 70° | -57° |
 | 3. 55 Cancri | 41 | 77 | 197° | 38° |
 | 4. Kepler-16 | 245 | 250 | 83° | 17° |
-| 5. Betelgeuse | About 700 | 840 | 200° | -9° |
-| 6. Crab pulsar | 6,500 | 5,800 | 185° | -6° |
+| 5. Betelgeuse | 650 | 800 | 200° | -9° |
+| 6. Crab pulsar | 6,500 | 5,900 | 185° | -6° |
 | 7. Sagittarius A* | 27,000 | 33,000 | 0° | 0° |
 
-Direction is for a map seen from above, with our Sun in the middle: 0° points at the center of the galaxy, and it counts counterclockwise. If he goes to 55 Cancri before TRAPPIST-1, that first jump is 43, and Kepler-16 is then 240 away. Betelgeuse's distance is uncertain: at 550 light-years, the jump is only 700. The Crab is almost exactly the opposite way from Sagittarius A*, so the last jump goes back past our Sun.
+Direction is for a map seen from above, with our Sun in the middle: 0° points at the center of the galaxy, and it counts counterclockwise. If he goes to 55 Cancri before TRAPPIST-1, that first jump is 43, and Kepler-16 is then 240 away. Betelgeuse's distance is uncertain: at 550 light-years, the jump is only 700, and at 700 it is 850. The Crab is almost exactly the opposite way from Sagittarius A*, so the last jump goes back past our Sun.
 
 - **It splits once.** After Alpha Centauri he can go to TRAPPIST-1 or 55 Cancri first, and needs both for Kepler-16, as with Mars and Venus.
 - **Side trips open** as soon as he can jump that far. They are never needed.
@@ -276,8 +312,8 @@ Direction is for a map seen from above, with our Sun in the middle: 0° points a
 | Flare shelter | How odd shapes fit together | None. The first one where he builds a whole thing out of pieces. **Built** | Packing puzzles |
 | Star mobile | Heavy and light, near and far | None | Seesaws and hanging mobiles |
 | Flare ferry | What to carry first, and who can't be left alone together | Rover route: he plans steps there too, but about places | River-crossing riddles |
-| Planet drums | Patterns in numbers, by ear and eye | Be a detective: that one is about lines and places | Mastermind |
-| The floor is lava | A way that never crosses itself | Rover route: there the ground stays, and he plans moves blind | One-line puzzles, melting-ice games |
+| Planet drums | Patterns in numbers, by ear and eye | Be a detective: that one is about lines and places. **Built** | Mastermind |
+| The floor is lava | A way that never crosses itself | Rover route: there the ground stays, and he plans moves blind. **Built** | One-line puzzles, melting-ice games |
 | Two shadows | Shapes in 3D | Flare shelter: he builds there too, but flat | Shadow puzzles, building blocks |
 | Star furnace | Keeping space free while pieces join | Diamond wheel: things slide there too, but never join | 2048 and Threes |
 | The lighthouse | Where to be at which moment | Flyby: there he plans pictures, and nothing can catch him | Turn-based sneaking games |
@@ -290,7 +326,7 @@ What each star could add:
 | Flare shelter | Fit the pieces | He turns them, and one is too many | He also flips them over |
 | Star mobile | One bar | A bar that hangs from another bar | Things he has to weigh first |
 | Flare ferry | Three passengers | Bigger ones that need two seats | A guard who keeps the peace |
-| Planet drums | Two planets | Three, and beats that fall together | One planet starts late |
+| Planet drums | One planet, then two | Three, and flares that hide some beats | A circle that is only a spot on the star, and four planets |
 | The floor is lava | Single stones | Stones that hold twice | Jets that push him one stone on |
 | Two shadows | Few blocks, simple pictures | Fewer blocks than he would like | One sun moves, so three pictures |
 | Star furnace | Make carbon | Make silicon, with iron in the way | Make iron at the right place, then boom |
@@ -300,7 +336,7 @@ What each star could add:
 **Risks:**
 
 - **Star furnace is the riskiest for "random clicking must fail".** Swiping at random gets surprisingly far in games like it. It needs a move limit, and the pretend players have to prove it.
-- **Planet drums** must work without sound too, so every beat is also a dot on a line. It is the most like schoolwork (it is really counting in twos and threes), so it needs the most fun around it.
+- **Planet drums** works without sound too, because every beat is also a circle on the wheel. It is the most like schoolwork (it is really counting in twos and threes), so it has animals that drum, and a party after every song.
 - **Echo helpers** is the hardest to explain to a child who doesn't read. Try it on him early.
 - **Two shadows** needs fingers on 3D blocks on a tablet. Try that first.
 
@@ -317,13 +353,13 @@ Two ideas were not picked, and could fit another stop. In a rough simulation, no
 - **Star mobile.** He hangs stars and planets on a bar so that it stays level. Two stars really do go around a balance point like that. It is close to schoolwork. Someone who learns from every tilt won 86% of the first boards and 42% of the last ones, and guessing won 37% and 0.5%.
 - **Flare ferry.** He carries animals to the dark side, and some can't be left alone together. A lot to remember, and little science. Guessing, but never making a mistake that he can see, won 19% of the first boards and 0.5% of the last.
 
-### Long shadows, an idea for Kepler-16
+### Long shadows, an idea not used
 
-First meant for Alpha Centauri. The user liked it, but two suns fit it better. He plants seeds on a small board: flowers need light, shy animals need shade, and trees throw long shadows but need light themselves. He has to picture the shadows before he presses "Grow!". Later, ice melts only in the light, for thirsty plants.
+First meant for Alpha Centauri, and then for Kepler-16, where the user picked two shadows after trying a demo of each. He plants seeds on a small board: flowers need light, shy animals need shade, and trees throw long shadows but need light themselves. He has to picture the shadows before he presses "Grow!". Later, ice melts only in the light, for thirsty plants.
 
 - With two suns, every tree would throw two shadows, and only where they cross is it really dark.
 - On the harder gardens of a rough simulation with one sun, random planting won about 13% of the first ones, 2% of the third, and 0.1% of the hardest, for each try.
-- Weak: it looks a bit like the mirrors. Pick this one or two shadows, not both.
+- Weak: it looks a bit like the mirrors. Kepler-16 has two shadows now, so don't use this one as well.
 
 ## Real or made up, when most is made up
 
@@ -337,7 +373,9 @@ Badges alone will not do it. A six-year-old remembers the picture and the story,
 
 **After Alpha Centauri, go easy on it.** The user wants it said much less often from then on, because he gets the idea. Later stops keep the curtain, the pink edge, the ship's voice, “Let's imagine!” on the button that flips, and one badge above the painted planets. They leave out `cards`, and then the made-up world has no badges and no sorting. Nobody says “made up”, “imagine” or “pretend” there, not even the ship (`stops.test.ts` checks). “Warp is made up” only shows on the first jump. What is real still has its badge, and “Scientists think” is still said out loud.
 
-**Real photos at a stop** follow the rules in `DESIGN.md`. A `photo` can go with what is really there, and with "Could it be?". One from closer to home, such as a flare on our Sun or green lights on Earth, says so in its note. At Alpha Centauri, the two big stars and Proxima have one. There is no real picture of Proxima's planets or of its flares, so those have none. Webb's picture of the maybe-planet is left out on purpose: it is a blurry red ring that says nothing without its labels.
+**Photos at a stop show only what we know.** The user decided this on 2026-12-28. A `photo` shows the real thing itself, or the telescope or dish that the fact is about, so most facts have none, and that is fine. Nothing behind the curtain has a picture, not even at "Could it be?", and `photos.test.ts` checks that. No stand-ins from closer to home either, such as a lava lake in Hawaii for a planet that nobody has seen. Alpha Centauri has its two big stars and Proxima. Webb's picture of the maybe-planet is left out on purpose: it is a blurry red ring that says nothing without its labels. 55 Cancri has its two stars in one infrared picture, and a radio dish like the one that sent the message. TRAPPIST-1 has its star as one orange dot, and the Webb telescope, which felt how warm planet c is. Kepler-16 has both suns in one dot, and the Kepler telescope that found the planet.
+
+**A moving drawing can show how people found out.** `drawing` on a fact pops up where a photo would, and it says "Drawing". There are two (`src/places/drawing.ts`): the star `dims` when a planet goes past it (Janssen, and the seven of TRAPPIST-1), and it `wobbles` when a planet tugs on it (Proxima b). Both show far more than really happens, so the `note` says so. The fact itself has to explain it out loud. With reduced motion they stand still at the moment that matters.
 
 **Real pictures** exist for HR 8799, Betelgeuse, Wolf-Rayet 140, the Crab, Sagittarius A* and PDS 70. They belong before the curtain. Two things need care:
 
@@ -438,13 +476,13 @@ To add a stop:
 ## Weak spots in the plan as a whole
 
 - **It is big.** Each new puzzle in our solar system took a session of its own and many rounds of fixing. Seven more is as much again.
-- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are about four, and no pictures. Without the photo hunt, landing and digging, a stop is also shorter than a planet, and more depends on its one puzzle.
+- **Real facts are thin.** Saturn has seven good facts with pictures. For Kepler-16 there are seven from good sources, and no picture of the planet. Without the photo hunt, landing and digging, a stop is also shorter than a planet, and more depends on its one puzzle.
 - **Only three of the seven main stops have a known planet with ground.** Kepler-16, Betelgeuse, the Crab and Sagittarius A* need an invented place for the puzzle.
 - **He is six and a half now.** The last stops may come a year or more from now, so their puzzles can be harder than today's, and should not be designed yet.
 
 ## Not checked
 
-- No child has tried a puzzle yet. The flare shelter has pretend players in its tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
+- No child has tried a puzzle yet. The flare shelter, the planet drums, the floor is lava and the two shadows have pretend players in their tests. Long shadows, the star mobile and the flare ferry only had rough simulations that are not in the repo.
 - Webb was going to look for the planet at Alpha Centauri A [again in August 2026](https://en.wikipedia.org/wiki/Alpha_Centauri_Ab). I found no result.
 - The pictures were found through their official pages. Nobody has looked at each one to see if it is clear enough for a photo card.
 - Some sources are news pages or preprints and not the final papers: SS 433 (a reprint of the observatory's own release), 55 Cancri in 2026, and Proxima c. Hawking's bet and the sunset-ring idea come from magazine and society pages.

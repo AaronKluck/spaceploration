@@ -1,0 +1,149 @@
+/* ---------- The star furnace ---------- */
+
+.furnace .pretend {
+  pointer-events: none;
+}
+
+.furnace-tools {
+  position: absolute;
+  right: calc(var(--edge) + 6px);
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.furnace-tools .row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.star-count,
+.flames,
+.chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px 12px;
+}
+
+.star-count i {
+  width: 24px;
+  height: 24px;
+  background: #d8cfb9;
+  border-radius: 50%;
+}
+
+.star-count i.now {
+  background: #f08a1c;
+}
+
+.star-count i.got {
+  background: #2f9e4f;
+}
+
+.chain svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.chain b {
+  color: #8d7fb8;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* What he has to make here. */
+.chain .goal {
+  padding: 5px;
+  background: #ffe07a;
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px #f0a51c;
+}
+
+.chain .goal svg {
+  width: 40px;
+  height: 40px;
+}
+
+.flames {
+  background: #4a1626;
+  box-shadow: 0 5px 0 #2a0a14;
+}
+
+.flames i {
+  width: 20px;
+  height: 28px;
+  background: #7a4150;
+  border-radius: 50% 50% 48% 48% / 68% 68% 34% 34%;
+  clip-path: polygon(50% 0, 72% 26%, 100% 55%, 92% 85%, 50% 100%, 8% 85%, 0 55%, 22% 38%, 34% 44%);
+}
+
+.flames i.on {
+  background: radial-gradient(circle at 50% 78%, #fff3b0 18%, #ffb52e 46%, #ff5a1a 78%);
+}
+
+.flames.low i.on {
+  animation: beat 0.7s ease-in-out infinite;
+}
+
+/* A burp that the star has left. */
+.flames u {
+  width: 34px;
+  height: 26px;
+  margin-left: 8px;
+  background: radial-gradient(circle at 30% 62%, #d99a72 30%, transparent 32%), radial-gradient(circle at 58% 42%, #e8b48e 34%, transparent 36%), radial-gradient(circle at 78% 66%, #c98560 26%, transparent 28%);
+}
+
+.furnace-retry:disabled {
+  opacity: 0.45;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .furnace-tools {
+    right: 12px;
+    left: 12px;
+    bottom: 18px;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .furnace .star-count,
+  .furnace .flames,
+  .furnace .chain {
+    padding: 8px 11px 10px;
+  }
+
+  .star-count i {
+    width: 17px;
+    height: 17px;
+  }
+
+  .furnace .furnace-retry {
+    min-height: 46px;
+    padding: 2px 18px 6px;
+  }
+
+  .chain svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .chain .goal svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .furnace-tools {
+    bottom: 12px;
+    transform: scale(0.72);
+    transform-origin: bottom right;
+  }
+}

@@ -58,12 +58,27 @@ export interface Fact {
 }
 
 /** The part of a fact that goes on a card. Facts about stars are only this, because they have no globe. */
-export type Told = Pick<Fact, 'id' | 'title' | 'level' | 'text' | 'source' | 'photo'>
+export type Told = Pick<Fact, 'id' | 'title' | 'level' | 'text' | 'source' | 'photo'> & {
+  /** Pops up instead of a photo. */
+  drawing?: Drawing
+}
+
+/** A moving drawing of how people found something out that no camera can show. It never calls itself a photo. */
+export interface Drawing {
+  /** The star gets dimmer when a planet goes past it, or it wobbles when a planet tugs on it. */
+  shows: 'dims' | 'wobbles'
+  /** The color of the star. */
+  star: string
+  /** What is not the way it really is, in a few simple words. */
+  note: string
+  /** Says what happens in it, for someone who cannot see it. */
+  alt: string
+}
 
 /** Everything on it must be true: a picture made from radar or on a computer never calls itself a photo. */
 export interface Photo {
   /** What it really is. `photos` are many joined into one, and `model` is a 3D view a computer made from real pictures. */
-  real: 'photo' | 'photos' | 'radar' | 'heat' | 'model'
+  real: 'photo' | 'photos' | 'radar' | 'radio' | 'heat' | 'model'
   /** Whatever else is not the way our eyes would see it, or what to look at, in a few simple words. */
   note?: string
   /** Says what is in it, for someone who cannot see it. */

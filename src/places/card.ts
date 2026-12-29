@@ -39,11 +39,6 @@ export class Card {
     const { title, level, text } = fact
     this.open(title, level !== 'madeUp' && badge(level), el('p', {}, text), button)
     this.fact = fact
-    this.showPhoto(fact)
-  }
-
-  /** The photo of a fact, beside whatever the card shows now. Nothing happens if it has none. */
-  showPhoto(fact: Told): void {
     this.print.show(fact)
   }
 

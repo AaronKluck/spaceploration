@@ -1,13 +1,18 @@
 import type { Photo, Told } from '../content/places'
 import { el, icon } from '../core/dom'
+import { drawing } from './drawing'
 
 const files = import.meta.glob<string>('../photos/*.webp', { eager: true, query: '?url', import: 'default' })
 const pictures = new Map<string, HTMLImageElement>()
+
+/** This many letters of a credit fit on one line under the smallest photo. */
+const ONE_LINE = 40
 
 const LABELS: Record<Photo['real'], string> = {
   photo: 'REAL photo!',
   photos: 'REAL photos, joined',
   radar: 'REAL radar picture',
+  radio: 'REAL radio picture',
   heat: 'REAL heat picture',
   model: '3D, from real pictures',
 }
@@ -27,16 +32,24 @@ function picture(file: string, alt: string): HTMLImageElement {
   return img
 }
 
-/** What goes under a photo. */
-function words({ real, note, credit }: Photo): Node[] {
-  return [el('b', {}, LABELS[real]), ...(note ? [el('em', {}, note)] : []), el('small', {}, credit)]
+/** What goes under a photo or a drawing. */
+function words({ photo, drawing: drawn }: Told): Node[] {
+  if (drawn) return [el('b', { class: 'drawn' }, 'Drawing'), el('em', {}, drawn.note)]
+  if (!photo) return []
+  return [el('b', {}, LABELS[photo.real]), ...(photo.note ? [el('em', {}, photo.note)] : []), creditOf(photo)]
 }
 
-/** A real photo that pops up beside a card, like a picture that just came out of his camera. A tap fills the screen with it. */
+/** Many terms ask us to say that a picture was changed. All of them were made smaller, and most were cut. */
+function creditOf({ credit, terms }: Photo): HTMLElement {
+  const text = terms ? `${credit} · Changed to fit` : credit
+  return el('small', { class: text.length > ONE_LINE ? 'long' : '' }, text)
+}
+
+/** A real photo or a drawing that pops up beside a card, like a picture that just came out of his camera. A tap fills the screen with it. */
 export class Print {
   /** The space it may use. It gets as big as fits in there. */
   readonly root = el('div', { class: 'print-room' })
-  readonly big = el('button', { class: 'big-print', label: 'Make the photo small again', onclick: () => this.shrink() })
+  readonly big = el('button', { class: 'big-print', label: 'Make the picture small again', onclick: () => this.shrink() })
   private readonly small = el('button', { class: 'print', onclick: () => this.grow() })
 
   constructor() {
@@ -45,12 +58,12 @@ export class Print {
     this.hide()
   }
 
-  show({ id, photo }: Told): void {
-    const img = pictures.get(id)
-    if (!photo || !img) return
-    this.small.replaceChildren(img, ...words(photo))
-    this.small.setAttribute('aria-label', `Make the photo big: ${photo.alt}`)
-    this.big.replaceChildren(picture(img.src, photo.alt), el('span', { class: 'print-words' }, ...words(photo)), icon('close'))
+  show(fact: Told): void {
+    const picture = fact.drawing ? drawing(fact.drawing) : pictures.get(fact.id)
+    if (!picture) return
+    this.small.replaceChildren(picture, ...words(fact))
+    this.small.setAttribute('aria-label', `Make the picture big: ${(fact.drawing ?? fact.photo)?.alt}`)
+    this.big.replaceChildren(picture.cloneNode(true), el('span', { class: 'print-words' }, ...words(fact)), icon('close'))
     this.root.hidden = false
   }
 

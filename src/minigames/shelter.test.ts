@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { stops, type Cover } from '../content/stops'
+import { stops, type Cover, type ShelterRules } from '../content/stops'
 import { clearSquares, coveredBy, dark, fits, holes, isWon, moved, square, startOf, turned, type Board, type Piece, type Put, type State, type Turn, type Turns } from './shelterBoard'
 import { deal, mayHelp, openingOf, stepsFor, type Deal } from './shelterDeal'
 import { guesser, nestler, thinker, wins, type Player } from './shelterPlayers'
 import { answers, looksLike, nextTurn } from './shelterThinking'
 
-const { levels } = stops.alphaCentauri.imagined.puzzle
+const { levels } = stops.alphaCentauri.imagined.puzzle as ShelterRules
 const SHIELDS = levels.flatMap((covers, star) => covers.map((rules, i) => ({ star: star + 1, number: i + 1, rules })))
 const DEALS = 16
 const PLAYS = 25

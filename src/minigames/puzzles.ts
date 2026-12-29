@@ -3,14 +3,18 @@ import { stops, type Stop } from '../content/stops'
 import type { Screen } from '../core/engine'
 import { balloonScreen } from './balloon'
 import { digScreen } from './dig'
+import { drumScreen } from './drums'
 import { flybyScreen } from './flyby'
 import { foldScreen } from './fold'
+import { furnaceScreen } from './furnace'
+import { lavaScreen } from './lava'
 import { mirrorScreen } from './mirrors'
 import { isStop, nextStarAt, type PuzzleId } from './puzzleStars'
 import { ringScreen } from './ringCrash'
 import { rollScreen } from './roll'
 import { roverScreen } from './rover'
 import { shelterScreen } from './shelter'
+import { shadowScreen } from './shadows'
 import { slingshotScreen } from './slingshot'
 import { tugScreen } from './tug'
 
@@ -51,5 +55,13 @@ function stopPuzzle(stop: Stop, stars: number): Screen {
   switch (puzzle.kind) {
     case 'shelter':
       return shelterScreen(stop, puzzle, stars)
+    case 'lava':
+      return lavaScreen(stop, puzzle, stars)
+    case 'drums':
+      return drumScreen(stop, puzzle, stars)
+    case 'shadows':
+      return shadowScreen(stop, puzzle, stars)
+    case 'furnace':
+      return furnaceScreen(stop, puzzle, stars)
   }
 }
