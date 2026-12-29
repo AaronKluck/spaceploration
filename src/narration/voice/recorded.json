@@ -6532,5 +6532,17 @@
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
+  },
+  "ship-echo-both": {
+    "text": "Look, two buttons for one gate! Somebody has to stand on each of them at the same time.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-echo-three": {
+    "text": "Light can go around a black hole twice! So now you have two echoes, and the second one is even later.",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

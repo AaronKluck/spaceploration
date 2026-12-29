@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest'
-import { after, isOpen, meant, movesFrom, opensIn, standing, startOf, boardOf, type Tile } from './echoBoard'
-import { deal, type Station } from './echoDeal'
-import { chance, guesser, hurrier, watcher } from './echoPlayers'
+import { after, isOpen, meant, movesFrom, opensIn, standing, startOf, boardOf, type Board, type Tile } from './echoBoard'
+import { ECHO_LEVELS } from './echoLevels'
+import { chance, guesser, hurrier, thinker, watcher } from './echoPlayers'
+import { lateFor, pack, unpack } from './echoShelf'
+import { ECHO_STATIONS } from './echoStations'
 import { EchoMind } from './echoThinking'
 
 /** A way from left to right: start, plate, two tiles, gate, goal. His echo is three steps behind. */
@@ -32,22 +34,45 @@ it('lets him walk out of a gate that hides the tile behind it', () => {
   expect(meant(line, 4, 6, 5)).toBe(5)
 })
 
-const EASY: Station[] = [
-  { size: { wide: 5, tall: 3 }, tiles: 9, doors: 1, late: 4, spare: 3, straight: true, gentle: true },
-  { size: { wide: 5, tall: 3 }, tiles: 11, doors: 1, late: 4, spare: 2.5, gentle: true },
-  { size: { wide: 5, tall: 4 }, tiles: 13, doors: 2, late: 4, spare: 2.2, gentle: true },
-]
+const places = ECHO_LEVELS.flatMap((all, star) => all.map((rules, place) => ({ star, place, rules, name: `${star + 1} star, station ${place + 1}` })))
+const boardsOf = (star: number, place: number): Board[] => ECHO_STATIONS[star][place].map((text) => unpack(text, lateFor(ECHO_LEVELS[star][place])))
 const mean = (all: number[]): number => all.reduce((sum, one) => sum + one, 0) / all.length
 
-it.each(EASY.map((rules, i) => [i + 1, rules] as const))('is easy to win and hard to guess, on easy station %i', (n, rules) => {
-  const boards = Array.from({ length: 20 }, () => deal(rules))
-  for (const board of boards) {
-    // He can't do it without his echo.
-    expect(new EchoMind({ ...board, late: [] }).shortest).toBe(Infinity)
-    expect(new EchoMind(board).way(startOf(board)).length).toBeLessThanOrEqual(board.steps)
-    expect(chance(board, watcher)).toBeCloseTo(1)
+it('has three, five and seven stations, and enough different ones for each', () => {
+  expect(ECHO_STATIONS.map((all) => all.length)).toEqual([3, 5, 7])
+  for (const all of ECHO_STATIONS.flat()) expect(new Set(all).size).toBeGreaterThanOrEqual(8)
+})
+
+it('reads a station the way it was written, also in a mirror', () => {
+  const [text] = ECHO_STATIONS[1][0]
+  expect(pack(unpack(text, [4]))).toBe(text)
+  for (const turn of [1, 2, 3]) {
+    const mirrored = unpack(text, [4], turn)
+    expect(pack(mirrored)).not.toBe(text)
+    expect(new EchoMind(mirrored).shortest).toBe(new EchoMind(unpack(text, [4])).shortest)
   }
-  expect(mean(boards.map((board) => chance(board, guesser)))).toBeLessThan(0.05)
-  // On the first one, he wins even before he has noticed what his echo does.
-  if (n === 1) expect(mean(boards.map((board) => chance(board, hurrier)))).toBeCloseTo(1)
+})
+
+it.each(places)('can be won, but not by guessing or without the echo: $name', ({ star, place }) => {
+  const boards = boardsOf(star, place)
+  for (const board of boards) {
+    expect(new EchoMind({ ...board, late: [] }).shortest).toBe(Infinity)
+    expect(new EchoMind(board).shortest).toBeLessThanOrEqual(board.steps)
+  }
+  expect(mean(boards.map((board) => chance(board, guesser)))).toBeLessThan(0.03)
+})
+
+it.each(places.filter(({ rules }) => rules.gentle))('is always won by somebody who only looks at the next gate: $name', ({ star, place }) => {
+  for (const board of boardsOf(star, place)) expect(chance(board, watcher)).toBeCloseTo(1)
+})
+
+it('is won by everybody on the very first station, even before he has noticed his echo', () => {
+  for (const board of boardsOf(0, 0)) expect(chance(board, hurrier)).toBeCloseTo(1)
+})
+
+it.each(places.filter(({ rules }) => rules.think))('takes some planning: $name', ({ star, place, rules }) => {
+  const boards = boardsOf(star, place)
+  for (const board of boards) expect(chance(board, watcher)).toBeLessThanOrEqual(rules.luck!)
+  // Checking some of them is enough, because this one thinks for a long time.
+  for (const board of boards.slice(0, 4)) expect(chance(board, thinker(rules.think!))).toBeLessThan(0.35)
 })

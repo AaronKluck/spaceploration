@@ -57,19 +57,55 @@ const child = (patience: boolean): Player => (board, trail, moves) => {
 export const watcher = child(true)
 export const hurrier = child(false)
 
+/** Knows all the rules, but only thinks `ahead` steps ahead. From there he hopes that every gate is open. */
+export const thinker = (ahead: number): Player => (board, trail, moves) => {
+  const away = board.tiles.map((_, i) => far(board, i, [board.goal], () => true))
+  const all = moves.map((to) => {
+    let edge = [after(trail, to)]
+    const seen = new Set(edge.map((one) => keyOf(board, one)))
+    let best = Infinity
+    for (let steps = 1; edge.length; steps++) {
+      // Closer to the goal is best, and sooner is a little better.
+      for (const [at] of edge) best = Math.min(best, away[at] * 100 + steps)
+      if (steps === ahead) break
+      edge = edge.flatMap((one) => (isWon(board, one) ? [] : movesFrom(board, one).map((then) => after(one, then)))).filter((one) => !seen.has(keyOf(board, one)) && !!seen.add(keyOf(board, one)))
+    }
+    return best
+  })
+  return moves.filter((_, i) => all[i] === Math.min(...all))
+}
+
 /** Exactly how likely this player is to win before the steps are used up. */
 export function chance(board: Board, player: Player): number {
-  const known = new Map<string, number>()
-  const from = (trail: Trail, left: number): number => {
-    if (isWon(board, trail)) return 1
-    if (!left) return 0
-    const key = `${keyOf(board, trail)} ${left}`
+  let won = 0
+  const first = startOf(board)
+  /** Everywhere he can be after so many steps, and how likely that is. */
+  let now = new Map([[keyOf(board, first), { trail: first, odds: 1 }]])
+  const known = new Map<number, Trail[]>()
+  const choices = (key: number, trail: Trail): Trail[] => {
     const old = known.get(key)
-    if (old !== undefined) return old
-    const liked = player(board, trail, movesFrom(board, trail))
-    const odds = liked.reduce((sum, to) => sum + from(after(trail, to), left - 1), 0) / (liked.length || 1)
-    known.set(key, odds)
-    return odds
+    if (old) return old
+    const all = player(board, trail, movesFrom(board, trail)).map((to) => after(trail, to))
+    known.set(key, all)
+    return all
   }
-  return from(startOf(board), board.steps)
+  for (let left = board.steps; left; left--) {
+    const then: typeof now = new Map()
+    for (const [key, { trail, odds }] of now) {
+      const all = choices(key, trail)
+      for (const one of all) {
+        const part = odds / all.length
+        if (isWon(board, one)) {
+          won += part
+          continue
+        }
+        const to = keyOf(board, one)
+        const same = then.get(to)
+        if (same) same.odds += part
+        else then.set(to, { trail: one, odds: part })
+      }
+    }
+    now = then
+  }
+  return won
 }

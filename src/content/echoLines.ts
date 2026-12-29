@@ -10,6 +10,8 @@ export const ECHO_LINES = {
   opened: ship('echo-opened', 'Ha! Your echo stepped on the button, and opened the gate for you! Go, go, go!'),
   wait: ship('echo-wait', 'You are faster than your echo! Tap Wait, and let it catch up.'),
   shapes: ship('echo-shapes', 'Two gates and two buttons! Look at the shapes, to see which ones belong together.'),
+  both: ship('echo-both', 'Look, two buttons for one gate! Somebody has to stand on each of them at the same time.'),
+  three: ship('echo-three', 'Light can go around a black hole twice! So now you have two echoes, and the second one is even later.'),
   dark: ship('echo-dark', 'Uh-oh, your lamp is empty! I will beam you back, and we try again.'),
   again: ship('echo-again', 'All right, back to the start!'),
   watch: ship('echo-watch', 'That was a tricky one. Watch, this is a way! Then I have a new one for you.'),

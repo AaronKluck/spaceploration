@@ -8,37 +8,34 @@ import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './lava.css'
 import './echo.css'
 import { after, isWon, movesFrom, opensIn, standing, startOf, type Trail } from './echoBoard'
-import { deal, DealAhead, type Station } from './echoDeal'
+import { ECHO_LEVELS } from './echoLevels'
 import { EchoPanel } from './echoPanel'
+import { pickStation } from './echoShelf'
 import { EchoStage } from './echoStage'
 import { EchoMind } from './echoThinking'
 import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 
 const TRIES = 3
-/** Milliseconds of every picture for making the next station. */
-const WORK = 3
 /** Help he gets: numbers show when his echo opens a gate, and a yellow ring shows a good step. Every station he loses adds one. */
 const HELP = { numbers: 2, good: 3 }
 
 export interface EchoRules extends Prize {
   kind: 'echo'
-  /** One station after another, for every star. */
-  levels: Station[][]
 }
 
 /** He walks to the crystal, and his echo does the same a few steps later. Together they get through the gates. More `stars` are harder. */
 export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: number): Screen {
-  const stations = rules.levels[stars - 1]
+  const stations = ECHO_LEVELS[stars - 1].length
   const stage = new EchoStage()
   const panel = new EchoPanel(stop, () => step(trail[0]), retry)
 
-  let done = Math.min(runAt(stop.id, stars), stations.length - 1)
+  let done = Math.min(runAt(stop.id, stars), stations - 1)
   let losses = 0
   let tries = TRIES
-  let board = deal(stations[done])
-  let ahead = nextOne()
-  let mind = new EchoMind(board)
+  let board = pickStation(stars, done)
+  /** Only made when he needs help, because that takes a moment. */
+  let mind: EchoMind | undefined
   let trail: Trail = startOf(board)
   let left = board.steps
   let mode: 'ready' | 'busy' = 'ready'
@@ -49,22 +46,20 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
   stage.lay(board, trail)
   begin()
 
-  function nextOne(): DealAhead | undefined {
-    return stations[done + 1] && new DealAhead(stations[done + 1])
-  }
+  const thinking = (): EchoMind => (mind ??= new EchoMind(board))
 
   function begin(): void {
     trail = startOf(board)
     left = board.steps
     next = undefined
     stage.reset(trail)
-    panel.showStations(done, stations.length)
+    panel.showStations(done, stations)
     ready()
   }
 
-  function newStation(made = deal(stations[done])): void {
-    board = made
-    mind = new EchoMind(board)
+  function newStation(): void {
+    board = pickStation(stars, done)
+    mind = undefined
     tries = TRIES
     stage.lay(board, startOf(board))
     begin()
@@ -76,7 +71,7 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
     panel.showBeams(tries, TRIES)
     panel.showLamp(left, board.steps)
     panel.canRetry(left < board.steps)
-    const good = help() >= HELP.good && mind.toGo(trail) <= left ? mind.way(trail)[0] : undefined
+    const good = help() >= HELP.good && thinking().toGo(trail) <= left ? thinking().way(trail)[0] : undefined
     panel.canWait(true, good === trail[0])
     const counts = new Map<number, number>()
     if (help() >= HELP.numbers) {
@@ -103,6 +98,13 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
     const steps = opensIn(board, trail, gate)
     if (steps === 0 && there.slice(1).some((i) => board.tiles[i].kind === 'plate')) tell(ECHO_LINES.opened)
     else if (steps) tell(ECHO_LINES.wait)
+  }
+
+  /** A new kind of station needs a word before he starts. */
+  function explain(): void {
+    if (board.late.length > 1) tell(ECHO_LINES.three)
+    else if (board.tiles.filter(({ kind, color }) => kind === 'plate' && !color).length > 1) tell(ECHO_LINES.both)
+    else if (board.tiles.some(({ color }) => color === 1)) tell(ECHO_LINES.shapes)
   }
 
   // ---------- Walking ----------
@@ -134,19 +136,17 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
     done++
     losses = 0
     keepRun(stop.id, stars, done)
-    panel.showStations(done, stations.length)
+    panel.showStations(done, stations)
     panel.canRetry(false)
     stage.dance()
     play('fanfare')
-    if (done === stations.length) return later(2400, celebrate)
+    if (done === stations) return later(2400, celebrate)
     const cheer = ECHO_CHEERS[(done + stars) % ECHO_CHEERS.length]
     later(300, () => shipSays(cheer))
     later(Math.max(2400, speakingTime(cheer.text)), () => {
-      const made = ahead!.finish()
-      ahead = nextOne()
-      newStation(made)
+      newStation()
       quiet()
-      if (board.tiles.some(({ color }) => color === 1)) tell(ECHO_LINES.shapes)
+      explain()
     })
   }
 
@@ -189,7 +189,7 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
       trail = after(trail, to)
       stage.step(trail, () => later(140, () => walk(rest)))
     }
-    later(500, () => walk(mind.way(trail)))
+    later(500, () => walk(thinking().way(trail)))
   }
 
   function afterLoss(): void {
@@ -197,7 +197,6 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
     if (stars > 1 && done) {
       done--
       keepRun(stop.id, stars, done)
-      ahead = nextOne()
     }
     newStation()
     if (help() >= HELP.good) tell(ECHO_LINES.hint)
@@ -230,7 +229,8 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
   // Only the first star explains it.
   if (stars > 1) for (const line of [ECHO_LINES.two, ECHO_LINES.plate, ECHO_LINES.opened, ECHO_LINES.wait, ECHO_LINES.shapes]) heard.add(line)
   later(500, () => tell(ECHO_LINES.intro))
-  if (import.meta.env.DEV) Object.assign(globalThis, { echo: { tap, way: () => mind.way(trail), now: () => ({ mode, left, done, tries, trail, board }) } })
+  if (done) later(500 + speakingTime(ECHO_LINES.intro.text), explain)
+  if (import.meta.env.DEV) Object.assign(globalThis, { echo: { tap, way: () => thinking().way(trail), now: () => ({ mode, left, done, tries, trail, board }) } })
 
   return {
     scene: stage.scene,
@@ -238,7 +238,6 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
     ui: panel.ui,
     tap: (ray) => tap(stage.pick(ray)),
     update(dt) {
-      ahead?.work(WORK)
       stage.update(dt)
     },
     dispose: quiet,

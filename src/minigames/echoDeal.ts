@@ -1,5 +1,6 @@
 import { boardOf, type Board, type Kind, type Tile } from './echoBoard'
-import { chance, guesser, watcher } from './echoPlayers'
+import { chance, guesser, thinker, watcher } from './echoPlayers'
+import { lateFor } from './echoShelf'
 import { EchoMind } from './echoThinking'
 
 type Random = () => number
@@ -26,33 +27,11 @@ export interface Station {
   gentle?: true
   /** How often somebody like that may win on the others, from 0 to 1. */
   luck?: number
-  /** He has to wait for his echo, or go a longer way, at least this many steps. */
-  wait?: number
+  /** Somebody who knows all the rules, but only thinks this many steps ahead, loses most of the time. */
+  think?: number
 }
 
-export function deal(rules: Station, random: Random = Math.random): Board {
-  for (;;) {
-    const made = tryDeal(rules, random)
-    if (made) return made
-  }
-}
-
-/** Makes the next station a little at a time while he plays. */
-export class DealAhead {
-  private made?: Board
-
-  constructor(private readonly rules: Station) {}
-
-  work(ms: number): void {
-    const end = performance.now() + ms
-    while (!this.made && performance.now() < end) this.made = tryDeal(this.rules, Math.random)
-  }
-
-  finish(): Board {
-    return this.made ?? deal(this.rules)
-  }
-}
-
+/** Tries to make one station at random. Most of them are no good, and then it returns nothing. */
 export function tryDeal(rules: Station, random: Random): Board | undefined {
   const { doors, late, echoes = 1, plates = 1 } = rules
   const cells = lump(rules, random)
@@ -78,7 +57,7 @@ export function tryDeal(rules: Station, random: Random): Board | undefined {
     for (let i = 0; i < (color ? 1 : plates); i++) special.set(rest.pop()!, { kind: 'plate', color })
   })
   const tiles = cells.map(([x, y], i): Tile => ({ x, y, kind: 'floor', ...special.get(i) }))
-  const all = Array.from({ length: echoes }, (_, i) => late * (i + 1))
+  const all = lateFor(rules)
   const board = boardOf(tiles, start, all, 0)
   // Every door has to matter, and he can't do it without his echoes.
   if (tiles.some(({ kind }, i) => kind === 'door' && walk(board, (n) => n !== i) < Infinity)) return undefined
@@ -93,6 +72,7 @@ export function tryDeal(rules: Station, random: Random): Board | undefined {
   if (chance(board, guesser) > GUESSING) return undefined
   const odds = chance(board, watcher)
   if (rules.gentle ? odds < 0.999 : odds > (rules.luck ?? 1)) return undefined
+  if (rules.think && chance(board, thinker(rules.think)) > 0.34) return undefined
   return board
 }
 

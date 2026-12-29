@@ -4,7 +4,6 @@ import '../../src/style.css'
 import '../../src/galaxy/galaxy.css'
 import './demo.css'
 import { PerspectiveCamera } from 'three'
-import type { Station } from '../../src/minigames/echoDeal'
 import { el, icon } from '../../src/core/dom'
 import { run, show, step, type Screen } from '../../src/core/engine'
 import { setRoutes } from '../../src/core/router'
@@ -20,18 +19,7 @@ addEventListener('unhandledrejection', (e) => problem(e.reason))
 document.querySelector('#sound')!.remove()
 document.querySelector('#full')!.remove()
 
-const EASY: Station[] = [
-  { size: { wide: 5, tall: 3 }, tiles: 9, doors: 1, late: 4, spare: 3, straight: true, gentle: true },
-  { size: { wide: 5, tall: 3 }, tiles: 11, doors: 1, late: 4, spare: 2.5, gentle: true },
-  { size: { wide: 5, tall: 4 }, tiles: 13, doors: 2, late: 4, spare: 2.2, gentle: true },
-]
-/** Only to feel if it stays interesting. The real levels for two and three stars come later. */
-const HARD: Station[] = [
-  { size: { wide: 5, tall: 4 }, tiles: 14, doors: 2, late: 4, spare: 1.4, luck: 0.1 },
-  { size: { wide: 5, tall: 4 }, tiles: 14, doors: 1, plates: 2, late: 3, spare: 1.5, luck: 0.1 },
-  { size: { wide: 5, tall: 4 }, tiles: 14, doors: 1, plates: 2, late: 3, echoes: 2, spare: 1.5, luck: 0.1 },
-]
-const rules = { kind: 'echo', levels: [EASY, EASY, HARD] } as unknown as EchoRules
+const rules = { kind: 'echo' } as unknown as EchoRules
 
 const menu = (): Screen => holeScreen(false)
 
@@ -51,7 +39,8 @@ function holeScreen(isAlone: boolean): Screen {
   const back = el('div', { class: 'screen' }, el('button', { class: 'round top-left', label: 'Back', onclick: () => show(menu) }, icon('back')))
   const ui = isAlone ? back : el('div', { class: 'demo-menu' }, el('section', { class: 'panel' }, el('h2', {}, 'Two of you'),
     el('button', { class: 'go', onclick: open(1) }, 'One star', el('span', {}, 'Three easy stations, for him')),
-    el('button', { onclick: open(3) }, 'Three stars', el('span', {}, 'Three hard ones, for you')),
+    el('button', { onclick: open(2) }, 'Two stars', el('span', {}, 'Five in the middle')),
+    el('button', { onclick: open(3) }, 'Three stars', el('span', {}, 'Seven hard ones, for you')),
     el('button', { onclick: () => show(() => holeScreen(true)) }, 'Just look', el('span', {}, 'Only the black hole'))))
   return {
     scene, camera, ui,
