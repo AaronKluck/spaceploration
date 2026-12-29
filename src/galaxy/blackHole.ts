@@ -16,7 +16,7 @@ const EDGE = Math.sqrt(27) / 2
 /** How far out the picture goes, how far away we are, and where the glowing gas begins and ends. */
 const REACH = 15
 const AWAY = 32
-const GAS = { from: 2.7, to: 11.8 }
+const GAS = { from: 2.7, solid: 7.5, to: 13.4 }
 /** The table: how many ways of the light, and how many spots on each. */
 const [WAYS, SPOTS] = [512, 256]
 /** Half a turn is straight past the hole. Light can go around farther than that. */
@@ -196,9 +196,10 @@ const SHADER = /* glsl */ `
   vec4 glowAt(float way, float turn, float miss, vec3 side) {
     float u = pathAt(way, turn).r;
     float r = 1.0 / max(u, 0.001);
-    // It hides what is behind it nearly up to its edges.
-    float there = smoothstep(${GAS.from.toFixed(2)}, ${(GAS.from + 0.3).toFixed(2)}, r) * smoothstep(${GAS.to.toFixed(2)}, ${(GAS.to * 0.93).toFixed(2)}, r);
-    if (there <= 0.0) return vec4(0.0);
+    float there = smoothstep(${GAS.from.toFixed(2)}, ${(GAS.from + 0.3).toFixed(2)}, r);
+    // This is 0 at the rim and 1 where the gas is solid.
+    float deep = clamp((${GAS.to.toFixed(2)} - r) / ${(GAS.to - GAS.solid).toFixed(2)}, 0.0, 1.0);
+    if (there * deep <= 0.0) return vec4(0.0);
     vec3 spot = cos(turn) * vec3(0.0, 0.0, 1.0) + sin(turn) * side;
     vec3 x = normalize(cross(gas, vec3(0.0, 0.0, 1.0))), y = cross(gas, x);
     float around = atan(dot(spot, y), dot(spot, x)) / 6.2831853;
@@ -211,6 +212,9 @@ const SHADER = /* glsl */ `
     vec3 one = textureGrad(streaks, vec2(around - (clock.x - 0.5) * speed, high), dx, dy).rgb;
     vec3 two = textureGrad(streaks, vec2(around - (clock.y - 0.5) * speed + 0.37, high + 0.31), dx, dy).rgb;
     vec3 grain = mix(one, two, abs(clock.x * 2.0 - 1.0));
+    // Toward the rim the gas comes apart: thin streaks go first, and thick ones reach farther out.
+    float wisp = smoothstep(0.3, 0.7, grain.x * 0.55 + grain.z * 0.45);
+    there *= smoothstep(0.0, 0.55, deep - (1.0 - wisp) * 0.45) * smoothstep(0.0, 0.8, deep);
     float thick = smoothstep(0.3, 0.7, grain.x) * 0.55 + grain.y * 0.35;
     // Hot clumps and dark gaps, so that he can see it go around.
     float clump = smoothstep(0.5, 0.74, grain.z);
@@ -221,7 +225,7 @@ const SHADER = /* glsl */ `
     float push = pow(shift, 2.4);
     float heat = pow(3.2 / r, 1.35) * push * (0.22 + thick) * bright;
     // Yellow close to the hole, then orange, then dark red. Clumps change that only a little.
-    float near = 1.0 - (r - ${GAS.from.toFixed(2)}) / ${(GAS.to - GAS.from).toFixed(2)};
+    float near = 1.0 - (r - ${GAS.from.toFixed(2)}) / 8.8;
     near += (min(thick, 1.4) - 0.75) * 0.26 + (push - 1.0) * 0.1;
     vec3 color = mix(vec3(0.42, 0.018, 0.006), vec3(0.95, 0.11, 0.012), smoothstep(0.02, 0.38, near));
     color = mix(color, vec3(1.0, 0.31, 0.03), smoothstep(0.3, 0.66, near));
@@ -249,11 +253,14 @@ const SHADER = /* glsl */ `
     float first = atan(gas.z, -dot(side, gas));
     vec4 back = glowAt(way, first + 3.14159265, miss, side);
     vec4 front = glowAt(way, first, miss, side);
-    color = mix(color, back.rgb, back.a);
+    // The lower arc is gone behind all of the front, also where that is thin, or the two would cross.
+    float reach = 1.0 / max(pathAt(way, first).r, 0.001);
+    float hidden = max(front.a, smoothstep(${GAS.from.toFixed(2)}, ${(GAS.from + 0.3).toFixed(2)}, reach) * smoothstep(${GAS.to.toFixed(2)}, ${(GAS.to * 0.86).toFixed(2)}, reach));
+    color = mix(color, back.rgb, back.a * (1.0 - hidden));
     color = mix(color, front.rgb, front.a);
     // Light that went around even more often is one thin line.
     float line = (miss - EDGE - 0.035) / max(0.03, dot_);
-    color += vec3(1.0, 0.62, 0.3) * exp(-line * line) * 0.9 * (1.0 - front.a) * bright;
+    color += vec3(1.0, 0.62, 0.3) * exp(-line * line) * 0.9 * (1.0 - hidden) * bright;
 
     float edge = 1.0 - smoothstep(${(REACH * 0.55).toFixed(2)}, ${REACH.toFixed(1)}, miss);
     gl_FragColor = vec4(color, edge);
