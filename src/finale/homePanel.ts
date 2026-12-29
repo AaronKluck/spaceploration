@@ -5,7 +5,6 @@ import { calm } from '../core/engine'
 import { note, soundTime } from '../core/sound'
 import { rounded } from '../galaxy/distance'
 import { namePin } from '../galaxy/pins'
-import { starRow } from '../minigames/starPicker'
 import { JARS } from './homeCues'
 import './flightHome.css'
 
@@ -45,7 +44,7 @@ export class HomePanel {
 
   private starAt(id: StopId): HTMLElement {
     const { name, lightYears } = stops[id]
-    const pin = namePin(name, () => undefined, name, el('small', {}, `${Math.round(lightYears).toLocaleString('en-US')} light-years`), starRow(id))
+    const pin = namePin(name, () => undefined, name, el('small', {}, `${Math.round(lightYears).toLocaleString('en-US')} light-years`))
     pin.tabIndex = -1
     const star = el('div', { class: 'home-star', 'data-star': id }, el('i'), pin)
     const [wide, tall] = IN_THE_SKY[id]
@@ -104,11 +103,6 @@ export class HomePanel {
   /** Points at one star, or at none. */
   point(id?: StopId): void {
     for (const star of this.stars) star.classList.toggle('look', star.dataset.star === id)
-  }
-
-  /** Shows the little stars under the names: 2 lights up the second one, and 3 the third one. */
-  showWins(stars: 0 | 2 | 3): void {
-    this.ui.dataset.wins = `${stars}`
   }
 
   end(...inside: (Node | string)[]): void {

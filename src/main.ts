@@ -9,6 +9,7 @@ import { run, step } from './core/engine'
 import { setUpFullScreen } from './core/fullScreen'
 import { go, setRoutes } from './core/router'
 import { duckFall } from './finale/duckFall'
+import { flightHome } from './finale/flightHome'
 import { imaginedScreen } from './galaxy/imaginedScreen'
 import { starsPage } from './galaxy/starsPage'
 import { stopScreen } from './galaxy/stopScreen'
@@ -28,7 +29,7 @@ import type { WorldId } from './world/worlds'
 
 setRoutes({
   title: () => title(),
-  map: (r) => map(r.travelTo, r.around),
+  map: (r) => map(r.travelTo, r.around, r.isHome),
   starMap: () => starMap(),
   secretRoom: () => secretRoom(),
   stars: (r) => starsPage(r.fromHome),
@@ -37,8 +38,9 @@ setRoutes({
   imagined: (r) => imaginedScreen(r.id),
   finale: (r) => {
     remember(save.told, FINALE_SEEN)
-    return duckFall(() => go({ name: 'stop', id: r.id, isBack: true }))
+    return duckFall(() => go({ name: 'stop', id: r.id, isBack: true }), () => go({ name: 'flightHome' }))
   },
+  flightHome: () => flightHome(() => go({ name: 'map', isHome: true })),
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   puzzle: (r) => puzzleScreen(r.id, r.stars),

@@ -4,8 +4,8 @@ import { show, type Screen } from './engine'
 
 export type Route =
   | { name: 'title' }
-  /** `around` opens it close to a planet and its moons, or to the asteroid belt. */
-  | { name: 'map'; travelTo?: PlaceId; around?: Cluster }
+  /** `around` opens it close to a planet and its moons, or to the asteroid belt. With `isHome`, he just came home from the last star. */
+  | { name: 'map'; travelTo?: PlaceId; around?: Cluster; isHome?: boolean }
   /** The strange pieces from the moons, put together. */
   | { name: 'starMap' }
   /** Behind the round door in the ruins. */
@@ -19,6 +19,8 @@ export type Route =
   | { name: 'imagined'; id: StopId }
   /** What he can watch there, once he has won the jar. */
   | { name: 'finale'; id: StopId }
+  /** From the last star back to our Sun, past all the others. */
+  | { name: 'flightHome' }
   | { name: 'hangar'; target: RocketGoal }
   | { name: 'place'; id: PlaceId }
   /** Whatever earns the prize there, such as digging. Without `stars`, he plays for the next star he does not have. */

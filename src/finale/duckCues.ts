@@ -30,7 +30,7 @@ export const CUES = {
   why: { long: STOPPED, lines: [[0.3, LINES.stop], [4.2, LINES.closer], [8.8, LINES.earth], [17.2, LINES.steep]] },
   /** It gets longer and longer. */
   noodle: { long: BESIDE / SLOW, lines: [[0.3, LINES.noodle], [9.8, LINES.spaghetti]] },
-  end: { long: Infinity, lines: [[0.8, LINES.middle], [6.5, LINES.box]] },
+  end: { long: Infinity, lines: [[0.8, LINES.middle], [6.5, LINES.box], [11.5, LINES.home]] },
 } satisfies Record<string, Cues>
 
 export type Part = keyof typeof CUES

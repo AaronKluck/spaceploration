@@ -6,7 +6,7 @@ import { play, rumble } from '../core/sound'
 import type { WarpShip } from '../galaxy/warpShip'
 import { hush, quiet, say, speakingTime } from '../narration/narrator'
 import { AroundHole } from './aroundHole'
-import { CUES, JARS, ONE_STAR, PARTS, timesOf, type Part } from './homeCues'
+import { CUES, JARS, ONE_STAR, PARTS, type Cues, type Part } from './homeCues'
 import { HomeNight } from './homeNight'
 import { HomePanel } from './homePanel'
 import { PastStars } from './pastStars'
@@ -23,16 +23,15 @@ interface Scenery {
 const { clamp, lerp, smoothstep } = MathUtils
 
 /** Once around the black hole, past the stars where he has been, and home, where he finds them all in the sky. */
-export function flightHome(done: () => void, first: Part = 'around'): Screen {
+export function flightHome(done: () => void): Screen {
   const camera = new PerspectiveCamera(50, 1, 0.01, 200)
   const around = new AroundHole(camera)
   const stars = new PastStars(camera)
   const home = new HomeNight(camera)
   const panel = new HomePanel(el('button', { class: 'round top-left', label: 'Back', onclick: done }, icon('back')), stars.pins.root, () => begin('sky'))
-  let name = first
+  let name: Part = 'around'
   let time = 0
   let nextLine = 0
-  let times = timesOf(first)
 
   const night = (more: Partial<Scenery> = {}): Scenery => ({ stage: home, update: (t, dt) => home.update(t, dt), ...more })
 
@@ -79,13 +78,9 @@ export function flightHome(done: () => void, first: Part = 'around'): Screen {
       },
       says: (line) => panel.point((['', 'alphaCentauri', 'sagittariusA', '', 'betelgeuse'] as const)[line] || undefined),
     }),
-    puzzles: night({
-      begin: () => panel.point(),
-      says: (line) => panel.showWins(([0, 2, 3] as const)[line]),
-    }),
     end: night({
       begin() {
-        panel.showWins(0)
+        panel.point()
         panel.end(el('h2', {}, 'Welcome home!'), el('button', { class: 'big go', onclick: done }, 'Done'))
       },
     }),
@@ -94,22 +89,22 @@ export function flightHome(done: () => void, first: Part = 'around'): Screen {
   function begin(part: Part): void {
     name = part
     time = nextLine = 0
-    times = timesOf(part)
     quiet()
     panel.show(part)
     story[part].begin?.()
   }
 
   function speakUp(): void {
-    if (time < (times.starts[nextLine] ?? Infinity)) return
-    const [, line] = CUES[name].lines[nextLine]
+    const { lines }: Cues = CUES[name]
+    const [at, line] = lines[nextLine] ?? [Infinity]
+    if (time < at) return
     say(line)
     if (line.by) story[name].stage.ship.talk(speakingTime(line.text) / 1000 - 1)
     story[name].says?.(nextLine)
     nextLine++
   }
 
-  begin(first)
+  begin('around')
   return {
     get scene() {
       return story[name].stage.scene
@@ -120,7 +115,7 @@ export function flightHome(done: () => void, first: Part = 'around'): Screen {
       time += dt
       story[name].update(time, dt)
       speakUp()
-      const left = times.long - time
+      const left = CUES[name].long - time
       const fades = name === 'arrive' && !calm.matches
       panel.ui.classList.toggle('fades', fades && left < 0.9)
       if (left <= 0) begin(PARTS[PARTS.indexOf(name) + 1])

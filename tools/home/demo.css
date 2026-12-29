@@ -1,4 +1,0 @@
-.demo-menu { position: fixed; inset: 0; display: grid; place-items: center; }
-.demo-menu .panel { display: grid; gap: 14px; max-width: 440px; margin: 16px; }
-.demo-menu .panel p { margin: 0; }
-.problem { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 20; margin: 0; padding: 8px; background: #fff; color: #a00; }

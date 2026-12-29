@@ -106,7 +106,7 @@
   transform: translateX(-50%);
 }
 
-.flight-home:is([data-part='sky'], [data-part='puzzles'], [data-part='end']) .home-stars {
+.flight-home:is([data-part='sky'], [data-part='end']) .home-stars {
   position: absolute;
   inset: 0;
   display: block;
@@ -172,55 +172,6 @@
   scale: 1.12;
 }
 
-/* ---------- The little stars under the names ---------- */
-
-.flight-home[data-part='puzzles']:is([data-wins='2'], [data-wins='3']) .home-star {
-  & small {
-    display: none;
-  }
-
-  & .star-row {
-    padding: 4px 9px;
-    margin: 9px 0 7px;
-    background: #fff;
-    border-radius: 99px;
-    animation: show-wins 1.2s ease-in-out infinite;
-  }
-
-  & .line-icon {
-    width: 24px;
-    height: 24px;
-  }
-}
-
-@keyframes show-wins {
-  from,
-  to {
-    box-shadow: 0 0 0 4px #ff9a1f;
-  }
-
-  50% {
-    box-shadow: 0 0 0 8px #ff9a1f66;
-  }
-}
-
-/* The ones that he could still win blink. */
-.flight-home[data-part='puzzles'][data-wins='2'] .star.empty:nth-child(2) .line-icon,
-.flight-home[data-part='puzzles'][data-wins='3'] .star.empty .line-icon {
-  animation: could-win 1.2s infinite;
-}
-
-@keyframes could-win {
-  50% {
-    fill: var(--go);
-    scale: 1.25;
-  }
-}
-
-.flight-home[data-part='puzzles'] .home-jars {
-  opacity: 0.35;
-}
-
 .flight-home .home-end {
   position: absolute;
   bottom: calc(34px + clamp(42px, min(10vw, 12vh), 77px));
@@ -251,20 +202,6 @@
 @media (max-width: 600px) {
   .home-star {
     top: calc(var(--ty) * 0.8% + 17%);
-  }
-}
-
-@media (max-width: 600px), (max-height: 480px) {
-  .flight-home[data-part='puzzles']:is([data-wins='2'], [data-wins='3']) .home-star {
-    & .star-row {
-      padding: 2px 6px;
-      margin: 6px 0 5px;
-    }
-
-    & .line-icon {
-      width: 19px;
-      height: 19px;
-    }
   }
 }
 
@@ -300,7 +237,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flight-home .star-row,
   .home-jars img.lit {
     animation: none !important;
   }

@@ -26,7 +26,4 @@ export const HOME_LINES = {
   mammoths: heart('mammoths', 'And the light from around the black hole takes twenty-seven thousand years. When it left, mammoths still walked on Earth!'),
   back: heart('back', 'So when you look up at night, you look back in time!'),
   find: heart('find', 'You can find Betelgeuse yourself, on a winter evening. For most of the others, you need a telescope.'),
-  puzzles: ship('puzzles', 'And captain? All the puzzles are still there, at every planet and every star. You can go back any time!'),
-  two: ship('two', 'See the little stars under the names? Go back to a puzzle, and pick two stars. That one is trickier!'),
-  three: ship('three', 'And then three stars! That one is super tricky. Can you win them all?'),
 } satisfies Record<string, Line>
