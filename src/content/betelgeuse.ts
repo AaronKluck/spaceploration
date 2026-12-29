@@ -9,7 +9,7 @@ const ESO = 'https://www.eso.org/public/news/eso2611/'
 
 const ESO_TERMS = 'https://www.eso.org/public/outreach/copyright/'
 
-/** For each fact with a real picture. The three from ESO are the only ones from there: see "Real photos" in DESIGN.md. */
+/** For each fact with a real picture. The user approved each one from ESO: see "Real photos" in DESIGN.md. */
 const PHOTOS: Record<string, Photo> = {
   // Its colors are added too. The ring and the cross are drawn on.
   companion: {

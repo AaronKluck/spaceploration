@@ -1,4 +1,5 @@
 import { ECHO_LEVELS } from '../minigames/echoLevels'
+import type { Photo } from './place'
 import { starlight } from './starlight'
 import type { StarFact, Stop } from './stops'
 
@@ -6,7 +7,45 @@ const NASA = 'https://science.nasa.gov/universe/black-holes/'
 const ANATOMY = 'https://science.nasa.gov/universe/black-holes/anatomy/'
 const PICTURE = 'https://www.eso.org/public/news/eso2208-eht-mw/'
 
-const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `sagittariusA-${id}`, title, level, text, source, checked: '2026-12-29' })
+/** For each fact with a real picture. */
+const PHOTOS: Record<string, Photo> = {
+  // Webb watched it for nine hours on April 7, 2024. It is only one tiny dot, and a brighter dot looks bigger to the camera.
+  flash: {
+    real: 'photos',
+    note: '3 hours later. Colors added.',
+    alt: 'The same black sky twice, with one small dot of light. In the second picture, the dot is much brighter.',
+    credit: 'NASA, ESA, CSA, F. Yusef-Zadeh',
+    page: 'https://science.nasa.gov/asset/webb/infrared-flickers-and-flares-from-sagittarius-a/',
+  },
+  // The black hole is in the brightest spot, right in the middle.
+  heavy: {
+    real: 'heat',
+    note: 'Bright spot: the middle',
+    alt: 'A wide band of glowing orange clouds, full of tiny stars. The brightest spot is in the middle.',
+    credit: 'NASA/JPL-Caltech',
+    page: 'https://science.nasa.gov/photojournal/the-milky-way-center-aglow-with-dust/',
+  },
+  // From ESO, which the user approved: see "Real photos" in DESIGN.md. It is an average of many pictures made from the same radio light.
+  picture: {
+    real: 'radio',
+    note: 'Glowing gas. Colors added.',
+    alt: 'A blurry orange ring with three brighter spots, around a dark middle. The dark middle is the shadow of the black hole.',
+    credit: 'EHT Collaboration',
+    page: 'https://www.eso.org/public/images/eso2208-eht-mwa/',
+    terms: 'https://www.eso.org/public/outreach/copyright/',
+  },
+  // Infrared, with colors added. ESA wants the whole credit. weic2617e shows where the black hole is.
+  tracks: {
+    real: 'photo',
+    note: 'Black hole hides in the middle',
+    alt: 'Hundreds of bright stars between glowing red clouds. The black hole is in the middle, but there is nothing to see.',
+    credit: 'ESA/Webb, NASA & CSA, F. Peißker, J. Lu, F. Yusef-Zadeh, N. B. Sabha, C. Chan',
+    page: 'https://esawebb.org/images/weic2617f/',
+    terms: 'https://esawebb.org/copyright/',
+  },
+}
+
+const fact = (level: StarFact['level'], id: string, title: string, text: string, source: string): StarFact => ({ id: `sagittariusA-${id}`, title, level, text, source, checked: '2026-12-29', photo: PHOTOS[id] })
 
 /** The giant black hole in the middle of our galaxy, and the last stop of the big trip. */
 export const sagittariusA: Stop = {
