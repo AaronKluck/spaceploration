@@ -26,7 +26,7 @@ class PostWorld implements World {
   readonly scene = sceneIn('space', 95).scene
   readonly things: World['things']
   private readonly star = new GiantStar()
-  private readonly post = watchPost()
+  private readonly post = watchPost(this.star.group.position)
   private readonly herd = HERD.map(([x, y, z, size], i) => {
     const one = new Twistle(i * 2.3)
     one.group.position.set(x, y, z)
