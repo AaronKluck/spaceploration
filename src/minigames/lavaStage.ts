@@ -36,6 +36,7 @@ export class LavaStage {
   private readonly rings = Array.from({ length: 4 }, ringMark)
   private readonly crosses = Array.from({ length: 4 }, crossMark)
   private readonly good = goodMark()
+  private marks: Mark[] = []
   /** `deep` is how far a stone has sunk, from 0 to 1. */
   private stones: (StoneModel & { deep: number })[] = []
   private board!: Board
@@ -69,6 +70,12 @@ export class LavaStage {
   }
 
   mark(marks: Mark[]): void {
+    this.marks = marks
+    this.placeMarks()
+  }
+
+  private placeMarks(): void {
+    const { marks } = this
     this.rings.forEach((ring, i) => this.put(ring, marks.filter(({ isTrap }) => !isTrap)[i]))
     this.crosses.forEach((cross, i) => this.put(cross, marks.filter(({ isTrap }) => isTrap)[i]))
     this.put(this.good, marks.find(({ isGood }) => isGood))
@@ -162,6 +169,7 @@ export class LavaStage {
     this.stones.forEach(({ group }, i) => this.view.spot(i, 0, group.position))
     this.jets = this.board.stones.flatMap(({ kind }, i) => (kind === 'jet' ? [this.view.spot(i, 0.3)] : []))
     this.crew.place()
+    this.placeMarks()
   }
 
   /** Down it goes if nobody can stand on it any more. */
