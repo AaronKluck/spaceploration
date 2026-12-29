@@ -16,7 +16,7 @@ const EDGE = Math.sqrt(27) / 2
 /** How far out the picture goes, how far away we are, and where the glowing gas begins and ends. */
 const REACH = 15
 const AWAY = 32
-const GAS = { from: 2.7, solid: 7.5, to: 13.4 }
+export const GAS = { from: 2.7, solid: 7.5, to: 13.4 }
 /** The table: how many ways of the light, and how many spots on each. */
 const [WAYS, SPOTS] = [512, 256]
 /** Half a turn is straight past the hole. Light can go around farther than that. */
@@ -62,7 +62,7 @@ const paths = (): DataTexture =>
   })
 
 /** Streaks of gas around the hole, in red, finer ones in green, and hot clumps in blue. It repeats both ways. */
-const streaks = (): CanvasTexture =>
+export const streaks = (): CanvasTexture =>
   once('black-hole-streaks', () => {
     const [wide, tall] = [512, 256]
     const canvas = document.createElement('canvas')
@@ -195,29 +195,15 @@ export function liveHole(): Object3D & { update(dt: number, flare: number): void
   })
 }
 
-const SHADER = /* glsl */ `
-  uniform sampler2D paths, streaks, crowd;
-  uniform vec3 gas;
-  uniform float time, bright;
-  uniform vec2 sky;
-  varying vec2 at;
-
-  const float EDGE = ${EDGE.toFixed(5)};
-  const float FAR = ${(REACH * 1.45).toFixed(3)};
-
-  vec2 pathAt(float way, float turn) {
-    return texture2D(paths, vec2(way, (turn / ${TURN.toFixed(6)} * ${(SPOTS - 1).toFixed(1)} + 0.5) / ${SPOTS.toFixed(1)})).rg;
-  }
-
-  /** Glowing gas where the light goes through its flat ring. How solid it is goes into the last number. */
-  vec4 glowAt(float way, float turn, float miss, vec3 side) {
-    float u = pathAt(way, turn).r;
-    float r = 1.0 / max(u, 0.001);
+/** The glowing gas, for every picture of a black hole. It needs `streaks`, `gas` and `time`. */
+export const GLOW = /* glsl */ `
+  /** Glowing gas where the light goes through its flat ring, r from the hole. How solid it is goes into the last number. */
+  vec4 glowAt(float r, float turn, float miss, vec3 side, vec3 toUs, float bright) {
     float there = smoothstep(${GAS.from.toFixed(2)}, ${(GAS.from + 0.3).toFixed(2)}, r);
     // This is 0 at the rim and 1 where the gas is solid.
     float deep = clamp((${GAS.to.toFixed(2)} - r) / ${(GAS.to - GAS.solid).toFixed(2)}, 0.0, 1.0);
     if (there * deep <= 0.0) return vec4(0.0);
-    vec3 spot = cos(turn) * vec3(0.0, 0.0, 1.0) + sin(turn) * side;
+    vec3 spot = cos(turn) * toUs + sin(turn) * side;
     vec3 x = normalize(cross(gas, vec3(0.0, 0.0, 1.0))), y = cross(gas, x);
     float around = atan(dot(spot, y), dot(spot, x)) / 6.2831853;
     // The gas near the hole is faster. Two pictures take turns, or it would wind up more and more.
@@ -237,7 +223,7 @@ const SHADER = /* glsl */ `
     float clump = smoothstep(0.5, 0.74, grain.z);
     thick = thick * mix(0.35, 1.15, smoothstep(0.28, 0.56, grain.z)) + clump * 1.5;
     // Gas that comes toward us looks brighter, and gas that flies away looks darker.
-    float spin = -miss * dot(cross(vec3(0.0, 0.0, 1.0), side), gas);
+    float spin = -miss * dot(cross(toUs, side), gas);
     float shift = sqrt(1.0 - 1.5 / r) / (1.0 - sqrt(0.5 / (r * r * r)) * spin);
     float push = pow(shift, 2.4);
     float heat = pow(3.2 / r, 1.35) * push * (0.22 + thick) * bright;
@@ -249,8 +235,23 @@ const SHADER = /* glsl */ `
     color = mix(color, vec3(1.0, 0.56, 0.07), smoothstep(0.64, 1.0, near));
     color = mix(color, vec3(1.0, 0.9, 0.6), smoothstep(1.3, 3.0, heat));
     return vec4(color * (0.08 + heat * 1.6), there);
+  }`
+
+const SHADER = /* glsl */ `
+  uniform sampler2D paths, streaks, crowd;
+  uniform vec3 gas;
+  uniform float time, bright;
+  uniform vec2 sky;
+  varying vec2 at;
+
+  const float EDGE = ${EDGE.toFixed(5)};
+  const float FAR = ${(REACH * 1.45).toFixed(3)};
+
+  vec2 pathAt(float way, float turn) {
+    return texture2D(paths, vec2(way, (turn / ${TURN.toFixed(6)} * ${(SPOTS - 1).toFixed(1)} + 0.5) / ${SPOTS.toFixed(1)})).rg;
   }
 
+${GLOW}
   void main() {
     float miss = length(at);
     if (miss > ${REACH.toFixed(1)}) discard;
@@ -268,10 +269,11 @@ const SHADER = /* glsl */ `
 
     // The light crosses the flat ring of gas once in front of the hole or behind it, and again on its way around.
     float first = atan(gas.z, -dot(side, gas));
-    vec4 back = glowAt(way, first + 3.14159265, miss, side);
-    vec4 front = glowAt(way, first, miss, side);
-    // The lower arc is gone behind all of the front, also where that is thin, or the two would cross.
+    const vec3 toUs = vec3(0.0, 0.0, 1.0);
+    vec4 back = glowAt(1.0 / max(pathAt(way, first + 3.14159265).r, 0.001), first + 3.14159265, miss, side, toUs, bright);
     float reach = 1.0 / max(pathAt(way, first).r, 0.001);
+    vec4 front = glowAt(reach, first, miss, side, toUs, bright);
+    // The lower arc is gone behind all of the front, also where that is thin, or the two would cross.
     float hidden = max(front.a, smoothstep(${GAS.from.toFixed(2)}, ${(GAS.from + 0.3).toFixed(2)}, reach) * smoothstep(${GAS.to.toFixed(2)}, ${(GAS.to * 0.86).toFixed(2)}, reach));
     color = mix(color, back.rgb, back.a * (1.0 - hidden));
     color = mix(color, front.rgb, front.a);

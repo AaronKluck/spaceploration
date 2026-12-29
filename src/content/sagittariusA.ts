@@ -135,4 +135,5 @@ export const sagittariusA: Stop = {
     },
     gift: 'And this is for you, captain! Light that ran all the way around a black hole, in one jar. Careful, it still wants to run in circles!',
   },
+  finale: { surprise: 'One more surprise!', again: 'Drop the duck!' },
 }

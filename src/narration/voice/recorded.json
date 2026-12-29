@@ -7366,5 +7366,131 @@
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
+  },
+  "ship-duck-sagittariusA-invite": {
+    "text": "Wait, captain! I have one more surprise for you! Tap the big button!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-duck-sagittariusA-close": {
+    "text": "Hold on tight, captain! We are flying really close to the black hole!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-duck-sagittariusA-meet": {
+    "text": "That is close enough! This is my bravest duck. It has a clock and a camera. Let it go!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-clocks": {
+    "text": "Look at both clocks! Close to a black hole, time runs slower. So we see the duck get slower and slower, and redder and redder.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-still": {
+    "text": "Now it almost stands still! From out here, we never see it fall in.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-dark": {
+    "text": "And it gets darker and darker, because less and less of its light gets out to us.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-where": {
+    "text": "Oh no! Where is my duck?",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-camera": {
+    "text": "Still falling! For the duck, everything goes on. Let’s look through its camera!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-math": {
+    "text": "No picture can ever get out of a black hole. But scientists worked out with math what the duck would see.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-arcs": {
+    "text": "The black hole bends the light of all the stars around it. So they turn into long, bright arcs!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-edge": {
+    "text": "Here comes the edge! Three, two, one...",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-inside": {
+    "text": "That was the edge! There was no bump at all. But now the duck can never come back.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-back": {
+    "text": "Look back! You can still see the stars outside.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-stop": {
+    "text": "Stop the clock! Something strange is about to happen!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-closer": {
+    "text": "The closer you get to something big, the harder it pulls on you.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-earth": {
+    "text": "Your feet are closer to Earth than your head. So Earth pulls them a tiny bit harder! But it is so tiny that you never feel it.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-steep": {
+    "text": "But near the middle of a black hole, gravity gets stronger super fast. From head to feet, it is a giant difference!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "duck-sagittariusA-noodle": {
+    "text": "So its feet get pulled much harder than its head! And the duck gets longer, and longer, and longer!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-spaghetti": {
+    "text": "Duck spaghetti!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "duck-sagittariusA-middle": {
+    "text": "And what is in the middle? Nobody knows yet. Maybe you will find out one day!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-duck-sagittariusA-box": {
+    "text": "Don’t worry about the duck, captain. I have a whole box of them!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
   }
 }

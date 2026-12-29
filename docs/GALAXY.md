@@ -203,6 +203,12 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **The black hole** (`src/galaxy/blackHole.ts`) bends light the way a real one does. Every way the light can take is worked out once and looked up later, so it is one flat picture and cheap to draw. The colors follow NASA's pictures.
 - **It is not scary:** Heart says that it does not suck everything in, and that he could fly around it.
 - **Puzzle: echo helpers.** Light can [go around a black hole](https://science.nasa.gov/universe/black-holes/anatomy/) before it flies on. So here he sees himself from a moment ago, and holds gates open for himself. See `DESIGN.md`. An echo of light from a black hole [has not been caught yet](https://arxiv.org/abs/2406.04176), and Heart says so at the end.
+- **After the jar: the duck** (`src/finale/`). He drops a rubber duck with a clock and a camera into the black hole. It starts by itself after the first win, and "Drop the duck!" at the black hole plays it again. It takes about two minutes, and he only taps once. Heart says that this part is worked out with math, because no picture can get out.
+  - From the ship, the duck gets slower, redder and darker, and never seems to get in. Through its camera, nothing stops: it goes through the edge without a bump, and has [12.8 seconds left](https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/), shown in slow motion.
+  - The clock stops to explain why its feet are pulled harder. Everything big pulls harder up close, Earth too, but there [the difference is much too small to feel](https://daily.jstor.org/spaghettification-how-black-holes-stretch-objects-into-oblivion).
+  - The bent light (`bentLight.ts`, `closeHole.ts`) is real math for any distance, even inside. Not to scale: how early the duck gets long, how slowly it gets dark, the arrows, and Earth.
+  - The cues in `duckCues.ts` fit the recordings. A test complains if a new recording is too long for its place.
+  - **Not built:** a flight home, once around the black hole and past the stars he visited. Without clocks: the duck has shown slow time already, and the warp drive is made up, so realistic times would mean nothing.
 - **Left out:** "almost 3% of the speed of light" for S2. ESO's own speed in the same text gives a bit over 2%, so he hears that it could fly around the Earth in six seconds (our own calculation from 25 million kilometers per hour).
 - **Built.** It needs the jar from the Crab.
 
