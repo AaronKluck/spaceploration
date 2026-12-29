@@ -1,0 +1,26 @@
+import type { Line } from '../narration/narrator'
+
+const heart = (id: string, text: string): Line => ({ id: `duck-${id}`, text })
+const ship = (id: string, text: string): Line => ({ id: `ship-duck-${id}`, text, by: 'ship' })
+
+/**
+ * What is said while the duck falls. Heart only says what is known:
+ * https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/ (May 2024)
+ */
+export const DUCK_LINES = {
+  close: ship('close', 'Hold on tight, captain! We are flying really close to the black hole!'),
+  duck: ship('meet', 'That is close enough! This is my bravest duck. It has a clock and a camera. Let it go!'),
+  clocks: heart('clocks', 'Look at both clocks! Close to a black hole, time runs slower. So we see the duck get slower and slower, and redder and redder.'),
+  still: heart('still', 'Now it almost stands still! From out here, we never see it fall in.'),
+  stuck: ship('stuck', 'Oh no, is my duck stuck?'),
+  camera: heart('camera', 'No! For the duck, everything goes on. Let’s look through its camera!'),
+  math: heart('math', 'No picture can ever get out of a black hole. But scientists worked out with math what the duck would see.'),
+  arcs: heart('arcs', 'The black hole bends the light of all the stars around it. So they turn into long, bright arcs!'),
+  edge: ship('edge', 'Here comes the edge! Three, two, one...'),
+  inside: heart('inside', 'That was the edge! There was no bump at all. But now the duck can never come back.'),
+  back: heart('back', 'Look back! You can still see the stars outside.'),
+  noodle: heart('noodle', 'The black hole pulls its feet harder than its head. So the duck gets longer, and longer, and longer!'),
+  spaghetti: ship('spaghetti', 'Duck spaghetti!'),
+  middle: heart('middle', 'And what is in the middle? Nobody knows yet. Maybe you will find out one day!'),
+  box: ship('box', 'Don’t worry about the duck, captain. I have a whole box of them!'),
+} satisfies Record<string, Line>
