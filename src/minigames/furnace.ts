@@ -34,6 +34,8 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
   let done = Math.min(runAt(stop.id, stars), cores.length - 1)
   let losses = 0
   let board = deal(cores[done])
+  /** He got one more flame for this star. It never gets a second one. */
+  let isWarmer = false
   let mind: FurnaceMind
   let state: State
   let mode: 'ready' | 'busy' = 'ready'
@@ -151,7 +153,7 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
     const cheer = cheerFor(done)
     later(700, () => say(cheer))
     later(900 + speakingTime(cheer.text), () => {
-      board = deal(cores[done])
+      dealNew()
       begin()
       quiet()
       const news = newsFor(done)
@@ -171,13 +173,14 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
     givePrize(panel.ui, stop, rules, 'All in one piece again!', stars)
   }
 
-  /** The star falls in. Then it is the same one with more heat, or another one. */
-  function lose(): void {
+  /** The star falls in. Then it is the same one again, or another one. Only his first real loss with a star gives him one more flame. */
+  function lose(isRetry = false): void {
     mode = 'busy'
+    const isWarmed = !isRetry && !isWarmer
     losses++
     panel.canRetry(false)
     const isOver = losses >= TRIES
-    const line = isOver ? FURNACE_LINES.another : oopsFor()
+    const line = isOver ? FURNACE_LINES.another : oopsFor(isWarmed)
     later(500, () => {
       stage.isCold = true
       play('whoops')
@@ -185,7 +188,7 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
     })
     later(900 + speakingTime(line.text), () => {
       if (isOver) goBack()
-      else board = { ...board, heat: board.heat + 1 }
+      else if (isWarmed) warmUp()
       begin()
       play('sparkle')
       if (help() >= HELP.good) tell(FURNACE_LINES.hint)
@@ -196,11 +199,21 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
   function goBack(): void {
     losses = 1
     if (stars > 1 && done) keepRun(stop.id, stars, --done)
-    board = deal(cores[done])
+    dealNew()
   }
 
-  function oopsFor(): Line {
-    if (heard.has(FURNACE_LINES.cold)) return FURNACE_OOPS[(losses + done) % FURNACE_OOPS.length]
+  function dealNew(): void {
+    board = deal(cores[done])
+    isWarmer = false
+  }
+
+  function warmUp(): void {
+    board = { ...board, heat: board.heat + 1 }
+    isWarmer = true
+  }
+
+  function oopsFor(isWarmed: boolean): Line {
+    if (!isWarmed || heard.has(FURNACE_LINES.cold)) return FURNACE_OOPS[(losses + done) % FURNACE_OOPS.length]
     heard.add(FURNACE_LINES.cold)
     return FURNACE_LINES.cold
   }
@@ -210,7 +223,7 @@ export function furnaceScreen(stop: Stop, rules: FurnaceRules, stars: number): S
     if (mode !== 'ready' || state.lanes === board.lanes) return
     quiet()
     letGo()
-    lose()
+    lose(true)
   }
 
   // ---------- What to say ----------

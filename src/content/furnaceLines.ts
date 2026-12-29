@@ -11,7 +11,7 @@ export const FURNACE_LINES = {
   burps: ship('furnace-burps', 'There is one piece too many in this star! It can burp one out. Drag it all the way outside. Which one don’t you need?'),
   iron: ship('furnace-iron', 'Now we make iron! But iron gives no heat back, so keep one flame for the last squeeze!'),
   full: ship('furnace-full', 'That lane is full!'),
-  cold: ship('furnace-cold', 'Brrr! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.'),
+  cold: ship('furnace-cold', 'Ooh, so cold! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.'),
   another: ship('furnace-another', 'Poof again! This one is stubborn. Here is another star!'),
   hint: ship('furnace-hint', 'The yellow ring shows a good move!'),
   boom: ship('furnace-boom', 'Iron all the way! Now watch out, captain. Three, two, one... kaboom!'),
@@ -31,7 +31,7 @@ export const FURNACE_CHEERS = [
 /** When a star gets cold again. */
 export const FURNACE_OOPS = [
   ship('furnace-oops-1', 'Poof! All cold!'),
-  ship('furnace-oops-2', 'Brrr! Somebody get me a blanket!'),
+  ship('furnace-oops-2', 'So cold! Somebody get me a blanket!'),
   ship('furnace-oops-3', 'Oopsie! Out went the light!'),
   ship('furnace-oops-4', 'Flop! Like a cake in the oven!'),
 ]

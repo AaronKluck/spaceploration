@@ -632,7 +632,7 @@ No child has tried it yet.
 - **One star, three stars to squeeze:** when he takes a piece, he sees what it would turn into, and a red cross where he would get stuck.
 - **Two stars, five:** he only sees what it would turn into. Lumps of iron are in the way, and nobody can squeeze those.
 - **Three stars, seven:** no help. Some have one piece too many, and he has to burp the right one out. Later he makes iron, which gives no flame back. After the last one the star falls in and explodes, as real ones do when they are full of iron.
-- After a loss he gets the same star with one more flame, and one more kind of help. After the third loss he gets another star, and in a long run he goes back one. "Retry" counts as a loss.
+- After a loss he gets the same star again with one more kind of help. The first time the flames run out, he also gets one more flame, but never a second one for the same star. After the third loss he gets another star, and in a long run he goes back one. "Retry" counts as a loss, but gives no flame.
 - The big ones take too long to find on a tablet, so they are ready-made (`made` in `src/content/furnaceCores.ts`).
 
 `furnace.test.ts` plays them. How often each player gets through a whole run without a loss (worked out exactly, for up to 24 boards of each):

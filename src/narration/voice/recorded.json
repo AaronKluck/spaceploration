@@ -6456,7 +6456,7 @@
     "pitch": 0.88
   },
   "ship-furnace-cold": {
-    "text": "Brrr! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.",
+    "text": "Ooh, so cold! No more flames, so the star falls in! Poof! Let’s light it again. I put in one more flame for you.",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
@@ -6522,7 +6522,7 @@
     "pitch": 0.88
   },
   "ship-furnace-oops-2": {
-    "text": "Brrr! Somebody get me a blanket!",
+    "text": "So cold! Somebody get me a blanket!",
     "voice": "am_santa",
     "speed": 1.1,
     "pitch": 0.88
