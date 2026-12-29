@@ -29,7 +29,7 @@ A session should feel complete in 10 to 15 minutes.
 | 4 | Jupiter, Saturn, their big moons | Gravity slingshot, nuclear power | Real: Voyager and Cassini used both. The nuclear part makes electricity, not thrust |
 | 5 | Uranus, Neptune, Pluto | Giant light sail, fusion engine | Scientists are working on it: small solar sails have flown; fusion engines have not |
 | 6 | Alien ruins on an icy world in the Kuiper Belt | Warp drive | Made up. The Kuiper Belt is real |
-| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri and Kepler-16 are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
+| 7 | Nearby stars with known planets. Alpha Centauri, TRAPPIST-1, 55 Cancri, Kepler-16 and Sagittarius A* are built | A jar of starlight at each one, for now | Real stars and planets, imagined scenery |
 | 8 | Black holes, pulsars, nebulae | The weird stuff | Real objects, made-up visit |
 
 The ruins stay out past Pluto on purpose. They mark the point where the story turns from science to science fiction.
@@ -285,6 +285,7 @@ For every star:
 | Planet drums | TRAPPIST-1 | People found its planets because the star gets a bit darker each time one passes, again and again, like a beat |
 | The floor is lava | 55 Cancri | The skin of a lava lake grows on top, breaks and sinks |
 | Two shadows | Kepler-16 | It has two suns, so everything there would have two shadows |
+| Echo helpers | Sagittarius A* | Light can fly around a black hole before it gets away, so the same light could come twice |
 | Ideas for later | | Catch comet dust, sail on light, repair a satellite or an alien gate |
 
 **The slingshot.** He pulls back anywhere on the screen, lets go, and the planet's gravity bends the probe through a ring. There are four rings in a row. For one star, each one shows one thing:
@@ -623,6 +624,23 @@ No child has tried it yet.
 | Puts the biggest piece first, where it fits best, three tries | | 12% | 0.001% |
 | The same, one try | | 0.8% | under 0.001% |
 | Puts pieces anywhere | 0.02% | under 0.001% | 0% |
+
+**Echo helpers** (`kind: 'echo'` in the stop's file, `src/minigames/echo.ts`): he walks over the tiles of a station to a crystal. A golden echo of him does the same, always a few steps behind. A gate is only open while somebody stands on the button that belongs to it. So he steps on a button, walks on, and is at the gate when his echo gets to the button.
+
+- He taps the tile next to him. White rings show where he can go, and yellow dots where his echo goes next. "Wait" also counts as a step. Tapping himself does nothing.
+- **He can't just try things:** his lamp has light for a fixed number of steps. When it is empty, he is beamed back to the start. After three times he sees a way that works, and gets a new station. With two or three stars he also loses the last one he finished. "Retry" costs a try too.
+- **One star, three stations:** one gate, then two. On the first one the gate opens by itself if he keeps walking. A number over a gate says in how many steps it opens, and after he loses, a yellow ring shows a good step.
+- **Two stars, five stations:** two kinds of buttons and gates, with a different color and shape. Later, gates that need him and his echo at the same time.
+- **Three stars, seven stations:** less light to spare, echoes that are farther behind, and stations with two echoes.
+- **Stations are picked ahead of time,** because good hard ones take long to find: 24 for every place, and each can also be mirrored (`echoStations.ts`). `npm run echo-stations` picks new ones after a change to `echoLevels.ts`. A test checks every one of them.
+
+`echo.test.ts` plays them. The numbers are exact, not tried out: how likely each player is to finish a whole run without using up three tries on any station.
+
+| Pretend player | One star | Two stars | Three stars |
+|---|---|---|---|
+| Steps anywhere | 0.003% | under 0.001% | 0% |
+| Hurries to the crystal, and doesn't think about his echo | 18% | 0.02% | 0% |
+| Only thinks about the next gate | 100% | 0.004% | 0% |
 
 ### Two maps
 

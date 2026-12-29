@@ -19,7 +19,7 @@ const GAP = 1.3
 /** The way out to a crystal, over tiles like the ones in the puzzle. */
 const WALK: [number, number][] = [[2, -7.2], [2, -8.5], [3.3, -8.5], [3.3, -9.8], [3.3, -11.1], [4.6, -11.1], [4.6, -12.4]]
 /** Where the second clock hangs, and how far down it goes. */
-const [HOOK, DEEP] = [new Vector3(-2.75, 1.5, -0.7), new Vector3(-5.2, 3.6, -21)]
+const [HOOK, DEEP] = [new Vector3(-1.22, 1.3, -0.6), new Vector3(-5.2, 3.6, -21)]
 const LIGHTS = 18
 
 /** The deck of the golden station. Whoever built it is asleep, far away. The ids of the things are the ones in src/content/sagittariusA.ts. */

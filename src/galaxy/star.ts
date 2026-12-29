@@ -5,8 +5,8 @@ import { bakeBall } from '../world/bake'
 import { halo } from '../world/planets'
 import { liveHole } from './blackHole'
 
-/** Some models move by themselves. */
-export type Model = Object3D & { update?: (dt: number) => void }
+/** Some models move by themselves. `flare` goes from 0 to 1, and is there while a star here flashes. */
+export type Model = Object3D & { update?: (dt: number, flare: number) => void }
 
 const ball = () => once('galaxy-ball', () => new SphereGeometry(1, 48, 32))
 

@@ -1,4 +1,4 @@
-import { AdditiveBlending, CylinderGeometry, DoubleSide, Group, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, Object3D, OctahedronGeometry, PointLight, RingGeometry, SphereGeometry, Vector3 } from 'three'
+import { CylinderGeometry, DoubleSide, Group, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, Object3D, OctahedronGeometry, PointLight, RingGeometry, SphereGeometry, Vector3 } from 'three'
 import { calm } from '../core/engine'
 import { once } from '../core/once'
 import { paint, solid } from '../world/paint'
@@ -42,7 +42,7 @@ export function station(): Painted {
   const trash = new InstancedMesh(new SphereGeometry(0.03, 8, 6), paint('#9a7bd0'), TRASH)
   trash.frustumCulled = false
   // The whole ring fills with light when the push of energy comes back.
-  const full = new MeshBasicMaterial({ color: '#ff8a10', transparent: true, opacity: 0, blending: AdditiveBlending, side: DoubleSide, depthWrite: false, toneMapped: false })
+  const full = new MeshBasicMaterial({ color: '#ffc040', transparent: true, opacity: 0, side: DoubleSide, depthWrite: false, toneMapped: false })
   catcher.group.add(new Mesh(new RingGeometry(0.42, 0.95, 64, 1), full))
 
   const all = new Group().add(catcher.group, floor, ...arms, walk, rope, clock.group, trash)
@@ -70,7 +70,7 @@ export function station(): Painted {
       catcher.group.rotation.z += dt * (calm.matches ? 0.02 : 0.08)
       catcher.lamps(0.75 + 0.12 * Math.sin(time * 2) + power * 1.8)
       shine.intensity = 3 + power * 4
-      full.opacity = power * 0.75
+      full.opacity = power * 0.5
       crystal.color.set('#8fdcff').multiplyScalar(0.8 + power * 0.6)
       clock.turn(time * 0.5)
       for (let i = 0; i < TRASH; i++) {

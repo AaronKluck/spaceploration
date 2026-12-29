@@ -188,8 +188,14 @@ The first half is research with sources, checked on 2026-12-26. The second half 
 - **Nobody knows:** what is inside.
 - **Real picture:** from [eight telescopes](https://www.eso.org/public/news/eso2208-eht-mw/) that worked together as one as big as Earth.
 - **Wow:** time itself slows down. Also, everything in our galaxy goes around this.
-- **To visit:** an invented alien station, far enough out to be safe.
-- **Puzzle: echo helpers.** Light can [go around a black hole](https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/) before it flies on. So here (made up!) he sees himself from a moment ago. He walks a path, and then his echo walks it again while he does something else. Together they hold doors open for each other.
+- **Planets:** none are known. Scientists [found a young pair of stars](https://www.eso.org/public/news/eso2418/) near it, and think that planets could be there too. So the real side shows one planet as a "maybe", and the ship paints something else in its place.
+- **The painted side** (`src/galaxy/farStation.ts`) is a golden station that somebody left. Three ideas, each with a source: the glowing gas [could warm a planet like a sun](https://www.technologyreview.com/2019/10/09/132702/could-a-habitable-planet-orbit-a-supermassive-black-hole/) (only if it were much calmer than around the black holes we see), dropping things in [could give energy](https://www.gla.ac.uk/news/headline_727690_en.html) (Roger Penrose's idea), and old, clever beings [could be asleep](https://arxiv.org/abs/1705.03394) until space is colder.
+- **The deck** (`src/galaxy/goldenStation.ts`) is built from the same parts (`goldenParts.ts`), so it matches the station he saw from space. Nobody is there, only signs of them: a door with three handles, steps that are too tall, and a glove with seven fingers. One of two clocks goes down on a rope and ticks slower. A lamp sends light once around the black hole, and it comes back as his golden echo. The glove throws a ball around it and catches it again.
+- **The black hole** (`src/galaxy/blackHole.ts`) bends light the way a real one does. Every way the light can take is worked out once and looked up later, so it is one flat picture and cheap to draw. The colors follow NASA's pictures.
+- **It is not scary:** Heart says that it does not suck everything in, and that he could fly around it.
+- **Puzzle: echo helpers.** Light can [go around a black hole](https://science.nasa.gov/universe/black-holes/anatomy/) before it flies on. So here he sees himself from a moment ago, and holds gates open for himself. See `DESIGN.md`. An echo of light from a black hole [has not been caught yet](https://arxiv.org/abs/2406.04176), and Heart says so at the end.
+- **Left out:** "almost 3% of the speed of light" for S2. ESO's own speed in the same text gives a bit over 2%, so he hears that it could fly around the Earth in six seconds (our own calculation from 25 million kilometers per hour).
+- **Built.** It needs the jar from Kepler-16 for now, and the one from the Crab once that is there.
 
 ## Side trips
 
@@ -277,7 +283,7 @@ The stops and the rules at the top are decided. Everything else here is a propos
 | 4. Kepler-16 | Two shadows. Built |
 | 5. Betelgeuse | Star furnace |
 | 6. Crab pulsar | The lighthouse |
-| 7. Sagittarius A* | Echo helpers |
+| 7. Sagittarius A* | Echo helpers. Built |
 
 **What he wins (proposed):** a jar of that star's light. It is made up, looks different for every star, and stands on a shelf in the ship. The ship drinks some of it to jump to the next stars. It is the same small thing to build at every stop, and he can collect all seven.
 
@@ -313,7 +319,7 @@ Direction is for a map seen from above, with our Sun in the middle: 0° points a
 | Two shadows | Shapes in 3D | Flare shelter: he builds there too, but flat | Shadow puzzles, building blocks |
 | Star furnace | Keeping space free while pieces join | Diamond wheel: things slide there too, but never join | 2048 and Threes |
 | The lighthouse | Where to be at which moment | Flyby: there he plans pictures, and nothing can catch him | Turn-based sneaking games |
-| Echo helpers | Working together with himself | None | Games with recorded helpers |
+| Echo helpers | Working together with himself | None. **Built** | Games with recorded helpers |
 
 What each star could add:
 
@@ -327,7 +333,7 @@ What each star could add:
 | Two shadows | Few blocks, simple pictures | Fewer blocks than he would like | One sun moves, so three pictures |
 | Star furnace | Make carbon | Make silicon, with iron in the way | Make iron at the right place, then boom |
 | The lighthouse | One beam | Two beams | Walls that he pushes |
-| Echo helpers | One echo | Two echoes | Echoes that run slower near the hole |
+| Echo helpers | One echo and one gate, then two | Gates that need him and his echo at the same time | Two echoes, one behind the other |
 
 **Risks:**
 

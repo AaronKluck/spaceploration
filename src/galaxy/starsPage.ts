@@ -151,7 +151,7 @@ export function starsPage(fromHome = false): Screen {
         group.position.set(x, y, 0)
         for (const one of group.children as Model[]) {
           one.rotation.y += dt * 0.08
-          one.update?.(dt)
+          one.update?.(dt, 0)
         }
       }
       ship.group.position.copy(home.group.position)

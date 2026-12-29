@@ -128,7 +128,7 @@ export class StarSystem {
     const isTall = this.camera.aspect < 1
     this.placeThings(dt, isTall)
     this.flare = Math.max(0, this.flare - dt)
-    for (const { real } of this.shown) if (real.visible) real.update?.(dt)
+    for (const { real } of this.shown) if (real.visible) real.update?.(dt, Math.min(1, this.flare))
     if (this.isPainted) for (const { painted } of this.shown) painted?.update(dt, Math.min(1, this.flare))
     if (this.zapper) this.zap.update(dt, ...this.gapOf(this.zapper))
     this.puffs.update(dt)

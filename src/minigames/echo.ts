@@ -227,8 +227,6 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
   later(500, () => tell(intro))
   if (done) later(500 + speakingTime(intro.text), explain)
 
-  if (import.meta.env.DEV) Object.assign(globalThis, { echo: { tap, way: () => thinking().way(trail), now: () => ({ mode, left, done, tries, trail, board }) } })
-
   return {
     scene: stage.scene,
     camera: stage.view.camera,

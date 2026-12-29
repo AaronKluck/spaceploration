@@ -181,13 +181,18 @@ export class BlackHole {
 }
 
 /** A black hole of radius 1 for the stop, where other things fly around it. Behind it, they are hidden. */
-export function liveHole(): Object3D & { update(dt: number): void } {
+export function liveHole(): Object3D & { update(dt: number, flare: number): void } {
   const hole = new BlackHole(1, { above: 13, lean: -11 }, true)
   hole.mesh.raycast = () => undefined
   // Nobody sees this ball. It is as big as the light that bends over the top, and it is also what he taps.
   const cover = new Mesh(new SphereGeometry(1.9, 32, 20), new MeshBasicMaterial({ colorWrite: false, transparent: true }))
   cover.renderOrder = -6
-  return Object.assign(new Object3D().add(hole.mesh, cover), { update: (dt: number) => hole.update(dt) })
+  return Object.assign(new Object3D().add(hole.mesh, cover), {
+    update(dt: number, flare: number) {
+      hole.update(dt)
+      hole.shine(1 + flare * 1.3)
+    },
+  })
 }
 
 const SHADER = /* glsl */ `
