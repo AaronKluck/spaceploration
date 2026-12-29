@@ -1,11 +1,6 @@
 import { expect, it } from 'vitest'
-import type { Line } from '../narration/narrator'
+import { secondsOf } from '../narration/secondsOf'
 import { CUES, PARTS } from './duckCues'
-
-const recordings = import.meta.glob<string>('../narration/voice/*duck-sagittariusA-*.mp3', { eager: true, query: '?inline', import: 'default' })
-
-/** A recording as text has 4 letters for 3 bytes, and one second is 8,000 bytes. */
-const secondsOf = ({ id }: Line): number => (recordings[`../narration/voice/${id}.mp3`].length * 0.75) / 8000
 
 /** From the drop to the end, everything runs by itself. */
 function timeline(): { id: string; from: number; to: number }[] {

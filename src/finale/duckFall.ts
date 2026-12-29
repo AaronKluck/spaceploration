@@ -27,8 +27,8 @@ const { clamp, lerp, smoothstep } = MathUtils
 /** How much slower its clock seems than at the start. 1 is not slower. */
 const slowed = (r: number): number => Math.min(1, seenClock(r) / seenClock(DUCK_AT))
 
-/** A rubber duck falls into the black hole. First as the ship sees it, and then as the duck does. */
-export function duckFall(done: () => void): Screen {
+/** A rubber duck falls into the black hole. First as the ship sees it, and then as the duck does. Then he can fly home, or stay. */
+export function duckFall(done: () => void, flyHome: () => void): Screen {
   const stage = new DuckStage()
   const panel = new DuckPanel(() => begin('drop'), el('button', { class: 'round top-left', label: 'Back', onclick: done }, icon('back')))
   let name: Part = 'close'
@@ -134,7 +134,7 @@ export function duckFall(done: () => void): Screen {
       },
       update(t, _, dt) {
         stage.look(SHIP_AT, 50)
-        if (t > 5.5 && t - dt <= 5.5) panel.end(el('h2', {}, 'What is in the middle?'), el('p', {}, 'Nobody knows yet!'), el('button', { class: 'big go', onclick: done }, 'Done'))
+        if (t > 5.5 && t - dt <= 5.5) panel.end(el('h2', {}, 'What is in the middle?'), el('p', {}, 'Nobody knows yet!'), el('button', { class: 'big go', onclick: flyHome }, 'Fly home!'), el('button', { onclick: done }, 'Stay here'))
       },
     },
   }

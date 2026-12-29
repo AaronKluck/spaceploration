@@ -95,7 +95,7 @@ export function warp(to: StopId): Screen {
 }
 
 /** Stars that turn into long lines as the ship speeds up. */
-class Streaks {
+export class Streaks {
   readonly mesh: InstancedMesh
   private readonly list: { x: number; y: number; z: number; fast: number }[]
   private readonly one = new Object3D()

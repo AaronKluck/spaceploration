@@ -1,0 +1,57 @@
+/* The little stars under the names. */
+.map:is([data-tour='look'], [data-tour='two'], [data-tour='three']) .pin:not(.gone):has(.star-row) {
+  & .star-row {
+    padding: 3px 7px;
+    margin: 4px 0;
+    background: #fff;
+    border-radius: 99px;
+    animation: tour-ring 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes tour-ring {
+  from,
+  to {
+    box-shadow: 0 0 0 3px #ff9a1f;
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px #ff9a1f88;
+  }
+}
+
+/* The ones that he could still win blink. */
+.map[data-tour='two'] .pin .star.empty:nth-child(2) .line-icon,
+.map[data-tour='three'] .pin .star.empty .line-icon {
+  animation: tour-blink 1.2s infinite;
+}
+
+@keyframes tour-blink {
+  50% {
+    fill: var(--go);
+    scale: 1.3;
+  }
+}
+
+/* Only one thing at a time stands out. */
+.map[data-tour] .pin.hint .name {
+  animation: none;
+  background: var(--panel);
+  box-shadow: var(--drop);
+}
+
+.map[data-tour='far'] .to-stars {
+  outline: 6px solid #ff9a1f;
+  outline-offset: 4px;
+  animation: hint 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map[data-tour] :is(.star-row, .line-icon, .to-stars) {
+    animation: none !important;
+  }
+
+  .map[data-tour] .star-row {
+    box-shadow: 0 0 0 4px #ff9a1f;
+  }
+}
