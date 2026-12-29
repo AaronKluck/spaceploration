@@ -5,6 +5,7 @@ import { WarpShip } from '../galaxy/warpShip'
 import { reflections } from '../world/sky'
 import { CloseHole } from './closeHole'
 import { Duck } from './duck'
+import { PullPicture } from './pullPicture'
 
 const { clamp, degToRad, lerp, radToDeg } = MathUtils
 
@@ -17,6 +18,8 @@ const DUCK_SIZE = 0.3
 const LENS = new Vector3(0, 1.22, 0.445)
 const INTO_LENS = new Vector3(0, 1.22, 0.55)
 const HOLE = new Vector3()
+/** How far ahead of us the duck is while it gets pulled. */
+const BESIDE_US = -4
 
 /** The black hole, the ship, and the ducks. It puts them where a part of the story wants them. */
 export class DuckStage {
@@ -28,6 +31,7 @@ export class DuckStage {
   readonly duck = new Duck()
   readonly film = new Group()
   readonly noodle = new Duck()
+  readonly pulls = new PullPicture()
   private readonly spot = new Vector3()
 
   constructor() {
@@ -40,8 +44,9 @@ export class DuckStage {
     bill.position.set(0, -1.24, -0.36)
     this.film.add(bill)
     this.film.scale.setScalar(0.5)
+    this.pulls.group.position.z = BESIDE_US
     // These all move with the camera.
-    this.camera.add(...this.lights(), this.ship.group, this.film, this.noodle.group)
+    this.camera.add(...this.lights(), this.ship.group, this.film, this.noodle.group, this.pulls.group)
     this.scene.add(this.camera, this.hole.mesh, this.duck.group, new HemisphereLight('#b8c4ff', '#ff9a50', 0.7))
   }
 
@@ -98,9 +103,8 @@ export class DuckStage {
     const small = 1 / (1 + long * 0.34)
     const { group } = this.noodle
     this.noodle.stretch(long, t * 2.6)
-    this.noodle.clock(t * 0.2)
     group.scale.setScalar(0.92 * small)
-    group.position.set(0, 1.15 * (1 - small) - 5 * gone, -4)
+    group.position.set(0, 1.15 * (1 - small) - 5 * gone, BESIDE_US)
     group.rotation.y = -0.5 + Math.sin(t * 0.8) * 0.25
   }
 

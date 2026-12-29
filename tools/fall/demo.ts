@@ -25,11 +25,11 @@ function menu(): Screen {
   const camera = new PerspectiveCamera(50, 1, 0.01, 100)
   const hole = new CloseHole(-12)
   scene.add(hole.mesh)
-  const ui = el('div', { class: 'demo-menu' }, el('section', { class: 'panel' }, el('h2', {}, 'The duck and the black hole'), el('p', {}, 'About a minute and a half. The voices are not recorded yet, so your device reads them.'),
+  const ui = el('div', { class: 'demo-menu' }, el('section', { class: 'panel' }, el('h2', {}, 'The duck and the black hole'), el('p', {}, 'About two minutes. The voices are not recorded yet, so your device reads them.'),
     el('button', { class: 'big go', onclick: play('close') }, 'Play'),
     el('button', { onclick: play('drop') }, 'From the ship'),
     el('button', { onclick: play('ride') }, 'Through its camera'),
-    el('button', { onclick: play('noodle') }, 'Spaghetti')))
+    el('button', { onclick: play('why') }, 'Spaghetti')))
   return {
     scene, camera, ui,
     update(dt) {

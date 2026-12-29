@@ -132,7 +132,7 @@
 }
 
 /* A dark ball, and a yellow dot that falls onto it. One step is how big the ball looks. */
-.duck-fall:is([data-part='ride'], [data-part='inside'], [data-part='noodle']) .fall-map {
+.duck-fall:is([data-part='ride'], [data-part='inside'], [data-part='why'], [data-part='noodle']) .fall-map {
   --one: 26px;
   right: 46px;
   bottom: 46px;
@@ -162,7 +162,7 @@
   transform: translateY(calc(var(--far) * var(--one) * -1));
 }
 
-.duck-fall:is([data-part='inside'], [data-part='noodle']) .fall-left {
+.duck-fall:is([data-part='inside'], [data-part='why'], [data-part='noodle']) .fall-left {
   bottom: 40px;
   left: 46px;
   display: block;
@@ -226,7 +226,7 @@
     font-size: 40px;
   }
 
-  .duck-fall:is([data-part='inside'], [data-part='noodle']) .fall-left {
+  .duck-fall:is([data-part='inside'], [data-part='why'], [data-part='noodle']) .fall-left {
     bottom: 20px;
   }
 }

@@ -8,8 +8,8 @@ import { DuckPanel } from './duckPanel'
 import { DuckStage } from './duckStage'
 import { insideAt, LAST_SECONDS, ownFall, seenClock, seenStep } from './falling'
 
-/** The ship flies close, the duck falls as the ship sees it, back again and into its camera, its own way down, inside, and pulled long. */
-const PARTS = ['close', 'drop', 'rewind', 'ride', 'inside', 'noodle', 'end'] as const
+/** The ship flies close, the duck falls as the ship sees it, back again and into its camera, its own way down, inside, why it gets pulled, and pulled long. */
+const PARTS = ['close', 'drop', 'rewind', 'ride', 'inside', 'why', 'noodle', 'end'] as const
 export type Part = (typeof PARTS)[number]
 
 interface Story {
@@ -26,6 +26,10 @@ interface Story {
 const [SHIP_AT, DUCK_AT, FILM_FROM] = [6.2, 4.7, 7]
 /** How much slower than real everything inside is, and how many of the last seconds we see from beside the duck. */
 const [SLOW, BESIDE] = [0.5, 6.4]
+/** We look this many degrees lower to see the hole below the duck. */
+const LOWER = 26
+/** How long the arrows are near the middle. */
+const PULLS = { head: 0.45, feet: 1.4 }
 
 const { clamp, lerp, smoothstep } = MathUtils
 
@@ -44,10 +48,10 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
   let duckTime = 0
 
   /** The last seconds, on the map and as a number. Returns how far the duck is from the middle. */
-  function countDown(left: number): number {
+  function countDown(left: number, isStopped = false): number {
     const r = insideAt(left)
     panel.map(r)
-    panel.seconds(left)
+    panel.seconds(left, isStopped)
     return r
   }
 
@@ -119,12 +123,29 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
         rumble(0.15)
       },
     },
+    why: {
+      // The duck has turned back and forth four times by then, so it does not jump.
+      long: 31.4,
+      lines: [[0.3, LINES.stop], [5, LINES.closer], [10.6, LINES.earth], [20.8, LINES.steep]],
+      begin: () => play('thunk'),
+      update(t, _, dt) {
+        stage.look(countDown(BESIDE, true), 60, 90 - LOWER * smoothstep(t, 20.5, 23))
+        stage.placeNoodle(0, 0, t)
+        // Earth comes closer and pulls harder, but almost the same on its head and its feet.
+        const near = smoothstep(t, 5, 10) * (1 - smoothstep(t, 20.5, 22.5))
+        const steep = smoothstep(t, 22, 29)
+        stage.pulls.update(dt, near, 0.5 * near + PULLS.head * steep, 0.55 * near + PULLS.feet * steep ** 2)
+      },
+    },
     noodle: {
       long: BESIDE / SLOW,
       lines: [[0.4, LINES.noodle], [9.8, LINES.spaghetti]],
       begin: () => play('boing'),
-      update(t, part) {
-        stage.look(Math.max(0.03, countDown(BESIDE - t * SLOW)), 60, 90)
+      update(t, part, dt) {
+        const arrows = 1 - smoothstep(t, 0, 2)
+        stage.look(Math.max(0.03, countDown(BESIDE - t * SLOW)), 60, 90 - LOWER * (1 - smoothstep(t, 0, 5)))
+        stage.pulls.update(dt, 0, PULLS.head * arrows, PULLS.feet * arrows)
+        stage.noodle.clock(t * 0.2)
         stage.placeNoodle(7 * clamp((part - 0.08) / 0.8, 0, 1) ** 1.7, clamp((part - 0.86) / 0.14, 0, 1) ** 2, t)
         stage.hole.shine(1 - smoothstep(part, 0.93, 1))
         rumble(0.2 * (1 - part))
@@ -151,12 +172,13 @@ export function duckFall(done: () => void, first: Part = 'close'): Screen {
     panel.canDrop(false)
     quiet()
     const isFilm = part === 'ride' || part === 'inside'
+    const isBeside = part === 'why' || part === 'noodle'
     stage.hole.shine(1)
-    stage.hole.fall = isFilm || part === 'noodle' ? 1 : 0
+    stage.hole.fall = isFilm || isBeside ? 1 : 0
     stage.ship.group.visible = part === 'close' || part === 'drop'
     stage.duck.group.visible = part === 'drop' || part === 'rewind'
     stage.film.visible = isFilm
-    stage.noodle.group.visible = part === 'noodle'
+    stage.noodle.group.visible = stage.pulls.group.visible = isBeside
     story[part].begin?.()
   }
 
