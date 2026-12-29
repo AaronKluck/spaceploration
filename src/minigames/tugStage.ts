@@ -27,6 +27,15 @@ interface Hole {
   opened: () => void
 }
 
+interface Ball {
+  ice: Ice
+  ball: Object3D
+  /** From 0 to 1. */
+  pulled: number
+  /** Waits until the ball has moved. */
+  arrow?: Object3D
+}
+
 /** Shows the desk, the star chart and everything on it. It knows nothing about the rules. */
 export class TugStage {
   readonly board = new Group()
@@ -34,7 +43,7 @@ export class TugStage {
   private readonly scope = telescope()
   private readonly ring = aimRing()
   private readonly pieces = new Group()
-  private balls: { ice: Ice; ball: Object3D; pulled: number }[] = []
+  private balls: Ball[] = []
   private readonly lines = new Map<Ice, PencilLine>()
   private tags: Mesh[] = []
   private holes: Hole[] = []
@@ -81,7 +90,7 @@ export class TugStage {
   add(ice: Ice): void {
     const ball = ice.probe ? probeModel() : ice.before ? iceBall('#ffe3f2', '#d9489a') : iceBall()
     this.pieces.add(homeRing(ice.home, ice.probe ? '#ffd27a' : ice.before ? NIGHT.before : '#9fd4ff'), ball)
-    const one = { ice, ball, pulled: 0 }
+    const one: Ball = { ice, ball, pulled: 0 }
     this.balls.push(one)
     this.placeIce(one)
   }
@@ -124,9 +133,13 @@ export class TugStage {
     this.lines.delete(ice)
   }
 
-  /** Arrows that show which way each ball went. */
+  /** Arrows that show which way each ball went, once it has moved. */
   addArrows(): void {
-    for (const { ice } of this.balls) this.pieces.add(arrow(ice.home, ice.now))
+    for (const one of this.balls) {
+      one.arrow = arrow(one.ice.home, one.ice.now)
+      one.arrow.visible = false
+      this.pieces.add(one.arrow)
+    }
   }
 
   // ---------- The telescope ----------
@@ -180,6 +193,7 @@ export class TugStage {
       if (one.pulled === 1) continue
       one.pulled = Math.min(1, one.pulled + dt / PULL_SECONDS)
       this.placeIce(one)
+      if (one.arrow) one.arrow.visible = one.pulled === 1
     }
     const { tube } = this.scope
     const turn = MathUtils.euclideanModulo(this.aimAngle - tube.rotation.z + Math.PI, Math.PI * 2) - Math.PI
@@ -192,7 +206,7 @@ export class TugStage {
   }
 
   /** Slowly at first, and then a jump, so he notices that something pulls. */
-  private placeIce({ ice, ball, pulled }: { ice: Ice; ball: Object3D; pulled: number }): void {
+  private placeIce({ ice, ball, pulled }: Ball): void {
     const by = MathUtils.clamp((pulled - 0.35) / 0.65, 0, 1) ** 2
     ball.position.x = MathUtils.lerp(ice.home.x, ice.now.x, by)
     ball.position.y = MathUtils.lerp(ice.home.y, ice.now.y, by)

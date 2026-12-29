@@ -452,7 +452,8 @@ How often a child loses on the way to one star, if he slips 1 time in 5: about 7
 
 - He has three looks for each map, or two on one star once the big planet is there (`looks`). A near miss shows a glint on the side where the world is. A loss costs only the map he is on, and he sees the answer before he tries a new one.
 - His pencil snaps to the right line when he is close, so a wobbly finger is fine.
-- After a loss, the telescope sees more, and arrows show the tugs. After two, some lines are drawn for him. After three, all of them are.
+- **With one star, the map helps with the lines** (`HELPS_UNTIL` in `tugRound.ts`). Arrows show the tugs from the start, and the pencil snaps from twice as far away. A line from ice that the big planet tugged turns brown and stops at the planet. Before, it went on to the edge and crossed other lines there, and he had no way to know that those places mean nothing.
+- After a loss, the telescope sees more, and arrows show the tugs with two and three stars, too. After two, some lines are drawn for him. After three, all of them are.
 - Each star is a list of maps in the place file (`levels`):
   - **One star, three maps:** two lines cross. Then a big planet that he can see tugs on ice too, so that ice is no clue. On the last map it tugs on three of the five balls.
   - **Two stars, five maps:** there is not enough ice, so he drops probes of his own and watches which way they go. A probe too close to the big planet is wasted.
@@ -467,9 +468,10 @@ How often a child loses on the way to one star, if he slips 1 time in 5: about 7
 | Taps anywhere | at most 1% | at most 1% | at most 1% |
 | Looks at the ice, or between it | at most 2% | at most 2% | at most 2% |
 | Follows only one line | at most 15% | at most 15% | at most 15% |
+| Draws crooked lines and looks where they first meet | at least 93%, and at most 45% without the help | | |
 | Looks where the world is tonight, or forgets the clouds | | | 0% |
 
-A player who draws every line right and tries every place where two of them cross wins one star about 37% of the time. With two stars that drops below 20%.
+With one star, a child who draws every line and looks where they meet should win. With two stars, a player who draws every line right and tries every place where two of them cross wins less than 20% of the time.
 
 **The flyby** (`flyby` in the place file) is about planning everything before it happens. New Horizons was too fast to stop at Pluto, so [people had planned every picture](https://science.nasa.gov/blogs/new-horizons/2016/04/22/pluto-flyby-the-story-of-a-lifetime/) long before. He plans one flight past Pluto and its five moons, presses Go! and watches what the robot gets.
 

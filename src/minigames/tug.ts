@@ -13,17 +13,20 @@ import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 import { frame } from './tugCamera'
 import { TugPanel } from './tugPanel'
-import { iceUnder, straighten, TugRound, type Seen } from './tugRound'
-import { angleTo, far, lineOf, MAP, onMap, type Ice, type Point } from './tugSky'
+import { helpsWithLines, iceUnder, pencilLine, TugRound, type Seen } from './tugRound'
+import { angleTo, far, lineOf, MAP, onMap, type Ice, type Line, type Point } from './tugSky'
 import { NIGHT, TugStage } from './tugStage'
 
 const LAMP = new Vector3(-6, 5, 11)
+/** A line that ends at the big planet, so it says nothing about the hidden world. */
+const TO_PLANET = '#e0a070'
 /** A line this short is only a wobbly tap. */
 const LEAST_DRAWN = 0.45
 
 /** Find a hidden world from the way it tugs on balls of ice. More `stars` are harder. */
 export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen {
   const maps = rules.levels[stars - 1]
+  const helps = helpsWithLines(stars)
   const { scene, sky } = sceneIn('space', 90)
   sky.mesh.removeFromParent()
   const camera = new PerspectiveCamera(30, 1, 0.1, 200)
@@ -37,7 +40,7 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
   let aimed: Point | undefined
   /** What his finger is doing. */
   let holding: { ice: Ice } | 'telescope' | undefined
-  const drawn = new Set<Ice>()
+  const drawn = new Map<Ice, Line>()
   const heard = new Set<Words>()
   begin()
 
@@ -46,9 +49,9 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
     aimed = undefined
     drawn.clear()
     stage.lay(round.sky)
-    if (round.misses) stage.addArrows()
+    if (helps || round.misses) stage.addArrows()
     for (const ice of round.helped) {
-      drawn.add(ice)
+      drawn.set(ice, lineOf(ice))
       stage.draw(ice, lineOf(ice), '#ffd23e')
     }
     if (round.misses > 2) showPath(false)
@@ -94,19 +97,26 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
       drawn.delete(ice)
       return stage.erase(ice)
     }
-    drawn.add(ice)
-    stage.draw(ice, straighten(ice, angleTo(ice.home, at)), pencil(ice))
+    const line = pencilLine(ice, angleTo(ice.home, at), round.sky.planet, helps)
+    drawn.set(ice, line)
+    stage.draw(ice, line, line.long ? TO_PLANET : pencil(ice))
   }
 
   function letGo(): void {
-    if (holding && holding !== 'telescope' && drawn.has(holding.ice)) {
-      play('tap')
-      if (round.sky.path) {
-        if (drawn.size > 3) tell(TUG_LINES.tomorrow)
-      } else if (drawn.size > 1) tell(TUG_LINES.meet)
-      else if (round.sky.ice.length > 1) tell(TUG_LINES.another)
-    }
+    const line = holding && holding !== 'telescope' ? drawn.get(holding.ice) : undefined
     holding = undefined
+    if (!line) return
+    play('tap')
+    const next = afterLine(line)
+    if (next) tell(next)
+  }
+
+  /** What to say about the line he just drew. */
+  function afterLine({ long }: Line): Words | undefined {
+    if (long) return TUG_LINES.toPlanet
+    if (round.sky.path) return drawn.size > 3 ? TUG_LINES.tomorrow : undefined
+    if (drawn.size > 1) return TUG_LINES.meet
+    return round.sky.ice.length > 1 ? TUG_LINES.another : undefined
   }
 
   function aim(at: Point): void {

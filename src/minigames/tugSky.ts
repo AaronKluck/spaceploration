@@ -37,6 +37,8 @@ export const right = (ice: Ice[]): Ice[] => ice.filter((b) => b.by === 'hidden')
 export interface Line {
   from: Point
   angle: number
+  /** It stops after this much. */
+  long?: number
 }
 
 export const far = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y)
@@ -67,7 +69,7 @@ export function tug(home: Point, hidden: Point, planet?: Point): Ice {
 /** The line that shows which way something went. */
 export const lineOf = ({ home, now }: Ice): Line => ({ from: home, angle: angleTo(home, now) })
 
-/** Where two lines meet, if they do, in front of both of their rings. */
+/** Where two lines meet, if they do, in front of both of their rings and before either of them stops. */
 export function meet(a: Line, b: Line): Point | undefined {
   const [ax, ay, bx, by] = [Math.cos(a.angle), Math.sin(a.angle), Math.cos(b.angle), Math.sin(b.angle)]
   const cross = ax * by - ay * bx
@@ -75,7 +77,8 @@ export function meet(a: Line, b: Line): Point | undefined {
   const [dx, dy] = [b.from.x - a.from.x, b.from.y - a.from.y]
   const onA = (dx * by - dy * bx) / cross
   const onB = (dx * ay - dy * ax) / cross
-  return onA > 0 && onB > 0 ? along(a, onA) : undefined
+  const isOn = (at: number, { long = Infinity }: Line) => at > 0 && at < long
+  return isOn(onA, a) && isOn(onB, b) ? along(a, onA) : undefined
 }
 
 /** How far a spot is from a line, or from where the line starts if the spot is behind it. */
