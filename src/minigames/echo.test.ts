@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { after, isOpen, movesFrom, opensIn, standing, startOf, boardOf, type Tile } from './echoBoard'
+import { after, isOpen, meant, movesFrom, opensIn, standing, startOf, boardOf, type Tile } from './echoBoard'
 import { deal, type Station } from './echoDeal'
 import { chance, guesser, hurrier, watcher } from './echoPlayers'
 import { EchoMind } from './echoThinking'
@@ -22,6 +22,14 @@ it('knows how many steps it takes until an echo opens a gate', () => {
   const pressed = after(after(startOf(line), 1), 2)
   expect(opensIn(line, pressed, 5)).toBe(2)
   expect(opensIn(line, startOf(line), 5)).toBeUndefined()
+})
+
+it('lets him walk out of a gate that hides the tile behind it', () => {
+  // He stands in the gate, and his finger is on the goal behind it, but also on the gate.
+  expect(meant(line, 5, 6, 5)).toBe(6)
+  // A finger on the top of a gate next to him means the gate.
+  expect(meant(line, 4, undefined, 5)).toBe(5)
+  expect(meant(line, 4, 6, 5)).toBe(5)
 })
 
 const EASY: Station[] = [

@@ -108,7 +108,8 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
   // ---------- Walking ----------
 
   function tap(tile: number | undefined): void {
-    if (tile === undefined) return
+    // Tapping himself does nothing. There is a button for waiting, and every step counts.
+    if (tile === undefined || tile === trail[0]) return
     if (mode !== 'ready') return void (next = tile)
     if (movesFrom(board, trail).includes(tile)) return step(tile)
     if (!board.next[trail[0]].includes(tile)) return

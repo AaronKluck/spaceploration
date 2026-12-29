@@ -7,7 +7,7 @@ import { Puffs } from '../world/effects'
 import { light } from '../world/paint'
 import { explorer } from '../world/props'
 import { sceneIn } from '../world/sky'
-import { isOpen, standing, type Board, type Trail } from './echoBoard'
+import { isOpen, meant, standing, type Board, type Trail } from './echoBoard'
 import { crystalModel, floorTile, gateModel, ghostModel, goodMark, joint, plateModel, ringMark, showNumber, TOP, trailDot, type Glowing } from './echoModels'
 import { EchoView, GAP } from './echoView'
 import { beam } from './lavaModels'
@@ -123,11 +123,12 @@ export class EchoStage {
 
   /** The tile nearest to his finger. He can also tap the gate or the crystal on it, so a bit above counts, too. */
   pick(ray: Raycaster): number | undefined {
-    const tall = ray.intersectObjects([...this.lamps.map(({ group }) => group), this.him.model], true)[0]?.object
-    if (tall) {
-      const lamp = this.lamps.find(({ group }) => isInside(tall, group))
-      return lamp ? lamp.at : this.trail[0]
-    }
+    const hit = ray.intersectObjects(this.lamps.map(({ group }) => group), true)[0]?.object
+    const tall = hit && this.lamps.find(({ group }) => isInside(hit, group))?.at
+    return meant(this.board, this.trail[0], this.tileAt(ray), tall)
+  }
+
+  private tileAt(ray: Raycaster): number | undefined {
     const p = ray.ray.intersectPlane(FLOOR, new Vector3())
     if (!p) return undefined
     const far = this.tiles.map((_, i) => p.distanceTo(this.view.spot(i, TOP)))

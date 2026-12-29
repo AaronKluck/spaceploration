@@ -68,3 +68,11 @@ export function opensIn(board: Board, trail: Trail, door: number): number | unde
   }
   return undefined
 }
+
+/**
+ * Which tile he means, when his finger is on a tile and maybe also on something tall that stands in front of it. A gate
+ * and he himself can hide the tile behind them, so a tile next to him comes first.
+ */
+export function meant({ next }: Board, at: number, tile: number | undefined, tall: number | undefined): number | undefined {
+  return [tile, tall].find((one) => one !== undefined && next[at].includes(one)) ?? tall ?? tile
+}
