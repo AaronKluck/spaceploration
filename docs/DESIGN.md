@@ -658,9 +658,9 @@ For one star he sees where he would get stuck, so the first row is the one that 
 - Light goes over gaps, but nobody can walk there. Gaps stay dark under the beam: the plates light up by themselves (`LIT_PLATE` in `lighthouseBeam.ts`), and the glow in the air is thin over the deck. In the first demo the beam was painted on top, and the user could not see the gaps.
 - The only shadows on the deck are the ones from the pulsar. Shadows from any other lamp would look like places to hide.
 - **One star, three decks:** one beam. Stripes show where it goes next, and a red cross is on every plate where it would get him. Going toward the door always works if he stays off the crosses (`gentle`).
-- **Two stars, five decks:** two beams, so one comes around twice as often. He only sees the stripes.
+- **Two stars, five decks:** two beams, so one comes around twice as often. He only sees the stripes. Going toward the door still works almost half the time, if he looks where the light goes next (`fair` and `luck`). It used to work never, although it always does with one star. After his second miss, the ship reminds him that he can wait.
 - **Three stars, seven decks:** there are walls on wheels, and the shade moves with them. There are no stripes. He needs the shade of every one of them where he pushed it to. If a wall could vanish as soon as he pushes it and there were still a way, the deck is not used. At first the only rule was that he had to push, and the user found that he just shoved walls aside, and that three stars was easier than two. Then almost every deck was solved with the same move, so now each of the seven has an idea of its own (`FIND` in `lighthouseFind.ts`). After the first deck there is no way without it: roll a wall against the beam, push it inward, use one wall twice, roll it along with the beam, inward and then along, two walls, and two walls with one along.
-- **Three tries for each deck.** After the third he sees a way that works and gets a new deck with more help: stripes, then crosses, then a yellow ring on a good plate. For two and three stars he also goes back one deck. Starting over costs a try.
+- **Three tries for each deck.** After the third he sees a way that works and gets a new deck with more help: stripes, then crosses, then a yellow ring on a good plate. For two and three stars he also goes back one deck. Every deck keeps its own help, also when he comes back to it later. Starting over costs a try.
 - Decks are made at random (`lighthouseDeal.ts`), and only used if the shortest way is as long as it should be and running to the door does not work. `luck` keeps out the ones where looking one step ahead is enough. The hardest take about 0.2 seconds on a fast computer, so the next one is made while he plays. Good decks with walls on wheels take up to 20 seconds to find, so `node tools/decks.mjs` finds 20 of each kind before (`lighthouseFind.ts`) and stores them in `src/content/crabDecks.json`. He never gets the same one twice in a row.
 - **Never quick:** a notch takes almost half a second, however fast he taps.
 
@@ -668,8 +668,8 @@ For one star he sees where he would get stuck, so the first row is the one that 
 
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
-| Goes toward the door, and never where the light is or comes next | 100% | under 0.1% | under 0.1% |
-| Thinks three steps ahead, and pushes walls | 100% | 81% | under 0.1% |
+| Goes toward the door, and never where the light is or comes next | 100% | 41% | under 0.1% |
+| Thinks three steps ahead, and pushes walls | 100% | 97% | under 0.1% |
 | Goes anywhere, but never where the light is or comes next | 6% | under 0.1% | under 0.1% |
 | Taps anywhere | under 0.1% | 0% | 0% |
 | Runs straight to the door | 0% | 0% | 0% |

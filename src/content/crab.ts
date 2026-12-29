@@ -62,11 +62,11 @@ const DECKS: LighthouseRules['levels'] = [
     { rings: 4, beams: 1, walls: 9, gaps: 9, steps: [10, 15], gentle: true },
   ],
   [
-    { rings: 3, beams: 2, walls: 6, gaps: 4, steps: [6, 9], luck: 0.4 },
-    { rings: 3, beams: 2, walls: 6, gaps: 6, steps: [8, 13], luck: 0.2 },
-    { rings: 4, beams: 2, walls: 9, gaps: 8, steps: [10, 16], luck: 0.1 },
-    { rings: 4, beams: 2, walls: 10, gaps: 10, steps: [13, 20], luck: 0.05 },
-    { rings: 4, beams: 2, walls: 10, gaps: 12, steps: [16, 28], luck: 0.03 },
+    { rings: 3, beams: 2, walls: 6, gaps: 4, steps: [6, 9], fair: 0.3, luck: 0.7 },
+    { rings: 3, beams: 2, walls: 6, gaps: 6, steps: [8, 13], fair: 0.25, luck: 0.6 },
+    { rings: 4, beams: 2, walls: 9, gaps: 8, steps: [10, 16], fair: 0.2, luck: 0.5 },
+    { rings: 4, beams: 2, walls: 10, gaps: 10, steps: [12, 19], fair: 0.15, luck: 0.5 },
+    { rings: 4, beams: 2, walls: 10, gaps: 10, steps: [13, 24], fair: 0.1, luck: 0.5 },
   ],
   // These have walls on wheels. It takes too long to find good ones while he plays, so tools/decks.mjs did it before.
   crabDecks,
