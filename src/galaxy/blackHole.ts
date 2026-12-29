@@ -1,4 +1,4 @@
-import { CanvasTexture, DataTexture, DataUtils, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, NormalBlending, PlaneGeometry, RepeatWrapping, RGFormat, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three'
+import { CanvasTexture, DataTexture, DataUtils, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, NormalBlending, Object3D, PlaneGeometry, RepeatWrapping, RGFormat, ShaderMaterial, SphereGeometry, SRGBColorSpace, Vector2, Vector3 } from 'three'
 import { calm } from '../core/engine'
 import { once } from '../core/once'
 
@@ -141,14 +141,15 @@ export class BlackHole {
   private readonly time = { value: 40 }
   private readonly bright = { value: 1 }
 
-  constructor(radius: number, look: HoleLook = {}) {
+  /** With `isSmall`, the bent stars end close to the hole, so that things farther behind it are not covered. */
+  constructor(radius: number, look: HoleLook = {}, isSmall = false) {
     const stars = crowd()
     stars.colorSpace = SRGBColorSpace
     const material = new ShaderMaterial({
       transparent: true,
       depthWrite: false,
       blending: NormalBlending,
-      uniforms: { paths: { value: paths() }, streaks: { value: streaks() }, crowd: { value: stars }, gas: this.gas, time: this.time, bright: this.bright, size: { value: (radius / EDGE) * REACH } },
+      uniforms: { paths: { value: paths() }, streaks: { value: streaks() }, crowd: { value: stars }, gas: this.gas, time: this.time, bright: this.bright, sky: { value: isSmall ? new Vector2(4.5, 7) : new Vector2(REACH * 0.55, REACH) }, size: { value: (radius / EDGE) * REACH } },
       vertexShader: `
         uniform float size;
         varying vec2 at;
@@ -179,10 +180,21 @@ export class BlackHole {
   }
 }
 
+/** A black hole of radius 1 for the stop, where other things fly around it. Behind it, they are hidden. */
+export function liveHole(): Object3D & { update(dt: number): void } {
+  const hole = new BlackHole(1, { above: 13, lean: -11 }, true)
+  hole.mesh.raycast = () => undefined
+  // Nobody sees this ball. It is as big as the light that bends over the top, and it is also what he taps.
+  const cover = new Mesh(new SphereGeometry(1.9, 32, 20), new MeshBasicMaterial({ colorWrite: false, transparent: true }))
+  cover.renderOrder = -6
+  return Object.assign(new Object3D().add(hole.mesh, cover), { update: (dt: number) => hole.update(dt) })
+}
+
 const SHADER = /* glsl */ `
   uniform sampler2D paths, streaks, crowd;
   uniform vec3 gas;
   uniform float time, bright;
+  uniform vec2 sky;
   varying vec2 at;
 
   const float EDGE = ${EDGE.toFixed(5)};
@@ -262,7 +274,7 @@ const SHADER = /* glsl */ `
     float line = (miss - EDGE - 0.035) / max(0.03, dot_);
     color += vec3(1.0, 0.62, 0.3) * exp(-line * line) * 0.9 * (1.0 - hidden) * bright;
 
-    float edge = 1.0 - smoothstep(${(REACH * 0.55).toFixed(2)}, ${REACH.toFixed(1)}, miss);
+    float edge = max(1.0 - smoothstep(sky.x, sky.y, miss), front.a);
     gl_FragColor = vec4(color, edge);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

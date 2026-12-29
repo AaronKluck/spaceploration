@@ -1,6 +1,6 @@
 import { ECHO_CHEERS, ECHO_LINES, ECHO_OOPS } from '../content/echoLines'
-import type { Stop } from '../content/stops'
-import type { Prize } from '../content/place'
+import type { EchoRules, Stop } from '../content/stops'
+import { imaginedLines } from '../content/galaxyLines'
 import { later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
 import '../galaxy/galaxy.css'
@@ -8,7 +8,6 @@ import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './lava.css'
 import './echo.css'
 import { after, isWon, movesFrom, opensIn, standing, startOf, type Trail } from './echoBoard'
-import { ECHO_LEVELS } from './echoLevels'
 import { EchoPanel } from './echoPanel'
 import { pickStation } from './echoShelf'
 import { EchoStage } from './echoStage'
@@ -20,14 +19,8 @@ const TRIES = 3
 /** Help he gets: numbers show when his echo opens a gate, and a yellow ring shows a good step. Every station he loses adds one. */
 const HELP = { numbers: 2, good: 3 }
 
-export interface EchoRules extends Prize {
-  kind: 'echo'
-  /** Always all of `ECHO_LEVELS`, because their stations are picked ahead of time. */
-  levels: typeof ECHO_LEVELS
-}
-
 /** He walks to the crystal, and his echo does the same a few steps later. Together they get through the gates. More `stars` are harder. */
-export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: number): Screen {
+export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen {
   const stations = rules.levels[stars - 1].length
   const stage = new EchoStage()
   const panel = new EchoPanel(stop, () => step(trail[0]), retry)
@@ -230,8 +223,10 @@ export function echoScreen(stop: Pick<Stop, 'id'>, rules: EchoRules, stars: numb
 
   // Only the first star explains it.
   if (stars > 1) for (const line of [ECHO_LINES.two, ECHO_LINES.plate, ECHO_LINES.opened, ECHO_LINES.wait, ECHO_LINES.shapes]) heard.add(line)
-  later(500, () => tell(ECHO_LINES.intro))
-  if (done) later(500 + speakingTime(ECHO_LINES.intro.text), explain)
+  const { puzzle: intro } = imaginedLines(stop)
+  later(500, () => tell(intro))
+  if (done) later(500 + speakingTime(intro.text), explain)
+
   if (import.meta.env.DEV) Object.assign(globalThis, { echo: { tap, way: () => thinking().way(trail), now: () => ({ mode, left, done, tries, trail, board }) } })
 
   return {

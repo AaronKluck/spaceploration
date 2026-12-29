@@ -3,6 +3,10 @@ import type { Look } from '../content/stops'
 import { once } from '../core/once'
 import { bakeBall } from '../world/bake'
 import { halo } from '../world/planets'
+import { liveHole } from './blackHole'
+
+/** Some models move by themselves. */
+export type Model = Object3D & { update?: (dt: number) => void }
 
 const ball = () => once('galaxy-ball', () => new SphereGeometry(1, 48, 32))
 
@@ -44,7 +48,9 @@ const grid = (fill: string, line: string, see: number): Texture =>
     { width: 512, head: 'uniform vec3 fill, line; uniform float see;', uniforms: { fill: { value: new Color(fill) }, line: { value: new Color(line) }, see: { value: see } } },
   )
 
-export function thingModel(look: Look): Object3D {
-  if (look.kind === 'star') return star(look.colors)
+const MODELS = { blackHole: liveHole }
+
+export function thingModel(look: Look): Model {
+  if (look.kind === 'star') return look.model ? MODELS[look.model]() : star(look.colors)
   return look.kind === 'unseen' ? unseen() : maybe()
 }

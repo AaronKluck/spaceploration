@@ -20,7 +20,7 @@ export class EchoPanel {
     this.retry = el('button', { class: 'echo-retry', onclick: retry }, 'Retry')
     this.tools = el('div', { class: 'echo-tools' }, this.count, this.beams, this.lamp, this.wait, this.retry)
     const leave = () => go({ name: 'imagined', id: stop.id })
-    this.ui = el('div', { class: 'screen echo' }, el('div', { class: 'pretend' }), el('button', { class: 'round top-left', label: 'Back to the station', onclick: leave }, icon('back')), this.tools)
+    this.ui = el('div', { class: 'screen echo' }, el('div', { class: 'pretend' }), el('button', { class: 'round top-left', label: 'Back to the golden station', onclick: leave }, icon('back')), this.tools)
   }
 
   showStations(done: number, total: number): void {

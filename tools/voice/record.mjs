@@ -101,7 +101,7 @@ function fixTaDa(tts) {
 
 /** Says the whole line at once: Kokoro sounds odd on very short pieces. (It cuts off after about 500 sounds.) */
 async function record(tts, line, { voice, speed }) {
-  const words = line.text.replace(MISREAD, (word) => SOUNDS_LIKE[word])
+  const words = line.text.replace(MISREAD, (word) => SOUNDS_LIKE[word]).replaceAll('A*', 'Eigh star')
   const raw = join(work, `${line.id}.wav`)
   await (await tts.generate(words, { voice, speed })).save(raw)
   const shape = [CUT, CUT].join(',')

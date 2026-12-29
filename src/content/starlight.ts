@@ -11,11 +11,12 @@ export const starlight = (id: StopId): Pick<Prize, 'reward' | 'rewardName'> => (
 const jarOf = (id: StopId): PartKind => `starlight-${id}` as string as PartKind
 
 /** The color of the light in each jar. */
-export const GLOW: Record<StopId, [string, string]> = {
+const GLOW: Record<StopId, [string, string]> = {
   alphaCentauri: ['#ff8a4a', '#ffe1a8'],
   trappist1: ['#e0301a', '#ffc2a0'],
   cancri: ['#ffc21f', '#fff6c8'],
   kepler16: ['#e0486a', '#ffd06a'],
+  sagittariusA: ['#f0761a', '#fff0a8'],
 }
 
 /** A picture of the jar, for an `img`. */

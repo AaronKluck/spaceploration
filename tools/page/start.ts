@@ -38,7 +38,8 @@ const WAYS: Way[] = [
   { key: '.alpha', name: 'Alpha Centauri', about: 'Right to the nearest star, with the warp ship.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'alphaCentauri' },
   { key: '.trappist', name: 'TRAPPIST-1', about: 'New! Right to the seven planets, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'trappist1' },
   { key: '.cancri', name: '55 Cancri', about: 'Right to the lava planet, with the first jar of starlight.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'cancri' },
-  { key: '.kepler16', name: 'Kepler-16', about: 'New! The planet with two suns, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'kepler16' },
+  { key: '.kepler16', name: 'Kepler-16', about: 'The planet with two suns, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'kepler16' },
+  { key: '.sagittarius', name: 'Sagittarius A*', about: 'New! The giant black hole, and its puzzle.', pieces: MOONS.length, told: HEARD, isThere: true, to: 'sagittariusA' },
 ]
 
 /** On a phone there is no other way to see what went wrong. */

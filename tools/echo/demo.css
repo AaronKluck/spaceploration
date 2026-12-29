@@ -1,5 +1,0 @@
-.demo-menu { position: fixed; inset: 0; display: grid; place-items: center; }
-.demo-menu .panel { display: grid; gap: 14px; max-width: 440px; margin: 16px; }
-.demo-menu button { text-align: left; }
-.demo-menu button span { display: block; font-weight: 400; font-size: .82em; }
-.problem { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 20; margin: 0; padding: 8px; background: #fff; color: #a00; }

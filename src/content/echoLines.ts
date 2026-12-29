@@ -3,7 +3,6 @@ import { ship } from './galaxyLines'
 
 /** What the warp ship says on the station where he sees himself twice. */
 export const ECHO_LINES = {
-  intro: ship('echo-intro', 'See the shiny crystal? Walk to it, captain! Tap the tile next to you.'),
   two: ship('echo-two', 'Whoa, there are two of you! The golden one is your echo. It does everything you do, but four steps later!'),
   plate: ship('echo-plate', 'Click! As long as somebody stands on that button, its gate is open.'),
   closed: ship('echo-closed', 'That gate is closed. Somebody has to stand on the button with the same shape!'),
