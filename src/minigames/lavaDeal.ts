@@ -35,7 +35,7 @@ export class DealAhead {
 }
 
 export function tryDeal(rules: Field, random: Random): Board | undefined {
-  const { thick = 0, jets = 0, luck = 1 } = rules
+  const { thick = 0, jets = 0, fair = 0, luck = 1 } = rules
   const cells = lump(rules, random)
   if (!cells) return undefined
   const any = shuffled(cells.map((_, i) => i), random)
@@ -58,7 +58,8 @@ export function tryDeal(rules: Field, random: Random): Board | undefined {
   if (jets && canWinWith(stones, start, ({ kind }) => kind !== 'jet')) return undefined
   if (thick && canWinWith(stones, start, () => true, true)) return undefined
   if (rules.gentle) return chance(board, looker) > 0.999 && chance(board, runner) < CARELESS ? board : undefined
-  return chance(board, looker) <= luck ? board : undefined
+  const looks = chance(board, looker)
+  return looks >= fair && looks <= luck ? board : undefined
 }
 
 /** Is there a way with only some of the stones, or if none of them hold him twice? */

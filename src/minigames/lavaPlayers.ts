@@ -27,6 +27,13 @@ export const dodger: Player = (board, state, hops) => safe(board, state, hops)
 /** Goes to the nearest little one, and never where a red cross would be. */
 export const looker: Player = (board, state, hops) => runner(board, state, safe(board, state, hops))
 
+/** The same, but when two hops are just as good, it takes the lonely stone: the one with the fewest others next to it. */
+export const loner: Player = (board, state, hops) => {
+  const liked = looker(board, state, hops)
+  const others = liked.map((hop) => hopsFrom(board, after(board, state, hop)).length)
+  return liked.filter((_, i) => others[i] === Math.min(...others))
+}
+
 /** Exactly how likely this player is to win on one try. */
 export function chance(board: Board, player: Player): number {
   const known = new Map<number, number>()

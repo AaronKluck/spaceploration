@@ -20,7 +20,7 @@ const WORK = 3
 
 /**
  * What the game tells him. With one star he sees before a hop that somebody would get left behind, with two only after it,
- * and with three he has to find out. Every field he loses adds one more.
+ * and with three he has to find out. Every loss adds one more, but only for that field, also when he comes back to it later.
  */
 const HELP = { after: 1, before: 2, good: 3 }
 
@@ -31,7 +31,8 @@ export function lavaScreen(stop: Stop, rules: LavaRules, stars: number): Screen 
   const panel = new LavaPanel(stop, retry)
 
   let done = Math.min(runAt(stop.id, stars), fields.length - 1)
-  let losses = 0
+  /** How often he lost each field. */
+  const losses = fields.map(() => 0)
   let tries = TRIES
   let board = deal(fields[done])
   let ahead = nextOne()
@@ -41,7 +42,7 @@ export function lavaScreen(stop: Stop, rules: LavaRules, stars: number): Screen 
   /** Tapped while the hopper was still in the air. */
   let next: number | undefined
   const heard = new Set<Line>()
-  const help = (): number => 3 - stars + losses
+  const help = (): number => 3 - stars + losses[done]
   stage.lay(board)
   begin()
 
@@ -74,7 +75,8 @@ export function lavaScreen(stop: Stop, rules: LavaRules, stars: number): Screen 
     const good = help() >= HELP.good ? mind.way(state)[0] : undefined
     const marks = hops.map((hop) => ({ hop, isTrap: help() >= HELP.before && isTrap(board, state, hop), isGood: hop.tap === good?.tap }))
     stage.mark(marks)
-    if (marks.some((one) => one.isTrap)) tell(LAVA_LINES.cross)
+    if (good) tell(LAVA_LINES.hint)
+    else if (marks.some((one) => one.isTrap)) tell(LAVA_LINES.cross)
     else if (!waiting(board, state).length) tell(LAVA_LINES.home)
     const tapped = next
     next = undefined
@@ -111,7 +113,6 @@ export function lavaScreen(stop: Stop, rules: LavaRules, stars: number): Screen 
 
   function win(): void {
     done++
-    losses = 0
     keepRun(stop.id, stars, done)
     panel.showFields(done, fields.length)
     panel.canRetry(false)
@@ -123,8 +124,8 @@ export function lavaScreen(stop: Stop, rules: LavaRules, stars: number): Screen 
     later(Math.max(2400, speakingTime(cheer.text)), () => {
       const made = ahead!.finish()
       ahead = nextOne()
-      newField(made)
       quiet()
+      newField(made)
       const news = newsFor(done)
       if (news) tell(news)
     })
@@ -140,7 +141,7 @@ export function lavaScreen(stop: Stop, rules: LavaRules, stars: number): Screen 
     useTry()
     stage.leaveBehind(alone)
     play('whoops')
-    const line = tries ? oopsFor(isStuck && !alone.length ? LAVA_LINES.stuck : LAVA_LINES.cutOff) : LAVA_LINES.watch
+    const line = tries ? oopsFor(whyLost(isStuck && !alone.length)) : LAVA_LINES.watch
     later(700, () => shipSays(line))
     later(1700, () => stage.beamUp())
     later(Math.max(3100, 900 + (tries ? 0 : speakingTime(line.text) * 0.6)), () => (tries ? begin() : showWay()))
@@ -170,14 +171,13 @@ export function lavaScreen(stop: Stop, rules: LavaRules, stars: number): Screen 
   }
 
   function afterLoss(): void {
-    losses++
+    losses[done]++
     if (stars > 1 && done) {
       done--
       keepRun(stop.id, stars, done)
       ahead = nextOne()
     }
     newField()
-    if (help() >= HELP.good) tell(LAVA_LINES.hint)
   }
 
   /** Starting over costs a try, or he could just try everything. */
@@ -192,6 +192,12 @@ export function lavaScreen(stop: Stop, rules: LavaRules, stars: number): Screen 
   }
 
   // ---------- What to say ----------
+
+  /** With two stars, his second lost try brings a trick. */
+  function whyLost(isStuck: boolean): Line {
+    if (stars === 2 && tries === 1 && !heard.has(LAVA_LINES.lonely)) return LAVA_LINES.lonely
+    return isStuck ? LAVA_LINES.stuck : LAVA_LINES.cutOff
+  }
 
   function oopsFor(long: Line): Line {
     if (heard.has(long)) return LAVA_OOPS[(tries + done) % LAVA_OOPS.length]

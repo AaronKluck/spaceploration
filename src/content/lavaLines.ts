@@ -9,6 +9,7 @@ export const LAVA_LINES = {
   notYet: ship('not-yet', 'Not home yet! Somebody is still waiting.'),
   cross: ship('cross', 'See the red cross? If we hop there, somebody gets left behind.'),
   cutOff: ship('cut-off', 'Uh-oh! Now we can’t get to everybody. I will beam you back, and we try again!'),
+  lonely: ship('lonely', 'Here is a trick! Hop to the lonely stones first, with only a few stones around them. Later, we can’t get there!'),
   stuck: ship('stuck', 'Oopsie, no more stones! Beam up, everybody!'),
   again: ship('again', 'All right, back to the start!'),
   watch: ship('watch', 'That was a tricky one. Watch, this was a way! Then I have new stones for you.'),

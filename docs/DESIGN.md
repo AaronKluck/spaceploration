@@ -588,14 +588,14 @@ No child has tried it yet.
 
 - He taps a stone right next to it. White rings show the ones it can reach. Home only opens when everybody is there.
 - He has three tries for each field. When somebody can't be reached any more, or there is no stone left, the ship beams everybody back to the start. After the third time, the glasshopper shows a way. Then there is a new field, and with two or three stars he also goes back one. "Retry" costs a try, too.
-- Help gets smaller with every star, and grows again when he loses:
+- Help gets smaller with every star, and grows again when he loses. Every field keeps its own help, also when he comes back to it later. Before, any win took the help away, and a simulated child who does not plan went back and forth between the first fields forever.
   - One star: a red cross marks every stone that would leave somebody behind, before he hops.
-  - Two stars: he hears it right after a wrong hop. Crosses come after one lost try.
-  - Three stars: he only finds out when he is stuck. After one lost try he hears it right after a wrong hop, and after two he sees the crosses.
-  - A yellow ring shows a good stone: with one star after one lost try, and with two stars after two.
+  - Two stars: he hears it right after a wrong hop, and the second time he also hears a trick: lonely stones first. Crosses come after he loses a field.
+  - Three stars: he only finds out when he is stuck. After one lost field he hears it right after a wrong hop, and after two he sees the crosses.
+  - A yellow ring shows a good stone: with one star after one lost field, with two stars after two, and with three after three.
 - Every star is a row of fields, three, five and seven, and each star brings something new:
   - One star: every stone holds once. Hopping to the nearest little one always works, if he stays away from the crosses.
-  - Two stars: some stones have a white top and hold twice.
+  - Two stars: some stones have a white top and hold twice. Hopping to the nearest little one still works about half the time at first, and a third of the time at the end (`fair` and `luck`).
   - Three stars: little volcanoes throw it one stone further, and never sink.
 - Fields are made at random (`lavaDeal.ts`), and only used if the pretend players win them rarely enough. White tops and volcanoes are always needed.
 
@@ -604,10 +604,11 @@ No child has tried it yet.
 | Pretend player | One star | Two stars | Three stars |
 |---|---|---|---|
 | Thinks to the end | 100% | 100% | 100% |
-| Goes to the nearest little one, but never on a red cross | 100%, 100% | 14%, 0.2% | 3%, 0.2% |
-| Hops anywhere, but never on a red cross | 74%, 44% | 21%, 7% | 32%, 5% |
-| Goes to the nearest little one | 23%, 33% | 12%, 0.2% | 3%, 0.2% |
-| Hops anywhere | 17%, 9% | 10%, 1% | 11%, 1% |
+| Goes to the nearest little one, and to the lonelier stone if two are as good, but never on a red cross | 100%, 100% | 74%, 51% | 16%, 0.1% |
+| Goes to the nearest little one, but never on a red cross | 100%, 100% | 52%, 32% | 8%, 0.1% |
+| Hops anywhere, but never on a red cross | 75%, 39% | 26%, 9% | 26%, 4% |
+| Goes to the nearest little one | 30%, 28% | 37%, 25% | 8%, 0.1% |
+| Hops anywhere | 16%, 9% | 10%, 2% | 10%, 1% |
 
 **Two shadows** (`kind: 'shadows'` in the stop's file, `src/minigames/shadows.ts`): two suns shine on one floor, and each throws a shadow on its own wall. Glimmers sleep on both walls and need shade. He drags pieces onto the floor and turns them, until the two shadows fill both pictures exactly.
 

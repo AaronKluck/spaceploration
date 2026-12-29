@@ -3,7 +3,7 @@ import { stops, type Field, type LavaRules } from '../content/stops'
 import { dice } from './dice'
 import { after, boardOf, cutOff, holds, hopsFrom, isWon, startOf, waiting, type Board, type State, type Stone } from './lavaBoard'
 import { deal } from './lavaDeal'
-import { chance, dodger, guesser, looker, runner, type Player } from './lavaPlayers'
+import { chance, dodger, guesser, loner, looker, runner, type Player } from './lavaPlayers'
 import { isTrap, LavaMind } from './lavaThinking'
 
 const { levels } = stops.cancri.imagined.puzzle as LavaRules
@@ -41,9 +41,14 @@ describe('a whole run', () => {
 
   it.each([[1, 0.01], [2, 1e-5], [3, 1e-9]])('for star %i is hardly ever won by hopping anywhere', (star, most) => expect(run(star, guesser)).toBeLessThan(most))
 
-  it.each([2, 3])('for star %i takes more than looking one hop ahead', (star) => {
-    expect(run(star, looker)).toBeLessThan(0.001)
+  it.each([[2, 0.03], [3, 0.001]])('for star %i takes more than looking one hop ahead', (star, most) => {
+    expect(run(star, looker)).toBeLessThan(most)
     expect(run(star, dodger)).toBeLessThan(0.001)
+  })
+
+  it('for two stars is often won on every field by going to lonely stones first', () => {
+    for (const rules of levels[1]) expect(odds(rules, loner)).toBeGreaterThan(0.4)
+    expect(run(3, loner)).toBeLessThan(0.01)
   })
 
   it('brings something new with every star', () => {
