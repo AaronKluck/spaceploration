@@ -63,6 +63,10 @@ describe('a beginner in the run for one star', () => {
   it('always wins by going from stop to stop, and taking any picture in the light', () => {
     expect(wholeRun(1, hurrier)).toBe(1)
   })
+  it('always wins like that with the picture that is planned for him after a loss, too', () => {
+    for (const flight of levels[0])
+      for (const { board, answer } of roundsOf(flight)) expect(answer.findIndex(Boolean)).toBe(optionsOf(board).findIndex((options) => options.length > 0))
+  })
   it('usually wins, even if one picture in five is in the dark', () => {
     expect(wholeRun(1, beginner)).toBeGreaterThan(0.75)
   })
@@ -196,24 +200,14 @@ describe('a run', () => {
     round.aim(stop, undefined)
     expect(round.bad.size).toBe(0)
   })
-  it('helps more after each lost flight', () => {
+  it('plans one picture for him after a lost flight', () => {
     const round = start(1)
-    expect([round.showsDots, round.gift]).toEqual([false, undefined])
+    expect(round.gift).toBeUndefined()
     lose(round)
     round.again()
-    expect([round.at, round.showsDots, round.gift]).toEqual([0, true, undefined])
-    lose(round)
-    round.again()
+    expect(round.at).toBe(0)
     expect(round.plan[round.gift!]).toBe(round.answer[round.gift!])
     expect(shotsIn(round.plan)).toBe(1)
-  })
-  it('can show the dots from the start, and then the first loss brings the planned picture', () => {
-    const round = new FlybyRound(levels[1], 0, true, dice(9), true)
-    expect([round.showsDots, round.gift, round.lostHere]).toEqual([true, undefined, false])
-    lose(round)
-    round.again()
-    expect(round.plan[round.gift!]).toBe(round.answer[round.gift!])
-    expect(round.lostHere).toBe(true)
   })
   it.each([2, 3])('goes back just one flight in the long run for %i stars, and keeps the help he had', (stars) => {
     const round = start(stars, 2)
@@ -221,9 +215,10 @@ describe('a run', () => {
     // Right away, so leaving is not a way around it.
     expect([round.at, round.kept]).toEqual([2, 1])
     round.again()
-    expect([round.at, round.kept, round.showsDots]).toEqual([1, 1, false])
+    expect([round.at, round.kept, round.gift]).toEqual([1, 1, undefined])
     pass(round)
-    expect([round.at, round.showsDots]).toEqual([2, true])
+    expect(round.at).toBe(2)
+    expect(round.gift).toBeDefined()
   })
   it('never goes back in the short run, or before the first flight', () => {
     for (const round of [start(1, 1), start(3)]) {

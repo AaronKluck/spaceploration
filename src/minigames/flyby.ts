@@ -22,8 +22,6 @@ import { keepRun, runAt } from './puzzleStars'
 const SLIDE = 70
 /** Up to this many stars, a picture that cannot work turns red as soon as he plans it. With more, he finds out on the flight. */
 const WARNS_UNTIL = 1
-/** With this many stars, he sees from the start which stops each moon is in sight from. With one he does not need it, and with three he has to find out. */
-const DOTS_AT = 2
 
 /** Plan every picture of one flight past Pluto, and then watch the robot take them. More `stars` are harder. */
 export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Screen {
@@ -37,7 +35,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
 
   /** In a long run, he goes on where he left. */
   const start = runAt(id, stars)
-  const round = new FlybyRound(flights, start, stars > 1, Math.random, stars === DOTS_AT)
+  const round = new FlybyRound(flights, start, stars > 1)
   /** The stop he looks at, and where the robot is shown. He can also slide it along. */
   let now = 0
   let shown = 0
@@ -71,7 +69,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
     // What went wrong is still missing.
     const planned = new Set(plan.flatMap((wish, stop) => (wish && !bad.has(stop) ? [wish, ...got[stop]] : [])))
     stage.show(plan, now, bad)
-    panel.showWishes(board.wishes, planned, round.showsDots ? (wish) => sightsOf(board, wish) : undefined)
+    panel.showWishes(board.wishes, planned, (wish) => sightsOf(board, wish))
     panel.showRolls(round.filmLeft, board.film, board.stops)
     panel.showFilm({ plan, now, got, bad, gift })
     panel.readyToGo(shotsIn(plan) > 0, planned.size === board.wishes.length)
@@ -212,8 +210,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   function startOver(): void {
     round.again()
     begin()
-    if (round.gift !== undefined) say(FLYBY_LINES.glow)
-    else if (round.showsDots) say(stars === DOTS_AT ? FLYBY_LINES.rare : FLYBY_LINES.dots)
+    say(round.gift === undefined ? FLYBY_LINES.rare : FLYBY_LINES.glow)
   }
 
   /** Says it in full once. After that, the short way will do. */
@@ -229,11 +226,12 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
     if (stars > 2) return say(FLYBY_LINES.two)
     say(puzzleLines(place)!.intro)
     if (save.earned.includes(rules.reward)) return
-    const { how, stops, go: press } = FLYBY_LINES
+    const { how, stops, dots, go: press } = FLYBY_LINES
     let wait = speakingTime(rules.intro)
-    later(wait, () => teach(how))
-    later((wait += speakingTime(how.text) + 1500), () => teach(stops))
-    later(wait + speakingTime(stops.text) + 1500, () => teach(press))
+    for (const line of [how, stops, dots, press]) {
+      later(wait, () => teach(line))
+      wait += speakingTime(line.text) + 1500
+    }
   }
 
   function introduceHeart(): void {
@@ -244,7 +242,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
 
   /** Explains one thing, unless he already found out by himself. */
   function teach(line: Line): void {
-    if (state === 'planning' && round.at === start && !round.lostHere && round.robots === ROBOTS) say(line)
+    if (state === 'planning' && round.at === start && round.gift === undefined && round.robots === ROBOTS) say(line)
   }
 
   /** What is new in the next flights for one star, and how to look ahead for two. */

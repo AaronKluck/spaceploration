@@ -72,11 +72,11 @@ export class FlybyPanel {
     this.robots.setAttribute('aria-label', `Robots left: ${left} of ${ROBOTS}`)
   }
 
-  /** With `sightsOf`, there is a dot under each one for every stop: bright if the robot can see it from there. */
-  showWishes(wishes: readonly Wish[], got: ReadonlySet<Wish>, sightsOf?: (wish: Wish) => boolean[]): void {
+  /** Under each one is a dot for every stop: bright if the robot can see it from there. */
+  showWishes(wishes: readonly Wish[], got: ReadonlySet<Wish>, sightsOf: (wish: Wish) => boolean[]): void {
     this.wishes.replaceChildren(
       ...wishes.map((wish) => {
-        const parts = [this.photo(wish), el('span', {}, NAMES[wish]), sightsOf && dots(sightsOf(wish)), got.has(wish) && icon('check')]
+        const parts = [this.photo(wish), el('span', {}, NAMES[wish]), dots(sightsOf(wish)), got.has(wish) && icon('check')]
         return el('button', { class: got.has(wish) ? 'wish got' : 'wish', label: NAMES[wish], onclick: () => this.actions.ask(wish) }, ...parts)
       }),
     )
