@@ -385,17 +385,22 @@
     gap: 10px;
   }
 
-  /* A third button gets a row of its own above them. */
-  .stop .corner:has(.finale) {
+  /* A third button gets a row of its own above them, and so does the one for digging. */
+  .stop .corner:has(.finale, .to-dig) {
     flex-wrap: wrap;
   }
 
-  .stop .corner .finale {
+  .stop .corner :is(.finale, .to-dig) {
     flex: 0 0 100%;
+    order: -1;
     max-width: none;
   }
 
-  .stop .corner .big:not(:only-child, .finale) {
+  .stop:has(.to-dig) .heading {
+    bottom: 188px;
+  }
+
+  .stop .corner .big:not(:only-child, .finale, .to-dig) {
     flex: 1;
     min-width: 0;
     max-width: 50%;
@@ -448,7 +453,7 @@
   }
 
   /* A third button goes above the other two, or it would cover the name. */
-  .stop .corner:has(.finale) {
+  .stop .corner:is(:has(.finale), :has(.to-dig):has(> :nth-child(3))) {
     max-width: 380px;
   }
 

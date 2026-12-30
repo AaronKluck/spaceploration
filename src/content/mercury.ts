@@ -1,4 +1,4 @@
-import type { Place } from './place'
+import { ICE, type Place } from './place'
 
 export const mercury: Place = {
   id: 'mercury',
@@ -155,5 +155,16 @@ export const mercury: Place = {
       'Far away from the Sun it gets dim, so you need giant wings! A real robot named Juno took wings like these all the way to Jupiter!',
     ],
     source: 'https://www.nasa.gov/news-release/nasa-spacecraft-achieves-unprecedented-success-studying-mercury/',
+  },
+  dig: {
+    treasure: ICE,
+    twists: ['dark'],
+    level: { boards: 1, treasures: 4, scans: 13, tricky: 1, spare: 3 },
+    intro: 'It is always dark in this crater, and the ice hides under something black. Switch on your lamp, and let’s dig it up!',
+    steps: [
+      'You found the ice! On Mercury, most of it hides under a thin, dark blanket.',
+      'The blanket keeps the ice cold. And nobody knows for sure what it is made of!',
+    ],
+    source: 'https://www.jhuapl.edu/PressRelease/121129',
   },
 }

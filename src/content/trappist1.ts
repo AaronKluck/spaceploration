@@ -290,6 +290,18 @@ export const trappist1: Stop = {
       ],
       source: JPL,
     },
+    dig: {
+      treasure: { name: 'ringing rocks', color: '#ffd05c', glow: '#a85d00', clue: '#ffe08f' },
+      twists: ['slide'],
+      level: { boards: 2, treasures: 4, scans: 12, tricky: 2, spare: 3 },
+      world: { ground: '#4a2742', rock: '#6d3f5c', layers: ['#7a4766', '#643a5c', '#4f2f50', '#3a2440'], cave: '#140a18', sky: 'titan', haze: '#8a3f22' },
+      intro: 'The band needs new bells! There are rocks down here that ring. But look out, this ground loves to dance!',
+      steps: [
+        'There really are rocks that ring! In a park in Pennsylvania, people tap them with hammers, and they sound like bells.',
+        'But some of the rocks there only go thud. And nobody knows for sure why the others ring!',
+      ],
+      source: 'https://whyy.org/articles/ringing-rocks-park-intrigues-visitors-to-bucks-county-geological-marvel',
+    },
     gift: 'And here is a jar of starlight for you, captain! A red one! Shake it, and it goes boom chicka boom!',
   },
 }

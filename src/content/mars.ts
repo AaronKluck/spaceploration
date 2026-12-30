@@ -144,4 +144,14 @@ export const mars: Place = {
     ],
     source: 'https://www.nasa.gov/directorates/stmd/space-tech-research-grants/producing-methane-and-oxygen-on-mars-using-proton-conducting-ceramics/',
   },
+  dig: {
+    treasure: { name: 'opals', color: '#ffc4dd', glow: '#c2487e', clue: '#ffd3e6' },
+    twists: ['sand'],
+    intro: 'There are opals in the ground here! But watch out, there is loose sand, too.',
+    steps: [
+      'You found opals! A real rover named Curiosity found opal on Mars too, in cracks in the ground.',
+      'Opal has water in it! So long ago, there was water down there, under all that dry ground.',
+    ],
+    source: 'https://news.asu.edu/20221219-nasas-curiosity-rover-discovers-waterrich-fracture-halos-gale-crater',
+  },
 }

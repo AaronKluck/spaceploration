@@ -25,6 +25,8 @@ export type Route =
   | { name: 'place'; id: PlaceId }
   /** Whatever earns the prize there, such as digging. Without `stars`, he plays for the next star he does not have. */
   | { name: 'puzzle'; id: PlaceId | StopId; stars?: number }
+  /** Something to dig for, where the puzzle is something else. */
+  | { name: 'dig'; id: PlaceId | StopId }
 
 type Factories = { [N in Route['name']]: (route: Extract<Route, { name: N }>) => Screen }
 

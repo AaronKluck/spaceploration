@@ -243,6 +243,18 @@ export const cancri: Stop = {
       ],
       source: 'https://www.usgs.gov/media/images/june-12-2023-crustal-foundering-kilauea',
     },
+    dig: {
+      treasure: { name: 'green gems', color: '#6fe04a', glow: '#2a7a12', clue: '#a5f088' },
+      twists: ['lava'],
+      level: { boards: 2, treasures: 5, scans: 12, tricky: 2, spare: 3 },
+      world: { ground: '#4b3540', rock: '#33252f', layers: ['#5f4650', '#4e3842', '#402c37', '#33222c'], cave: '#1a0a0c', sky: 'venus', haze: '#c04a1c' },
+      intro: 'The hot rock brings up green gems from deep, deep down! Quick, let’s grab them before the lava comes back!',
+      steps: [
+        'On Earth, green gems really come out of some volcanoes! The pretty ones are called peridot.',
+        'Hawaii even has a green beach! Its sand is full of tiny green grains from an old volcano.',
+      ],
+      source: 'https://pubs.usgs.gov/gip/hawaii/page36.html',
+    },
     gift: 'And here is a jar of starlight for you, captain! Careful, it is still warm!',
   },
 }

@@ -14,6 +14,8 @@ import { imaginedScreen } from './galaxy/imaginedScreen'
 import { starsPage } from './galaxy/starsPage'
 import { stopScreen } from './galaxy/stopScreen'
 import { warp } from './galaxy/warp'
+import { digScreen } from './minigames/dig'
+import { sideDig } from './minigames/digSite'
 import { FINALE_SEEN } from './minigames/prize'
 import { puzzleScreen } from './minigames/puzzles'
 import { hush } from './narration/narrator'
@@ -44,6 +46,7 @@ setRoutes({
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   puzzle: (r) => puzzleScreen(r.id, r.stars),
+  dig: (r) => digScreen(sideDig(r.id)),
 })
 
 setUpSoundButton()

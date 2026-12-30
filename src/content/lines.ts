@@ -330,6 +330,13 @@ export const DIG_LINES = {
   radarFound: line('dig-radar-found', 'Look, it is glowing! There is treasure in there!'),
   radarNothing: line('dig-radar-nothing', 'No treasure there! Now you know where not to dig.'),
   robotLeft: line('dig-robot-left', 'The battery is empty! But your robot can still help!'),
+  sand: line('dig-sand', 'See the loose sand? It falls down into every hole below it! Dig around it, or take the sand away first.'),
+  sandFell: line('dig-sand-fell', 'Oh no, the sand fell in!'),
+  ooze: line('dig-ooze', 'Careful, the shiny ice is soft! With every tap, your holes in it get smaller, until they are closed. So think about your way first!'),
+  oozed: line('dig-oozed', 'Look, the soft ice closed your hole again!'),
+  dark: line('dig-dark', 'It is so dark in here! You only see the lights close to your holes. Every new hole shows you more!'),
+  gates: line('dig-gates', 'See the two little gates? Tap one, and the other one opens, too! Then you can dig over there!'),
+  through: line('dig-through', 'Whoosh! In at one gate, and out at the other!'),
 } satisfies Record<string, Line>
 
 /** For puzzles that can be won again in a harder way. */

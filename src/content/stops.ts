@@ -6,7 +6,7 @@ import { betelgeuse } from './betelgeuse'
 import { cancri } from './cancri'
 import { crab } from './crab'
 import { kepler16 } from './kepler16'
-import type { Prize, Told } from './place'
+import type { Prize, SideDig, Told } from './place'
 import { sagittariusA } from './sagittariusA'
 import { trappist1 } from './trappist1'
 
@@ -261,6 +261,9 @@ export interface SortCard {
   answer: string
 }
 
+/** The warp ship says the `intro`. The `steps` are real, and Heart tells them. */
+export type StarDig = SideDig & Required<Pick<SideDig, 'world' | 'level'>>
+
 /** What could be there, behind the pink curtain: first the planets, and then a world on one of them. */
 export interface Imagined {
   /** The name of the painted planets, and what the ship says when the curtain opens and when he has seen them all. */
@@ -282,6 +285,8 @@ export interface Imagined {
   /** The words on the button to the puzzle. */
   call: string
   puzzle: ShelterRules | LavaRules | DrumRules | ShadowRules | FurnaceRules | LighthouseRules | EchoRules
+  /** Something to dig for there, with the wildest twists. Only where a real, solid planet is known: not in clouds, and not on a station. */
+  dig?: StarDig
   /** What the ship says when it hands him the prize. */
   gift: string
   /**
