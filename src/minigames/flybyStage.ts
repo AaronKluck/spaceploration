@@ -79,13 +79,13 @@ export class FlybyStage {
     return mark
   }
 
-  /** Shows the plan, seen from this stop. `bad` are the stops where a picture went wrong. */
-  show(plan: Plan, now: number, bad: ReadonlySet<number> = new Set()): void {
+  /** Shows the plan, seen from this stop. `bad` are the stops where a picture went wrong. The moon `hint` glows. */
+  show(plan: Plan, now: number, bad: ReadonlySet<number>, hint?: Wish): void {
     const { board } = this
     this.plan = plan
     this.now = now
     this.power = 0
-    this.inSight = inSightFrom(board, plan, now)
+    this.inSight = { ...inSightFrom(board, plan, now), hint }
     this.light.shape((direction) => (canPoint(board, plan, now, direction) ? sightAlong(board, now, direction) : 0))
     this.light.mesh.position.copy(placeOf(probeAt(board, now), -0.05))
     this.beams.show(board, plan, now, bad)

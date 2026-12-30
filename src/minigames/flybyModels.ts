@@ -122,6 +122,9 @@ export const orbit = (far: number): Mesh => new Mesh(new RingGeometry(far - 0.01
 /** Around a moon that the camera can get right now. */
 export const halo = (size: number): Mesh<BufferGeometry, MeshBasicMaterial> => new Mesh(new RingGeometry(size + 0.13, size + 0.2, 48).rotateX(-Math.PI / 2), flat(LIT, 0.95))
 
+/** Around the moon that he should tap next: thick and gold, so that nobody misses it. */
+export const hintRing = (): Mesh<BufferGeometry, MeshBasicMaterial> => new Mesh(new RingGeometry(1, 1.45, 48).rotateX(-Math.PI / 2), flat('#ffb000', 1))
+
 /** Shows which side of Pluto has the heart. */
 export const heartSide = (reach: number): Mesh<BufferGeometry, MeshBasicMaterial> =>
   new Mesh(new RingGeometry(1.14, 1.32, 64, 1, -reach * RAD, 2 * reach * RAD).rotateX(-Math.PI / 2), flat(HEART_SIDE, 0.9))

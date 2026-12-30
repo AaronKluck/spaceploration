@@ -4097,26 +4097,14 @@
     "speed": 0.87,
     "pitch": 1
   },
-  "flyby-how": {
-    "text": "Slide your finger to fly ahead, and see where the moons will be. Tap a moon to plan a picture of it!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
-  "flyby-stops": {
-    "text": "One picture at each stop. The moon must be in the light. Pluto can hide it!",
-    "voice": "af_heart",
-    "speed": 0.87,
-    "pitch": 1
-  },
   "flyby-go": {
-    "text": "Do you have a plan for every picture? Then press Go!",
+    "text": "Every moon has a check mark! Now press Go!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
   },
   "flyby-turn": {
-    "text": "Now it gets tricky! The robot turns slowly. See how the light gets wider? That is how far it can turn!",
+    "text": "Careful, now the robot turns slowly! Tap the moon that glows, and I will show you.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -4140,7 +4128,7 @@
     "pitch": 1
   },
   "flyby-dark": {
-    "text": "Hmm, that one is in the dark. Can the robot see it from here?",
+    "text": "The robot can not see that one from here! Tap a moon with a ring.",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1
@@ -7711,6 +7699,60 @@
   },
   "tug-dim": {
     "text": "Almost! Your line should go right through the ball of ice. Turn it until it lights up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-aim": {
+    "text": "See the moon that glows? The robot can see it from here. Tap it!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-fly": {
+    "text": "Good! The robot takes one picture at each stop. Now tap the number that glows!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-moved": {
+    "text": "Look, all the moons moved! Tap the one that glows now.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-take-out": {
+    "text": "Hmm, this plan gets stuck. Tap the photo that glows to take it out!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-early": {
+    "text": "Wait! Some moons have no check mark yet. Tap what glows!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-narrow": {
+    "text": "See the light? The robot can only turn this far in one stop. Moons outside the light have to wait!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-wider": {
+    "text": "Now the light is wider! The robot had more time to turn.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-too-fast": {
+    "text": "The robot can not turn that far so fast! Leave more stops between those two pictures.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "flyby-ahead": {
+    "text": "The robot can not see our moons from here yet. Tap the number that glows, and it flies on!",
     "voice": "af_heart",
     "speed": 0.87,
     "pitch": 1

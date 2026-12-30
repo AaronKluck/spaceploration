@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { FLYBY_LINES } from '../content/lines'
 import type { Flyby, FlybyRules } from '../content/place'
 import { pluto } from '../content/pluto'
 import { aimAt, apart, heartAngle, isTooClose, MOONS, moonAngle, moonAt, ORBITS, probeAt, sightAlong, troubleWith, type Board, type Wish } from './flybyBoard'
 import { deal } from './flybyDeal'
+import { FlybyGuide, nextStep } from './flybyGuide'
 import { emptyPlan, flyPlan, inPicture, missingFrom, shotsIn } from './flybyPlan'
 import { beginner, counter, dabbler, hurrier, planner, robotsNeeded, tapper, type Player } from './flybyPlayers'
 import { FlybyRound, ROBOTS } from './flybyRules'
@@ -69,6 +71,85 @@ describe('a beginner in the run for one star', () => {
   })
   it('usually wins, even if one picture in five is in the dark', () => {
     expect(wholeRun(1, beginner)).toBeGreaterThan(0.75)
+  })
+})
+
+describe('the guide for one star', () => {
+  /** Does what glows until he should press Go. */
+  function follow(round: FlybyRound): void {
+    const ways = solutions(round.board)
+    let now = 0
+    for (let taps = 0; taps < 40; taps++) {
+      const step = nextStep(ways, round.plan, now)
+      if (step.what === 'go') return
+      now = step.stop ?? now
+      if (step.what !== 'fly') round.aim(now, step.wish)
+    }
+    throw new Error('The guide never gets to Go')
+  }
+
+  it('leads to every picture, and never shows a moon that the robot cannot get', () => {
+    for (const flight of levels[0]) expect(winRate(flight, () => follow)).toBe(1)
+  })
+  it('also helps him out of any mess', () => {
+    const random = dice(8)
+    for (const flight of levels[0])
+      for (const round of roundsOf(flight)) {
+        Object.assign(round, { at: 0, robots: ROBOTS, over: false })
+        tapper(random)(round)
+        follow(round)
+        expect(missingFrom(round.board, round.plan)).toEqual([])
+      }
+  })
+  it('stays where he is, if that works, too', () => {
+    const [round] = roundsOf(levels[0][0])
+    const ways = solutions(round.board)
+    const stop = Math.max(...ways.map((way) => way.findIndex(Boolean)))
+    expect(nextStep(ways, emptyPlan(round.board), stop)).toEqual({ what: 'aim', wish: ways.find((way) => way[stop])![stop] })
+  })
+
+  const start = (at: number) => new FlybyRound(levels[0], at, false, dice(9))
+
+  it('shows every step of the first flight, only the first two pictures of the second, and nothing on the third', () => {
+    const helped = [0, 1, 2].map((at) => {
+      const round = start(at)
+      const guide = new FlybyGuide(round)
+      return round.answer.map((wish, stop) => {
+        const isHelped = !!guide.step(stop)
+        round.aim(stop, wish)
+        return wish ? isHelped : undefined
+      }).filter((one) => one !== undefined)
+    })
+    expect(helped).toEqual([[true, true, true], [true, true, false, false], [false, false, false, false, false]])
+  })
+  it('comes back when a photo is red, and shows him which one to take out', () => {
+    const round = start(2)
+    const guide = new FlybyGuide(round)
+    const stop = round.plan.findIndex((_, at) => troubleWith(round.board, 'hydra', at))
+    round.aim(stop, 'hydra')
+    expect(guide.step(0)).toEqual({ what: 'takeOut', stop })
+    round.aim(stop, undefined)
+    expect(guide.step(0)).toBeUndefined()
+  })
+  it('comes back when a flight went wrong', () => {
+    const round = start(2)
+    const guide = new FlybyGuide(round)
+    round.finish(round.launch())
+    expect(guide.step(0)).toBeDefined()
+  })
+  it('only says "Good!" after his first picture', () => {
+    for (const round of roundsOf(levels[0][0])) {
+      Object.assign(round, { at: 0, robots: ROBOTS, over: false, plan: emptyPlan(round.board) })
+      expect([FLYBY_LINES.aim, FLYBY_LINES.ahead]).toContain(new FlybyGuide(round).lineAt(0))
+    }
+  })
+  it('says why the light gets narrow, and why it gets wide again, once each', () => {
+    const round = start(1)
+    const guide = new FlybyGuide(round)
+    const first = round.answer.findIndex(Boolean)
+    round.aim(first, round.answer[first])
+    expect([1, 2].map((by) => guide.lineAt(first + by))).toEqual([FLYBY_LINES.narrow, FLYBY_LINES.wider])
+    expect(guide.lineAt(first + 1)).not.toBe(FLYBY_LINES.narrow)
   })
 })
 

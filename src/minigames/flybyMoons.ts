@@ -2,7 +2,7 @@ import { Group, Vector3, type PerspectiveCamera } from 'three'
 import { el } from '../core/dom'
 import { plutoMoon } from '../world/pluto/moons'
 import { moonAt, MOONS, ORBITS, type Board, type MoonName, type Spot, type Wish } from './flybyBoard'
-import { CAUGHT, halo, LIT, orbit } from './flybyModels'
+import { CAUGHT, halo, hintRing, LIT, orbit } from './flybyModels'
 import { NAMES } from './flybyPhotos'
 
 /** The small moons look a bit bigger than their spot, so that he can see their shapes. */
@@ -27,6 +27,8 @@ interface Moon {
 export interface InSight {
   lit: ReadonlySet<Wish>
   caught: ReadonlySet<Wish>
+  /** The one to tap next, while he is still learning. */
+  hint?: Wish
 }
 
 /** The five moons on their way around Pluto, each with its name and a ring that says he can get it from here. A green one is in the picture. */
@@ -34,7 +36,13 @@ export class FlybyMoons {
   readonly group = new Group()
   readonly labels = el('div', { class: 'moon-names' })
   private readonly moons = Object.fromEntries(MOONS.map((name) => [name, this.make(name)])) as Record<MoonName, Moon>
+  private readonly hintRing = hintRing()
   private clock = 0
+
+  constructor() {
+    this.hintRing.renderOrder = 3
+    this.group.add(this.hintRing)
+  }
 
   /** A moon jumps, to show which one it is. `later` is in seconds. */
   hop(name: MoonName, later = 0): void {
@@ -45,8 +53,9 @@ export class FlybyMoons {
     return this.moons[name].body.position
   }
 
-  update(dt: number, board: Board, at: number, { lit, caught }: InSight, camera: PerspectiveCamera): void {
+  update(dt: number, board: Board, at: number, { lit, caught, hint }: InSight, camera: PerspectiveCamera): void {
     this.clock += dt
+    this.showHint(hint && hint !== 'heart' ? { size: ORBITS[hint].size, spot: moonAt(board, hint, at) } : undefined)
     for (const name of MOONS) {
       const spot = moonAt(board, name, at)
       this.move(name, spot, dt)
@@ -83,6 +92,13 @@ export class FlybyMoons {
     ring.material.color.set(isCaught ? CAUGHT : LIT)
     ring.position.copy(placeOf(spot, 0.01))
     ring.scale.setScalar((isCaught ? 1.2 : 1) + Math.sin(this.clock * 4) * 0.05)
+  }
+
+  private showHint(moon?: { size: number; spot: Spot }): void {
+    this.hintRing.visible = !!moon
+    if (!moon) return
+    this.hintRing.position.copy(placeOf(moon.spot, 0.02))
+    this.hintRing.scale.setScalar((moon.size + 0.24) * (1 + Math.sin(this.clock * 6) * 0.12))
   }
 
   private placeLabel(name: MoonName, spot: Spot, isWanted: boolean, camera: PerspectiveCamera): void {

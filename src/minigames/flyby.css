@@ -190,6 +190,28 @@
   outline: 4px dashed #8dffb0;
 }
 
+/* Tap this one next. */
+.flyby .stop.hint {
+  --glow: var(--go);
+  z-index: 1;
+  color: #2b1d57;
+  background: var(--go);
+  outline: 5px solid #fff;
+  animation: glow-stop 0.6s ease-in-out infinite alternate;
+}
+
+/* Heart calls this one the red picture. */
+.flyby .stop.hint.bad {
+  --glow: #ff5a4a;
+}
+
+@keyframes glow-stop {
+  to {
+    outline-color: var(--glow);
+    transform: scale(1.12);
+  }
+}
+
 .flyby .stop.good {
   outline: 4px solid #4fce74;
 }

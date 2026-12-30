@@ -582,14 +582,22 @@ export const TUG_LINES = {
 
 /** Planning the pictures of one flight past Pluto. New Horizons really had to turn its whole body to aim its cameras. */
 export const FLYBY_LINES = {
-  how: line('flyby-how', 'Slide your finger to fly ahead, and see where the moons will be. Tap a moon to plan a picture of it!'),
-  stops: line('flyby-stops', 'One picture at each stop. The moon must be in the light. Pluto can hide it!'),
-  go: line('flyby-go', 'Do you have a plan for every picture? Then press Go!'),
-  turn: line('flyby-turn', 'Now it gets tricky! The robot turns slowly. See how the light gets wider? That is how far it can turn!'),
+  // One star: one step at a time, and what he should tap glows.
+  aim: line('flyby-aim', 'See the moon that glows? The robot can see it from here. Tap it!'),
+  fly: line('flyby-fly', 'Good! The robot takes one picture at each stop. Now tap the number that glows!'),
+  ahead: line('flyby-ahead', 'The robot can not see our moons from here yet. Tap the number that glows, and it flies on!'),
+  moved: line('flyby-moved', 'Look, all the moons moved! Tap the one that glows now.'),
+  takeOut: line('flyby-take-out', 'Hmm, this plan gets stuck. Tap the photo that glows to take it out!'),
+  go: line('flyby-go', 'Every moon has a check mark! Now press Go!'),
+  early: line('flyby-early', 'Wait! Some moons have no check mark yet. Tap what glows!'),
+  turn: line('flyby-turn', 'Careful, now the robot turns slowly! Tap the moon that glows, and I will show you.'),
+  narrow: line('flyby-narrow', 'See the light? The robot can only turn this far in one stop. Moons outside the light have to wait!'),
+  wider: line('flyby-wider', 'Now the light is wider! The robot had more time to turn.'),
   all: line('flyby-all', 'Now all five moons! Which one can wait, and which one is about to hide?'),
   heart: line('flyby-heart', 'Now get a picture of the heart, too! Pluto turns, so the heart has to look at the robot.'),
   two: line('flyby-two', 'Uh-oh, there is not enough film! Two moons have to fit in one picture. When do they line up?'),
-  dark: line('flyby-dark', 'Hmm, that one is in the dark. Can the robot see it from here?'),
+  dark: line('flyby-dark', 'The robot can not see that one from here! Tap a moon with a ring.'),
+  tooFast: line('flyby-too-fast', 'The robot can not turn that far so fast! Leave more stops between those two pictures.'),
   noFilm: line('flyby-no-film', 'No more film! Tap a photo on the film to take it out.'),
   notNeeded: line('flyby-not-needed', 'We do not need a picture of that one this time.'),
   none: line('flyby-none', 'First, plan a picture! Tap a moon in the light.'),

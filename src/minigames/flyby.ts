@@ -5,12 +5,12 @@ import { puzzleLines } from '../content/script'
 import { calm, later, type Screen } from '../core/engine'
 import { play } from '../core/sound'
 import { isSaying, quiet, say, speakingTime, type Line } from '../narration/narrator'
-import { save } from '../save/save'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
 import { aimAt, sightsOf, troubleWith, type Wish } from './flybyBoard'
 import { FlybyCamera } from './flybyCamera'
 import { FlybyFlight, inFrontOf } from './flybyFlight'
+import { FlybyGuide } from './flybyGuide'
 import { FlybyPanel } from './flybyPanel'
 import { badStops, canPoint, flyPlan, inPicture, shotsIn, type Shot } from './flybyPlan'
 import { FlybyRound, ROBOTS } from './flybyRules'
@@ -44,6 +44,10 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   let flight: FlybyFlight | undefined
   /** What he has already heard in full. */
   const heard = new Set<Line>()
+  /** With one star, the next thing to tap glows, until he can do it alone. */
+  const guide = stars === 1 ? new FlybyGuide(round) : undefined
+  /** Heart explains something, and should not be interrupted. */
+  let isExplaining = false
   begin()
 
   /** New moons. */
@@ -68,10 +72,11 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
     const got = plan.map((wish, stop) => (wish ? inPicture(board, wish, stop) : []))
     // What went wrong is still missing.
     const planned = new Set(plan.flatMap((wish, stop) => (wish && !bad.has(stop) ? [wish, ...got[stop]] : [])))
-    stage.show(plan, now, bad)
+    const step = guide?.step(now)
+    stage.show(plan, now, bad, step?.wish)
     panel.showWishes(board.wishes, planned, (wish) => sightsOf(board, wish))
     panel.showRolls(round.filmLeft, board.film, board.stops)
-    panel.showFilm({ plan, now, got, bad, gift })
+    panel.showFilm({ plan, now, got, bad, gift, hint: step?.stop })
     panel.readyToGo(shotsIn(plan) > 0, planned.size === board.wishes.length)
   }
 
@@ -82,13 +87,14 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
     play('tap')
     now = stop
     arrange()
+    coach()
   }
 
   /** He tapped the film. A tap on a photo takes it out, and he can plan a new one right there. */
   function pick(stop: number): void {
     if (state !== 'planning') return
     now = stop
-    if (round.plan[stop]) change(undefined)
+    if (round.plan[stop]) takeOut()
     else visit(stop)
   }
 
@@ -101,22 +107,33 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   function aimAtWish(wish: Wish): void {
     const { board, plan } = round
     if (!board.wishes.includes(wish)) return refuse(FLYBY_LINES.notNeeded, wish)
-    if (plan[now] === wish) return change(undefined)
+    if (plan[now] === wish) return takeOut()
     if (!plan[now] && !round.filmLeft) {
       panel.refuseFilm()
       return refuse(FLYBY_LINES.noFilm, wish)
     }
     change(wish)
     // He may still try it. The flight shows what happens.
-    if (stars === 1 && !isLit(wish) && !isSaying(FLYBY_LINES.dark)) say(FLYBY_LINES.dark)
+    const problem = guide && whyNot(wish)
+    if (!problem) coach()
+    else if (!isSaying(problem)) say(problem)
   }
 
-  const isLit = (wish: Wish): boolean => !troubleWith(round.board, wish, now) && canPoint(round.board, round.plan, now, aimAt(round.board, wish, now))
+  function whyNot(wish: Wish): Line | undefined {
+    const { board, plan } = round
+    if (troubleWith(board, wish, now)) return FLYBY_LINES.dark
+    return canPoint(board, plan, now, aimAt(board, wish, now)) ? undefined : FLYBY_LINES.tooFast
+  }
 
   function refuse(line: Line, wish: Wish): void {
     play('thunk')
     stage.hop(wish)
     if (!isSaying(line)) say(line)
+  }
+
+  function takeOut(): void {
+    change(undefined)
+    coach()
   }
 
   function change(wish: Wish | undefined): void {
@@ -129,7 +146,8 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
 
   function launch(): void {
     if (state !== 'planning') return
-    if (!shotsIn(round.plan)) return refuseGo()
+    if (!shotsIn(round.plan)) return refuseGo(FLYBY_LINES.none)
+    if (isTooEarly()) return refuseGo(FLYBY_LINES.early)
     state = 'flying'
     quiet()
     play('go')
@@ -139,9 +157,16 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
     stage.hidePlan()
   }
 
-  function refuseGo(): void {
+  function refuseGo(line: Line): void {
     play('thunk')
-    if (!isSaying(FLYBY_LINES.none)) say(FLYBY_LINES.none)
+    heard.add(line)
+    if (!isSaying(line)) say(line)
+  }
+
+  /** The guide still has something for him to do. It stops him only once, and after that he may waste a robot. */
+  function isTooEarly(): boolean {
+    const step = guide?.step(now)
+    return !!step && step.what !== 'go' && !heard.has(FLYBY_LINES.early)
   }
 
   function fly(dt: number, robot: FlybyFlight): void {
@@ -210,7 +235,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   function startOver(): void {
     round.again()
     begin()
-    say(round.gift === undefined ? FLYBY_LINES.rare : FLYBY_LINES.glow)
+    explain(round.gift === undefined ? FLYBY_LINES.rare : FLYBY_LINES.glow)
   }
 
   /** Says it in full once. After that, the short way will do. */
@@ -224,14 +249,24 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   function introduce(): void {
     if (stars === 2) return introduceHeart()
     if (stars > 2) return say(FLYBY_LINES.two)
-    say(puzzleLines(place)!.intro)
-    if (save.earned.includes(rules.reward)) return
-    const { how, stops, dots, go: press } = FLYBY_LINES
-    let wait = speakingTime(rules.intro)
-    for (const line of [how, stops, dots, press]) {
-      later(wait, () => teach(line))
-      wait += speakingTime(line.text) + 1500
-    }
+    explain(puzzleLines(place)!.intro, teachLevel)
+  }
+
+  /** Says something that he should hear to the end. Then it goes on with the next step. */
+  function explain(line: Line, then: () => void = coach): void {
+    isExplaining = true
+    say(line)
+    later(speakingTime(line.text), () => {
+      isExplaining = false
+      then()
+    })
+  }
+
+  /** Says what the guide has to say about this step. */
+  function coach(): void {
+    if (state !== 'planning' || isExplaining) return
+    const line = guide?.lineAt(now)
+    if (line) say(line)
   }
 
   function introduceHeart(): void {
@@ -248,7 +283,9 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
   /** What is new in the next flights for one star, and how to look ahead for two. */
   function teachLevel(): void {
     if (state !== 'planning') return
-    if (stars === 1) say(round.at === 1 ? FLYBY_LINES.turn : FLYBY_LINES.all)
+    if (stars === 1 && !round.at) coach()
+    if (stars === 1 && round.at === 1) explain(FLYBY_LINES.turn)
+    if (stars === 1 && round.at === 2) explain(FLYBY_LINES.all, () => state === 'planning' && explain(FLYBY_LINES.dots))
     if (stars === 2 && round.at === 1) say(FLYBY_LINES.rare)
   }
   later(500, introduce)
@@ -273,6 +310,7 @@ export function flybyScreen(place: Place, rules: FlybyRules, stars: number): Scr
       now = Math.round(slide)
       slide = undefined
       arrange()
+      coach()
     },
     update(dt) {
       if (flight) fly(dt, flight)

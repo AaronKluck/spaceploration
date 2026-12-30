@@ -27,6 +27,8 @@ export interface FilmView {
   bad: ReadonlySet<number>
   /** A stop whose picture is planned for him. */
   gift?: number
+  /** The one to tap next, while he is still learning. */
+  hint?: number
 }
 
 /** The film, the list of pictures he needs, the robots he has left, and Go. */
@@ -145,9 +147,9 @@ export class FlybyPanel {
   }
 
   /** One square of the film: its number, or a photo that he can take out. */
-  private stopButton(stop: number, { plan, now, got, bad, gift }: FilmView): HTMLElement {
+  private stopButton(stop: number, { plan, now, got, bad, gift, hint }: FilmView): HTMLElement {
     const wish = plan[stop]
-    const classes = ['stop', stop === now && 'now', wish && 'planned', bad.has(stop) && 'bad', wish && stop === gift && 'gift']
+    const classes = ['stop', stop === now && 'now', wish && 'planned', bad.has(stop) && 'bad', wish && stop === gift && 'gift', stop === hint && 'hint']
     const button = el('button', { class: classes.filter(Boolean).join(' '), onclick: () => this.actions.pick(stop) })
     button.ariaLabel = `Stop ${stop + 1}${wish ? `: take out ${NAMES[wish]}` : ''}`
     if (wish) button.append(...this.pictures(got[stop].length ? got[stop] : [wish]), el('span', { class: 'take-out' }, icon('close')))
