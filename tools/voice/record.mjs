@@ -33,7 +33,8 @@ const SOUNDS_LIKE = {
   Uranus: 'Yurunus',
   Ariel: 'Airiel',
   Oberon: 'Ohberon',
-  Charon: 'Sharon',
+  // KAIR-on. KAIR-uhn is right too, but sounds like Karen.
+  Charon: 'Cairon',
   Kuiper: 'Kyper',
   Kerberos: 'Curberoce',
   Arrokoth: 'Arrow-coth',
