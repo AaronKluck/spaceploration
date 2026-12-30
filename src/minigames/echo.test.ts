@@ -44,6 +44,22 @@ it('lets him walk out of a gate that hides the tile behind it', () => {
   expect(meant(line, 4, 6, 5)).toBe(5)
 })
 
+it('takes one step towards a tile that is farther away in a straight line', () => {
+  // The start is in the corner. There is a hole in the row at the bottom.
+  const board = unpack('9 S..G|.aA.|. ..', [3])
+  const at = (x: number, y: number): number => board.tiles.findIndex((one) => one.x === x && one.y === y)
+  expect(meant(board, at(0, 0), at(3, 0), undefined)).toBe(at(1, 0))
+  expect(meant(board, at(0, 0), at(0, 2), undefined)).toBe(at(0, 1))
+  expect(meant(board, at(3, 2), at(3, 0), undefined)).toBe(at(3, 1))
+  // Not straight ahead, or there is no tile next to him that way.
+  expect(meant(board, at(0, 0), at(1, 1), undefined)).toBeUndefined()
+  expect(meant(board, at(0, 2), at(2, 2), undefined)).toBeUndefined()
+  // A gate in another row hides the tile he means.
+  expect(meant(board, at(0, 0), at(2, 0), at(2, 1))).toBe(at(1, 0))
+  // Himself is no way to go.
+  expect(meant(board, at(0, 0), at(0, 0), undefined)).toBeUndefined()
+})
+
 const places = ECHO_LEVELS.flatMap((all, star) => all.map((rules, place) => ({ star, place, rules, name: `${star + 1} star, station ${place + 1}` })))
 const boardsOf = (star: number, place: number): Board[] => ECHO_STATIONS[star][place].map((text) => unpack(text, lateFor(ECHO_LEVELS[star][place])))
 const mean = (all: number[]): number => all.reduce((sum, one) => sum + one, 0) / all.length

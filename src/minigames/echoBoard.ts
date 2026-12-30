@@ -78,9 +78,20 @@ export function opensIn(board: Board, trail: Trail, door: number, him = -1): num
 }
 
 /**
- * Which tile he means, when his finger is on a tile and maybe also on something tall that stands in front of it. A gate
- * and he himself can hide the tile behind them, so a tile next to him comes first.
+ * Which way he wants to go, when his finger is on a tile and maybe also on something tall that stands in front of it. A
+ * gate and he himself can hide the tile behind them, so the tile comes first.
  */
-export function meant({ next }: Board, at: number, tile: number | undefined, tall: number | undefined): number | undefined {
-  return [tile, tall].find((one) => one !== undefined && next[at].includes(one)) ?? tall ?? tile
+export function meant(board: Board, at: number, tile: number | undefined, tall: number | undefined): number | undefined {
+  return towards(board, at, tile) ?? towards(board, at, tall)
+}
+
+/**
+ * The tile next to him on the straight way to `far`. A tile that is not straight ahead could mean two ways, so it means
+ * none. Neither does he himself: there is a button for waiting, and every step counts.
+ */
+function towards({ tiles, next }: Board, at: number, far: number | undefined): number | undefined {
+  if (far === undefined) return undefined
+  const [x, y] = [tiles[far].x - tiles[at].x, tiles[far].y - tiles[at].y]
+  if (x && y) return undefined
+  return next[at].find((i) => tiles[i].x === tiles[at].x + Math.sign(x) && tiles[i].y === tiles[at].y + Math.sign(y))
 }

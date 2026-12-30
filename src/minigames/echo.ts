@@ -108,12 +108,11 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
 
   // ---------- Walking ----------
 
+  /** `tile` is next to him. If he can't go there, it is a closed gate. */
   function tap(tile: number | undefined): void {
-    // Tapping himself does nothing. There is a button for waiting, and every step counts.
-    if (tile === undefined || tile === trail[0]) return
+    if (tile === undefined) return
     if (mode !== 'ready') return void (next = tile)
     if (movesFrom(board, trail).includes(tile)) return step(tile)
-    if (!board.next[trail[0]].includes(tile)) return
     stage.shake(tile)
     play('beep')
     tell(ECHO_LINES.closed)
