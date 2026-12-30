@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { after, isOpen, meant, movesFrom, opensIn, standing, startOf, boardOf, type Board, type Tile } from './echoBoard'
 import { isOpenedAlone } from './echoDeal'
 import { ECHO_LEVELS } from './echoLevels'
-import { chance, guesser, hurrier, thinker, watcher } from './echoPlayers'
+import { chance, guesser, hurrier, thinker, tricky, watcher } from './echoPlayers'
 import { lateFor, pack, unpack } from './echoShelf'
 import { ECHO_STATIONS } from './echoStations'
 import { EchoMind } from './echoThinking'
@@ -27,12 +27,37 @@ it('knows how many steps it takes until an echo opens a gate', () => {
   expect(opensIn(line, startOf(line), 5)).toBeUndefined()
 })
 
+it('counts down at a gate with two buttons while he waits on the one beside it', () => {
+  const board = unpack('9 SaaAG', [3])
+  let trail = startOf(board)
+  for (const to of [1, 2]) trail = after(trail, to)
+  expect(opensIn(board, trail, 3)).toBeUndefined()
+  expect(opensIn(board, trail, 3, 2)).toBe(2)
+  expect(opensIn(board, after(after(trail, 2), 2), 3, 2)).toBe(0)
+})
+
 it('lets him walk out of a gate that hides the tile behind it', () => {
   // He stands in the gate, and his finger is on the goal behind it, but also on the gate.
   expect(meant(line, 5, 6, 5)).toBe(6)
   // A finger on the top of a gate next to him means the gate.
   expect(meant(line, 4, undefined, 5)).toBe(5)
   expect(meant(line, 4, 6, 5)).toBe(5)
+})
+
+it('takes one step towards a tile that is farther away in a straight line', () => {
+  // The start is in the corner. There is a hole in the row at the bottom.
+  const board = unpack('9 S..G|.aA.|. ..', [3])
+  const at = (x: number, y: number): number => board.tiles.findIndex((one) => one.x === x && one.y === y)
+  expect(meant(board, at(0, 0), at(3, 0), undefined)).toBe(at(1, 0))
+  expect(meant(board, at(0, 0), at(0, 2), undefined)).toBe(at(0, 1))
+  expect(meant(board, at(3, 2), at(3, 0), undefined)).toBe(at(3, 1))
+  // Not straight ahead, or there is no tile next to him that way.
+  expect(meant(board, at(0, 0), at(1, 1), undefined)).toBeUndefined()
+  expect(meant(board, at(0, 2), at(2, 2), undefined)).toBeUndefined()
+  // A gate in another row hides the tile he means.
+  expect(meant(board, at(0, 0), at(2, 0), at(2, 1))).toBe(at(1, 0))
+  // Himself is no way to go.
+  expect(meant(board, at(0, 0), at(0, 0), undefined)).toBeUndefined()
 })
 
 const places = ECHO_LEVELS.flatMap((all, star) => all.map((rules, place) => ({ star, place, rules, name: `${star + 1} star, station ${place + 1}` })))
@@ -101,4 +126,13 @@ it.each(places.filter(({ rules }) => rules.think))('takes some planning: $name',
   for (const board of boards) expect(chance(board, watcher)).toBeLessThanOrEqual(rules.luck!)
   // Checking some of them is enough, because this one thinks for a long time.
   for (const board of boards.slice(0, 4)) expect(chance(board, thinker(rules.think!))).toBeLessThan(0.35)
+})
+
+it.each(places.filter(({ rules }) => rules.trick))('is won with the trick that the ship tells him: $name', ({ star, place }) => {
+  for (const board of boardsOf(star, place)) expect(chance(board, tricky)).toBeGreaterThanOrEqual(0.9)
+})
+
+it('takes more than the trick with three stars', () => {
+  const run = ECHO_LEVELS[2].map((_, place) => mean(boardsOf(2, place).map((board) => chance(board, tricky))))
+  expect(run.reduce((all, one) => all * (1 - (1 - one) ** 3), 1)).toBeLessThan(0.01)
 })

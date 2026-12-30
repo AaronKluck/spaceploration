@@ -121,7 +121,7 @@ export class EchoStage {
 
   private markAt = (at: number): number => (this.board.tiles[at].kind === 'plate' ? TOP + 0.13 : TOP + 0.02)
 
-  /** The tile nearest to his finger. He can also tap the gate or the crystal on it, so a bit above counts, too. */
+  /** The tile next to him that he taps, or that is on the way to where he taps. He can also tap the gate or the crystal on it, so a bit above counts, too. */
   pick(ray: Raycaster): number | undefined {
     const hit = ray.intersectObjects(this.lamps.map(({ group }) => group), true)[0]?.object
     const tall = hit && this.lamps.find(({ group }) => isInside(hit, group))?.at

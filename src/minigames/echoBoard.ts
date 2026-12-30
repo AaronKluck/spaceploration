@@ -57,22 +57,41 @@ export const after = (trail: Trail, to: number): Trail => [to, ...trail.slice(0,
 
 export const isWon = ({ goal }: Board, [at]: Trail): boolean => at === goal
 
-/** In how many steps an echo opens this door, if it is on its way there already. 0 is now. */
-export function opensIn(board: Board, trail: Trail, door: number): number | undefined {
+/** Which buttons open this door. */
+export const platesOf = ({ tiles }: Board, door: number): number[] => tiles.flatMap(({ kind, color }, i) => (kind === 'plate' && color === tiles[door].color ? [i] : []))
+
+/** One of its doors needs two buttons at the same time. */
+export const hasPair = (board: Board): boolean => board.tiles.some(({ kind }, i) => kind === 'door' && platesOf(board, i).length > 1)
+
+/**
+ * In how many steps an echo opens this door, if it is on its way there already. 0 is now. Where he goes himself is not
+ * certain, so it does not count, unless `him` is the tile where he waits.
+ */
+export function opensIn(board: Board, trail: Trail, door: number, him = -1): number | undefined {
   const longest = Math.min(...board.late)
   let ahead = trail
   for (let steps = 0; steps <= longest; steps++) {
-    // Only what is certain already: where he goes himself does not count.
-    if (isOpen(board, standing(board, ahead).slice(steps ? 1 : 0), door)) return steps
-    ahead = after(ahead, -1)
+    if (isOpen(board, standing(board, ahead), door)) return steps
+    ahead = after(ahead, him)
   }
   return undefined
 }
 
 /**
- * Which tile he means, when his finger is on a tile and maybe also on something tall that stands in front of it. A gate
- * and he himself can hide the tile behind them, so a tile next to him comes first.
+ * Which way he wants to go, when his finger is on a tile and maybe also on something tall that stands in front of it. A
+ * gate and he himself can hide the tile behind them, so the tile comes first.
  */
-export function meant({ next }: Board, at: number, tile: number | undefined, tall: number | undefined): number | undefined {
-  return [tile, tall].find((one) => one !== undefined && next[at].includes(one)) ?? tall ?? tile
+export function meant(board: Board, at: number, tile: number | undefined, tall: number | undefined): number | undefined {
+  return towards(board, at, tile) ?? towards(board, at, tall)
+}
+
+/**
+ * The tile next to him on the straight way to `far`. A tile that is not straight ahead could mean two ways, so it means
+ * none. Neither does he himself: there is a button for waiting, and every step counts.
+ */
+function towards({ tiles, next }: Board, at: number, far: number | undefined): number | undefined {
+  if (far === undefined) return undefined
+  const [x, y] = [tiles[far].x - tiles[at].x, tiles[far].y - tiles[at].y]
+  if (x && y) return undefined
+  return next[at].find((i) => tiles[i].x === tiles[at].x + Math.sign(x) && tiles[i].y === tiles[at].y + Math.sign(y))
 }

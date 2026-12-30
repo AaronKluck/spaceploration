@@ -680,10 +680,11 @@ For one star he sees where he would get stuck, so the first row is the one that 
 
 **Echo helpers** (`kind: 'echo'` in the stop's file, `src/minigames/echo.ts`): he walks over the tiles of a station to a crystal. A golden echo of him does the same, always a few steps behind. A gate is only open while somebody stands on the button that belongs to it. So he steps on a button, walks on, and is at the gate when his echo gets to the button.
 
-- He taps the tile next to him. White rings show where he can go, and yellow dots where his echo goes next. "Wait" also counts as a step. Tapping himself does nothing.
+- He taps the tile next to him, or one farther away in a straight line, which also takes one step that way. White rings show where he can go, and yellow dots where his echo goes next. "Wait" also counts as a step. Tapping himself does nothing.
 - **He can't just try things:** his lamp has light for a fixed number of steps. When it is empty, he is beamed back to the start. After three times he sees a way that works, and gets a new station. With two or three stars he also loses the last one he finished. "Retry" costs a try too.
-- **One star, three stations:** one gate, then two. On the first one the gate opens by itself if he keeps walking. On the third one that never happens, so he has to notice his echo (`byItself` in `echoLevels.ts`). A number over a gate says in how many steps it opens, and after he loses, a yellow ring shows a good step.
-- **Two stars, five stations:** two kinds of buttons and gates, with a different color and shape. Later, gates that need him and his echo at the same time.
+- **One star, three stations:** one gate, then two. On the first one the gate opens by itself if he keeps walking. On the third one that never happens, so he has to notice his echo (`byItself` in `echoLevels.ts`). A number over a gate says in how many steps it opens (at a gate with two buttons, when he waits on the one beside it), and after he loses, a yellow ring shows a good step.
+- **Two stars, five stations:** two kinds of buttons and gates, with a different color and shape. Later, gates that need him and his echo at the same time. Before his last try at a station, the ship tells him a trick (`tricky` in `echoPlayers.ts`). For a gate with two buttons: first the far one, then the one beside the gate, and wait there. For two gates: first both buttons, in the order of the gates. The hard stations are picked so that the trick works.
+- **Help stays where he lost.** A station he lost still has its numbers or its yellow ring when he comes back to it. When winning the one before it took the help away, somebody who doesn't plan could never finish.
 - **Three stars, seven stations:** less light to spare, echoes that are farther behind, and stations with two echoes. All of them have two colors of gates. He goes back one when he loses, and that station should not be a lot easier.
 - **A button is never beside a gate that it opens alone.** He could step straight through, without his echo.
 - **Stations are picked ahead of time,** because good hard ones take long to find: 24 for every place, and each can also be mirrored (`echoStations.ts`). `npm run echo-stations` picks new ones after a change to `echoLevels.ts`. A test checks every one of them.
@@ -695,6 +696,7 @@ For one star he sees where he would get stuck, so the first row is the one that 
 | Steps anywhere | 0.001% | under 0.001% | 0% |
 | Hurries to the crystal, and doesn't think about his echo | 0% | 0% | 0% |
 | Only thinks about the next gate | 100% | 0% | 0% |
+| Follows the ship's trick from the start | 100% | 100% | 0% |
 
 ### Two maps
 

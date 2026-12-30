@@ -7,7 +7,7 @@ import '../galaxy/galaxy.css'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
 import './lava.css'
 import './echo.css'
-import { after, isWon, movesFrom, opensIn, standing, startOf, type Trail } from './echoBoard'
+import { after, hasPair, isWon, movesFrom, opensIn, standing, startOf, type Trail } from './echoBoard'
 import { EchoPanel } from './echoPanel'
 import { pickStation } from './echoShelf'
 import { EchoStage } from './echoStage'
@@ -16,7 +16,7 @@ import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 
 const TRIES = 3
-/** Help he gets: numbers show when his echo opens a gate, and a yellow ring shows a good step. Every station he loses adds one. */
+/** Help he gets: numbers show when his echo opens a gate, and a yellow ring shows a good step. Every time he loses a station adds one there. */
 const HELP = { numbers: 2, good: 3 }
 
 /** He walks to the crystal, and his echo does the same a few steps later. Together they get through the gates. More `stars` are harder. */
@@ -26,7 +26,8 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
   const panel = new EchoPanel(stop, () => step(trail[0]), retry)
 
   let done = Math.min(runAt(stop.id, stars), stations - 1)
-  let losses = 0
+  /** How often he has lost each station. He still gets that help when he comes back to it later. */
+  const losses = rules.levels[stars - 1].map(() => 0)
   let tries = TRIES
   let board = pickStation(stars, done)
   /** Only made when he needs help, because that takes a moment. */
@@ -37,7 +38,7 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
   /** Tapped while he was still walking. */
   let next: number | undefined
   const heard = new Set<Line>()
-  const help = (): number => 3 - stars + losses
+  const help = (): number => 3 - stars + losses[done]
   stage.lay(board, trail)
   begin()
 
@@ -68,18 +69,20 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
     panel.canRetry(left < board.steps)
     const good = help() >= HELP.good && thinking().toGo(trail) <= left ? thinking().way(trail)[0] : undefined
     panel.canWait(true, good === trail[0])
-    const counts = new Map<number, number>()
-    if (help() >= HELP.numbers) {
-      board.tiles.forEach(({ kind }, i) => {
-        const steps = kind === 'door' && i !== trail[0] ? opensIn(board, trail, i) : undefined
-        if (steps) counts.set(i, steps)
-      })
-    }
-    stage.show({ moves: movesFrom(board, trail).filter((to) => to !== trail[0]), good, counts })
+    stage.show({ moves: movesFrom(board, trail).filter((to) => to !== trail[0]), good, counts: help() >= HELP.numbers ? countdowns() : new Map() })
     talk()
     const tapped = next
     next = undefined
     if (tapped !== undefined) tap(tapped)
+  }
+
+  /** In how many steps each gate opens. Beside a gate with two buttons, he may be waiting on one of them himself. */
+  function countdowns(): Map<number, number> {
+    const [at] = trail
+    return new Map(board.tiles.flatMap(({ kind }, i): [number, number][] => {
+      const steps = kind === 'door' && i !== at ? opensIn(board, trail, i, board.next[at].includes(i) ? at : undefined) : undefined
+      return steps ? [[i, steps]] : []
+    }))
   }
 
   /** The first time something new happens, the ship says what it is. */
@@ -95,21 +98,21 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
     else if (steps) tell(ECHO_LINES.wait)
   }
 
-  /** A new kind of station needs a word before he starts. */
+  /** A new kind of station needs a word before he starts, and so does the yellow ring. */
   function explain(): void {
-    if (board.late.length > 1) tell(ECHO_LINES.three)
-    else if (board.tiles.filter(({ kind, color }) => kind === 'plate' && !color).length > 1) tell(ECHO_LINES.both)
+    if (help() >= HELP.good) tell(ECHO_LINES.hint)
+    else if (board.late.length > 1) tell(ECHO_LINES.three)
+    else if (hasPair(board)) tell(ECHO_LINES.both)
     else if (board.tiles.some(({ color }) => color === 1)) tell(ECHO_LINES.shapes)
   }
 
   // ---------- Walking ----------
 
+  /** `tile` is next to him. If he can't go there, it is a closed gate. */
   function tap(tile: number | undefined): void {
-    // Tapping himself does nothing. There is a button for waiting, and every step counts.
-    if (tile === undefined || tile === trail[0]) return
+    if (tile === undefined) return
     if (mode !== 'ready') return void (next = tile)
     if (movesFrom(board, trail).includes(tile)) return step(tile)
-    if (!board.next[trail[0]].includes(tile)) return
     stage.shake(tile)
     play('beep')
     tell(ECHO_LINES.closed)
@@ -129,7 +132,6 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
 
   function win(): void {
     done++
-    losses = 0
     keepRun(stop.id, stars, done)
     panel.showStations(done, stations)
     panel.canRetry(false)
@@ -155,11 +157,18 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
     mode = 'busy'
     useTry()
     play('whoops')
-    const line = !tries ? ECHO_LINES.watch : heard.has(ECHO_LINES.dark) ? ECHO_OOPS[(tries + done) % ECHO_OOPS.length] : ECHO_LINES.dark
+    const line = afterMiss(heard.has(ECHO_LINES.dark) ? ECHO_OOPS[(tries + done) % ECHO_OOPS.length] : ECHO_LINES.dark)
     heard.add(line)
     later(500, () => shipSays(line))
     later(1200, () => stage.beamUp())
     later(Math.max(2900, tries ? 0 : speakingTime(line.text) * 0.6), () => (tries ? begin() : showWay()))
+  }
+
+  /** Before he sees a way, he gets one last try. With two stars, the ship tells him a trick for it. */
+  function afterMiss(line: Line): Line {
+    if (!tries) return ECHO_LINES.watch
+    if (stars !== 2 || tries > 1) return line
+    return hasPair(board) ? ECHO_LINES.pair : ECHO_LINES.order
   }
 
   function useTry(): void {
@@ -188,13 +197,13 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
   }
 
   function afterLoss(): void {
-    losses++
+    losses[done]++
     if (stars > 1 && done) {
       done--
       keepRun(stop.id, stars, done)
     }
     newStation()
-    if (help() >= HELP.good) tell(ECHO_LINES.hint)
+    explain()
   }
 
   /** Starting over costs a try, or he could just try everything. */
@@ -203,7 +212,7 @@ export function echoScreen(stop: Stop, rules: EchoRules, stars: number): Screen 
     mode = 'busy'
     useTry()
     quiet()
-    shipSays(tries ? ECHO_LINES.again : ECHO_LINES.watch)
+    shipSays(afterMiss(ECHO_LINES.again))
     stage.beamUp()
     later(1500, () => (tries ? begin() : showWay()))
   }
