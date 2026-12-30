@@ -459,7 +459,7 @@ How often a child loses on the way to one star, if he slips 1 time in 5: about 7
 - Each star is a list of maps in the place file (`levels`):
   - **One star, three maps:** two lines cross. Then a big planet that he can see tugs on ice too, so that ice is no clue. On the last map it tugs on three of the five balls.
   - **Two stars, five maps:** there is not enough ice, so he drops probes of his own and watches which way they go. A probe too close to the big planet is wasted.
-  - **Three stars, seven maps:** the hidden world moves the same step every night. Pink ice (1) shows last night, and blue ice (2) shows tonight. He finds both places, and looks where the world goes next. On the last maps it is cloudy for a night, so he goes two steps on.
+  - **Three stars, seven maps:** the hidden world moves the same step every night. Pink ice (1) shows last night, and blue ice (2) shows tonight. He finds both places, and looks where the world goes next. On the last maps it is cloudy for a night, so he goes two steps on. A strip at the top always shows the nights: a pink world, a blue one, a cloud if there is one, and a question mark, with dotted lines between them.
 - Maps are made at random (`tugDeal.ts`), and only used if the lines cross clearly.
 
 `tug.test.ts` plays whole runs without losing a map, and checks these limits:

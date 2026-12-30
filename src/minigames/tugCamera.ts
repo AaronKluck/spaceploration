@@ -4,20 +4,23 @@ import { MAP } from './tugSky'
 /** Nearly from above, so that lines stay straight and easy to compare, but things still look solid. */
 const FROM = new Vector3(0, -0.3, 1).normalize()
 const EDGE = 0.45
+/** Extra room at the top for the picture of the nights. A phone held sideways has just enough already. */
+const NIGHTS = 40
 
 /** Pixels to keep free for the speech bubble and the buttons. */
-function room(): { left: number; right: number; top: number; bottom: number } {
-  if (innerWidth < innerHeight) return { left: 4, right: 4, top: 158, bottom: 148 }
+function room(hasNights: boolean): { left: number; right: number; top: number; bottom: number } {
+  const nights = hasNights ? NIGHTS : 0
+  if (innerWidth < innerHeight) return { left: 4, right: 4, top: 158 + nights, bottom: 148 }
   if (innerHeight < 480) return { left: 84, right: 160, top: 40, bottom: 6 }
-  return { left: 96, right: 220, top: 96, bottom: 28 }
+  return { left: 96, right: 220, top: 96 + nights, bottom: 28 }
 }
 
 /** Fits the whole star chart on the screen, and turns it on a tall one. */
-export function frame(camera: PerspectiveCamera, board: Group): void {
+export function frame(camera: PerspectiveCamera, board: Group, hasNights: boolean): void {
   board.rotation.z = innerWidth < innerHeight ? Math.PI / 2 : 0
   board.updateMatrixWorld()
   const corners = [-1, 1].flatMap((x) => [-1, 1].map((y) => board.localToWorld(new Vector3(x * (MAP.x + EDGE), y * (MAP.y + EDGE), 0))))
-  const { left, right, top, bottom } = room()
+  const { left, right, top, bottom } = room(hasNights)
   camera.clearViewOffset()
   let away = 20
   let [x, y] = [0, 0]

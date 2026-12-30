@@ -279,7 +279,7 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
     },
     drop: letGo,
     update(dt) {
-      frame(camera, stage.board)
+      frame(camera, stage.board, !!round.sky.path)
       stage.update(dt)
     },
     dispose: quiet,

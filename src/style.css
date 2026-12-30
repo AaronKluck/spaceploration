@@ -2725,20 +2725,30 @@ body:has(.rover .remote:not([hidden])) #bubble {
   font-size: 24px;
 }
 
-/* A moon for every night. The numbers match the ones on the chart. */
+/* A strip of the star chart: how the hidden world moves from night to night. The numbers match the ones on the chart. */
 .nights {
+  position: absolute;
+  top: 16px;
+  left: 50%;
   display: flex;
-  gap: 8px;
-  padding: 9px 13px 11px;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 18px 9px;
+  background: #1b3a74;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
 }
 
 .nights i {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
+  font-size: 24px;
   font-style: normal;
   font-weight: 700;
+  box-shadow: inset -5px -5px 0 rgb(0 0 0 / 14%);
   place-items: center;
 }
 
@@ -2754,8 +2764,50 @@ body:has(.rover .remote:not([hidden])) #bubble {
   background: #ffd23e;
 }
 
+.nights .step {
+  width: 46px;
+  height: 6px;
+  background: radial-gradient(circle, #fff 0 2.6px, transparent 3.2px) 0 / 11.5px 6px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .nights .cloudy {
-  background: radial-gradient(circle at 30% 60%, #9aa3b5 0 26%, transparent 27%), radial-gradient(circle at 68% 60%, #9aa3b5 0 26%, transparent 27%), radial-gradient(circle at 50% 42%, #9aa3b5 0 30%, transparent 31%), #e4dcc8;
+  width: 62px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 42'%3E%3Cpath d='M15 37a11 11 0 0 1-1-22a15 15 0 0 1 28-3a12.500 12.500 0 0 1 5 25z' fill='%23dfe6f2'/%3E%3C/svg%3E") center / contain no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-height: 480px) {
+  .nights {
+    top: 4px;
+    transform: translateX(-50%) scale(0.7);
+    transform-origin: top;
+  }
+
+  /* No room for both. */
+  body:has(#bubble.on) .nights {
+    opacity: 0;
+  }
+}
+
+/* Between the two round buttons. */
+@media (max-width: 480px) {
+  .nights {
+    transform: translateX(-50%) scale(0.6);
+  }
+
+  .nights .step {
+    width: 23px;
+  }
+}
+
+/* Heart talks below the nights, so he can see them while it explains them. */
+@media (min-width: 761px) and (min-height: 481px) {
+  body:has(.nights:not([hidden])) #bubble {
+    top: 88px;
+  }
 }
 
 .map-count.many i {
