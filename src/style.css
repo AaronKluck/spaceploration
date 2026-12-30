@@ -2357,6 +2357,13 @@ body.dragging * {
   font-weight: 700;
 }
 
+/* The way on stays in sight when a long story scrolls. */
+.reward > :is(.go, .next):last-child {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
 /* The panel lights up each line while it is read out, so the bubble would only cover it. */
 body:has(.reward) #bubble {
   display: none;
@@ -2376,8 +2383,8 @@ body:has(.reward) #bubble {
   }
 
   .reward img {
-    width: 110px;
-    height: 110px;
+    width: 84px;
+    height: 84px;
   }
 
   /* Small enough to stay side by side. */
@@ -2416,18 +2423,19 @@ body:has(.reward) #bubble {
 /* A phone held sideways. */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .reward {
-    grid-template-columns: 120px 1fr;
-    gap: 6px 20px;
+    grid-template-columns: 100px 1fr;
+    gap: 4px 16px;
     /* Room for the sound button on the right. */
-    width: min(620px, calc(100vw - 200px));
-    max-height: calc(100vh - 20px);
-    padding: 14px 24px 18px;
-    font-size: 17px;
+    width: min(680px, calc(100vw - 180px));
+    max-height: calc(100vh - 16px);
+    padding: 10px 20px 14px;
+    font-size: 16px;
+    line-height: 1.3;
   }
 
   .reward img {
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
   }
 
   .reward ol {
@@ -3435,6 +3443,25 @@ body:has(.rover .remote:not([hidden])) #bubble {
 
   .print em {
     font-size: 13px;
+  }
+}
+
+/* A card without a photo needs the room of the buttons below it, too. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .place:has(.print-room[hidden] + .card:not([hidden])) .corner {
+    display: none;
+  }
+
+  .story .print-room[hidden] + .card {
+    top: 84px;
+    right: var(--edge);
+    bottom: auto;
+    gap: 6px;
+    width: min(370px, 56vw);
+    max-height: calc(100vh - 94px);
+    --top: 12px;
+    padding: var(--top) 18px 16px;
+    font-size: 18px;
   }
 }
 

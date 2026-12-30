@@ -17,8 +17,8 @@ const IN_THE_SKY: Record<StopId, [wide: [number, number], tall: [number, number]
   betelgeuse: [[31, 20], [76, 28]],
   kepler16: [[88, 24], [24, 41]],
   cancri: [[69, 22], [76, 42]],
-  trappist1: [[34, 47], [25, 55]],
-  alphaCentauri: [[66, 48], [74, 56]],
+  trappist1: [[22, 49], [25, 55]],
+  alphaCentauri: [[79, 49], [74, 56]],
 }
 
 /** Everything flat on the screen on the way home: the jars, how far it still is, and his stars in the sky. */

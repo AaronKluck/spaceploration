@@ -206,6 +206,14 @@
 }
 
 @media (max-height: 480px) {
+  /* Below what the ship says. */
+  .duck-fall .fall-end {
+    top: auto;
+    bottom: 14px;
+    gap: 8px;
+    transform: translateX(-50%);
+  }
+
   .fall-clock span {
     width: 72px;
     height: 72px;

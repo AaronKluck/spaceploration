@@ -214,6 +214,26 @@
     bottom: 10px;
   }
 
+  /* Low, so that his stars stay in sight. */
+  .flight-home .home-end {
+    bottom: calc(20px + clamp(42px, min(10vw, 12vh), 77px));
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 16px;
+    width: max-content;
+    padding: 10px 16px 14px;
+  }
+
+  .home-end h2 {
+    font-size: 20px;
+  }
+
+  .home-end .big {
+    min-height: 48px;
+    padding: 4px 20px 8px;
+    font-size: 19px;
+  }
+
   .flight-home:is([data-part='past'], [data-part='arrive']) .home-far {
     right: auto;
     bottom: 12px;

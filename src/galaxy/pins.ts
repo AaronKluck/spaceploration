@@ -13,7 +13,7 @@ export class Pins {
   private readonly pins: Pin[] = []
   private readonly spot = new Vector3()
 
-  /** `size` is the radius of the thing, and can change later. It is there so that the button can stay beside it (`--r` in the styles, in pixels). */
+  /** `size` is the radius of the thing, and can change later. It is there so that the button can stay beside it (`--r` in the styles, in pixels). `--y` is how far down it is. */
   add(at: Object3D, size: number, button: HTMLButtonElement): Pin {
     const pin = { at, size, button }
     this.pins.push(pin)
@@ -33,6 +33,7 @@ export class Pins {
       const y = ((1 - this.spot.y) / 2) * innerHeight
       button.classList.toggle('gone', this.spot.z > 1 || x < -40 || x > innerWidth + 40 || y < -40 || y > innerHeight + 40)
       button.style.transform = `translate(${x}px, ${y}px)`
+      button.style.setProperty('--y', `${y}px`)
       button.style.setProperty('--r', `${Math.max(radius, 9)}px`)
       button.style.setProperty('--nudge', `${MathUtils.clamp(x, rooms[i], innerWidth - rooms[i]) - x}px`)
     })

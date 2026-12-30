@@ -195,6 +195,24 @@
   margin-top: calc(var(--r) * -1 - 26px);
 }
 
+/* No spot is higher than this, or what the ship says would cover it. */
+.imagined .spot {
+  --highest: 142px;
+  margin-top: max(calc(var(--r) * -1 - 26px), calc(var(--highest) - var(--y)));
+}
+
+@media (max-width: 760px) {
+  .imagined .spot {
+    --highest: 222px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imagined .spot {
+    --highest: 272px;
+  }
+}
+
 .not-real-size {
   color: #d9cffb;
   font-size: 16px;
