@@ -232,23 +232,28 @@ export function arrow(from: Point, to: Point): Group {
   return g
 }
 
+/** How well he can see a pencil line, and one that is not aligned yet. */
+const BRIGHT = 0.92
+const DIM = 0.1
+
 /** A line on the chart, from a ring to the edge, or to where it stops. */
 export class PencilLine {
   readonly mesh: Mesh<BufferGeometry, MeshBasicMaterial>
 
   constructor() {
     const shape = once('pencil-line', () => new PlaneGeometry(1, 0.085).translate(0.5, 0, 0))
-    this.mesh = new Mesh(shape, new MeshBasicMaterial({ color: '#fff3d0', transparent: true, opacity: 0.92 }))
+    this.mesh = new Mesh(shape, new MeshBasicMaterial({ color: '#fff3d0', transparent: true }))
     this.mesh.position.z = HEIGHT.pencil
     this.mesh.raycast = () => undefined
   }
 
-  draw({ from, angle, long }: Line, color = '#fff3d0'): void {
+  draw({ from, angle, long }: Line, color = '#fff3d0', isDim = false): void {
     this.mesh.position.x = from.x
     this.mesh.position.y = from.y
     this.mesh.rotation.z = angle
     this.mesh.scale.x = long ?? toEdge(from, angle)
     this.mesh.material.color.set(color)
+    this.mesh.material.opacity = isDim ? DIM : BRIGHT
   }
 }
 

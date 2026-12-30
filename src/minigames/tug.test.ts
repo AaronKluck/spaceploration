@@ -4,7 +4,7 @@ import { neptune } from '../content/neptune'
 import type { TugRules } from '../content/place'
 import { dealSky } from './tugDeal'
 import { beginner, crossesAll, detective, followsOne, forgetsClouds, forgetsNights, guesser, looksAtIce, looksBetween, winRate } from './tugPlayers'
-import { helpsWithLines, iceUnder, LOOKS, pencilLine, straighten, TugRound } from './tugRound'
+import { helpsWithLines, iceUnder, isAligned, LOOKS, pencilLine, straighten, TugRound } from './tugRound'
 import { along, angleTo, far, lineOf, meet, onMap, right, tug, tugsTonight } from './tugSky'
 import { LEVELS_FOR } from './puzzleStars'
 
@@ -116,6 +116,15 @@ describe('one run', () => {
     expect(straighten(ice, angle + 0.1).angle).toBe(angle)
     expect(straighten(ice, angle + 0.5).angle).toBe(angle + 0.5)
     expect(angleTo(ice.home, along(lineOf(ice), 3))).toBeCloseTo(angle)
+  })
+
+  it('knows which lines are aligned, also when one stops at the big planet', () => {
+    const { ice, planet } = new TugRound(first, 2, sameEveryTime()).sky
+    for (const ball of ice) for (const helps of [true, false]) {
+      const { angle } = lineOf(ball)
+      expect(isAligned(ball, pencilLine(ball, angle + 0.1, planet, helps))).toBe(true)
+      expect(isAligned(ball, pencilLine(ball, angle + 0.4, planet, helps))).toBe(false)
+    }
   })
 
   it('straightens more, and stops lines at the big planet, but only with help', () => {

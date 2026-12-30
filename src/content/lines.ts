@@ -551,6 +551,7 @@ export const ROLL_LINES = {
 export const TUG_LINES = {
   tugged: line('tug-tugged', 'Each ball of ice should be in its ring. But something hidden tugged it out!'),
   draw: line('tug-draw', 'Put your finger on a ball of ice, and draw a line the way it was tugged!'),
+  dim: line('tug-dim', 'Almost! Your line should go right through the ball of ice. Turn it until it lights up!'),
   another: line('tug-another', 'Great line! Something is hiding along it. Now draw one for the other ball!'),
   meet: line('tug-meet', 'Where do your lines meet? Tap there, and press Look! But think first, because you only have a few looks.'),
   // The closest world always pulls the hardest, if they are about as heavy.

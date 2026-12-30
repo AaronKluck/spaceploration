@@ -118,14 +118,15 @@ export class TugStage {
 
   // ---------- Pencil lines ----------
 
-  draw(ice: Ice, line: Line, color?: string): void {
+  /** A line that is not aligned with the tug is dim. */
+  draw(ice: Ice, line: Line, color?: string, isDim = false): void {
     let pencil = this.lines.get(ice)
     if (!pencil) {
       pencil = new PencilLine()
       this.lines.set(ice, pencil)
       this.pieces.add(pencil.mesh)
     }
-    pencil.draw(line, color)
+    pencil.draw(line, color, isDim)
   }
 
   erase(ice: Ice): void {

@@ -13,7 +13,7 @@ import { givePrize } from './prize'
 import { keepRun, runAt } from './puzzleStars'
 import { frame } from './tugCamera'
 import { TugPanel } from './tugPanel'
-import { helpsWithLines, iceUnder, pencilLine, TugRound, type Seen } from './tugRound'
+import { helpsWithLines, iceUnder, isAligned, pencilLine, TugRound, type Seen } from './tugRound'
 import { angleTo, far, lineOf, MAP, onMap, type Ice, type Line, type Point } from './tugSky'
 import { NIGHT, TugStage } from './tugStage'
 
@@ -39,7 +39,7 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
   /** Where the telescope points now. */
   let aimed: Point | undefined
   /** What his finger is doing. */
-  let holding: { ice: Ice } | 'telescope' | undefined
+  let holding: Ice | 'telescope' | undefined
   const drawn = new Map<Ice, Line>()
   const heard = new Set<Words>()
   begin()
@@ -84,7 +84,7 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
 
   function press(at: Point): void {
     const ice = iceUnder(at, round.sky.ice)
-    if (ice) return void (holding = { ice })
+    if (ice) return void (holding = isLocked(ice) ? undefined : ice)
     holding = 'telescope'
     aim(at)
   }
@@ -92,32 +92,43 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
   function move(at: Point): void {
     if (holding === 'telescope') return aim(at)
     if (!holding) return
-    const { ice } = holding
+    const ice = holding
     if (far(ice.home, at) < LEAST_DRAWN) {
       drawn.delete(ice)
       return stage.erase(ice)
     }
     const line = pencilLine(ice, angleTo(ice.home, at), round.sky.planet, helps)
     drawn.set(ice, line)
-    stage.draw(ice, line, line.long ? TO_PLANET : pencil(ice))
+    stage.draw(ice, line, line.long ? TO_PLANET : pencil(ice), !isLocked(ice))
+    // It stays there, even if his finger slides on.
+    if (isLocked(ice)) letGo()
+  }
+
+  /** Once a line has snapped to the right way, he can't move it anymore. */
+  function isLocked(ice: Ice): boolean {
+    const line = drawn.get(ice)
+    return !!line && isAligned(ice, line)
   }
 
   function letGo(): void {
-    const line = holding && holding !== 'telescope' ? drawn.get(holding.ice) : undefined
+    const ice = holding === 'telescope' ? undefined : holding
+    const line = ice && drawn.get(ice)
     holding = undefined
     if (!line) return
     play('tap')
-    const next = afterLine(line)
+    const next = isLocked(ice) ? afterLine(line) : TUG_LINES.dim
     if (next) tell(next)
   }
 
-  /** What to say about the line he just drew. */
+  /** What to say about the good line he just drew. */
   function afterLine({ long }: Line): Words | undefined {
     if (long) return TUG_LINES.toPlanet
-    if (round.sky.path) return drawn.size > 3 ? TUG_LINES.tomorrow : undefined
-    if (drawn.size > 1) return TUG_LINES.meet
+    if (round.sky.path) return goodLines() > 3 ? TUG_LINES.tomorrow : undefined
+    if (goodLines() > 1) return TUG_LINES.meet
     return round.sky.ice.length > 1 ? TUG_LINES.another : undefined
   }
+
+  const goodLines = (): number => [...drawn.keys()].filter(isLocked).length
 
   function aim(at: Point): void {
     aimed = { x: Math.min(MAP.x, Math.max(-MAP.x, at.x)), y: Math.min(MAP.y, Math.max(-MAP.y, at.y)) }
@@ -167,7 +178,7 @@ export function tugScreen(place: Sight, rules: TugRules, stars: number): Screen 
     if (round.lost) return lose()
     mode = 'thinking'
     showCounts()
-    say(seen === 'close' ? TUG_LINES.close : drawn.size < 2 ? TUG_LINES.drawFirst : round.sky.path ? TUG_LINES.moved : TUG_LINES.nothing)
+    say(seen === 'close' ? TUG_LINES.close : goodLines() < 2 ? TUG_LINES.drawFirst : round.sky.path ? TUG_LINES.moved : TUG_LINES.nothing)
   }
 
   function find(): void {

@@ -453,7 +453,7 @@ How often a child loses on the way to one star, if he slips 1 time in 5: about 7
 **Be a detective!** (`kind: 'tug'`): a star map lies on a table. Balls of ice should be in their dotted rings, but a hidden world tugs them out. He draws a line from each ring through its ice, and the hidden world is where the lines meet. Then he points the telescope there and looks. That is how Neptune [was found](https://science.nasa.gov/neptune/neptune-facts/) in 1846.
 
 - He has three looks for each map, or two on one star once the big planet is there (`looks`). A near miss shows a glint on the side where the world is. A loss costs only the map he is on, and he sees the answer before he tries a new one.
-- His pencil snaps to the right line when he is close, so a wobbly finger is fine.
+- His pencil snaps to the right line when he is close, so a wobbly finger is fine. A line is dim until it has snapped, and then it lights up and stays where it is, with any number of stars. The first time he leaves a dim one, Heart says how to fix it.
 - **With one star, the map helps with the lines** (`HELPS_UNTIL` in `tugRound.ts`). Arrows show the tugs from the start, and the pencil snaps from twice as far away. A line from ice that the big planet tugged turns brown and stops at the planet. Before, it went on to the edge and crossed other lines there, and he had no way to know that those places mean nothing.
 - After a loss, the telescope sees more, and arrows show the tugs with two and three stars, too. After two, some lines are drawn for him. After three, all of them are.
 - Each star is a list of maps in the place file (`levels`):

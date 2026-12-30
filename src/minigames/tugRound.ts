@@ -116,11 +116,14 @@ export const helpsWithLines = (stars: number): boolean => stars <= HELPS_UNTIL
 /** The line he gets when he draws from this ball by hand. */
 export function pencilLine(ice: Ice, drawn: number, planet: Point | undefined, helps: boolean): Line {
   const line = straighten(ice, drawn, helps ? SNAP_HELP : SNAP)
-  const goesToPlanet = ice.by === 'planet' && line.angle === lineOf(ice).angle
+  const goesToPlanet = ice.by === 'planet' && isAligned(ice, line)
   if (!helps || !planet || !goesToPlanet) return line
   // Past the planet it would cross other lines, and those places mean nothing.
   return { ...line, long: far(ice.home, planet) - UNDER_PLANET }
 }
+
+/** His line goes exactly the way the ice was tugged. It does once it has snapped there. */
+export const isAligned = (ice: Ice, { angle }: Line): boolean => angle === lineOf(ice).angle
 
 /** Straightens a line that he drew by hand, if it is nearly right. */
 export function straighten(ice: Ice, drawn: number, snap = SNAP): Line {
