@@ -752,6 +752,7 @@ All shapes are built in code. Generated images are only for flat things: charact
 
 - Three.js, TypeScript, Vite. A static site with no server.
 - Progress is saved in the browser, on that one device. Next to it is a copy of the furthest he has come, so an erased game can be brought back from the title screen. "Start over" has to be held down for three seconds. A window that is older than what is saved never saves over it, but opens the game again. See `src/save/save.ts`.
+- For grown-ups: five taps on the game's name on the title screen, on its left end, right end, left, right, left, open a card that skips ahead to Pluto, Alpha Centauri or Sagittarius A*, with as little progress as that needs. The game from before is kept on the same card. See `src/travel/skipAhead.ts`.
 - Touch works from day one: big targets, nothing that needs hover or a right click.
 - Tablet target: Amazon Fire. Aim for 30 frames per second, under 150 draw calls and under 300,000 triangles per scene. Amazon says parents can add approved web addresses for a child, so a hosted site should be reachable. **Untested:** whether the kids' browser runs 3D well. Check this early with the first playable version.
 

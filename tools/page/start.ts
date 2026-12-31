@@ -8,8 +8,7 @@ import { go } from '../../src/core/router'
 import { wakeSound } from '../../src/core/sound'
 import { freshProgress } from '../../src/save/progress'
 import { load, remember, save, store } from '../../src/save/save'
-import { CROSSING_FOUND, MOONS } from '../../src/travel/pieces'
-import { STAR_MAP_SEEN } from '../../src/travel/starMap'
+import { CROSSING_FOUND, MOONS, STAR_MAP_SEEN } from '../../src/travel/pieces'
 
 interface Way {
   /** Ends the name of its saved game. */

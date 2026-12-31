@@ -1,3 +1,4 @@
+import { keepGames } from './kept'
 import { freshProgress, parseProgress, type Progress } from './progress'
 import { read, write } from './storage'
 
@@ -69,6 +70,15 @@ export function startOver(): void {
   keepBackup()
   replace({ ...freshProgress(), sound: save.sound })
   store()
+}
+
+/** Opens another game. The one he had is kept, and so is the copy if that came further. */
+export function switchTo(game: Progress): void {
+  const games = canBringBack() ? [save, backup()] : [save]
+  keepGames(games.filter((old) => amount(old) > 0))
+  replace({ ...game, sound: save.sound })
+  store()
+  write('backup', JSON.stringify(save))
 }
 
 /** Everything else holds on to `save`, so it has to stay the same object. */

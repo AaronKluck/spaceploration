@@ -11,11 +11,22 @@ import { Flame, Puffs } from '../world/effects'
 import { planet } from '../world/planets'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
+import { Card } from './card'
+import { secretTaps, sideOf } from './secretTaps'
+import { openSkipCard } from './skipCard'
 import { Turn } from './turn'
 
 function openAgain(change: () => void): void {
   change()
   go({ name: 'title' })
+}
+
+/** Taps on its two ends, in turns, open something for grown-ups. */
+function secretTitle(open: () => void): HTMLElement {
+  const name = el('h1', {}, 'Spaceploration')
+  const tap = secretTaps(open)
+  name.addEventListener('click', (e) => tap(sideOf(e.clientX, name.getBoundingClientRect()), e.timeStamp))
+  return name
 }
 
 /** Earth with a rocket flying around it. He can drag to look from any side. */
@@ -48,13 +59,15 @@ export function title(): Screen {
     },
     started ? 'Keep playing' : 'Play',
   )
+  const card = new Card(() => {})
   const ui = el(
     'div',
     { class: 'screen title' },
-    el('h1', {}, 'Spaceploration'),
+    secretTitle(() => openSkipCard(card)),
     playButton,
     started && holdButton('Hold to start over', 'Keep holding to erase it all', () => openAgain(startOver)),
     canBringBack() && holdButton('Hold to get the old game back', 'Keep holding to get it back', () => openAgain(bringBack)),
+    card.root,
   )
 
   const view = new Turn(new Vector3(0, 0, 1))

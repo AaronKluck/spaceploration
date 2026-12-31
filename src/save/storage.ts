@@ -3,20 +3,22 @@ const KEY = 'spaceploration.v1'
 
 const keyNow = (): string => KEY
 
-/** Next to his progress is a copy of the furthest he has come. */
-const keyOf = (which: 'now' | 'backup'): string => (which === 'now' ? keyNow() : `${keyNow()}.backup`)
+/** His game, a copy of the furthest he has come, and the games from before he skipped ahead. */
+type Slot = 'now' | 'backup' | 'kept'
 
-export function read(which: 'now' | 'backup'): string | null {
+const keyOf = (slot: Slot): string => (slot === 'now' ? keyNow() : `${keyNow()}.${slot}`)
+
+export function read(slot: Slot): string | null {
   try {
-    return localStorage.getItem(keyOf(which))
+    return localStorage.getItem(keyOf(slot))
   } catch {
     return null
   }
 }
 
-export function write(which: 'now' | 'backup', text: string): void {
+export function write(slot: Slot, text: string): void {
   try {
-    localStorage.setItem(keyOf(which), text)
+    localStorage.setItem(keyOf(slot), text)
   } catch {
     // Private browsing or full storage: the game still works, it just forgets.
   }

@@ -319,6 +319,7 @@ body:not(:has(.title, .map)) #full {
   color: #fff;
   font-size: clamp(44px, 5.6vw, 92px);
   line-height: 1;
+  pointer-events: auto;
 }
 
 .title .quiet {
@@ -326,6 +327,27 @@ body:not(:has(.title, .map)) #full {
   box-shadow: none;
   color: #d9cffb;
   padding: 6px 10px;
+}
+
+/* The hidden card for grown-ups takes no room beside the buttons. */
+.title .story {
+  display: contents;
+}
+
+.title .story > .print-room[hidden] + .card {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  z-index: 1;
+  max-height: calc(100vh - 32px);
+  text-align: left;
+  transform: translate(-50%, -50%);
+}
+
+.title .card > button {
+  width: 100%;
+  font-size: 19px;
 }
 
 /* Fills up from the left while it is held. */

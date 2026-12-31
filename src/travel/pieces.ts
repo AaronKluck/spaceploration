@@ -26,6 +26,8 @@ export const hasAll = (): boolean => piecesFound() === MOONS.length
 /** What he is collecting toward right now: first enough, then all of them. */
 export const piecesWanted = (): number => (hasEnough() ? MOONS.length : ENOUGH)
 
+/** Remembered with the tips, after the first time he sees the star map. */
+export const STAR_MAP_SEEN = 'star-map-seen'
 /** Remembered with the tips, once he has tapped where the lines cross. */
 export const CROSSING_FOUND = 'star-map-crossing'
 export const foundCrossing = (): boolean => save.told.includes(CROSSING_FOUND)

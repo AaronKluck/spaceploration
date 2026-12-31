@@ -71,3 +71,27 @@ it('keeps a copy from the start, in case something else erases his game', async 
   after.keepBackup()
   expect(after.canBringBack()).toBe(true)
 })
+
+it('keeps his own game when it skips ahead, even after more skips and a new start', async () => {
+  put({ visited: ['moon'], sound: false })
+  const { keptGames } = await import('./kept')
+  for (const visited of [['moon', 'mars'], ['moon', 'mars', 'venus']] as Progress['visited'][]) {
+    const game = await openWindow()
+    game.keepBackup()
+    game.switchTo({ ...freshProgress(), visited })
+  }
+  expect(keptGames().map(({ game }) => game.visited.length)).toEqual([2, 1])
+  const game = await openWindow()
+  game.switchTo(keptGames()[1].game)
+  expect(saved()).toMatchObject({ visited: ['moon'], sound: false })
+  expect(game.canBringBack()).toBe(false)
+})
+
+it('also keeps the copy of an erased game when it skips ahead', async () => {
+  put({ visited: ['moon', 'mars'] })
+  const game = await openWindow()
+  game.startOver()
+  game.switchTo({ ...freshProgress(), visited: ['moon'] })
+  const { keptGames } = await import('./kept')
+  expect(keptGames().map(({ game }) => game.visited)).toEqual([['moon', 'mars']])
+})
