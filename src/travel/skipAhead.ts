@@ -14,10 +14,11 @@ export const SKIPS: { name: string; make: () => Progress }[] = [
   { name: 'Sagittarius A*', make: () => withWarp(stops.sagittariusA) },
 ]
 
-/** The map also points to one moon at each planet before Pluto. He has been there, so that it only points to Pluto. */
+/** The map also points to one moon at each planet before Pluto. He has been there and has seen the star map, so that it only points to Pluto. */
 function plutoNext(): Progress {
   const game = just(places.pluto)
   for (const moon of MOONS.filter((id) => !(places[id] as Sight).sideTrip)) finish(game, moon)
+  game.told.push(STAR_MAP_SEEN)
   return game
 }
 

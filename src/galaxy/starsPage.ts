@@ -5,6 +5,7 @@ import { el, icon } from '../core/dom'
 import { later, type Screen } from '../core/engine'
 import { go } from '../core/router'
 import { play } from '../core/sound'
+import { digMark } from '../minigames/digMark'
 import { starsAt } from '../minigames/puzzleStars'
 import { starRow } from '../minigames/starPicker'
 import { quiet, say, speakingTime, type Line } from '../narration/narrator'
@@ -81,7 +82,7 @@ export function starsPage(fromHome = false): Screen {
     const { name, lightYears } = stops[id]
     const isLocked = !canWarpTo(id)
     const title = el('span', { class: 'who' }, isLocked && icon('lock'), name)
-    const pin = namePin(name, tap, title, el('small', {}, `${Math.round(lightYears).toLocaleString('en-US')} light-years`), starsAt(id) > 0 && starRow(id))
+    const pin = namePin(name, tap, title, el('small', {}, `${Math.round(lightYears).toLocaleString('en-US')} light-years`), el('span', { class: 'marks' }, starsAt(id) > 0 && starRow(id), save.stops.includes(id) && digMark(id)))
     if (isLocked) return withClass(pin, 'locked')
     return save.stops.includes(id) ? pin : withClass(pin, 'hint')
   }

@@ -205,7 +205,7 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 
 They make digs he has seen before easier, which is his reward. Digs farther out are harder even with both.
 
-**Every world has a dig, even where the prize comes from something else.** Pluto had none at first, and that was a letdown. A world with its own puzzle (Mars, Venus, Mercury, Iapetus, Pluto and the ruins) has a second, smaller button for its dig (`dig` in the place file). It has no prize: at the end, he hears something real about what he dug up. Planets without ground have none, and neither do their clouds.
+**Every world has a dig, even where the prize comes from something else.** Pluto had none at first, and that was a letdown. A world with its own puzzle (Mars, Venus, Mercury, Iapetus, Pluto and the ruins) has a second, smaller button for its dig (`dig` in the place file). It has no prize: at the end, he hears something real about what he dug up. On the maps, a shovel next to the stars shows it: an outline until he has won it, then filled in. Planets without ground have none, and neither do their clouds.
 
 **At other stars, only real planets that are most likely made of rock have a dig** (`imagined.dig` in the stop file): Proxima b, TRAPPIST-1 e and 55 Cancri e. Kepler-16 b has no ground, Betelgeuse has no known planet, and nobody is sure about a planet at the Crab pulsar or at Sagittarius A*, so those stops have none. What is in the ground there is made up, and Heart ends with something like it that is real.
 
