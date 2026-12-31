@@ -125,6 +125,8 @@ export interface Sight extends Goal {
   facts: Fact[]
   /** How he earns the prize here. */
   puzzle?: Puzzle
+  /** Something to dig for, just for fun, where the puzzle is something else. */
+  dig?: SideDig
   /** A door here opens only with every piece of the star map. */
   hasDoor?: boolean
 }
@@ -146,13 +148,38 @@ export interface Prize {
   levels?: readonly unknown[]
 }
 
-export interface DigRules extends Prize {
-  kind: 'dig'
+/** What is in the ground. */
+export interface Ground {
   treasure: Treasure
-  /** What makes digging here special. Leave it out for a plain dig. How hard it is depends on how far from Earth it is. */
+  /** What makes digging here special. Leave it out for a plain dig. */
   twists?: DigTwist[]
   /** The ground is mostly ice, so the ice-melting robot can melt its way down here. Never set it for rock. */
   icy?: boolean
+  /** How hard it is. Without one, it depends on how far from Earth it is. */
+  level?: DigLevel
+}
+
+/** How hard a dig is. On top of the best dig, every board gets a few spare bars of battery. */
+export interface DigLevel {
+  /** Boards to clear in one dig, one below the other. He gets each tool only once for all of them. */
+  boards: number
+  /** On every board. */
+  treasures: number
+  /** About this many blocks have lights. */
+  scans: number
+  /** At least this many treasures only show up by combining the lights of two or more blocks. */
+  tricky: number
+  spare: number
+}
+
+export interface DigRules extends Prize, Ground {
+  kind: 'dig'
+}
+
+/** A dig without a prize, at a place that has another puzzle. */
+export interface SideDig extends Ground, Pick<Prize, 'intro' | 'steps' | 'source'> {
+  /** The ground, where the place itself has none. */
+  world?: World
 }
 
 /** Bouncing sunlight to ice in a crater that is always dark. Only for worlds that really have such ice. */
@@ -370,12 +397,22 @@ export interface Place extends Sight {
 }
 
 /**
+ * What makes a dig special. The first ones are for real worlds, where something like it really happens.
  * - `tough`: one layer of hard rock that takes two taps.
  * - `boom`: buried boom boxes that blow up everything around them, which saves battery.
  * - `gas`: blocks that drain the battery and blow dirt back into the holes. Dig around them. Only for places where gas
  *   really shoots out of the ground, or where scientists think it could.
+ * - `sand`: loose blocks that fall down into the holes below them.
+ * - `ooze`: soft ice that slowly closes the holes in it again.
+ * - `dark`: he only sees the lights close to the holes. For craters where the Sun never shines.
+ * - `gates`: two little gates. Digging up one opens the other, too.
+ *
+ * And these are for the made-up worlds at other stars, on planets that are really solid:
+ * - `slide`: after every third tap, two layers slide sideways, one each way.
+ * - `burrow`: little animals that run off in a straight line when he taps them, and dig a tunnel.
+ * - `lava`: it comes up from below and swallows one layer after the other.
  */
-export type DigTwist = 'tough' | 'boom' | 'gas'
+export type DigTwist = 'tough' | 'boom' | 'gas' | 'sand' | 'ooze' | 'dark' | 'gates' | 'slide' | 'burrow' | 'lava'
 
 /** What a place is like to stand on. */
 export interface World {

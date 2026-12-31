@@ -180,4 +180,17 @@ export const pluto: Place = {
     ],
     source: 'https://spaceplace.nasa.gov/dsn-antennas/en/',
   },
+  dig: {
+    treasure: { name: 'icebergs', color: '#9fdcff', glow: '#2f7fc0', clue: '#b8e6ff' },
+    twists: ['ooze'],
+    icy: true,
+    level: { boards: 2, treasures: 6, scans: 11, tricky: 2, spare: 3 },
+    intro: 'Pluto’s heart is made of soft ice, and there could be icebergs in it! Let’s dig some up!',
+    steps: [
+      'You found icebergs! There are hills of hard ice in Pluto’s heart. They could be floating in the soft ice, like icebergs in the sea!',
+      // "The N2 ice plains display no impact craters": https://arxiv.org/pdf/1903.05571
+      'And the soft ice moves all the time, very, very slowly. So it closes every hole! That is why nobody has found a crater there.',
+    ],
+    source: 'https://science.nasa.gov/photojournal/plutos-mysterious-floating-hills/',
+  },
 }

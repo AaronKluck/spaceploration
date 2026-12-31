@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { places } from '../content/places'
 import type { Prize } from '../content/place'
-import { freshProgress, save } from '../save/save'
+import { freshProgress } from '../save/progress'
+import { save } from '../save/save'
 import { keepRun, LEVELS_FOR, mostStarsAt, nextStarAt, runAt, starsAfter, starsAt, winStarsAt } from './puzzleStars'
 
 // Any place does, so this one borrows some levels.

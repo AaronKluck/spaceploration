@@ -1,19 +1,33 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { rocketModel } from '../builder/rocketModel'
 import { el } from '../core/dom'
-import { later, type Screen } from '../core/engine'
+import type { Screen } from '../core/engine'
+import { holdButton } from '../core/holdButton'
 import { go } from '../core/router'
 import { play, wakeSound } from '../core/sound'
-import { save, startOver } from '../save/save'
+import { bringBack, canBringBack, save, startOver } from '../save/save'
+import { askToKeep } from '../save/storage'
 import { Flame, Puffs } from '../world/effects'
 import { planet } from '../world/planets'
 import { light } from '../world/paint'
 import { sceneIn } from '../world/sky'
+import { Card } from './card'
+import { secretTaps, sideOf } from './secretTaps'
+import { openSkipCard } from './skipCard'
 import { Turn } from './turn'
 
-/** How long "Start over" waits for his second press, in milliseconds. */
-const SURE_FOR = 5000
-const START_OVER = 'Start over'
+function openAgain(change: () => void): void {
+  change()
+  go({ name: 'title' })
+}
+
+/** Taps on its two ends, in turns, open something for grown-ups. */
+function secretTitle(open: () => void): HTMLElement {
+  const name = el('h1', {}, 'Spaceploration')
+  const tap = secretTaps(open)
+  name.addEventListener('click', (e) => tap(sideOf(e.clientX, name.getBoundingClientRect()), e.timeStamp))
+  return name
+}
 
 /** Earth with a rocket flying around it. He can drag to look from any side. */
 export function title(): Screen {
@@ -31,30 +45,6 @@ export function title(): Screen {
   const puffs = new Puffs(70)
   scene.add(rocket.group, puffs.mesh)
 
-  let sure = false
-  const again: HTMLButtonElement = el(
-    'button',
-    {
-      class: 'quiet',
-      onclick: () => {
-        // Two presses, so a stray tap cannot wipe his progress.
-        if (!sure) {
-          sure = true
-          again.textContent = 'Erase everything? Tap again'
-          later(SURE_FOR, calmDown)
-          return
-        }
-        startOver()
-        again.remove()
-        playButton.textContent = 'Play'
-      },
-    },
-    START_OVER,
-  )
-  function calmDown(): void {
-    sure = false
-    again.textContent = START_OVER
-  }
   const started = save.visited.length > 0 || save.design.stack.length > 0
   const playButton = el(
     'button',
@@ -63,12 +53,22 @@ export function title(): Screen {
       onclick: () => {
         wakeSound()
         play('sparkle')
+        askToKeep()
         go({ name: 'map' })
       },
     },
     started ? 'Keep playing' : 'Play',
   )
-  const ui = el('div', { class: 'screen title' }, el('h1', {}, 'Spaceploration'), playButton, started && again)
+  const card = new Card(() => {})
+  const ui = el(
+    'div',
+    { class: 'screen title' },
+    secretTitle(() => openSkipCard(card)),
+    playButton,
+    started && holdButton('Hold to start over', 'Keep holding to erase it all', () => openAgain(startOver)),
+    canBringBack() && holdButton('Hold to get the old game back', 'Keep holding to get it back', () => openAgain(bringBack)),
+    card.root,
+  )
 
   const view = new Turn(new Vector3(0, 0, 1))
   let time = 0

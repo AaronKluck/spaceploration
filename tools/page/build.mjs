@@ -59,7 +59,7 @@ const forPage = (index) => ({
         ['new Audio(file)', 'new PackedVoice(file)'],
       )
     }
-    if (id.endsWith('src/save/save.ts')) return swap(code, ['localStorage.setItem(KEY,', 'localStorage.setItem(globalThis.saveKey ?? KEY,'])
+    if (id.endsWith('src/save/storage.ts')) return swap(code, ['(): string => KEY', '(): string => globalThis.saveKey ?? KEY'])
   },
   transformIndexHtml: {
     order: 'pre',

@@ -1,6 +1,6 @@
 import type { PartKind } from '../builder/rules'
 import { DIG_LINES } from '../content/lines'
-import { ICE_RADAR, MELT_PROBE, type DigRules } from '../content/place'
+import { ICE_RADAR, MELT_PROBE, type Ground } from '../content/place'
 import type { Line } from '../narration/narrator'
 import { RADAR_WIDTH } from './digBoard'
 
@@ -23,5 +23,5 @@ export const TOOLS: Record<ToolKind, Tool> = {
 }
 
 /** The tools he has earned that work here. Radar looks through ice and dry rock, but the robot can only melt ice. */
-export const toolsFor = ({ icy }: DigRules, earned: PartKind[]): ToolKind[] =>
+export const toolsFor = ({ icy }: Ground, earned: PartKind[]): ToolKind[] =>
   (Object.keys(TOOLS) as ToolKind[]).filter((kind) => earned.includes(TOOLS[kind].prize) && (icy || kind !== 'robot'))

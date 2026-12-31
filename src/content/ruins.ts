@@ -80,4 +80,23 @@ export const ruins: Sight = {
       ],
     ],
   },
+  dig: {
+    treasure: { name: 'ancient ice', color: '#7ff0ff', glow: '#1577c9', clue: '#a5f3ff' },
+    twists: ['gates'],
+    icy: true,
+    level: { boards: 2, treasures: 5, scans: 11, tricky: 3, spare: 2 },
+    world: {
+      ground: '#93ccf7',
+      rock: '#5d6c93',
+      layers: ['#c2e6ff', '#8fbfe8', '#6b93c4', '#4c6796'],
+      cave: '#10142e',
+      sky: 'space',
+    },
+    intro: 'Look, there are little gates in the ground! In at one, and out at the other. Let’s use them to dig up some ancient ice!',
+    steps: [
+      'You found ancient ice! It is so cold out here that the little icy worlds hardly ever change.',
+      'They are almost as old as our Sun: more than four and a half billion years! So they can tell us how the planets began.',
+    ],
+    source: 'https://science.nasa.gov/solar-system/kuiper-belt/arrokoth-2014-mu69/facts',
+  },
 }

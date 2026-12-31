@@ -22,6 +22,7 @@ import { quality } from '../core/quality'
 import { COLORS, grainByPlace, mix, paint, solid } from '../world/paint'
 import { roughen } from '../world/terrain'
 import type { Cell } from './digBoard'
+import { SPECIAL } from './digSpecials'
 
 /** What each kind of block looks like. The first piece of every block is its rock. */
 
@@ -58,7 +59,9 @@ export function makeBlock(cell: Cell, soil: string): Group {
   const g = new Group()
   g.userData.cell = cell
   const which = cell.row * 3 + cell.col
+  const special = SPECIAL[cell.kind]
   if (cell.kind === 'boom') g.add(...boomBox())
+  else if (special) g.add(...special(cell, soil, which))
   else if (cell.kind === 'tough') g.add(solid(toughShape(which), paint(mix(soil, TOUGH, 0.7), 'rock')))
   else g.add(solid(blockShape(which), paint(soil, 'rock')))
   if (cell.kind === 'gas') g.add(...gasHoles(soil))
@@ -84,8 +87,7 @@ const toughShape = (which: number): BufferGeometry =>
   })
 
 /** A little screen with one light for each treasure that touches the block. */
-export const lightPanel = (count: number, color: string): Mesh =>
-  new Mesh(once(`dig-panel-${count}-${color}`, () => panelShape(count, color)), flatPaint())
+export const lightPanel = (count: number, color: string): Mesh => new Mesh(panelShape(count, color), flatPaint())
 
 /** Shows its own colors, with no light or shadow on it. */
 const flatPaint = () => once('dig-panel', () => new MeshBasicMaterial({ vertexColors: true, toneMapped: false }))
@@ -98,13 +100,14 @@ export const peek = (color: string): Mesh =>
     tinted(new CircleGeometry(0.25, 6, Math.PI / 6).translate(0, 0, 0.012), color),
   ])), flatPaint())
 
-function panelShape(count: number, color: string): BufferGeometry {
-  return mergeGeometries([
-    tinted(new RoundedBoxGeometry(0.56, 0.56, 0.05, 4, 0.024), count ? '#8d95a8' : '#5a5f6e'),
-    tinted(new RoundedBoxGeometry(0.5, 0.5, 0.05, 4, 0.024).translate(0, 0, 0.006), DARK),
-    ...DOTS[count].map(([x, y]) => tinted(new CircleGeometry(0.095, 24).translate(x, y, 0.035).toNonIndexed(), color)),
-  ])
-}
+export const panelShape = (count: number, color: string): BufferGeometry =>
+  once(`dig-panel-${count}-${color}`, () =>
+    mergeGeometries([
+      tinted(new RoundedBoxGeometry(0.56, 0.56, 0.05, 4, 0.024), count ? '#8d95a8' : '#5a5f6e'),
+      tinted(new RoundedBoxGeometry(0.5, 0.5, 0.05, 4, 0.024).translate(0, 0, 0.006), DARK),
+      ...DOTS[count].map(([x, y]) => tinted(new CircleGeometry(0.095, 24).translate(x, y, 0.035).toNonIndexed(), color)),
+    ]),
+  )
 
 /** Gives a whole shape one color, so many colors can be drawn at once. */
 function tinted(shape: BufferGeometry, color: string): BufferGeometry {

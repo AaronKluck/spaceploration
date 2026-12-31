@@ -7697,6 +7697,252 @@
     "speed": 1.1,
     "pitch": 0.88
   },
+  "dig-sand": {
+    "text": "See the loose sand? It falls down into every hole below it! Dig around it, or take the sand away first.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-sand-fell": {
+    "text": "Oh no, the sand fell in!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-ooze": {
+    "text": "Careful, the shiny ice is soft! With every tap, your holes in it get smaller, until they are closed. So think about your way first!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-oozed": {
+    "text": "Look, the soft ice closed your hole again!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-dark": {
+    "text": "It is so dark in here! You only see the lights close to your holes. Every new hole shows you more!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-gates": {
+    "text": "See the two little gates? Tap one, and the other one opens, too! Then you can dig over there!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-through": {
+    "text": "Whoosh! In at one gate, and out at the other!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-dig-burrow": {
+    "text": "See the fuzzy little diggers? Tickle one, and off it runs, the way its arrow points! It digs a whole tunnel for you, with only one tap!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-dig-ran": {
+    "text": "Whee! Run, little digger, run!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-dig-slide": {
+    "text": "Hear the drum? One, two, boom! After every third tap, two layers slide over. Look at the yellow arrows!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-dig-slid": {
+    "text": "Boom! Everybody slide over!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-dig-lava": {
+    "text": "Hot, hot, hot! The lava comes up, and it swallows one layer after the other. So get the deepest ones first, captain!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-dig-rose": {
+    "text": "Uh-oh, here comes the lava!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "ship-dig-swallowed": {
+    "text": "Oh no, the lava was faster! Next time, get the deepest ones first. Let’s try a new spot!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "dig-side-mars": {
+    "text": "There are opals in the ground here! But watch out, there is loose sand, too.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-mars-1": {
+    "text": "You found opals! A real rover named Curiosity found opal on Mars too, in cracks in the ground.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-mars-2": {
+    "text": "Opal has water in it! So long ago, there was water down there, under all that dry ground.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-venus": {
+    "text": "This ground came out of volcanoes, long ago. Let’s drill into it, like real robots did!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-venus-1": {
+    "text": "Real robots drilled into Venus, too! They found rocks like the ones that come out of volcanoes on Earth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-venus-2": {
+    "text": "It is so hot there that a robot named Venera 13 only worked for about two hours. And that was much longer than anybody had hoped!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-mercury": {
+    "text": "It is always dark in this crater, and the ice hides under something black. Switch on your lamp, and let’s dig it up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-mercury-1": {
+    "text": "You found the ice! On Mercury, most of it hides under a thin, dark blanket.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-mercury-2": {
+    "text": "The blanket keeps the ice cold. And nobody knows for sure what it is made of!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-iapetus": {
+    "text": "This moon has giant landslides! So look out for the loose dust when you dig for clean, white ice.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-iapetus-1": {
+    "text": "You found white ice, under all that black dust!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-iapetus-2": {
+    "text": "And the landslides here are some of the longest that we know. A few of them slid about fifty miles!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-pluto": {
+    "text": "Pluto’s heart is made of soft ice, and there could be icebergs in it! Let’s dig some up!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-pluto-1": {
+    "text": "You found icebergs! There are hills of hard ice in Pluto’s heart. They could be floating in the soft ice, like icebergs in the sea!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-pluto-2": {
+    "text": "And the soft ice moves all the time, very, very slowly. So it closes every hole! That is why nobody has found a crater there.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-ruins": {
+    "text": "Look, there are little gates in the ground! In at one, and out at the other. Let’s use them to dig up some ancient ice!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-ruins-1": {
+    "text": "You found ancient ice! It is so cold out here that the little icy worlds hardly ever change.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-ruins-2": {
+    "text": "They are almost as old as our Sun: more than four and a half billion years! So they can tell us how the planets began.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-dig-side-alphaCentauri": {
+    "text": "Do you know where puffletops come from, captain? From glow bulbs, deep down in the ice! Let’s dig some up!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "dig-side-alphaCentauri-1": {
+    "text": "On Earth, there are little animals that dig, too! Naked mole-rats dig their tunnels with their teeth.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-alphaCentauri-2": {
+    "text": "Their lips close behind their front teeth. So they can dig all day, and never get a mouth full of dirt!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-dig-side-trappist1": {
+    "text": "The band needs new bells! There are rocks down here that ring. But look out, this ground loves to dance!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "dig-side-trappist1-1": {
+    "text": "There really are rocks that ring! In a park in Pennsylvania, people tap them with hammers, and they sound like bells.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-trappist1-2": {
+    "text": "But some of the rocks there only go thud. And nobody knows for sure why the others ring!",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "ship-dig-side-cancri": {
+    "text": "The hot rock brings up green gems from deep, deep down! Quick, let’s grab them before the lava comes back!",
+    "voice": "am_santa",
+    "speed": 1.1,
+    "pitch": 0.88
+  },
+  "dig-side-cancri-1": {
+    "text": "On Earth, green gems really come out of some volcanoes! The pretty ones are called peridot.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
+  "dig-side-cancri-2": {
+    "text": "Hawaii even has a green beach! Its sand is full of tiny green grains from an old volcano.",
+    "voice": "af_heart",
+    "speed": 0.87,
+    "pitch": 1
+  },
   "tug-dim": {
     "text": "Almost! Your line should go right through the ball of ice. Turn it until it lights up!",
     "voice": "af_heart",

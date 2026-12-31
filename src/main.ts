@@ -14,13 +14,15 @@ import { imaginedScreen } from './galaxy/imaginedScreen'
 import { starsPage } from './galaxy/starsPage'
 import { stopScreen } from './galaxy/stopScreen'
 import { warp } from './galaxy/warp'
+import { digScreen } from './minigames/dig'
+import { sideDig } from './minigames/digSite'
 import { FINALE_SEEN } from './minigames/prize'
 import { puzzleScreen } from './minigames/puzzles'
 import { hush } from './narration/narrator'
 import { placeScreen } from './places/place'
 import { secretRoom } from './places/secretRoom'
 import { title } from './places/title'
-import { remember, save, store } from './save/save'
+import { keepBackup, remember, save, store, watchOtherWindows } from './save/save'
 import { map } from './travel/map'
 import { starMap } from './travel/starMap'
 import { preparePlanet } from './world/planets'
@@ -44,8 +46,11 @@ setRoutes({
   hangar: (r) => hangar(r.target),
   place: (r) => placeScreen(r.id),
   puzzle: (r) => puzzleScreen(r.id, r.stars),
+  dig: (r) => digScreen(sideDig(r.id)),
 })
 
+keepBackup()
+watchOtherWindows()
 setUpSoundButton()
 setUpFullScreen()
 go({ name: 'title' })

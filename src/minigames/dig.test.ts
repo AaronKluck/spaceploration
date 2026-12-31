@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ICE_RADAR, MELT_PROBE, type DigTwist, type Place, type Sight } from '../content/place'
 import { jumpsFromEarth, places } from '../content/places'
 import { around, blast, buried, emptyBoard, hit, lights, melt, reachable, strip, whoosh, type Board, type Cell } from './digBoard'
-import { deal } from './digDeal'
+import { deal, levelAt } from './digDeal'
 import { guesser, halfThinker, oneLight, thinker, winRate } from './digPlayers'
 import { workOut } from './digThinking'
 import { toolsFor } from './digToolRules'
@@ -18,20 +18,20 @@ const digs = Object.values(places).flatMap(({ id, puzzle }: Sight) => (puzzle?.k
 const DIGS = MIXES.flatMap((twists) => [1, 8].map((jumps) => [twists.join(' + ') || 'plain', jumps, twists] as const))
 
 describe.each(DIGS)('a %s dig, %i jumps from Earth', (_, jumps, twists) => {
-  it('can always be won by following the lights', () => expect(winRate(twists, thinker, jumps, GAMES)).toBe(1), SLOW)
-  it('is usually lost by tapping at random', () => expect(winRate(twists, guesser, jumps, GAMES)).toBeLessThan(0.05), SLOW)
-  it('is usually lost by tapping near lights without thinking', () => expect(winRate(twists, halfThinker, jumps, GAMES)).toBeLessThan(0.25), SLOW)
+  it('can always be won by following the lights', () => expect(winRate(twists, thinker, levelAt(jumps), GAMES)).toBe(1), SLOW)
+  it('is usually lost by tapping at random', () => expect(winRate(twists, guesser, levelAt(jumps), GAMES)).toBeLessThan(0.05), SLOW)
+  it('is usually lost by tapping near lights without thinking', () => expect(winRate(twists, halfThinker, levelAt(jumps), GAMES)).toBeLessThan(0.25), SLOW)
 
   it('is dealt fairly', () => {
     for (let i = 0; i < GAMES; i++) {
-      const { board, treasures } = deal(twists, jumps)
+      const { dig: { board }, treasures } = deal(twists, levelAt(jumps))
       expect(buried(board)).toHaveLength(treasures)
       expect(workOut(board, treasures)).toEqual(new Set(buried(board)))
       expect(board[0].some((c) => c.treasure || c.kind !== 'plain')).toBe(false)
       expect(buried(board).some((c) => c.scanned || c.kind === 'boom' || c.kind === 'gas')).toBe(false)
       for (const c of board.flat().filter((c) => c.kind === 'gas')) expect(around(board, c).some((n) => n.kind === 'gas')).toBe(false)
     }
-  })
+  }, SLOW)
 })
 
 describe('dig rules', () => {
@@ -39,12 +39,12 @@ describe('dig rules', () => {
     const { moon, vesta, ceres } = places
     const twists = [moon, vesta, ceres].map(({ puzzle }: Place) => puzzle.kind === 'dig' && puzzle.twists)
     expect(twists).toEqual([undefined, ['boom'], ['tough', 'boom']])
-    expect(count(deal().board, 'plain')).toBe(deal().board.flat().length)
+    expect(count(deal().dig.board, 'plain')).toBe(emptyBoard().flat().length)
   })
 
   /** How often someone who does not combine the lights wins, over all the digs this far out. */
   const rateAt = (jumps: number) => {
-    const rates = digs.filter((dig) => dig.jumps === jumps).map(({ rules }) => winRate(rules.twists ?? [], oneLight, jumps, 300))
+    const rates = digs.filter((dig) => dig.jumps === jumps).map(({ rules }) => winRate(rules.twists ?? [], oneLight, levelAt(jumps), 300))
     return rates.reduce((a, b) => a + b) / rates.length
   }
 
@@ -56,7 +56,7 @@ describe('dig rules', () => {
 
   it('is harder past the moons of Jupiter, even with both tools', () => {
     const farRate = (jumps: number) => {
-      const rates = digs.filter((dig) => dig.jumps === 6).map(({ rules }) => winRate(rules.twists ?? [], oneLight, jumps, 200, true))
+      const rates = digs.filter((dig) => dig.jumps === 6).map(({ rules }) => winRate(rules.twists ?? [], oneLight, levelAt(jumps), 200, true))
       return rates.reduce((a, b) => a + b) / rates.length
     }
     const [jupiterMoons, saturnMoons, uranusMoon] = [rateAt(6), farRate(7), farRate(8)]
@@ -65,11 +65,11 @@ describe('dig rules', () => {
   }, SLOW)
 
   it('has digs past the moons of Jupiter that tools do not win for someone who does not think', () => {
-    for (const jumps of [7, 8]) for (const player of [guesser, halfThinker]) expect(winRate(['boom'], player, jumps, GAMES, true)).toBeLessThan(0.05)
+    for (const jumps of [7, 8]) for (const player of [guesser, halfThinker]) expect(winRate(['boom'], player, levelAt(jumps), GAMES, true)).toBeLessThan(0.05)
   }, SLOW)
 
   it('gives more battery after every miss, until even guessing works', () => {
-    expect(winRate([], guesser, 1, GAMES, false, 15)).toBeGreaterThan(0.9)
+    expect(winRate([], guesser, levelAt(1), GAMES, false, 15)).toBeGreaterThan(0.9)
   }, SLOW)
 
   it('can only be dug from the surface down', () => {

@@ -1,5 +1,6 @@
 import { membersOf, type PlaceId } from '../content/places'
 import { el, icon } from '../core/dom'
+import { digMark } from '../minigames/digMark'
 import { mostStarsAt } from '../minigames/puzzleStars'
 import { starRow } from '../minigames/starPicker'
 import { save } from '../save/save'
@@ -7,10 +8,15 @@ import type { BodyId } from './bodies'
 import { finished, isPlace } from './goals'
 import { hasPiece, hidesPiece, piecesFound } from './pieces'
 
-/** What goes under a world's name on the map: his stars, the piece from a moon, or a check mark once he is done there. */
+/** What goes under a world's name on the map: his stars, the piece from a moon, or a check mark once he is done there. A shovel shows if he can dig there for fun. */
 export function progressOn(id: BodyId): HTMLElement | undefined {
   if (id === 'belt') return membersOf('belt').every(finished) ? done() : undefined
   if (!isPlace(id) || !save.visited.includes(id)) return undefined
+  const marks = [puzzleMark(id), digMark(id)].filter((mark) => !!mark)
+  return marks.length ? el('span', { class: 'marks' }, ...marks) : undefined
+}
+
+function puzzleMark(id: PlaceId): HTMLElement | undefined {
   if (hidesPiece(id)) return pieceMark(id)
   if (mostStarsAt(id) > 1) return starRow(id)
   return finished(id) ? done() : undefined

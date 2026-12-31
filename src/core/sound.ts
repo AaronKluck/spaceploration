@@ -61,6 +61,10 @@ const effects = {
   pop: () => tone(300, 700, 0, 0.1, 'sine', 0.5),
   tap: () => tone(520, 640, 0, 0.07, 'sine', 0.35),
   beep: () => tone(440, 440, 0, 0.18, 'triangle', 0.5),
+  drum: () => {
+    tone(170, 60, 0, 0.35, 'sine', 0.9)
+    tone(95, 45, 0.02, 0.4, 'triangle', 0.6)
+  },
   ping: () => tone(1500, 1450, 0, 0.45, 'sine', 0.3),
   robot: () => [660, 990, 660, 1320].forEach((f, i) => tone(f, f, i * 0.13, 0.1, 'square', 0.12)),
   go: () => tone(880, 880, 0, 0.4, 'triangle', 0.5),

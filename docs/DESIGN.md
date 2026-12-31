@@ -192,7 +192,7 @@ A few reusable types, dressed differently per place. Not every world has the sam
 
 **Same game, new spice.** The basic moves stay the same everywhere, so he never has to relearn them. Farther places add one twist each, to make it more of a game: something new to dig for, a harder layer, something to avoid. Twists belong to the minigame, and a place picks which ones it uses.
 
-In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. **Digging has no stars, because it is on so many worlds.** Instead, it gets harder with every jump from Earth, which is each world he has to visit first: more treasure, and more of it only shows up by combining the lights of two or more blocks (`LEVELS` in `src/minigames/digDeal.ts`). Up to Jupiter's moons, the spare battery stays the same.
+In every dig, lights on some blocks count the treasure touching them, and each tap uses battery. The game only deals boards that the lights solve without guessing. **There is a dig on every world with ground, and digging has no stars, because it is on so many worlds.** Instead, it gets harder with every jump from Earth, which is each world he has to visit first: more treasure, and more of it only shows up by combining the lights of two or more blocks (`LEVELS` in `src/minigames/digDeal.ts`). Up to Jupiter's moons, the spare battery stays the same.
 
 **Past Jupiter's moons, a dig is two boards deep**, 7 and 8 jumps out. He clears one, and then there is more below it. Every treasure there needs combined lights, and the spare battery is a little smaller. If he runs out, he starts the dig over with more battery. More treasure on one board was not enough: with both tools below, someone who reads only one light at a time still won about half the time.
 
@@ -201,17 +201,30 @@ In every dig, lights on some blocks count the treasure touching them, and each t
 | Tool | What it does | Where |
 |---|---|---|
 | Ice radar, from Ganymede | Shows all the treasure in three columns | Everywhere, because real radar looks through ice and dry rock |
-| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede, Callisto, and Titan, Enceladus, Mimas and Hyperion at Saturn, all five moons of Uranus, and Triton. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
+| Ice-melting robot, from Europa | Melts one column open from top to bottom. A boom box in its way goes off, and gas just leaks out | Only where the place file says `icy: true`: Europa, Ganymede, Callisto, and Titan, Enceladus, Mimas and Hyperion at Saturn, all five moons of Uranus, Triton, Iapetus, Pluto, the ruins and Proxima b. It cannot melt rock. Ceres is left out, because scientists do not agree on how much of its ground is ice |
 
 They make digs he has seen before easier, which is his reward. Digs farther out are harder even with both.
 
-Digging also has three twists, picked with `puzzle.twists` in the place file:
+**Every world has a dig, even where the prize comes from something else.** Pluto had none at first, and that was a letdown. A world with its own puzzle (Mars, Venus, Mercury, Iapetus, Pluto and the ruins) has a second, smaller button for its dig (`dig` in the place file). It has no prize: at the end, he hears something real about what he dug up. On the maps, a shovel next to the stars shows it: an outline until he has won it, then filled in. Planets without ground have none, and neither do their clouds.
+
+**At other stars, only real planets that are most likely made of rock have a dig** (`imagined.dig` in the stop file): Proxima b, TRAPPIST-1 e and 55 Cancri e. Kepler-16 b has no ground, Betelgeuse has no known planet, and nobody is sure about a planet at the Crab pulsar or at Sagittarius A*, so those stops have none. What is in the ground there is made up, and Heart ends with something like it that is real.
+
+So that all these digs don't get old, each world has its own twist, picked with `twists` in the place file:
 
 | Twist | What happens | Good for |
 |---|---|---|
 | `tough` | One layer of hard rock takes two taps | Anywhere rocky or frozen hard |
 | `boom` | Boom boxes blow up everything around them for one tap, and set each other off. Using them well saves battery | Asteroids |
 | `gas` | Puffing blocks drain the battery and blow dirt back into the holes. Dig around them | Only where gas really shoots out, or scientists think it could. Not Venus: its heavy air holds volcano gas in |
+| `sand` | Loose sand falls into any hole below it | Mars, and Iapetus with its long landslides |
+| `ooze` | Soft ice closes a hole again after his next tap, but never over treasure | Pluto, whose heart is soft ice that slowly moves |
+| `dark` | Lights far from a hole are too dark to read, so he sees more as he digs | Mercury, in craters that never see the Sun |
+| `gates` | Two gates belong together. Opening one opens the other, far away | The ruins |
+| `burrow` | A little animal digs to the edge in one go, and wakes up others on its way | Proxima b |
+| `slide` | On every third tap, two layers slide one block, each its own way | TRAPPIST-1 e, where the ground dances to the planets' beat |
+| `lava` | Lava rises and swallows the lowest layer, then the next. What is still in it is lost, so the deepest treasure comes first. Lights and found treasure float on it, so he can still use them | 55 Cancri e |
+
+A twist has to matter: the game plays each new board in its head (`src/minigames/digPlanner.ts`), and throws it away if he could ignore the twist and win just as well.
 
 **There is no landing puzzle.** There was one on every world with ground, and it got old. He goes straight from the globe to the world's own puzzle.
 
@@ -271,10 +284,10 @@ For every star:
 | Type | Where | Why it fits |
 |---|---|---|
 | Land | Every world with ground | Moon (no air), Mars (parachute), Titan (thick air) |
-| Dig | Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
-| Rover route | Mars and Iapetus, instead of digging | Radio takes minutes to reach Mars, and more than an hour to reach Saturn, so drivers send the whole plan at once |
-| Mirrors | Mercury, instead of digging | Some craters there never see the Sun, and there is ice in them |
-| Balloon ride | Venus, instead of digging | The wind is much faster high up, and real balloons flew there |
+| Dig | Every world with ground. It is the main puzzle on the Moon, Vesta, Ceres, Europa and the other moons | Ice and rocks are buried there |
+| Rover route | Mars and Iapetus | Radio takes minutes to reach Mars, and more than an hour to reach Saturn, so drivers send the whole plan at once |
+| Mirrors | Mercury | Some craters there never see the Sun, and there is ice in them |
+| Balloon ride | Venus | The wind is much faster high up, and real balloons flew there |
 | Slingshot | Jupiter | There is no ground, and the Voyagers used Jupiter's gravity to fly on |
 | Ring crash | Saturn | Pieces of ice in the rings really do bump into each other all the time |
 | Diamond wheel | Uranus | The whole planet lies on its side, and scientists think it could rain diamonds deep inside |
@@ -757,7 +770,8 @@ All shapes are built in code. Generated images are only for flat things: charact
 ## Tech
 
 - Three.js, TypeScript, Vite. A static site with no server.
-- Progress is saved in the browser.
+- Progress is saved in the browser, on that one device. Next to it is a copy of the furthest he has come, so an erased game can be brought back from the title screen. "Start over" has to be held down for three seconds. A window that is older than what is saved never saves over it, but opens the game again. See `src/save/save.ts`.
+- For grown-ups: five taps on the game's name on the title screen, on its left end, right end, left, right, left, open a card that skips ahead to Pluto, Alpha Centauri or Sagittarius A*, with as little progress as that needs. The game from before is kept on the same card. See `src/travel/skipAhead.ts`.
 - Touch works from day one: big targets, nothing that needs hover or a right click.
 - Tablet target: Amazon Fire. Aim for 30 frames per second, under 150 draw calls and under 300,000 triangles per scene. Amazon says parents can add approved web addresses for a child, so a hosted site should be reachable. **Untested:** whether the kids' browser runs 3D well. Check this early with the first playable version.
 

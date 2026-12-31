@@ -160,4 +160,16 @@ export const iapetus: Place = {
     ],
     source: 'https://science.nasa.gov/saturn/moons/iapetus/',
   },
+  dig: {
+    treasure: { ...ICE, name: 'white ice' },
+    twists: ['sand'],
+    icy: true,
+    level: { boards: 2, treasures: 4, scans: 12, tricky: 2, spare: 3 },
+    intro: 'This moon has giant landslides! So look out for the loose dust when you dig for clean, white ice.',
+    steps: [
+      'You found white ice, under all that black dust!',
+      'And the landslides here are some of the longest that we know. A few of them slid about fifty miles!',
+    ],
+    source: 'https://source.washu.edu/2012/07/giant-ice-avalanches-on-iapetus-provide-clue-to-extreme-slippage-elsewhere-in-the-solar-system/',
+  },
 }

@@ -65,6 +65,7 @@ export function imaginedScreen(id: StopId): Screen {
     shipSays(lines.seenAll)
   })
   const call = el('button', { class: 'big', onclick: startPuzzle }, imagined.call, hasPrize() && starRow(id))
+  const dig = imagined.dig && el('button', { class: 'big to-dig', onclick: () => go({ name: 'dig', id }) }, save.dug.includes(id) ? 'Dig again' : `Dig for ${imagined.dig.treasure.name}!`)
   const next = el('button', { class: hasPrize() ? 'big go' : 'big', onclick: () => go({ name: 'stars' }) }, 'Where next?')
   const frame = el('div', { class: 'pretend' })
   const ui = el(
@@ -74,7 +75,7 @@ export function imaginedScreen(id: StopId): Screen {
     frame,
     el('button', { class: 'round top-left', label: 'Back to the painted planets', onclick: () => go({ name: 'stop', id, isPainted: true }) }, icon('back')),
     el('div', { class: 'heading' }, !!cards && badge('madeUp'), el('h1', {}, imagined.name)),
-    el('div', { class: 'corner' }, hasPrize() && next, call),
+    el('div', { class: 'corner' }, hasPrize() && next, dig, call),
     card.root,
   )
 

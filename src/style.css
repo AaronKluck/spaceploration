@@ -319,6 +319,7 @@ body:not(:has(.title, .map)) #full {
   color: #fff;
   font-size: clamp(44px, 5.6vw, 92px);
   line-height: 1;
+  pointer-events: auto;
 }
 
 .title .quiet {
@@ -326,6 +327,49 @@ body:not(:has(.title, .map)) #full {
   box-shadow: none;
   color: #d9cffb;
   padding: 6px 10px;
+}
+
+/* The hidden card for grown-ups takes no room beside the buttons. */
+.title .story {
+  display: contents;
+}
+
+.title .story > .print-room[hidden] + .card {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  z-index: 1;
+  max-height: calc(100vh - 32px);
+  text-align: left;
+  transform: translate(-50%, -50%);
+}
+
+.title .card > button {
+  width: 100%;
+  font-size: 19px;
+}
+
+/* Fills up from the left while it is held. */
+.hold {
+  position: relative;
+  touch-action: none;
+}
+
+.hold::after {
+  content: '';
+  position: absolute;
+  inset: auto 10px 4px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--go);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hold.held::after {
+  transform: scaleX(1);
+  transition: transform var(--hold-for) linear;
 }
 
 /* ---------- Hangar ---------- */
@@ -662,6 +706,16 @@ body.dragging * {
 }
 
 /* What he has won there, under the name. */
+.pin .marks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pin .marks:empty {
+  display: none;
+}
+
 .pin .star-row {
   margin: 0;
 }
@@ -671,6 +725,24 @@ body.dragging * {
   display: block;
   width: 20px;
   height: 20px;
+}
+
+.pin .dig-mark {
+  color: #a9a0c4;
+}
+
+.pin .dig-mark .line-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.pin .dig-mark.won {
+  color: #7a4420;
+}
+
+.pin .dig-mark.won .blade {
+  fill: #e0913f;
 }
 
 .pin .piece-mark {
@@ -698,8 +770,12 @@ body.dragging * {
 }
 
 @media (max-width: 600px), (max-height: 480px) {
+  .pin .marks {
+    gap: 5px;
+  }
+
   .pin .star-row .line-icon,
-  .pin :is(.piece-mark, .done-mark) .line-icon {
+  .pin :is(.piece-mark, .done-mark, .dig-mark) .line-icon {
     width: 14px;
     height: 14px;
   }
@@ -1546,6 +1622,88 @@ body.dragging * {
 
 .battery.low i.full {
   background: #e8402f;
+}
+
+/* Taps until the ground does something by itself. */
+.dig-clock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px 10px;
+}
+
+.dig-clock i {
+  width: 18px;
+  height: 18px;
+  background: #d8cfb9;
+  border-radius: 50%;
+}
+
+.dig-clock i.full {
+  background: #e06a12;
+}
+
+.dig-clock b {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.dig-clock.soon b {
+  animation: nudge 0.25s ease-in-out infinite alternate;
+}
+
+/* A tablet: everything has to fit in one row, or it would cover the bottom of the dig. */
+@media (min-height: 481px) and (min-aspect-ratio: 1/1) and (max-width: 1100px) {
+  .dig-tools,
+  .dig-helpers {
+    gap: 8px;
+  }
+
+  .found-count,
+  .found-count span {
+    gap: 6px;
+  }
+
+  .found-count {
+    padding-inline: 14px;
+  }
+
+  .found-count span + span {
+    padding-left: 9px;
+  }
+
+  .dig .battery {
+    gap: 3px;
+    padding-inline: 13px;
+  }
+
+  .dig .battery i {
+    width: 10px;
+  }
+}
+
+/* On a wide screen it stands beside the board. In the row below, it would cover the bottom of the dig. */
+@media (min-height: 481px) and (min-aspect-ratio: 1/1) {
+  .dig-tools:has(.dig-clock) {
+    width: 100vw;
+    max-width: none;
+  }
+
+  .dig-clock {
+    position: absolute;
+    right: var(--edge);
+    bottom: 90px;
+    flex-direction: column;
+    padding: 12px 8px;
+  }
+}
+
+.dig .pretend {
+  pointer-events: none;
+}
+
+.reward img.finds {
+  object-fit: contain;
 }
 
 /* ---------- The slingshot game ---------- */
@@ -2962,8 +3120,20 @@ body:has(.rover .remote:not([hidden])) #bubble {
 
 /* ---------- Small screens ---------- */
 
+/* A small tablet: closer to the edge, to stay off the names above them. */
+@media (max-height: 680px) {
+  .views {
+    bottom: 12px;
+  }
+}
+
 /* A phone held sideways: keep the bottom row of the dig in sight, and the radar button off the clue. */
 @media (max-height: 480px) {
+  /* The stars are close together there. */
+  .screen.stars .pin .name {
+    padding-inline: 7px;
+  }
+
   .views {
     bottom: 10px;
   }
@@ -3016,6 +3186,20 @@ body:has(.rover .remote:not([hidden])) #bubble {
   .dig .battery i {
     width: 8px;
     height: 21px;
+  }
+
+  .dig .dig-clock {
+    padding: 5px 10px 6px;
+    border-radius: 15px;
+  }
+
+  .dig .dig-clock i {
+    width: 13px;
+    height: 13px;
+  }
+
+  .dig .dig-clock b {
+    font-size: 20px;
   }
 
   /* The tools get the empty ground beside the board. */

@@ -12,13 +12,11 @@ import { light } from '../world/paint'
 import { planet } from '../world/planets'
 import { sceneIn } from '../world/sky'
 import { canVisit } from './goals'
-import { CROSSING_FOUND, foundCrossing, hasAll, hasEnough, hasPiece, hearsRuins, LINES, piecesFound, piecesWanted } from './pieces'
+import { CROSSING_FOUND, foundCrossing, hasAll, hasEnough, hasPiece, hearsRuins, LINES, piecesFound, piecesWanted, STAR_MAP_SEEN } from './pieces'
 import './starMap.css'
 import { crossing, hole, piece, stone } from './starMapModels'
 import { isCrossing, planetAt, SLOTS } from './starMapPlan'
 
-/** Remembered with the tips, after the first time he sees the map. */
-export const STAR_MAP_SEEN = 'star-map-seen'
 /** How much has to fit on the screen: the stone, and the planets around it. */
 const FITS = 11.8
 /** Everything sits this much lower, so that nothing hides behind what he is told. */
