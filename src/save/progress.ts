@@ -19,6 +19,8 @@ export interface Progress {
   runs: Record<string, number>
   /** Parts earned by exploring, on top of the starting set. */
   earned: PartKind[]
+  /** Where he has won a dig that is just for fun. */
+  dug: (PlaceId | StopId)[]
   visited: PlaceId[]
   /** Other stars he has been to. */
   stops: StopId[]
@@ -37,6 +39,7 @@ export const freshProgress = (): Progress => ({
   stars: {},
   runs: {},
   earned: [],
+  dug: [],
   visited: [],
   stops: [],
   found: [],
@@ -59,6 +62,7 @@ export function parseProgress(text: string | null): Progress {
       stars: record(data.stars),
       runs: record(data.runs),
       earned: list(data.earned),
+      dug: list(data.dug),
       visited: list(data.visited),
       stops: list(data.stops),
       shipAt: typeof data.shipAt === 'string' ? data.shipAt : undefined,

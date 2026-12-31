@@ -269,11 +269,13 @@ export function placeScreen(id: PlaceId): Screen {
     const words = place.puzzle && puzzleWords(place.puzzle)
     return [
       words && (done ? playAgain(words.again) : button(words.first, { name: 'puzzle', id })),
+      place.dig && button(save.dug.includes(id) ? 'Dig again' : `Dig for ${place.dig.treasure.name}!`, { name: 'dig', id }, false),
       hasMoons && button('Visit a moon!', { name: 'map', around: id }, done || !words),
       done && !hasMoons && button('Where next?', { name: 'map', around: mapAfter(id) }),
     ]
   }
 
+  const corner = nextButtons().filter(Boolean)
   const ui = el(
     'div',
     { class: 'screen place' },
@@ -285,8 +287,7 @@ export function placeScreen(id: PlaceId): Screen {
     goals.length > 0 && rocketButton(flyAgain),
     el('div', { class: 'heading' }, place.madeUp && badge('madeUp'), el('h1', {}, place.name), progress),
     card.root,
-    // With moons, there are two buttons from the start.
-    el('div', { class: done || hasMoons ? 'corner done' : 'corner' }, ...nextButtons()),
+    el('div', { class: corner.length > 1 ? 'corner done' : 'corner' }, ...corner),
   )
   showSpots()
   later(500, () => !card.isOpen && !started && say(done ? exploreLine : placeLines(id).welcome))

@@ -45,8 +45,8 @@ export function watchOtherWindows(): void {
 }
 
 /** How much he has done, to tell which of two games came further. */
-const amount = ({ visited, stops, earned, found, stars }: Progress): number =>
-  visited.length + stops.length + earned.length + found.length + Object.values(stars).reduce((sum, won) => sum + won, 0)
+const amount = ({ visited, stops, earned, dug, found, stars }: Progress): number =>
+  visited.length + stops.length + earned.length + dug.length + found.length + Object.values(stars).reduce((sum, won) => sum + won, 0)
 
 const backup = (): Progress => parseProgress(read('backup'))
 

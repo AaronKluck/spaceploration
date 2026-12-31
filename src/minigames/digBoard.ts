@@ -1,5 +1,3 @@
-import type { DigTwist } from '../content/place'
-
 /** The digging puzzle, without any 3D, so it can be tested on its own. This file is the board and the moves. */
 
 export const COLS = 8
@@ -8,21 +6,36 @@ export const ROWS = 4
 export const GAS_DRAIN = 2
 /** How many holes one whoosh can fill. */
 const MOST_FILLED = 3
+/** A hole in soft ice closes after this many taps, and the one that opened it counts. With one more, the ice made almost no difference. */
+export const OOZE_HOLDS = 2
 /** How many columns the ice radar looks under. */
 export const RADAR_WIDTH = 3
 
+/** `ooze` is soft ice, and `burrow` a little animal that digs. The others are named like their twist. */
+export type Kind = 'plain' | 'tough' | 'boom' | 'gas' | 'sand' | 'ooze' | 'gate' | 'burrow'
+
 export interface Cell {
+  /** Stays the same when the block moves. */
+  id: number
   col: number
   row: number
   treasure: boolean
   open: boolean
-  kind: 'plain' | DigTwist
+  kind: Kind
   /** Has lights that count the treasure touching it. Every hole gets them too. */
   scanned: boolean
   /** Tough rock that was hit once. */
   cracked: boolean
   /** The ice radar saw what is inside. */
   looked: boolean
+  /** Too dark to see its lights. */
+  dim: boolean
+  /** Taps left until a hole in soft ice closes. */
+  left: number
+  /** Which way a little animal digs: left, down or right. */
+  way: -1 | 0 | 1
+  /** Under the lava, with everything in it. */
+  sunk: boolean
 }
 
 export type Board = Cell[][]
@@ -30,8 +43,11 @@ export type Board = Cell[][]
 /** Row 0 is the surface. */
 export const emptyBoard = (): Board =>
   Array.from({ length: ROWS }, (_, row) =>
-    Array.from({ length: COLS }, (_, col) => ({ col, row, treasure: false, open: false, kind: 'plain', scanned: false, cracked: false, looked: false })),
+    Array.from({ length: COLS }, (_, col) => ({ id: row * COLS + col, col, row, treasure: false, open: false, kind: 'plain', scanned: false, cracked: false, looked: false, dim: false, left: 0, way: 0, sunk: false })),
   )
+
+/** A copy to try things on. Much quicker than `structuredClone`, and planning makes a lot of them. */
+export const copyOf = (board: Board): Board => board.map((row) => row.map((c) => ({ ...c })))
 
 /** The blocks on the four sides. */
 export const touching = (board: Board, c: Cell): Cell[] =>
@@ -46,7 +62,7 @@ export const lights = (board: Board, c: Cell): number => touching(board, c).filt
 
 /** A block can be dug if it is on the surface or beside a hole. */
 export const reachable = (board: Board, c: Cell): boolean =>
-  !c.open && (c.row === 0 || touching(board, c).some((n) => n.open))
+  !c.open && !c.sunk && (c.row === 0 || touching(board, c).some((n) => n.open && !n.sunk))
 
 export const buried = (board: Board): Cell[] => board.flat().filter((c) => c.treasure && !c.open)
 
@@ -57,14 +73,15 @@ export function hit(c: Cell): boolean {
   return c.open
 }
 
-function openUp(c: Cell): void {
+export function openUp(c: Cell): void {
   c.open = true
   c.scanned = !c.treasure
+  if (c.kind === 'ooze') c.left = OOZE_HOLDS
 }
 
 /** Blows up a boom box and every block around it. Other boom boxes stay, so they can go off next. */
 export function blast(board: Board, box: Cell): { broken: Cell[]; boxes: Cell[] } {
-  const hurt = around(board, box).filter((c) => !c.open)
+  const hurt = around(board, box).filter((c) => !c.open && !c.sunk)
   const boxes = hurt.filter((c) => c.kind === 'boom')
   const broken = [box, ...hurt.filter((c) => c.kind !== 'boom')]
   broken.forEach(openUp)

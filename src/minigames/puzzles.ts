@@ -3,6 +3,7 @@ import { stops, type Stop } from '../content/stops'
 import type { Screen } from '../core/engine'
 import { balloonScreen } from './balloon'
 import { digScreen } from './dig'
+import { prizeDig } from './digSite'
 import { drumScreen } from './drums'
 import { echoScreen } from './echo'
 import { flybyScreen } from './flyby'
@@ -27,7 +28,7 @@ export function puzzleScreen(id: PuzzleId, stars = nextStarAt(id)): Screen {
   const { puzzle, name } = place
   switch (puzzle?.kind) {
     case 'dig':
-      return digScreen(withGround(id), puzzle)
+      return digScreen(prizeDig(withGround(id), puzzle))
     case 'slingshot':
       return slingshotScreen(place, puzzle, stars)
     case 'rover':

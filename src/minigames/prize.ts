@@ -39,7 +39,10 @@ export function givePrize(ui: HTMLElement, place: Where, prize: Prize, wonAgain:
   picture.alt = ''
   const title = isNew && prize.rewardName ? `You earned: ${prize.rewardName}!` : wonAgain
   ui.append(el('section', { class: 'panel reward', 'data-reward': prize.reward }, el('h2', {}, title), picture, el('ol', {}, ...lines), ...(isNew && !isStop(place.id) && hidesPiece(place.id) ? [pieceButton(ui, place.id)] : nextButtons(place, stars))))
-  tell(place, lines, 0)
+  readOut(told(place), lines, () => {
+    if (surpriseAt(place)) say(DUCK_LINES.invite)
+    else if (hasMore(place)) say(PUZZLE_STAR_LINES.first)
+  })
 }
 
 /** The story of the prize. */
@@ -94,11 +97,10 @@ function pieceLine(found: number): Line {
 }
 
 /** Each line lights up while it is read out. */
-function tell(place: Where, lines: HTMLElement[], i: number): void {
+export function readOut(steps: Line[], lines: HTMLElement[], done?: () => void, i = 0): void {
   if (!lines[0]?.isConnected) return
-  if (i >= lines.length) return void (surpriseAt(place) ? say(DUCK_LINES.invite) : hasMore(place) && say(PUZZLE_STAR_LINES.first))
-  const step = told(place)[i]
+  if (i >= lines.length) return done?.()
   lines[i].classList.add('on')
-  say(step)
-  later(speakingTime(step.text), () => tell(place, lines, i + 1))
+  say(steps[i])
+  later(speakingTime(steps[i].text), () => readOut(steps, lines, done, i + 1))
 }

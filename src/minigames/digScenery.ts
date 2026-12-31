@@ -1,17 +1,18 @@
 import { BoxGeometry, Group, type Mesh } from 'three'
-import type { PlaceId, World } from '../content/places'
+import type { World } from '../content/places'
 import { once } from '../core/once'
 import { quality } from '../core/quality'
 import { grainByPlace, paint, solid } from '../world/paint'
 import { boulder, bumps, stones, terrain } from '../world/terrain'
 import { COLS, ROWS } from './digBoard'
+import type { PuzzleId } from './puzzleStars'
 
 /** Height of the ground beside the puzzle. */
 export const TOP = 1.4
 const WIDE = 40
 
 /** Solid ground around the puzzle, with a dark cave behind it. */
-export const surroundings = (id: PlaceId, world: World): Group =>
+export const surroundings = (id: PuzzleId, world: World): Group =>
   once(`dig-around-${id}-${quality.light}`, () => makeSurroundings(world))
 
 function makeSurroundings({ layers, cave: dark }: World): Group {

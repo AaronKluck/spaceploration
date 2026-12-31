@@ -154,4 +154,16 @@ export const venus: Place = {
     ],
     source: 'https://www.jpl.nasa.gov/news/jpls-venus-aerial-robotic-balloon-prototype-aces-test-flights/',
   },
+  dig: {
+    treasure: { name: 'lava rocks', color: '#ff8a3c', glow: '#b03400', clue: '#ffb27d' },
+    twists: ['tough'],
+    intro: 'This ground came out of volcanoes, long ago. Let’s drill into it, like real robots did!',
+    steps: [
+      // https://ui.adsabs.harvard.edu/abs/1983AVest..16..139S/abstract
+      'Real robots drilled into Venus, too! They found rocks like the ones that come out of volcanoes on Earth.',
+      // It was built to last about half an hour.
+      'It is so hot there that a robot named Venera 13 only worked for about two hours. And that was much longer than anybody had hoped!',
+    ],
+    source: 'https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_yg06847.html',
+  },
 }

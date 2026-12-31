@@ -258,6 +258,19 @@ export const alphaCentauri: Stop = {
       ],
       source: 'https://science.nasa.gov/sun/solar-storms-and-flares/',
     },
+    dig: {
+      treasure: { name: 'glow bulbs', color: '#ff5f7e', glow: '#b3123f', clue: '#ff9db0' },
+      twists: ['burrow'],
+      icy: true,
+      level: { boards: 2, treasures: 5, scans: 12, tricky: 2, spare: 3 },
+      world: { ground: '#cfe4ee', rock: '#7d6a86', layers: ['#d5e8f0', '#a9b9d2', '#84809f', '#5e4d6f'], cave: '#1c0f24', sky: 'mars', haze: '#e3a27c' },
+      intro: 'Do you know where puffletops come from, captain? From glow bulbs, deep down in the ice! Let’s dig some up!',
+      steps: [
+        'On Earth, there are little animals that dig, too! Naked mole-rats dig their tunnels with their teeth.',
+        'Their lips close behind their front teeth. So they can dig all day, and never get a mouth full of dirt!',
+      ],
+      source: 'https://nationalzoo.si.edu/animals/naked-mole-rat',
+    },
     gift: 'And this is for you, captain! A jar of starlight! I made it up, but doesn’t it glow nicely?',
     cards: [
       { id: 'flares', question: 'Does the little red star really have big flares?', isReal: true, answer: 'That is real! People have seen its flares with telescopes.' },
