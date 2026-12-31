@@ -1,6 +1,7 @@
 import type { STAR_LINES } from '../content/lines'
 import type { PlaceId } from '../content/places'
-import { save, store, type Build } from '../save/save'
+import type { Build } from '../save/progress'
+import { save, store } from '../save/save'
 import { isFuel, totalMass, type Design } from './rules'
 
 export const MOST_STARS = 3

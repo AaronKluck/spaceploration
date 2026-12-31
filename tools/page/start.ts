@@ -6,7 +6,8 @@ import { stops, type Stop, type StopId } from '../../src/content/stops'
 import { el } from '../../src/core/dom'
 import { go } from '../../src/core/router'
 import { wakeSound } from '../../src/core/sound'
-import { freshProgress, parseProgress, remember, save, store } from '../../src/save/save'
+import { freshProgress } from '../../src/save/progress'
+import { load, remember, save, store } from '../../src/save/save'
 import { CROSSING_FOUND, MOONS } from '../../src/travel/pieces'
 import { STAR_MAP_SEEN } from '../../src/travel/starMap'
 
@@ -71,15 +72,8 @@ function ahead({ pieces, told = [], isThere }: Way) {
 
 function start(way: Way): void {
   const { key, pieces, isThere, to, hasJar, fliesHome } = way
-  const name = `spaceploration.v1${key}`
-  ;(globalThis as { saveKey?: string }).saveKey = name
-  let text: string | null = null
-  try {
-    text = localStorage.getItem(name)
-  } catch {
-    // It still works, but forgets.
-  }
-  Object.assign(save, text || !pieces ? parseProgress(text) : ahead(way))
+  ;(globalThis as { saveKey?: string }).saveKey = `spaceploration.v1${key}`
+  if (!load() && pieces) Object.assign(save, ahead(way))
   if (to) for (const prize of [WARP_DRIVE, ...((stops[to] as Stop).requires ?? [])]) remember(save.earned, prize)
   if (to && hasJar) remember(save.earned, stops[to].imagined.puzzle.reward)
   if (fliesHome) {

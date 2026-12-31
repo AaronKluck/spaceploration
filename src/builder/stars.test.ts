@@ -1,5 +1,6 @@
 import { beforeEach, expect, it } from 'vitest'
-import { freshProgress, save } from '../save/save'
+import { freshProgress } from '../save/progress'
+import { save } from '../save/save'
 import type { Design, StackPart } from './rules'
 import { buildFor, loseStar, neatness, winStars } from './stars'
 

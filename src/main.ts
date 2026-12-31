@@ -20,7 +20,7 @@ import { hush } from './narration/narrator'
 import { placeScreen } from './places/place'
 import { secretRoom } from './places/secretRoom'
 import { title } from './places/title'
-import { remember, save, store } from './save/save'
+import { keepBackup, remember, save, store, watchOtherWindows } from './save/save'
 import { map } from './travel/map'
 import { starMap } from './travel/starMap'
 import { preparePlanet } from './world/planets'
@@ -46,6 +46,8 @@ setRoutes({
   puzzle: (r) => puzzleScreen(r.id, r.stars),
 })
 
+keepBackup()
+watchOtherWindows()
 setUpSoundButton()
 setUpFullScreen()
 go({ name: 'title' })

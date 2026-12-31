@@ -328,6 +328,28 @@ body:not(:has(.title, .map)) #full {
   padding: 6px 10px;
 }
 
+/* Fills up from the left while it is held. */
+.hold {
+  position: relative;
+  touch-action: none;
+}
+
+.hold::after {
+  content: '';
+  position: absolute;
+  inset: auto 10px 4px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--go);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hold.held::after {
+  transform: scaleX(1);
+  transition: transform var(--hold-for) linear;
+}
+
 /* ---------- Hangar ---------- */
 
 .hangar {

@@ -1,94 +1,23 @@
-import type { Design, PartKind } from '../builder/rules'
-import type { PlaceId } from '../content/places'
-import type { StopId } from '../content/stops'
+import { freshProgress, parseProgress, type Progress } from './progress'
+import { read, write } from './storage'
 
-/** His rocket for one place, and the stars it is worth. */
-export interface Build {
-  design: Design
-  /** Stars he would win if he got there now, and the most he has won. */
-  lit: number
-  best: number
+/** What this window last read or wrote. If something else is saved now, another window did that. */
+let known: string | null = null
+
+export const save: Progress = freshProgress()
+load()
+
+/** Reads what is saved. Returns false if there is nothing yet. */
+export function load(): boolean {
+  known = read('now')
+  replace(parseProgress(known))
+  return known !== null
 }
-
-export interface Progress {
-  design: Design
-  builds: Partial<Record<PlaceId, Build>>
-  /** The most stars he has won in each place's puzzle. Read it with `starsAt`. */
-  stars: Partial<Record<PlaceId | StopId, number>>
-  /** Levels he has finished in runs he is still in the middle of, by place and stars. Read it with `runAt`. */
-  runs: Record<string, number>
-  /** Parts earned by exploring, on top of the starting set. */
-  earned: PartKind[]
-  visited: PlaceId[]
-  /** Other stars he has been to. */
-  stops: StopId[]
-  /** The star where his warp ship is. Nothing while it is at home. */
-  shipAt?: StopId
-  /** Ids of facts he has opened. */
-  found: string[]
-  /** Ids of the tips he only needs to hear once. */
-  told: string[]
-  sound: boolean
-}
-
-const KEY = 'spaceploration.v1'
-
-export const freshProgress = (): Progress => ({
-  design: { stack: [], left: false, right: false, fins: false },
-  builds: {},
-  stars: {},
-  runs: {},
-  earned: [],
-  visited: [],
-  stops: [],
-  found: [],
-  told: [],
-  sound: true,
-})
-
-/** Reads saved progress, filling in anything missing or damaged with defaults. */
-export function parseProgress(text: string | null): Progress {
-  const fresh = freshProgress()
-  if (!text) return fresh
-  try {
-    const data = JSON.parse(text) as Partial<Progress> | null
-    if (typeof data !== 'object' || data === null) return fresh
-    const record = <T extends object>(value: T | undefined): T => (typeof value === 'object' && value !== null ? value : ({} as T))
-    const list = <T>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : [])
-    return {
-      design: Array.isArray(data.design?.stack) ? { ...fresh.design, ...data.design } : fresh.design,
-      builds: record(data.builds),
-      stars: record(data.stars),
-      runs: record(data.runs),
-      earned: list(data.earned),
-      visited: list(data.visited),
-      stops: list(data.stops),
-      shipAt: typeof data.shipAt === 'string' ? data.shipAt : undefined,
-      found: list(data.found),
-      told: list(data.told),
-      sound: data.sound !== false,
-    }
-  } catch {
-    return fresh
-  }
-}
-
-function read(): string | null {
-  try {
-    return localStorage.getItem(KEY)
-  } catch {
-    return null
-  }
-}
-
-export const save: Progress = parseProgress(read())
 
 export function store(): void {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(save))
-  } catch {
-    // Private browsing or full storage: the game still works, it just forgets.
-  }
+  if (isBehind()) return catchUp()
+  known = JSON.stringify(save)
+  write('now', known)
 }
 
 export function remember<T>(list: T[], item: T): void {
@@ -96,7 +25,53 @@ export function remember<T>(list: T[], item: T): void {
   store()
 }
 
-export function startOver(): void {
-  Object.assign(save, freshProgress(), { sound: save.sound })
+/** Another window has saved since this one did, so this one is old and must not save over that. */
+const isBehind = (): boolean => ![known, null].includes(read('now'))
+
+/** Opens the game again with what the other window saved. */
+function catchUp(): void {
+  keepBackup()
+  location.reload()
+}
+
+/** The game can be open twice, as an app and in the browser. Whenever he comes back to a window, it catches up first. */
+export function watchOtherWindows(): void {
+  const check = () => {
+    if (!document.hidden && isBehind()) catchUp()
+  }
+  addEventListener('focus', check)
+  document.addEventListener('visibilitychange', check)
+}
+
+/** How much he has done, to tell which of two games came further. */
+const amount = ({ visited, stops, earned, found, stars }: Progress): number =>
+  visited.length + stops.length + earned.length + found.length + Object.values(stars).reduce((sum, won) => sum + won, 0)
+
+const backup = (): Progress => parseProgress(read('backup'))
+
+/** Copies his game, unless the copy came further. */
+export function keepBackup(): void {
+  if (amount(save) >= amount(backup())) write('backup', JSON.stringify(save))
+}
+
+/** The copy came further than his game, so something was lost or erased. */
+export const canBringBack = (): boolean => amount(backup()) > amount(save)
+
+/** Swaps his game and the copy, so nothing is lost if this was a mistake. */
+export function bringBack(): void {
+  const [old, now] = [backup(), JSON.stringify(save)]
+  replace({ ...old, sound: save.sound })
   store()
+  write('backup', now)
+}
+
+export function startOver(): void {
+  keepBackup()
+  replace({ ...freshProgress(), sound: save.sound })
+  store()
+}
+
+/** Everything else holds on to `save`, so it has to stay the same object. */
+function replace(progress: Progress): void {
+  Object.assign(save, { shipAt: undefined }, progress)
 }
