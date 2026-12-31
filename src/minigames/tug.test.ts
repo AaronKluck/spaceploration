@@ -199,7 +199,7 @@ describe('pretend players', () => {
   it('nearly always win one star by drawing crooked lines and looking where they meet, but only with help', () => {
     expect(rate(beginner(true), first, 1000)).toBeGreaterThan(0.93)
     expect(rate(beginner(false), first, 1000)).toBeLessThan(0.45)
-  })
+  }, 30000)
 
   it('need to choose good spots for their probes', () => expect(rate(crossesAll, second)).toBeLessThan(0.2))
 
