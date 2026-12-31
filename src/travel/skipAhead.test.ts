@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import type { Progress } from '../save/progress'
 import { save } from '../save/save'
 import { canWarpTo, hasWarp, nextJarAt } from '../galaxy/unlock'
-import { canVisit, finished, nextPlaces } from './goals'
+import { finished, nextPlaces } from './goals'
 import { hasAll, piecesFound } from './pieces'
 import { SKIPS } from './skipAhead'
 
@@ -10,13 +10,12 @@ function skipTo(name: string): Progress {
   return Object.assign(save, SKIPS.find((skip) => skip.name === name)!.make())
 }
 
-it('opens Pluto with nothing from the aliens', () => {
+it('opens Pluto, and points to nothing else', () => {
   const { visited, stops } = skipTo('Pluto')
-  // One moon at each planet is open too, as it would be for him.
-  expect(nextPlaces()).toContain('pluto')
+  expect(nextPlaces()).toEqual(['pluto'])
   expect(visited).toEqual(expect.arrayContaining(['moon', 'mars', 'jupiter', 'neptune']))
   expect(visited).not.toContain('pluto')
-  expect([piecesFound(), hasWarp(), stops.length]).toEqual([0, false, 0])
+  expect([piecesFound(), hasWarp(), stops.length]).toEqual([4, false, 0])
 })
 
 it('needs every world it has for Pluto', () => {
@@ -24,8 +23,9 @@ it('needs every world it has for Pluto', () => {
   const all = [...save.earned]
   for (const prize of all) {
     save.earned = all.filter((other) => other !== prize)
-    expect([...visited, 'pluto' as const].every(canVisit), prize).toBe(false)
+    expect(nextPlaces(), prize).not.toEqual(['pluto'])
   }
+  expect(visited).toHaveLength(14)
 })
 
 it('opens Alpha Centauri with all the pieces, and no other star', () => {

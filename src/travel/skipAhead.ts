@@ -9,10 +9,17 @@ import { CROSSING_FOUND, MOONS, STAR_MAP_SEEN } from './pieces'
 type Goal = Pick<Sight, 'requires' | 'moonOf'>
 
 export const SKIPS: { name: string; make: () => Progress }[] = [
-  { name: 'Pluto', make: () => just(places.pluto) },
+  { name: 'Pluto', make: plutoNext },
   { name: 'Alpha Centauri', make: () => withWarp(stops.alphaCentauri) },
   { name: 'Sagittarius A*', make: () => withWarp(stops.sagittariusA) },
 ]
+
+/** The map also points to one moon at each planet before Pluto. He has been there, so that it only points to Pluto. */
+function plutoNext(): Progress {
+  const game = just(places.pluto)
+  for (const moon of MOONS.filter((id) => !(places[id] as Sight).sideTrip)) finish(game, moon)
+  return game
+}
 
 /** Only what this needs. Having a prize counts as one star in its puzzle. */
 function just(goal: Goal): Progress {
