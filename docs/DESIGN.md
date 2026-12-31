@@ -222,7 +222,7 @@ So that all these digs don't get old, each world has its own twist, picked with 
 | `gates` | Two gates belong together. Opening one opens the other, far away | The ruins |
 | `burrow` | A little animal digs to the edge in one go, and wakes up others on its way | Proxima b |
 | `slide` | On every third tap, two layers slide one block, each its own way | TRAPPIST-1 e, where the ground dances to the planets' beat |
-| `lava` | Lava rises and swallows the lowest layer, then the next. What is still in it is lost, so the deepest treasure comes first | 55 Cancri e |
+| `lava` | Lava rises and swallows the lowest layer, then the next. What is still in it is lost, so the deepest treasure comes first. Lights and found treasure float on it, so he can still use them | 55 Cancri e |
 
 A twist has to matter: the game plays each new board in its head (`src/minigames/digPlanner.ts`), and throws it away if he could ignore the twist and win just as well.
 

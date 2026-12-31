@@ -27,13 +27,15 @@ export function extrasFor(twists: DigTwist[], scene: Scene): Extra[] {
   return extras
 }
 
+/** How far the lava reaches to the front. */
+export const LAVA_FRONT = 0.65
 /** How deep the lava goes. On a phone, he can see far down. */
 const DEPTH = ROWS + 8
 
 /** It comes up in front of the layers that it has swallowed. */
 class Lava implements Extra {
   /** Its top is at y = 0. */
-  readonly shape = new Mesh(new BoxGeometry(COLS + 0.1, DEPTH, 1.3, 40, 1, 1).translate(0, -DEPTH / 2, 0), melted())
+  readonly shape = new Mesh(new BoxGeometry(COLS + 0.1, DEPTH, 2 * LAVA_FRONT, 40, 1, 1).translate(0, -DEPTH / 2, 0), melted())
   private goal = 0
 
   show({ lava }: Dig, isNew: boolean): void {

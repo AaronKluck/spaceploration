@@ -306,7 +306,7 @@ export function digScreen(site: DigSite): Screen {
     play('whoops')
     effects.fizzle()
     say(why)
-    for (const cell of buried(round.dig.board)) if (!cell.sunk) stage.clear(cell)
+    for (const cell of buried(round.dig.board)) stage.clear(cell)
     later(1200, () => panel.offerRetry(startOver))
   }
 

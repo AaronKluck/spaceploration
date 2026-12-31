@@ -3,12 +3,16 @@ import type { Treasure, World } from '../content/place'
 import { paint } from '../world/paint'
 import { COLS, lights, ROWS, type Board, type Cell } from './digBoard'
 import { crack, lightPanel, makeBlock, panelShape, peek } from './digBlocks'
+import { LAVA_FRONT } from './digExtras'
 import { TOP } from './digScenery'
 import { creep } from './digSpecials'
 
 /** Just in front of a block, and inside a hole. */
 const ON_BLOCK = 0.6
 const IN_HOLE = -0.3
+/** Lights lie on the lava, and gems swim in it with their front out. */
+const LIGHTS_ON_LAVA = LAVA_FRONT + 0.05
+const GEMS_IN_LAVA = LAVA_FRONT - 0.05
 /** The front of the blocks. */
 const FRONT = new Plane(new Vector3(0, 0, 1), -0.47)
 /** How quickly blocks move to a new place, in blocks per second. */
@@ -194,7 +198,14 @@ export class DigStage {
       goHome(cell, inside, dt)
       if (cell.treasure) this.spinGem(inside, dt)
     }
+    this.floatOnLava(dt)
     for (const window of this.peeks.values()) window.scale.setScalar(1 + Math.sin(this.clock * 5) * 0.08)
+  }
+
+  /** The lava covers the blocks, but lights and gems float up, so he can still see and count them. */
+  private floatOnLava(dt: number): void {
+    for (const [cell, panel] of this.panels) if (cell.sunk) floatTo(LIGHTS_ON_LAVA, panel, dt)
+    for (const [cell, inside] of this.inHoles) if (cell.sunk && cell.treasure) floatTo(GEMS_IN_LAVA, inside, dt)
   }
 
   /** Returns true if the block is moving. */
@@ -213,6 +224,10 @@ export class DigStage {
     gem.rotation.y += dt * 1.5
     gem.scale.setScalar(MathUtils.smoothstep(gem.userData.age, 0, 0.3) * (1 + Math.sin(gem.userData.age * 3) * 0.05))
   }
+}
+
+const floatTo = (z: number, { position }: Object3D, dt: number): void => {
+  position.z = MathUtils.damp(position.z, z, 3, dt)
 }
 
 /** Moves something to where its square is now. Whoever leaves on one side comes back on the other. Returns true while it moves. */
